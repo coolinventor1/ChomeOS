@@ -1313,6 +1313,7 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	int con_id;
 	int ret;
 	u8 i;
+	int try_count = 20;
 
 	mtk_dp = container_of(mgr, struct mtk_dp, mgr);
 
@@ -1338,7 +1339,17 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	mtk_con->port = port;
 	drm_dp_mst_get_port_malloc(port);
 
-	mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
+	do {
+		mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
+		if (mtk_con->dsc_aux)
+			break;
+
+		dev_err(mtk_dp->dev, "[DPTX] try_count:%d", try_count);
+
+		try_count--;
+		msleep(100);
+	} while (try_count > 0);
+
 	mtk_dp_mst_drv_read_port_dsc_caps(mtk_dp, mtk_con);
 	mtk_con->dsc_hblank_expansion_quirk =
 		mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(mtk_con);

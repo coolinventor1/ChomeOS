@@ -6152,8 +6152,10 @@ struct drm_dp_aux *drm_dp_mst_dsc_aux_for_port(struct drm_dp_mst_port *port)
 	u8 endpoint_fec;
 	u8 endpoint_dsc;
 
-	if (!port)
+	if (!port) {
+		pr_err("macshen port is null");
 		return NULL;
+	}
 
 	if (port->parent->port_parent)
 		immediate_upstream_port = port->parent->port_parent;
@@ -6167,8 +6169,10 @@ struct drm_dp_aux *drm_dp_mst_dsc_aux_for_port(struct drm_dp_mst_port *port)
 		 * output and the primary device must support FEC
 		 */
 		if (!drm_dp_mst_is_virtual_dpcd(fec_port) &&
-		    !fec_port->fec_capable)
+		    !fec_port->fec_capable) {
+		    pr_err("macshen fec_capable false");
 			return NULL;
+		}
 
 		fec_port = fec_port->parent->port_parent;
 	}
@@ -6176,30 +6180,40 @@ struct drm_dp_aux *drm_dp_mst_dsc_aux_for_port(struct drm_dp_mst_port *port)
 	/* DP-to-DP peer device */
 	if (drm_dp_mst_is_virtual_dpcd(immediate_upstream_port)) {
 		if (drm_dp_dpcd_read(&port->aux,
-				     DP_DSC_SUPPORT, &endpoint_dsc, 1) != 1)
+				     DP_DSC_SUPPORT, &endpoint_dsc, 1) != 1) {
+				     pr_err("macshen virtual_dpcd failed to read DP_DSC_SUPPORT");
 			return NULL;
+		}
 		if (drm_dp_dpcd_read(&port->aux,
-				     DP_FEC_CAPABILITY, &endpoint_fec, 1) != 1)
+				     DP_FEC_CAPABILITY, &endpoint_fec, 1) != 1) {
+				     pr_err("macshen virtual_dpcd failed to read DP_FEC_CAPABILITY");
 			return NULL;
+		}
 		if (drm_dp_dpcd_read(&immediate_upstream_port->aux,
-				     DP_DSC_SUPPORT, &upstream_dsc, 1) != 1)
+				     DP_DSC_SUPPORT, &upstream_dsc, 1) != 1) {
+				     pr_err("macshen virtual_dpcd failed to read DP_DSC_SUPPORT upstream_dsc");
 			return NULL;
+		}
 
 		/* Enpoint decompression with DP-to-DP peer device */
 		if ((endpoint_dsc & DP_DSC_DECOMPRESSION_IS_SUPPORTED) &&
 		    (endpoint_fec & DP_FEC_CAPABLE) &&
 		    (upstream_dsc & DP_DSC_PASSTHROUGH_IS_SUPPORTED)) {
 			port->passthrough_aux = &immediate_upstream_port->aux;
+			pr_err("macshen virtual_dpcd return &port->aux");
 			return &port->aux;
 		}
 
 		/* Virtual DPCD decompression with DP-to-DP peer device */
+		pr_err("macshen virtual_dpcd return &immediate_upstream_port->aux");
 		return &immediate_upstream_port->aux;
 	}
 
 	/* Virtual DPCD decompression with DP-to-HDMI or Virtual DP Sink */
-	if (drm_dp_mst_is_virtual_dpcd(port))
+	if (drm_dp_mst_is_virtual_dpcd(port)) {
+		pr_err("macshen drm_dp_mst_is_virtual_dpcd return &port->aux");
 		return &port->aux;
+	}
 
 	/*
 	 * Synaptics quirk
@@ -6214,27 +6228,37 @@ struct drm_dp_aux *drm_dp_mst_dsc_aux_for_port(struct drm_dp_mst_port *port)
 	else
 		immediate_upstream_aux = port->mgr->aux;
 
-	if (drm_dp_read_desc(immediate_upstream_aux, &desc, true))
+	if (drm_dp_read_desc(immediate_upstream_aux, &desc, true)) {
+		pr_err("macshen failed to drm_dp_read_desc");
 		return NULL;
+	}
 
 	if (drm_dp_has_quirk(&desc, DP_DPCD_QUIRK_DSC_WITHOUT_VIRTUAL_DPCD)) {
 		u8 dpcd_ext[DP_RECEIVER_CAP_SIZE];
 
 		if (drm_dp_dpcd_read(immediate_upstream_aux,
-				     DP_DSC_SUPPORT, &upstream_dsc, 1) != 1)
+				     DP_DSC_SUPPORT, &upstream_dsc, 1) != 1) {
+				     pr_err("macshen quirk failed to DP_DSC_SUPPORT");
 			return NULL;
+		}
 
-		if (!(upstream_dsc & DP_DSC_DECOMPRESSION_IS_SUPPORTED))
+		if (!(upstream_dsc & DP_DSC_DECOMPRESSION_IS_SUPPORTED)) {
+			pr_err("macshen quirk failed to DP_DSC_DECOMPRESSION_IS_SUPPORTED");
 			return NULL;
+		}
 
-		if (drm_dp_read_dpcd_caps(immediate_upstream_aux, dpcd_ext) < 0)
+		if (drm_dp_read_dpcd_caps(immediate_upstream_aux, dpcd_ext) < 0) {
+			pr_err("macshen quirk failed to dpcd_caps");
 			return NULL;
+		}
 
 		if (dpcd_ext[DP_DPCD_REV] >= DP_DPCD_REV_14 &&
 		    ((dpcd_ext[DP_DOWNSTREAMPORT_PRESENT] & DP_DWN_STRM_PORT_PRESENT) &&
 		    ((dpcd_ext[DP_DOWNSTREAMPORT_PRESENT] & DP_DWN_STRM_PORT_TYPE_MASK)
-		     != DP_DWN_STRM_PORT_TYPE_ANALOG)))
+		     != DP_DWN_STRM_PORT_TYPE_ANALOG))) {
+		     pr_err("macshen quirk return immediate_upstream_aux");
 			return immediate_upstream_aux;
+		}
 	}
 
 	/*
@@ -6244,14 +6268,22 @@ struct drm_dp_aux *drm_dp_mst_dsc_aux_for_port(struct drm_dp_mst_port *port)
 	 * both DSC and FEC capable.
 	 */
 	if (drm_dp_dpcd_read(&port->aux,
-	   DP_DSC_SUPPORT, &endpoint_dsc, 1) != 1)
+	   DP_DSC_SUPPORT, &endpoint_dsc, 1) != 1) {
+	   pr_err("macshen failed 3 to DP_DSC_SUPPORT");
 		return NULL;
+	}
 	if (drm_dp_dpcd_read(&port->aux,
-	   DP_FEC_CAPABILITY, &endpoint_fec, 1) != 1)
+	   DP_FEC_CAPABILITY, &endpoint_fec, 1) != 1) {
+	   pr_err("macshen failed 3 to DP_FEC_CAPABILITY");
 		return NULL;
+	}
 	if ((endpoint_dsc & DP_DSC_DECOMPRESSION_IS_SUPPORTED) &&
-	   (endpoint_fec & DP_FEC_CAPABLE))
+	   (endpoint_fec & DP_FEC_CAPABLE)) {
+	   pr_err("macshen 3 return &port->aux;");
 		return &port->aux;
+	}
+
+	pr_err("macshen end null");
 
 	return NULL;
 }

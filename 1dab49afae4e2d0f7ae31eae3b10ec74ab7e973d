@@ -69,6 +69,24 @@
       "parentUuid": "788f6844_f7721cf7",
       "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d53fa91_895e6197",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-13T23:56:56Z",
+      "side": 1,
+      "message": "Can kbase_devfreq_set_core_mask be executed when the GPU is powered off?",
+      "parentUuid": "561b70b5_00154b20",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

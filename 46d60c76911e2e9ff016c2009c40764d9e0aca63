@@ -16,6 +16,24 @@
       "message": "Nit on style:\n\n```suggestion\n\t\tu16 hfp_adjustment \u003d dpi-\u003edsc_enable ? 5 : 1;\n```",
       "revId": "46d60c76911e2e9ff016c2009c40764d9e0aca63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91c0a0e_4b4ed747",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-05-13T08:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d165df88_dae52d10",
+      "revId": "46d60c76911e2e9ff016c2009c40764d9e0aca63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

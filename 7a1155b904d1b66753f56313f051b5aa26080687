@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523fc3c3_1764947d",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:39:27Z",
+      "side": 1,
+      "message": "\u003e Hi, are you referring to modifying the prefix of the function name, such as mtk_slbc_sram_read?",
+      "parentUuid": "e3e8a333_b04be2cb",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42026005_5a9f27d4",

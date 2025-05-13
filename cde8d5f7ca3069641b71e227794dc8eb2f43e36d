@@ -46,6 +46,30 @@
       },
       "revId": "cde8d5f7ca3069641b71e227794dc8eb2f43e36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f5ad47_557363c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-13T08:44:48Z",
+      "side": 1,
+      "message": "Thank you. That makes more sense now.\n\nCare should be taken later on if and when this is reintegrated into the DPI driver upstream, since there are actual \"DPI\" users which need actual timings for front porch.",
+      "parentUuid": "350a5e35_5cf4a7f1",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "cde8d5f7ca3069641b71e227794dc8eb2f43e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

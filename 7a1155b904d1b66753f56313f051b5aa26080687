@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c852aa4_bb6e0671",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81869c8d_054f480e",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a11fd27_dead10fa",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e8a333_b04be2cb",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Hi, are you referring to modifying the prefix of the function name, such as mtk_slbc_stram_dead?",
+      "parentUuid": "7a11fd27_dead10fa",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42026005_5a9f27d4",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-03-12T10:08:33Z",
       "side": 1,
       "message": "```suggestion\n\t\tcommon_ops-\u003eslbc_update_mic_num(num);\n```",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cd3c8e_c7e7465a",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42026005_5a9f27d4",
       "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16446481_eefb4430",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc_mt8196.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a25c31_11379e6d",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 84
+      },
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c0ba57d_abc22e65",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-03-12T10:08:33Z",
       "side": 1,
       "message": "Please keep it at debug level, and please use `dev_*()`, and get rid of the weird format. And please use proper printk format specifiers. Please do this __ALL__ your printk calls.\n\n```suggestion\n\tdev_dbg(slbc-\u003edev, %s(%d) [LVL_QOS] uid 0x%x ret %d d-\u003eret %d pa %pap emipa %pap size 0x%zx\\n\",\n\t\t__func__, __LINE__, d-\u003euid, ret, d-\u003eret,\n\t\t\u0026d-\u003epaddr, \u0026d-\u003eemi_paddr, d-\u003esize);\n```",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 65
+      },
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b40b4cf_b52aa086",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc_mt8196.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c0ba57d_abc22e65",
       "range": {
         "startLine": 661,
         "startChar": 0,
@@ -159,6 +267,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adb123f_2060666b",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fafe6ff5_d0acc054",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "832d1bbb_e0734c6b",
@@ -172,6 +298,24 @@
       "writtenOn": "2025-03-12T10:08:33Z",
       "side": 1,
       "message": "Keep the original indentation. The wrapped lines should start at the parentheses.",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d1d313_56892fe1",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "832d1bbb_e0734c6b",
       "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -193,6 +337,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1978ee65_71d8b348",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb65bfb_af37a249",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a86ed753_feb9d4d6",
@@ -210,6 +372,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8f452c_b659f2fa",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86ed753_feb9d4d6",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4997473_a63a4825",
@@ -223,6 +403,24 @@
       "writtenOn": "2025-03-12T10:08:33Z",
       "side": 1,
       "message": "size should be `size_t`.",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4e96a8_66347f0f",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4997473_a63a4825",
       "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -264,6 +462,30 @@
           ]
         }
       ],
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02902b35_3bb1b63a",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 3602844
+      },
+      "writtenOn": "2025-05-13T01:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3dafcd_d5ee88d6",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 25
+      },
       "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

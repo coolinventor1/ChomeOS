@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8818d589_abfc8a11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T10:42:38Z",
+      "side": 1,
+      "message": "This should be the last property",
+      "revId": "673b8abba051f8b355debd4cb5ed94fdd3b0e2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

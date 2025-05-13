@@ -306,6 +306,24 @@
       "parentUuid": "4f4366b1_32da70a6",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbcdeb3e_e0a35b88",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-13T05:49:57Z",
+      "side": 1,
+      "message": "mmdvfs-user is the mmdvfs-mux user, like vdec use \"mmdvfs_mux MMDVFS_USER_VDEC\", mmdvfs-user include many users. mmdvfs-user used for test, it can set rate by specific user requirements. Maybe need move mmdvfs_user_clk out of driver data?",
+      "parentUuid": "f93c1a07_3a663194",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -460,6 +460,8 @@ static const struct mtk_ddp_comp_funcs ddp_ovl = {
 };
 
 static const struct mtk_ddp_comp_funcs ddp_ovlsys_adaptor = {
+	.power_on = mtk_ovlsys_adaptor_power_on,
+	.power_off = mtk_ovlsys_adaptor_power_off,
 	.clk_enable = mtk_ovlsys_adaptor_clk_enable,
 	.clk_disable = mtk_ovlsys_adaptor_clk_disable,
 	.config = mtk_ovlsys_adaptor_config,

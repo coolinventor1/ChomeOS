@@ -50,6 +50,7 @@
 #define I2C_HID_QUIRK_BAD_INPUT_SIZE		BIT(3)
 #define I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET	BIT(4)
 #define I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND	BIT(5)
+#define I2C_HID_QUIRK_PANEL_FOLLOWER		BIT(6)
 
 /* Command opcodes */
 #define I2C_HID_OPCODE_RESET			0x01
@@ -133,6 +134,14 @@ static const struct i2c_hid_quirks {
 		I2C_HID_QUIRK_BAD_INPUT_SIZE },
 	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1063,
 		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
+	/*
+	 * Touchscreen Controller shared power source with display.
+	 * When display powered off, there is communitcation time out.
+	 * It will make unexpected delay during suspend/resume path.
+	 * Skip communiction with touchscreen controller during suspend/resume.
+	 */
+	{ I2C_VENDOR_ID_HIMAX, I2C_PRODUCT_ID_HIMAX_HX121A,
+		I2C_HID_QUIRK_PANEL_FOLLOWER },
 	/*
 	 * Sending the wakeup after reset actually break ELAN touchscreen controller
 	 */
@@ -953,7 +962,8 @@ static int i2c_hid_core_suspend(struct i2c_hid *ihid, bool force_poweroff)
 		return ret;
 
 	/* Save some power */
-	if (!(ihid->quirks & I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND))
+	if (!(ihid->quirks & (I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND)) &&
+	 !(ihid->quirks & (I2C_HID_QUIRK_PANEL_FOLLOWER)))
 		i2c_hid_set_power(ihid, I2C_HID_PWR_SLEEP);
 
 	disable_irq(client->irq);
@@ -974,6 +984,9 @@ static int i2c_hid_core_resume(struct i2c_hid *ihid)
 		i2c_hid_core_power_up(ihid);
 
 	enable_irq(client->irq);
+
+	if (ihid->quirks & I2C_HID_QUIRK_PANEL_FOLLOWER)
+		return 0;
 
 	/* Make sure the device is awake on the bus */
 	ret = i2c_hid_probe_address(ihid);

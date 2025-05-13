@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb1e39a_9fad8b33",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T10:06:39Z",
+      "side": 1,
+      "message": "I believe you can even drop this compatible string. This node is probed by mediatek,mt8189-smi-larb. No need to give each node a distinct compatible string. Apply to all larb node.",
+      "parentUuid": "94918140_e29c401d",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 35
+      },
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d4ccfe5_bb41761b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 25

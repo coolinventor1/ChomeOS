@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeeb87c9_68345fd9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 52
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T10:06:39Z",
+      "side": 1,
+      "message": "Can compatible just be \"mediatek,mt8189-smi-sub-common\"? Apply to all smi-comm node",
+      "range": {
+        "startLine": 549,
+        "startChar": 3,
+        "endLine": 550,
+        "endChar": 68
+      },
+      "revId": "5cc38e78812f82d8cf22633a6f5f23bf9f43da0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5691bd6c_bad9158f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 52
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T10:06:39Z",
+      "side": 1,
+      "message": "Alignment. Apply to all i2c node\n```suggestion\n\t\t\treg \u003d \u003c0 0x11c20000 0 0x1000\u003e,\n\t\t\t      \u003c0 0x11300200 0 0x80\u003e;\n```",
+      "range": {
+        "startLine": 800,
+        "startChar": 3,
+        "endLine": 801,
+        "endChar": 26
+      },
+      "revId": "5cc38e78812f82d8cf22633a6f5f23bf9f43da0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775a263e_b83e8f64",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 52
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T10:06:39Z",
+      "side": 1,
+      "message": "Alignment. Apply to all i2c node\n```suggestion\n\t\t\tclocks \u003d \u003c\u0026imp_iic_wrap_e_clk CLK_IMPE_I2C0\u003e,\n\t\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_DMA_B\u003e;\n```",
+      "range": {
+        "startLine": 803,
+        "startChar": 3,
+        "endLine": 804,
+        "endChar": 38
+      },
+      "revId": "5cc38e78812f82d8cf22633a6f5f23bf9f43da0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

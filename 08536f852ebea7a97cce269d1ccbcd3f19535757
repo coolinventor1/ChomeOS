@@ -1052,6 +1052,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b44f33_6963b6db",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-13T04:00:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab07704_5dde5b14",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee8c746_d7457b2a",

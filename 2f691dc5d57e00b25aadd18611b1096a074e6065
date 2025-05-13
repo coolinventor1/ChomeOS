@@ -324,6 +324,24 @@
       "parentUuid": "f93c1a07_3a663194",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dece3d20_3bd9dd7c",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-13T09:05:26Z",
+      "side": 1,
+      "message": "Isn\u0027t the logic of setting clock rate tangling with mmdvfs-mux? I doubt if you can fully untangle them. I don\u0027t get what you mean mmdvfs-user is used for test. Doesn\u0027t it just call `devm_clk_bulk_get` and store them into mmdvfs-mux\u0027s driver data? I think setting rate is irrelevant to mmdvfs-mux.\n\nIf you want to specify the users of mux per platform. Adding another property in mmdvfs-mux is a solution. Or, using platform specific compatible string and bind these information by putting them in platform data is even better.",
+      "parentUuid": "fbcdeb3e_e0a35b88",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

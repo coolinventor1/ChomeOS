@@ -413,6 +413,12 @@ static const struct mtk_ddp_comp_funcs ddp_dvo = {
 	.stop = mtk_dvo_stop,
 };
 
+static const struct mtk_ddp_comp_funcs ddp_dpi_v3 = {
+	.start = mtk_dvo_start,
+	.stop = mtk_dvo_stop,
+	.encoder_index = mtk_dvo_encoder_index,
+};
+
 static const struct mtk_ddp_comp_funcs ddp_gamma = {
 	.clk_enable = mtk_gamma_clk_enable,
 	.clk_disable = mtk_gamma_clk_disable,
@@ -651,13 +657,16 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_DRM_ID_MAX]
 	[DDP_COMPONENT_COMP0_OUT_CB5]	= { MTK_DISP_VIRTUAL,		-1, NULL },
 };
 
-static void mtk_ddp_comp_override_dpi_v2_funcs(struct mtk_ddp_comp *ddp_comp)
+static void mtk_ddp_comp_override_dpi_vx_funcs(struct mtk_ddp_comp *ddp_comp)
 {
 	if (mtk_ddp_matches[ddp_comp->id].type != MTK_DP_INTF)
 		return;
 
 	/* Overriding v2 funcs for mtk_dpi_v2 */
-	ddp_comp->funcs = &ddp_dpi_v2;
+	if (mtk_dpi_v2)
+		ddp_comp->funcs = &ddp_dpi_v2;
+	else if (mtk_dpi_v3)
+		ddp_comp->funcs = &ddp_dpi_v3;
 }
 
 static bool mtk_ddp_comp_find(struct device *dev,
@@ -671,8 +680,8 @@ static bool mtk_ddp_comp_find(struct device *dev,
 		return false;
 
 	for (i = 0U; i < path_len; i++) {
-		if (mtk_dpi_v2)
-			mtk_ddp_comp_override_dpi_v2_funcs(&ddp_comp[path[i]]);
+		if (mtk_dpi_v2 || mtk_dpi_v3)
+			mtk_ddp_comp_override_dpi_vx_funcs(&ddp_comp[path[i]]);
 
 		if (dev == ddp_comp[path[i]].dev)
 			return true;
@@ -692,8 +701,8 @@ static int mtk_ddp_comp_find_in_route(struct device *dev,
 		return -EINVAL;
 
 	for (i = 0; i < num_routes; i++) {
-		if (mtk_dpi_v2)
-			mtk_ddp_comp_override_dpi_v2_funcs(&ddp_comp[routes[i].route_ddp]);
+		if (mtk_dpi_v2 || mtk_dpi_v3)
+			mtk_ddp_comp_override_dpi_vx_funcs(&ddp_comp[routes[i].route_ddp]);
 
 		if (dev == ddp_comp[routes[i].route_ddp].dev)
 			return BIT(routes[i].crtc_id);

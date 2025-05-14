@@ -96,6 +96,7 @@ struct mtk_drm_ovlsys_private {
 };
 
 extern bool mtk_dpi_v2;
+extern bool mtk_dpi_v3;
 
 extern struct platform_driver mtk_disp_aal_driver;
 extern struct platform_driver mtk_disp_blender_driver;

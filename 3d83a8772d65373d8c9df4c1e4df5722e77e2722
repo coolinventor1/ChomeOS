@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8982a8b8_5ece2056",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 91
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-14T09:30:17Z",
+      "side": 1,
+      "message": "Missed this one. This needs the address after the node name.",
+      "revId": "3d83a8772d65373d8c9df4c1e4df5722e77e2722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

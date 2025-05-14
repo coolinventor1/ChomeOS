@@ -16,6 +16,24 @@
       "message": "I have zero knowledge about inotify - how common in real life would be the case that actually the user space would respond, just really really late (i.e. after a longer time period than the hung task watchdog timeout)?",
       "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dea715_773abbfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-05-14T01:42:55Z",
+      "side": 1,
+      "message": "That\u0027s a good question and I don\u0027t have an answer to it. \n\nThere is nothing, technically, in the kernel that guarantees fast response times, so, theoretically, it can take \"whatever\" for the response.",
+      "parentUuid": "9116c22b_2220e74b",
+      "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

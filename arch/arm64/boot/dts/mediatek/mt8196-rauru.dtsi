@@ -1370,7 +1370,9 @@ spi_ap_fp: &spi5 {
 &xhci1 {
 	vbus-supply = <&mt6373_vcn33_1>;
 	usb2-lpm-disable;
-
+	mediatek,eye-vrt = <0x5>;
+	mediatek,eye-term = <0x4>;
+	mediatek,eye-src = <0x3>;
 	status = "okay";
 };
 

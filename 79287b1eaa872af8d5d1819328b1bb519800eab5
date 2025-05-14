@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e73db5_87621af8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 2543,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-14T09:09:25Z",
+      "side": 1,
+      "message": "There should be no need to directly reference the PLL. It is the parent of the \"top\" clock (as explicitly configured with the `assigned-clocks*` properties immediately below), and would be configured automatically.\n\nThe `clocks` property should only list clocks that directly feed into the hardware.\n\nAlso, the existing bindings use names without the `vdec-` prefix.",
+      "range": {
+        "startLine": 2539,
+        "startChar": 0,
+        "endLine": 2543,
+        "endChar": 66
+      },
+      "revId": "79287b1eaa872af8d5d1819328b1bb519800eab5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

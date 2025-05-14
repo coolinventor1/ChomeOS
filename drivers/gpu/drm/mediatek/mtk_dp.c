@@ -2190,6 +2190,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	struct mtk_dp *mtk_dp = dev;
 	int event;
 	u8 buf[DP_RECEIVER_CAP_SIZE] = {};
+	int ret, i;
 
 	event = mtk_dp_plug_state(mtk_dp) ? connector_status_connected :
 						  connector_status_disconnected;
@@ -2223,6 +2224,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			memset(&mtk_dp->info.audio_cur_cfg, 0,
 				sizeof(mtk_dp->info.audio_cur_cfg));
 
+			mtk_dp->enabled = false;
 			mtk_dp_edid_free(mtk_dp);
 			mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 					   DP_PWR_STATE_BANDGAP_TPLL,
@@ -2238,6 +2240,15 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			mtk_dp->train_info.lane_count =
 				min_t(int, MTK_DP_MAX_LANES,
 				      drm_dp_max_lane_count(buf));
+
+			for (i = 0; i < 50; i++) {
+				ret = mtk_dp_train_handler(mtk_dp);
+				if (ret) {
+					drm_err(mtk_dp->drm_dev, "Train handler failed %d\n",
+						ret);
+				}
+			}
+			mtk_dp->enabled = true;
 		}
 	}
 
@@ -2298,7 +2309,6 @@ static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 	u32 irq_status;
 
 	irq_status = mtk_dp_read(mtk_dp, MTK_DP_TOP_IRQ_STATUS);
-
 	if (!irq_status)
 		return IRQ_HANDLED;
 
@@ -2605,7 +2615,6 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 	mtk_dp->state = MTK_DP_STATE_IDLE;
 	mtk_dp->train_state = MTK_DP_TRAIN_STATE_STARTUP;
 
-	mtk_dp->enabled = false;
 	msleep(100);
 }
 
@@ -2664,21 +2673,9 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	}
 
 	mtk_dp_parse_drm_mode_timings(mtk_dp, &crtc_state->adjusted_mode);
-	if (!mtk_dp_parse_capabilities(mtk_dp)) {
-		drm_err(mtk_dp->drm_dev,
-			"Can't enable bridge as nothing is plugged in\n");
-		return;
-	}
 
 	//training
 	for (i = 0; i < 50; i++) {
-		ret = mtk_dp_train_handler(mtk_dp);
-		if (ret) {
-			drm_err(mtk_dp->drm_dev, "Train handler failed %d\n",
-				ret);
-			return;
-		}
-
 		ret = mtk_dp_state_handler(mtk_dp);
 		if (ret) {
 			drm_err(mtk_dp->drm_dev, "State handler failed %d\n",
@@ -2698,7 +2695,6 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			sizeof(mtk_dp->info.audio_cur_cfg));
 	}
 
-	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
 
 	dev_dbg(mtk_dp->dev, "DPTX calc pixel clock = %d MHz\n",

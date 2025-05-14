@@ -905,6 +905,8 @@ static void mtk_dp_fec_ready_v2(struct mtk_dp *mtk_dp)
 {
 	u8 *fec_cap = &mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap;
 
+	return;
+
 	if (drm_dp_dpcd_readb(&mtk_dp->aux, DP_FEC_CAPABILITY, fec_cap) < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
 		return;
@@ -2003,7 +2005,7 @@ void mtk_dp_audio_mute_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 {
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	dev_err(mtk_dp->dev, "[DPTX] [%d] enable:%d\n", encoder_id, enable);
+	dev_err(mtk_dp->dev, "[DPTX] audio [%d] enable:%d\n", encoder_id, enable);
 
 	mtk_dp->info[encoder_id].audio_mute = enable;
 
@@ -3157,6 +3159,8 @@ static bool mtk_dp_ssc_check_v2(struct mtk_dp *mtk_dp, bool *p_enable)
 {
 	u8 status = 0;
 	int ret = 0;
+
+	return true;
 
 	*p_enable = mtk_dp->training_info.sink_ssc_en;
 	/* write DPCD_00107 = BIT4 when SSC enable */
@@ -6338,8 +6342,8 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.efuse_fmt = mt8196_dp_efuse_fmt,
 	.audio_supported = true,
 	.audio_m_div2_bit = 0,
-	.dsc_support = true,
-	.mst_support = true,
+	.dsc_support = false,
+	.mst_support = false,
 	.max_hdisplay = 3840,
 	.max_vdisplay = 2160,
 	.min_hdisplay = 800,

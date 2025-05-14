@@ -1370,6 +1370,11 @@ spi_ap_fp: &spi5 {
 	usb2-lpm-disable;
 
 	status = "okay";
+
+	bt_reset: bt-reset{
+		compatible = "mediatek,usb-bluetooth";
+		reset-gpios = <&pio 248 GPIO_ACTIVE_HIGH>;
+	};
 };
 
 &xhci1 {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30210352_4ecb563b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-14T07:17:05Z",
+      "side": 1,
+      "message": "If you remove the `reg` property, you also need to remove the address from the node name. Otherwise the device tree compiler will give warnings.\n\n```suggestion\n\t\tqos: qos {\n```",
+      "revId": "5284c9266edfd7dfc4a851eb64364721ea72c147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

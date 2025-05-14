@@ -647,6 +647,12 @@
 		method = "smc";
 	};
 
+	qos: qos {
+		compatible = "mediatek,mt8196-qos";
+		mediatek,enable;
+		scmi-tinysys-supply = <&scmi_tinysys>;
+	};
+
 	ged: ged {
 		compatible = "mediatek,ged";
 		gpufreq-supply = <&gpufreq>;
@@ -1234,12 +1240,6 @@
 		slbc: slbc@117800 {
 			compatible = "mediatek,mt8196-slbc";
 			reg = <0 0x00117800 0 0x400>;
-		};
-
-		qos: qos@11bb00 {
-			compatible = "mediatek,mt8196-qos";
-			mediatek,enable;
-			scmi-tinysys-supply = <&scmi_tinysys>;
 		};
 
 		csram_sys: csram-sysram@11bc00 {

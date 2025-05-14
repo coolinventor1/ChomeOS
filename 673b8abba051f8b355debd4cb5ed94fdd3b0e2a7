@@ -16,6 +16,23 @@
       "message": "This should be the last property",
       "revId": "673b8abba051f8b355debd4cb5ed94fdd3b0e2a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7db259_f356ad66",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 40
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-05-14T00:01:20Z",
+      "side": 1,
+      "message": "Should I move dp_intf0 to here?",
+      "revId": "673b8abba051f8b355debd4cb5ed94fdd3b0e2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

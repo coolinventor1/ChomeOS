@@ -123,6 +123,24 @@
       "parentUuid": "3cc79b94_27277c22",
       "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2575413a_810e3598",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-14T07:03:37Z",
+      "side": 1,
+      "message": "The changes are in the following patch. Please review. Thank you.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6320819",
+      "parentUuid": "a93185ad_74ed9571",
+      "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

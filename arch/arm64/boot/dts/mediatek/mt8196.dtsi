@@ -1132,6 +1132,19 @@
 		};
 	};
 
+	mmdvfs_user: mmdvfs-user {
+		compatible = "mediatek,mtk-mmdvfs-user";
+		clocks = <&mmdvfs_mux MMDVFS_USER_VCORE>, <&mmdvfs_mux MMDVFS_USER_VMM>,
+				<&mmdvfs_mux MMDVFS_USER_VDISP>, <&mmdvfs_mux MMDVFS_USER_VDEC>,
+				<&mmdvfs_mux DUMMY_USER_DIS>, <&mmdvfs_mux DUMMY_USER_MDP>,
+				<&mmdvfs_mux DUMMY_USER_MML>, <&mmdvfs_mux DUMMY_USER_SMI>,
+				<&mmdvfs_mux DUMMY_USER_VEN>, <&mmdvfs_mux DUMMY_USER_VDE>,
+				<&mmdvfs_mux DUMMY_USER_IMG>, <&mmdvfs_mux DUMMY_USER_CAM>;
+		clock-names = "user-vcore", "user-vmm", "user-vdisp", "user-vdec",
+			"dummy-dis", "dummy-mdp", "dummy-mml", "dummy-smi",
+			"dummy-ven", "dummy-vde", "dummy-img", "dummy-cam";
+	};
+
 	mmdvfs_mux: mmdvfs-mux {
 		compatible = "mediatek,mtk-mmdvfs-mux";
 		clocks = <&cksys_gp2_clk CLK_CK2_DISP_SEL>,
@@ -1169,29 +1182,15 @@
 			"dummy-mdp", "dummy-mml", "dummy-smi",
 			"dummy-ven", "dummy-vde", "dummy-img",
 			"dummy-cam", "user-img-smi", "user-vcp-smi";
-		mediatek,free-run;
 		mediatek,dpsw-thres = <1>;
+		mediatek,free-run;
 		mediatek,mmdebug = <&mmdebug>;
-		mediatek,restore-step;
-		mediatek,vcore-check-rg = <0x1c0132b0>;
-		mediatek,vcore-check-offset = <6>;
-		mediatek,vcp = <&vcp>;
+		mediatek,mmdvfs-user = <&mmdvfs_user>;
 		mediatek,mmup-sram;
-	};
-
-	mmdvfs-user {
-		compatible = "mediatek,mtk-mmdvfs-user";
-		clocks = <&mmdvfs_mux MMDVFS_USER_VCORE>, <&mmdvfs_mux MMDVFS_USER_VMM>,
-				<&mmdvfs_mux MMDVFS_USER_VDISP>, <&mmdvfs_mux MMDVFS_USER_VDEC>,
-				<&mmdvfs_mux DUMMY_USER_DIS>, <&mmdvfs_mux DUMMY_USER_MDP>,
-				<&mmdvfs_mux DUMMY_USER_MML>, <&mmdvfs_mux DUMMY_USER_SMI>,
-				<&mmdvfs_mux DUMMY_USER_VEN>, <&mmdvfs_mux DUMMY_USER_VDE>,
-				<&mmdvfs_mux DUMMY_USER_IMG>, <&mmdvfs_mux DUMMY_USER_CAM>;
-		clock-names = "user-vcore", "user-vmm", "user-vdisp", "user-vdec",
-			"dummy-dis", "dummy-mdp", "dummy-mml", "dummy-smi",
-			"dummy-ven", "dummy-vde", "dummy-img", "dummy-cam";
-
-		mediatek,mmdvfs-mux = <&mmdvfs_mux>;
+		mediatek,restore-step;
+		mediatek,vcore-check-offset = <6>;
+		mediatek,vcore-check-rg = <0x1c0132b0>;
+		mediatek,vcp = <&vcp>;
 	};
 
 	mmdvfs_debug: mmdvfs-debug {

@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce01405_55ecdb07",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 94
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T17:55:16Z",
+      "side": 1,
+      "message": "Align the indentaion",
+      "fixSuggestions": [
+        {
+          "fixId": "c68f8601_39cbf19c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "#define DSI_BUF_MASK\t\t\tGENMASK(14, 0)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a49c14301fa5d1316cf65ef208d2ecc94e5ec732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4388abf3_3097a32f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 94
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T17:55:16Z",
+      "side": 1,
+      "message": "Reuse `mtk_get_dsi_buffer_bpp`",
+      "revId": "a49c14301fa5d1316cf65ef208d2ecc94e5ec732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4ba7bb_c2ef8b9b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 94
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T17:55:16Z",
+      "side": 1,
+      "message": "You can reuse `data_rate_per_buf` here",
+      "fixSuggestions": [
+        {
+          "fixId": "a110f583_10fffb3e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+              "range": {
+                "startLine": 787,
+                "startChar": 0,
+                "endLine": 789,
+                "endChar": 0
+              },
+              "replacement": "\tsodi_hi \u003d tmp - (12 * (fill_rate - data_rate_per_buf) / 10);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a49c14301fa5d1316cf65ef208d2ecc94e5ec732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

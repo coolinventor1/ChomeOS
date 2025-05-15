@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec621d7d_c14e8b58",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.h",
+        "patchSetId": 84
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T18:30:27Z",
+      "side": 1,
+      "message": "Please update the function definition and the callers in the same commit. Otherwise, you\u0027ll break the build between those commits.",
+      "revId": "268bfd752c0dea97a93c8b1e3274c8d14d682767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2bf7c4_00899dd5",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T18:30:27Z",
+      "side": 1,
+      "message": "Are these debug-only codes instead of error?",
+      "revId": "268bfd752c0dea97a93c8b1e3274c8d14d682767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

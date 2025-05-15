@@ -16,6 +16,23 @@
       "message": "Hi, \n\nThis CL is to fix b/395723577 in kernel UFS driver, please review, thanks.",
       "revId": "6091e5041382fcc8bbf61f85bd80a79ac82cc1c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910a1b28_3bf4c352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-05-15T04:23:06Z",
+      "side": 1,
+      "message": "Only verify on single board, need further check",
+      "revId": "6091e5041382fcc8bbf61f85bd80a79ac82cc1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

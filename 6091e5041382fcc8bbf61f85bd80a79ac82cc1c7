@@ -33,6 +33,23 @@
       "message": "Only verify on single board, need further check",
       "revId": "6091e5041382fcc8bbf61f85bd80a79ac82cc1c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768aad8e_dcfa833b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-05-15T15:26:18Z",
+      "side": 1,
+      "message": "Since I\u0027m already here, I\u0027m giving my +1 because this patch does what it says in the commit message. I\u0027m not familiar with UFS/MTCMOS/LPM though.",
+      "revId": "6091e5041382fcc8bbf61f85bd80a79ac82cc1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

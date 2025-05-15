@@ -110,6 +110,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku2.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku3.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-evb-test-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-evb-test-sku2.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-evb-test-sku3.dtb

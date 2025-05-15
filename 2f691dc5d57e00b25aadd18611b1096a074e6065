@@ -342,6 +342,24 @@
       "parentUuid": "fbcdeb3e_e0a35b88",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ab91a1_9602aa73",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-15T03:33:36Z",
+      "side": 1,
+      "message": "I understand your point now, and you\u0027re right that the current placement isn\u0027t ideal. We\u0027ll make adjustments in the next version. Thank you for your suggestion.",
+      "parentUuid": "dece3d20_3bd9dd7c",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

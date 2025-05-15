@@ -237,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0dec1a8_03825466",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-15T11:18:31Z",
+      "side": 1,
+      "message": "The latest version looks better.\n\nI think `!mmdebug-\u003emmdebug_ena` is not needed here since `!mmdebug` should imply `mmdebug-\u003emmdebug_ena` is true",
+      "parentUuid": "dbfa31f9_df877160",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5951c48_efd43642",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 13

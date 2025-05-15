@@ -809,6 +809,30 @@
       },
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f4e39d_8e92466a",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T21:43:18Z",
+      "side": 1,
+      "message": "Any updates?",
+      "parentUuid": "d70f7dfa_cb9988b2",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

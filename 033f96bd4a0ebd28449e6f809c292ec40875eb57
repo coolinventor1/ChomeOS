@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51369cc7_d5701a77",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T22:20:44Z",
+      "side": 1,
+      "message": "nit: The variable name `clks` looks a bit inconsistent with the type though. Perhaps rename to `users`(?)",
+      "fixSuggestions": [
+        {
+          "fixId": "ce915103_36a5cdcb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/clk/mediatek/clk-mux.c",
+              "range": {
+                "startLine": 690,
+                "startChar": 0,
+                "endLine": 691,
+                "endChar": 0
+              },
+              "replacement": "int mtk_clk_mux_register_user_clks(const struct mtk_mux_user *users, int num,\n"
+            },
+            {
+              "path": "drivers/clk/mediatek/clk-mux.c",
+              "range": {
+                "startLine": 699,
+                "startChar": 0,
+                "endLine": 700,
+                "endChar": 0
+              },
+              "replacement": "\t\tconst struct mtk_mux_user *user \u003d \u0026users[i];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "033f96bd4a0ebd28449e6f809c292ec40875eb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecf7a7b7_a3af8169",
+        "filename": "drivers/clk/mediatek/clk-mtk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T22:20:44Z",
+      "side": 1,
+      "message": "I think what Fei means is that it\u0027s strange to create ops here for the users. Normally each user should create and register the ops by its own.",
+      "parentUuid": "027c55d0_1d8a53ea",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e412c421_41893340",
         "filename": "drivers/clk/mediatek/clk-mux.c",
         "patchSetId": 14
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This is a pointer and only used in clk-mux.c, no need to defined in mtk_mux.h along with other ops.",
       "parentUuid": "e412c421_41893340",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363e03f2_a80736e1",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T22:20:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "585cb866_0d40936c",
       "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

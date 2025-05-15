@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1931825_b1ff5b5a",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-15T03:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108218a8_2be62c9e",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b625092d_410f055c",

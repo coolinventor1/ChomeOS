@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5c81ef_32a7d522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2025-05-15T08:17:39Z",
+      "side": 1,
+      "message": "Hi Pin-yen,\nPlease help squash CL:6550879 into CL: CL:6390016, thanks",
+      "revId": "f271410c23730e65215f512ca0091c71564a6827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

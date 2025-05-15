@@ -360,6 +360,24 @@
       "parentUuid": "dece3d20_3bd9dd7c",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464f0be7_92f0d575",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-15T11:30:46Z",
+      "side": 1,
+      "message": "I realize I typo in the previous comment. \"I think setting rate is irrelevant to mmdvfs-mux.\" should be \"I think setting rate is irrelevant to mmdvfs-user.\"\n\nAlso, after second thought, I don\u0027t have strong opinion on adding another property or using platform data. The reason is that device tree should describe hardware and software configuration should be described in platform data and I am not sure which category this case belongs to.",
+      "parentUuid": "c8ab91a1_9602aa73",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

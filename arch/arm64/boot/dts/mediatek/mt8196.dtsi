@@ -934,22 +934,6 @@
 		memory-region = <&mali_protected>;
 	};
 
-	gpu_qos: gpu-qos {
-		compatible = "mediatek,gpu-qos";
-		/*
-		 * Although gpu_fdvfs and gpu_qos appear to use the same register base,
-		 * the actual offsets they use are different. This is because gpu_fdvfs
-		 * corresponds to the processor GPUEB, while gpu_qos corresponds to the
-		 * processor SSPM. Therefore, different device tree nodes correspond to
-		 * different functions and hardware, and there won't be any unexpected
-		 * race conditions.
-		 */
-		reg = <0 0x13f800 0 0x20>;
-		qos-mode = <1>;
-		qos-sysram-support;
-		qos-value = <0>;
-	};
-
 	gpufreq_wrapper: gpufreq-wrapper {
 		compatible = "mediatek,gpufreq-wrapper";
 		gpufreq-version = <2>;
@@ -1250,6 +1234,22 @@
 			compatible = "mediatek,gpu_fdvfs";
 			reg = <0 0x13f800 0 0x800>;
 			gpu-freq-notify-support;
+		};
+
+		gpu_qos: gpu-qos@13f800 {
+			compatible = "mediatek,gpu-qos";
+			/*
+			 * Although gpu_fdvfs and gpu_qos appear to use the same register base,
+			 * the actual offsets they use are different. This is because gpu_fdvfs
+			 * corresponds to the processor GPUEB, while gpu_qos corresponds to the
+			 * processor SSPM. Therefore, different device tree nodes correspond to
+			 * different functions and hardware, and there won't be any unexpected
+			 * race conditions.
+			 */
+			reg = <0 0x13f800 0 0x20>;
+			qos-mode = <1>;
+			qos-sysram-support;
+			qos-value = <0>;
 		};
 
 		cpu_mcucfg: mcusys-ao-cfg@c000000 {

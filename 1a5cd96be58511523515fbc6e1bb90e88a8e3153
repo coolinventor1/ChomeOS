@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507c49b0_6b4a1b78",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T21:19:22Z",
+      "side": 1,
+      "message": "The error message looks strange. Perhaps change to `failed to read`?",
+      "fixSuggestions": [
+        {
+          "fixId": "321d14d1_61691f8a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/remoteproc/mtk_vcp_rproc.c",
+              "range": {
+                "startLine": 1301,
+                "startChar": 0,
+                "endLine": 1302,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(\u0026pdev-\u003edev, \"failed to read twohart property\\n\");\n"
+            },
+            {
+              "path": "drivers/remoteproc/mtk_vcp_rproc.c",
+              "range": {
+                "startLine": 1307,
+                "startChar": 0,
+                "endLine": 1308,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(\u0026pdev-\u003edev, \"failed to read sram-offset property\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1a5cd96be58511523515fbc6e1bb90e88a8e3153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

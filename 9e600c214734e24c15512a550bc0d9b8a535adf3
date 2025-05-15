@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2697f65_d649c538",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T18:08:29Z",
+      "side": 1,
+      "message": "Better to use `div64_u64` for division with non-constant divisor.",
+      "revId": "9e600c214734e24c15512a550bc0d9b8a535adf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

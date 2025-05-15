@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bf9c25_f923833b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 80
+      },
+      "lineNbr": 4762,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T18:20:19Z",
+      "side": 1,
+      "message": "Move below `compatible`",
+      "fixSuggestions": [
+        {
+          "fixId": "779ca257_38a4b15c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 4760,
+                "startChar": 0,
+                "endLine": 4760,
+                "endChar": 0
+              },
+              "replacement": "\t\t\treg \u003d \u003c0 0x3e8f0000 0 0x1000\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 4762,
+                "startChar": 0,
+                "endLine": 4763,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "105ab50280299057e97d420a8983ee8e15f10d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

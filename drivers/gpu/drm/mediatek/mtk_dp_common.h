@@ -448,9 +448,9 @@ struct mtk_dp {
 	/* For audio */
 	bool audio_enable;
 	hdmi_codec_plugged_cb plugged_cb;
-	struct platform_device *audio_pdev;
+	struct platform_device *audio_pdev[DP_ENCODER_NUM];
 
-	struct device *codec_dev;
+	struct device *codec_dev[DP_ENCODER_NUM];
 	struct device *vdisp_ao_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;

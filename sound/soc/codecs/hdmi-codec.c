@@ -1079,6 +1079,7 @@ static int hdmi_codec_probe(struct platform_device *pdev)
 		dev_err(dev, "%s: No platform data\n", __func__);
 		return -EINVAL;
 	}
+	printk("%s cyril component->dev: %p\n", __func__, dev);
 
 	dai_count = hcd->i2s + hcd->spdif;
 	if (dai_count < 1 || !hcd->ops ||

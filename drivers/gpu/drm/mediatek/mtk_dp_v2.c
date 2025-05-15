@@ -2436,6 +2436,12 @@ void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp)
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SST, video enable:%d, detect monitor:%d\n",
 				    mtk_dp->mtk_con[DP_FIRST_CON]->video_enable,
 				    mtk_dp->info[DP_SST_ENCODER_PORT].audio_cur_cfg.detect_monitor);
+			if (mtk_dp->plugged_cb && mtk_dp->codec_dev[DP_ENCODER_ID_0]) {
+				printk("cyril codec: %p, [DPTX] audio supported:%d, audio enable:%d, plugged:%d\n",
+					mtk_dp->codec_dev[DP_ENCODER_ID_0], mtk_dp->data->audio_supported,
+					mtk_dp->audio_enable, plugged);
+				mtk_dp->plugged_cb(mtk_dp->codec_dev[DP_ENCODER_ID_0], plugged);
+			}
 		}
 	} else {
 		for (con_id = 0; con_id < ARRAY_SIZE(mtk_dp->mtk_con); con_id++) {
@@ -2448,17 +2454,15 @@ void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp)
 					    encoder_id, con_id, mtk_dp->mtk_con[con_id]->video_enable,
 					    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
 
-				if (plugged)
-					break;
+				if (mtk_dp->plugged_cb && mtk_dp->codec_dev[encoder_id]) {
+					drm_dbg_kms(mtk_dp->drm_dev,
+						"[DPTX] audio supported:%d, audio enable:%d, plugged:%d\n",
+						mtk_dp->data->audio_supported, mtk_dp->audio_enable, plugged);
+					printk("cyril encoder_id: %d plugged: %d\n", encoder_id, plugged);
+					mtk_dp->plugged_cb(mtk_dp->codec_dev[encoder_id], plugged);
+				}
 			}
 		}
-	}
-
-	if (mtk_dp->plugged_cb && mtk_dp->codec_dev) {
-		drm_dbg_kms(mtk_dp->drm_dev,
-			    "[DPTX] audio supported:%d, audio enable:%d, plugged:%d\n",
-			    mtk_dp->data->audio_supported, mtk_dp->audio_enable, plugged);
-		mtk_dp->plugged_cb(mtk_dp->codec_dev, plugged);
 	}
 	mutex_unlock(&mtk_dp->update_plugged_status_lock);
 }
@@ -5327,46 +5331,50 @@ static int mtk_dp_audio_hw_params_v2(struct device *dev, void *data,
 				  struct hdmi_codec_daifmt *daifmt,
 				  struct hdmi_codec_params *params)
 {
-	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	struct mtk_dp *mtk_dp = data;
 	enum dp_encoder_id encoder_id;
+	encoder_id = dev == mtk_dp->dev ? 0 : 1;
 
-	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
-		mtk_dp->info[encoder_id].audio_cur_cfg.channels = params->cea.channels;
-		mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits = params->sample_width;
-		mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate = params->sample_rate;
+	printk("%s:%d, cyril encoder_id: %d, dev = %p, data addr = %p\n",
+		__func__, __LINE__, encoder_id, dev, data);
 
-		mtk_dp_audio_config_v2(mtk_dp, encoder_id);
-	}
+	mtk_dp->info[encoder_id].audio_cur_cfg.channels = params->cea.channels;
+	mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits = params->sample_width;
+	mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate = params->sample_rate;
+
+	mtk_dp_audio_config_v2(mtk_dp, encoder_id);
 
 	return 0;
 }
 
 static int mtk_dp_audio_startup_v2(struct device *dev, void *data)
 {
-	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	struct mtk_dp *mtk_dp = data;
 	enum dp_encoder_id encoder_id;
+	encoder_id = dev == mtk_dp->dev ? 0 : 1;
 
-	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
-		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, false);
+	mtk_dp_audio_mute_v2(mtk_dp, encoder_id, false);
 
 	return 0;
 }
 
 static void mtk_dp_audio_shutdown_v2(struct device *dev, void *data)
 {
-	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	struct mtk_dp *mtk_dp = data;
 	enum dp_encoder_id encoder_id;
+	encoder_id = dev == mtk_dp->dev ? 0 : 1;
 
-	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
-		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
+	mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
 }
 
 static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 				size_t len)
 {
-	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	// this func need to be reviewed by dptx
+	struct mtk_dp *mtk_dp = data;
 	int con_id = -ENODEV;
 	u8 i, encoder_id;
+	enum dp_encoder_id target_encoder_id = dev == mtk_dp->dev ? 0 : 1;
 
 	if (!mtk_dp->mst_enable) {
 		con_id = DP_FIRST_CON;
@@ -5380,13 +5388,16 @@ static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 					    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor);
 
 				if (mtk_dp->mtk_con[i]->video_enable &&
-				    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor) {
+				    mtk_dp->info[encoder_id].audio_cur_cfg.detect_monitor &&
+				    encoder_id == target_encoder_id) {
 					con_id = i;
 					break;
 				}
 			}
 		}
 	}
+
+	printk("%s cyril target_encoder_id: %d, con_id: %d\n", __func__, target_encoder_id, con_id);
 
 	if (con_id < 0 || !mtk_dp->mtk_con[con_id]) {
 		dev_info(mtk_dp->dev, "audio eld not found!\n");
@@ -5403,10 +5414,12 @@ static int mtk_dp_audio_hook_plugged_cb_v2(struct device *dev, void *data,
 					   struct device *codec_dev)
 {
 	struct mtk_dp *mtk_dp = data;
+	enum dp_encoder_id encoder_id;
+	encoder_id = dev == mtk_dp->dev ? 0 : 1;
 
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
 	mtk_dp->plugged_cb = fn;
-	mtk_dp->codec_dev = codec_dev;
+	mtk_dp->codec_dev[encoder_id] = codec_dev;
 	mutex_unlock(&mtk_dp->update_plugged_status_lock);
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
@@ -5432,13 +5445,21 @@ static int mtk_dp_register_audio_driver_v2(struct device *dev)
 		.i2s = 1,
 		.data = mtk_dp,
 	};
+	printk("%s cyril dp_dev: %p, mtk_dp: %p\n", __func__, dev, mtk_dp);
 
-	mtk_dp->audio_pdev = platform_device_register_data(dev,
-							   HDMI_CODEC_DRV_NAME,
-							   PLATFORM_DEVID_AUTO,
-							   &codec_data,
-							   sizeof(codec_data));
-	return PTR_ERR_OR_ZERO(mtk_dp->audio_pdev);
+	mtk_dp->audio_pdev[0] = platform_device_register_data(dev,
+							      HDMI_CODEC_DRV_NAME,
+							      PLATFORM_DEVID_AUTO,
+							      &codec_data,
+							      sizeof(codec_data));
+	mtk_dp->audio_pdev[1] = platform_device_register_data(NULL,
+							      HDMI_CODEC_DRV_NAME,
+							      PLATFORM_DEVID_AUTO,
+							      &codec_data,
+							      sizeof(codec_data));
+
+	return (PTR_ERR_OR_ZERO(mtk_dp->audio_pdev[0]) | PTR_ERR_OR_ZERO(mtk_dp->audio_pdev[1])) == 0 ?
+		0 : -ENODEV;
 }
 
 static bool mtk_dp_link_ok_v2(struct mtk_dp *mtk_dp,
@@ -6277,8 +6298,10 @@ static int mtk_drm_dp_remove_v2(struct platform_device *pdev)
 	clk_disable_unprepare(mtk_dp->pclk);
 	mtk_dp_disable_mac_power_v2(mtk_dp);
 
-	if (mtk_dp->audio_pdev)
-		platform_device_unregister(mtk_dp->audio_pdev);
+	for (i = 0; i < DP_ENCODER_NUM; i++) {
+		if (mtk_dp->audio_pdev[i])
+			platform_device_unregister(mtk_dp->audio_pdev[i]);
+	}
 
 	pm_runtime_put_sync(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);

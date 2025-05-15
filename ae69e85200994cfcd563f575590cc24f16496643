@@ -1,0 +1,352 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5034436_ec41640b",
+        "filename": "drivers/misc/mediatek/mmqos/Makefile",
+        "patchSetId": 32
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "nit: 2025",
+      "fixSuggestions": [
+        {
+          "fixId": "23eb541c_15fd99a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mmqos/Makefile",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "# Copyright (C) 2025 MediaTek Inc.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a79fa99_1df47efb",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "Replace all `pr_` logging with `dev_` variants, and set proper log level.",
+      "fixSuggestions": [
+        {
+          "fixId": "255cfedd_98f9684e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"mm_add: Invalid req pointer\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"mm_add(0x%08x) req is init\\n\", req-\u003emaster_id);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\tdev_info(dev, \"[mmqos]add_request dst\u003d%#x, master_id:%#x\\n\", dst_id, smi_master_id);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 64,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"get icc path fail: src\u003d%#x dst\u003d%#x\\n\", smi_master_id, dst_id);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"mm_set(0x%08x) invalid req\\n\", req-\u003emaster_id);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 87,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"mm_set(0x%08x) invalid bw\u003d%d hrt\u003d%d bw_bound\u003d%d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_info(dev, \"mm_set no change\\n\");\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"%s: owner_list is invalid\\n\", __func__);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 143,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_info(dev, \"%s: set data_bw\u003d%llu peak_bw\u003d%d\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 163,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_info(dev, \"mm_del(0x%08x)\\n\", req-\u003emaster_id);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 236,
+                "startChar": 0,
+                "endLine": 237,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"invalid input: %s, result(%d)\\n\", val, result);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 241,
+                "startChar": 0,
+                "endLine": 242,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"invalid req_id: %u\\n\", req_id);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 245,
+                "startChar": 0,
+                "endLine": 246,
+                "endChar": 0
+              },
+              "replacement": "\tdev_info(dev, \"ut with (case_id,req_id,master,value,dst_id)\u003d(%d,%u,0x%x,%d, 0x%x)\\n\",\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 285,
+                "endChar": 0
+              },
+              "replacement": "\t\tdev_err(dev, \"invalid case_id: %d\\n\", qos_ut_case);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce85a9e_7fae13fb",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "The name `updated` looks confusing... Perhaps change to `need_update`?",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e02fb2_52b0b48b",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to be guarded by lock?",
+      "fixSuggestions": [
+        {
+          "fixId": "976cd527_9ee8f570",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 173,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "\tmutex_lock(\u0026bw_mutex);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "\tmutex_unlock(\u0026bw_mutex);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8114005_faf50ed4",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "Check the existence of `mmqos_wrapper`",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c5465a_e4780e8f",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "`static`",
+      "fixSuggestions": [
+        {
+          "fixId": "5c1c36c5_079a1781",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+              "range": {
+                "startLine": 228,
+                "startChar": 0,
+                "endLine": 229,
+                "endChar": 0
+              },
+              "replacement": "static int mmqos_ut_set(const char *val, const struct kernel_param *kp)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3584410c_09a4fbd4",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "`dst_id` uninitialized if `result \u003d\u003d 4`(?)",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64fe8fe_9b664206",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:30:39Z",
+      "side": 1,
+      "message": "Missing doc of this member",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

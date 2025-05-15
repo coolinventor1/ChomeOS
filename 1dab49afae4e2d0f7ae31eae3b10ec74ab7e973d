@@ -87,6 +87,24 @@
       "parentUuid": "561b70b5_00154b20",
       "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f927e9_9a659057",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-15T02:56:10Z",
+      "side": 1,
+      "message": "Based on experiments, it seems that `kbase_devfreq_set_core_mask` only takes effect when the GPU is powered on. Is that correct? Thank you.",
+      "parentUuid": "3d53fa91_895e6197",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

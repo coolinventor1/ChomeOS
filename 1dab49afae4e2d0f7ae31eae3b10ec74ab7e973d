@@ -141,6 +141,24 @@
       "parentUuid": "80f927e9_9a659057",
       "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e908af8_290c92da",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1487788
+      },
+      "writtenOn": "2025-05-15T09:50:06Z",
+      "side": 1,
+      "message": "While calling the `kbase_devfreq_set_core_mask` during power off state does not have immediate effect, it sets an internal mask variable that should be picked up on the next power resume.",
+      "parentUuid": "c4a93755_05b8fca9",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

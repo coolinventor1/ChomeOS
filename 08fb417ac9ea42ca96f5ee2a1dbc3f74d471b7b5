@@ -1,0 +1,304 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5db7ad0_a0b0d518",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "It seems better to use `vdec_freq_cnt` as the condition?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e3ed29_6a7e2337",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Should this check be go before the previous codes?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f917c543_99060450",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Drop `\u003d 0`",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2184462d_7dd9d0c1",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "It\u0027s better to release all memory like `vdec_tput` and do cleanup (`mtk_icc_put`) when error occurs below.",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9671e8_16086c0a",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Check the return value",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e713d2a3_559fdf2e",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Does `vdec_qos_req` need to be `mtk_icc_put`?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ba8f8c_aa9bc224",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Check for error (i.e. `\u003c 0`)",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04eb130c_65aa186a",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "too small?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d5c02c_a1b5e1a7",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Do you need to update `vdec_freq_cnt` if error occurs here?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6588907_2e608661",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Check the return error code",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918bad18_27271a84",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Remove necessary `\u003d 0`",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabadd24_91b328b4",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Check if `opp` is error",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d40d4d_636e2b00",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Use `div_u64` to perform 64-bit division.",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce88053_96623b72",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "why not directly use `i` instead of `icc_count`?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4d7f8f_3c2a908f",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Drop unnecessary `\u003d 0` (and `i` below)",
+      "fixSuggestions": [
+        {
+          "fixId": "08321f6e_45f5bbfa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+              "range": {
+                "startLine": 251,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned int read_val, set_ctrl, done_offset, min_freq;\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 255,
+                "endChar": 0
+              },
+              "replacement": "\tint i, freq, ret;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d70ddc2_5748b6da",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T23:14:48Z",
+      "side": 1,
+      "message": "Will this overflow and need to cast to `u64` under 32-bit arch?",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b92ba6_93f6927e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T21:28:15Z",
+      "side": 1,
+      "message": "nit: Add an empty line before each child node.",
+      "fixSuggestions": [
+        {
+          "fixId": "ab33f736_2472f2e9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 936,
+                "startChar": 0,
+                "endLine": 936,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 940,
+                "startChar": 0,
+                "endLine": 940,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 944,
+                "startChar": 0,
+                "endLine": 944,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 948,
+                "startChar": 0,
+                "endLine": 948,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 952,
+                "startChar": 0,
+                "endLine": 952,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 960,
+                "startChar": 0,
+                "endLine": 960,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 964,
+                "startChar": 0,
+                "endLine": 964,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 968,
+                "startChar": 0,
+                "endLine": 968,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 972,
+                "startChar": 0,
+                "endLine": 972,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 976,
+                "startChar": 0,
+                "endLine": 976,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 980,
+                "startChar": 0,
+                "endLine": 980,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 984,
+                "startChar": 0,
+                "endLine": 984,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 992,
+                "startChar": 0,
+                "endLine": 992,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 996,
+                "startChar": 0,
+                "endLine": 996,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1000,
+                "startChar": 0,
+                "endLine": 1000,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1004,
+                "startChar": 0,
+                "endLine": 1004,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1008,
+                "startChar": 0,
+                "endLine": 1008,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1012,
+                "startChar": 0,
+                "endLine": 1012,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1016,
+                "startChar": 0,
+                "endLine": 1016,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1024,
+                "startChar": 0,
+                "endLine": 1024,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1028,
+                "startChar": 0,
+                "endLine": 1028,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1032,
+                "startChar": 0,
+                "endLine": 1032,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1036,
+                "startChar": 0,
+                "endLine": 1036,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1040,
+                "startChar": 0,
+                "endLine": 1040,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1044,
+                "startChar": 0,
+                "endLine": 1044,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1052,
+                "startChar": 0,
+                "endLine": 1052,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1056,
+                "startChar": 0,
+                "endLine": 1056,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1060,
+                "startChar": 0,
+                "endLine": 1060,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1064,
+                "startChar": 0,
+                "endLine": 1064,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1068,
+                "startChar": 0,
+                "endLine": 1068,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1072,
+                "startChar": 0,
+                "endLine": 1072,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1080,
+                "startChar": 0,
+                "endLine": 1080,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1084,
+                "startChar": 0,
+                "endLine": 1084,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1088,
+                "startChar": 0,
+                "endLine": 1088,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1092,
+                "startChar": 0,
+                "endLine": 1092,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1096,
+                "startChar": 0,
+                "endLine": 1096,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 1100,
+                "startChar": 0,
+                "endLine": 1100,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "revId": "feed2b3a04c4de20f1a0a9fcec13917d86840c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

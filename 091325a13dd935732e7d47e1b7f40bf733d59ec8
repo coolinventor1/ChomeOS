@@ -1,0 +1,231 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2607f6f_fb267697",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Drop unneeded initialization (`mmdvfs_enable_flag`, `opp`, `volt`, and `ret`).",
+      "fixSuggestions": [
+        {
+          "fixId": "108d9166_2d8cbb8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+              "range": {
+                "startLine": 1630,
+                "startChar": 0,
+                "endLine": 1631,
+                "endChar": 0
+              },
+              "replacement": "\tbool mmdfvs_enable_flag;\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+              "range": {
+                "startLine": 1632,
+                "startChar": 0,
+                "endLine": 1635,
+                "endChar": 0
+              },
+              "replacement": "\tstruct dev_pm_opp *opp;\n\tint volt;\n\tint ret;\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+              "range": {
+                "startLine": 1664,
+                "startChar": 0,
+                "endLine": 1668,
+                "endChar": 0
+              },
+              "replacement": "\tbool mmdfvs_enable_flag;\n\tstruct dev_pm_opp *opp;\n\tint volt;\n\tint ret;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91865080_a9e7a997",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Check if `opp` is valid",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490f33ac_08bad45b",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Doesn\u0027t the `jpeg-\u003efreq_cnt` need to be checked just like `mtk_jpegenc_dvfs_begin`?",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f1ca5b_fa8f64e5",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "The doc doesn\u0027t match the structure. Did you forget to modify the content after copy-and-paste?",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c89aa2_2af50c4f",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Drop `\u003d 0`",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e953f558_9e3d33d4",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Check if `freq_cnt` is error or above `MTK_JPEG_MAX_FREQ`.",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ebac48_f321bb9a",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Drop initializations.",
+      "fixSuggestions": [
+        {
+          "fixId": "da8ea504_972df3ff",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+              "range": {
+                "startLine": 519,
+                "startChar": 0,
+                "endLine": 523,
+                "endChar": 0
+              },
+              "replacement": "\tbool mmdfvs_enable_flag;\n\tstruct dev_pm_opp *opp;\n\tint volt;\n\tint ret;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29a18b6_5e2610f6",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "`\u003d {0}` not needed.",
+      "fixSuggestions": [
+        {
+          "fixId": "5d6d76bc_c2ac2332",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+              "range": {
+                "startLine": 844,
+                "startChar": 0,
+                "endLine": 845,
+                "endChar": 0
+              },
+              "replacement": "\tchar name[30];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770a3f6f_65c95dae",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-15T20:01:30Z",
+      "side": 1,
+      "message": "Same as in `mtk_jpeg_dec_hw`. Remember to apply similar fixes to `mtk_jpeg_enc_hw`.",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "804940d2_5e0d0ac6",
+        "filename": "drivers/gpu/mediatek/arm/mali/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-16T04:10:18Z",
+      "side": 1,
+      "message": "If the `shader_present` here is unused now, could we just remove them, especially not to panic the system on error?",
+      "revId": "cf7c74ef8bcdc5d4fadc7e4a2f8ad4d9b191722c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -21,7 +21,7 @@
 	#size-cells = <2>;
 
 	aliases {
-		dp-intf0 = &dp_intf0;
+		disp-dvo1 = &dp_intf0;
 		disp-dvo0 = &disp_dvo0;
 		dsc0 = &disp_dsc_wrap0;
 		i2c0 = &i2c0;

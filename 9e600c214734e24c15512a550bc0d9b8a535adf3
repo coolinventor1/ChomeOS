@@ -16,6 +16,24 @@
       "message": "Better to use `div64_u64` for division with non-constant divisor.",
       "revId": "9e600c214734e24c15512a550bc0d9b8a535adf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a54b38c_cab20f98",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-16T07:11:01Z",
+      "side": 1,
+      "message": "Yes. Otherwise build will fail on armv7 (32-bit).",
+      "parentUuid": "f2697f65_d649c538",
+      "revId": "9e600c214734e24c15512a550bc0d9b8a535adf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

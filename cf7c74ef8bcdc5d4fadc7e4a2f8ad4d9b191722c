@@ -34,6 +34,24 @@
       "parentUuid": "804940d2_5e0d0ac6",
       "revId": "cf7c74ef8bcdc5d4fadc7e4a2f8ad4d9b191722c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be692bc8_51323823",
+        "filename": "drivers/gpu/mediatek/arm/mali/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-16T05:31:12Z",
+      "side": 1,
+      "message": "It should be possible to move the check to `mtk_common_platform_coremask_init`. I\u0027ll refine it accordingly.",
+      "parentUuid": "57845a79_b21451db",
+      "revId": "cf7c74ef8bcdc5d4fadc7e4a2f8ad4d9b191722c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

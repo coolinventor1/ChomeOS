@@ -159,6 +159,24 @@
       "parentUuid": "c4a93755_05b8fca9",
       "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b20d262_97601113",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-16T01:52:42Z",
+      "side": 1,
+      "message": "Hi Tuomo,\nI have updated the patch according to the previous suggestions. Please help with the code review, and if everything looks good, please give it a code review +2. Thank you.",
+      "parentUuid": "3e908af8_290c92da",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

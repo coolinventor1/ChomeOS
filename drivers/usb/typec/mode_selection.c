@@ -7,6 +7,7 @@
 #include "class.h"
 
 #define MODE_PRIORITY_DISABLED -1
+#define MODE_SELECTION_NO_RESULT 1
 
 static const char *altmode_names[] = {"DP", "TBT", "USB4"};
 
@@ -55,6 +56,159 @@ int typec_get_mode_priority(struct typec_port *port, char *buf)
 				altmode_names[i], port->priority[i]);
 	}
 	count += sysfs_emit_at(buf, count, "\n");
+
+	return count;
+}
+
+static int typec_get_next_mode(struct typec_partner *partner, int *index)
+{
+	int i = TYPEC_ALTMODE_MAX;
+
+	while (--i && partner->mode_selection_sequence[i] == TYPEC_ALTMODE_MAX);
+
+	if (index)
+		*index = i;
+	return partner->mode_selection_sequence[i];
+}
+
+void typec_mode_selection_complete(struct typec_partner *partner,
+				const int result)
+{
+	int index;
+	const int mode = typec_get_next_mode(partner, &index);
+
+	if (mode < TYPEC_ALTMODE_MAX) {
+		partner->altmode_results[mode] = result;
+		partner->mode_selection_sequence[index] = TYPEC_ALTMODE_MAX;
+
+		if (result && index)
+			schedule_work(&partner->mode_selection_work);
+	}
+}
+EXPORT_SYMBOL_GPL(typec_mode_selection_complete);
+
+static int typec_activate_altmode(struct device *dev, void *data)
+{
+	if (!strcmp(dev->type->name, ALTERNATE_MODE_DEVICE_TYPE_NAME)) {
+		struct typec_altmode *alt = to_typec_altmode(dev);
+		const int mode = *(int *)data;
+		const u16 svid = (mode == TYPEC_ALTMODE_DP) ? 0xFF01 :
+				(mode == TYPEC_ALTMODE_TBT) ? 0x8087 : 0;
+
+		if (alt->svid == svid) {
+			int *result = (int *)data;
+
+			*result = (alt->ops && alt->ops->activate) ?
+				alt->ops->activate(alt, true) : -EOPNOTSUPP;
+
+			return 1;
+		}
+	}
+
+	return 0;
+}
+
+static void typec_mode_selection_run_work(struct work_struct *work)
+{
+	struct typec_partner *partner = container_of(work, struct typec_partner,
+						  mode_selection_work);
+	int mode = typec_get_next_mode(partner, NULL);
+
+	if (mode < TYPEC_ALTMODE_MAX) {
+		if (mode == TYPEC_ALTMODE_USB4) {
+			struct typec_port *port = to_typec_port(partner->dev.parent);
+			const int result = (port->ops && port->ops->enter_usb_mode) ?
+				port->ops->enter_usb_mode(port, USB_MODE_USB4) : -EOPNOTSUPP;
+			typec_mode_selection_complete(partner, result);
+		} else {
+			int result = mode;
+			const int ret = device_for_each_child(&partner->dev,
+				&result, typec_activate_altmode);
+
+			if (!ret)
+				result = -ENODEV;
+			if (result)
+				typec_mode_selection_complete(partner, result);
+		}
+	}
+}
+
+static int typec_mode_selection_start(struct typec_partner *partner)
+{
+	struct typec_port *port = to_typec_port(partner->dev.parent);
+	int priority[TYPEC_ALTMODE_MAX];
+	int index = 0;
+	int i;
+
+	for (i = 0; i < TYPEC_ALTMODE_MAX; i++)
+		priority[i] = (test_bit(i, &partner->altmodes)) ?
+						port->priority[i] : MODE_PRIORITY_DISABLED;
+
+	while(1) {
+		int mode = TYPEC_ALTMODE_MAX;
+		int max_priority = MODE_PRIORITY_DISABLED;
+
+		for (i = 0; i < TYPEC_ALTMODE_MAX; i++) {
+			if (priority[i] > max_priority) {
+				max_priority = priority[i];
+				mode = i;
+			}
+		}
+		partner->mode_selection_sequence[index++] = mode;
+
+		if (mode == TYPEC_ALTMODE_MAX)
+			break;
+
+		partner->altmode_results[mode] = MODE_SELECTION_NO_RESULT;
+		priority[mode] = MODE_PRIORITY_DISABLED;
+	}
+
+	if (index) {
+		INIT_WORK(&partner->mode_selection_work, typec_mode_selection_run_work);
+		schedule_work(&partner->mode_selection_work);
+	}
+
+	return 0;
+}
+
+static int typec_mode_selection_stop(struct typec_partner *partner)
+{
+	return 0;
+}
+
+int typec_mode_selection_run(struct typec_partner *partner, const bool start)
+{
+	if (start)
+		return typec_mode_selection_start(partner);
+
+	return typec_mode_selection_stop(partner);
+}
+
+void typec_mode_selection_add(struct typec_partner *partner, const int mode)
+{
+	set_bit(mode, &partner->altmodes);
+	partner->altmode_results[mode] = MODE_SELECTION_NO_RESULT;
+}
+
+int typec_mode_selection_get(struct typec_partner *partner, char *buf)
+{
+	ssize_t count = 0;
+	int i;
+
+	for (i = 0; i < TYPEC_ALTMODE_MAX; i++) {
+		if (test_bit(i, &partner->altmodes)) {
+			if (partner->altmode_results[i] == MODE_SELECTION_NO_RESULT)
+				count += sysfs_emit_at(buf, count, "%s ", altmode_names[i]);
+			else if (partner->altmode_results[i] == 0)
+				count += sysfs_emit_at(buf, count, "%s=OK ", altmode_names[i]);
+			else
+				count += sysfs_emit_at(buf, count, "%s=%pe ", altmode_names[i],
+					ERR_PTR(partner->altmode_results[i]));
+		}
+	}
+
+	if (count)
+		count += sysfs_emit_at(buf, count, "\n");
 
 	return count;
 }

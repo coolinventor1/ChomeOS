@@ -33,6 +33,24 @@
       "message": "Note that this is not the formal CL but is leveraged to unblock a manufacturing build in factory branch which will not be used as the release image.",
       "revId": "28dae5fe999acb823a86d3f09f22d4c50a10fa80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ccb4abf_deb6c7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524952
+      },
+      "writtenOn": "2025-05-16T10:15:55Z",
+      "side": 1,
+      "message": "Sure, this patch will only used in the nissa factory branch.",
+      "parentUuid": "8962c8d8_66b56fea",
+      "revId": "28dae5fe999acb823a86d3f09f22d4c50a10fa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

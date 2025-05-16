@@ -3585,9 +3585,10 @@
 			};
 		};
 
-		mmqos: interconnect {
+		mmqos: interconnect@30000000 {
 			compatible = "mediatek,mt8196-mmqos";
-			#mtk-interconnect-cells = <1>;
+			reg = <0  0x30000000 0 0x1000>,
+				<0 0x31a90000 0 0x1000>;
 			clocks = <&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>,
 				<&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>;
 			clock-names = "mm", "mdp";
@@ -3595,8 +3596,7 @@
 					<&dvfsrc MT6873_MASTER_HRT_MMSYS
 					&dvfsrc MT6873_SLAVE_HRT_DDR_EMI>;
 			interconnect-names = "icc-bw", "icc-hrt-bw";
-			reg = <0  0x30000000 0 0x1000>,
-				<0 0x31a90000 0 0x1000>;
+			#mtk-interconnect-cells = <1>;
 			mediatek,larbs-supply = <&smi_larb0 &smi_larb1  &smi_larb2
 						&smi_larb3  &smi_larb4  &smi_larb5  &smi_larb6
 						&smi_larb7  &smi_larb8  &smi_larb20 &smi_larb21

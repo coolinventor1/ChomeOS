@@ -16,6 +16,24 @@
       "message": "You need to supply a short description here, otherwise this option will be hidden. And if the intent is to have it hidden then supplying long-form explanation does not make sense.",
       "revId": "600acd47b4c71a9705495c13468d11b32aa687b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfefa5cd_8da7684f",
+        "filename": "drivers/hid/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2025-05-16T14:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d49d42a4_7324e6aa",
+      "revId": "600acd47b4c71a9705495c13468d11b32aa687b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

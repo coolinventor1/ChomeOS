@@ -5,6 +5,7 @@
 
 #include <linux/device.h>
 #include <linux/usb/typec.h>
+#include "mode_selection.h"
 
 struct typec_mux;
 struct typec_switch;
@@ -80,7 +81,8 @@ struct typec_port {
 	struct device			*usb2_dev;
 	struct device			*usb3_dev;
 
-	bool					alt_mode_override;
+	bool				alt_mode_override;
+	int				priority[TYPEC_ALTMODE_MAX];
 };
 
 #define to_typec_port(_dev_) container_of(_dev_, struct typec_port, dev)

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9a5222_c528ea7a",
+        "filename": "drivers/misc/mediatek/mmqos/Makefile",
+        "patchSetId": 32
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5034436_ec41640b",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a79fa99_1df47efb",
@@ -201,6 +219,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e8ad9f_e8759438",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a79fa99_1df47efb",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ce85a9e_7fae13fb",
@@ -214,6 +250,24 @@
       "writtenOn": "2025-05-15T20:30:39Z",
       "side": 1,
       "message": "The name `updated` looks confusing... Perhaps change to `need_update`?",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc4da40_d0a17bf4",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce85a9e_7fae13fb",
       "revId": "ae69e85200994cfcd563f575590cc24f16496643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -263,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "518ae421_7314b142",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e02fb2_52b0b48b",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8114005_faf50ed4",
@@ -276,6 +348,24 @@
       "writtenOn": "2025-05-15T20:30:39Z",
       "side": 1,
       "message": "Check the existence of `mmqos_wrapper`",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2134ac44_148f7863",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8114005_faf50ed4",
       "revId": "ae69e85200994cfcd563f575590cc24f16496643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -315,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2134f897_f08bb7fa",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93c5465a_e4780e8f",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3584410c_09a4fbd4",
@@ -332,6 +440,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b9a6bb_4e83f429",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3584410c_09a4fbd4",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e64fe8fe_9b664206",
@@ -345,6 +471,24 @@
       "writtenOn": "2025-05-15T20:30:39Z",
       "side": 1,
       "message": "Missing doc of this member",
+      "revId": "ae69e85200994cfcd563f575590cc24f16496643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb2679d_b2a56600",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-16T09:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64fe8fe_9b664206",
       "revId": "ae69e85200994cfcd563f575590cc24f16496643",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

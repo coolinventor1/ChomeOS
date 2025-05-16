@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cb9757_1f71ad19",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-16T12:42:40Z",
+      "side": 1,
+      "message": "IIUC the `0x31a90000` register space is only used here in vcodec driver, which is not compiled at all since `VDEC_DUMP_MMPC` is defined as 0?\nCan we simply remove these codes and remove the `0x31a90000` reg in the DT?\n\nNormally, it\u0027s discouraged to share the same register space across devices, and you should register an API in the driver (`mmqos`) which the region actually belongs to, and call the API in other drivers.\nFor example, register an `mtk_vdec_mmpc_dump` in `mmqos` driver and call it here, if you really need it.",
+      "revId": "01abe4c8e043566a3b53a1297b995d408f936046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

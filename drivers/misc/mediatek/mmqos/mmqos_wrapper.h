@@ -24,7 +24,8 @@ enum {
  * hrt_value: Master hrt BW.
  * comp_type: Compression type.
 .* init: Initialized check.
- * updated: Update check.
+ * need_update: Update check.
+ * icc_path: request interconnect path
  */
 struct mm_qos_request {
 	struct list_head owner_node;
@@ -33,7 +34,7 @@ struct mm_qos_request {
 	u32 hrt_value;
 	u32 comp_type;
 	bool init;
-	bool updated;
+	bool need_update;
 	struct icc_path *icc_path;
 };
 

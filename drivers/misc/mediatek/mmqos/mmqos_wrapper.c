@@ -39,12 +39,12 @@ s32 mm_qos_add_request(struct list_head *owner_list, struct mm_qos_request *req,
 		       u32 smi_master_id, u32 dst_id)
 {
 	if (!req) {
-		pr_notice("mm_add: Invalid req pointer\n");
+		dev_err(dev, "mm_add: Invalid req pointer\n");
 		return -EINVAL;
 	}
 
 	if (req->init) {
-		pr_notice("mm_add(0x%08x) req is init\n", req->master_id);
+		dev_err(dev, "mm_add(0x%08x) req is init\n", req->master_id);
 		return -EINVAL;
 	}
 
@@ -60,7 +60,7 @@ s32 mm_qos_add_request(struct list_head *owner_list, struct mm_qos_request *req,
 
 	req->icc_path = mtk_icc_get(dev, smi_master_id, dst_id);
 	if (IS_ERR_OR_NULL(req->icc_path)) {
-		pr_notice("get icc path fail: src=%#x dst=%#x\n", smi_master_id, dst_id);
+		dev_err(dev, "get icc path fail: src=%#x dst=%#x\n", smi_master_id, dst_id);
 		return -EINVAL;
 	}
 	req->init = true;
@@ -77,13 +77,13 @@ s32 mm_qos_set_request(struct mm_qos_request *req,
 		return -EINVAL;
 
 	if (!req->init || comp_type >= BW_COMP_END) {
-		pr_notice("mm_set(0x%08x) invalid req\n", req->master_id);
+		dev_err(dev, "mm_set(0x%08x) invalid req\n", req->master_id);
 		return -EINVAL;
 	}
 
 	if (bw_value != MTK_MMQOS_MAX_BW && hrt_value != MTK_MMQOS_MAX_BW &&
 	    (bw_value > max_bw_bound || hrt_value > max_bw_bound)) {
-		pr_notice("mm_set(0x%08x) invalid bw=%d hrt=%d bw_bound=%d\n",
+		dev_err(dev, "mm_set(0x%08x) invalid bw=%d hrt=%d bw_bound=%d\n",
 			  req->master_id, bw_value, hrt_value, max_bw_bound);
 
 		return -EINVAL;
@@ -91,12 +91,12 @@ s32 mm_qos_set_request(struct mm_qos_request *req,
 
 	if (req->hrt_value == hrt_value && req->bw_value == bw_value &&
 	    req->comp_type == comp_type) {
-		pr_notice("mm_set no change\n");
+		dev_err(dev, "mm_set no change\n");
 		return 0;
 	}
 
 	mutex_lock(&bw_mutex);
-	req->updated = true;
+	req->need_update = true;
 	req->hrt_value = hrt_value;
 	req->bw_value = bw_value;
 	req->comp_type = comp_type;
@@ -129,17 +129,17 @@ void mm_qos_update_all_request(struct list_head *owner_list)
 	u64 comp_bw;
 
 	if (!owner_list || list_empty(owner_list)) {
-		pr_notice("%s: owner_list is invalid\n", __func__);
+		dev_err(dev, "%s: owner_list is invalid\n", __func__);
 		return;
 	}
 
 	mutex_lock(&bw_mutex);
 	list_for_each_entry(req, owner_list, owner_node) {
-		if (!req->updated)
+		if (!req->need_update)
 			continue;
 
 		comp_bw = get_comp_value(req->bw_value, req->comp_type);
-		pr_notice("%s: set data_bw=%llu peak_bw=%d\n",
+		dev_err(dev, "%s: set data_bw=%llu peak_bw=%d\n",
 			  __func__, comp_bw, req->hrt_value);
 
 		mtk_icc_set_bw(req->icc_path,
@@ -148,7 +148,7 @@ void mm_qos_update_all_request(struct list_head *owner_list)
 			       (req->hrt_value == MTK_MMQOS_MAX_BW)
 			       ? MTK_MMQOS_MAX_BW : MBps_to_icc(req->hrt_value));
 
-		req->updated = false;
+		req->need_update = false;
 	}
 	mutex_unlock(&bw_mutex);
 }
@@ -159,7 +159,7 @@ void mm_qos_remove_all_request(struct list_head *owner_list)
 
 	mutex_lock(&bw_mutex);
 	list_for_each_entry_safe(req, temp, owner_list, owner_node) {
-		pr_notice("mm_del(0x%08x)\n", req->master_id);
+		dev_err(dev, "mm_del(0x%08x)\n", req->master_id);
 		list_del(&req->owner_node);
 		req->init = false;
 	}
@@ -170,9 +170,11 @@ void mm_qos_update_all_request_zero(struct list_head *owner_list)
 {
 	struct mm_qos_request *req = NULL;
 
+	mutex_lock(&bw_mutex);
 	list_for_each_entry(req, owner_list, owner_node) {
 		mm_qos_set_request(req, 0, 0, 0);
 	}
+	mutex_unlock(&bw_mutex);
 
 	mm_qos_update_all_request(owner_list);
 }
@@ -191,6 +193,8 @@ static int mmqos_wrapper_probe(struct platform_device *pdev)
 
 	mmqos_wrapper =
 		(struct wrapper_data *)of_device_get_match_data(&pdev->dev);
+	if (IS_ERR_OR_NULL(mmqos_wrapper))
+		return -EINVAL;
 
 	/* 256:Write BW, 2: HRT */
 	max_bw_bound = mmqos_wrapper->max_ostd * 256 * 2;
@@ -225,24 +229,24 @@ enum {
 	TEST_REQUEST_SRT_HRT_RATIO = 5,
 };
 
-int mmqos_ut_set(const char *val, const struct kernel_param *kp)
+static int mmqos_ut_set(const char *val, const struct kernel_param *kp)
 {
-	u32 req_id, master, dst_id;
-	int result, value;
+	u32 req_id = 0, master = 0, dst_id = 0;
+	int result = 0, value = 0;
 
 	result = sscanf(val, "%d %d %i %d %i", &qos_ut_case,
 			&req_id, &master, &value, &dst_id);
 	if (result != 4 && result != 5) {
-		pr_notice("invalid input: %s, result(%d)\n", val, result);
+		dev_err(dev, "invalid input: %s, result(%d)\n", val, result);
 		return -EINVAL;
 	}
 
 	if (req_id >= UT_MAX_REQUEST) {
-		pr_notice("invalid req_id: %u\n", req_id);
+		dev_err(dev, "invalid req_id: %u\n", req_id);
 		return -EINVAL;
 	}
 
-	pr_notice("ut with (case_id,req_id,master,value,dst_id)=(%d,%u,0x%x,%d, 0x%x)\n",
+	dev_err(dev, "ut with (case_id,req_id,master,value,dst_id)=(%d,%u,0x%x,%d, 0x%x)\n",
 		  qos_ut_case, req_id, master, value, dst_id);
 
 	if (qos_ut_case >= 0)
@@ -281,7 +285,7 @@ int mmqos_ut_set(const char *val, const struct kernel_param *kp)
 		mm_qos_update_all_request_zero(&ut_req_list);
 		break;
 	default:
-		pr_notice("invalid case_id: %d\n", qos_ut_case);
+		dev_err(dev, "invalid case_id: %d\n", qos_ut_case);
 		break;
 	}
 

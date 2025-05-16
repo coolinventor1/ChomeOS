@@ -16,6 +16,24 @@
       "message": "If the `shader_present` here is unused now, could we just remove them, especially not to panic the system on error?",
       "revId": "cf7c74ef8bcdc5d4fadc7e4a2f8ad4d9b191722c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57845a79_b21451db",
+        "filename": "drivers/gpu/mediatek/arm/mali/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-16T05:18:56Z",
+      "side": 1,
+      "message": "This code is used to check whether the platform shader_present is reasonable. If the check fails, it indicates that the IC is problematic and cannot be used. Therefore, this code serves as a protective measure and is recommended to be retained.",
+      "parentUuid": "804940d2_5e0d0ac6",
+      "revId": "cf7c74ef8bcdc5d4fadc7e4a2f8ad4d9b191722c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

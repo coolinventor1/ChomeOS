@@ -56,6 +56,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea788d7f_7cdadb83",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2607f6f_fb267697",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91865080_a9e7a997",
@@ -69,6 +87,24 @@
       "writtenOn": "2025-05-15T20:01:30Z",
       "side": 1,
       "message": "Check if `opp` is valid",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7e063f_b48c4fee",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91865080_a9e7a997",
       "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -90,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19662df_947b43a3",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1670,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "490f33ac_08bad45b",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f1ca5b_fa8f64e5",
@@ -103,6 +157,24 @@
       "writtenOn": "2025-05-15T20:01:30Z",
       "side": 1,
       "message": "The doc doesn\u0027t match the structure. Did you forget to modify the content after copy-and-paste?",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e00e05_b76e5df3",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f1ca5b_fa8f64e5",
       "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +196,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0c29ea_3e4105d4",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c89aa2_2af50c4f",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e953f558_9e3d33d4",
@@ -137,6 +227,24 @@
       "writtenOn": "2025-05-15T20:01:30Z",
       "side": 1,
       "message": "Check if `freq_cnt` is error or above `MTK_JPEG_MAX_FREQ`.",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3800f2e4_7ecf1486",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e953f558_9e3d33d4",
       "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +284,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0092ddb_04efe6c6",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28ebac48_f321bb9a",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e29a18b6_5e2610f6",
@@ -211,6 +337,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2bcf88_ec7fb6a8",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29a18b6_5e2610f6",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "770a3f6f_65c95dae",
@@ -224,6 +368,24 @@
       "writtenOn": "2025-05-15T20:01:30Z",
       "side": 1,
       "message": "Same as in `mtk_jpeg_dec_hw`. Remember to apply similar fixes to `mtk_jpeg_enc_hw`.",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baff1b81_b02f0437",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-17T09:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "770a3f6f_65c95dae",
       "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

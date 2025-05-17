@@ -111,6 +111,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03fdddf1_088c0cbc",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-17T18:41:56Z",
+      "side": 1,
+      "message": "You shouldn\u0027t negate `IS_ERR` here? And missing a `)`. (Remember to fix similar mistakes below)",
+      "parentUuid": "cb7e063f_b48c4fee",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "490f33ac_08bad45b",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
         "patchSetId": 45
@@ -245,6 +263,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e953f558_9e3d33d4",
+      "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "308a0bbf_98d734a7",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-17T18:41:56Z",
+      "side": 1,
+      "message": "The condition seems to be reversed? (Remember to fix similar mistakes below)",
+      "parentUuid": "3800f2e4_7ecf1486",
       "revId": "091325a13dd935732e7d47e1b7f40bf733d59ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

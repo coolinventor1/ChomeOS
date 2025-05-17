@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b4a350_b6057afb",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-17T18:41:56Z",
+      "side": 1,
+      "message": "Check if `opp` is valid (as well as in `mtk_jpegenc_dvfs_end`).",
+      "revId": "168b04d6a8af0ba1f2c362fc396324c67e7bfde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

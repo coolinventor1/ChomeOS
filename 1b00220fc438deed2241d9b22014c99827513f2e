@@ -548,6 +548,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4226c7b_ddd12049",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-18T11:47:19Z",
+      "side": 1,
+      "message": "Also applied to all other `snprintf` below",
+      "parentUuid": "fcd1f411_47df2885",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eadab4c9_ff54cf9c",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 32
@@ -970,6 +988,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ca91cc3_4db97bec",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-18T11:47:19Z",
+      "side": 1,
+      "message": "I mean if it\u0027s something like changing from `-1` to `-2` or any other negative value, since the checks allow all negative value.",
+      "parentUuid": "12cfe046_04f4499f",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83df9b89_3ff9a39c",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 32
@@ -1104,6 +1140,24 @@
       "side": 1,
       "message": "it is not error, means this force_set is request by cmd, and now is suspend status, so not need do anything, just return back.",
       "parentUuid": "2e3cf809_d6c144d4",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c8b688_4e12ec44",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-18T11:47:19Z",
+      "side": 1,
+      "message": "Maybe change the param name like above",
+      "parentUuid": "c153b3fb_58b436fc",
       "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2168,6 +2222,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "84799b0e_281c2685",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b703e4_f7e53fc8",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 2300,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-18T11:47:19Z",
+      "side": 1,
+      "message": "Missing `ret \u003d ...`, and also applied to `of_property_read` below",
+      "parentUuid": "b373e4ac_d02b0853",
       "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

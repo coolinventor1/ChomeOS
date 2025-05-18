@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2346c88_6509f21f",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 35
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-18T11:47:19Z",
+      "side": 1,
+      "message": "Update the name `j` in the format string (also below)",
+      "fixSuggestions": [
+        {
+          "fixId": "1f973f4e_f9464be8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+              "range": {
+                "startLine": 2051,
+                "startChar": 0,
+                "endLine": 2052,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmtk_mmdvfs_err(pdev, \"failed:%d i:%d vcp_mux_id:%d\", ret, i, vcp_mux_id);\n"
+            },
+            {
+              "path": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+              "range": {
+                "startLine": 2070,
+                "startChar": 0,
+                "endLine": 2071,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmtk_mmdvfs_err(pdev, \"failed:%d i:%d user_target_id:%d\", ret, i, user_target_id);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a2c0e3874c477c120036d0d380e3e15ca94862ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 typedef int (*rc_enable)(const bool enable, const bool wdt);
 
 #define MMDVFS_RST_CLK_NUM	(3)
-#define MAX_OPP		        (8)
+#define MMDVFS_MAX_OPP		(8)
 
 struct mtk_mux_user;
 
@@ -88,7 +88,7 @@ struct mtk_mmdvfs_clk {
 	u8 spec_type;
 	u8 opp;
 	u8 freq_num;
-	u32 freqs[MAX_OPP];
+	u32 freqs[MMDVFS_MAX_OPP];
 	struct clk_hw clk_hw;
 };
 
@@ -97,7 +97,7 @@ struct mmdvfs_mux {
 	const char *name;
 	const char *target_name;
 	u8 freq_num;
-	u64 freq[MAX_OPP];
+	u64 freq[MMDVFS_MAX_OPP];
 	u64 rate;
 	u8 opp;
 	u8 last;

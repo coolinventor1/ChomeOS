@@ -40,13 +40,7 @@ enum ipi_func_id {
 	FUNC_MMDVFS_LP_MODE,
 	FUNC_SWRGO_INIT,
 
-	TEST_SET_CLOCK = 11,
-	TEST_SET_MUX,
-	TEST_GET_OPP,
-	TEST_SET_RATE,
-	TEST_AP_SET_OPP,
-	TEST_AP_SET_USER_RATE,
-	FUNC_FORCE_VOL,
+	FUNC_FORCE_VOL = 11,
 	FUNC_FORCE_CLK,
 	FUNC_FORCE_SINGLE_CLK,
 	FUNC_MMDVFS_PROFILE,
@@ -88,7 +82,6 @@ struct mtk_mmdvfs_dev {
 
 	int vcp_pwr_usage[VCP_PWR_USR_NUM];
 	struct notifier_block mmdvfs_mmup_notifier;
-	struct notifier_block force_on_notifier;
 	int dpsw_thr;
 	int vmm_ceil_step;
 
@@ -100,9 +93,6 @@ struct mtk_mmdvfs_dev {
 	int last_vote_step[PWR_MMDVFS_NUM];
 	int last_force_step[PWR_MMDVFS_NUM];
 	int last_force_volt[PWR_MMDVFS_NUM];
-	int last_test_set_rate[MMDVFS_USER_NUM];
-	int last_test_ap_set_opp[MMDVFS_USER_NUM];
-	int last_test_ap_set_rate[MMDVFS_USER_NUM];
 
 	bool mmdvfs_free_run;
 	bool mmdvfs_init_done;

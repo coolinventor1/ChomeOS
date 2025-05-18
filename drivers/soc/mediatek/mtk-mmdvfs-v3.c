@@ -50,8 +50,9 @@ static DEFINE_MUTEX(mmdvfs_vmm_pwr_mutex);
 #define MMDVFS_IPI_SEND_TIMEOUT       1000000
 #define MMDVFS_IPI_DELAY_US           100
 #define MMDVFS_REQUEST_VCP_MAX_COUNT  10000
-#define MMDVFS_VCP_MAX_COUNT          100
+#define MMDVFS_MAX_RETRY_COUNT        100
 #define MMDVFS_DEFAULT_RATE           26000000UL
+#define DEFAULT_DPSW_THR_VALUE        1
 
 int mmdvfs_log_level;
 module_param(mmdvfs_log_level, uint, 0644);
@@ -97,7 +98,6 @@ void __iomem *mmdvfs_get_mmup_sram(void)
 	return (IS_ERR_OR_NULL(mmdvfs_dev))? NULL : mmdvfs_dev->mmdvfs_mmup_sram_va;
 }
 EXPORT_SYMBOL_GPL(mmdvfs_get_mmup_sram);
-
 
 bool mmdvfs_is_init_done(void)
 {
@@ -168,8 +168,8 @@ enable_vcp_end:
 }
 EXPORT_SYMBOL_GPL(mtk_mmdvfs_enable_vcp);
 
-static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_func_id func, const u8 idx,
-				  const u8 opp, u32 *data, const bool vcp)
+static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_func_id func,
+				  const u8 idx, const u8 opp, u32 *data, const bool vcp)
 {
 	struct platform_device *pdev = mmdvfs_dev->pdev;
 	const u32 feature_id = vcp ? MMDVFS_VCP_FEATURE_ID : MMDVFS_MMUP_FEATURE_ID;
@@ -280,11 +280,10 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_fu
 	ret = readl_poll_timeout(MEM_IPI_SYNC_DATA(vcp), val, (val & (1 << func)),
 				 MMDVFS_IPI_DELAY_US, MMDVFS_IPI_SEND_TIMEOUT);
 	if (ret) {
-		if (!vcp_device->data->vcp_is_ready(feature_id)) {
+		if (!vcp_device->data->vcp_is_ready(feature_id))
 			ret = -ETIMEDOUT;
-		} else {
+		else
 			ret = IPI_COMPL_TIMEOUT;
-		}
 	}
 
 	if (!ret)
@@ -309,8 +308,8 @@ ipi_send_end:
 	return ret;
 }
 
-static int mmdvfs_vcp_ipi_send(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_func_id func, const u8 idx,
-			       const u8 opp, u32 *data)
+static int mmdvfs_vcp_ipi_send(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_func_id func,
+			       const u8 idx, const u8 opp, u32 *data)
 {
 	return mmdvfs_vcp_ipi_send_ex(mmdvfs_dev, func, idx, opp, data, !(mmdvfs_dev->mmup_ena));
 }
@@ -320,7 +319,7 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	struct mtk_vcp_device  *vcp_device = mmdvfs_dev->vcp_device;
 	struct mtk_mmdvfs_clk *clk = container_of(hw, typeof(*clk), clk_hw);
-	u8 opp, pwr_opp = MAX_OPP, user_opp = MAX_OPP;
+	u8 opp, pwr_opp = MMDVFS_MAX_OPP, user_opp = MMDVFS_MAX_OPP;
 	u32 img_clk = rate / 1000000UL;
 	int i, ret = 0, retry = 0;
 
@@ -330,9 +329,10 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 	if (!mmdvfs_is_init_done())
 		return 0;
 
-	for (i = 0; i < clk->freq_num; i++)
+	for (i = 0; i < clk->freq_num; i++) {
 		if (rate <= clk->freqs[i])
 			break;
+	}
 
 	opp = (clk->freq_num - ((i == clk->freq_num) ? (i - 1) : i) - 1);
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_CLK_OPS,
@@ -345,10 +345,11 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 
 	/* Choose max step among all users of special independence */
 	if (clk->spec_type == SPEC_MMDVFS_ALONE) {
-		for (i = 0; i < mmdvfs_dev->mmdvfs_clk_num; i++)
+		for (i = 0; i < mmdvfs_dev->mmdvfs_clk_num; i++) {
 			if (clk->user_id == mmdvfs_dev->mtk_mmdvfs_clks[i].user_id &&
 			    mmdvfs_dev->mtk_mmdvfs_clks[i].opp < user_opp)
 				user_opp = mmdvfs_dev->mtk_mmdvfs_clks[i].opp;
+		}
 		ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_VOTE_OPP, clk->user_id, user_opp, NULL);
 		goto set_rate_end;
 	}
@@ -426,16 +427,16 @@ int mtk_mmdvfs_force_vcore_notify(const u32 val)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	u32 pwr = PWR_MMDVFS_VCORE;
-	int ret = 0;
+	int ret;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return 0;
+		return -ENODEV;
 
 	if (!mmdvfs_dev->vcore_level_count || val >= mmdvfs_dev->vcore_level_count)
-		return 0;
+		return -EINVAL;
 
 	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_VCORE_CEIL_LEVEL, VCORE_CEIL_USR_VCORE,
-				  mmdvfs_dev->vcore_level[val], (u32 *)&pwr);
+				  mmdvfs_dev->vcore_level[val], &pwr);
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_DBG, "ret:%d force vcore:%u final vcore:%u",
 			 ret, val, mmdvfs_dev->vcore_level[val]);
 
@@ -451,7 +452,7 @@ static int mmdvfs_vcore_ceil_step(const char *val, const struct kernel_param *kp
 	u32 pwr = PWR_MMDVFS_VCORE;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return 0;
+		return -ENODEV;
 
 	result = kstrtou32(val, 0, &level);
 	if (result) {
@@ -460,7 +461,7 @@ static int mmdvfs_vcore_ceil_step(const char *val, const struct kernel_param *kp
 	}
 
 	return mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_VCORE_CEIL_LEVEL,
-				   VCORE_CEIL_USR_ADB, level, (u32 *)&pwr);
+				   VCORE_CEIL_USR_ADB, level, &pwr);
 }
 
 static const struct kernel_param_ops mmdvfs_vcore_ceil_ops = {
@@ -484,7 +485,7 @@ int mtk_mmdvfs_genpd_notify(const u8 idx, const bool enable)
 	struct mmdvfs_vmm_notify_work *work;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return 0;
+		return -ENODEV;
 
 	if (!mmdvfs_is_init_done())
 		return 0;
@@ -513,9 +514,9 @@ int mtk_mmdvfs_set_avs(const u8 idx, const u32 aging, const u32 fresh)
 	int ret;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return 0;
+		return -ENODEV;
 
-	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_VMM_AVS_UPDATE, idx, MAX_OPP, (u32 *)&data);
+	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_VMM_AVS_UPDATE, idx, MMDVFS_MAX_OPP, (u32 *)&data);
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_PWR, "ret:%d idx:%u aging:%u fresh:%u",
 			 ret, idx, aging, fresh);
 
@@ -532,7 +533,7 @@ int vmm_avs_debug_dump(char *buf, const struct kernel_param *kp)
 		return 0;
 
 	/* power opp */
-	len += snprintf(buf + len, PAGE_SIZE - len, "efuse_low:%#x, efuse_high:%#x\n",
+	len += scnprintf(buf + len, PAGE_SIZE - len, "efuse_low:%#x, efuse_high:%#x\n",
 			readl(MEM_VMM_EFUSE_LOW), readl(MEM_VMM_EFUSE_HIGH));
 	for (i = 0; i < 8; i++)
 		len += snprintf(buf + len, PAGE_SIZE - len, "opp_level%u: %u\n", i,
@@ -641,8 +642,8 @@ enable_vmm_end:
 static int set_vmm_enable(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
-	bool enable = 0;
-	int ret = 0;
+	bool enable;
+	int ret;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return 0;
@@ -708,7 +709,7 @@ MODULE_PARM_DESC(vmm_ceil, "enable vmm ceiling");
 int mmdvfs_rst_clk_rate(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
-	u8 mmdvfs_rst_clk_num = 0;
+	u8 mmdvfs_rst_clk_num;
 	u8 idx;
 	u32 rate;
 	int ret;
@@ -863,21 +864,24 @@ MODULE_PARM_DESC(mmdvfs_rst_clk_high_rate, "mmdvfs reset clk high rate");
 
 static DEFINE_SPINLOCK(mmdvfs_mux_lock);
 
-static inline int level_to_opp(struct mmdvfs_mux *mmdvfs_mux, int mux, int level)
+static inline int opp_to_level(struct mmdvfs_mux *mmdvfs_mux, int mux, int opp)
 {
-	return level >= mmdvfs_mux[mux].freq_num ? 0 : (mmdvfs_mux[mux].freq_num - 1 - level);
+	int level;
+	level = (opp >= mmdvfs_mux[mux].freq_num) ? 0 : (mmdvfs_mux[mux].freq_num - 1 - opp);
+	return level;
 }
 
 int mmdvfs_set_lp_mode_by_vcp(const bool enable)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
-	int ret = 0;
+	int ret;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return 0;
+		return -EINVAL;
 
 	mmdvfs_dev->mmdvfs_lp_mode = enable;
-	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFS_LP_MODE, enable ? 1 : 0, MAX_OPP, NULL);
+	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFS_LP_MODE, enable ? 1 : 0,
+				  MMDVFS_MAX_OPP, NULL);
 	if (ret)
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "failed:%d enable:%d", ret, enable);
 
@@ -919,9 +923,6 @@ static int mmdvfs_force_step_by_vcp_ipi(const u8 pwr_idx, const s8 opp)
 	struct mmdvfs_mux *mux;
 	int ret, *last;
 
-	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return -EINVAL;
-
 	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
@@ -929,7 +930,7 @@ static int mmdvfs_force_step_by_vcp_ipi(const u8 pwr_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mmdvfs_dev->mmdvfs_user[idx].target_id];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
 			       opp, idx, mux->id, mux->freq_num);
 		return -EINVAL;
@@ -969,7 +970,7 @@ int mmdvfs_force_step_by_vcp(const u8 pwr_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mmdvfs_dev->mmdvfs_user[idx].target_id];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
 			       opp, idx, mux->id, mux->freq_num);
 		return -EINVAL;
@@ -994,7 +995,7 @@ static int mtk_mmdvfs_v3_set_force_step_ipi(const u16 pwr_idx, const s16 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (pwr_idx >= PWR_MMDVFS_NUM || opp >= MAX_OPP) {
+	if (pwr_idx >= PWR_MMDVFS_NUM || opp >= MMDVFS_MAX_OPP) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "wrong pwr_idx:%u opp:%d", pwr_idx, opp);
 		return -EINVAL;
 	}
@@ -1014,8 +1015,8 @@ static int mtk_mmdvfs_v3_set_force_step_ipi(const u16 pwr_idx, const s16 opp)
 	    opp >= 0 && opp < mmdvfs_dev->dpsw_thr && pwr_idx == PWR_MMDVFS_VMM)
 		mtk_mmdvfs_enable_vmm(true);
 
-	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_FORCE_OPP, pwr_idx, opp == -1 ? MAX_OPP : opp,
-				  NULL);
+	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_FORCE_OPP, pwr_idx,
+				  opp <= -1 ? MMDVFS_MAX_OPP : opp, NULL);
 
 	if (mmdvfs_dev->dpsw_thr > 0 && *last >= 0 && *last < mmdvfs_dev->dpsw_thr &&
 	    (opp < 0 || opp >= mmdvfs_dev->dpsw_thr) && pwr_idx == PWR_MMDVFS_VMM)
@@ -1027,19 +1028,22 @@ static int mtk_mmdvfs_v3_set_force_step_ipi(const u16 pwr_idx, const s16 opp)
 }
 
 int mtk_mmdvfs_v3_set_force_step(const u16 pwr_idx,
-				 const s16 opp, const bool cmd)
+				 const s16 opp, const bool requested_by_cmd)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	int *last, ret;
 
-	if (pwr_idx >= PWR_MMDVFS_NUM || opp >= MAX_OPP) {
+	if (IS_ERR_OR_NULL(mmdvfs_dev))
+		return -EINVAL;
+
+	if (pwr_idx >= PWR_MMDVFS_NUM || opp >= MMDVFS_MAX_OPP) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "wrong pwr_idx:%u opp:%d", pwr_idx, opp);
 		return -EINVAL;
 	}
 
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_DBG, "mmdvfs_mux_version:%d pwr_idx:%d",
 			 mmdvfs_dev->mmdvfs_mux_version, pwr_idx);
-	if (cmd && mmdvfs_dev->mmdvfs_release_step_done)
+	if (requested_by_cmd && mmdvfs_dev->mmdvfs_release_step_done)
 		return 0;
 
 	if (mmdvfs_dev->mmdvfs_mux_version)
@@ -1064,14 +1068,14 @@ static int mmdvfs_set_force_step(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	u16 idx = 0;
-	s16 opp = 0;
+	s16 opp;
 	int ret;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
 	ret = sscanf(val, "%hu %hd", &idx, &opp);
-	if (ret != 2 || idx >= PWR_MMDVFS_NUM || opp >= MAX_OPP ||
+	if (ret != 2 || idx >= PWR_MMDVFS_NUM || opp >= MMDVFS_MAX_OPP ||
 	    mmdvfs_dev->mmdvfs_release_step_done) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "input failed:%d idx:%u opp:%d release_step:%d",
 			       ret, idx, opp, mmdvfs_dev->mmdvfs_release_step_done);
@@ -1107,7 +1111,7 @@ int mmdvfs_force_voltage_by_vcp(const u8 pwr_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mmdvfs_dev->mmdvfs_user[idx].target_id];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
 			       opp, idx, mux->id, mux->freq_num);
 		return -EINVAL;
@@ -1152,7 +1156,7 @@ int mmdvfs_force_rc_clock_by_vcp(const u8 pwr_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mmdvfs_dev->mmdvfs_user[idx].target_id];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
 			       opp, idx, mux->id, mux->freq_num);
 		return -EINVAL;
@@ -1185,7 +1189,7 @@ int mmdvfs_force_single_clock_by_vcp(const u8 mux_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mux_idx];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev,
 			       "invalid opp:%d mux_idx:%u mux:%u freq_num:%u",
 			       opp, mux_idx, mux->id, mux->freq_num);
@@ -1220,7 +1224,7 @@ static int mmdvfs_vote_step_by_vcp_ipi(const u8 pwr_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mmdvfs_dev->mmdvfs_user[idx].target_id];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
 			       opp, idx, mux->id, mux->freq_num);
 		return -EINVAL;
@@ -1260,7 +1264,7 @@ int mmdvfs_vote_step_by_vcp(const u8 pwr_idx, const s8 opp)
 	}
 	mux = &mmdvfs_dev->mmdvfs_mux[mmdvfs_dev->mmdvfs_user[idx].target_id];
 
-	if (opp >= MAX_OPP || opp >= mux->freq_num) {
+	if (opp >= mux->freq_num) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
 			       opp, idx, mux->id, mux->freq_num);
 		return -EINVAL;
@@ -1280,10 +1284,10 @@ static int mtk_mmdvfs_v3_set_vote_step_ipi(const u16 pwr_idx, const s16 opp)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	struct mtk_mmdvfs_clk *mtk_mmdvfs_clks = mmdvfs_dev->mtk_mmdvfs_clks;
-	u32 freq = 0;
 	int i, *last, ret = 0;
+	u32 freq;
 
-	if (pwr_idx > PWR_MMDVFS_NUM || opp >= MAX_OPP) {
+	if (pwr_idx > PWR_MMDVFS_NUM || opp >= MMDVFS_MAX_OPP) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "failed:%d pwr_idx:%u opp:%d",
 			       ret, pwr_idx, opp);
 		return -EINVAL;
@@ -1318,7 +1322,7 @@ static int mtk_mmdvfs_v3_set_vote_step_ipi(const u16 pwr_idx, const s16 opp)
 				break;
 			}
 
-			freq = (opp == -1) ? 0 :
+			freq = (opp <= -1) ? 0 :
 				mtk_mmdvfs_clks[i].freqs[mtk_mmdvfs_clks[i].freq_num - 1 - opp];
 			ret = clk_set_rate(mmdvfs_dev->mmdvfs_pwr_clk[pwr_idx], freq);
 			break;
@@ -1343,7 +1347,7 @@ int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool cmd
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (pwr_idx > PWR_MMDVFS_NUM || opp >= MAX_OPP) {
+	if (pwr_idx > PWR_MMDVFS_NUM || opp >= MMDVFS_MAX_OPP) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "failed:%d pwr_idx:%u opp:%d", ret,
 			       pwr_idx, opp);
 		return -EINVAL;
@@ -1380,14 +1384,14 @@ static int mmdvfs_set_vote_step(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	int ret;
-	u16 idx = 0;
-	s16 opp = 0;
+	u16 idx;
+	s16 opp;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
 	ret = sscanf(val, "%hu %hd", &idx, &opp);
-	if (ret != 2 || idx >= PWR_MMDVFS_NUM || opp >= MAX_OPP ||
+	if (ret != 2 || idx >= PWR_MMDVFS_NUM || opp >= MMDVFS_MAX_OPP ||
 	    mmdvfs_dev->mmdvfs_release_step_done) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "failed:%d idx:%u opp:%d release_step:%d",
 			       ret, idx, opp, mmdvfs_dev->mmdvfs_release_step_done);
@@ -1405,168 +1409,6 @@ static const struct kernel_param_ops mmdvfs_vote_step_ops = {
 };
 module_param_cb(vote_step, &mmdvfs_vote_step_ops, NULL, 0644);
 MODULE_PARM_DESC(vote_step, "vote mmdvfs to specified step");
-
-int mmdvfs_set_vcp_test(const char *val, const struct kernel_param *kp)
-{
-	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
-	struct mtk_vcp_device  *vcp_device = NULL;
-	enum ipi_func_id func;
-	u8 idx, mux_idx = MMDVFS_MUX_NUM, vcp;
-	bool ready;
-	s8 level;
-	int ret, feature_id, opp;
-	int *last = NULL;
-
-	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return -EINVAL;
-
-	vcp_device = mmdvfs_dev->vcp_device;
-
-	ret = sscanf(val, "%u %hhu %d", &func, &idx, &opp);
-	vcp = func & (1U << 7);
-	func &= ~(1U << 7);
-
-	if (ret != 3 || func >= FUNC_NUM) {
-		mtk_mmdvfs_err(mmdvfs_dev->pdev, "input failed:%d func:%u idx:%u opp:%d vcp:%u",
-			       ret, func, idx, opp, vcp);
-		return -EINVAL;
-	}
-
-	if (func == TEST_AP_SET_OPP || func == TEST_AP_SET_USER_RATE) {
-		if (idx >= MMDVFS_USER_NUM) {
-			mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid idx:%u opp:%d", idx, opp);
-			return -EINVAL;
-		}
-
-		mux_idx = mmdvfs_dev->mmdvfs_user[idx].target_id;
-		if (opp >= mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num) {
-			mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid opp:%d idx:%u mux:%u freq_num:%u",
-				       opp, idx, mux_idx, mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num);
-			return -EINVAL;
-		}
-		level = mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num - 1 - opp;
-	}
-
-	if (func == TEST_SET_RATE)
-		last = &mmdvfs_dev->last_test_set_rate[idx];
-	else if (func == TEST_AP_SET_OPP)
-		last = &mmdvfs_dev->last_test_ap_set_opp[idx];
-	else if (func == TEST_AP_SET_USER_RATE)
-		last = &mmdvfs_dev->last_test_ap_set_rate[idx];
-
-	if (func == TEST_SET_RATE && opp && !*last)
-		ret = mtk_mmdvfs_enable_vmm(true);
-	else if ((func == TEST_AP_SET_OPP || func == TEST_AP_SET_USER_RATE) &&
-		 ((opp >= 0 && opp < mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num) &&
-		  (*last < 0 || *last >= mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num)))
-		ret = mtk_mmdvfs_enable_vmm(true);
-	else
-		ret = 0;
-	if (ret)
-		return -EACCES;
-
-	feature_id = vcp ? MMDVFS_VCP_FEATURE_ID : MMDVFS_MMUP_FEATURE_ID;
-	ready = vcp_device->data->vcp_is_ready(feature_id);
-	if (!ready || !mmdvfs_dev->mmdvfs_vcp_cb_ready || mmdvfs_dev->mmdvfs_release_step_done ||
-	    mmdvfs_dev->mmdvfs_rst_clk_done) {
-		mtk_mmdvfs_err(mmdvfs_dev->pdev, "vcp:%d cb ready:%d release done:%d clk_done:%d",
-			       ready, mmdvfs_dev->mmdvfs_vcp_cb_ready,
-			       mmdvfs_dev->mmdvfs_release_step_done,
-			       mmdvfs_dev->mmdvfs_rst_clk_done);
-		return -EACCES;
-	}
-
-	switch (func) {
-	case TEST_SET_RATE:
-		mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_VOTE);
-		ret = mmdvfs_vcp_ipi_send_ex(mmdvfs_dev, func, (idx << 4) | ((opp >> 8) & 0xf),
-					     opp & 0xff, NULL, vcp);
-		mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_MMDVFS_VOTE);
-		break;
-	case TEST_AP_SET_OPP:
-		ret = mmdvfs_mux_set_opp(mmdvfs_dev->mmdvfs_user[idx].name,
-					 mmdvfs_dev->mmdvfs_mux[mux_idx].freq[level]);
-		break;
-	case TEST_AP_SET_USER_RATE:
-		if (!mmdvfs_dev->mmdvfs_user_clk[idx]) {
-			mtk_mmdvfs_err(mmdvfs_dev->pdev,
-				       "invalid idx:%u opp:%d level:%d", idx, opp, level);
-			return -EINVAL;
-		}
-		ret = clk_set_rate(mmdvfs_dev->mmdvfs_user_clk[idx],
-				   mmdvfs_dev->mmdvfs_mux[mux_idx].freq[level]);
-		break;
-	case FUNC_FORCE_VOL:
-		ret = mmdvfs_force_voltage_by_vcp(idx, opp);
-		break;
-	case FUNC_FORCE_CLK:
-		ret = mmdvfs_force_rc_clock_by_vcp(idx, opp);
-		break;
-	case FUNC_FORCE_SINGLE_CLK:
-		ret = mmdvfs_force_single_clock_by_vcp(idx, opp);
-		break;
-	default:
-		mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_GENPD);
-		ret = mmdvfs_vcp_ipi_send_ex(mmdvfs_dev, func, idx, opp, NULL, vcp);
-		mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_MMDVFS_GENPD);
-		break;
-	}
-
-	if (func == TEST_SET_RATE && !opp && *last)
-		mtk_mmdvfs_enable_vmm(false);
-	else if ((func == TEST_AP_SET_OPP || func == TEST_AP_SET_USER_RATE) &&
-		 ((opp < 0 || opp >= mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num) &&
-		  (*last >= 0 && *last < mmdvfs_dev->mmdvfs_mux[mux_idx].freq_num)))
-		mtk_mmdvfs_enable_vmm(false);
-
-	if (last)
-		*last = opp;
-
-	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_DBG, "ret:%d func:%u idx:%u opp:%d vcp:%u",
-			 ret, func, idx, opp, vcp);
-
-	return ret;
-}
-
-static const struct kernel_param_ops mmdvfs_vcp_test_ops = {
-	.set = mmdvfs_set_vcp_test,
-};
-module_param_cb(vcp_test, &mmdvfs_vcp_test_ops, NULL, 0644);
-MODULE_PARM_DESC(vcp_test, "trigger vcp test");
-
-static int mmdvfs_profile_test(const char *val, const struct kernel_param *kp)
-{
-	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
-	u8 idx, pwr;
-	u32 times[1];
-	int ret = 0;
-
-	if (IS_ERR_OR_NULL(mmdvfs_dev))
-		return -EINVAL;
-
-	ret = sscanf(val, "%hhu %u %hhu", &idx, &times[0], &pwr);
-	if (ret == 2) {
-		pwr = 0xff;
-	} else if (ret == 3) {
-		pwr = (u8)(1U << pwr);
-	} else {
-		mtk_mmdvfs_err(mmdvfs_dev->pdev, "input failed:%d idx:%u pwr:%x times:%d",
-			       ret, idx, pwr, times[0]);
-		return -EINVAL;
-	}
-
-	ret = mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFS_PROFILE, idx, pwr, (u32 *)&times);
-	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_DBG, "ret:%d idx:%u pwr:%x times:%u",
-			 ret, idx, pwr, times[0]);
-
-	return ret;
-}
-
-static const struct kernel_param_ops mmdvfs_profile_ops = {
-	.set = mmdvfs_profile_test,
-};
-module_param_cb(profile_test, &mmdvfs_profile_ops, NULL, 0644);
-MODULE_PARM_DESC(profile_test, "trigger mmdvfs profile test");
 
 static inline void mmdvfs_reset_clk(bool enable_vcp)
 {
@@ -1615,7 +1457,7 @@ static inline void mmdvfs_reset_vcp(struct mtk_mmdvfs_dev *mmdvfs_dev)
 
 static void mmdvfs_v3_release_step(struct mtk_mmdvfs_dev *mmdvfs_dev, bool enable_vcp)
 {
-	int last, i, ret = 0;
+	int last, i;
 	void __iomem *vcore_check_rg = mmdvfs_dev->vcore_check_rg;
 
 	if (enable_vcp)
@@ -1639,28 +1481,6 @@ static void mmdvfs_v3_release_step(struct mtk_mmdvfs_dev *mmdvfs_dev, bool enabl
 			last = mmdvfs_dev->last_force_step[i];
 			mtk_mmdvfs_v3_set_force_step_ipi(i, -1);
 			mmdvfs_dev->last_force_step[i] = last;
-		}
-	}
-
-	for (i = 0; i < MMDVFS_USER_NUM; i++) {
-		u8 mux_idx = mmdvfs_dev->mmdvfs_user[i].target_id;
-
-		if (mmdvfs_dev->last_test_set_rate[i]) {
-			mmdvfs_vcp_ipi_send_ex(mmdvfs_dev, TEST_SET_RATE, (i << 4), 0, NULL, true);
-			mmdvfs_dev->last_test_set_rate[i] = 0;
-		}
-		if (mmdvfs_dev->last_test_ap_set_opp[i] != -1) {
-			mmdvfs_mux_set_opp(mmdvfs_dev->mmdvfs_user[i].name,
-					   mmdvfs_dev->mmdvfs_mux[mux_idx].freq[0]);
-			mmdvfs_dev->last_test_ap_set_opp[i] = -1;
-		}
-		if (mmdvfs_dev->last_test_ap_set_rate[i] != -1) {
-			ret = clk_set_rate(mmdvfs_dev->mmdvfs_user_clk[i],
-					   mmdvfs_dev->mmdvfs_mux[mux_idx].freq[0]);
-			if (ret)
-				mtk_mmdvfs_err(mmdvfs_dev->pdev, "ret:%d user:%d freq:%llu", ret, i,
-					       mmdvfs_dev->mmdvfs_mux[mux_idx].freq[0]);
-			mmdvfs_dev->last_test_ap_set_rate[i] = -1;
 		}
 	}
 
@@ -1741,11 +1561,13 @@ static int mmdvfs_mmup_notifier_callback(struct notifier_block *nb, unsigned lon
 		mmdvfs_dev->mmdvfs_rst_clk_done = false;
 		mmdvfs_dev->mmdvfs_release_step_done = false;
 		mmdvfs_dev->mmdvfs_init_done = true;
-		mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFS_INIT, MAX_OPP, MAX_OPP, NULL);
+		mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFS_INIT, MMDVFS_MAX_OPP,
+				    MMDVFS_MAX_OPP, NULL);
 		if (mmdvfs_dev->dpc_fp)
 			mmdvfs_dev->dpc_fp(true, mmdvfs_dev->mmdvfs_vcp_stop);
 		mmdvfs_dev->mmdvfs_vcp_stop = false;
-		mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFSRC_INIT, MAX_OPP, MAX_OPP, NULL);
+		mmdvfs_vcp_ipi_send(mmdvfs_dev, FUNC_MMDVFSRC_INIT, MMDVFS_MAX_OPP,
+				    MMDVFS_MAX_OPP, NULL);
 		if (mmdvfs_dev->mmdvfs_mmup_sram && unlikely(!sram_init)) {
 			mmdvfs_dev->mmdvfs_mmup_sram_va =
 				vcp_device->data->vcp_get_sram_virt(vcp_device) +
@@ -1799,18 +1621,13 @@ static int mmdvfs_mmup_notifier_callback(struct notifier_block *nb, unsigned lon
 	return NOTIFY_DONE;
 }
 
-static int mmdvfs_force_on_callback(struct notifier_block *nb, unsigned long action, void *data)
-{
-	mtk_mmdvfs_enable_vcp(!(action == 0), VCP_PWR_USR_SMI);
-	return NOTIFY_DONE;
-}
 
 static int mmdvfs_vcp_init_thread(void *data)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = data;
 	struct platform_device *pdev = mmdvfs_dev->pdev;
-	struct mtk_vcp_device  *vcp_device;
-	struct platform_device *vcp_pdev;
+	struct mtk_vcp_device  *vcp_device = NULL;
+	struct platform_device *vcp_pdev = NULL;
 	struct device_node *np;
 	int i, retry = 0;
 
@@ -1830,7 +1647,6 @@ static int mmdvfs_vcp_init_thread(void *data)
 			vcp_device = platform_get_drvdata(vcp_pdev);
 	}
 
-	vcp_device = platform_get_drvdata(vcp_pdev);
 	if (!vcp_device) {
 		mtk_mmdvfs_err(pdev, "get vcp device failed\n");
 		return -ENODEV;
@@ -1838,9 +1654,10 @@ static int mmdvfs_vcp_init_thread(void *data)
 
 	mmdvfs_dev->vcp_device = vcp_device;
 
+	retry = 0;
 	while (!vcp_device->data->vcp_is_ready(MMDVFS_MMUP_FEATURE_ID) ||
 	       !vcp_device->data->vcp_is_ready(MMDVFS_VCP_FEATURE_ID)) {
-		if (++retry > MMDVFS_VCP_MAX_COUNT) {
+		if (++retry > MMDVFS_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "vcp and mmup is not ready yet");
 			return -ETIMEDOUT;
 		}
@@ -1849,7 +1666,7 @@ static int mmdvfs_vcp_init_thread(void *data)
 #if IS_ENABLED(CONFIG_MTK_MMDEBUG)
 	retry = 0;
 	while (!mmdebug_is_init_done()) {
-		if (++retry > 100) {
+		if (++retry > MMDVFS_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "mmdebug is not ready yet");
 			return -ETIMEDOUT;
 		}
@@ -1858,7 +1675,7 @@ static int mmdvfs_vcp_init_thread(void *data)
 #endif
 	retry = 0;
 	while (mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_INIT)) {
-		if (++retry > MMDVFS_VCP_MAX_COUNT) {
+		if (++retry > MMDVFS_MAX_RETRY_COUNT) {
 			mtk_mmdvfs_err(pdev, "vcp is not powered on yet");
 			return -ETIMEDOUT;
 		}
@@ -1873,22 +1690,22 @@ static int mmdvfs_vcp_init_thread(void *data)
 
 	writel_relaxed(mmdvfs_dev->mmdvfs_free_run ? 1 : 0, MEM_FREERUN);
 	for (i = 0; i < PWR_MMDVFS_NUM; i++) {
-		writel_relaxed(MAX_OPP, MEM_FORCE_OPP_PWR(i));
-		writel_relaxed(MAX_OPP, MEM_VOTE_OPP_PWR(i));
-		writel_relaxed(MAX_OPP, MEM_PWR_OPP(i));
-		writel_relaxed(MAX_OPP, MEM_PWR_CUR_GEAR(i));
-		writel_relaxed(MAX_OPP, MEM_FORCE_VOL(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_FORCE_OPP_PWR(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_VOTE_OPP_PWR(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_PWR_OPP(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_PWR_CUR_GEAR(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_FORCE_VOL(i));
 		writel_relaxed(UINT_MAX, MEM_CEIL_LEVEL(i));
 	}
 	for (i = 0; i < USER_NUM; i++) {
-		writel_relaxed(MAX_OPP, MEM_VOTE_OPP_USR(i));
-		writel_relaxed(MAX_OPP, MEM_MUX_OPP(i));
-		writel_relaxed(MAX_OPP, MEM_MUX_MIN(i));
-		writel_relaxed(MAX_OPP, MEM_FORCE_CLK(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_VOTE_OPP_USR(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_MUX_OPP(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_MUX_MIN(i));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_FORCE_CLK(i));
 	}
 	for (i = 0; i < MMDVFS_USER_NUM; i++) {
-		writel_relaxed(MAX_OPP, MEM_USR_OPP(i, false));
-		writel_relaxed(MAX_OPP, MEM_USR_OPP(i, true));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_USR_OPP(i, false));
+		writel_relaxed(MMDVFS_MAX_OPP, MEM_USR_OPP(i, true));
 	}
 
 	if (mmdvfs_dev->mmdvfs_lp_mode)
@@ -1917,8 +1734,6 @@ static int mmdvfs_vcp_init_thread(void *data)
 	vcp_device->data->vcp_register_notify(MMDVFS_HFRP_FEATURE_ID,
 					      &mmdvfs_dev->mmdvfs_mmup_notifier);
 
-	mmdvfs_dev->force_on_notifier.notifier_call = mmdvfs_force_on_callback;
-
 	if (mmdvfs_dev->force_vol != 0xff)
 		mmdvfs_force_voltage_by_vcp(mmdvfs_dev->force_vol >> 4 & 0xf,
 					    mmdvfs_dev->force_vol & 0xf);
@@ -1942,7 +1757,7 @@ int mmdvfs_mux_set_opp(const char *name, unsigned long rate)
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	struct mtk_mux_user *user;
 	struct mmdvfs_mux *mux;
-	int i, ret = 0;
+	int i;
 	u64 ns = sched_clock(), sec = ns / 1000000000, usec = (ns / 1000) % 1000000;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
@@ -1966,13 +1781,15 @@ int mmdvfs_mux_set_opp(const char *name, unsigned long rate)
 	user->rate = rate;
 	mux->rate = 0ULL;
 
-	for (i = 0; i < mux->user_num; i++)
+	for (i = 0; i < mux->user_num; i++) {
 		if (mux->rate < mux->user[i]->rate)
 			mux->rate = mux->user[i]->rate;
+	}
 
-	for (i = 0; i < mux->freq_num; i++)
+	for (i = 0; i < mux->freq_num; i++) {
 		if (mux->rate <= mux->freq[i])
 			break;
+	}
 
 	mux->opp = (mux->freq_num - ((i == mux->freq_num) ? (i - 1) : i) - 1);
 
@@ -1986,17 +1803,9 @@ int mmdvfs_mux_set_opp(const char *name, unsigned long rate)
 	if (mux->opp == mux->last)
 		return 0;
 
-	if (!ret) {
-		user->undo_rate = 0UL;
-		mux->last = mux->opp;
-	}
+	user->undo_rate = 0UL;
+	mux->last = mux->opp;
 
-	if (ret)
-		user->undo_rate = user->rate;
-
-	mtk_mmdvfs_debug (mmdvfs_dev->pdev, LOG_CLK_OPS,
-		       "ret:%d name:%s rate:%lu user:%d name:%s rate:%lu undo:%lu",
-		       ret, name, rate, user->id, user->name, user->rate, user->undo_rate);
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_CLK_OPS,
 		       "mux:%u name:%s rate:%llu freq_num:%u opp:%d last:%d",
 		       mux->id, mux->name, mux->rate, mux->freq_num, mux->opp, mux->last);
@@ -2038,9 +1847,9 @@ static int mmdvfs_mux_get_opp(const char *name)
 			 name, opp, id, mmdvfs_dev->mmdvfs_mux[id].name,
 			 mmdvfs_dev->mmdvfs_mux[id].rate,
 			 mmdvfs_dev->mmdvfs_mux[id].opp,
-			 level_to_opp(mmdvfs_dev->mmdvfs_mux, id, opp));
+			 opp_to_level(mmdvfs_dev->mmdvfs_mux, id, opp));
 
-	return level_to_opp(mmdvfs_dev->mmdvfs_mux, id, opp);
+	return opp_to_level(mmdvfs_dev->mmdvfs_mux, id, opp);
 }
 
 static unsigned long mmdvfs_mux_get_rate(const char *name)
@@ -2051,9 +1860,10 @@ static unsigned long mmdvfs_mux_get_rate(const char *name)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); i++)
+	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); i++) {
 		if (!strncmp(mmdvfs_dev->mmdvfs_user[i].name, name, 16))
 			break;
+	}
 
 	if (i >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid name:%s", name);
@@ -2098,8 +1908,10 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 	struct platform_device *larb_pdev;
 	struct clk_hw_onecell_data *data;
 	struct task_struct *kthr_vcp;
+	u32 vcp_mux_id, user_target_id;
 	const char *name = NULL;
 	int i, j, ret;
+	u8 user_num;
 	u32 val;
 
 	mmdvfs_dev = devm_kzalloc(&pdev->dev, sizeof(*mmdvfs_dev), GFP_KERNEL);
@@ -2112,7 +1924,11 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 	mmdvfs_dev->mmdvfs_mux_version = true;
 	mmdvfs_dev->mmup_ena = true;
 	mmdvfs_dev->mmdvfs_free_run = of_property_read_bool(node, "mediatek,free-run");
-	of_property_read_s32(node, "mediatek,dpsw-thres", &mmdvfs_dev->dpsw_thr);
+	ret = of_property_read_s32(node, "mediatek,dpsw-thres", &mmdvfs_dev->dpsw_thr);
+	if (ret < 0) {
+		mtk_mmdvfs_err(mmdvfs_dev->pdev, "Failed to read dpsw-thres, %d\n", ret);
+		mmdvfs_dev->dpsw_thr = DEFAULT_DPSW_THR_VALUE;
+	}
 	mmdvfs_dev->mmdvfs_restore_step = of_property_read_bool(node, "mediatek,restore-step");
 	mmdvfs_dev->mmdvfs_mmup_sram = of_property_read_bool(node, "mediatek,mmup-sram");
 
@@ -2129,6 +1945,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		if (!device_link_add(mmdvfs_dev->mmdvfs_v3_dev, &larb_pdev->dev,
 				     DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS)) {
 			mtk_mmdvfs_err(pdev, "device_link_add larb failed");
+			of_node_put(larb);
 			return -EINVAL;
 		}
 		pm_runtime_enable(mmdvfs_dev->mmdvfs_v3_dev);
@@ -2184,6 +2001,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				       name, clk);
 			return PTR_ERR_OR_ZERO(clk);
 		}
+		clk_put(clk);
 		mmdvfs_dev->mmdvfs_mux[i].target_name = name;
 
 		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-opp-table", i, &handle);
@@ -2208,21 +2026,24 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				}
 				mmdvfs_dev->mmdvfs_mux[i].freq[j] = freq;
 				j += 1;
+				if (j >= MMDVFS_MAX_OPP)
+					break;
 			}
 		} while (opp);
 		of_node_put(table);
 
 		mmdvfs_dev->mmdvfs_mux[i].freq_num = j;
 		mmdvfs_dev->mmdvfs_mux[i].rate = MMDVFS_DEFAULT_RATE;
-		mmdvfs_dev->mmdvfs_mux[i].opp = MAX_OPP;
-		mmdvfs_dev->mmdvfs_mux[i].last = MAX_OPP;
+		mmdvfs_dev->mmdvfs_mux[i].opp = MMDVFS_MAX_OPP;
+		mmdvfs_dev->mmdvfs_mux[i].last = MMDVFS_MAX_OPP;
 
-		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-vcp-mux-id", i, &j);
+		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-vcp-mux-id",
+						 i, &vcp_mux_id);
 		if (ret) {
-			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, j);
+			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, vcp_mux_id);
 			return ret;
 		}
-		mmdvfs_dev->mmdvfs_mux[i].vcp_mux_id = j;
+		mmdvfs_dev->mmdvfs_mux[i].vcp_mux_id = vcp_mux_id;
 	}
 
 	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); i++) {
@@ -2235,17 +2056,20 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		}
 		mmdvfs_dev->mmdvfs_user[i].name = name;
 
-		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-user-target", i, &j);
-		if (ret || j >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux)) {
-			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, j);
+		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-user-target",
+						 i, &user_target_id);
+		if (ret || user_target_id >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux)) {
+			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, user_target_id);
 			return ret;
 		}
-		mmdvfs_dev->mmdvfs_user[i].target_name = mmdvfs_dev->mmdvfs_mux[j].name;
-		mmdvfs_dev->mmdvfs_user[i].target_id = j;
+		mmdvfs_dev->mmdvfs_user[i].target_name =
+			mmdvfs_dev->mmdvfs_mux[user_target_id].name;
+		mmdvfs_dev->mmdvfs_user[i].target_id = user_target_id;
 
-		mmdvfs_dev->mmdvfs_mux[j].user[mmdvfs_dev->mmdvfs_mux[j].user_num] =
+		user_num = mmdvfs_dev->mmdvfs_mux[user_target_id].user_num;
+		mmdvfs_dev->mmdvfs_mux[user_target_id].user[user_num] =
 			&mmdvfs_dev->mmdvfs_user[i];
-		mmdvfs_dev->mmdvfs_mux[j].user_num += 1;
+		mmdvfs_dev->mmdvfs_mux[user_target_id].user_num += 1;
 
 		mmdvfs_dev->mmdvfs_user[i].rate = MMDVFS_DEFAULT_RATE;
 		mmdvfs_dev->mmdvfs_user[i].undo_rate = MMDVFS_DEFAULT_RATE;
@@ -2256,10 +2080,10 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				 "user:%u %s target:%s mux:%u name:%s target:%s freq:%u num:%u",
 				 mmdvfs_dev->mmdvfs_user[i].id, mmdvfs_dev->mmdvfs_user[i].name,
 				 mmdvfs_dev->mmdvfs_user[i].target_name,
-				 mmdvfs_dev->mmdvfs_mux[j].id, mmdvfs_dev->mmdvfs_mux[j].name,
-				 mmdvfs_dev->mmdvfs_mux[j].target_name,
-				 mmdvfs_dev->mmdvfs_mux[j].freq_num,
-				 mmdvfs_dev->mmdvfs_mux[j].user_num);
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].id, mmdvfs_dev->mmdvfs_mux[user_target_id].name,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].target_name,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].freq_num,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].user_num);
 	}
 
 	data = mmdvfs_alloc_clk_data(ARRAY_SIZE(mmdvfs_dev->mmdvfs_user));
@@ -2290,11 +2114,6 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		mmdvfs_dev->last_vote_step[i] = -1;
 		mmdvfs_dev->last_force_step[i] = -1;
 		mmdvfs_dev->last_force_volt[i] = -1;
-	}
-
-	for (i = 0; i < MMDVFS_USER_NUM; i++) {
-		mmdvfs_dev->last_test_ap_set_opp[i] = -1;
-		mmdvfs_dev->last_test_ap_set_rate[i] = -1;
 	}
 
 	of_property_read_s32(node, "kernel-log-level", &mmdvfs_log_level);

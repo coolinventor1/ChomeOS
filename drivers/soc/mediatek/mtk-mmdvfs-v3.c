@@ -314,6 +314,13 @@ static int mmdvfs_vcp_ipi_send(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_func_
 	return mmdvfs_vcp_ipi_send_ex(mmdvfs_dev, func, idx, opp, data, !(mmdvfs_dev->mmup_ena));
 }
 
+static inline int rate_to_opp(struct mtk_mmdvfs_clk *clk, int rate)
+{
+	int opp;
+	opp = (clk->freq_num - ((rate == clk->freq_num) ? (rate - 1) : rate) - 1);
+	return opp;
+}
+
 static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned long parent_rate)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
@@ -334,7 +341,7 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 			break;
 	}
 
-	opp = (clk->freq_num - ((i == clk->freq_num) ? (i - 1) : i) - 1);
+	opp = rate_to_opp(clk, i);
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_CLK_OPS,
 			 "user_id:%u clk_id:%u opp:%u rate:%lu opp:%u",
 			 clk->user_id, clk->clk_id, clk->opp, rate, opp);
@@ -923,7 +930,7 @@ static int mmdvfs_force_step_by_vcp_ipi(const u8 pwr_idx, const s8 opp)
 	struct mmdvfs_mux *mux;
 	int ret, *last;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
 		return -EINVAL;
@@ -963,7 +970,7 @@ int mmdvfs_force_step_by_vcp(const u8 pwr_idx, const s8 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
 		return -EINVAL;
@@ -1104,7 +1111,7 @@ int mmdvfs_force_voltage_by_vcp(const u8 pwr_idx, const s8 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
 		return -EINVAL;
@@ -1149,7 +1156,7 @@ int mmdvfs_force_rc_clock_by_vcp(const u8 pwr_idx, const s8 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
 		return -EINVAL;
@@ -1182,7 +1189,7 @@ int mmdvfs_force_single_clock_by_vcp(const u8 mux_idx, const s8 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || mux_idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || mux_idx >= MMDVFS_MUX_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d mux_idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, mux_idx);
 		return -EINVAL;
@@ -1217,7 +1224,7 @@ static int mmdvfs_vote_step_by_vcp_ipi(const u8 pwr_idx, const s8 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
 		return -EINVAL;
@@ -1257,7 +1264,7 @@ int mmdvfs_vote_step_by_vcp(const u8 pwr_idx, const s8 opp)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (!mmdvfs_dev->mmdvfs_mux_version || idx >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid:%d pwr_idx:%u idx:%u",
 			       mmdvfs_dev->mmdvfs_mux_version, pwr_idx, idx);
 		return -EINVAL;
@@ -1763,11 +1770,11 @@ int mmdvfs_mux_set_opp(const char *name, unsigned long rate)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); i++)
+	for (i = 0; i < MMDVFS_USER_NUM; i++)
 		if (!strncmp(mmdvfs_dev->mmdvfs_user[i].name, name, 16))
 			break;
 
-	if (i >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (i >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid name:%s rate:%lu", name, rate);
 		return -EINVAL;
 	}
@@ -1817,13 +1824,13 @@ EXPORT_SYMBOL(mmdvfs_mux_set_opp);
 static int mmdvfs_mux_get_opp(const char *name)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
-	u8 id = ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux), opp = 0xff;
+	u8 id = MMDVFS_MUX_NUM, opp = 0xff;
 	int i;
 
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux); i++) {
+	for (i = 0; i < MMDVFS_MUX_NUM; i++) {
 		if (!strncmp(mmdvfs_dev->mmdvfs_mux[i].target_name, name, 16))
 			if (mmdvfs_dev->mmdvfs_mux[i].opp < opp) {
 				id = i;
@@ -1831,7 +1838,7 @@ static int mmdvfs_mux_get_opp(const char *name)
 			}
 	}
 
-	if (id >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux)) {
+	if (id >= MMDVFS_MUX_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid name:%s id:%d", name, id);
 		return -EINVAL;
 	}
@@ -1860,12 +1867,12 @@ static unsigned long mmdvfs_mux_get_rate(const char *name)
 	if (IS_ERR_OR_NULL(mmdvfs_dev))
 		return -EINVAL;
 
-	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); i++) {
+	for (i = 0; i < MMDVFS_USER_NUM; i++) {
 		if (!strncmp(mmdvfs_dev->mmdvfs_user[i].name, name, 16))
 			break;
 	}
 
-	if (i >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_user)) {
+	if (i >= MMDVFS_USER_NUM) {
 		mtk_mmdvfs_err(mmdvfs_dev->pdev, "invalid name:%s", name);
 		return -EINVAL;
 	}
@@ -1884,12 +1891,13 @@ static struct dfs_ops mmdvfs_mux_dfs_ops = {
 	.get_rate = mmdvfs_mux_get_rate,
 };
 
-static struct clk_hw_onecell_data *mmdvfs_alloc_clk_data(unsigned int clk_num)
+static struct clk_hw_onecell_data *mmdvfs_alloc_clk_data(struct platform_device *pdev,
+							 unsigned int clk_num)
 {
 	struct clk_hw_onecell_data *clk_data;
 	int i;
 
-	clk_data = kzalloc(struct_size(clk_data, hws, clk_num), GFP_KERNEL);
+	clk_data = devm_kzalloc(&pdev->dev, struct_size(clk_data, hws, clk_num), GFP_KERNEL);
 	if (!clk_data)
 		return NULL;
 
@@ -1974,7 +1982,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 			mtk_mmdvfs_err(mmdvfs_dev->pdev, "get vcore level failed");
 	}
 
-	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux); i++) {
+	for (i = 0; i < MMDVFS_MUX_NUM; i++) {
 		struct device_node *table, *opp = NULL;
 		struct clk *clk;
 		phandle handle;
@@ -2046,7 +2054,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		mmdvfs_dev->mmdvfs_mux[i].vcp_mux_id = vcp_mux_id;
 	}
 
-	for (i = 0; i < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); i++) {
+	for (i = 0; i < MMDVFS_USER_NUM; i++) {
 		mmdvfs_dev->mmdvfs_user[i].id = i;
 
 		ret = of_property_read_string_index(node, "mediatek,mmdvfs-user-names", i, &name);
@@ -2058,7 +2066,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 
 		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-user-target",
 						 i, &user_target_id);
-		if (ret || user_target_id >= ARRAY_SIZE(mmdvfs_dev->mmdvfs_mux)) {
+		if (ret || user_target_id >= MMDVFS_MUX_NUM) {
 			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, user_target_id);
 			return ret;
 		}
@@ -2086,17 +2094,15 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].user_num);
 	}
 
-	data = mmdvfs_alloc_clk_data(ARRAY_SIZE(mmdvfs_dev->mmdvfs_user));
+	data = mmdvfs_alloc_clk_data(pdev, MMDVFS_USER_NUM);
 	if (!data)
 		return -ENOMEM;
 
-	ret = mtk_clk_mux_register_user_clks(mmdvfs_dev->mmdvfs_user,
-					     ARRAY_SIZE(mmdvfs_dev->mmdvfs_user),
+	ret = mtk_clk_mux_register_user_clks(mmdvfs_dev->mmdvfs_user, MMDVFS_USER_NUM,
 					     &mmdvfs_mux_lock, data, &pdev->dev);
 	if (ret) {
-		mtk_mmdvfs_err(pdev, "failed:%d user:%p size:%lu data:%p",
-			       ret, mmdvfs_dev->mmdvfs_user,
-			       ARRAY_SIZE(mmdvfs_dev->mmdvfs_user), data);
+		mtk_mmdvfs_err(pdev, "failed:%d user:%p size:%d data:%p",
+			       ret, mmdvfs_dev->mmdvfs_user, MMDVFS_USER_NUM, data);
 		return ret;
 	}
 
@@ -2195,7 +2201,7 @@ static int mmdvfs_user_probe(struct platform_device *pdev)
 
 	for (i = 0; i < clk_num; i++) {
 		clk_name = clks[i].id;
-		for (j = 0; j < ARRAY_SIZE(mmdvfs_dev->mmdvfs_user); j++) {
+		for (j = 0; j < MMDVFS_USER_NUM; j++) {
 			if (!strncmp(mmdvfs_dev->mmdvfs_user[j].name, clk_name, 16)) {
 				mmdvfs_dev->mmdvfs_user_clk[j] = clks[i].clk;
 				dev_dbg(&pdev->dev, "user: %d name: %12s", j, clk_name);

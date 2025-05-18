@@ -314,6 +314,13 @@ static int mmdvfs_vcp_ipi_send(struct mtk_mmdvfs_dev *mmdvfs_dev, enum ipi_func_
 	return mmdvfs_vcp_ipi_send_ex(mmdvfs_dev, func, idx, opp, data, !(mmdvfs_dev->mmup_ena));
 }
 
+static inline int rate_to_opp(struct mtk_mmdvfs_clk *clk, int rate)
+{
+	int opp;
+	opp = (clk->freq_num - ((rate == clk->freq_num) ? (rate - 1) : rate) - 1);
+	return opp;
+}
+
 static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned long parent_rate)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
@@ -334,7 +341,7 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 			break;
 	}
 
-	opp = (clk->freq_num - ((i == clk->freq_num) ? (i - 1) : i) - 1);
+	opp = rate_to_opp(clk, i);
 	mtk_mmdvfs_debug(mmdvfs_dev->pdev, LOG_CLK_OPS,
 			 "user_id:%u clk_id:%u opp:%u rate:%lu opp:%u",
 			 clk->user_id, clk->clk_id, clk->opp, rate, opp);

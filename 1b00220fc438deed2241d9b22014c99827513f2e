@@ -1856,6 +1856,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2780eba8_2ddd1945",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-18T09:49:10Z",
+      "side": 1,
+      "message": "DPSW (Dual Power Switch) is used to switch between two power source inputs. DPSW-thres is the threshold for switching. When the opp  exceeds the threshold, VMM needs to be enabled to provide power. The MMDVFS command request is not handled by the regulator, so it needs to be enabled separately.",
+      "parentUuid": "2f265a2c_2a0666d5",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a6a0622_b5013554",

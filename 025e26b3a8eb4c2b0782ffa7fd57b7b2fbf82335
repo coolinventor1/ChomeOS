@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95001ec5_e1fc3314",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-18T11:09:10Z",
+      "side": 1,
+      "message": "Are `\u003d\u003d 0` and `\u003d\u003d MAX_FREQ` acceptable? The validity checks in other places seem to be `\u003e 0 \u0026\u0026 \u003c MAX_FREQ`",
+      "revId": "025e26b3a8eb4c2b0782ffa7fd57b7b2fbf82335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

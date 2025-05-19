@@ -47,6 +47,8 @@
 #define REG_DEVICE_ID_L 0x02
 #define REG_DEVICE_ID_H 0x03
 #define REG_DEV_VERSION 0x04
+#define DEV_VERSION_A0 0xA0
+#define DEV_VERSION_C0 0xC0
 
 #define RX_REG_BANK 0x0F
 #define M_MIPIRX_BANK 0x01
@@ -64,6 +66,7 @@
 #define B_V_CHG BIT(0)
 #define RX_REG_INT_STATUS_02 0x22
 #define B_INI_V_STB BIT(5)
+#define RX_REG_MPPCLKI 0x12
 
 #define RX_REG_HFP_L 0x30
 #define RX_REG_HFP_H 0x31
@@ -76,6 +79,7 @@
 #define RX_REG_HTOTAL_L 0x48
 #define RX_REG_HTOTAL_H 0x49
 
+#define RX_REG_SELDCLK 0x24
 #define RX_REG_VFP_L 0x3A
 #define RX_REG_VFP_H 0x3B
 #define RX_REG_VSW_L 0x3C
@@ -88,10 +92,18 @@
 #define B_MIPI_H_POL BIT(0)
 #define B_MIPI_V_POL BIT(1)
 
+#define RX_REG_DSCCTRL 0x25
+#define RX_REG_SYNC_NUM 0x4D
+#define RX_REG_BSP_SEL 0x1F
+#define RX_REG_PWD_CTRL 0xE0
+#define RX_REG_ENVRR 0x1AC
+#define RX_REG_ENVBLk 0x1AD
+
 #define RX_REG_D2P_RESET 0xA0
 #define RX_REG_D2P_CTRL 0xA1
 #define RX_REG_AUTO_D2P_RESET 0xA2
 #define RX_REG_TUNEOPT 0xA9
+#define RX_REG_TUNETHRE 0xAA
 #define RX_REG_DSC_RESET 0xAB
 #define RX_REG_DSC_VFRD 0xAC
 
@@ -106,6 +118,7 @@
 #define RX_REG_MV_MAX 0x146
 #define RX_REG_FORCE_M 0x147
 #define B_FORCE_MHT_STB BIT(0)
+#define B_FORCE_MVT_STB BIT(3)
 #define RX_REG_MIPI_CTRL02 0x14E
 #define B_FIFO_RST BIT(5)
 
@@ -276,6 +289,29 @@
 #define B_EN_GEN BIT(4)
 #define B_GEN_RP BIT(5)
 
+#define TX_REG_VH_TIME 0x165
+#define TX_REG_PG_HFP_L 0x150
+#define TX_REG_PG_HFP_H 0x151
+#define TX_REG_PG_HSW_L 0x152
+#define TX_REG_PG_HSW_H 0x153
+#define TX_REG_PG_HBP_L 0x154
+#define TX_REG_PG_HBP_H 0x155
+#define TX_REG_PG_DEW_L 0x156
+#define TX_REG_PG_DEW_H 0x157
+#define TX_REG_PG_HVR2_L 0x158
+#define TX_REG_PG_HVR2_H 0x159
+#define TX_REG_PG_VFP_L 0x15A
+#define TX_REG_PG_VFP_H 0x15B
+#define TX_REG_PG_VSW_L 0x15C
+#define TX_REG_PG_VSW_H 0x15D
+#define TX_REG_PG_VBP_L 0x15E
+#define TX_REG_PG_VBP_H 0x15F
+#define TX_REG_PG_VDEW_L 0x160
+#define TX_REG_PG_HDEW_H 0x161
+#define TX_REG_PG_VFP2_L 0x162
+#define TX_REG_PG_VFP2_H 0x163
+#define TX_REG_PG_POL 0x164
+
 #define TX_REG_AVIINFO_DB00 0x1D0
 #define TX_REG_AVIINFO_DB01 0x1D1
 #define TX_REG_AVIINFO_DB02 0x1D2
@@ -356,6 +392,9 @@
 #define MAX_HDCP_DOWN_STREAM_COUNT 127
 #define HDCP_SHA1_FIFO_LEN (MAX_HDCP_DOWN_STREAM_COUNT * DRM_HDCP_KSV_LEN + 10)
 
+#define HI_BYTE(x) (((x) >> 8) & 0xFF)
+#define LO_BYTE(x) ((x) & 0xFF)
+
 enum video_state {
 	it61620_VIDEO_OFF = 0x00,
 	it61620_VIDEO_WAIT,
@@ -395,12 +434,7 @@ enum it61620_audio_type {
 	NLPCM,
 };
 
-enum chip_id {
-	ID_IT61620 = 0,
-};
-
 struct it6162_chip_info {
-	enum chip_id id;
 	u16 vid;
 	u16 pid;
 	u8 rid;
@@ -435,9 +469,9 @@ struct it61620_hdmi_afe_setting {
 };
 
 struct it61620_platform_data {
-	struct regulator *pwr18;
+	struct regulator *ovdd1833;
 	struct regulator *ivdd;
-	struct regulator *ovdd;
+	struct regulator *ovdd33;
 	struct gpio_desc *gpiod_reset;
 };
 
@@ -460,12 +494,11 @@ struct it61620 {
 
 	struct delayed_work hdcp_work;
 
-	bool bridge_enable;
-
 	struct it61620_platform_data pdata;
 	bool powered;
 	bool is_hdmi;
 	bool en_audio;
+	u8 dev_ver;
 
 	wait_queue_head_t wq;
 
@@ -696,6 +729,8 @@ static void it61620_mipi_reset_video(struct it61620 *it61620)
 
 static void it61620_mipi_m2p_reset(struct it61620 *it61620)
 {
+	if (it61620->dev_ver != DEV_VERSION_A0)
+		return;
 	it61620_mipi_reg_set(it61620, RX_REG_MIPI_CTRL02, B_FIFO_RST, B_FIFO_RST);
 	usleep_range(1000, 2000);
 	it61620_mipi_reg_set(it61620, RX_REG_MIPI_CTRL02, B_FIFO_RST, 0x00);
@@ -724,6 +759,7 @@ static void it61620_mipi_d2p_reset(struct it61620 *it61620)
 static void it61620_mipi_reset(struct it61620 *it61620)
 {
 	unsigned int val;
+	u8 dev_ver = it61620->dev_ver;
 	struct it61620_mipirx *mipirx = &it61620->mipirx_config;
 
 	it61620_mipi_reg_set(it61620, RX_REG_RESET_CTRL, B_REF_CLOCK_RESET,
@@ -738,17 +774,26 @@ static void it61620_mipi_reset(struct it61620 *it61620)
 	it61620_mipi_reg_write(it61620, RX_REG_LP_CTRL, 0x0C);
 	it61620_mipi_reg_write(it61620, RX_REG_AUTO_SYNC, 0x01);
 	it61620_mipi_reg_write(it61620, RX_REG_MV_MAX, 0x0F);
-	it61620_mipi_reg_write(it61620, RX_REG_MIPI_CTRL02, B_FIFO_RST);
 	it61620_mipi_reg_write(it61620, RX_REG_FORCE_M, B_FORCE_MHT_STB);
 
 	it61620_mipi_reg_write(it61620, RX_REG_MIPI_CTRL01, 0x2C);
 	it61620_mipi_reg_write(it61620, RX_REG_AUTO_D2P_RESET, 0x13);
 	it61620_mipi_reg_write(it61620, RX_REG_D2P_CTRL, 0x28);
 	it61620_mipi_reg_write(it61620, RX_REG_TUNEOPT, 0x9C);
-	it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, 0x00);
 
 	it61620_mipi_reg_set(it61620, RX_REG_CLK_CTRL, 0x30, 0x20);
 
+	if (dev_ver != DEV_VERSION_A0) {
+		it61620_mipi_reg_write(it61620, RX_REG_TUNETHRE, 0x02);
+		it61620_mipi_reg_write(it61620, RX_REG_AUTO_D2P_RESET, 0x83);
+		it61620_mipi_reg_set(it61620, RX_REG_FORCE_M, B_FORCE_MVT_STB, B_FORCE_MVT_STB);
+		it61620_mipi_reg_set(it61620, RX_REG_SYNC_NUM, 0xF7, 0x44);
+		it61620_mipi_reg_set(it61620, RX_REG_BSP_SEL, 0x03, 0x02);
+		it61620_mipi_reg_set(it61620, RX_REG_PWD_CTRL, 0x24, 0x24);
+		it61620_mipi_reg_set(it61620, RX_REG_ENVRR, 0x01, 0x00);
+		it61620_mipi_reg_write(it61620, RX_REG_ENVBLk, 0x00);
+		it61620_mipi_reg_set(it61620, RX_REG_DSCCTRL, 0x40, 0x00);
+	}
 	val = (mipirx->lane_num - 1) |
 	      (mipirx->pn_swap ? B_MIPI_PN_SWAP : 0x00) |
 	      (mipirx->lane_swap ? B_MIPI_LANE_SWAP : 0x00);
@@ -793,19 +838,19 @@ static void it61620_mipi_irq_handler(struct it61620 *it61620)
 
 static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 {
-	int htotal, hfp, hsw, hbp, hdew;
-	int vtotal, vfp, vsw, vbp, vdew;
-	int hpol = 0, vpol = 0, prog = true;
-	int clock;
+	u32 htotal, hfp, hsw, hbp, hdew;
+	u32 vtotal, vfp, vsw, vbp, vdew;
+	u32 clock;
+	bool hpol_high = 0, vpol_high = 0, prog = true;
 	struct videomode *vm = &it61620->vm;
 
 	it61620_show_drm_video_mode(it61620, &it61620->vm);
 
 	if (vm->flags & DISPLAY_FLAGS_HSYNC_HIGH)
-		hpol = 1;
+		hpol_high = true;
 
 	if (vm->flags & DISPLAY_FLAGS_VSYNC_HIGH)
-		vpol = 1;
+		vpol_high = true;
 
 	if (vm->flags & DISPLAY_FLAGS_INTERLACED)
 		prog = false;
@@ -826,39 +871,89 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 	vtotal = vm->vactive + vm->vfront_porch + vm->vsync_len +
 		 vm->vback_porch;
 
+	if (it61620->dev_ver != DEV_VERSION_A0) {
+		if (clock > 180000)
+			it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x0C);
+		else
+			it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, 0x18);
+	}
+
 	if (hdew > 1920)
 		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, 0x50);
 	else
-		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, hdew / 24);
+		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, hdew / 36);
 
-	it61620_mipi_reg_write(it61620, RX_REG_HFP_L, hfp & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_HFP_H, (hfp >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_HFP_L, LO_BYTE(hfp));
+	it61620_mipi_reg_write(it61620, RX_REG_HFP_H, HI_BYTE(hfp));
 
-	it61620_mipi_reg_write(it61620, RX_REG_HSW_L, hsw & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_HSW_H, (hsw >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_HSW_L, LO_BYTE(hsw));
+	it61620_mipi_reg_write(it61620, RX_REG_HSW_H, HI_BYTE(hsw));
 
-	it61620_mipi_reg_write(it61620, RX_REG_HBP_L, hbp & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_HBP_H, (hbp >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_HBP_L, LO_BYTE(hbp));
+	it61620_mipi_reg_write(it61620, RX_REG_HBP_H, HI_BYTE(hbp));
 
-	it61620_mipi_reg_write(it61620, RX_REG_HDEW_L, hdew & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_HDEW_H, (hdew >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_HDEW_L, LO_BYTE(hdew));
+	it61620_mipi_reg_write(it61620, RX_REG_HDEW_H, HI_BYTE(hdew));
 
-	it61620_mipi_reg_write(it61620, RX_REG_HTOTAL_L, htotal & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_HTOTAL_H, (htotal >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_HTOTAL_L, LO_BYTE(htotal));
+	it61620_mipi_reg_write(it61620, RX_REG_HTOTAL_H, HI_BYTE(htotal));
 
-	it61620_mipi_reg_write(it61620, RX_REG_VFP_L, vfp & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_VFP_H, (vfp >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_VFP_L, LO_BYTE(vfp));
+	it61620_mipi_reg_write(it61620, RX_REG_VFP_H, HI_BYTE(vfp));
 
-	it61620_mipi_reg_write(it61620, RX_REG_VSW_L, vsw & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_VSW_H, (vsw >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_VSW_L, LO_BYTE(vsw));
+	it61620_mipi_reg_write(it61620, RX_REG_VSW_H, HI_BYTE(vsw));
 
-	it61620_mipi_reg_write(it61620, RX_REG_VBP_L, vbp & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_VBP_H, (vbp >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_VBP_L, LO_BYTE(vbp));
+	it61620_mipi_reg_write(it61620, RX_REG_VBP_H, HI_BYTE(vbp));
 
-	it61620_mipi_reg_write(it61620, RX_REG_VDEW_L, vdew & 0xFF);
-	it61620_mipi_reg_write(it61620, RX_REG_VDEW_H, (vdew >> 8) & 0x3F);
+	it61620_mipi_reg_write(it61620, RX_REG_VDEW_L, LO_BYTE(vdew));
+	it61620_mipi_reg_write(it61620, RX_REG_VDEW_H, HI_BYTE(vdew));
 
-	it61620_mipi_reg_set(it61620, RX_REG_POL, 0x03, ((!vpol) << 1) | (!hpol));
+	it61620_mipi_reg_set(it61620, RX_REG_POL, 0x03, ((!vpol_high) << 1) | (!hpol_high));
+
+	if (it61620->dev_ver == DEV_VERSION_A0 &&
+	    hdew == 2560 && vdew == 1440 && clock == 241500) {
+		dev_dbg(it61620->dev, "device A0 2560x1440@60");
+		it61620_mipi_reg_set(it61620, RX_REG_MPPCLKI, 0x80, 0x80);
+		it61620_hdmi_reg_set(it61620, TX_REG_VH_TIME, 0x48, 0x48);
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HFP_L, LO_BYTE(hfp));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HFP_H, HI_BYTE(hfp));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HSW_L, LO_BYTE(hsw));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HSW_H, HI_BYTE(hsw));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HBP_L, LO_BYTE(hbp));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HBP_H, HI_BYTE(hbp));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_DEW_L, LO_BYTE(hdew));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_DEW_H, HI_BYTE(hdew));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HVR2_L, 0xFF);
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HVR2_H, 0x0F);
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP_L, LO_BYTE(vfp));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP_H, HI_BYTE(vfp));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VSW_L, LO_BYTE(vsw));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VSW_H, HI_BYTE(vsw));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VBP_L, LO_BYTE(vbp));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VBP_H, HI_BYTE(vbp));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VDEW_L, LO_BYTE(vdew));
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_HDEW_H, HI_BYTE(vdew));
+
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP2_L, 0xFF);
+		it61620_hdmi_reg_write(it61620, TX_REG_PG_VFP2_H, 0x0F);
+
+		it61620_hdmi_reg_set(it61620, TX_REG_PG_POL, 0x07, ((vpol_high) << 1) | (hpol_high));
+
+	} else {
+		it61620_mipi_reg_set(it61620, RX_REG_MPPCLKI, 0x80, 0x00);
+		it61620_hdmi_reg_set(it61620, TX_REG_VH_TIME, 0x48, 0x00);
+	}
 
 	it61620_mipi_d2p_reset(it61620);
 }
@@ -1434,11 +1529,9 @@ static void it61620_hdmi_irq_hpd(struct it61620 *it61620)
 	if (!it61620_hdmi_get_hpd_status(it61620)) {
 		it61620_stop_hdcp_work(it61620);
 		it61620_hdmi_disable_afe(it61620);
-	} else {
-		if (it61620->video_state == it61620_VIDEO_ON) {
-			it61620_hdmi_fire_afe(it61620);
-			it61620_start_hdcp_work(it61620);
-		}
+	} else if (it61620->video_state == it61620_VIDEO_ON) {
+		it61620_hdmi_fire_afe(it61620);
+		it61620_start_hdcp_work(it61620);
 	}
 }
 
@@ -1543,7 +1636,7 @@ static void it61620_hdmi_audio_set_ncts(struct it61620 *it61620)
 		n = 24576;
 		break;
 	default:
-		dev_dbg(dev, "Error: AudFmt Error !!!\n");
+		dev_err(dev, "Error: AudFmt Error !!!\n");
 	}
 
 	it61620_hdmi_reg_write(it61620, TX_REG_AUDPKT_N_0, (u8)((n) & 0xFF));
@@ -1735,6 +1828,8 @@ static int it61620_enable_devices(struct it61620 *it61620)
 
 		return -ENODEV;
 	}
+
+	it61620->dev_ver = device_id[4];
 	return 0;
 }
 
@@ -1753,7 +1848,7 @@ static void it61620_int_enable(struct it61620 *it61620)
 
 static int it61620_reset_init(struct it61620 *it61620)
 {
-	 it61620_hw_reset(it61620);
+	it61620_hw_reset(it61620);
 
 	if (it61620_enable_devices(it61620) < 0)
 		return -ENODEV;
@@ -1778,50 +1873,50 @@ static int it61620_poweron(struct it61620 *it61620)
 		return 0;
 	}
 
-	if (pdata->ivdd) {
-		err = regulator_enable(pdata->ivdd);
-		if (err) {
-			dev_err(dev, "Failed to enable IVDD: %d",
-				err);
-			return err;
-		}
+	err = regulator_enable(pdata->ivdd);
+	if (err) {
+		dev_err(dev, "Failed to enable IVDD: %d", err);
+		goto poweron_exit;
 	}
 
-	if (pdata->pwr18) {
-		err = regulator_enable(pdata->pwr18);
-		if (err) {
-			dev_err(dev, "Failed to enable VDD18: %d",
-				err);
-			return err;
-		}
+	err = regulator_enable(pdata->ovdd1833);
+	if (err) {
+		dev_err(dev, "Failed to enable VDD18: %d", err);
+		goto disable_ivdd;
 	}
 
-	if (pdata->ovdd) {
-		err = regulator_enable(pdata->ovdd);
-		if (err) {
-			regulator_disable(pdata->pwr18);
-			return err;
-		}
+	err = regulator_enable(pdata->ovdd33);
+	if (err) {
+		dev_err(dev, "Failed to enable ovdd33: %d", err);
+		goto disable_ovdd1833;
 	}
 
-	if (pdata->gpiod_reset) {
-		gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
-		usleep_range(10000, 20000);
-		gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
-		usleep_range(10000, 20000);
-	}
-	it61620->powered = true;
+	gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
+	usleep_range(10000, 20000);
+	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
+	usleep_range(10000, 20000);
+
 	err = it61620_reset_init(it61620);
 	if (err < 0)
-		return err;
+		goto disable_ovdd33;
 
+	it61620->powered = true;
 	if (it61620->it61620_i2c->irq) {
 		enable_irq(it61620->it61620_i2c->irq);
-		dev_err(dev, "enable irq %d\n",
+		dev_dbg(dev, "enable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
 	dev_dbg(dev, "it61620 poweron end\n");
 	return 0;
+
+disable_ovdd33:
+	regulator_disable(pdata->ovdd33);
+disable_ovdd1833:
+	regulator_disable(pdata->ovdd1833);
+disable_ivdd:
+	regulator_disable(pdata->ivdd);
+poweron_exit:
+	return err;
 }
 
 static int it61620_poweroff(struct it61620 *it61620)
@@ -1841,33 +1936,21 @@ static int it61620_poweroff(struct it61620 *it61620)
 			it61620->it61620_i2c->irq);
 	}
 
-	if (pdata->gpiod_reset)
-		gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
+	gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
 
-	if (pdata->ivdd) {
-		err = regulator_disable(pdata->ivdd);
-		if (err) {
-			dev_err(dev, "Failed to disable IVDD: %d", err);
-			return err;
-		}
-		usleep_range(2000, 3000);
-	}
+	err = regulator_disable(pdata->ovdd33);
+	if (err)
+		dev_err(dev, "Failed to disable ovdd33: %d", err);
 
-	if (pdata->pwr18) {
-		err = regulator_disable(pdata->pwr18);
-		if (err) {
-			dev_err(dev, "Failed to disable VDD18: %d", err);
-			return err;
-		}
-	}
+	err = regulator_disable(pdata->ivdd);
+	if (err)
+		dev_err(dev, "Failed to disable IVDD: %d", err);
 
-	if (pdata->ovdd) {
-		err = regulator_disable(pdata->ovdd);
-		if (err) {
-			regulator_disable(pdata->pwr18);
-			return err;
-		}
-	}
+	usleep_range(2000, 3000);
+
+	err = regulator_disable(pdata->ovdd1833);
+	if (err)
+		dev_err(dev, "Failed to disable ovdd1833: %d", err);
 
 	it61620->powered = false;
 	it61620->connector_status = connector_status_disconnected;
@@ -1930,9 +2013,8 @@ static void it61620_show_drm_video_mode(struct it61620 *it61620,
 		dev_dbg(dev, "Progressive\n");
 }
 
-static enum drm_mode_status
-		it61620_mode_valid(struct it61620 *it61620,
-				   const struct drm_display_mode *mode)
+static enum drm_mode_status it61620_mode_valid(struct it61620 *it61620,
+					       const struct drm_display_mode *mode)
 {
 	if (mode->clock > 300000)
 		return MODE_CLOCK_HIGH;
@@ -1984,8 +2066,8 @@ static int it61620_get_edid_block(void *data, u8 *buf, unsigned int block,
 	return ret;
 }
 
-static void it61620_set_capability_from_edid_parse
-		(struct it61620 *it61620, const struct edid *edid)
+static void it61620_set_capability_from_edid_parse(struct it61620 *it61620,
+						   const struct edid *edid)
 {
 	struct device *dev = it61620->dev;
 
@@ -2541,7 +2623,7 @@ static unsigned int it61620_parse_dt(struct it61620 *it61620)
 	u32 num_lanes = 0;
 
 	it61620->en_audio = true;
-	 it61620->mipirx_config.lane_num = 4;
+	it61620->mipirx_config.lane_num = 4;
 
 	if (!dev->of_node)
 		return -EINVAL;
@@ -2572,16 +2654,16 @@ static int it61620_init_pdata(struct it61620 *it61620)
 		return PTR_ERR(pdata->ivdd);
 	}
 
-	pdata->pwr18 = devm_regulator_get(dev, "pwr18");
-	if (IS_ERR(pdata->pwr18)) {
-		dev_err(dev, "pwr18 regulator not found");
-		return PTR_ERR(pdata->pwr18);
+	pdata->ovdd1833 = devm_regulator_get(dev, "pwr18");
+	if (IS_ERR(pdata->ovdd1833)) {
+		dev_err(dev, "ovdd1833 regulator not found");
+		return PTR_ERR(pdata->ovdd1833);
 	}
 
-	pdata->ovdd = devm_regulator_get(dev, "ovdd");
-	if (IS_ERR(pdata->ovdd)) {
-		dev_err(dev, "ovdd regulator not found");
-		return PTR_ERR(pdata->ovdd);
+	pdata->ovdd33 = devm_regulator_get(dev, "ovdd");
+	if (IS_ERR(pdata->ovdd33)) {
+		dev_err(dev, "ovdd33 regulator not found");
+		return PTR_ERR(pdata->ovdd33);
 	}
 
 	return 0;
@@ -2643,13 +2725,11 @@ static int it61620_bridge_attach(struct drm_bridge *bridge,
 
 static void it61620_bridge_detach(struct drm_bridge *bridge)
 {
-	return ;
 }
 
-static enum drm_mode_status
-	it61620_bridge_mode_valid(struct drm_bridge *bridge,
-				  const struct drm_display_info *info,
-				  const struct drm_display_mode *mode)
+static enum drm_mode_status it61620_bridge_mode_valid(struct drm_bridge *bridge,
+						      const struct drm_display_info *info,
+						      const struct drm_display_mode *mode)
 {
 	struct it61620 *it61620 = bridge_to_it61620(bridge);
 
@@ -2673,17 +2753,10 @@ static void it61620_bridge_hpd_notify(struct drm_bridge *bridge,
 		it61620_audio_update_connector_status(it61620);
 		if (hpd) {
 			dev_dbg(dev, "HPD_GPIO get to wake up");
-
-			if (!it61620->powered)
-				dev_dbg(dev, "IT61620 not power yet");
-
 			ret = pm_runtime_get_sync(dev);
-			if (ret < 0) {
-				dev_dbg(dev,
-					"pm_runtime_get_sync error %d",
-					ret);
-				it61620_poweron(it61620);
-			}
+			if (ret < 0)
+				dev_err(dev,
+					"pm_runtime_get_sync error %d", ret);
 		} else {
 			dev_dbg(dev, "HPD_GPIO put to sleep");
 			pm_runtime_put_sync(dev);
@@ -2891,8 +2964,10 @@ static int it61620_probe(struct i2c_client *client)
 	it61620->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
 
 	hdmi_node = of_graph_get_remote_node(dev->of_node, 1, -1);
-	if (!hdmi_node)
+	if (!hdmi_node) {
 		dev_err(it61620->dev, "can't find hdmi_node");
+		return -ENODEV;
+	}
 
 	it61620->next_bridge = of_drm_find_bridge(hdmi_node);
 	of_node_put(hdmi_node);
@@ -2902,7 +2977,12 @@ static int it61620_probe(struct i2c_client *client)
 
 	drm_bridge_add(&it61620->bridge);
 
-	it61620_attach_dsi(it61620, host);
+	ret = it61620_attach_dsi(it61620, host);
+	if (ret < 0) {
+		dev_err(it61620->dev, "failed to attach to DSI host: %d", ret);
+		return ret;
+	}
+
 	return 0;
 }
 
@@ -2922,10 +3002,9 @@ static void it61620_remove(struct i2c_client *client)
 }
 
 static const struct it6162_chip_info it61620_chip_info = {
-	.id = ID_IT61620,
 	.vid = 0x4954,
 	.pid = 0x6152,
-	.rid = 0x0A,
+	.rid = 0xC0,
 };
 
 static const struct of_device_id it61620_dt_ids[] = {

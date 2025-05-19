@@ -22,7 +22,6 @@
 #define MULTIPLY_RATIO(value)            ((value) * 1000)
 #define DIVIDE_RATIO(value)              ((value) / 1000)
 
-static bool disp_report_bw;
 static int hrt_ftrace_ena;
 
 static void record_hrt_bw(u32 avail_bw, struct mtk_mmqos *mmqos)
@@ -110,13 +109,6 @@ s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 		mmqos_dbg(mmqos->dev, LOG_BW, "type=%d bw=%d\n", type, bw);
 		if (hrt_ftrace_ena)
 			trace_mmqos__total_hrt_bw(type, bw);
-	}
-
-	if (unlikely(!disp_report_bw) && type == HRT_DISP) {
-		disp_report_bw = true;
-#if IS_ENABLED(CONFIG_MTK_MMDEBUG)
-		mtk_mmdvfs_debug_release_step0();
-#endif
 	}
 
 	return 0;

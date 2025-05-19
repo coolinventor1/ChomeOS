@@ -9,11 +9,9 @@
 #if IS_ENABLED(CONFIG_MTK_MMDEBUG)
 bool mmdebug_is_init_done(void);
 int mtk_mmdebug_status_dump_register_notifier(struct notifier_block *nb);
-void mtk_mmdvfs_debug_release_step0(void);
 #else
 static inline bool mmdebug_is_init_done(void) { return false; }
 static inline int mtk_mmdebug_status_dump_register_notifier(struct notifier_block *nb) { return 0; }
-static inline void mtk_mmdvfs_debug_release_step0(void) { return;};
 #endif
 
 #endif

@@ -14,7 +14,7 @@
 #define _TRACE_MTK_INTERCONNECT_H
 
 
-#include "mtk-interconnect.h"
+#include <soc/mediatek/mtk-interconnect.h>
 #include <linux/tracepoint.h>
 
 TRACE_EVENT(mtk_icc_set_bw,

@@ -8,7 +8,7 @@
 #include <dt-bindings/interconnect/mtk,mmqos.h>
 #include <soc/mediatek/mmqos.h>
 
-#include "mtk-interconnect.h"
+#include <soc/mediatek/mtk-interconnect.h>
 
 enum {
 	BW_COMP_NONE = 0,

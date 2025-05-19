@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbdcff85_841ec0f7",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-19T05:43:48Z",
+      "side": 1,
+      "message": "mtk_mmdebug_enable_vcp not only enable vcp power, also add feature register to vcp and some status check.\nmtk_mmdebug_enable_vcp -\u003e vcp_A_register_feature-\u003evcp_enable_pm_clk",
+      "parentUuid": "c8050e2e_41fa6bd4",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "504c1659_df047552",
         "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
         "patchSetId": 12

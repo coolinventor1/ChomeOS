@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1de8880_d95773c8",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-19T08:26:34Z",
+      "side": 1,
+      "message": "Please consider exporting the new symbols in a separate \"MTK_SMI\" namespace.\n\n```suggestion\nEXPORT_SYMBOL_NS_GPL(mtk_smi_larb_bw_set, \"MTK_SMI\");\n```\n\n`MODULE_IMPORT_NS(\"MTK_SMI\");` would need to be added to the user.",
+      "revId": "66ed9432636aa45d9c8d35c72b4aeae36dc02b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeec81a7_55d93a36",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 19

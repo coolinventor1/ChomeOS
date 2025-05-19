@@ -857,6 +857,30 @@
       },
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19629b8_4eda95c2",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-19T08:26:34Z",
+      "side": 1,
+      "message": "The SMI driver is currently under `drivers/memory`. However thinking about its design and the fact that you are adding *bandwidth* controls here, it is more of an interconnect rather than a memory controller.\n\nSo I ask again, can the SMI driver be moved to the interconnect subsystem and modeled as an interconnect with endpoints? The bandwidth settings would then naturally integrate into the interconnect API. I don\u0027t know what `OSTDL` is though. `HRT` seems to be hard-realtime, which I suppose could be added to the interconnect system as a scheduling or bandwidth management setting.\n\nThis does not need to be done know, but I want to know the plan for upstreaming. The community generally dislikes non-generic solutions.",
+      "parentUuid": "721451d3_3b2beaa0",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -625,6 +625,113 @@ void mtk_dvo_stop(struct device *dev)
 	mtk_dvo_power_off(dvo);
 }
 
+static bool mtk_dvo_is_seamless_switch(struct drm_encoder *encoder,
+				       struct drm_connector *connector,
+				       struct drm_crtc_state *crtc_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct drm_display_mode *old_mode = &dvo->mode;
+	const struct drm_display_info *info = &connector->display_info;
+
+	/* Only allow vfp/vbp change*/
+	if (old_mode->hdisplay    == new_mode->hdisplay &&
+	    old_mode->vdisplay    == new_mode->vdisplay &&
+	    old_mode->htotal      == new_mode->htotal &&
+	    old_mode->hskew       == new_mode->hskew &&
+	    old_mode->hsync_start == new_mode->hsync_start &&
+	    old_mode->hsync_end   == new_mode->hsync_end &&
+	    old_mode->vscan       == new_mode->vscan &&
+	    info->monitor_range.min_vfreq != 0 &&
+	    info->monitor_range.max_vfreq != 0 &&
+	    (old_mode->vsync_end - old_mode->vsync_start) ==
+	    (new_mode->vsync_end - new_mode->vsync_start) &&
+	    ((old_mode->vtotal      != new_mode->vtotal) ||
+	     (old_mode->clock      != new_mode->clock)))
+		return true;
+
+	return false;
+}
+
+static int mtk_dvo_compute_config(struct drm_encoder *encoder,
+				  struct drm_crtc_state *crtc_state,
+				  struct drm_connector_state *conn_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
+
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+	pr_info("mode type=%x, default type=%x\n", new_mode->type, dvo->mode.type);
+
+	if (new_vm.vfront_porch != old_vm.vfront_porch){
+		dev_info(dvo->dev, "Nancy %s-%d change vfp %d %d",
+			 __func__, __LINE__, new_vm.vfront_porch, old_vm.vfront_porch);
+	}
+
+	if (new_vm.vback_porch != old_vm.vback_porch) {
+		dev_info(dvo->dev, "Nancy %s-%d change vbp %d %d",
+			 __func__, __LINE__, new_vm.vback_porch, old_vm.vback_porch);
+	}
+
+	if (new_vm.pixelclock != old_vm.pixelclock) {
+		dev_info(dvo->dev, "Nancy %s-%d change clock %d %d",
+			 __func__, __LINE__, new_vm.vback_porch, old_vm.vback_porch);
+	}
+	return 0;
+}
+
+static int mtk_dvo_update_config(struct drm_encoder *encoder,
+				 struct drm_crtc_state *crtc_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
+
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+
+	dev_info(dvo->dev, "Nancy %d->%d", new_mode->clock, dvo->mode.clock);
+	dev_info(dvo->dev, "Nancy %d->%d", new_mode->vtotal, dvo->mode.vtotal);
+	if (new_mode->clock != dvo->mode.clock ||
+	    new_mode->vtotal != dvo->mode.vtotal) {
+		if (new_vm.vfront_porch != old_vm.vfront_porch) {
+			dev_info(dvo->dev, "Nancy update vfp to %d", new_vm.vfront_porch);
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch,
+				dvo->conf->dimension_mask << VFP);
+		} else if (new_vm.vback_porch != old_vm.vback_porch) {
+			dev_info(dvo->dev, "Nancy update vbp->vfp %d %d %d",
+				 new_vm.vback_porch, new_vm.vfront_porch, old_vm.vfront_porch);
+			if (new_mode->vtotal > dvo->mode.vtotal) {
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch + new_mode->vtotal - dvo->mode.vtotal,
+				dvo->conf->dimension_mask << VFP);
+			} else {
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch,
+				dvo->conf->dimension_mask << VFP);
+			}
+		} else if (new_vm.pixelclock != old_vm.pixelclock) {
+			if (new_mode->clock < dvo->mode.clock) {
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch + new_mode->vtotal,
+				dvo->conf->dimension_mask << VFP);
+			} else {
+				mtk_dvo_mask(dvo, DVO_TGEN_V0,
+				new_vm.vfront_porch,
+				dvo->conf->dimension_mask << VFP);
+			}
+		}
+		drm_mode_copy(&dvo->mode, new_mode);
+	}
+
+	return 0;
+}
+
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
@@ -633,6 +740,9 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 
 	dvo->mmsys_dev = priv->mmsys_dev;
+	dvo->mtk_encoder.compute_config = mtk_dvo_compute_config;
+	dvo->mtk_encoder.update_config = mtk_dvo_update_config;
+	dvo->mtk_encoder.is_seamless_switch = mtk_dvo_is_seamless_switch;
 	ret = drm_simple_encoder_init(drm_dev, &dvo->mtk_encoder.encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {

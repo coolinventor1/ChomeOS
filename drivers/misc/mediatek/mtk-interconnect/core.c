@@ -20,9 +20,9 @@
 #include <linux/slab.h>
 #include <soc/mediatek/mmqos.h>
 
-#include "internal.h"
-#include "mtk-interconnect.h"
-#include "mtk-interconnect-provider.h"
+#include <soc/mediatek/mtk_interconnect/internal.h>
+#include <soc/mediatek/mtk_interconnect/mtk-interconnect.h>
+#include <soc/mediatek/mtk_interconnect/mtk-interconnect-provider.h>
 
 #define CREATE_TRACE_POINTS
 #include "trace.h"

@@ -6,7 +6,7 @@
 #ifndef _MTK_DISP_PMQOS_H_
 #define _MTK_DISP_PMQOS_H_
 
-#include "mtk-interconnect-provider.h"
+#include <soc/mediatek/mtk-interconnect-provider.h>
 
 #define NO_PENDING_HRT (0xffffffff)
 

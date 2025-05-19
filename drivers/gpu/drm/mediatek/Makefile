@@ -43,5 +43,3 @@ mtk-dp-v2-objs := mtk_dp_v2.o \
 		  tlc_dp_hdcp.o \
 		  mtk_dp_hdcp1x.o \
 		  mtk_dp_hdcp2.o
-
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/

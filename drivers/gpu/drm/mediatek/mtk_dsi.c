@@ -177,7 +177,7 @@
 #define DSI_BUF_URGENT_HIGH		(DSI_BUF_CON0 + 0x34)
 #define DSI_BUF_URGENT_LOW		(DSI_BUF_CON0 + 0x38)
 #define DSI_BUF_PREURGENT_HIGH		(DSI_BUF_CON0 + 0x3c)
-#define DSI_BUF_MASK	GENMASK(14, 0)
+#define DSI_BUF_MASK			GENMASK(14, 0)
 #define DSI_DEBUG_SEL			0x274
 #define MM_RST_SEL			BIT(10)
 #define DSI_RESERVED			0x3F8
@@ -735,11 +735,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 	u32 buf_con = 1554;
 	u32 data_rate_per_buf;
 
-	if (dsi->format == MIPI_DSI_FMT_RGB565)
-		dsi_buf_bpp = 2;
-	else
-		dsi_buf_bpp = 3;
-
+	dsi_buf_bpp = mtk_get_dsi_buffer_bpp(dsi->format);
 	mmsys_clk_rate = dsi->vm.pixelclock / 1000000;
 	if (!mmsys_clk_rate) {
 		dev_err(dev, "mmclk is zero\n");
@@ -784,8 +780,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 	else
 		tmp = (readl(dsi->regs + DSI_BUF_CON1) >> 16) * sram_unit / buffer_unit;
 
-	sodi_hi = tmp - (12 * (fill_rate - dsi->data_rate * dsi->lanes / 8
-			/ buffer_unit) / 10);
+	sodi_hi = tmp - (12 * (fill_rate - data_rate_per_buf) / 10);
 	/*dsi->driver_data*/
 	sodi_lo = (23 + 5) * data_rate_per_buf;
 	preultra_hi = 36 * data_rate_per_buf;

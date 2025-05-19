@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb38e4fc_44f42064",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 96
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T10:48:23Z",
+      "side": 1,
+      "message": "Remove if unused.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 6
+      },
+      "revId": "bac03a5a872d419ab0a48ea475105c03a067358f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

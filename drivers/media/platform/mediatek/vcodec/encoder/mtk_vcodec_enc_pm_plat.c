@@ -10,8 +10,8 @@
 #include <linux/regulator/consumer.h>
 #include <linux/regmap.h>
 #include <soc/mediatek/mmdvfs_v3.h>
+#include <soc/mediatek/mtk-interconnect.h>
 
-#include "mtk-interconnect.h"
 #include "mtk_vcodec_enc_drv.h"
 #include "mtk_vcodec_enc_dvfs.h"
 

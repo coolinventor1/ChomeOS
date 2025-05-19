@@ -8,10 +8,11 @@
 #include <linux/timekeeping.h>
 #include <linux/types.h>
 
+#include <soc/mediatek/mtk-interconnect.h>
+
 #include "mtk_vcodec_dec_dvfs.h"
 #include "mtk_vcodec_dec_drv.h"
 #include "mtk_vcodec_dec_hw.h"
-#include "mtk-interconnect.h"
 
 static struct vcodec_perf *vcodec_dvfs_find_perf(struct vcodec_inst *inst,
 						 struct mtk_vcodec_dec_dvfs *vdec_dvfs)

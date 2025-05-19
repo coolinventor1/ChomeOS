@@ -26,16 +26,12 @@ struct mmdebug_ipi_data {
 
 struct mmdebug_dev {
 	struct platform_device *pdev;
-
 	bool mmdebug_init_done;
 	bool mmdebug_ena;
 	struct mtk_vcp_device  *vcp_device;
 	struct mmdebug_ipi_data mmdebug_vcp_ipi_data;
-	int vcp_power_count;
-
 	struct workqueue_struct *mmdebug_workq;
 	struct work_struct mmdebug_work;
-
 	struct raw_notifier_head mmdebug_status_dump_notifier_list;
 };
 

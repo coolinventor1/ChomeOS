@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664c329f_bb5cce60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487788
+      },
+      "writtenOn": "2025-05-19T10:16:46Z",
+      "side": 1,
+      "message": "Code LGTM. Please test it works as expected, thanks!",
+      "revId": "830e4034f3b535aa9672877c6b895c6091b19e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7284bbfe_2c7090ac",

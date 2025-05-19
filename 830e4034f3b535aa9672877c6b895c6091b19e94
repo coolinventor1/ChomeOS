@@ -51,6 +51,24 @@
       "parentUuid": "7284bbfe_2c7090ac",
       "revId": "830e4034f3b535aa9672877c6b895c6091b19e94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a29e22_685de30a",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_platform_common/mtk_platform_common.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T10:32:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "354a4fab_003f8f66",
+      "revId": "830e4034f3b535aa9672877c6b895c6091b19e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

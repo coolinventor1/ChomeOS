@@ -3732,17 +3732,17 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	} else {
 		mtk_dp_dsc_pps_send_v2(mtk_dp, encoder_id);
 		mtk_dp_dsc_enable_v2(mtk_dp, encoder_id);
+	}
 
-		if (mtk_dp->mst_enable) {
-			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-			if (con_id < 0)
-				return;
+	if (mtk_dp->mst_enable) {
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
 
-			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN, true);
-		} else {
-			set_dsc_decompression_flag_v2(&mtk_dp->aux, DP_DECOMPRESSION_EN, true);
-		}
+		set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+					      DP_DECOMPRESSION_EN, mtk_dp->dsc_enable[encoder_id]);
+	} else {
+		set_dsc_decompression_flag_v2(&mtk_dp->aux, DP_DECOMPRESSION_EN, mtk_dp->dsc_enable[encoder_id]);
 	}
 }
 

@@ -1042,6 +1042,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82c86549_abe4c1b0",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T08:32:43Z",
+      "side": 1,
+      "message": "I agree it will work correctly. Just curious if it might be better to save the action under this case, for example, if `opp` is bouncing between `-1` and `-2`.",
+      "parentUuid": "7db3d3a5_f8ce0cd4",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83df9b89_3ff9a39c",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 32

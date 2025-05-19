@@ -7,9 +7,11 @@
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/interrupt.h>
+#include <linux/io.h>
 #include <linux/kernel.h>
 #include <linux/media-bus-format.h>
 #include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/of_graph.h>
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
@@ -136,6 +138,13 @@ struct mtk_dvo {
 	u32 output_fmt;
 	int refcount;
 	enum mtk_dvo_golden_setting_level gs_level;
+	struct cmdq_client_reg cmdq_reg;
+	/*
+	 * Borrowed from the CRTC for the duration of mtk_dvo_update_config():
+	 * while it is set, the timing registers are programmed through the GCE
+	 * instead of the CPU. NULL at any other time.
+	 */
+	void *cmdq_pkt;
 };
 
 static inline struct mtk_dvo *bridge_to_dvo(struct drm_bridge *b)
@@ -416,30 +425,28 @@ static void mtk_dvo_shadow_ctrl(struct mtk_dvo *dvo)
 static void mtk_dvo_config_hsync(struct mtk_dvo *dvo,
 				 struct mtk_dvo_sync_param *sync)
 {
-	mtk_dvo_mask(dvo, DVO_TGEN_H0, sync->sync_width << HSYNC,
-		     dvo->conf->dimension_mask << HSYNC);
-	mtk_dvo_mask(dvo, DVO_TGEN_H0, sync->front_porch << HFP,
-		     dvo->conf->dimension_mask << HFP);
-	mtk_dvo_mask(dvo, DVO_TGEN_H1, (sync->back_porch + sync->sync_width) << HSYNC2ACT,
-		     dvo->conf->dimension_mask << HSYNC2ACT);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, sync->sync_width << HSYNC, &dvo->cmdq_reg,
+			   dvo->regs, DVO_TGEN_H0, dvo->conf->dimension_mask << HSYNC);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, sync->front_porch << HFP, &dvo->cmdq_reg,
+			   dvo->regs, DVO_TGEN_H0, dvo->conf->dimension_mask << HFP);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, (sync->back_porch + sync->sync_width) << HSYNC2ACT,
+			   &dvo->cmdq_reg, dvo->regs, DVO_TGEN_H1,
+			   dvo->conf->dimension_mask << HSYNC2ACT);
 }
 
 static void mtk_dvo_config_vsync(struct mtk_dvo *dvo,
 				 struct mtk_dvo_sync_param *sync,
 				 u32 width_addr, u32 porch_addr)
 {
-	mtk_dvo_mask(dvo, width_addr,
-		     sync->sync_width << VSYNC,
-		     dvo->conf->dimension_mask << VSYNC);
-	mtk_dvo_mask(dvo, width_addr,
-		     sync->front_porch << VFP,
-		     dvo->conf->dimension_mask << VFP);
-	mtk_dvo_mask(dvo, porch_addr,
-		     (sync->back_porch + sync->sync_width) << VSYNC2ACT,
-	     dvo->conf->dimension_mask << VSYNC2ACT);
-	mtk_dvo_mask(dvo, DVO_MUTEX_VSYNC_SET,
-		     INT_SOF_DLY << INT_SOF_DLY_SHIFT,
-		     INT_SOF_DLY_MASK);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, sync->sync_width << VSYNC, &dvo->cmdq_reg,
+			   dvo->regs, width_addr, dvo->conf->dimension_mask << VSYNC);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, sync->front_porch << VFP, &dvo->cmdq_reg,
+			   dvo->regs, width_addr, dvo->conf->dimension_mask << VFP);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, (sync->back_porch + sync->sync_width) << VSYNC2ACT,
+			   &dvo->cmdq_reg, dvo->regs, porch_addr,
+			   dvo->conf->dimension_mask << VSYNC2ACT);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, INT_SOF_DLY << INT_SOF_DLY_SHIFT, &dvo->cmdq_reg,
+			   dvo->regs, DVO_MUTEX_VSYNC_SET, INT_SOF_DLY_MASK);
 }
 
 static void mtk_dvo_config_vsync_lodd(struct mtk_dvo *dvo,
@@ -455,20 +462,22 @@ static void mtk_dvo_config_interface(struct mtk_dvo *dvo, bool inter)
 
 static void mtk_dvo_config_fb_size(struct mtk_dvo *dvo, u32 width, u32 height)
 {
-	mtk_dvo_mask(dvo, DVO_SRC_SIZE, width << SRC_HSIZE,
-		     dvo->conf->hvsize_mask << SRC_HSIZE);
-	mtk_dvo_mask(dvo, DVO_SRC_SIZE, height << SRC_VSIZE,
-		     dvo->conf->hvsize_mask << SRC_VSIZE);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, width << SRC_HSIZE, &dvo->cmdq_reg, dvo->regs,
+			   DVO_SRC_SIZE, dvo->conf->hvsize_mask << SRC_HSIZE);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, height << SRC_VSIZE, &dvo->cmdq_reg, dvo->regs,
+			   DVO_SRC_SIZE, dvo->conf->hvsize_mask << SRC_VSIZE);
 
-	mtk_dvo_mask(dvo, DVO_PIC_SIZE, width << PIC_HSIZE,
-		     dvo->conf->hvsize_mask << PIC_HSIZE);
-	mtk_dvo_mask(dvo, DVO_PIC_SIZE, height << PIC_VSIZE,
-		     dvo->conf->hvsize_mask << PIC_VSIZE);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, width << PIC_HSIZE, &dvo->cmdq_reg, dvo->regs,
+			   DVO_PIC_SIZE, dvo->conf->hvsize_mask << PIC_HSIZE);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, height << PIC_VSIZE, &dvo->cmdq_reg, dvo->regs,
+			   DVO_PIC_SIZE, dvo->conf->hvsize_mask << PIC_VSIZE);
 
-	mtk_dvo_mask(dvo, DVO_TGEN_H1, DIV_ROUND_UP(width, dvo->conf->pixels_per_iter) << HACT,
-		     dvo->conf->hvsize_mask << HACT);
-	mtk_dvo_mask(dvo, DVO_TGEN_V1, height << VACT,
-		     dvo->conf->hvsize_mask << VACT);
+	mtk_ddp_write_mask(dvo->cmdq_pkt,
+			   DIV_ROUND_UP(width, dvo->conf->pixels_per_iter) << HACT,
+			   &dvo->cmdq_reg, dvo->regs, DVO_TGEN_H1,
+			   dvo->conf->hvsize_mask << HACT);
+	mtk_ddp_write_mask(dvo->cmdq_pkt, height << VACT, &dvo->cmdq_reg, dvo->regs,
+			   DVO_TGEN_V1, dvo->conf->hvsize_mask << VACT);
 }
 
 static void mtk_dvo_power_off(struct mtk_dvo *dvo)
@@ -556,6 +565,12 @@ static void mtk_dvo_config_color_format(struct mtk_dvo *dvo,
 	}
 }
 
+/*
+ * Programs a full modeset and must only be called with dvo->cmdq_pkt unset: the
+ * clock rates and mtk_dvo_sw_reset() below take effect immediately, while the
+ * timing writes would be appended to the GCE packet and only land once the reset
+ * has already been released. Seamless updates go through mtk_dvo_update_config().
+ */
 static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 				    struct drm_display_mode *mode)
 {
@@ -832,6 +847,93 @@ unsigned int mtk_dvo_encoder_index(struct device *dev)
 	return encoder_index;
 }
 
+static bool mtk_dvo_is_seamless_switch(struct drm_encoder *encoder,
+				       struct drm_connector *connector,
+				       struct drm_crtc_state *crtc_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct drm_display_mode *old_mode = &dvo->mode;
+	const struct drm_display_info *info = &connector->display_info;
+
+	/* Only allow vfp/vbp change */
+	if (old_mode->hdisplay    == new_mode->hdisplay &&
+	    old_mode->vdisplay    == new_mode->vdisplay &&
+	    old_mode->htotal      == new_mode->htotal &&
+	    old_mode->hskew       == new_mode->hskew &&
+	    old_mode->hsync_start == new_mode->hsync_start &&
+	    old_mode->hsync_end   == new_mode->hsync_end &&
+	    old_mode->vscan       == new_mode->vscan &&
+	    info->monitor_range.min_vfreq != 0 &&
+	    info->monitor_range.max_vfreq != 0 &&
+	    (old_mode->vsync_end - old_mode->vsync_start) ==
+	    (new_mode->vsync_end - new_mode->vsync_start) &&
+	    ((old_mode->vtotal      != new_mode->vtotal) ||
+	     (old_mode->clock      != new_mode->clock)))
+		return true;
+
+	return false;
+}
+
+static int mtk_dvo_check_config(struct drm_encoder *encoder,
+				struct drm_crtc_state *crtc_state,
+				struct drm_connector_state *conn_state)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
+
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+
+	if (new_vm.vfront_porch != old_vm.vfront_porch)
+		dev_dbg(dvo->dev, "Change vfp from %u to %u\n",
+			old_vm.vfront_porch, new_vm.vfront_porch);
+
+	if (new_vm.vback_porch != old_vm.vback_porch)
+		dev_dbg(dvo->dev, "Change vbp from %u to %u\n",
+			old_vm.vback_porch, new_vm.vback_porch);
+
+	return 0;
+}
+
+static int mtk_dvo_update_config(struct drm_encoder *encoder,
+				 struct drm_crtc_state *crtc_state,
+				 void *cmdq_pkt)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
+
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+
+	int vtotal_diff = new_mode->vtotal - dvo->mode.vtotal;
+	int tmp = (vtotal_diff > 0) ? new_vm.vfront_porch + vtotal_diff : new_vm.vfront_porch;
+
+	/*
+	 * Program through the GCE packet the CRTC handed us, so that the new
+	 * timing is latched at the next frame boundary instead of taking effect
+	 * mid-frame like a CPU write would.
+	 */
+	dvo->cmdq_pkt = cmdq_pkt;
+
+	if (new_mode->clock != dvo->mode.clock || new_mode->vtotal != dvo->mode.vtotal) {
+		if (new_vm.vfront_porch != old_vm.vfront_porch ||
+		    new_vm.vback_porch != old_vm.vback_porch) {
+			mtk_ddp_write_mask(dvo->cmdq_pkt, tmp, &dvo->cmdq_reg, dvo->regs,
+					   DVO_TGEN_V0, dvo->conf->dimension_mask << VFP);
+		}
+		drm_mode_copy(&dvo->mode, new_mode);
+	}
+
+	dvo->cmdq_pkt = NULL;
+
+	return 0;
+}
+
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
@@ -840,6 +942,9 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 
 	dvo->mmsys_dev = priv->mmsys_dev;
+	dvo->mtk_encoder.compute_config = mtk_dvo_check_config;
+	dvo->mtk_encoder.update_config = mtk_dvo_update_config;
+	dvo->mtk_encoder.is_seamless_switch = mtk_dvo_is_seamless_switch;
 	ret = drm_simple_encoder_init(drm_dev, &dvo->mtk_encoder.encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {
@@ -993,6 +1098,11 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 		}
 	}
 
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	ret = cmdq_dev_get_client_reg(dev, &dvo->cmdq_reg, 0);
+	if (ret)
+		dev_dbg(dev, "No mediatek,gce-client-reg\n");
+#endif
 	platform_set_drvdata(pdev, dvo);
 
 	if (!dvo->conf->is_dp) {

@@ -13,7 +13,7 @@
 #include <linux/workqueue.h>
 #include <soc/mediatek/mmqos.h>
 
-#include "mtk-interconnect-provider.h"
+#include <soc/mediatek/mtk-interconnect-provider.h>
 
 #define MMQOS_NO_LINK                 (0xffffffff)
 #define MMQOS_MAX_COMM_NUM            (3)

@@ -10,10 +10,10 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <soc/mediatek/mmdvfs_v3.h>
+#include <soc/mediatek/mtk-interconnect.h>
 #include <soc/mediatek/smi.h>
 
 #include "../common/mtk_vcodec_util.h"
-#include "mtk-interconnect.h"
 #include "mtk_vcodec_dec_hw.h"
 #include "mtk_vcodec_dec_dvfs.h"
 #include "mtk_vcodec_dec_pm.h"

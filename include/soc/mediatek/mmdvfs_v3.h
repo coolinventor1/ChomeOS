@@ -127,7 +127,6 @@ void mmdvfs_vcp_cb_mutex_lock(void);
 void mmdvfs_vcp_cb_mutex_unlock(void);
 bool mmdvfs_vcp_cb_ready_get(void);
 int mtk_mmdvfs_v3_set_force_step(const u16 pwr_idx, const s16 opp, const bool cmd);
-void mtk_mmdvfs_debug_release_step0(void);
 #else
 static inline int mtk_mmdvfs_enable_vcp(const bool enable, enum VCP_PWR_USR idx) { return 0; }
 static inline int mtk_mmdvfs_force_vcore_notify(const u32 val) { return 0; }
@@ -150,7 +149,6 @@ static inline void mmdvfs_vcp_cb_mutex_unlock(void) { return; }
 static inline bool mmdvfs_vcp_cb_ready_get(void) { return false; }
 static inline
 int mtk_mmdvfs_v3_set_force_step(const u16 pwr_idx, const s16 opp, const bool cmd) { return 0; }
-static inline void mtk_mmdvfs_debug_release_step0(void) { return; };
 #endif
 
 static inline struct mtk_mmdvfs_dev *mtk_mmdvfs_get_drv_data(void)

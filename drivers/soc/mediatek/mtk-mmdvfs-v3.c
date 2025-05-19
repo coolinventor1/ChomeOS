@@ -543,7 +543,7 @@ int vmm_avs_debug_dump(char *buf, const struct kernel_param *kp)
 	len += scnprintf(buf + len, PAGE_SIZE - len, "efuse_low:%#x, efuse_high:%#x\n",
 			readl(MEM_VMM_EFUSE_LOW), readl(MEM_VMM_EFUSE_HIGH));
 	for (i = 0; i < 8; i++)
-		len += snprintf(buf + len, PAGE_SIZE - len, "opp_level%u: %u\n", i,
+		len += scnprintf(buf + len, PAGE_SIZE - len, "opp_level%u: %u\n", i,
 				readl(MEM_VMM_OPP_VOLT(i)));
 
 	i = readl(MEM_REC_VMM_DBG_CNT);
@@ -551,7 +551,7 @@ int vmm_avs_debug_dump(char *buf, const struct kernel_param *kp)
 		i = (i - 1) % MEM_REC_CNT_MAX;
 
 	avs = readl(MEM_REC_VMM_AVS(i));
-	len += snprintf(buf + len, PAGE_SIZE - len,
+	len += scnprintf(buf + len, PAGE_SIZE - len,
 			"temp:%#x volt:%u zone:%u opp_level:%u vde_on:%u isp_on:%u\n",
 			readl(MEM_REC_VMM_TEMP(i)), readl(MEM_REC_VMM_VOLT(i)),
 			avs & 0xff, (avs >> 8) & 0xff, (avs >> 16) & 0x1, (avs >> 17) & 0x1);
@@ -760,7 +760,7 @@ int mmdvfs_get_vcp_log(char *buf, const struct kernel_param *kp)
 		return 0;
 
 	ret = readl(MEM_LOG_FLAG);
-	len += snprintf(buf + len, PAGE_SIZE - len, "MEM_LOG_FLAG:%#x", ret);
+	len += scnprintf(buf + len, PAGE_SIZE - len, "MEM_LOG_FLAG:%#x", ret);
 	return len;
 }
 
@@ -817,7 +817,7 @@ int mmdvfs_get_vmrc_log(char *buf, const struct kernel_param *kp)
 		return 0;
 
 	ret = readl(MEM_VMRC_LOG_FLAG);
-	len += snprintf(buf + len, PAGE_SIZE - len, "MEM_VMRC_LOG_FLAG:%#x", ret);
+	len += scnprintf(buf + len, PAGE_SIZE - len, "MEM_VMRC_LOG_FLAG:%#x", ret);
 	return len;
 }
 
@@ -1346,7 +1346,7 @@ static int mtk_mmdvfs_v3_set_vote_step_ipi(const u16 pwr_idx, const s16 opp)
 	return ret;
 }
 
-int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool cmd)
+int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool requested_by_cmd)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	int *last, ret = 0;
@@ -1360,7 +1360,7 @@ int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool cmd
 		return -EINVAL;
 	}
 
-	if (cmd && mmdvfs_dev->mmdvfs_release_step_done)
+	if (requested_by_cmd && mmdvfs_dev->mmdvfs_release_step_done)
 		return 0;
 
 	if (mmdvfs_dev->mmdvfs_mux_version)
@@ -2048,7 +2048,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-vcp-mux-id",
 						 i, &vcp_mux_id);
 		if (ret) {
-			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, vcp_mux_id);
+			mtk_mmdvfs_err(pdev, "failed:%d i:%d vcp_mux_id:%d", ret, i, vcp_mux_id);
 			return ret;
 		}
 		mmdvfs_dev->mmdvfs_mux[i].vcp_mux_id = vcp_mux_id;
@@ -2067,7 +2067,8 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		ret = of_property_read_u32_index(node, "mediatek,mmdvfs-user-target",
 						 i, &user_target_id);
 		if (ret || user_target_id >= MMDVFS_MUX_NUM) {
-			mtk_mmdvfs_err(pdev, "failed:%d i:%d j:%d", ret, i, user_target_id);
+			mtk_mmdvfs_err(pdev, "failed:%d i:%d user_target_id:%d",
+				       ret, i, user_target_id);
 			return ret;
 		}
 		mmdvfs_dev->mmdvfs_user[i].target_name =

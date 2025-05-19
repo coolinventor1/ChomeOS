@@ -7,9 +7,11 @@
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/interrupt.h>
+#include <linux/io.h>
 #include <linux/kernel.h>
 #include <linux/media-bus-format.h>
 #include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/of_graph.h>
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
@@ -18,6 +20,7 @@
 
 #include <video/videomode.h>
 
+#include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_bridge.h>
 #include <drm/drm_bridge_connector.h>
@@ -136,6 +139,7 @@ struct mtk_dvo {
 	u32 output_fmt;
 	int refcount;
 	enum mtk_dvo_golden_setting_level gs_level;
+	struct cmdq_client_reg cmdq_reg;
 };
 
 static inline struct mtk_dvo *bridge_to_dvo(struct drm_bridge *b)
@@ -436,7 +440,7 @@ static void mtk_dvo_config_vsync(struct mtk_dvo *dvo,
 		     dvo->conf->dimension_mask << VFP);
 	mtk_dvo_mask(dvo, porch_addr,
 		     (sync->back_porch + sync->sync_width) << VSYNC2ACT,
-	     dvo->conf->dimension_mask << VSYNC2ACT);
+		     dvo->conf->dimension_mask << VSYNC2ACT);
 	mtk_dvo_mask(dvo, DVO_MUTEX_VSYNC_SET,
 		     INT_SOF_DLY << INT_SOF_DLY_SHIFT,
 		     INT_SOF_DLY_MASK);
@@ -704,6 +708,88 @@ static u32 *mtk_dvo_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 	return input_fmts;
 }
 
+static bool mtk_dvo_is_seamless_switch(struct mtk_dvo *dvo,
+				       struct drm_connector *connector,
+				       struct drm_crtc_state *crtc_state)
+{
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct drm_display_mode *old_mode = &dvo->mode;
+	const struct drm_display_info *info = &connector->display_info;
+
+	/* Only allow vfp/vbp change */
+	if (old_mode->hdisplay    == new_mode->hdisplay &&
+	    old_mode->vdisplay    == new_mode->vdisplay &&
+	    old_mode->htotal      == new_mode->htotal &&
+	    old_mode->hskew       == new_mode->hskew &&
+	    old_mode->hsync_start == new_mode->hsync_start &&
+	    old_mode->hsync_end   == new_mode->hsync_end &&
+	    old_mode->vscan       == new_mode->vscan &&
+	    info->monitor_range.min_vfreq != 0 &&
+	    info->monitor_range.max_vfreq != 0 &&
+	    (old_mode->vsync_end - old_mode->vsync_start) ==
+	    (new_mode->vsync_end - new_mode->vsync_start) &&
+	    (old_mode->vtotal != new_mode->vtotal ||
+	     old_mode->clock != new_mode->clock))
+		return true;
+
+	return false;
+}
+
+static int mtk_dvo_check_config(struct mtk_dvo *dvo,
+				struct drm_crtc_state *crtc_state)
+{
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
+
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+
+	if (new_vm.vfront_porch != old_vm.vfront_porch)
+		dev_dbg(dvo->dev, "Change vfp from %u to %u\n",
+			old_vm.vfront_porch, new_vm.vfront_porch);
+
+	if (new_vm.vback_porch != old_vm.vback_porch)
+		dev_dbg(dvo->dev, "Change vbp from %u to %u\n",
+			old_vm.vback_porch, new_vm.vback_porch);
+
+	return 0;
+}
+
+/*
+ * A refresh rate only change needs no full modeset. Clear mode_changed so the
+ * display pipe keeps running, and let the CRTC take its fast_modeset path,
+ * which reprograms the timing generator through mtk_dvo_update_config().
+ */
+static int mtk_dvo_check_seamless_switch(struct mtk_dvo *dvo,
+					 struct drm_crtc_state *crtc_state,
+					 struct drm_connector_state *conn_state)
+{
+	struct drm_connector *connector = conn_state->connector;
+	struct drm_crtc_state *old_crtc_state;
+	int ret;
+
+	if (!crtc_state->crtc || !connector ||
+	    connector->connector_type != DRM_MODE_CONNECTOR_eDP)
+		return 0;
+
+	if (!drm_atomic_crtc_needs_modeset(crtc_state))
+		return 0;
+
+	if (!mtk_dvo_is_seamless_switch(dvo, connector, crtc_state))
+		return 0;
+
+	ret = mtk_dvo_check_config(dvo, crtc_state);
+	if (ret)
+		return ret;
+
+	old_crtc_state = drm_atomic_get_old_crtc_state(crtc_state->state,
+						       crtc_state->crtc);
+	mtk_crtc_check_fast_modeset(old_crtc_state, crtc_state);
+
+	return 0;
+}
+
 static int mtk_dvo_bridge_atomic_check(struct drm_bridge *bridge,
 				       struct drm_bridge_state *bridge_state,
 				       struct drm_crtc_state *crtc_state,
@@ -731,7 +817,7 @@ static int mtk_dvo_bridge_atomic_check(struct drm_bridge *bridge,
 	else
 		dvo->color_format = MTK_DVO_COLOR_FORMAT_RGB;
 
-	return 0;
+	return mtk_dvo_check_seamless_switch(dvo, crtc_state, conn_state);
 }
 
 static int mtk_dvo_bridge_attach(struct drm_bridge *bridge,
@@ -832,6 +918,38 @@ unsigned int mtk_dvo_encoder_index(struct device *dev)
 	return encoder_index;
 }
 
+static int mtk_dvo_update_config(struct drm_encoder *encoder,
+				 struct drm_crtc_state *crtc_state,
+				 void *cmdq_pkt)
+{
+	struct mtk_dvo *dvo = encoder_to_dvo(encoder);
+	struct drm_display_mode *new_mode = &crtc_state->adjusted_mode;
+	struct videomode new_vm = { 0 };
+	struct videomode old_vm = { 0 };
+	int vtotal_diff;
+	int tmp;
+
+	drm_display_mode_to_videomode(new_mode, &new_vm);
+	drm_display_mode_to_videomode(&dvo->mode, &old_vm);
+
+	vtotal_diff = new_mode->vtotal - dvo->mode.vtotal;
+	tmp = old_vm.vfront_porch + vtotal_diff;
+
+	if (new_mode->clock != dvo->mode.clock || new_mode->vtotal != dvo->mode.vtotal) {
+		/* A vbp change is absorbed into VFP too, so DVO_TGEN_V1 stays untouched */
+		if (new_vm.vfront_porch != old_vm.vfront_porch ||
+		    new_vm.vback_porch != old_vm.vback_porch) {
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+			mtk_ddp_write_mask(cmdq_pkt, tmp << VFP, &dvo->cmdq_reg, dvo->regs,
+					   DVO_TGEN_V0, dvo->conf->dimension_mask << VFP);
+#endif
+		}
+		drm_mode_copy(&dvo->mode, new_mode);
+	}
+
+	return 0;
+}
+
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
@@ -840,6 +958,7 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 
 	dvo->mmsys_dev = priv->mmsys_dev;
+	dvo->mtk_encoder.update_config = mtk_dvo_update_config;
 	ret = drm_simple_encoder_init(drm_dev, &dvo->mtk_encoder.encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {
@@ -993,6 +1112,11 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 		}
 	}
 
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	ret = cmdq_dev_get_client_reg(dev, &dvo->cmdq_reg, 0);
+	if (ret)
+		dev_dbg(dev, "No mediatek,gce-client-reg\n");
+#endif
 	platform_set_drvdata(pdev, dvo);
 
 	if (!dvo->conf->is_dp) {

@@ -21,9 +21,9 @@
 #if IS_ENABLED(CONFIG_MTK_MMDVFS)
 #include <soc/mediatek/mmdvfs_v3.h>
 #endif
+#include <soc/mediatek/mtk-interconnect.h>
 #include <soc/mediatek/smi.h>
 
-#include "mtk-interconnect.h"
 #include "mtk_jpeg_dec_hw.h"
 
 #define MTK_JPEG_NAME		"mtk-jpeg"

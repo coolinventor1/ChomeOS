@@ -102,7 +102,7 @@
 			enable-method = "psci";
 			clock-frequency = <2000000000>;
 			capacity-dmips-mhz = <742>;
-			cpu-idle-states = <&cpu_off_l>, <&cpu_cluster_off_l>, <&cpu_mcusys_off_l>,
+			cpu-idle-states = <&cpu_off_l>, <&cpu_mcusys_off_l>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <32768>;
 			i-cache-line-size = <64>;
@@ -122,7 +122,7 @@
 			enable-method = "psci";
 			clock-frequency = <2000000000>;
 			capacity-dmips-mhz = <742>;
-			cpu-idle-states = <&cpu_off_l>, <&cpu_cluster_off_l>, <&cpu_mcusys_off_l>,
+			cpu-idle-states = <&cpu_off_l>, <&cpu_mcusys_off_l>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <32768>;
 			i-cache-line-size = <64>;
@@ -142,7 +142,7 @@
 			enable-method = "psci";
 			clock-frequency = <2000000000>;
 			capacity-dmips-mhz = <742>;
-			cpu-idle-states = <&cpu_off_l>, <&cpu_cluster_off_l>, <&cpu_mcusys_off_l>,
+			cpu-idle-states = <&cpu_off_l>, <&cpu_mcusys_off_l>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <32768>;
 			i-cache-line-size = <64>;
@@ -162,7 +162,7 @@
 			enable-method = "psci";
 			clock-frequency = <2000000000>;
 			capacity-dmips-mhz = <742>;
-			cpu-idle-states = <&cpu_off_l>, <&cpu_cluster_off_l>, <&cpu_mcusys_off_l>,
+			cpu-idle-states = <&cpu_off_l>, <&cpu_mcusys_off_l>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <32768>;
 			i-cache-line-size = <64>;
@@ -182,7 +182,7 @@
 			enable-method = "psci";
 			clock-frequency = <2000000000>;
 			capacity-dmips-mhz = <742>;
-			cpu-idle-states = <&cpu_off_l>, <&cpu_cluster_off_l>, <&cpu_mcusys_off_l>,
+			cpu-idle-states = <&cpu_off_l>, <&cpu_mcusys_off_l>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <32768>;
 			i-cache-line-size = <64>;
@@ -202,7 +202,7 @@
 			enable-method = "psci";
 			clock-frequency = <2000000000>;
 			capacity-dmips-mhz = <742>;
-			cpu-idle-states = <&cpu_off_l>, <&cpu_cluster_off_l>, <&cpu_mcusys_off_l>,
+			cpu-idle-states = <&cpu_off_l>, <&cpu_mcusys_off_l>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <32768>;
 			i-cache-line-size = <64>;
@@ -222,7 +222,7 @@
 			enable-method = "psci";
 			clock-frequency = <3000000000>;
 			capacity-dmips-mhz = <958>;
-			cpu-idle-states = <&cpu_off_b>, <&cpu_cluster_off_b>, <&cpu_mcusys_off_b>,
+			cpu-idle-states = <&cpu_off_b>, <&cpu_mcusys_off_b>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <65536>;
 			i-cache-line-size = <64>;
@@ -242,7 +242,7 @@
 			enable-method = "psci";
 			clock-frequency = <3000000000>;
 			capacity-dmips-mhz = <958>;
-			cpu-idle-states = <&cpu_off_b>, <&cpu_cluster_off_b>, <&cpu_mcusys_off_b>,
+			cpu-idle-states = <&cpu_off_b>, <&cpu_mcusys_off_b>,
 					  <&cpu_system_vcore>, <&cpu_s2idle>;
 			i-cache-size = <65536>;
 			i-cache-line-size = <64>;

@@ -22,6 +22,7 @@
 #define CPUFREQ_HW_STATUS		BIT(0)
 #define SVS_HW_STATUS			BIT(1)
 #define POLL_USEC			1000
+#define CPU_DMA_LATENCY			10000
 #define TIMEOUT_USEC			300000
 
 enum {
@@ -51,6 +52,8 @@ static const u16 cpufreq_mtk_offsets[REG_ARRAY_SIZE] = {
 	[REG_EM_POWER_TBL]	= 0x90,
 	[REG_FREQ_LATENCY]	= 0x110,
 };
+
+static	struct pm_qos_request cpufreq_lpm_qos_request;
 
 static int __maybe_unused
 mtk_cpufreq_get_cpu_power(struct device *cpu_dev, unsigned long *uW,
@@ -247,6 +250,9 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 
 	policy->cpuinfo.transition_latency = latency;
 	policy->fast_switch_possible = true;
+
+	if (policy->cpu == 0)
+		cpu_latency_qos_add_request(&cpufreq_lpm_qos_request, CPU_DMA_LATENCY);
 
 	/* HW should be in enabled state to proceed now */
 	writel_relaxed(0x1, data->reg_bases[REG_FREQ_ENABLE]);

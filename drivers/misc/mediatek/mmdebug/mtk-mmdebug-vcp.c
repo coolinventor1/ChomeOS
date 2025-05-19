@@ -56,45 +56,6 @@ int mtk_mmdebug_status_dump_register_notifier(struct notifier_block *nb)
 }
 EXPORT_SYMBOL_GPL(mtk_mmdebug_status_dump_register_notifier);
 
-
-static int mtk_mmdebug_enable_vcp(struct mmdebug_dev *mmdebug, struct device *dev, const bool enable)
-{
-	int ret = 0;
-	struct mtk_vcp_device  *vcp_device = mmdebug->vcp_device;
-
-	if (vcp_device->data->vcp_is_suspending(mmdebug->vcp_device))
-		return -EBUSY;
-
-	if (enable) {
-		if (!mmdebug->vcp_power_count) {
-			ret = vcp_device->data->vcp_register_feature(mmdebug->vcp_device,
-								     MMDEBUG_FEATURE_ID);
-			if (ret)
-				goto enable_vcp_end;
-		}
-		mmdebug->vcp_power_count += 1;
-	} else {
-		if (!mmdebug->vcp_power_count) {
-			ret = -EINVAL;
-			goto enable_vcp_end;
-		}
-		if (mmdebug->vcp_power_count == 1) {
-			ret = vcp_device->data->vcp_deregister_feature(mmdebug->vcp_device,
-								       MMDEBUG_FEATURE_ID);
-			if (ret)
-				goto enable_vcp_end;
-		}
-		mmdebug->vcp_power_count -= 1;
-	}
-
-enable_vcp_end:
-	if (ret)
-		MMDEBUG_ERR(dev, "ret:%d enable:%d vcp_power:%d", ret,
-			    enable, mmdebug->vcp_power_count);
-
-	return ret;
-}
-
 static void mmdebug_work_impl(struct work_struct *work)
 {
 	struct mmdebug_dev *mmdebug = get_mmdebug_dev();
@@ -168,6 +129,7 @@ static int mmdebug_vcp_init_thread(void *data)
 		return -ENODEV;
 	}
 
+	retry = 0;
 	while (!mmdebug->vcp_device->data->vcp_is_ready(MMDEBUG_FEATURE_ID)) {
 		if (++retry > REQUEST_VCP_MAX_RETRY_COUNT) {
 			MMDEBUG_ERR(&pdev->dev, "mmup is not ready yet");
@@ -176,14 +138,8 @@ static int mmdebug_vcp_init_thread(void *data)
 		ssleep(1);
 	}
 
-	retry = 0;
-	while (mtk_mmdebug_enable_vcp(mmdebug, &pdev->dev, true)) {
-		if (++retry > REQUEST_VCP_MAX_RETRY_COUNT) {
-			MMDEBUG_ERR(&pdev->dev, "vcp is not powered on yet");
-			return -ETIMEDOUT;
-		}
-		ssleep(1);
-	}
+	MMDEBUG_DBG(&pdev->dev, "vcp and mmup are ready!\n");
+	mmdebug->vcp_device->data->vcp_register_feature(mmdebug->vcp_device, MMDEBUG_FEATURE_ID);
 
 	ret = mmdebug->vcp_device->ipi_ops->ipi_register(mmdebug->vcp_device->ipi_dev,
 							 IPI_IN_MMDEBUG,
@@ -194,7 +150,7 @@ static int mmdebug_vcp_init_thread(void *data)
 		return ret;
 	}
 
-	mtk_mmdebug_enable_vcp(mmdebug, &pdev->dev, false);
+	mmdebug->vcp_device->data->vcp_deregister_feature(mmdebug->vcp_device, MMDEBUG_FEATURE_ID);
 
 	mmdebug->mmdebug_init_done = true;
 

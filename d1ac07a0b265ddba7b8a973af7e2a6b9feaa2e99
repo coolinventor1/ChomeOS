@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "438b955e_a131c627",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-19T09:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a4043e_a7ff76bf",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "504c1659_df047552",

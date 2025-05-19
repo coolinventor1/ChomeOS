@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa01dd07_56f5b6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T08:00:01Z",
+      "side": 1,
+      "message": "Although it would be better to split cleanup and new feature support into separate CL, I don\u0027t think it\u0027s worth to do so due to the tight schedule.",
+      "revId": "c1ed0461d1f910af9f9ad92fdb20c2944c32a2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

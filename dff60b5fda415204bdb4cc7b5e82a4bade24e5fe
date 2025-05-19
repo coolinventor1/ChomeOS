@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06877a1_88001035",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 108
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T11:10:30Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "dff60b5fda415204bdb4cc7b5e82a4bade24e5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

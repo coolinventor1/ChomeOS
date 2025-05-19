@@ -1299,13 +1299,13 @@ static int vcp_multi_core_init(struct platform_device *pdev,
 	ret = of_property_read_u32(pdev->dev.of_node, "twohart",
 				   &vcp_cluster->twohart[core_id]);
 	if (ret) {
-		dev_err(&pdev->dev, "failed to twohart property\n");
+		dev_err(&pdev->dev, "failed to read twohart property\n");
 		return ret;
 	}
 	ret = of_property_read_u32(pdev->dev.of_node, "sram-offset",
 				   &vcp_cluster->sram_offset[core_id]);
 	if (ret) {
-		dev_err(&pdev->dev, "failed to sram-offset property\n");
+		dev_err(&pdev->dev, "failed to read sram-offset property\n");
 		return ret;
 	}
 

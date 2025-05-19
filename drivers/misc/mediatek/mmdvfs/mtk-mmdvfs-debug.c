@@ -55,7 +55,6 @@ struct mtk_mmdebug_dev {
 	u32 debug_version;
 
 	/* MMDVFS_DBG_VER1 */
-	struct regulator *reg;
 	u32 force_step0;
 	u32 release_step0;
 	u32 vote_step;
@@ -91,7 +90,7 @@ static inline struct mtk_mmdebug_dev *mtk_mmdebug_get_drv_data(void)
 	struct device_node *np;
 	struct platform_device *pdev;
 
-	np = of_find_node_by_name(NULL, "mmdvfs-debug");
+	np = of_find_compatible_node(NULL, NULL, "mediatek,mmdvfs-debug");
 	if (!np) {
 		pr_err("can't get mmdvfs debug node.\n");
 		return NULL;
@@ -106,18 +105,6 @@ static inline struct mtk_mmdebug_dev *mtk_mmdebug_get_drv_data(void)
 
 	return platform_get_drvdata(pdev);
 }
-
-void mtk_mmdvfs_debug_release_step0(void)
-{
-	struct mtk_mmdebug_dev *mmdebug_dev = mtk_mmdebug_get_drv_data();
-
-	if (!mmdebug_dev || !mmdebug_dev->release_step0)
-		return;
-
-	if (!IS_ERR_OR_NULL(mmdebug_dev->reg))
-		regulator_set_voltage(mmdebug_dev->reg, 0, INT_MAX);
-}
-EXPORT_SYMBOL_GPL(mtk_mmdvfs_debug_release_step0);
 
 static int mmdvfs_debug_set_force_step(const char *val, const struct kernel_param *kp)
 {
@@ -683,8 +670,11 @@ static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
 
 	mmdebug_dev->fmeter_type = kcalloc(mmdebug_dev->fmeter_count,
 					   sizeof(*mmdebug_dev->fmeter_type), GFP_KERNEL);
-	if (!mmdebug_dev->fmeter_type)
+	if (!mmdebug_dev->fmeter_type) {
+		kfree(mmdebug_dev->fmeter_id);
+		mmdebug_dev->fmeter_id = NULL;
 		return -ENOMEM;
+	}
 
 	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-type",
 					mmdebug_dev->fmeter_type, mmdebug_dev->fmeter_count);
@@ -818,7 +808,12 @@ static int mmdvfs_debug_remove(struct platform_device *pdev)
 {
 	struct mtk_mmdebug_dev *mmdebug_dev = mtk_mmdebug_get_drv_data();
 
-	devm_regulator_put(mmdebug_dev->reg);
+	if (mmdebug_dev->fmeter_id)
+		kfree(mmdebug_dev->fmeter_id);
+	if (mmdebug_dev->fmeter_type)
+		kfree(mmdebug_dev->fmeter_type);
+	if (mmdebug_dev->clk_ofs)
+		kfree(mmdebug_dev->clk_ofs);
 	kfree(mmdebug_dev);
 	return 0;
 }

@@ -16,6 +16,24 @@
       "message": "Add `arm64:` prefix",
       "revId": "0116442b79f97513920784df055b96495f7c2070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2296b0a_30a1322b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-19T06:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde009cc_c92f655c",
+      "revId": "0116442b79f97513920784df055b96495f7c2070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

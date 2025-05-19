@@ -12,7 +12,6 @@ mtk-vcodec-enc-y := venc/venc_vp8_if.o \
 		venc_vpu_if.o \
 
 ifeq ($(CONFIG_MTK_MMDVFS), y)
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/
 
 mtk-vcodec-enc-y += mtk_vcodec_enc_pm_plat.o \
 		    mtk_vcodec_enc_dvfs.o

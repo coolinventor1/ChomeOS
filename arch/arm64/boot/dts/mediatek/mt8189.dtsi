@@ -941,15 +941,15 @@
 
 		gpu: gpu@13000000 {
 			compatible = "mediatek,mt8189-mali",
-				"arm,mali-valhall-jm";
+				     "arm,mali-valhall-jm";
 			reg = <0 0x13000000 0 0x4000>;
 
 			nvmem-cells = <&gpu_avs0>, <&gpu_avs1>, <&gpu_avs2>;
 			nvmem-cell-names = "avs-bin-0", "avs-bin-1", "avs-bin-2";
 
 			interrupts = <GIC_SPI 271 IRQ_TYPE_LEVEL_HIGH 0>,
-				<GIC_SPI 270 IRQ_TYPE_LEVEL_HIGH 0>,
-				<GIC_SPI 269 IRQ_TYPE_LEVEL_HIGH 0>;
+				     <GIC_SPI 270 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 269 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "job", "mmu", "gpu";
 
 			operating-points-v2 = <&gpu_opp_table>;
@@ -957,7 +957,7 @@
 			clocks = <&mfg_clk CLK_MFG_BG3D>;
 
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_MFG2>,
-				<&scpsys MT8189_POWER_DOMAIN_MFG3>;
+					<&scpsys MT8189_POWER_DOMAIN_MFG3>;
 			power-domain-names = "core0", "core1";
 
 			power-model@0 {

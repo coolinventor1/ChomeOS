@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b3c6f2_a922986b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 5023,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T10:39:25Z",
+      "side": 1,
+      "message": "Replace space with tab and align the indent",
+      "fixSuggestions": [
+        {
+          "fixId": "9e14574b_aae6b46d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 5023,
+                "startChar": 0,
+                "endLine": 5024,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t \u003c\u0026mmdvfs_mux MMDVFS_USER_JPEGDEC\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 5046,
+                "startChar": 0,
+                "endLine": 5047,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t \u003c\u0026mmdvfs_mux MMDVFS_USER_JPEGDEC\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 5075,
+                "startChar": 0,
+                "endLine": 5076,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t \u003c\u0026mmdvfs_mux MMDVFS_USER_JPEGENC\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 5100,
+                "startChar": 0,
+                "endLine": 5102,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\t \u003c\u0026venc_gcon_core1_clk  CLK_VEN2_CKE2_JPGENC_JPGENC\u003e,\n\t\t\t\t\t \u003c\u0026mmdvfs_mux MMDVFS_USER_JPEGENC\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bad07d_fd15981f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 5024,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T10:39:25Z",
+      "side": 1,
+      "message": "Prefer lower-case clock name",
+      "fixSuggestions": [
+        {
+          "fixId": "d0933c74_b08bead6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 5024,
+                "startChar": 0,
+                "endLine": 5025,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tclock-names \u003d \"mt_cg_venc_jpgdec\",\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 5047,
+                "startChar": 0,
+                "endLine": 5048,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tclock-names \u003d \"mt_cg_venc_jpgdec_c2\", \"mmdvfs_clk\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dfff5b_ba24d1b8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-19T10:39:25Z",
+      "side": 1,
+      "message": "Align the indent of `interconnects` and `interconnect-names`",
+      "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

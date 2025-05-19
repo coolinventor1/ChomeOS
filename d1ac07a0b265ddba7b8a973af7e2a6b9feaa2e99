@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91a4043e_a7ff76bf",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-19T06:51:52Z",
+      "side": 1,
+      "message": "I see.\n\nAfter looking through other vcp-related drivers e.g. vmm, vdisp. I wonder if we can align with their behavior. That is, calling vcp_is_ready to check the status and calling vcp_register_feature only after vcp is ready.\n\nNote that you actually don\u0027t need `vcp_power_count` since you only enable/disable once.",
+      "parentUuid": "fbdcff85_841ec0f7",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "504c1659_df047552",
         "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
         "patchSetId": 12

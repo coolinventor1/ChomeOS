@@ -1918,7 +1918,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 	struct task_struct *kthr_vcp;
 	u32 vcp_mux_id, user_target_id;
 	const char *name = NULL;
-	int i, j, ret;
+	int i, j, ret, ret_read;
 	u8 user_num;
 	u32 val;
 
@@ -1932,9 +1932,9 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 	mmdvfs_dev->mmdvfs_mux_version = true;
 	mmdvfs_dev->mmup_ena = true;
 	mmdvfs_dev->mmdvfs_free_run = of_property_read_bool(node, "mediatek,free-run");
-	ret = of_property_read_s32(node, "mediatek,dpsw-thres", &mmdvfs_dev->dpsw_thr);
-	if (ret < 0) {
-		mtk_mmdvfs_err(mmdvfs_dev->pdev, "Failed to read dpsw-thres, %d\n", ret);
+	ret_read = of_property_read_s32(node, "mediatek,dpsw-thres", &mmdvfs_dev->dpsw_thr);
+	if (ret_read < 0) {
+		mtk_mmdvfs_err(mmdvfs_dev->pdev, "Failed to read dpsw-thres, %d\n", ret_read);
 		mmdvfs_dev->dpsw_thr = DEFAULT_DPSW_THR_VALUE;
 	}
 	mmdvfs_dev->mmdvfs_restore_step = of_property_read_bool(node, "mediatek,restore-step");
@@ -2123,8 +2123,8 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		mmdvfs_dev->last_force_volt[i] = -1;
 	}
 
-	ret = of_property_read_s32(node, "kernel-log-level", &mmdvfs_log_level);
-	if (ret < 0)
+	ret_read = of_property_read_s32(node, "kernel-log-level", &mmdvfs_log_level);
+	if (ret_read < 0)
 		mmdvfs_log_level = 0;
 	of_property_read_s32(node, "vcp-log-level", &mmdvfs_dev->vcp_log_level);
 	of_property_read_s32(node, "vmrc-log-level", &mmdvfs_dev->vmrc_log_level);

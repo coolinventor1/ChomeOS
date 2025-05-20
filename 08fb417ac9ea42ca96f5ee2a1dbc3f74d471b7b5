@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad0ff02b_10ba4c32",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:25:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a9bd991d_9dfdda36",
+      "revId": "08fb417ac9ea42ca96f5ee2a1dbc3f74d471b7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab9671e8_16086c0a",

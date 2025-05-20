@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc36df0_a7210337",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:25:58Z",
+      "side": 1,
+      "message": "The check `i \u003c VDEC_OPP_NUM` is unneeded now.",
+      "fixSuggestions": [
+        {
+          "fixId": "2df9a513_a87d0f19",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "\tfor (i \u003d 0; i \u003c vdec_dvfs-\u003evdec_freq_cnt; i++) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "537c39ddf63320830d9bb19aaaecb40d72cdcf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b1f7fa_b53db37d",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:25:58Z",
+      "side": 1,
+      "message": "Cast to `u64` before the multiplication to prevent from overflow",
+      "revId": "537c39ddf63320830d9bb19aaaecb40d72cdcf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

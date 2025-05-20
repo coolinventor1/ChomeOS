@@ -1114,6 +1114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33f3caef_bf875605",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:36:02Z",
+      "side": 1,
+      "message": "Perhaps also add similar changes to other `*last \u003d\u003d opp` checks.",
+      "parentUuid": "7e7ecb41_a0c390a4",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83df9b89_3ff9a39c",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 32

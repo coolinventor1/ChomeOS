@@ -2076,8 +2076,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 		mmdvfs_dev->mmdvfs_user[i].target_id = user_target_id;
 
 		user_num = mmdvfs_dev->mmdvfs_mux[user_target_id].user_num;
-		mmdvfs_dev->mmdvfs_mux[user_target_id].user[user_num] =
-			&mmdvfs_dev->mmdvfs_user[i];
+		mmdvfs_dev->mmdvfs_mux[user_target_id].user[user_num] = &mmdvfs_dev->mmdvfs_user[i];
 		mmdvfs_dev->mmdvfs_mux[user_target_id].user_num += 1;
 
 		mmdvfs_dev->mmdvfs_user[i].rate = MMDVFS_DEFAULT_RATE;
@@ -2089,7 +2088,8 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				 "user:%u %s target:%s mux:%u name:%s target:%s freq:%u num:%u",
 				 mmdvfs_dev->mmdvfs_user[i].id, mmdvfs_dev->mmdvfs_user[i].name,
 				 mmdvfs_dev->mmdvfs_user[i].target_name,
-				 mmdvfs_dev->mmdvfs_mux[user_target_id].id, mmdvfs_dev->mmdvfs_mux[user_target_id].name,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].id,
+				 mmdvfs_dev->mmdvfs_mux[user_target_id].name,
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].target_name,
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].freq_num,
 				 mmdvfs_dev->mmdvfs_mux[user_target_id].user_num);

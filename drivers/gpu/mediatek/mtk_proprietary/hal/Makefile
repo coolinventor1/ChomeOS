@@ -12,9 +12,9 @@
 #
 
 ccflags-y += \
-	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/ged/include \
-	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/ \
-	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/gpufreq/ \
+	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/mtk_proprietary/ged/include \
+	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/mtk_proprietary/ \
+	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/mtk_proprietary/gpufreq/ \
 
-obj-$(CONFIG_MALI_MTK) += mtk_gpu_hal.o
+obj-$(CONFIG_MTK_GPU_SUPPORT) += mtk_gpu_hal.o
 mtk_gpu_hal-y := mtk_gpu_utility.o

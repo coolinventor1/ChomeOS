@@ -1,5 +1,5 @@
 config MTK_GPU_SUPPORT
-	bool "Support MTK GPU"
+	tristate "Support MTK GPU"
 	help
 	  config supports MTK GPU driver
 	  CONFIG_MTK_GPU_SUPPORT defines

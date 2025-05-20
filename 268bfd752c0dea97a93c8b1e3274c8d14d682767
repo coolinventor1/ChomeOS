@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9242dcdf_3d94a713",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.h",
+        "patchSetId": 84
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-20T06:27:42Z",
+      "side": 1,
+      "message": "squash this change to decoder: CHROMIUM: mediatek: decoder: add mmdvfs interface to support decoder",
+      "parentUuid": "ec621d7d_c14e8b58",
+      "revId": "268bfd752c0dea97a93c8b1e3274c8d14d682767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2bf7c4_00899dd5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-15T18:30:27Z",
       "side": 1,
       "message": "Are these debug-only codes instead of error?",
+      "revId": "268bfd752c0dea97a93c8b1e3274c8d14d682767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca7625_a02a9ead",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-20T06:27:42Z",
+      "side": 1,
+      "message": "can remove this debug information currently.",
+      "parentUuid": "da2bf7c4_00899dd5",
       "revId": "268bfd752c0dea97a93c8b1e3274c8d14d682767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -214,6 +214,7 @@ static int tbt_altmode_vdm(struct typec_altmode *alt,
 	struct typec_thunderbolt_data data;
 	int cmd_type = PD_VDO_CMDT(hdr);
 	int cmd = PD_VDO_CMD(hdr);
+	long int error;
 
 	mutex_lock(&tbt->lock);
 
@@ -241,6 +242,10 @@ static int tbt_altmode_vdm(struct typec_altmode *alt,
 				tbt->state = TBT_STATE_SOP_PP_EXIT;
 			else if (tbt->plug[TYPEC_PLUG_SOP_P])
 				tbt->state = TBT_STATE_SOP_P_EXIT;
+			break;
+		case CMD_ATTENTION:
+			error = (long int)vdo;
+			typec_mode_selection_altmode_complete(alt, error);
 			break;
 		}
 		break;

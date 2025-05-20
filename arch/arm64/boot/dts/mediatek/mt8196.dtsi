@@ -3618,9 +3618,9 @@
 		mmqos: interconnect@30000000 {
 			compatible = "mediatek,mt8196-mmqos";
 			reg = <0  0x30000000 0 0x1000>,
-				<0 0x31a90000 0 0x1000>;
+			      <0 0x31a90000 0 0x1000>;
 			clocks = <&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>,
-				<&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>;
+				 <&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>;
 			clock-names = "mm", "mdp";
 			interconnects = <&dvfsrc MT6873_MASTER_MMSYS &dvfsrc MT6873_SLAVE_DDR_EMI>,
 					<&dvfsrc MT6873_MASTER_HRT_MMSYS

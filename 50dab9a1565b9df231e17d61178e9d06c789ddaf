@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b2ae68_1bb12ba0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 60
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T09:17:27Z",
+      "side": 1,
+      "message": "Add `mt8196:` prefix\n```suggestion\nCHROMIUM: config: mt8196: enable mmqos\n```",
+      "revId": "50dab9a1565b9df231e17d61178e9d06c789ddaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Should we check it\u0027s not NULL?",
       "revId": "e8cace6a8027d2448997db158921b3b6d13bdecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82051db6_fc4f28f3",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 92
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-20T07:13:44Z",
+      "side": 1,
+      "message": "No need to check again for this value have been checked before.",
+      "parentUuid": "9b67f547_edca490e",
+      "revId": "e8cace6a8027d2448997db158921b3b6d13bdecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

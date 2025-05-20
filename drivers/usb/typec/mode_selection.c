@@ -73,7 +73,8 @@ int typec_get_mode_priorities(struct typec_port *port, char *buf)
 /* partner `mod_selection` attribute : Complete operation */
 
 /**
- * __mode_selection_next() - Process mode selection results and schedule next action
+ * __mode_selection_next() - Process mode selection results and schedule next
+ * action
  *
  * This function evaluates the outcome of the previous mode entry or exit
  * attempt. Based on this result, it determines the next alternate mode to
@@ -88,7 +89,7 @@ int typec_get_mode_priorities(struct typec_port *port, char *buf)
  *
  * If the previous operation was an exit (after a failed entry attempt),
  * `__mode_selection_next()` then advances the internal list of candidate
- * modes to determine the next mode for entry.
+ * modes to determine the next mode to enter.
  */
 static void __mode_selection_next(
 	struct typec_partner *partner, struct mode_selection_state *ms)
@@ -260,7 +261,6 @@ void typec_mode_selection_add_mode(struct typec_partner *partner,
 
 	if (mode < TYPEC_ALTMODE_MAX) {
 		if (mode == TYPEC_ALTMODE_USB4) {
-
 			if (!(port->cap->usb_capability & USB_CAPABILITY_USB4))
 				return;
 		}
@@ -324,8 +324,8 @@ void typec_mode_selection_destroy(struct typec_partner *partner)
  * typec_mode_selection_start() - Starts the alternate mode selection process.
  *
  * This function populates a 'mode_sequence' FIFO with pointers to
- * `struct mode_selection_state` instances. The sequence is generated based
- * on partner/cable capabilities and prioritized according to the port's settings.
+ * `struct mode_selection_state` instances. The sequence is generated based on
+ * partner/cable capabilities and prioritized according to the port's settings.
  */
 int typec_mode_selection_start(struct typec_partner *partner)
 {

@@ -4,8 +4,6 @@
 #include <linux/usb/typec_tbt.h>
 #include <linux/kfifo.h>
 
-#define ALTERNATE_MODE_DEVICE_TYPE_NAME "typec_alternate_mode"
-
 enum {
 	TYPEC_ALTMODE_DP = 0,
 	TYPEC_ALTMODE_TBT,

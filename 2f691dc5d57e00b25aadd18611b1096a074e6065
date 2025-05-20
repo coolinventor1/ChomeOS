@@ -396,6 +396,24 @@
       "parentUuid": "464f0be7_92f0d575",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc227cd_07308079",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-20T11:49:38Z",
+      "side": 1,
+      "message": "TL;DR: You might be able to just copy user\u0027s probe function and paste at the end of mux\u0027s probe function with some minor modification. The point is \"Do not modify mux\u0027s driver data in user\u0027s probe function.\n\nIf this is hardware design e.g this hardware on mt8196 doesn\u0027t connect to much clock physically, you might want to remove partial of `mediatek,mmdvfs-user-target` and `mediatek,mmdvfs-user-names` to drop unused clocks.\n\nIf this is more similar to software configuration e.g. we only enable partial dvfs feature on mt8196, you might want to change the compatible of mux to `mediatek,mtk-mmdvfs-mux` and add platform data to it, so you can store `clock-names` in platform data.\n\nThe point here is to get clocks and store them inside mux\u0027s probe, so you won\u0027t do something like modifying the driver data of other devices.\n\nHowever, after looking closer into the whole architecture, I realize this is far from that simple. To be able to be upstreamed, not only mmdvfs-user need to be removed, you might also need to leverge dev_pm_opp_* api to set clocks\u0027 rate instead of injecting set/get opp callback into clock driver. (Maybe @wenst@chromium.org might have some insights?)\n\nSince I expect the upstreamable solution is much different from the current status and our schedule is tight, we might end up with only removing mmdvfs-user. Leave the final decision to @giver@chromium.org",
+      "parentUuid": "ef4c4b68_5862a228",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

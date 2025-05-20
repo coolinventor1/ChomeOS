@@ -308,7 +308,7 @@ static enum mtk_ddp_comp_id mt8189_mtk_ddp_ext[] = {
 };
 
 static const struct mtk_drm_route mt8189_mtk_ddp_ext_routes[] = {
-	{1, DDP_COMPONENT_DP_INTF0},
+	{1, DDP_COMPONENT_DVO1},
 	{1, DDP_COMPONENT_DSI0},
 };
 
@@ -1099,17 +1099,11 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8188-dp-intf",
 	  .data = (void *)MTK_DP_INTF },
-	{ .compatible = "mediatek,mt8678-edp-dvo",
-	  .data = (void *)MTK_DVO },
-	{ .compatible = "mediatek,mt8189-edp-dvo",
-	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8192-dpi",
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8195-dp-intf",
 	  .data = (void *)MTK_DP_INTF },
 	{ .compatible = "mediatek,mt8196-dp-intf",
-	  .data = (void *)MTK_DP_INTF },
-	{ .compatible = "mediatek,mt8189-dp-intf",
 	  .data = (void *)MTK_DP_INTF },
 	{ .compatible = "mediatek,mt2701-dsi",
 	  .data = (void *)MTK_DSI },
@@ -1125,7 +1119,13 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8196-dsi",
 	  .data = (void *)MTK_DSI },
+	{ .compatible = "mediatek,mt8189-dp-dvo",
+	  .data = (void *)MTK_DVO },
+	{ .compatible = "mediatek,mt8189-edp-dvo",
+	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8196-edp-dvo",
+	  .data = (void *)MTK_DVO },
+	{ .compatible = "mediatek,mt8678-edp-dvo",
 	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8196-vdisp-ao",
 	  .data = (void *)MTK_VDISP_AO },

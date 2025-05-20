@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8fbc6d_9dc51d54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:50:47Z",
+      "side": 1,
+      "message": "Add `CHROMIUM: config: mt8196:` prefix, `BUG\u003d`, and `TEST\u003d` tags",
+      "revId": "35ab54e6ca0c010450babd763f3da140bd2edd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e715d165_f5cc62b7",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T11:50:47Z",
+      "side": 1,
+      "message": "Drop unrelated change",
+      "fixSuggestions": [
+        {
+          "fixId": "4d247359_47e3f63a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+              "range": {
+                "startLine": 253,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "35ab54e6ca0c010450babd763f3da140bd2edd53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

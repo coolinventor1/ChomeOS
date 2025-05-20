@@ -298,6 +298,7 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	void __iomem *base = bank->base;
 	u64 fault_iova, fault_pa;
 	bool layer, write;
+	phys_addr_t fault_pa_sw;
 
 	/* Read error info from registers */
 	int_state = readl_relaxed(base + REG_MMU_FAULT_ST1);
@@ -336,10 +337,12 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 
 	if (!dom || report_iommu_fault(&dom->domain, bank->pdev, fault_iova,
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
+		if (dom)
+			fault_pa_sw = iommu_iova_to_phys(&dom->domain, fault_iova);
 		dev_err_ratelimited(
 			bank->pdev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",
-			int_state, fault_iova, fault_pa, regval, fault_larb, fault_port,
+			"fault type=0x%x iova=0x%llx pa=0x%llx(0x%pa) master=0x%x(larb=%d port=%d) layer=%d %s\n",
+			int_state, fault_iova, fault_pa, &fault_pa_sw, regval, fault_larb, fault_port,
 			layer, write ? "write" : "read");
 	}
 
@@ -463,6 +466,9 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 	/* Always use bank0 in sharing pgtable case */
 	m4u_dom = data->bank[0].m4u_dom;
 	if (m4u_dom) {
+		pr_info("%s %d\n", __func__, __LINE__);
+		if (!m4u_dom->iop)
+			pr_info("%s %d m4u_dom->iop NULL\n", __func__, __LINE__);
 		dom->iop = m4u_dom->iop;
 		dom->cfg = m4u_dom->cfg;
 		dom->domain.pgsize_bitmap = m4u_dom->cfg.pgsize_bitmap;
@@ -489,6 +495,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 		return -EINVAL;
 	}
 
+	pr_info("%s %d\n", __func__, __LINE__);
 	/* Update our support page sizes bitmap */
 	dom->domain.pgsize_bitmap = dom->cfg.pgsize_bitmap;
 
@@ -517,7 +524,16 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
 
 static void mtk_iommu_domain_free(struct iommu_domain *domain)
 {
-	kfree(to_mtk_domain(domain));
+	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
+	struct mtk_iommu_bank_data *bank = dom->bank;
+
+	if (bank->m4u_dom) {
+		free_io_pgtable_ops(bank->m4u_dom->iop);
+		bank->m4u_dom = NULL;
+	}
+	devm_free_irq(bank->pdev, bank->irq, bank);
+
+	kfree(dom);
 }
 
 static int mtk_iommu_attach_device(struct iommu_domain *domain,
@@ -531,6 +547,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	unsigned int bankid;
 	int ret, region_id;
 
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 	region_id = mtk_iommu_get_iova_region_id(dev, data->plat_data);
 	if (region_id < 0)
 		return region_id;
@@ -539,6 +556,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	bank = &data->bank[bankid];
 	if (!dom->bank) {
 		/* Data is in the frstdata in sharing pgtable case. */
+		dev_info(dev, "%s %d\n", __func__, __LINE__);
 		frstdata = mtk_iommu_get_frst_data(hw_list);
 
 		if (mtk_iommu_domain_finalise(dom, frstdata, region_id))
@@ -562,6 +580,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		       bank->base + REG_MMU_PT_BASE_ADDR);
 
 		pm_runtime_put(m4udev);
+		dev_info(dev, "%s %d\n", __func__, __LINE__);
 	}
 	mutex_unlock(&data->mutex);
 
@@ -572,6 +591,7 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 			return ret;
 		}
 	}
+	dev_info(dev, "%s %d\n", __func__, __LINE__);
 
 	return mtk_iommu_config(data, dev, true, region_id);
 
@@ -693,8 +713,11 @@ static void mtk_iommu_release_device(struct device *dev)
 {
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	struct mtk_iommu_data *data;
+	struct list_head *hw_list;
 	struct device *larbdev;
-	unsigned int larbid;
+	unsigned int larbid, bankid, groupid;
+	struct iommu_group *group;
+	int regionid;
 
 	if (!fwspec || fwspec->ops != &mtk_iommu_ops)
 		return;
@@ -706,6 +729,27 @@ static void mtk_iommu_release_device(struct device *dev)
 		larbdev = data->larb_imu[larbid].dev;
 		device_link_remove(dev, larbdev);
 	}
+
+	hw_list = data->hw_list;
+	if (!hw_list)
+		return;
+
+	data = mtk_iommu_get_frst_data(hw_list);
+	if (!data)
+		return;
+
+	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
+	if (regionid < 0)
+		return;
+	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+
+	groupid = bankid ? bankid : regionid;
+	mutex_lock(&data->mutex);
+	group = data->m4u_group[groupid];
+	atomic_dec(&data->ref_cnt[groupid]);
+	if (atomic_read(&data->ref_cnt[groupid]) == 0)
+		data->m4u_group[groupid] = NULL;
+	mutex_unlock(&data->mutex);
 
 	iommu_fwspec_free(dev);
 }
@@ -736,11 +780,15 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	group = data->m4u_group[groupid];
 	if (!group) {
 		group = iommu_group_alloc();
-		if (!IS_ERR(group))
-			data->m4u_group[groupid] = group;
+		if (IS_ERR(group))
+			goto release_lock;
+		data->m4u_group[groupid] = group;
 	} else {
 		iommu_group_ref_get(group);
 	}
+	atomic_inc(&data->ref_cnt[groupid]);
+
+release_lock:
 	mutex_unlock(&data->mutex);
 	return group;
 }

@@ -16,7 +16,6 @@
 
 #include "mmqos-vcp.h"
 
-static DEFINE_MUTEX(mmqos_vcp_pwr_mutex);
 static DEFINE_MUTEX(mmqos_vcp_ipi_mutex);
 
 #define MAX_RETRY_COUNT            (100)
@@ -180,40 +179,6 @@ ipi_send_end:
 }
 EXPORT_SYMBOL_GPL(mmqos_vcp_ipi_send);
 
-int mtk_mmqos_enable_vcp(struct mtk_mmqos *mmqos, const bool enable)
-{
-	struct mtk_vcp_device  *vcp_device;
-	int ret = 0;
-
-	vcp_device = mmqos->vcp_device;
-	if (vcp_device->data->vcp_is_suspending(vcp_device))
-		return -EBUSY;
-
-	mutex_lock(&mmqos_vcp_pwr_mutex);
-	if (enable) {
-		ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
-		if (ret)
-			goto enable_vcp_end;
-	} else {
-		ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
-		if (ret)
-			goto enable_vcp_end;
-	}
-
-enable_vcp_end:
-	if (ret)
-		mmqos_err(mmqos->dev, "ret:%d enable:%d vcp_power:%d",
-			  ret, enable, mmqos->vcp_power);
-	else
-		mmqos_dbg(mmqos->dev, LOG_VCP_PWR, "ret:%d enable:%d vcp_power:%d",
-			  ret, enable, mmqos->vcp_power);
-
-	mutex_unlock(&mmqos_vcp_pwr_mutex);
-
-	return ret;
-}
-EXPORT_SYMBOL_GPL(mtk_mmqos_enable_vcp);
-
 static int mmqos_vcp_notifier_callback(struct notifier_block *nb, unsigned long action, void *data)
 {
 	struct mtk_mmqos *mmqos = NULL;
@@ -310,14 +275,20 @@ EXPORT_SYMBOL_GPL(mmqos_vcp_init_thread);
 int mmqos_set_state_to_vcp(void)
 {
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_vcp_device  *vcp_device;
 	int ret;
 
+	vcp_device = mmqos->vcp_device;
 	if (mmqos->mmqos_state & VCP_ENABLE) {
-		mtk_mmqos_enable_vcp(mmqos, true);
+		ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
+		if (ret)
+			goto err;
 		ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos->mmqos_state, NULL);
-		mtk_mmqos_enable_vcp(mmqos, false);
+		ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
+		if (ret)
+			goto err;
 	}
-
+err:
 	return 0;
 }
 
@@ -337,6 +308,7 @@ int mmqos_get_vcp_mmqos_log(char *buf, const struct kernel_param *kp)
 int mmqos_set_vcp_mmqos_log(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_vcp_device  *vcp_device;
 	u32 mmqos_state;
 	u32 log = 0;
 	int ret;
@@ -355,12 +327,17 @@ int mmqos_set_vcp_mmqos_log(const char *val, const struct kernel_param *kp)
 		return ret;
 	}
 
+	vcp_device = mmqos->vcp_device;
 	mmqos_state = mmqos->mmqos_state;
 	vcp_mmqos_log = log;
-	mtk_mmqos_enable_vcp(mmqos, true);
+	ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
+	if (ret)
+		goto err;
 	ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);
-	mtk_mmqos_enable_vcp(mmqos, false);
-
+	ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
+	if (ret)
+		goto err;
+err:
 	return 0;
 }
 
@@ -388,6 +365,7 @@ int mmqos_get_vcp_smi_log(char *buf, const struct kernel_param *kp)
 int mmqos_set_vcp_smi_log(const char *val, const struct kernel_param *kp)
 {
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_vcp_device  *vcp_device;
 	u32 mmqos_state;
 	u32 log = 0;
 	int ret;
@@ -406,12 +384,17 @@ int mmqos_set_vcp_smi_log(const char *val, const struct kernel_param *kp)
 		return ret;
 	}
 
+	vcp_device = mmqos->vcp_device;
 	mmqos_state = mmqos->mmqos_state;
 	vcp_smi_log = log;
-	mtk_mmqos_enable_vcp(mmqos, true);
+	ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
+	if (ret)
+		goto err;
 	ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);
-	mtk_mmqos_enable_vcp(mmqos, false);
-
+	ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
+	if (ret)
+		goto err;
+err:
 	return 0;
 }
 

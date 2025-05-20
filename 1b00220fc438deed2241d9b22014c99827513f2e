@@ -1094,6 +1094,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7ecb41_a0c390a4",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-20T11:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "692582e8_9fd4c8d7",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83df9b89_3ff9a39c",

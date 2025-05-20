@@ -75,9 +75,6 @@ struct mtk_mmdebug_dev {
 	u8 *fmeter_id;
 	u8 *fmeter_type;
 	u32 clk_count;
-	u32 *clk_ofs;
-	u32 clk_base_pa;
-	void __iomem *clk_base;
 	struct notifier_block mmdebug_nb;
 
 	/* user & power id mapping*/
@@ -176,11 +173,6 @@ void mmdvfs_debug_status_dump(struct seq_file *file)
 		return;
 
 	spin_lock_irqsave(&mmdebug_dev->lock, flags);
-	for (i = 0; i < mmdebug_dev->clk_count; i++)
-		mmdvfs_debug_dump_line(file, "[%#010x] = %#010x",
-				       mmdebug_dev->clk_base_pa + mmdebug_dev->clk_ofs[i],
-				       readl(mmdebug_dev->clk_base + mmdebug_dev->clk_ofs[i]));
-
 	/* MMDVFS_DBG_VER1 */
 	mmdvfs_debug_dump_line(file, "VER1: mux controlled by vcore regulator:");
 
@@ -607,42 +599,6 @@ static int mmdvfs_debug_mmdebug_cb(struct notifier_block *nb, unsigned long acti
 	return 0;
 }
 
-static int mmdvfs_debug_parse_ver3(struct mtk_mmdebug_dev *mmdebug_dev)
-{
-	struct device *dev = mmdebug_dev->dev;
-	const char *MMDVFS_CLK_NAMES = "mediatek,mmdvfs-clock-names";
-	const char *MMDVFS_CLKS = "mediatek,mmdvfs-clocks";
-	struct device_node *mmdvfs_clk_node;
-	struct of_phandle_args spec;
-	u8 mmdvfs_clk_num;
-	int i, ret;
-
-	/* user & power id mapping */
-	mmdvfs_clk_node = of_parse_phandle(mmdebug_dev->dev->of_node, "mediatek,mmdvfs-clk", 0);
-	if (!mmdvfs_clk_node) {
-		mtk_mmdebug_err(dev, "find mmdvfs_clk node failed");
-		return 0;
-	}
-
-	ret = of_property_count_strings(mmdvfs_clk_node, MMDVFS_CLK_NAMES);
-	if (ret <= 0) {
-		mtk_mmdebug_dbg(dev, "%s invalid:%d", MMDVFS_CLK_NAMES, ret);
-		return ret;
-	}
-	mmdvfs_clk_num = ret;
-
-	for (i = 0; i < mmdvfs_clk_num; i++) {
-		ret = of_parse_phandle_with_args(mmdvfs_clk_node, MMDVFS_CLKS,
-						 "#mmdvfs,clock-cells", i, &spec);
-		if (ret) {
-			mtk_mmdebug_err(dev, "parse %s i:%d failed:%d", MMDVFS_CLKS, i, ret);
-			return ret;
-		}
-		mmdebug_dev->user_pwr[spec.args[2]] = spec.args[1];
-	}
-	return ret;
-}
-
 static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
 {
 	struct device *dev = mmdebug_dev->dev;
@@ -658,7 +614,7 @@ static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
 	mmdebug_dev->fmeter_id = kcalloc(mmdebug_dev->fmeter_count,
 					 sizeof(*mmdebug_dev->fmeter_id), GFP_KERNEL);
 	if (!mmdebug_dev->fmeter_id)
-		return -ENOMEM;
+		goto err;
 
 	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-id",
 					mmdebug_dev->fmeter_id,
@@ -670,11 +626,8 @@ static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
 
 	mmdebug_dev->fmeter_type = kcalloc(mmdebug_dev->fmeter_count,
 					   sizeof(*mmdebug_dev->fmeter_type), GFP_KERNEL);
-	if (!mmdebug_dev->fmeter_type) {
-		kfree(mmdebug_dev->fmeter_id);
-		mmdebug_dev->fmeter_id = NULL;
-		return -ENOMEM;
-	}
+	if (!mmdebug_dev->fmeter_type)
+		goto err;
 
 	ret = of_property_read_u8_array(mmdebug_dev->dev->of_node, "fmeter-type",
 					mmdebug_dev->fmeter_type, mmdebug_dev->fmeter_count);
@@ -682,45 +635,15 @@ static int mmdvfs_debug_parse_fmeter(struct mtk_mmdebug_dev *mmdebug_dev)
 		mtk_mmdebug_err(dev, "read_array fmeter-type failed:%d", ret);
 
 	return ret;
-}
 
-static int mmdvfs_debug_parse_clk(struct mtk_mmdebug_dev *mmdebug_dev)
-{
-	struct device *dev = mmdebug_dev->dev;
-	u32 pa, ofs;
-	int i, ret;
-
-	ret = of_property_count_u32_elems(mmdebug_dev->dev->of_node, "clk-offsets");
-	if (ret < 0) {
-		mtk_mmdebug_err(dev, "count_u32 clk-offsets failed:%d", ret);
-		return 0;
+err:
+	if (!mmdebug_dev->fmeter_id) {
+		kfree(mmdebug_dev->fmeter_id);
+		mmdebug_dev->fmeter_id = NULL;
 	}
-	mmdebug_dev->clk_count = ret;
-	mtk_mmdebug_dbg(dev, "count_u32 clk-offsets clk_count:%d", mmdebug_dev->clk_count);
-
-	if (!mmdebug_dev->clk_count)
-		return 0;
-
-	ret = of_property_read_u32(mmdebug_dev->dev->of_node, "clk-base", &pa);
-	if (ret) {
-		mtk_mmdebug_err(dev, "failed:%d base:%#x", ret, pa);
-		return ret;
-	}
-	mmdebug_dev->clk_base_pa = pa;
-	mmdebug_dev->clk_base = ioremap(pa, 0x1000);
-
-	mmdebug_dev->clk_ofs = kcalloc(mmdebug_dev->clk_count, sizeof(*mmdebug_dev->clk_ofs),
-				       GFP_KERNEL);
-	if (!mmdebug_dev->clk_ofs)
-		return -ENOMEM;
-
-	for (i = 0; i < mmdebug_dev->clk_count; i++) {
-		ret = of_property_read_u32_index(mmdebug_dev->dev->of_node, "clk-offsets", i, &ofs);
-		if (ret) {
-			mtk_mmdebug_err(dev, "failed:%d i:%d ofs:%#x", ret, i, ofs);
-			return ret;
-		}
-		mmdebug_dev->clk_ofs[i] = ofs;
+	if (!mmdebug_dev->fmeter_type) {
+		kfree(mmdebug_dev->fmeter_type);
+		mmdebug_dev->fmeter_type = NULL;
 	}
 
 	return ret;
@@ -759,9 +682,6 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 		mtk_mmdebug_err(dev, "debug_version:%u failed:%d", mmdebug_dev->debug_version, ret);
 
 	spin_lock_init(&mmdebug_dev->lock);
-	/* MMDVFS_DBG_VER3 */
-	ret = mmdvfs_debug_parse_ver3(mmdebug_dev);
-
 	reg = devm_regulator_get(mmdebug_dev->dev, "vcore");
 	if (IS_ERR_OR_NULL(reg))
 		mtk_mmdebug_err(dev, "devm_regulator_get vcore failed:%ld", PTR_ERR(reg));
@@ -791,7 +711,6 @@ static int mmdvfs_debug_probe(struct platform_device *pdev)
 			     &mmdebug_dev->release_step0);
 
 	ret = mmdvfs_debug_parse_fmeter(mmdebug_dev);
-	ret = mmdvfs_debug_parse_clk(mmdebug_dev);
 
 	ret = of_property_read_u32(mmdebug_dev->dev->of_node, "use-v3-pwr",
 				   &mmdebug_dev->use_v3_pwr);
@@ -812,8 +731,6 @@ static int mmdvfs_debug_remove(struct platform_device *pdev)
 		kfree(mmdebug_dev->fmeter_id);
 	if (mmdebug_dev->fmeter_type)
 		kfree(mmdebug_dev->fmeter_type);
-	if (mmdebug_dev->clk_ofs)
-		kfree(mmdebug_dev->clk_ofs);
 	kfree(mmdebug_dev);
 	return 0;
 }

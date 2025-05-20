@@ -1015,7 +1015,7 @@ static int mtk_mmdvfs_v3_set_force_step_ipi(const u16 pwr_idx, const s16 opp)
 
 	last = &mmdvfs_dev->last_force_step[pwr_idx];
 
-	if (*last == opp)
+	if (*last == opp || (*last < 0 && opp < 0))
 		return 0;
 
 	if (mmdvfs_dev->dpsw_thr > 0 && (*last < 0 || *last >= mmdvfs_dev->dpsw_thr) &&
@@ -1314,7 +1314,7 @@ static int mtk_mmdvfs_v3_set_vote_step_ipi(const u16 pwr_idx, const s16 opp)
 
 	last = &mmdvfs_dev->last_vote_step[pwr_idx];
 
-	if (*last == opp)
+	if (*last == opp || (*last < 0 && opp < 0))
 		return 0;
 
 	if (mmdvfs_dev->dpsw_thr > 0 && (*last < 0 || *last >= mmdvfs_dev->dpsw_thr) &&
@@ -1374,7 +1374,7 @@ int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool req
 
 	last = &mmdvfs_dev->last_vote_step[pwr_idx];
 
-	if (*last == opp)
+	if (*last == opp || (*last < 0 && opp < 0))
 		return 0;
 
 	mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_VOTE);

@@ -16,13 +16,9 @@
 #include "mmqos-global.h"
 #include "mmqos-mtk.h"
 
-#define CREATE_TRACE_POINTS
-#include "mmqos_hrt_events.h"
 #define MULTIPLY_W_DRAM_WEIGHT(value)    ((value) * 6 / 5)
 #define MULTIPLY_RATIO(value)            ((value) * 1000)
 #define DIVIDE_RATIO(value)              ((value) / 1000)
-
-static int hrt_ftrace_ena;
 
 static void record_hrt_bw(u32 avail_bw, struct mtk_mmqos *mmqos)
 {
@@ -69,9 +65,6 @@ s32 mtk_mmqos_get_avail_hrt_bw(enum hrt_type type)
 	for (i = 0; i < HRT_TYPE_NUM; i++) {
 		if (i != type)
 			used_bw += (MULTIPLY_RATIO(hrt->hrt_bw[i]) / hrt->hrt_ratio[i]);
-
-		if (hrt_ftrace_ena)
-			trace_mmqos__used_hrt_bw(i, hrt->hrt_bw[i]);
 	}
 
 	result = DIVIDE_RATIO(hrt->hrt_total_bw * hrt->emi_ratio) - used_bw;
@@ -79,9 +72,6 @@ s32 mtk_mmqos_get_avail_hrt_bw(enum hrt_type type)
 	result = DIVIDE_RATIO(result * hrt->hrt_ratio[type]);
 
 	record_hrt_bw(result, mmqos);
-
-	if (hrt_ftrace_ena)
-		trace_mmqos__avail_hrt_bw(result);
 
 	return result;
 }
@@ -107,8 +97,6 @@ s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 	if (mmqos->hrt->hrt_bw[type] != bw) {
 		mmqos->hrt->hrt_bw[type] = bw;
 		mmqos_dbg(mmqos->dev, LOG_BW, "type=%d bw=%d\n", type, bw);
-		if (hrt_ftrace_ena)
-			trace_mmqos__total_hrt_bw(type, bw);
 	}
 
 	return 0;
@@ -130,8 +118,5 @@ s32 mtk_mmqos_get_hrt_ratio(enum hrt_type type)
 	return mmqos->hrt->hrt_ratio[type];
 }
 EXPORT_SYMBOL_GPL(mtk_mmqos_get_hrt_ratio);
-
-module_param(hrt_ftrace_ena, uint, 0644);
-MODULE_PARM_DESC(hrt_ftrace_ena, "hrt ftrace enable");
 
 MODULE_LICENSE("GPL");

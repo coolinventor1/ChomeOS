@@ -212,13 +212,10 @@ struct chn_bw {
 	u32 chn_srt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
 	u32 chn_hrt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
 	u32 chn_srt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
-
-#ifdef ENABLE_INTERCONNECT_V2
 	u32 v2_chn_hrt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
 	u32 v2_chn_srt_r_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
 	u32 v2_chn_hrt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
 	u32 v2_chn_srt_w_bw[MMQOS_MAX_COMM_NUM][MMQOS_COMM_CHANNEL_NUM];
-#endif
 };
 
 struct mtk_mmqos {
@@ -299,40 +296,8 @@ enum mminfra_freq_mode {
 	.link = _link,	\
 	}
 
-#define MMQOS_TRACE_FORCE_BEGIN_TID(tid, fmt, args...) \
-	tracing_mark_write("B|%d|" fmt "\n", tid, ##args)
-
-#define MMQOS_TRACE_FORCE_BEGIN(fmt, args...) \
-	MMQOS_TRACE_FORCE_BEGIN_TID(current->tgid, fmt, ##args)
-
-#define MMQOS_TRACE_FORCE_END() \
-	tracing_mark_write("E\n")
-
-#define MMQOS_SYSTRACE_BEGIN(fmt, args...) do { \
-	if (mmqos_systrace_enabled()) \
-		MMQOS_TRACE_FORCE_BEGIN(fmt, ##args); \
-} while (0)
-
-#define MMQOS_SYSTRACE_END() do { \
-	if (mmqos_systrace_enabled()) \
-		MMQOS_TRACE_FORCE_END(); \
-} while (0)
-
-int mtk_mmqos_probe(struct platform_device *pdev);
 int mtk_mmqos_v2_probe(struct platform_device *pdev);
 int mtk_mmqos_remove(struct platform_device *pdev);
-
-/* For HRT */
-void mtk_mmqos_init_hrt(struct mmqos_hrt *hrt);
-
-/* For Channel BW */
-void update_channel_bw(const u32 comm_id, const u32 chnn_id, struct icc_node *src);
-void set_mmqos_state(const u32 new_state);
-int get_mmqos_state(void);
-
-/* For systrace */
-bool mmqos_systrace_enabled(void);
-int tracing_mark_write(char *fmt, ...);
 
 static inline struct mtk_mmqos *mtk_mmqos_get_drv_data(void)
 {

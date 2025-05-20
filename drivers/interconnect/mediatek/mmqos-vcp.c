@@ -180,17 +180,10 @@ ipi_send_end:
 }
 EXPORT_SYMBOL_GPL(mmqos_vcp_ipi_send);
 
-int mtk_mmqos_enable_vcp(const bool enable)
+int mtk_mmqos_enable_vcp(struct mtk_mmqos *mmqos, const bool enable)
 {
 	struct mtk_vcp_device  *vcp_device;
-	struct mtk_mmqos *mmqos = NULL;
 	int ret = 0;
-
-	mmqos = mtk_mmqos_get_drv_data();
-	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_err(mmqos->dev, "not ready");
-		return -ENODEV;
-	}
 
 	vcp_device = mmqos->vcp_device;
 	if (vcp_device->data->vcp_is_suspending(vcp_device))
@@ -198,25 +191,13 @@ int mtk_mmqos_enable_vcp(const bool enable)
 
 	mutex_lock(&mmqos_vcp_pwr_mutex);
 	if (enable) {
-		if (!mmqos->vcp_power) {
-			ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
-			if (ret)
-				goto enable_vcp_end;
-		}
-		mmqos->vcp_power += 1;
-	} else {
-		if (!mmqos->vcp_power) {
-			ret = -EINVAL;
+		ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
+		if (ret)
 			goto enable_vcp_end;
-		}
-
-		if (mmqos->vcp_power == 1) {
-			ret = vcp_device->data->vcp_deregister_feature(vcp_device,
-								       MMQOS_FEATURE_ID);
-			if (ret)
-				goto enable_vcp_end;
-		}
-		mmqos->vcp_power -= 1;
+	} else {
+		ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
+		if (ret)
+			goto enable_vcp_end;
 	}
 
 enable_vcp_end:
@@ -304,14 +285,7 @@ int mmqos_vcp_init_thread(void *data)
 		mdelay(1);
 	}
 
-	retry = 0;
-	while (mtk_mmqos_enable_vcp(true)) {
-		if (++retry > MAX_RETRY_COUNT) {
-			mmqos_err(mmqos->dev, "vcp is not power on yet");
-			return -ETIMEDOUT;
-		}
-		ssleep(1);
-	}
+	mmqos->vcp_device->data->vcp_register_feature(mmqos->vcp_device, MMQOS_FEATURE_ID);
 
 	mmqos->mmqos_memory_iova = mmqos->vcp_device->data->vcp_get_mem_iova(MMQOS_MEM_ID);
 	mmqos->mmqos_memory_va = (void *)mmqos->vcp_device->data->vcp_get_mem_virt(MMQOS_MEM_ID);
@@ -327,11 +301,25 @@ int mmqos_vcp_init_thread(void *data)
 	mmqos->vcp_ready_notifier.notifier_call = mmqos_vcp_notifier_callback;
 	mmqos->vcp_device->data->vcp_register_notify(MMQOS_FEATURE_ID, &mmqos->vcp_ready_notifier);
 
-	mtk_mmqos_enable_vcp(false);
+	mmqos->vcp_device->data->vcp_deregister_feature(mmqos->vcp_device, MMQOS_FEATURE_ID);
 
 	return 0;
 }
 EXPORT_SYMBOL_GPL(mmqos_vcp_init_thread);
+
+int mmqos_set_state_to_vcp(void)
+{
+	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	int ret;
+
+	if (mmqos->mmqos_state & VCP_ENABLE) {
+		mtk_mmqos_enable_vcp(mmqos, true);
+		ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos->mmqos_state, NULL);
+		mtk_mmqos_enable_vcp(mmqos, false);
+	}
+
+	return 0;
+}
 
 int mmqos_get_vcp_mmqos_log(char *buf, const struct kernel_param *kp)
 {
@@ -369,9 +357,9 @@ int mmqos_set_vcp_mmqos_log(const char *val, const struct kernel_param *kp)
 
 	mmqos_state = mmqos->mmqos_state;
 	vcp_mmqos_log = log;
-	mtk_mmqos_enable_vcp(true);
+	mtk_mmqos_enable_vcp(mmqos, true);
 	ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);
-	mtk_mmqos_enable_vcp(false);
+	mtk_mmqos_enable_vcp(mmqos, false);
 
 	return 0;
 }
@@ -420,9 +408,9 @@ int mmqos_set_vcp_smi_log(const char *val, const struct kernel_param *kp)
 
 	mmqos_state = mmqos->mmqos_state;
 	vcp_smi_log = log;
-	mtk_mmqos_enable_vcp(true);
+	mtk_mmqos_enable_vcp(mmqos, true);
 	ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);
-	mtk_mmqos_enable_vcp(false);
+	mtk_mmqos_enable_vcp(mmqos, false);
 
 	return 0;
 }

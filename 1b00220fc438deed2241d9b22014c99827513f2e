@@ -1078,6 +1078,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "692582e8_9fd4c8d7",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-20T09:23:23Z",
+      "side": 1,
+      "message": "IIUC, the check `if(*last \u003d\u003d opp) return 0;` is intended to early exit because there\u0027s nothing changed. But when `opp \u003c 0` (e.g. changing between `-1` and `-2`), the check will fail and the following actions will be executed again.",
+      "parentUuid": "0b673b6f_a1b02d51",
+      "revId": "1b00220fc438deed2241d9b22014c99827513f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83df9b89_3ff9a39c",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 32

@@ -16,6 +16,24 @@
       "message": "```suggestion\nCHROMIUM: config: mt8196: Enable Mediatek 8196 DPC driver\n```",
       "revId": "b9b784d3c646efab96bfb484722196f0fad4ef5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5ea8e7_67c384a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 104
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-05-20T06:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531fa235_44e8c6bc",
+      "revId": "b9b784d3c646efab96bfb484722196f0fad4ef5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

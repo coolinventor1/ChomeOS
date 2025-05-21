@@ -147,6 +147,7 @@ struct mtk_smi_common_plat {
 	enum mtk_smi_type	type;
 	bool			has_gals;
 	u32			bus_sel; /* Balance some larbs to enter mmu0 or mmu1 */
+	bool			has_init;
 	bool			has_p2_ostdl;
 	const struct mtk_smi_reg_pair	(*init)[SMI_COMMON_INIT_REGS_NR];
 };
@@ -217,7 +218,7 @@ int mtk_smi_larb_bw_set(struct device *larbdev, const u8 port, const u8 val)
 	writel_relaxed(val, larb->base + SMI_LARB_OSTDL_PORTx(port));
 	return 0;
 }
-EXPORT_SYMBOL_GPL(mtk_smi_larb_bw_set);
+EXPORT_SYMBOL_NS_GPL(mtk_smi_larb_bw_set, MTK_SMI);
 
 /**
  * mtk_smi_common_bw_set - Set the common bandwidth value for a specific LARB
@@ -262,7 +263,7 @@ int mtk_smi_common_bw_set(struct device *larbdev, const u8 larbid, bool hard_lim
 	writel_relaxed(write_val, common->base + SMI_L1ARB(larbid));
 	return 0;
 }
-EXPORT_SYMBOL_GPL(mtk_smi_common_bw_set);
+EXPORT_SYMBOL_NS_GPL(mtk_smi_common_bw_set, MTK_SMI);
 
 static bool is_other_ostd_existed(const u32 value, bool is_write)
 {
@@ -310,7 +311,7 @@ int mtk_smi_common_ostdl_set(struct device *larbdev, const u8 larbid, bool is_wr
 	writel(write_val, common->base + SMI_L1ARB(larbid));
 	return 0;
 }
-EXPORT_SYMBOL_GPL(mtk_smi_common_ostdl_set);
+EXPORT_SYMBOL_NS_GPL(mtk_smi_common_ostdl_set, MTK_SMI);
 
 /* make sure the larb's power is active. */
 static int mtk_smi_larb_port_dis_ultra(struct device *larbdev, const u8 port, bool is_dis_ultra)
@@ -395,7 +396,7 @@ int mtk_smi_set_hrt_perm(struct device *larbdev, const u8 port, bool is_hrt)
 	}
 	return 0;
 }
-EXPORT_SYMBOL_GPL(mtk_smi_set_hrt_perm);
+EXPORT_SYMBOL_NS_GPL(mtk_smi_set_hrt_perm, MTK_SMI);
 
 static int
 mtk_smi_larb_bind(struct device *dev, struct device *master, void *data)
@@ -1092,6 +1093,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6779 = {
 
 static const struct mtk_smi_common_plat mtk_smi_common_mt6795 = {
 	.type	  = MTK_SMI_GEN2,
+	.has_init = true,
 	.bus_sel  = F_MMU1_LARB(0),
 	.init     = mtk_smi_common_mt6795_init,
 };
@@ -1111,12 +1113,14 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8186 = {
 
 static const struct mtk_smi_common_plat mtk_smi_common_mt8188_vdo = {
 	.type     = MTK_SMI_GEN2,
+	.has_init = true,
 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(5) | F_MMU1_LARB(7),
 	.init     = mtk_smi_common_mt8195_init,
 };
 
 static const struct mtk_smi_common_plat mtk_smi_common_mt8188_vpp = {
 	.type     = MTK_SMI_GEN2,
+	.has_init = true,
 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(7),
 	.init     = mtk_smi_common_mt8195_init,
 };
@@ -1124,6 +1128,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8188_vpp = {
 static const struct mtk_smi_common_plat mtk_smi_common_mt8192 = {
 	.type     = MTK_SMI_GEN2,
 	.has_gals = true,
+	.has_init = true,
 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(5) |
 		    F_MMU1_LARB(6),
 };
@@ -1131,6 +1136,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8192 = {
 static const struct mtk_smi_common_plat mtk_smi_common_mt8195_vdo = {
 	.type     = MTK_SMI_GEN2,
 	.has_gals = true,
+	.has_init = true,
 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(3) | F_MMU1_LARB(5) |
 		    F_MMU1_LARB(7),
 	.init     = mtk_smi_common_mt8195_init,
@@ -1139,6 +1145,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8195_vdo = {
 static const struct mtk_smi_common_plat mtk_smi_common_mt8195_vpp = {
 	.type     = MTK_SMI_GEN2,
 	.has_gals = true,
+	.has_init = true,
 	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(7),
 	.init     = mtk_smi_common_mt8195_init,
 };
@@ -1156,6 +1163,7 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8365 = {
 static const struct mtk_smi_common_plat mtk_smi_common_mt8196 = {
 	.type	      = MTK_SMI_GEN2,
 	.has_gals     = true,
+	.has_init     = true,
 	.has_p2_ostdl = true,
 	.init	      = mtk_smi_common_mt8196_init,
 };
@@ -1180,7 +1188,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
 	{.compatible = "mediatek,mt8195-smi-common-vpp", .data = &mtk_smi_common_mt8195_vpp},
 	{.compatible = "mediatek,mt8195-smi-sub-common", .data = &mtk_smi_sub_common_mt8195},
 	{.compatible = "mediatek,mt8365-smi-common", .data = &mtk_smi_common_mt8365},
-	{.compatible = "mediatek,mt8196-smi-common", .data = &mtk_smi_common_gen2},
+	{.compatible = "mediatek,mt8196-smi-common", .data = &mtk_smi_common_mt8196},
 	{.compatible = "mediatek,mt8196-smi-sub-common", .data = &mtk_smi_sub_common_mt8196},
 	{}
 };
@@ -1233,8 +1241,12 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
 		if (IS_ERR(common->base))
 			return PTR_ERR(common->base);
 	}
-	of_property_read_u32(dev->of_node, "mediatek,common-id", &common->commid);
 
+	if (common->plat->has_init) {
+		ret = of_property_read_u32(dev->of_node, "mediatek,common-id", &common->commid);
+		if (ret)
+			return ret;
+	}
 	/* link its smi-common if this is smi-sub-common */
 	if (common->plat->type == MTK_SMI_GEN2_SUB_COMM && !common->skip_rpm) {
 		ret = mtk_smi_device_link_common(dev, &common->smi_common_dev);

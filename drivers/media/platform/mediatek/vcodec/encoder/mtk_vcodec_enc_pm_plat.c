@@ -84,8 +84,17 @@ void mtk_venc_prepare_dvfs(struct mtk_vcodec_enc_dev *dev)
 		dev_info(&dev->plat_dev->dev, "%s: get venc regulator successfully\n", __func__);
 	}
 
-	venc_dvfs->venc_freq_cnt = dev_pm_opp_get_opp_count(&dev->plat_dev->dev);
-	while (!IS_ERR(opp = dev_pm_opp_find_freq_ceil(&dev->plat_dev->dev, &freq))) {
+	ret = dev_pm_opp_get_opp_count(&dev->plat_dev->dev);
+	if (ret <= 0) {
+		dev_err(&dev->plat_dev->dev, "%s: failed add venc opp\n", __func__);
+		return;
+	}
+	venc_dvfs->venc_freq_cnt = min(ret, MAX_CODEC_FREQ_STEP);
+	while (i < venc_dvfs->venc_freq_cnt) {
+		opp = dev_pm_opp_find_freq_ceil(&dev->plat_dev->dev, &freq);
+		if (IS_ERR(opp)) {
+			break;
+		}
 		venc_dvfs->venc_freqs[i] = freq;
 		dev_info(&dev->plat_dev->dev, "%s: get venc_freqs: %lu MHz\n",
 			 __func__, venc_dvfs->venc_freqs[i]);

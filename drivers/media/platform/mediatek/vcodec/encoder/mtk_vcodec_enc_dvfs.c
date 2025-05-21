@@ -286,18 +286,16 @@ static u64 mtk_venc_match_avail_freq(struct mtk_vcodec_enc_dev *dev, u64 freq)
 
 	match_freq = venc_dvfs->venc_freqs[0];
 
-	for (i = 0; i < MAX_CODEC_FREQ_STEP - 1; i++) {
+	for (i = 0; i < venc_dvfs->venc_freq_cnt; i++) {
 		dev_dbg(&dev->plat_dev->dev, "%s: i %d, freq %lu, in_freq %llu\n",
 			__func__, i, venc_dvfs->venc_freqs[i], freq);
-		if (venc_dvfs->venc_freqs[i] < freq) {
-			match_freq = venc_dvfs->venc_freqs[i];
-		} else if (venc_dvfs->venc_freqs[i] >= freq) {
+
+		if (venc_dvfs->venc_freqs[i] >= freq) {
 			match_freq = venc_dvfs->venc_freqs[i];
 			break;
 		}
 
-		if (venc_dvfs->venc_freqs[i + 1] == 0)
-			break;
+		match_freq = venc_dvfs->venc_freqs[i];
 	}
 
 	dev_dbg(&dev->plat_dev->dev, "%s: match_freq %lu\n", __func__, match_freq);

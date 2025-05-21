@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfd6aec_a12483a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-05-21T02:45:27Z",
+      "side": 1,
+      "message": "More specifically, please describe **the reason** why we have to change the call from `drm_helper_hpd_irq_event` to `drm_kms_helper_hotplug_event`.\n\nThis could be something like what went wrong, and how does change the call could fix the issue. Thank you.",
+      "parentUuid": "78854240_a6aa07e4",
+      "revId": "fd914de2057a7f0e73c698b7afbf832ff4799b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ce447256_f53825cc",

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6143da55_f0bdb0e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-05-21T09:49:28Z",
+      "side": 1,
+      "message": "changed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 57,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "5c3fb8a639daf96a5f62700b9b6c284f1e79407c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d61375f_6b247670",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-05-21T09:49:28Z",
+      "side": 1,
+      "message": "hdmirx?",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "5c3fb8a639daf96a5f62700b9b6c284f1e79407c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c364fb_8f07e3a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-05-21T09:49:28Z",
+      "side": 1,
+      "message": "*1?",
+      "range": {
+        "startLine": 16,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "5c3fb8a639daf96a5f62700b9b6c284f1e79407c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1588d8df_f019d8b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-05-21T09:49:28Z",
+      "side": 1,
+      "message": "*2?",
+      "range": {
+        "startLine": 18,
+        "startChar": 34,
+        "endLine": 18,
+        "endChar": 36
+      },
+      "revId": "5c3fb8a639daf96a5f62700b9b6c284f1e79407c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

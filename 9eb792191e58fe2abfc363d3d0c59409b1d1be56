@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57701229_078339f6",
+        "filename": "drivers/clk/mediatek/clk-mtk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T13:48:05Z",
+      "side": 1,
+      "message": "Acknowledged. I think it\u0027s related to the current `clk_mux` and `clk_user` design, as discussed in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6158287/comment/a7ca5d4f_74da6a24/.\nWe can leave it as it now, while the clock design might need refactors during upstream.",
+      "parentUuid": "cb2f20e6_bafeac87",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e412c421_41893340",

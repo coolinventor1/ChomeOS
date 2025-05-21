@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b1d182_96639bec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2025-05-21T19:50:56Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Lattitude\" is a possible misspelling of \"Latitude\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"Lattitude\" is a possible misspelling of \"Latitude\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "a5983264bc610a0669a28df0379f3054dfae57fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

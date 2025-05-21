@@ -5570,6 +5570,29 @@ submit_engine:
 	local_irq_enable();
 }
 
+unsigned long i915_request_virtengine_lock(struct i915_request *rq)
+{
+	struct virtual_engine *ve = to_virtual_engine(rq->engine);
+	unsigned long flags;
+
+	local_irq_save(flags);
+	if (rq->lock_flags & I915_LOCK_FLAGS_IN_FENCE_SIGNAL)
+		return flags;
+
+	spin_lock(&ve->base.active.lock);
+	return flags;
+}
+
+void i915_request_virtengine_unlock(struct i915_request *rq,
+				    unsigned long flags)
+{
+	struct virtual_engine *ve = to_virtual_engine(rq->engine);
+
+	if (!(rq->lock_flags & I915_LOCK_FLAGS_IN_FENCE_SIGNAL))
+		spin_unlock(&ve->base.active.lock);
+	local_irq_restore(flags);
+}
+
 static void virtual_submit_request(struct i915_request *rq)
 {
 	struct virtual_engine *ve = to_virtual_engine(rq->engine);
@@ -5582,7 +5605,7 @@ static void virtual_submit_request(struct i915_request *rq)
 
 	GEM_BUG_ON(ve->base.submit_request != virtual_submit_request);
 
-	spin_lock_irqsave(&ve->base.active.lock, flags);
+	flags = i915_request_virtengine_lock(rq);
 
 	old = ve->request;
 	if (old) { /* background completion event from preempt-to-busy */
@@ -5606,7 +5629,7 @@ static void virtual_submit_request(struct i915_request *rq)
 		tasklet_schedule(&ve->base.execlists.tasklet);
 	}
 
-	spin_unlock_irqrestore(&ve->base.active.lock, flags);
+	i915_request_virtengine_unlock(rq, flags);
 }
 
 static struct ve_bond *

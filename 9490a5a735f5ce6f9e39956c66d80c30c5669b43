@@ -66,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ac8369_ae481730",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 5023,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-21T09:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b3c6f2_a922986b",
+      "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12bad07d_fd15981f",
@@ -111,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c34ce7c_ad9accd6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 5024,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-21T09:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12bad07d_fd15981f",
+      "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0dfff5b_ba24d1b8",
@@ -124,6 +160,24 @@
       "writtenOn": "2025-05-19T10:39:25Z",
       "side": 1,
       "message": "Align the indent of `interconnects` and `interconnect-names`",
+      "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2834e29_f8d7144d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 5029,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-05-21T09:30:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0dfff5b_ba24d1b8",
       "revId": "9490a5a735f5ce6f9e39956c66d80c30c5669b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -15,9 +15,11 @@
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
+#include <linux/tee_drv.h>
 #include <linux/types.h>
 #include <linux/usb/typec_dp.h>
 #include <linux/usb/typec_mux.h>
+#include <linux/uuid.h>
 #include <linux/workqueue.h>
 
 #include <linux/of_graph.h>
@@ -42,6 +44,100 @@
 
 #include "anx7625.h"
 
+#if IS_ENABLED(CONFIG_TEE)
+static int anx7625_optee_i2c_op(struct anx7625_data *ctx, u8 slave_addr,
+				 u8 reg_addr, u8 cmd, u8 len, u8 *buf)
+{
+	int ret = 0;
+	struct tee_ioctl_invoke_arg tee_arg;
+	struct tee_param param[TEE_PARAM_NUM];
+	u8 *data = NULL;
+
+	if (!ctx->optee.ctx || (len > ANX_DATA_SZ)) {
+		dev_err(ctx->dev, "len(%d) exceed %d\n", len, ANX_DATA_SZ);
+		return -EINVAL;
+	}
+
+	data = tee_shm_get_va(ctx->optee.anx7625_shm_pool, 0);
+	if (IS_ERR(data)) {
+		dev_err(ctx->dev, "tee_shm_get_va failed\n");
+		return -ENODEV;
+	}
+	data[ANX_HEADER_SLAVE] = slave_addr;
+	data[ANX_HEADER_REG] = reg_addr;
+	data[ANX_HEADER_LEN] = len;
+	if (cmd == TA_CMD_I2C_WRITE)
+		memcpy(&data[ANX_HEADER_SZ], buf, len);
+
+	memset(&tee_arg, 0, sizeof(tee_arg));
+	memset(&param, 0, sizeof(param));
+
+	tee_arg.func = cmd;
+	tee_arg.session = ctx->optee.session_id;
+	tee_arg.num_params = TEE_PARAM_NUM;
+
+	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INOUT;
+	param[0].u.memref.shm = ctx->optee.anx7625_shm_pool;
+	if (cmd == TA_CMD_I2C_READ)
+		param[0].u.memref.size = ANX_HEADER_SZ;
+	else
+		param[0].u.memref.size = len + ANX_HEADER_SZ;
+	param[0].u.memref.shm_offs = 0;
+
+	ret = tee_client_invoke_func(ctx->optee.ctx, &tee_arg, param);
+	if ((ret < 0) || (tee_arg.ret != 0)) {
+		dev_err(ctx->dev, "TA_CMD_GET_ENTROPY invoke err: %x\n",
+			tee_arg.ret);
+		return -EIO;
+	}
+
+	if (cmd == TA_CMD_I2C_READ)
+		memcpy(buf, &data[ANX_HEADER_SZ], min(len, ANX_DATA_SZ));
+
+	return 0;
+}
+
+static size_t anx7625_optee_set_power_status(struct anx7625_data *ctx,
+					     u8 power_status)
+{
+	int ret = 0;
+	struct tee_ioctl_invoke_arg tee_arg;
+	struct tee_param param[4];
+	u8 *data = NULL;
+
+	if (!ctx->optee.ctx)
+		return -EINVAL;
+
+	data = tee_shm_get_va(ctx->optee.anx7625_shm_pool, 0);
+	if (IS_ERR(data)) {
+		dev_err(ctx->dev, "tee_shm_get_va failed\n");
+		return -ENODEV;
+	}
+	data[0] = power_status;
+
+	memset(&tee_arg, 0, sizeof(tee_arg));
+	memset(&param, 0, sizeof(param));
+
+	tee_arg.func = TA_CMD_POWER_STATUS;
+	tee_arg.session = ctx->optee.session_id;
+	tee_arg.num_params = 4;
+
+	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INOUT;
+	param[0].u.memref.shm = ctx->optee.anx7625_shm_pool;
+	param[0].u.memref.size = 1;
+	param[0].u.memref.shm_offs = 0;
+
+	ret = tee_client_invoke_func(ctx->optee.ctx, &tee_arg, param);
+	if ((ret < 0) || (tee_arg.ret != 0)) {
+		dev_err(ctx->dev, "TA_CMD_GET_ENTROPY invoke err: %x\n",
+			tee_arg.ret);
+		return -EIO;
+	}
+
+	return 1;
+}
+#endif
+
 /*
  * There is a sync issue while access I2C register between AP(CPU) and
  * internal firmware(OCM), to avoid the race condition, AP should access
@@ -53,6 +149,7 @@ static int i2c_access_workaround(struct anx7625_data *ctx,
 	u8 offset;
 	struct device *dev = &client->dev;
 	int ret;
+	char data;
 
 	if (client == ctx->last_client)
 		return 0;
@@ -72,10 +169,18 @@ static int i2c_access_workaround(struct anx7625_data *ctx,
 	else
 		offset = RSVD_00_ADDR;
 
-	ret = i2c_smbus_write_byte_data(client, offset, 0x00);
+	data = 0x00;
+#if IS_ENABLED(CONFIG_TEE)
+	ret = 0;
+	if (ctx->pdata.tee_en)
+		ret = anx7625_optee_i2c_op(ctx, client->addr,
+					   offset, TA_CMD_I2C_WRITE, 1, &data);
+	else
+#endif
+		ret = i2c_smbus_write_byte_data(client, offset, &data);
 	if (ret < 0)
 		DRM_DEV_ERROR(dev,
-			      "fail to access i2c id=%x\n:%x",
+			      "fail to access i2c id=%x:%x\n",
 			      client->addr, offset);
 
 	return ret;
@@ -86,10 +191,22 @@ static int anx7625_reg_read(struct anx7625_data *ctx,
 {
 	int ret;
 	struct device *dev = &client->dev;
+#if IS_ENABLED(CONFIG_TEE)
+	u8 data;
+#endif
 
 	i2c_access_workaround(ctx, client);
 
-	ret = i2c_smbus_read_byte_data(client, reg_addr);
+#if IS_ENABLED(CONFIG_TEE)
+	ret = 0;
+	if (ctx->pdata.tee_en) {
+		ret = anx7625_optee_i2c_op(ctx, client->addr, reg_addr,
+					   TA_CMD_I2C_READ, 1, &data);
+		if (ret > 0)
+			ret = data;
+	} else
+#endif
+		ret = i2c_smbus_read_byte_data(client, reg_addr);
 	if (ret < 0)
 		DRM_DEV_ERROR(dev, "read i2c fail id=%x:%x\n",
 			      client->addr, reg_addr);
@@ -106,7 +223,14 @@ static int anx7625_reg_block_read(struct anx7625_data *ctx,
 
 	i2c_access_workaround(ctx, client);
 
-	ret = i2c_smbus_read_i2c_block_data(client, reg_addr, len, buf);
+#if IS_ENABLED(CONFIG_TEE)
+	ret = 0;
+	if (ctx->pdata.tee_en)
+		ret = anx7625_optee_i2c_op(ctx, client->addr, reg_addr,
+					   TA_CMD_I2C_READ, len, buf);
+	else
+#endif
+		ret = i2c_smbus_read_i2c_block_data(client, reg_addr, len, buf);
 	if (ret < 0)
 		DRM_DEV_ERROR(dev, "read i2c block fail id=%x:%x\n",
 			      client->addr, reg_addr);
@@ -123,10 +247,16 @@ static int anx7625_reg_write(struct anx7625_data *ctx,
 
 	i2c_access_workaround(ctx, client);
 
-	ret = i2c_smbus_write_byte_data(client, reg_addr, reg_val);
-
+#if IS_ENABLED(CONFIG_TEE)
+	ret = 0;
+	if (ctx->pdata.tee_en)
+		ret = anx7625_optee_i2c_op(ctx, client->addr, reg_addr,
+					   TA_CMD_I2C_WRITE, 1, &reg_val);
+	else
+#endif
+		ret = i2c_smbus_write_byte_data(client, reg_addr, reg_val);
 	if (ret < 0)
-		DRM_DEV_ERROR(dev, "fail to write i2c id=%x\n:%x",
+		DRM_DEV_ERROR(dev, "fail to write i2c id=%x:%x\n",
 			      client->addr, reg_addr);
 
 	return ret;
@@ -141,9 +271,16 @@ static int anx7625_reg_block_write(struct anx7625_data *ctx,
 
 	i2c_access_workaround(ctx, client);
 
-	ret = i2c_smbus_write_i2c_block_data(client, reg_addr, len, buf);
+#if IS_ENABLED(CONFIG_TEE)
+	ret = 0;
+	if (ctx->pdata.tee_en)
+		ret = anx7625_optee_i2c_op(ctx, client->addr, reg_addr,
+					   TA_CMD_I2C_WRITE, len, buf);
+	else
+#endif
+		ret = i2c_smbus_write_i2c_block_data(client, reg_addr, len, buf);
 	if (ret < 0)
-		dev_err(dev, "write i2c block failed id=%x\n:%x",
+		dev_err(dev, "write i2c block failed id=%x:%x\n",
 			client->addr, reg_addr);
 
 	return ret;
@@ -1439,6 +1576,10 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 	if (ret < 0)
 		DRM_DEV_DEBUG_DRIVER(dev, "cannot disable supplies %d\n", ret);
 
+#if IS_ENABLED(CONFIG_TEE)
+	anx7625_optee_set_power_status(ctx, 0);
+#endif
+
 	DRM_DEV_DEBUG_DRIVER(dev, "power down\n");
 }
 
@@ -1530,6 +1671,9 @@ static int anx7625_ocm_loading_check(struct anx7625_data *ctx)
 	DRM_DEV_DEBUG_DRIVER(dev, "Driver version %s\n",
 			     ANX7625_DRV_VERSION);
 
+#if IS_ENABLED(CONFIG_TEE)
+	anx7625_optee_set_power_status(ctx, 1);
+#endif
 	return 0;
 }
 
@@ -3107,6 +3251,82 @@ static int anx7625_link_bridge(struct drm_dp_aux *aux)
 	return ret;
 }
 
+#if IS_ENABLED(CONFIG_TEE)
+//9ac054dc-d40c-4f5b-a68f-e67de0b7fb2b
+static const uuid_t optee_anx7625_uuid =
+	UUID_INIT(0x9ac054dc, 0xd40c, 0x4f5b,
+		  0xa6, 0x8f, 0xe6, 0x7d, 0xe0, 0xb7, 0xfb, 0x2b);
+
+static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
+{
+	if (ver->impl_id == TEE_IMPL_ID_OPTEE)
+		return 1;
+	else
+		return 0;
+}
+
+static int anx7625_optee_init(struct anx7625_data *ctx)
+{
+	struct tee_shm *anx7625_shm_pool = NULL;
+	struct tee_ioctl_open_session_arg sess_arg;
+	int ret = 0, err = -ENODEV;
+
+	memset(&sess_arg, 0, sizeof(sess_arg));
+	ctx->optee.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
+	if (IS_ERR(ctx->optee.ctx))
+		return err;
+
+	export_uuid(sess_arg.uuid, &optee_anx7625_uuid);
+	sess_arg.clnt_login = TEE_IOCTL_LOGIN_PUBLIC;
+	sess_arg.num_params = 0;
+
+	ret = tee_client_open_session(ctx->optee.ctx, &sess_arg, NULL);
+	if ((ret < 0) || (sess_arg.ret != 0)) {
+		dev_err(ctx->dev, "tee_client_open_session failed, err: %x\n",
+			sess_arg.ret);
+		err = -EINVAL;
+		goto clean_ctx;
+	}
+	ctx->optee.session_id = sess_arg.session;
+
+	anx7625_shm_pool = tee_shm_alloc_kernel_buf(ctx->optee.ctx, MAX_MEM_REQ_SZ);
+	if (IS_ERR(anx7625_shm_pool)) {
+		dev_err(ctx->dev, "tee_shm_alloc_kernel_buf failed\n");
+		err = -ENOMEM;
+		goto clean_sess;
+	}
+	ctx->optee.anx7625_shm_pool = anx7625_shm_pool;
+
+	err = anx7625_optee_set_power_status(ctx, 0);
+	if (err)
+		goto clean_shm;
+
+	return 0;
+
+clean_shm:
+	tee_shm_free(ctx->optee.anx7625_shm_pool);
+
+clean_sess:
+	tee_client_close_session(ctx->optee.ctx, ctx->optee.session_id);
+
+clean_ctx:
+	tee_client_close_context(ctx->optee.ctx);
+
+	ctx->optee.ctx = NULL;
+	ctx->optee.session_id = 0;
+	return err;
+}
+
+static void anx7625_optee_exit(struct anx7625_data *ctx)
+{
+	if (!ctx->optee.ctx)
+		return;
+	tee_shm_free(ctx->optee.anx7625_shm_pool);
+	tee_client_close_session(ctx->optee.ctx, ctx->optee.session_id);
+	tee_client_close_context(ctx->optee.ctx);
+}
+#endif
+
 static int anx7625_i2c_probe(struct i2c_client *client)
 {
 	struct anx7625_data *platform;
@@ -3189,6 +3409,15 @@ static int anx7625_i2c_probe(struct i2c_client *client)
 		goto free_wq;
 	}
 
+#if IS_ENABLED(CONFIG_TEE)
+	pdata->tee_en = true;
+	ret = anx7625_optee_init(platform);
+	if (ret) {
+		DRM_WARN("fail to init optee: %d\n", ret);
+		pdata->tee_en = false;
+	}
+#endif
+
 	if (!platform->pdata.is_dpi) {
 		ret = anx7625_setup_dsi_device(platform);
 		if (ret < 0)
@@ -3266,6 +3495,10 @@ free_hdcp_wq:
 static void anx7625_i2c_remove(struct i2c_client *client)
 {
 	struct anx7625_data *platform = i2c_get_clientdata(client);
+
+#if IS_ENABLED(CONFIG_TEE)
+	anx7625_optee_exit(platform);
+#endif
 
 	drm_bridge_remove(&platform->bridge);
 

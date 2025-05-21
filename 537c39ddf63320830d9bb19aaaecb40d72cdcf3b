@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "619b71aa_9effef00",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-21T04:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fc36df0_a7210337",
+      "revId": "537c39ddf63320830d9bb19aaaecb40d72cdcf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b1f7fa_b53db37d",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-05-20T11:25:58Z",
       "side": 1,
       "message": "Cast to `u64` before the multiplication to prevent from overflow",
+      "revId": "537c39ddf63320830d9bb19aaaecb40d72cdcf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf614e0b_bd13ff00",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-05-21T04:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36b1f7fa_b53db37d",
       "revId": "537c39ddf63320830d9bb19aaaecb40d72cdcf3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

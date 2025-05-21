@@ -414,6 +414,24 @@
       "parentUuid": "ef4c4b68_5862a228",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95638a3_73e85c2c",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-21T06:56:27Z",
+      "side": 1,
+      "message": "Thank you for your suggestion, it was very helpful. We will refactor this part of the process during the upstream phase to avoid injecting set/get opp callback into the clock driver. For the current issue, we have made modifications as shown here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6572935",
+      "parentUuid": "9bc227cd_07308079",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

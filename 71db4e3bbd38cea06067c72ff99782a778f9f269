@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea217609_d69c922e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 5023,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T10:00:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tinterconnects \u003d \u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P17_JPGDEC_W)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P18_JPGDEC_BS)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P30_JPGDEC_HUF)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e;\n```",
+      "range": {
+        "startLine": 5018,
+        "startChar": 0,
+        "endLine": 5023,
+        "endChar": 31
+      },
+      "revId": "71db4e3bbd38cea06067c72ff99782a778f9f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74aaf473_64bdb7b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 5045,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T10:00:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tinterconnects \u003d \u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P17_JPGDEC_W)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P18_JPGDEC_BS)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P30_JPGDEC_HUF)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e;\n```",
+      "range": {
+        "startLine": 5040,
+        "startChar": 0,
+        "endLine": 5045,
+        "endChar": 31
+      },
+      "revId": "71db4e3bbd38cea06067c72ff99782a778f9f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27920413_dd51851a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 5078,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T10:00:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tinterconnects \u003d \u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P7_JPGENC_YRD)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P8_JPGENC_CRD)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P9_JPGENC_QT)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L7_P16_JPGENC_BS)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(0)\u003e;\n```",
+      "range": {
+        "startLine": 5071,
+        "startChar": 0,
+        "endLine": 5078,
+        "endChar": 31
+      },
+      "revId": "71db4e3bbd38cea06067c72ff99782a778f9f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2d5e7e_b2e260a2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 5104,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-21T10:00:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tinterconnects \u003d \u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P7_JPGENC_YRD)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P8_JPGENC_CRD)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P9_JPGENC_QT)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e,\n\t\t\t\t\t\t\u003c\u0026mmqos MASTER_LARB_PORT(SMMU_L8_P16_JPGENC_BS)\n\t\t\t\t\t\t \u0026mmqos SLAVE_COMMON(1)\u003e;\n```",
+      "range": {
+        "startLine": 5097,
+        "startChar": 0,
+        "endLine": 5104,
+        "endChar": 31
+      },
+      "revId": "71db4e3bbd38cea06067c72ff99782a778f9f269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

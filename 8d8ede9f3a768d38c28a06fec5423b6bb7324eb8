@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3383902c_7634d124",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-05-21T00:24:13Z",
+      "side": 1,
+      "message": "I know we weren\u0027t able to reproduce the crash locally, but could you at least validate that this CL doesn\u0027t regress things? I suppose just triggering this HPD IRQ and making sure the external display hotplug works well should be a reasonable test.",
+      "revId": "8d8ede9f3a768d38c28a06fec5423b6bb7324eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

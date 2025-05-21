@@ -432,6 +432,24 @@
       "parentUuid": "9bc227cd_07308079",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c1ab98_1dabb6cb",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-21T08:11:50Z",
+      "side": 1,
+      "message": "Have a quick look on that patch. I don\u0027t notice any major problem except the return value of `mmdvfs_user_set_rate` should be integer but might return `false` and you should check the return value of either clk_set_rate in `mmdvfs_user_set_rate` or the caller of `mmdvfs_user_set_rate` should check the return value.",
+      "parentUuid": "a95638a3_73e85c2c",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

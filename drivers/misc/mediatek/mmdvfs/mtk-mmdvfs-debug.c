@@ -24,7 +24,7 @@
 #include "mtk-mmdvfs-debug.h"
 
 #define MTK_MMDEBUG_MAX_OPP             (8)
-#define MMDVFS_DEBUG_MAX_TRTRY          (100)
+#define MMDVFS_DEBUG_MAX_RETRY          (100)
 
 #define mtk_mmdebug_err(dev, fmt, args...)                                              \
 	dev_err(dev, "[mmdebug err]%s %d: " fmt "\n", __func__, __LINE__, ##args)
@@ -555,7 +555,7 @@ static int mmdvfs_v3_debug_thread(void *data)
 	int retry = 0, i;
 
 	while (!mmdvfs_is_init_done()) {
-		if (++retry > MMDVFS_DEBUG_MAX_TRTRY) {
+		if (++retry > MMDVFS_DEBUG_MAX_RETRY) {
 			mtk_mmdebug_err(mmdebug_dev->dev, "mmdvfs_v3 init not ready");
 			return 0;
 		}

@@ -478,6 +478,27 @@ struct s_edid_data {
 
 #define MAX_LANES_SUPPORT	4
 
+#define TA_CMD_I2C_READ		0x0  // I2C Read
+#define TA_CMD_I2C_WRITE	0x1  // I2C Write
+#define TA_CMD_POWER_STATUS	0x2  // Set ANX7625 Power Status
+
+#define ANX_DATA_SZ		32
+enum anx7625_i2c_header {
+	ANX_HEADER_SLAVE,
+	ANX_HEADER_REG,
+	ANX_HEADER_LEN,
+	ANX_HEADER_SZ
+};
+#define MAX_MEM_REQ_SZ		(ANX_HEADER_SZ + ANX_DATA_SZ)
+
+#define TEE_PARAM_NUM		1
+
+struct optee_anx7625_private {
+	struct tee_context *ctx;
+	u32 session_id;
+	struct tee_shm *anx7625_shm_pool;
+};
+
 struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
@@ -487,6 +508,7 @@ struct anx7625_platform_data {
 	int is_dpi;
 	int mipi_lanes;
 	int audio_en;
+	bool tee_en;
 	int dp_lane0_swing_reg_cnt;
 	u8 lane0_reg_data[DP_TX_SWING_REG_CNT];
 	int dp_lane1_swing_reg_cnt;
@@ -520,6 +542,7 @@ enum anx7625_hdcp_state {
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	struct platform_device *audio_pdev;
+	struct optee_anx7625_private optee;
 	int hpd_status;
 	int hpd_high_cnt;
 	int dp_en;

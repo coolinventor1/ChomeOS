@@ -881,6 +881,30 @@
       },
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9d3416_72c27b7e",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-05-21T07:01:34Z",
+      "side": 1,
+      "message": "1) From the bandwidth perspective, interconnect is indeed more suitable than memory control. However, historically, SMI also had the functionality to enable/disable IOMMU, which cannot be achieved through icc_enable/icc_set_bw. (Sorry, we are not very familiar with the internal logic of ICC at the moment.)\n\n2) Currently, MMQoS is already in interconnect. If SMI is also placed in interconnect, it will require more time to handle the interaction issues between the SMI/MMQoS drivers within interconnect.\n\n3) MMQoS is a software-level bandwidth control that calculates bandwidth requirements, while SMI is hardware that provides hardware bandwidth adjustment functionality and can configure IOMMU enable/disable, which can be considered part of memory control.\n\nTherefore, we will maintain the current status for now, and upstream will attempt to deliver a version like this later.",
+      "parentUuid": "f19629b8_4eda95c2",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

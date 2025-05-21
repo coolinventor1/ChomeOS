@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a75ee5af_0c8e5bc3",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-05-21T07:01:34Z",
+      "side": 1,
+      "message": "Also notice mmqos owner to add this MODULE_IMPORT_NS(\"MTK_SMI\");\n\n@echo.zhang@mediatek.corp-partner.google.com",
+      "parentUuid": "b1de8880_d95773c8",
+      "revId": "66ed9432636aa45d9c8d35c72b4aeae36dc02b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeec81a7_55d93a36",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 19

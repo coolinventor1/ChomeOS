@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce447256_f53825cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-21T02:29:04Z",
+      "side": 1,
+      "message": "Hi Knox, changed drm_helper_hpd_irq_event() to drm_kms_helper_hotplug_event() for fixing short time of HPD low issue, this issue will cause no display. Please help to review.",
+      "revId": "fd914de2057a7f0e73c698b7afbf832ff4799b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

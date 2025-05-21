@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb2f20e6_bafeac87",
+        "filename": "drivers/clk/mediatek/clk-mtk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-21T03:47:37Z",
+      "side": 1,
+      "message": "The ops is declared here and defined in clk-mux.c along with other ops.",
+      "parentUuid": "ecf7a7b7_a3af8169",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e412c421_41893340",
         "filename": "drivers/clk/mediatek/clk-mux.c",
         "patchSetId": 14

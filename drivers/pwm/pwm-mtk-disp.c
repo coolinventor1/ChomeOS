@@ -203,6 +203,12 @@ static int mtk_disp_pwm_get_state(struct pwm_chip *chip,
 					 mdp->data->bls_debug_mask);
 
 	rate = clk_get_rate(mdp->clk_main);
+	if (!rate) {
+		dev_err(chip->dev, "mdp->clk_main rate is 0\n");
+		clk_disable_unprepare(mdp->clk_mm);
+		clk_disable_unprepare(mdp->clk_main);
+		return -EINVAL;
+	}
 	con0 = readl(mdp->base + mdp->data->con0);
 	con1 = readl(mdp->base + mdp->data->con1);
 	pwm_en = readl(mdp->base + DISP_PWM_EN);

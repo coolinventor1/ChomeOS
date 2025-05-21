@@ -67,7 +67,7 @@ static const struct phy_ops mtk_mipi_tx_ops = {
 static void mtk_mipi_tx_get_calibration_datal(struct mtk_mipi_tx *mipi_tx)
 {
 	struct nvmem_cell *cell;
-	size_t len;
+	size_t len = 0;
 	u32 *buf;
 
 	cell = nvmem_cell_get(mipi_tx->dev, "calibration-data");

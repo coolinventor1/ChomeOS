@@ -1415,7 +1415,7 @@ static void mtk_dp_get_calibration_data(struct mtk_dp *mtk_dp)
 	u32 *cal_data = mtk_dp->cal_data;
 	u32 *buf;
 	int i;
-	size_t len;
+	size_t len = 0;
 
 	cell = nvmem_cell_get(dev, "dp_calibration_data");
 	if (IS_ERR(cell)) {
@@ -3103,8 +3103,13 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		mtk_dp->power_clk = NULL;
 	}
 
-	if (mtk_dp->power_clk)
-		clk_prepare_enable(mtk_dp->power_clk);
+	if (mtk_dp->power_clk) {
+		ret = clk_prepare_enable(mtk_dp->power_clk);
+		if (ret < 0) {
+			dev_err(dev, "Failed to enable digital clock: %d\n", ret);
+			goto err_disable_power_clk;
+		}
+	}
 
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
@@ -3185,6 +3190,9 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		__func__, atomic_read(&dev->power.usage_count));
 
 	return 0;
+err_disable_power_clk:
+	clk_disable_unprepare(mtk_dp->power_clk);
+	return ret;
 }
 
 static void mtk_dp_remove(struct platform_device *pdev)
@@ -3237,8 +3245,14 @@ static int mtk_dp_resume(struct device *dev)
 
 	pm_runtime_force_resume(dev);
 
-	if (mtk_dp->power_clk)
-		clk_prepare_enable(mtk_dp->power_clk);
+	if (mtk_dp->power_clk) {
+		ret = clk_prepare_enable(mtk_dp->power_clk);
+		if (ret < 0) {
+			dev_err(dev, "Failed to enable digital clock: %d\n", ret);
+			goto err_disable_power_clk;
+		}
+	}
+
 	if (mtk_dp->pwr_regs)
 		mtk_edp_pm_ctl(mtk_dp, true);
 
@@ -3257,6 +3271,9 @@ static int mtk_dp_resume(struct device *dev)
 		atomic_read(&dev->power.usage_count));
 
 	return 0;
+err_disable_power_clk:
+	clk_disable_unprepare(mtk_dp->power_clk);
+	return ret;
 }
 #endif
 

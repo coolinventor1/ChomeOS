@@ -15,6 +15,7 @@ config INTERCONNECT_MTK_EMI
 
 config INTERCONNECT_MTK_MMQOS_COMMON
 	tristate "Mediatek MMQoS support"
+	depends on INTERCONNECT_MTK
 	select INTERCONNECT_MTK_EXTENSION
 	help
 	  Support for multimedia QoS in Mediatek's SoCs.
@@ -27,6 +28,7 @@ config MTK_MMQOS_VCP
 	tristate "MediaTek MMQOS VCP Support"
 	depends on ARCH_MEDIATEK || COMPILE_TEST
 	depends on INTERCONNECT_MTK
+	depends on ARCH_DMA_ADDR_T_64BIT
 	depends on MTK_SMI
 	help
 	  Say yes here to add support for the MediaTek Multimedia QoS (MMQOS)

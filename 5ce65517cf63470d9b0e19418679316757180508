@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8c4215_8981731f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T09:19:02Z",
+      "side": 1,
+      "message": "If the array is only one element, then you don\u0027t need to use an array.\n```suggestion\n\tstruct tee_param param;\n\tu8 *data \u003d NULL;\n\n\tif (!ctx-\u003eoptee.ctx || (len \u003e ANX_DATA_SZ)) {\n\t\tdev_err(ctx-\u003edev, \"len(%d) exceed %d\\n\", len, ANX_DATA_SZ);\n\t\treturn -EINVAL;\n\t}\n\n\tdata \u003d tee_shm_get_va(ctx-\u003eoptee.anx7625_shm_pool, 0);\n\tif (IS_ERR(data)) {\n\t\tdev_err(ctx-\u003edev, \"tee_shm_get_va failed\\n\");\n\t\treturn -ENODEV;\n\t}\n\tdata[ANX_HEADER_SLAVE] \u003d slave_addr;\n\tdata[ANX_HEADER_REG] \u003d reg_addr;\n\n\tmemset(\u0026tee_arg, 0, sizeof(tee_arg));\n\tmemset(\u0026param, 0, sizeof(param));\n\n\ttee_arg.func \u003d TA_CMD_I2C_READ;\n\ttee_arg.session \u003d ctx-\u003eoptee.session_id;\n\ttee_arg.num_params \u003d TEE_PARAM_NUM;\n\n\tparam.attr \u003d TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INOUT;\n\tparam.u.memref.shm \u003d ctx-\u003eoptee.anx7625_shm_pool;\n\tparam.u.memref.size \u003d len + ANX_HEADER_SZ;\n\tparam.u.memref.shm_offs \u003d 0;\n\n\tret \u003d tee_client_invoke_func(ctx-\u003eoptee.ctx, \u0026tee_arg, \u0026param);\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "5ce65517cf63470d9b0e19418679316757180508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

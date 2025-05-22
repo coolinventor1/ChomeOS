@@ -414,6 +414,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dd2df77_406c1b08",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T09:22:37Z",
+      "side": 1,
+      "message": "And if you do this, then you won\u0027t forget to modify these magic numbers elsewhere.\n```\nu8 data[ANX_HEADER_SZ];\n\ndata[ANX_HEADER_SLAVE] \u003d slave_addr;\ndata[ANX_HEADER_REG] \u003d reg_addr;\n```",
+      "parentUuid": "e73ad681_cf6d3160",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a33e2ecf_0b44b91b",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1

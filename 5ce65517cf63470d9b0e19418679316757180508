@@ -22,6 +22,29 @@
       },
       "revId": "5ce65517cf63470d9b0e19418679316757180508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277a36eb_e88f548c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T09:29:35Z",
+      "side": 1,
+      "message": "Sorry, I realize the `\\n` change is not related to the tee implementation, so just revert them from this patch and fix them into another patch. Or just forget about this.\n\n```suggestion\n\t\tdev_err(dev, \"write i2c block failed id\u003d%x:%x\\n\",\n```",
+      "range": {
+        "startLine": 320,
+        "startChar": 15,
+        "endLine": 320,
+        "endChar": 50
+      },
+      "revId": "5ce65517cf63470d9b0e19418679316757180508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

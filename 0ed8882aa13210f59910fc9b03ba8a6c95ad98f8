@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a285c1_ae231e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3602847
+      },
+      "writtenOn": "2025-05-22T10:10:19Z",
+      "side": 1,
+      "message": "OK, we check link status after link training done and add the condition if we need return true or go ahead.",
+      "revId": "0ed8882aa13210f59910fc9b03ba8a6c95ad98f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

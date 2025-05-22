@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52bb87f_a55a74a3",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T06:20:22Z",
+      "side": 1,
+      "message": "This comment will be replaced by the comment in line#80.\n\nDone",
+      "parentUuid": "5da94ea3_35f66e09",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a118130e_ce4ab0ef",
@@ -112,6 +136,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9f9cfbf_cae207c1",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T06:20:22Z",
+      "side": 1,
+      "message": "It seems `len` could be 32 because of the condition in line#55.\n\nDo you also need to copy the data[3~31] into buf?\n\nMaybe you need to change to \n```\n#include \u003clinux/math.h\u003e\n\nmemcpy(buf, \u0026data[ANX_HEADER_SZ], min(len, ANX_HEADER_SZ));\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 23,
+        "endLine": 87,
+        "endChar": 26
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31ae3d1_cf002eaa",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T06:20:22Z",
+      "side": 1,
+      "message": "Nit:\nIf this code pattern repeats again and again, maybe you can write a function to reuse it.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a33e2ecf_0b44b91b",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -158,6 +228,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4051106_59ff56ee",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T06:20:22Z",
+      "side": 1,
+      "message": "Nit:\nThis could be moved into `anx7625_ocm_loading_check(ctx)` before it returns 0.",
+      "range": {
+        "startLine": 1711,
+        "startChar": 4,
+        "endLine": 1711,
+        "endChar": 43
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f44146e_61ed2625",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -181,6 +274,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f5e34f_86d6406c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3429,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T06:20:22Z",
+      "side": 1,
+      "message": "Nit:\nMaybe you can change its type to `bool`, if `tee_en` is 1 or 0.",
+      "range": {
+        "startLine": 3429,
+        "startChar": 8,
+        "endLine": 3429,
+        "endChar": 15
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc80e221_4d4af04d",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
         "patchSetId": 1
@@ -197,6 +313,29 @@
         "startChar": 0,
         "endLine": 485,
         "endChar": 24
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a57624_a834e734",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T06:20:22Z",
+      "side": 1,
+      "message": "Maybe use the enum will be better:\n```\nenum anx7625_i2c_header {\n\tANX_HEADER_SLAVE,\n\tANX_HEADER_REG,\n\tANX_HEADER_SZ\n};\n```\nThen all the `data[0]` and `data[1]` can be replace to\n`data[ANX_HEADER_SLAVE]` and `data[ANX_HEADER_REG]`.\n\nYou can rename these enum whatever you like.",
+      "range": {
+        "startLine": 486,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 21
       },
       "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

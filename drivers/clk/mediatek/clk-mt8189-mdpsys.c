@@ -39,12 +39,7 @@ static const struct mtk_gate_regs mdp1_cg_regs = {
 		.regs = &mdp0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_MDP0_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_MDP1(_id, _name, _parent, _shift) {	\
@@ -54,12 +49,7 @@ static const struct mtk_gate_regs mdp1_cg_regs = {
 		.regs = &mdp1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_MDP1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate mdp_clks[] = {

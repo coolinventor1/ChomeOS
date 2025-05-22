@@ -33,12 +33,7 @@ static const struct mtk_gate_regs scp_cg_regs = {
 		.regs = &scp_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr_inv,	\
-	}
-
-#define GATE_SCP_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate scp_clks[] = {
@@ -66,12 +61,7 @@ static const struct mtk_gate_regs scp_iic_cg_regs = {
 		.regs = &scp_iic_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr_inv,	\
-	}
-
-#define GATE_SCP_IIC_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate scp_iic_clks[] = {

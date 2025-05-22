@@ -33,12 +33,7 @@ static const struct mtk_gate_regs mfg_cg_regs = {
 		.regs = &mfg_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_MFG_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate mfg_clks[] = {

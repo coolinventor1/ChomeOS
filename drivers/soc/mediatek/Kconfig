@@ -173,6 +173,7 @@ config MTK_VMM
 config MTK_MMDVFS
 	tristate "MediaTek MMDVFS Support"
 	depends on ARCH_MEDIATEK || COMPILE_TEST
+	depends on ARCH_DMA_ADDR_T_64BIT
 	depends on MTK_DVFSRC
 	help
 	  Say yes here to add support for the MediaTek Multimedia DVFS (MMDVFS)

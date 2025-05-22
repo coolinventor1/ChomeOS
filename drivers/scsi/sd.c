@@ -99,6 +99,44 @@ MODULE_ALIAS_SCSI_DEVICE(TYPE_ZBC);
 
 #define SD_MINORS	16
 
+#ifdef CONFIG_DETECT_HUNG_TASK
+static void sd_record_probe_time(struct scsi_disk *sdkp)
+{
+	sdkp->probe_start_time = jiffies;
+}
+
+static void sd_clear_probe_time(struct scsi_disk *sdkp)
+{
+	sdkp->probe_start_time = 0;
+}
+
+static unsigned long sd_probe_timeout_budget(struct scsi_disk *sdkp)
+{
+	unsigned long timeout = sysctl_hung_task_timeout_secs * HZ;
+
+	if (!sdkp->probe_start_time || !timeout)
+		return ULONG_MAX;
+
+	if (time_after_eq(jiffies, sdkp->probe_start_time + timeout))
+		return 0;
+
+	return sdkp->probe_start_time + timeout - jiffies;
+}
+#else
+static void sd_record_probe_time(struct scsi_disk *sdkp)
+{
+}
+
+static void sd_clear_probe_time(struct scsi_disk *sdkp)
+{
+}
+
+static unsigned long sd_probe_timeout_budget(struct scsi_disk *sdkp)
+{
+	return ULONG_MAX;
+}
+#endif
+
 static void sd_config_discard(struct scsi_disk *, unsigned int);
 static void sd_config_write_same(struct scsi_disk *);
 static int  sd_revalidate_disk(struct gendisk *);
@@ -1406,8 +1444,11 @@ static int sd_open(struct block_device *bdev, fmode_t mode)
 	if (!scsi_block_when_processing_errors(sdev))
 		goto error_out;
 
-	if (sd_need_revalidate(bdev, sdkp))
-		sd_revalidate_disk(bdev->bd_disk);
+	if (sd_need_revalidate(bdev, sdkp)) {
+		retval = sd_revalidate_disk(bdev->bd_disk);
+		if (retval == -ETIMEDOUT)
+			return retval;
+	}
 
 	/*
 	 * If the drive is empty, just let the open fail.
@@ -2116,15 +2157,30 @@ static int sd_done(struct scsi_cmnd *SCpnt)
 	return good_bytes;
 }
 
+static int sd_max_retries_in_budget(struct scsi_disk *sdkp, int orig_retry)
+{
+	unsigned long timeout = sd_probe_timeout_budget(sdkp);
+
+	/* No limit */
+	if (timeout == ULONG_MAX)
+		return orig_retry;
+
+	/* No time to send command. */
+	if (timeout < SD_TIMEOUT)
+		return -1;
+
+	return (timeout - SD_TIMEOUT) / SD_TIMEOUT;
+}
+
 /*
  * spinup disk - called only in sd_revalidate_disk()
  */
-static void
+static int
 sd_spinup_disk(struct scsi_disk *sdkp)
 {
 	unsigned char cmd[10];
 	unsigned long spintime_expire = 0;
-	int retries, spintime;
+	int max_retries, retries, spintime;
 	unsigned int the_result;
 	struct scsi_sense_hdr sshdr;
 	int sense_valid = 0;
@@ -2142,10 +2198,16 @@ sd_spinup_disk(struct scsi_disk *sdkp)
 			cmd[0] = TEST_UNIT_READY;
 			memset((void *) &cmd[1], 0, 9);
 
+			max_retries = sd_max_retries_in_budget(sdkp, sdkp->max_retries);
+			if (max_retries < 0) {
+				/* Exceeds the timeout budget */
+				return -ETIMEDOUT;
+			}
+
 			the_result = scsi_execute_req(sdkp->device, cmd,
 						      DMA_NONE, NULL, 0,
 						      &sshdr, SD_TIMEOUT,
-						      sdkp->max_retries, NULL);
+						      max_retries, NULL);
 
 			/*
 			 * If the drive has indicated to us that it
@@ -2154,8 +2216,9 @@ sd_spinup_disk(struct scsi_disk *sdkp)
 			 */
 			if (media_not_present(sdkp, &sshdr)) {
 				if (media_was_present)
-					sd_printk(KERN_NOTICE, sdkp, "Media removed, stopped polling\n");
-				return;
+					sd_printk(KERN_NOTICE, sdkp,
+						  "Media removed, stopped polling\n");
+				return -ENODEV;
 			}
 
 			if (the_result)
@@ -2202,9 +2265,14 @@ sd_spinup_disk(struct scsi_disk *sdkp)
 				cmd[4] = 1;	/* Start spin cycle */
 				if (sdkp->device->start_stop_pwr_cond)
 					cmd[4] |= 1 << 4;
+				max_retries = sd_max_retries_in_budget(sdkp, sdkp->max_retries);
+				if (max_retries < 0) {
+					/* Exceeds the timeout budget */
+					return -ETIMEDOUT;
+				}
 				scsi_execute_req(sdkp->device, cmd, DMA_NONE,
 						 NULL, 0, &sshdr,
-						 SD_TIMEOUT, sdkp->max_retries,
+						 SD_TIMEOUT, max_retries,
 						 NULL);
 				spintime_expire = jiffies + 100 * HZ;
 				spintime = 1;
@@ -2245,6 +2313,7 @@ sd_spinup_disk(struct scsi_disk *sdkp)
 		else
 			printk(KERN_CONT "not responding...\n");
 	}
+	return 0;
 }
 
 /*
@@ -2346,6 +2415,11 @@ static int read_capacity_16(struct scsi_disk *sdkp, struct scsi_device *sdp,
 		return -EINVAL;
 
 	do {
+		int max_retries = sd_max_retries_in_budget(sdkp, sdkp->max_retries);
+
+		if (max_retries < 0)
+			return -ETIMEDOUT;
+
 		memset(cmd, 0, 16);
 		cmd[0] = SERVICE_ACTION_IN_16;
 		cmd[1] = SAI_READ_CAPACITY_16;
@@ -2354,7 +2428,7 @@ static int read_capacity_16(struct scsi_disk *sdkp, struct scsi_device *sdp,
 
 		the_result = scsi_execute_req(sdp, cmd, DMA_FROM_DEVICE,
 					buffer, RC16_LEN, &sshdr,
-					SD_TIMEOUT, sdkp->max_retries, NULL);
+					SD_TIMEOUT, max_retries, NULL);
 
 		if (media_not_present(sdkp, &sshdr))
 			return -ENODEV;
@@ -2433,13 +2507,18 @@ static int read_capacity_10(struct scsi_disk *sdkp, struct scsi_device *sdp,
 	unsigned sector_size;
 
 	do {
+		int max_retries = sd_max_retries_in_budget(sdkp, sdkp->max_retries);
+
+		if (max_retries < 0)
+			return -ETIMEDOUT;
+
 		cmd[0] = READ_CAPACITY;
 		memset(&cmd[1], 0, 9);
 		memset(buffer, 0, 8);
 
 		the_result = scsi_execute_req(sdp, cmd, DMA_FROM_DEVICE,
 					buffer, 8, &sshdr,
-					SD_TIMEOUT, sdkp->max_retries, NULL);
+					SD_TIMEOUT, max_retries, NULL);
 
 		if (media_not_present(sdkp, &sshdr))
 			return -ENODEV;
@@ -2508,17 +2587,17 @@ sd_read_capacity(struct scsi_disk *sdkp, unsigned char *buffer)
 		if (sector_size == -EOVERFLOW)
 			goto got_data;
 		if (sector_size == -ENODEV)
-			return;
+			return -ENODEV;
 		if (sector_size < 0)
 			sector_size = read_capacity_10(sdkp, sdp, buffer);
 		if (sector_size < 0)
-			return;
+			return sector_size;
 	} else {
 		sector_size = read_capacity_10(sdkp, sdp, buffer);
 		if (sector_size == -EOVERFLOW)
 			goto got_data;
 		if (sector_size < 0)
-			return;
+			return sector_size;
 		if ((sizeof(sdkp->capacity) > 4) &&
 		    (sdkp->capacity > 0xffffffffULL)) {
 			int old_sector_size = sector_size;
@@ -2591,6 +2670,7 @@ got_data:
 	if (sdkp->capacity > 0xffffffff)
 		sdp->use_16_for_rw = 1;
 
+	return 0;
 }
 
 /*
@@ -3342,14 +3422,29 @@ static int sd_revalidate_disk(struct gendisk *disk)
 		goto out;
 	}
 
-	sd_spinup_disk(sdkp);
+	err = sd_spinup_disk(sdkp);
+	if (err) {
+		sd_printk(KERN_WARNING, sdkp, "sd_revalidate_disk: %s.\n",
+			  err == -ETIMEDOUT ? "Exceeded hung check deadline"
+			  : "Failed to spin up a disk");
+		kfree(buffer);
+		return err;
+	}
 
 	/*
 	 * Without media there is no reason to ask; moreover, some devices
 	 * react badly if we do.
 	 */
 	if (sdkp->media_present) {
-		sd_read_capacity(sdkp, buffer);
+		err = sd_read_capacity(sdkp, buffer);
+		if (err < 0) {
+			sd_printk(KERN_WARNING, sdkp, "sd_revalidate_disk: %s.\n",
+				  err == -ETIMEDOUT ? "Exceeded hung check deadline"
+				  : "Failed to read disk capacity");
+			kfree(buffer);
+			return err;
+		}
+
 		/*
 		 * Some USB/UAS devices return generic values for mode pages
 		 * until the media has been accessed. Trigger a READ operation
@@ -3562,6 +3657,7 @@ static int sd_probe(struct device *dev)
 	sdkp = kzalloc(sizeof(*sdkp), GFP_KERNEL);
 	if (!sdkp)
 		goto out;
+	sd_record_probe_time(sdkp);
 
 	gd = blk_mq_alloc_disk_for_queue(sdp->request_queue,
 					 &sd_bio_compl_lkclass);
@@ -3627,7 +3723,12 @@ static int sd_probe(struct device *dev)
 	sdkp->first_scan = 1;
 	sdkp->max_medium_access_timeouts = SD_MAX_MEDIUM_TIMEOUTS;
 
-	sd_revalidate_disk(gd);
+	error = sd_revalidate_disk(gd);
+	if (error) {
+		device_unregister(&sdkp->disk_dev);
+		put_disk(gd);
+		goto out;
+	}
 
 	if (sdp->removable) {
 		gd->flags |= GENHD_FL_REMOVABLE;
@@ -3657,6 +3758,8 @@ static int sd_probe(struct device *dev)
 	sd_printk(KERN_NOTICE, sdkp, "Attached SCSI %sdisk\n",
 		  sdp->removable ? "removable " : "");
 	scsi_autopm_put_device(sdp);
+
+	sd_clear_probe_time(sdkp);
 
 	return 0;
 

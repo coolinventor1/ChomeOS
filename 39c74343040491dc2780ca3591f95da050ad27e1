@@ -16,6 +16,190 @@
       "message": "Hi Nathan, Chris, Jason, I\u0027ve finished Kernel Driver interface, please help to review.",
       "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da94ea3_35f66e09",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "Fix magic number.\n```\n#define TEE_PARAM_NUM 4\n```\n\nThen all the num_params can use this macro.\n```\nstruct tee_param param[TEE_PARAM_NUM];\n\ntee_arg.num_params \u003d TEE_PARAM_NUM;\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a118130e_ce4ab0ef",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "`2` should be `ANX_HEADER_SZ`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafc59a8_798934f2",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "If we only use the param[0], then we don\u0027t need to waste param[1~3].\n\n```\nstruct tee_param params \u003d {0};\n\nparams.attr \u003d TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INOUT;\nparams.u.memref.shm \u003d ctx-\u003eoptee.anx7625_shm_pool;\nparams.u.memref.size \u003d MAX_MEM_REQ_SZ;\nparams.u.memref.shm_offs \u003d 0;\n\ntee_arg.func \u003d TA_CMD_I2C_READ;\ntee_arg.session \u003d ctx-\u003eoptee.session_id;\ntee_arg.num_params \u003d 1;\t\t// replace as #define TEE_PARAM_NUM 1\n...\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 56,
+        "endLine": 80,
+        "endChar": 61
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d65fc1_7f25be1a",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "should be `ANX_HEADER_SZ`?",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33e2ecf_0b44b91b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "Nit:\n`\\n` should put in the end of string?",
+      "range": {
+        "startLine": 218,
+        "startChar": 34,
+        "endLine": 218,
+        "endChar": 36
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c57ec9_ac6226a2",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "Nit:\n`\\n` should put in the end of string?",
+      "range": {
+        "startLine": 287,
+        "startChar": 45,
+        "endLine": 287,
+        "endChar": 47
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f44146e_61ed2625",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3313,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "This should be used after `anx7625_shm_pool \u003d tee_shm_alloc_kernel_buf(ctx-\u003eoptee.ctx, MAX_MEM_REQ_SZ);`",
+      "range": {
+        "startLine": 3313,
+        "startChar": 7,
+        "endLine": 3313,
+        "endChar": 37
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc80e221_4d4af04d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T03:43:33Z",
+      "side": 1,
+      "message": "This should align to other MACRO.\n```suggestion\n#define ANX_DATA_SZ\t\t32\n```",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 24
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

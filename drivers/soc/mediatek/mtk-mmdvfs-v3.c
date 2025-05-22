@@ -14,10 +14,8 @@
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
-#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
 #include <linux/remoteproc.h>
 #include <linux/remoteproc/mtk_vcp_public.h>
-#endif
 #include <linux/rpmsg.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
 #include <linux/sched/clock.h>

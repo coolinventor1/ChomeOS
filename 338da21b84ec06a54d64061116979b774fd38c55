@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569fc7ee_88703d0e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "remove 1 space",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 5
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d846cddc_7979d921",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "`int`?",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43f56cb_f74edd54",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "`*data`",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2434bc9_122cff03",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "`return 0`.\nOtherwise, line#3300 will always be error.",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2ae5e8_72d5d678",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "`u8` data?",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45571d87_de30d38e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "`data` or just `0x00`?",
+      "range": {
+        "startLine": 180,
+        "startChar": 50,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067eacfb_8d13a201",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T11:55:19Z",
+      "side": 1,
+      "message": "Put enum together.\nMaybe move to line#535.",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 2
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

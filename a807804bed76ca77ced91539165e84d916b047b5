@@ -905,6 +905,30 @@
       },
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc1b5d6_ac4c8636",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-22T02:46:17Z",
+      "side": 1,
+      "message": "Thank you for the explanation.\n\nTo me it sound like SMI fits into the interconnect subsystem, except for the IOMMU control, which sounds like enabling or disabling the interface port. ICC doesn\u0027t have support for this on the provider side, but it can certainly be added. MMQoS sounds more like an algorithm for ICC to do optimal bandwidth balancing.",
+      "parentUuid": "0b9d3416_72c27b7e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

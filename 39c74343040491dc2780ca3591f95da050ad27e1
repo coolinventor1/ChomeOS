@@ -390,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e73ad681_cf6d3160",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T09:02:33Z",
+      "side": 1,
+      "message": "I mean line #95 ~ line #133.\n\nMaybe you can write a function like\n```\nstatic size_t anx7625_optee_i2c_op(struct anx7625_data *ctx, u8 cmd,\n                                   u8 slave_addr, u8 reg_addr, u8 len, u8 *buf)\n{\n\t...\n\ttee_arg.func \u003d cmd;\n\t...\n}\n```",
+      "parentUuid": "882893d4_56656d58",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a33e2ecf_0b44b91b",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1

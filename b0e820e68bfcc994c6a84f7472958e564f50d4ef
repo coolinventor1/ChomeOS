@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7bdd51f_1da71d91",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T11:55:36Z",
+      "side": 1,
+      "message": "missing braces",
+      "fixSuggestions": [
+        {
+          "fixId": "e9e5e559_7ae8dcbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/memory/mtk-smi.c",
+              "range": {
+                "startLine": 506,
+                "startChar": 0,
+                "endLine": 507,
+                "endChar": 0
+              },
+              "replacement": "\t\tfor (i \u003d 0; i \u003c larb-\u003elarb_gen-\u003eport_in_larb_gen2[larb-\u003elarbid]; i++) {\n"
+            },
+            {
+              "path": "drivers/memory/mtk-smi.c",
+              "range": {
+                "startLine": 509,
+                "startChar": 0,
+                "endLine": 509,
+                "endChar": 0
+              },
+              "replacement": "\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b0e820e68bfcc994c6a84f7472958e564f50d4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e94d05_5e87c6ae",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-22T11:55:36Z",
+      "side": 1,
+      "message": "indent with tab",
+      "fixSuggestions": [
+        {
+          "fixId": "e10a86ba_26044549",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/memory/mtk-smi.c",
+              "range": {
+                "startLine": 940,
+                "startChar": 0,
+                "endLine": 941,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tlarb-\u003ereal_time_type \u003d larb-\u003ereal_time_type | BIT(i);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b0e820e68bfcc994c6a84f7472958e564f50d4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

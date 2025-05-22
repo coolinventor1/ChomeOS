@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9541fe9e_c2b35384",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-05-22T07:39:40Z",
+      "side": 1,
+      "message": "You need to use `#if IS_ENABLED(CONFIG_TEE)` to separate the tee related code.\n\n\nOr just implement them in another file. E.g. `anx7625-tee.c/anx7625-tee.h`.\nThen you can use the condition like `obj-$(CONFIG_TEE) +\u003d anx7625-tee.o` in the Makefile.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5da94ea3_35f66e09",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1

@@ -10,10 +10,8 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
-#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
 #include <linux/remoteproc/mtk_vcp_public.h>
 #include <linux/remoteproc.h>
-#endif
 #include <linux/workqueue.h>
 #include <soc/mediatek/mmdebug.h>
 #include <soc/mediatek/smi.h>

@@ -57,12 +57,7 @@ static const struct mtk_gate_regs afe4_cg_regs = {
 		.regs = &afe0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-	}
-
-#define GATE_AFE0_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_AFE1(_id, _name, _parent, _shift) {	\
@@ -72,12 +67,7 @@ static const struct mtk_gate_regs afe4_cg_regs = {
 		.regs = &afe1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-	}
-
-#define GATE_AFE1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_AFE2(_id, _name, _parent, _shift) {	\
@@ -87,12 +77,7 @@ static const struct mtk_gate_regs afe4_cg_regs = {
 		.regs = &afe2_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-	}
-
-#define GATE_AFE2_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_AFE3(_id, _name, _parent, _shift) {	\
@@ -102,12 +87,7 @@ static const struct mtk_gate_regs afe4_cg_regs = {
 		.regs = &afe3_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-	}
-
-#define GATE_AFE3_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_AFE4(_id, _name, _parent, _shift) {	\
@@ -117,12 +97,7 @@ static const struct mtk_gate_regs afe4_cg_regs = {
 		.regs = &afe4_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-	}
-
-#define GATE_AFE4_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate afe_clks[] = {
@@ -243,12 +218,7 @@ static const struct mtk_gate_regs vad1_cg_regs = {
 		.regs = &vad0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr_inv,	\
-	}
-
-#define GATE_VAD0_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 #define GATE_VAD1(_id, _name, _parent, _shift) {	\
@@ -258,12 +228,7 @@ static const struct mtk_gate_regs vad1_cg_regs = {
 		.regs = &vad1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-	}
-
-#define GATE_VAD1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 static const struct mtk_gate vad_clks[] = {

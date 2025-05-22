@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5167267_9b522efd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-22T11:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da8c4215_8981731f",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "5ce65517cf63470d9b0e19418679316757180508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "277a36eb_e88f548c",

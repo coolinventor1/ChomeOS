@@ -91,6 +91,9 @@ struct scsi_disk {
 	struct device	disk_dev;
 	struct gendisk	*disk;
 	struct opal_dev *opal_dev;
+#ifdef CONFIG_DETECT_HUNG_TASK
+	unsigned long	probe_start_time;
+#endif
 #ifdef CONFIG_BLK_DEV_ZONED
 	/* Updated during revalidation before the gendisk capacity is known. */
 	struct zoned_disk_info	early_zone_info;

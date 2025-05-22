@@ -3,4 +3,5 @@
 obj-$(CONFIG_INTERCONNECT_MTK_EMI) += mtk-emi.o
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_MT8196) += mmqos-mt8196.o
 obj-$(CONFIG_INTERCONNECT_MTK_MMQOS_COMMON) += mmqos-common.o
-mmqos-common-objs += mmqos-mtk.o mmqos-hrt.o mmqos-vcp.o
+obj-$(CONFIG_MTK_MMQOS_VCP) += mmqos-vcp.o
+mmqos-common-objs += mmqos-mtk.o mmqos-hrt.o

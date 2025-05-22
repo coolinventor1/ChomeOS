@@ -1994,8 +1994,9 @@ static int mmqos_set_state(const char *val, const struct kernel_param *kp)
 	}
 	mmqos_dbg(mmqos->dev, LOG_BW, "sync mmqos_state: %d -> %d", mmqos_state, state);
 	mmqos->mmqos_state = state;
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	mmqos_set_state_to_vcp();
-
+#endif
 	return ret;
 }
 

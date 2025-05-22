@@ -436,6 +436,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d93214_86ffb9f4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-22T10:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd2df77_406c1b08",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33e2ecf_0b44b91b",
@@ -496,6 +520,30 @@
       "writtenOn": "2025-05-22T09:02:53Z",
       "side": 1,
       "message": "What the difference between i2c_smbus_write_byte_data \u0026 i2c_smbus_write_i2c_block_data?\n\nFor I2C invoke command is same, I am not sure if it need use different command?",
+      "range": {
+        "startLine": 285,
+        "startChar": 3,
+        "endLine": 285,
+        "endChar": 61
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b161a3_4787c897",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-22T10:57:56Z",
+      "side": 1,
+      "message": "i2c_smbus_write_byte_data for one byte read, i2c_smbus_write_i2c_block_data for any byte read, we can use i2c_smbus_write_i2c_block_data to replace i2c_smbus_write_byte_data.",
+      "parentUuid": "78a10e2b_133180b5",
       "range": {
         "startLine": 285,
         "startChar": 3,
@@ -707,6 +755,30 @@
       "writtenOn": "2025-05-22T09:02:53Z",
       "side": 1,
       "message": "When is the function triggered?\nIs it triggered when plugin type-c or suspend?",
+      "range": {
+        "startLine": 3510,
+        "startChar": 12,
+        "endLine": 3510,
+        "endChar": 30
+      },
+      "revId": "39c74343040491dc2780ca3591f95da050ad27e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11c0a1a_bd37c919",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3510,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-22T10:57:56Z",
+      "side": 1,
+      "message": "driver unload, it seems never triggered",
+      "parentUuid": "776edf7f_916f90ea",
       "range": {
         "startLine": 3510,
         "startChar": 12,

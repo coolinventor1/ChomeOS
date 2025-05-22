@@ -283,19 +283,29 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_atomic_state *state)
 {
+	struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state, plane);
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
 	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+	struct drm_framebuffer *fb = old_state->fb;
+
+	if (fb) {
+		struct drm_gem_object *gem = fb->obj[0];
+		struct mtk_gem_obj *mtk_gem = to_mtk_gem_obj(gem);
+
+		pr_err("%s %d: idx:%d, addr=0x%llx start\n", __func__, __LINE__, plane->index, mtk_gem->dma_addr);
+	}
+
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
 
-	if (mtk_plane_state->pending.is_secure) {
-		struct drm_plane_state *old_state = drm_atomic_get_old_plane_state(state, plane);
+	if (mtk_plane_state->pending.is_secure)
+		mtk_crtc_disable_secure_state(old_state->crtc);
+	else
+		mtk_crtc_plane_disable(old_state->crtc, plane);
 
-		if (old_state->crtc)
-			mtk_crtc_disable_secure_state(old_state->crtc);
-	}
+	pr_err("%s %d: idx:%d done!\n", __func__, __LINE__, plane->index);
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,

@@ -525,6 +525,12 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	unsigned long flags;
 	bool is_secure = (data->pkt && data->pkt->sec_data);
 
+	if (is_secure)
+		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
+	else
+		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
+
+	pr_err("%s %d: need_vblank:%d, sta:%d\n", __func__, __LINE__, mtk_crtc->pending_needs_vblank, data->sta);
 	if (data->sta < 0) {
 		if (is_secure) {
 			mtk_drm_cmdq_pkt_destroy(data->pkt);
@@ -532,11 +538,6 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		}
 		return;
 	}
-
-	if (is_secure)
-		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
-	else
-		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -976,6 +977,7 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		mtk_crtc->config_updating = false;
 		spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
+		pr_err("%s %d: needs_vblank=%d\n", __func__, __LINE__, needs_vblank);
 		mbox_send_message(cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(cmdq_client.chan, 0);
 		goto update_config_out;
@@ -1150,6 +1152,34 @@ int mtk_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
 	if (comp)
 		return mtk_ddp_comp_layer_check(comp, local_layer, state);
 	return 0;
+}
+
+void mtk_crtc_plane_disable(struct drm_crtc *crtc, struct drm_plane *new_plane)
+{
+	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_plane_state *new_plane_state = to_mtk_plane_state(new_plane->state);
+	int i;
+
+	if (!mtk_crtc->enabled)
+		return;
+
+	/* Set pending plane state to disabled */
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+		struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
+
+		if (plane->index == new_plane->index)
+			memcpy(plane_state, new_plane_state, sizeof(*plane_state));
+	}
+	mtk_crtc_update_config(mtk_crtc, false);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	/* Wait for planes to be disabled by cmdq */
+	if (mtk_crtc->cmdq_client.chan)
+		wait_event_timeout(mtk_crtc->cb_blocking_queue,
+				   mtk_crtc->cmdq_vblank_cnt == 0,
+				   msecs_to_jiffies(500));
+#endif
 }
 
 void mtk_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,

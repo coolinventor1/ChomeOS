@@ -90,9 +90,8 @@ struct mtk_gem_obj *mtk_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
-			 size);
+	pr_err("%s %d: dma_va = %p, dma_iova = %pad, size = %zu\n",
+		__func__, __LINE__, mtk_gem->cookie, &mtk_gem->dma_addr, size);
 
 	return mtk_gem;
 
@@ -106,6 +105,9 @@ void mtk_gem_free_object(struct drm_gem_object *obj)
 {
 	struct mtk_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
+
+	pr_err("%s %d: dma_va = %p, dma_iova = %pad, size = %zu\n",
+		__func__, __LINE__, mtk_gem->cookie, &mtk_gem->dma_addr, obj->size);
 
 	if (mtk_gem->sg)
 		drm_prime_gem_destroy(obj, mtk_gem->sg);

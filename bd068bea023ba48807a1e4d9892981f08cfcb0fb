@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d760da8_37f80fc9",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 4084965
+      },
+      "writtenOn": "2025-05-22T16:41:41Z",
+      "side": 0,
+      "message": "CONFIG_INTEL_MEI_GSC_PROXY\u003dm",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 21
+      },
+      "revId": "bd068bea023ba48807a1e4d9892981f08cfcb0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

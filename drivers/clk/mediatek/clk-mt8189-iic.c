@@ -33,12 +33,7 @@ static const struct mtk_gate_regs impe_cg_regs = {
 		.regs = &impe_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IMPE_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate impe_clks[] = {
@@ -66,12 +61,7 @@ static const struct mtk_gate_regs impen_cg_regs = {
 		.regs = &impen_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IMPEN_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate impen_clks[] = {
@@ -99,12 +89,7 @@ static const struct mtk_gate_regs imps_cg_regs = {
 		.regs = &imps_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IMPS_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate imps_clks[] = {
@@ -136,12 +121,7 @@ static const struct mtk_gate_regs impws_cg_regs = {
 		.regs = &impws_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IMPWS_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate impws_clks[] = {

@@ -39,12 +39,7 @@ static const struct mtk_gate_regs vdec_core1_cg_regs = {
 		.regs = &vdec_core0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr_inv,	\
-	}
-
-#define GATE_VDEC_CORE0_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 #define GATE_VDEC_CORE1(_id, _name, _parent, _shift) {	\
@@ -54,12 +49,7 @@ static const struct mtk_gate_regs vdec_core1_cg_regs = {
 		.regs = &vdec_core1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr_inv,	\
-	}
-
-#define GATE_VDEC_CORE1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 static const struct mtk_gate vdec_core_clks[] = {
@@ -91,12 +81,7 @@ static const struct mtk_gate_regs ven1_cg_regs = {
 		.regs = &ven1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr_inv,	\
-	}
-
-#define GATE_VEN1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate ven1_clks[] = {

@@ -45,12 +45,7 @@ static const struct mtk_gate_regs ifrao2_cg_regs = {
 		.regs = &ifrao0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IFRAO0_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_IFRAO1(_id, _name, _parent, _shift) {	\
@@ -60,12 +55,7 @@ static const struct mtk_gate_regs ifrao2_cg_regs = {
 		.regs = &ifrao1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IFRAO1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_IFRAO2(_id, _name, _parent, _shift) {	\
@@ -75,12 +65,7 @@ static const struct mtk_gate_regs ifrao2_cg_regs = {
 		.regs = &ifrao2_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IFRAO2_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate ifrao_clks[] = {
@@ -127,12 +112,7 @@ static const struct mtk_gate_regs perao2_cg_regs = {
 		.regs = &perao0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_PERAO0_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_PERAO1(_id, _name, _parent, _shift) {	\
@@ -142,12 +122,7 @@ static const struct mtk_gate_regs perao2_cg_regs = {
 		.regs = &perao1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_PERAO1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_PERAO2(_id, _name, _parent, _shift) {	\
@@ -157,12 +132,7 @@ static const struct mtk_gate_regs perao2_cg_regs = {
 		.regs = &perao2_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_PERAO2_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 static const struct mtk_gate perao_clks[] = {

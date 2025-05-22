@@ -327,10 +327,12 @@ static int mtk_phy_init(struct phy *phy)
 
 	switch (inst->type) {
 	case PHY_TYPE_USB2:
+		dev_err(xsphy->dev,"phy init USB2");
 		u2_phy_instance_init(xsphy, inst);
 		u2_phy_props_set(xsphy, inst);
 		break;
 	case PHY_TYPE_USB3:
+		dev_err(xsphy->dev,"phy init USB3");
 		u3_phy_props_set(xsphy, inst);
 		break;
 	default:
@@ -526,6 +528,7 @@ static int mtk_xsphy_probe(struct platform_device *pdev)
 	}
 
 	provider = devm_of_phy_provider_register(dev, mtk_phy_xlate);
+	dev_err(dev,"probe done");
 	return PTR_ERR_OR_ZERO(provider);
 
 put_child:

@@ -1996,8 +1996,8 @@
 			reg-names = "mac", "ippc";
 			interrupts = <GIC_SPI 385 IRQ_TYPE_LEVEL_HIGH 0>;
 			phy-cells = <1>;
-			phys = <&u2port0 PHY_TYPE_USB2>,
-			       <&u3port0 PHY_TYPE_USB3>;
+			phys = <&u2port0 PHY_TYPE_USB2>;
+			mediatek,u3p-dis-msk = <0x1>;
 			clocks = <&pericfg_ao_clk CLK_PERAO_SSUSB0_REF>,
 				 <&pericfg_ao_clk CLK_PERAO_SSUSB0_FRMCNT>,
 				 <&pericfg_ao_clk CLK_PERAO_SSUSB0_SYS>,
@@ -2153,7 +2153,6 @@
 
 		u3phy0: xs-phy@11e80000 {
 			compatible = "mediatek,mt8189-xsphy", "mediatek,xsphy";
-			reg = <0 0x11e83000 0 0x200>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
@@ -2161,13 +2160,6 @@
 
 			u2port0: usb-phy@11e80000 {
 				reg = <0 0x11e80000 0 0x700>;
-				clocks = <&topckgen_clk CLK_TOP_USB2_PHY_RF_P0_EN>;
-				clock-names = "ref";
-				#phy-cells = <1>;
-			};
-
-			u3port0: usb-phy@11e83000 {
-				reg = <0 0x11e83400 0 0x500>;
 				clocks = <&topckgen_clk CLK_TOP_USB2_PHY_RF_P0_EN>;
 				clock-names = "ref";
 				#phy-cells = <1>;

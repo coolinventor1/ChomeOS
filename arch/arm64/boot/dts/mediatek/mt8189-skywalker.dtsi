@@ -1566,6 +1566,12 @@ ap_i2c_tchpad: &i2c7 {
 	status = "okay";
 };
 
+&xhci0 {
+	status = "okay";
+};
+
+
+
 &xhci1 {
 	vbus-supply = <&pp3300_s3>;
 	status = "okay";
@@ -1624,3 +1630,7 @@ ap_i2c_tchpad: &i2c7 {
 
 	status = "okay";
 };
+
+&u3phy0 {
+	status = "okay";
+}

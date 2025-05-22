@@ -2537,8 +2537,27 @@ void mtk_dp_dsc_support_v2(struct mtk_dp *mtk_dp)
 		    drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd));
 }
 
+static int set_dsc_decompression_flag_v2(struct drm_dp_aux *aux, u8 flag, bool set)
+{
+	int err;
+	u8 val;
+
+	err = drm_dp_dpcd_readb(aux, DP_DSC_ENABLE, &val);
+	if (err < 0)
+		return err;
+
+	if (set)
+		val |= flag;
+	else
+		val &= ~flag;
+
+	return drm_dp_dpcd_writeb(aux, DP_DSC_ENABLE, val);
+}
+
+
 void mtk_dp_dsc_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
+        int con_id;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC enable\n");
@@ -2565,10 +2584,27 @@ void mtk_dp_dsc_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 	WRITE_2BYTE_MASK(mtk_dp, REG_31FC_DP_ENCODER0_P0 + reg_offset,
 			 0x2 << DE_LAST_NUM_SW_DP_ENCODER0_P0_FLDMASK_POS,
 			 DE_LAST_NUM_SW_DP_ENCODER0_P0_FLDMASK);
+
+	if (mtk_dp->mst_enable) {
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
+
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+						      DP_DECOMPRESSION_EN,
+						      true);
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      true);
+	}
 }
 
 void mtk_dp_dsc_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
+        int con_id;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC disable\n");
@@ -2595,6 +2631,22 @@ void mtk_dp_dsc_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encod
 	/* 31FC[12] : HDE last num control */
 	WRITE_2BYTE_MASK(mtk_dp, REG_31FC_DP_ENCODER0_P0 + reg_offset,
 			 0, DE_LAST_NUM_SW_DP_ENCODER0_P0_FLDMASK);
+
+	if (mtk_dp->mst_enable) {
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
+
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+						      DP_DECOMPRESSION_EN,
+						      false);
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      false);
+	}
 }
 
 void mtk_dp_set_chunk_size_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
@@ -2828,23 +2880,6 @@ u32 mtk_dp_dsc_cal_clock_v2(struct drm_display_mode *mode)
 	pixel_clock = div_u64(mode->clock * htotal, mode_htotal);
 
 	return pixel_clock;
-}
-
-static int set_dsc_decompression_flag_v2(struct drm_dp_aux *aux, u8 flag, bool set)
-{
-	int err;
-	u8 val;
-
-	err = drm_dp_dpcd_readb(aux, DP_DSC_ENABLE, &val);
-	if (err < 0)
-		return err;
-
-	if (set)
-		val |= flag;
-	else
-		val &= ~flag;
-
-	return drm_dp_dpcd_writeb(aux, DP_DSC_ENABLE, val);
 }
 
 static void mtk_dp_phy_set_rate_param_v2(struct mtk_dp *mtk_dp, enum dp_link_rate val)
@@ -3691,17 +3726,20 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	} else {
 		mtk_dp_dsc_pps_send_v2(mtk_dp, encoder_id);
 		mtk_dp_dsc_enable_v2(mtk_dp, encoder_id);
+	}
 
-		if (mtk_dp->mst_enable) {
-			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-			if (con_id < 0)
-				return;
+	if (mtk_dp->mst_enable) {
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
 
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
 			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN, true);
-		} else {
-			set_dsc_decompression_flag_v2(&mtk_dp->aux, DP_DECOMPRESSION_EN, true);
-		}
+							  DP_DECOMPRESSION_EN, mtk_dp->dsc_enable[encoder_id]);
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux, 
+							  DP_DECOMPRESSION_EN, mtk_dp->dsc_enable[encoder_id]);
 	}
 }
 

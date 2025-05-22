@@ -33,12 +33,7 @@ static const struct mtk_gate_regs imgsys1_cg_regs = {
 		.regs = &imgsys1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IMGSYS1_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 static const struct mtk_gate imgsys1_clks[] = {
@@ -70,12 +65,7 @@ static const struct mtk_gate_regs imgsys2_cg_regs = {
 		.regs = &imgsys2_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IMGSYS2_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 static const struct mtk_gate imgsys2_clks[] = {
@@ -111,12 +101,7 @@ static const struct mtk_gate_regs ipe_cg_regs = {
 		.regs = &ipe_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_IPE_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
 	}
 
 static const struct mtk_gate ipe_clks[] = {

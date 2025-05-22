@@ -33,12 +33,7 @@ static const struct mtk_gate_regs ufscfg_ao_reg_cg_regs = {
 		.regs = &ufscfg_ao_reg_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_UFSCFG_AO_REG_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,		\
 	}
 
 static const struct mtk_gate ufscfg_ao_reg_clks[] = {
@@ -74,12 +69,7 @@ static const struct mtk_gate_regs ufscfg_pdn_reg_cg_regs = {
 		.regs = &ufscfg_pdn_reg_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-	}
-
-#define GATE_UFSCFG_PDN_REG_V(_id, _name, _parent) {    \
-		.id = _id,              \
-		.name = _name,              \
-		.parent_name = _parent,         \
+		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,		\
 	}
 
 static const struct mtk_gate ufscfg_pdn_reg_clks[] = {

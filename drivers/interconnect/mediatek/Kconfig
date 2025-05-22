@@ -16,6 +16,7 @@ config INTERCONNECT_MTK_EMI
 config INTERCONNECT_MTK_MMQOS_COMMON
 	tristate "Mediatek MMQoS support"
 	depends on INTERCONNECT_MTK
+	depends on ARCH_DMA_ADDR_T_64BIT
 	select INTERCONNECT_MTK_EXTENSION
 	help
 	  Support for multimedia QoS in Mediatek's SoCs.
@@ -41,6 +42,7 @@ config INTERCONNECT_MTK_MMQOS_MT8196
 	tristate "Mediatek MT8196 MMQoS interconnect driver"
 	depends on INTERCONNECT_MTK
 	depends on MTK_SMI
+	depends on MTK_MMQOS_VCP
 	select INTERCONNECT_MTK_MMQOS_COMMON
 	help
 	  Support MT8196 for multimedia QoS in Mediatek's SoCs.

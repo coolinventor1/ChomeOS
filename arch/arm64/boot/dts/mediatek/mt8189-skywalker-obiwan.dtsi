@@ -450,3 +450,11 @@
 &touchscreen_pins {
 	/delete-node/ pins-touch-en;
 };
+
+&u3phy0 {
+	status = "okay";
+};
+
+&xhci0 {
+	status = "okay";
+};

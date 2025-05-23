@@ -316,13 +316,17 @@ static void mtk_dvo_sodi_setting(struct mtk_dvo *dvo, struct drm_display_mode *m
 
 	fill_rate = ((u64)mmsys_clk * MTK_DVO_INPUT_MODE * 30) /
 		    (32 * MTK_DISP_BUF_SRAM_UNIT_SIZE);
+#ifdef CONFIG_ARCH_DMA_ADDR_T_64BIT
 	fill_rate = div64_u64_rem(mmsys_clk * MTK_DVO_INPUT_MODE * 30,
 		    (u64)32 * MTK_DISP_BUF_SRAM_UNIT_SIZE, &fill_rate_rem);
+#endif
 
 	data_rate = (u64)mode->hdisplay * mode->vdisplay *
 		    div64_u64((u64)mode->clock * 1000, ((u64)mode->htotal * mode->vtotal));
+#ifdef CONFIG_ARCH_DMA_ADDR_T_64BIT
 	consume_rate = div64_u64_rem(((data_rate * 30 * 5) / 4),
 					(u64)(8 * 32 * 1000000), &consume_rate_rem);
+#endif
 	total_bit = (u64)MTK_DVO_EDP_MAX_CLK * MTK_DVO_OUTPUT_MODE * 30 *
 			 MTK_DISP_LINE_BUF_DVO_US;
 

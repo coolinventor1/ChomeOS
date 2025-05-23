@@ -198,6 +198,8 @@ struct cros_ec_device {
 	struct platform_device *pd;
 
 	struct blocking_notifier_head panic_notifier;
+	struct kref kref;
+	void (*release)(struct kref *kref);
 };
 
 /**

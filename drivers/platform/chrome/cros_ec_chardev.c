@@ -173,6 +173,9 @@ static int cros_ec_chardev_open(struct inode *inode, struct file *filp)
 	INIT_LIST_HEAD(&priv->events);
 	init_waitqueue_head(&priv->wait_event);
 	nonseekable_open(inode, filp);
+	/* increment our usage count for the device */
+	if (ec_dev->ec_dev->release)
+		kref_get(&ec_dev->ec_dev->kref);
 
 	priv->notifier.notifier_call = cros_ec_chardev_mkbp_event;
 	ret = blocking_notifier_chain_register(&ec_dev->ec_dev->event_notifier,
@@ -264,6 +267,10 @@ static int cros_ec_chardev_release(struct inode *inode, struct file *filp)
 		kfree(event);
 	}
 	kfree(priv);
+
+	/* decrement the count on our device */
+	if (ec_dev->ec_dev->release)
+		kref_put(&ec_dev->ec_dev->kref, ec_dev->ec_dev->release);
 
 	return 0;
 }

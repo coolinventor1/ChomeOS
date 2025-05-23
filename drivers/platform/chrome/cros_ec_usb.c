@@ -8,9 +8,9 @@
 #include <linux/errno.h>
 #include <linux/kernel.h>
 #include <linux/kref.h>
+#include <linux/list.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
-#include <linux/slab.h>
 #include <linux/uaccess.h>
 #include <linux/usb.h>
 
@@ -81,17 +81,20 @@ struct cros_ec_usb {
 	struct work_struct work_ec_evt;
 	/* Wait queue to signal the response is ready on EC side */
 	wait_queue_head_t resp_ready_wait;
-	/* kref used to shut down USB connection */
-	struct kref kref_delete;
 };
-#define to_cros_ec_usb_dev(d) container_of(d, struct cros_ec_usb, kref_delete)
-
-static void cros_ec_int_callback(struct urb *urb);
-static struct usb_driver cros_ec_usb;
 
 struct int_msg {
 	uint8_t int_type;
 } __packed;
+
+struct registered_ec {
+	struct list_head node;
+	__u16 pid;
+	struct cros_ec_usb *ec_usb;
+};
+
+static LIST_HEAD(registered_list);
+static void cros_ec_int_callback(struct urb *urb);
 
 static int expected_response_size(const struct ec_host_response *host_response)
 {
@@ -104,6 +107,25 @@ static int expected_response_size(const struct ec_host_response *host_response)
 		return 0;
 
 	return sizeof(*host_response) + host_response->data_len;
+}
+
+static void cros_ec_usb_register(__u16 pid, struct cros_ec_usb *ec_usb)
+{
+	struct registered_ec *ec;
+
+	ec = kzalloc(sizeof(*ec), GFP_KERNEL);
+	ec->ec_usb = ec_usb;
+	ec->pid = pid;
+	list_add(&ec->node, &registered_list);
+}
+
+static struct cros_ec_usb* cros_ec_usb_get_registered(__u16 pid) {
+	struct registered_ec *ec;
+	list_for_each_entry(ec, &registered_list, node) {
+		if (ec->pid == pid)
+			return ec->ec_usb;
+	}
+	return NULL;
 }
 
 static int submit_int_urb(struct cros_ec_device *ec_dev)
@@ -121,6 +143,58 @@ static int submit_int_urb(struct cros_ec_device *ec_dev)
 	return ret;
 }
 
+static void cros_ec_int_callback(struct urb *urb)
+{
+	struct cros_ec_usb *ec_usb = urb->context;
+	struct cros_ec_device *ec_dev = ec_usb->ec_dev;
+	int ret;
+
+	switch (urb->status) {
+	case 0:
+		break;
+	case -ECONNRESET:
+	case -ENOENT:
+	case -ESHUTDOWN:
+		/* Expected errors. */
+		return;
+	default:
+		dev_dbg(ec_dev->dev, "Unexpected int urb error: %d\n",
+			urb->status);
+		goto resubmit;
+	}
+
+	if (urb->actual_length >= sizeof(struct int_msg)) {
+		struct int_msg *int_msg =
+			(struct int_msg *)ec_usb->int_in_buffer;
+		enum cros_ec_usb_int_type int_type =
+			(enum cros_ec_usb_int_type)int_msg->int_type;
+		switch (int_type) {
+		case INT_TYPE_EVENT_OCCURED:
+			if (ec_usb->registered) {
+				ec_dev->last_event_time = cros_ec_get_time_ns();
+				schedule_work(&ec_usb->work_ec_evt);
+			}
+			break;
+		case INT_TYPE_RESPONSE_READY:
+			ec_usb->resp_ready = true;
+			wake_up(&ec_usb->resp_ready_wait);
+			break;
+		default:
+			dev_err(ec_dev->dev, "Unrecognized event: %d\n",
+				int_type);
+		}
+	} else {
+		dev_err(ec_dev->dev, "Incorrect int transfer len: %d\n",
+			urb->actual_length);
+	}
+
+resubmit:
+	/* Resubmit the INT URB. */
+	ret = submit_int_urb(ec_dev);
+	if (ret)
+		dev_err(ec_dev->dev, "Failed to resumbit int urb: %d", ret);
+}
+
 static int do_cros_ec_pkt_xfer_usb(struct cros_ec_device *ec_dev,
 				   struct cros_ec_command *ec_msg)
 {
@@ -134,9 +208,9 @@ static int do_cros_ec_pkt_xfer_usb(struct cros_ec_device *ec_dev,
 
 	mutex_lock(&ec_usb->io_mutex);
 	if (ec_usb->disconnected) {
-		dev_err(ec_dev->dev, "EC already disconnected\n");
+		mutex_unlock(&ec_usb->io_mutex);
 		ret = -ENODEV;
-		goto exit;
+		return ret;
 	}
 
 	if (max_resp_size > ec_dev->din_size) {
@@ -244,73 +318,16 @@ static int do_cros_ec_pkt_xfer_usb(struct cros_ec_device *ec_dev,
 	       host_response->data_len);
 	ret = host_response->data_len;
 
-exit:
-	mutex_unlock(&ec_usb->io_mutex);
 	if (ec_msg->command == EC_CMD_REBOOT_EC)
 		msleep(EC_REBOOT_DELAY_MS);
-
+exit:
+	mutex_unlock(&ec_usb->io_mutex);
 	if (ret < 0) {
 		/* Try to reset EC in case of error to restore default state. */
-		ret = usb_reset_device(ec_usb->udev);
-		if (ret < 0) {
-			dev_err(ec_dev->dev, "Failed to reset device: %d\n",
-				ret);
-		}
+		usb_reset_device(ec_usb->udev);
 	}
 
 	return ret;
-}
-
-__maybe_unused static void cros_ec_int_callback(struct urb *urb)
-{
-	struct cros_ec_usb *ec_usb = urb->context;
-	struct cros_ec_device *ec_dev = ec_usb->ec_dev;
-	int ret;
-
-	switch (urb->status) {
-	case 0:
-		break;
-	case -ECONNRESET:
-	case -ENOENT:
-	case -ESHUTDOWN:
-		/* Expected errors. */
-		return;
-	default:
-		dev_err(ec_dev->dev, "Unexpected int urb error: %d\n",
-			urb->status);
-		goto resubmit;
-	}
-
-	if (urb->actual_length >= sizeof(struct int_msg)) {
-		struct int_msg *int_msg =
-			(struct int_msg *)ec_usb->int_in_buffer;
-		enum cros_ec_usb_int_type int_type =
-			(enum cros_ec_usb_int_type)int_msg->int_type;
-		switch (int_type) {
-		case INT_TYPE_EVENT_OCCURED:
-			if (ec_usb->registered) {
-				ec_dev->last_event_time = cros_ec_get_time_ns();
-				schedule_work(&ec_usb->work_ec_evt);
-			}
-			break;
-		case INT_TYPE_RESPONSE_READY:
-			ec_usb->resp_ready = true;
-			wake_up(&ec_usb->resp_ready_wait);
-			break;
-		default:
-			dev_err(ec_dev->dev, "Unrecognized event: %d\n",
-				int_type);
-		}
-	} else {
-		dev_err(ec_dev->dev, "Incorrect int transfer len: %d\n",
-			urb->actual_length);
-	}
-
-resubmit:
-	/* Resubmit the INT URB. */
-	ret = submit_int_urb(ec_dev);
-	if (ret)
-		dev_err(ec_dev->dev, "Failed to resumbit int urb: %d", ret);
 }
 
 /**
@@ -325,11 +342,8 @@ static void usb_evt_handler(struct work_struct *work)
 	cros_ec_irq_thread(0, ec_usb->ec_dev);
 }
 
-static void cros_ec_usb_delete(struct kref *kref)
+static void cros_ec_usb_delete(struct cros_ec_usb *ec_usb)
 {
-	struct cros_ec_usb *ec_usb =
-		container_of(kref, struct cros_ec_usb, kref_delete);
-
 	usb_kill_urb(ec_usb->int_in_urb);
 	cancel_work_sync(&ec_usb->work_ec_evt);
 
@@ -338,8 +352,6 @@ static void cros_ec_usb_delete(struct kref *kref)
 	usb_put_dev(ec_usb->udev);
 	kfree(ec_usb->int_in_buffer);
 	kfree(ec_usb->bulk_in_buffer);
-	kfree(ec_usb->ec_dev);
-	kfree(ec_usb);
 }
 
 static int cros_ec_usb_probe(struct usb_interface *intf,
@@ -349,26 +361,39 @@ static int cros_ec_usb_probe(struct usb_interface *intf,
 	struct usb_endpoint_descriptor *bulk_in, *bulk_out, *int_in;
 	struct device *if_dev = &intf->dev;
 	struct cros_ec_device *ec_dev;
-	struct cros_ec_usb *ec_usb;
+	const __u16 pid = usb_dev->descriptor.idProduct;
+	struct cros_ec_usb *ec_usb = cros_ec_usb_get_registered(pid);
+	const bool is_registered = ec_usb != NULL;
 	int retval;
 
-	ec_usb = kzalloc(sizeof(*ec_usb), GFP_KERNEL);
+	/*
+	 * Do not register the same EC device twice. The probing is performed every
+	 * reboot, sysjump, crash etc. Recreating the /dev/cros_X file every time
+	 * would force all application to reopen the file, which is not a case for
+	 * other cros_ec_x divers. Instead, keep the cros_ec_device and cros_ec_usb
+	 * structures constant and replace USB related structures for the same EC
+	 * that is reprobed.
+	 */
+	if (!is_registered)
+		ec_usb = kzalloc(sizeof(*ec_usb), GFP_KERNEL);
+
 	if (!ec_usb)
 		return -ENOMEM;
 
+	if (!is_registered) {
+		mutex_init(&ec_usb->io_mutex);
+		ec_dev = kzalloc(sizeof(*ec_dev), GFP_KERNEL);
+		if (!ec_dev) {
+			retval = -ENOMEM;
+			goto error;
+		}
+		ec_usb->ec_dev = ec_dev;
+	} else {
+		ec_dev = ec_usb->ec_dev;
+	}
+
 	ec_usb->udev = usb_get_dev(usb_dev);
 	ec_usb->interface = usb_get_intf(intf);
-	kref_init(&ec_usb->kref_delete);
-	mutex_init(&ec_usb->io_mutex);
-	ec_usb->disconnected = false;
-
-	ec_dev = kzalloc(sizeof(*ec_dev), GFP_KERNEL);
-	if (!ec_dev) {
-		retval = -ENOMEM;
-		goto error;
-	}
-	ec_usb->ec_dev = ec_dev;
-
 	/* Use first bulk-in/out endpoints + int-in endpoint */
 	retval = usb_find_common_endpoints(intf->cur_altsetting, &bulk_in,
 					   &bulk_out, &int_in, NULL);
@@ -414,22 +439,48 @@ static int cros_ec_usb_probe(struct usb_interface *intf,
 	}
 
 	ec_dev->dev = if_dev;
-	ec_dev->priv = ec_usb;
-	/* EC uses int endpoint to signal events. */
-	ec_dev->irq = 0;
-	ec_dev->cmd_xfer = NULL;
-	ec_dev->pkt_xfer = do_cros_ec_pkt_xfer_usb;
 	ec_dev->phys_name = dev_name(if_dev);
-	ec_dev->din_size = sizeof(struct ec_host_response) +
-			   sizeof(struct ec_response_get_protocol_info);
-	ec_dev->dout_size = sizeof(struct ec_host_request) +
-			    sizeof(struct ec_params_rwsig_action);
-
-	INIT_WORK(&ec_usb->work_ec_evt, usb_evt_handler);
-	init_waitqueue_head(&ec_usb->resp_ready_wait);
+	if (!is_registered) {
+		ec_dev->priv = ec_usb;
+		/* EC uses int endpoint to signal events. */
+		ec_dev->irq = 0;
+		ec_dev->cmd_xfer = NULL;
+		ec_dev->pkt_xfer = do_cros_ec_pkt_xfer_usb;
+		ec_dev->din_size = sizeof(struct ec_host_response) +
+				sizeof(struct ec_response_get_protocol_info);
+		ec_dev->dout_size = sizeof(struct ec_host_request) +
+				sizeof(struct ec_params_rwsig_action);
+		INIT_WORK(&ec_usb->work_ec_evt, usb_evt_handler);
+		init_waitqueue_head(&ec_usb->resp_ready_wait);
+	} else {
+		/*
+		 * We need to allocate dout and din buffers, because cros_ec_register
+		 * won't be called. These buffers were freed once previous usb device was
+		 * disconnected. Use buffer sizes from the last query.
+		 * The EC_HOST_EVENT_INTERFACE_READY event will be triggered at the end
+		 * of a boot, which calls cros_ec_query_all function, that reallocates
+		 * buffers.
+		 */
+		ec_dev->din = devm_kzalloc(ec_dev->dev, ec_dev->din_size, GFP_KERNEL);
+		if (!ec_dev->din) {
+			retval = -ENOMEM;
+			dev_err(if_dev, "Failed to allocate din buffer\n");
+			goto error;
+		}
+		ec_dev->dout = devm_kzalloc(ec_dev->dev, ec_dev->dout_size, GFP_KERNEL);
+		if (!ec_dev->dout) {
+			retval = -ENOMEM;
+			dev_err(if_dev, "Failed to allocate dout buffer\n");
+			goto error;
+		}
+	}
 
 	/* Needed by ec register function */
 	usb_set_intfdata(intf, ec_dev);
+
+	mutex_lock(&ec_usb->io_mutex);
+	ec_usb->disconnected = false;
+	mutex_unlock(&ec_usb->io_mutex);
 
 	/* Use URB for the int endpoint. */
 	retval = submit_int_urb(ec_dev);
@@ -438,12 +489,16 @@ static int cros_ec_usb_probe(struct usb_interface *intf,
 		goto error;
 	}
 
-	retval = cros_ec_register(ec_dev);
-	if (retval) {
-		dev_err(if_dev, "Cannot register EC\n");
-		goto error;
+	if (!is_registered) {
+		retval = cros_ec_register(ec_dev);
+		if (retval) {
+			dev_err(if_dev, "Cannot register EC\n");
+			goto error;
+		}
+		cros_ec_usb_register(pid, ec_usb);
+		ec_usb->registered = true;
 	}
-	ec_usb->registered = true;
+
 	/* Handle potential events that haven't been handled before registration */
 	schedule_work(&ec_usb->work_ec_evt);
 
@@ -456,7 +511,7 @@ static int cros_ec_usb_probe(struct usb_interface *intf,
 	return 0;
 error:
 	/* Free allocated memory */
-	kref_put(&ec_usb->kref_delete, cros_ec_usb_delete);
+	cros_ec_usb_delete(ec_usb);
 
 	return retval;
 }
@@ -471,11 +526,7 @@ static void cros_ec_usb_disconnect(struct usb_interface *intf)
 	ec_usb->disconnected = true;
 	mutex_unlock(&ec_usb->io_mutex);
 
-	if (ec_usb->registered) {
-		cros_ec_unregister(ec_dev);
-		ec_usb->registered = false;
-	}
-	kref_put(&ec_usb->kref_delete, cros_ec_usb_delete);
+	cros_ec_usb_delete(ec_usb);
 
 	dev_info(&intf->dev, "Disconnected\n");
 }

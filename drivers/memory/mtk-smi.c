@@ -503,9 +503,10 @@ static int mtk_smi_larb_config_port_gen2_general(struct device *dev)
 		/* disable ultra */
 		writel_relaxed(larb->real_time_type, larb->base + SMI_LARB_DISABLE_ULTRA);
 		/* enable larb bw thr */
-		for (i = 0; i < larb->larb_gen->port_in_larb_gen2[larb->larbid]; i++)
+		for (i = 0; i < larb->larb_gen->port_in_larb_gen2[larb->larbid]; i++) {
 			if ((larb->real_time_type >> i) & 1)
 				mtk_smi_larb_bw_thr(larb->smi.dev, i, true);
+		}
 	}
 	/*
 	 * When mmu_en bits are in security world, the bank_sel still is in the
@@ -937,7 +938,7 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 			if (larb->larb_port_real_time_type[i] == ALWAYS_HRT ||
 			    larb->larb_port_real_time_type[i] == ALWAYS_SRT ||
 			    larb->larb_port_real_time_type[i] == HRT_SRT_SWITCH)
-			    larb->real_time_type = larb->real_time_type | BIT(i);
+			    	larb->real_time_type = larb->real_time_type | BIT(i);
 		}
 	}
 

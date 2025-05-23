@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7779dbb1_b8215845",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "569fc7ee_88703d0e",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 5
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d846cddc_7979d921",
@@ -82,6 +106,30 @@
         "id": 1507060
       },
       "writtenOn": "2025-05-23T02:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d846cddc_7979d921",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 14
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ffbdec_167cf409",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "d846cddc_7979d921",
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1c7ebf_d3975d25",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43f56cb_f74edd54",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2434bc9_122cff03",
@@ -176,6 +248,30 @@
         "id": 1507060
       },
       "writtenOn": "2025-05-23T02:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2434bc9_122cff03",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fba477_33cce319",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "c2434bc9_122cff03",
@@ -236,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80f0a91_f3ba844c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd2ae5e8_72d5d678",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45571d87_de30d38e",
@@ -283,6 +403,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3369b6_adaf9fc1",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45571d87_de30d38e",
+      "range": {
+        "startLine": 180,
+        "startChar": 50,
+        "endLine": 180,
+        "endChar": 55
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067eacfb_8d13a201",
@@ -296,6 +440,30 @@
       "writtenOn": "2025-05-22T11:55:19Z",
       "side": 1,
       "message": "Put enum together.\nMaybe move to line#535.",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 2
+      },
+      "revId": "338da21b84ec06a54d64061116979b774fd38c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653a025e_1485d898",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-05-23T02:08:21Z",
+      "side": 1,
+      "message": "cannot move to #535, because line #492 macro define \"MAX_MEM_REQ_SZ\" will use ANX_HEADER_SZ.",
+      "parentUuid": "067eacfb_8d13a201",
       "range": {
         "startLine": 486,
         "startChar": 0,

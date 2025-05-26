@@ -1060,7 +1060,7 @@ static void mtk_dvo_remove(struct platform_device *pdev)
 static const struct of_device_id mtk_dvo_of_ids[] = {
 	{ .compatible = "mediatek,mt8196-edp-dvo", .data = &mt8196_conf },
 	{ .compatible = "mediatek,mt8189-edp-dvo", .data = &mt8189_conf },
-	{ .compatible = "mediatek,mt8189-dp-intf", .data = &mt8189_dp_conf },
+	{ .compatible = "mediatek,mt8189-dp-dvo", .data = &mt8189_dp_conf },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, mtk_dvo_of_ids);

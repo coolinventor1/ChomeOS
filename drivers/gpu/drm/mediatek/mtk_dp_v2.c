@@ -5971,8 +5971,6 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 					"[DPTX] connector[%d] crtc is not disabled in HPD low\n", i);
 			}
 
-			if (mtk_dp->enable_2c_feature)
-				reinit_completion(&mtk_dp->mux_completion);
 		} else {
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
 
@@ -5981,6 +5979,8 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 				wait_for_completion(&mtk_dp->mux_completion);
 				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed\n");
 			}
+			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] reinit mux_set \n");
+			reinit_completion(&mtk_dp->mux_completion);
 
 			mtk_dp_init_property_v2(mtk_dp);
 			mtk_dp_initial_setting_v2(mtk_dp);
@@ -6339,19 +6339,16 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 	return 0;
 }
 
-static void mtk_dp_typec_ports_update(struct mtk_dp *mtk_dp)
+static void mtk_dp_typec_ports_update(struct mtk_dp *mtk_dp, int port_num, bool connected)
 {
-	if (mtk_dp->typec_ports[0].dp_connected
-	    && mtk_dp->typec_ports[1].dp_connected)
-		/* Both ports available, do nothing to retain the current one. */
-		return;
-
 	if (mtk_dp->typec_ports[0].dp_connected)
 		mtk_dp->phy_flip_enable = false;
 	else if (mtk_dp->typec_ports[1].dp_connected)
 		mtk_dp->phy_flip_enable = true;
 
-	complete(&mtk_dp->mux_completion);
+	if ((port_num == 0 && connected) ||
+	    (!mtk_dp->typec_ports[0].dp_connected && mtk_dp->typec_ports[1].dp_connected))
+		complete(&mtk_dp->mux_completion);
 }
 
 static int mtk_dp_typec_mux_set(struct typec_mux_dev *mux, struct typec_mux_state *state)
@@ -6373,12 +6370,10 @@ static int mtk_dp_typec_mux_set(struct typec_mux_dev *mux, struct typec_mux_stat
 	data->dp_connected = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
 			      state->alt->mode == USB_TYPEC_DP_MODE);
 
-	if (data->dp_connected) {
 		drm_dbg_kms(data->mtk_dp->drm_dev, "[DPTX] mux_set dp_connected: c0=%d, c1=%d\n",
 			    data->mtk_dp->typec_ports[0].dp_connected,
 			    data->mtk_dp->typec_ports[1].dp_connected);
-		mtk_dp_typec_ports_update(data->mtk_dp);
-	}
+	mtk_dp_typec_ports_update(data->mtk_dp, data->port_num, data->dp_connected);
 
 	mutex_unlock(&data->mtk_dp->typec_selector_lock);
 

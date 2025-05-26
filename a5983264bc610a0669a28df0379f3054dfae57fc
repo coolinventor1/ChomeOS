@@ -69,6 +69,30 @@
       },
       "revId": "a5983264bc610a0669a28df0379f3054dfae57fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7893b54c_87ad8243",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4084965
+      },
+      "writtenOn": "2025-05-26T10:48:33Z",
+      "side": 1,
+      "message": "\u003e Please fix this WARNING reported by Spellchecker: \"Lattitude\" is a possible misspelling of \"Latitude\".\n\u003e \n\u003e Analyzer Description: Checks for common typos.\n\u003e \n\u003e \"Lattitude\" is a possible misspelling of \"Latitude\".\n\u003e \n\u003e To bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "parentUuid": "24b98d95_95806fd5",
+      "range": {
+        "startLine": 18,
+        "startChar": 20,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "a5983264bc610a0669a28df0379f3054dfae57fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

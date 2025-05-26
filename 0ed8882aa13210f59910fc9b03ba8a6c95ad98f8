@@ -16,6 +16,23 @@
       "message": "OK, we check link status after link training done and add the condition if we need return true or go ahead.",
       "revId": "0ed8882aa13210f59910fc9b03ba8a6c95ad98f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103fe2d6_0ee693e3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5671,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T02:08:37Z",
+      "side": 1,
+      "message": "Just to confirm if it\u0027s expected to continue running the flow below otherwise (since it\u0027s different from the previous patchset)?",
+      "revId": "0ed8882aa13210f59910fc9b03ba8a6c95ad98f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -749,7 +749,11 @@ static int i2c_dw_init_recovery_info(struct dw_i2c_dev *dev)
 		return PTR_ERR(gpio);
 	rinfo->sda_gpiod = gpio;
 
+#if defined(CONFIG_I2C_DESIGNWARE_AMD_15H_7XH_RECOVERY)
+	rinfo->recover_bus = i2c_dw_amd_recover_bus;
+#else
 	rinfo->recover_bus = i2c_generic_scl_recovery;
+#endif
 	rinfo->prepare_recovery = i2c_dw_prepare_recovery;
 	rinfo->unprepare_recovery = i2c_dw_unprepare_recovery;
 	adap->bus_recovery_info = rinfo;

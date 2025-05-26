@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf05092_8bea1797",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "Just to confirm if it\u0027s needed? The `mtk_voltage_range_check` doesn\u0027t check / modify `volts[0]`.",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28e9420_ba4cf265",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "This array seems to be a temporary buffer during calculation? Better to move to local variable instead of global variable. (e.g. define in `avs_adjust` and pass into those 2 functions.)",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c965151_5664b573",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "Return proper error code instead of `-1`",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0cd1adf_11788351",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "need to `dev_pm_opp_put` on error",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbb63d2_63567412",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "ditto, set proper return value (as well as `err` below)",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc782160_8ce39e52",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "What if some of `idx` are not set for some reasons? Should you check this situation in case unexpected calculation happens below?",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9956c534_96e31d03",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-26T10:55:59Z",
+      "side": 1,
+      "message": "Check the return value in case error occurs",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

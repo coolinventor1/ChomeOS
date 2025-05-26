@@ -8,6 +8,8 @@
  * Copyright (C) 2007 MontaVista Software Inc.
  * Copyright (C) 2009 Provigent Ltd.
  */
+#include <asm/cpu_device_id.h>
+
 #include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/errno.h>
@@ -22,6 +24,28 @@
 #include <linux/reset.h>
 
 #include "i2c-designware-core.h"
+
+/* AMD Family 15h Models 70h-7Fh */
+static const struct x86_cpu_id amd_stoney_cpu_ids[] = {
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x70, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x71, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x72, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x73, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x74, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x75, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x76, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x77, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x78, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x79, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x7a, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x7b, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x7c, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x7d, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x7e, NULL),
+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x15, 0x7f, NULL),
+	{}
+};
+MODULE_DEVICE_TABLE(x86cpu, amd_stoney_cpu_ids);
 
 static void i2c_dw_configure_fifo_master(struct dw_i2c_dev *dev)
 {
@@ -738,6 +762,11 @@ static int i2c_dw_init_recovery_info(struct dw_i2c_dev *dev)
 	struct i2c_adapter *adap = &dev->adapter;
 	struct gpio_desc *gpio;
 
+	if (x86_match_cpu(amd_stoney_cpu_ids)) {
+		rinfo->recover_bus = i2c_dw_amd_recover_bus_quirk;
+		goto bus_recovery_setup;
+	}
+
 	gpio = devm_gpiod_get_optional(dev->dev, "scl", GPIOD_OUT_HIGH);
 	if (IS_ERR_OR_NULL(gpio))
 		return PTR_ERR_OR_ZERO(gpio);
@@ -750,12 +779,14 @@ static int i2c_dw_init_recovery_info(struct dw_i2c_dev *dev)
 	rinfo->sda_gpiod = gpio;
 
 	rinfo->recover_bus = i2c_generic_scl_recovery;
-	rinfo->prepare_recovery = i2c_dw_prepare_recovery;
-	rinfo->unprepare_recovery = i2c_dw_unprepare_recovery;
-	adap->bus_recovery_info = rinfo;
 
 	dev_info(dev->dev, "running with gpio recovery mode! scl%s",
 		 rinfo->sda_gpiod ? ",sda" : "");
+
+bus_recovery_setup:
+	rinfo->prepare_recovery = i2c_dw_prepare_recovery;
+	rinfo->unprepare_recovery = i2c_dw_unprepare_recovery;
+	adap->bus_recovery_info = rinfo;
 
 	return 0;
 }

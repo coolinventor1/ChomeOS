@@ -807,7 +807,7 @@
 	status = "okay";
 };
 
-&dp_intf0 {
+&disp_dvo1 {
 	status = "okay";
 
 	port {

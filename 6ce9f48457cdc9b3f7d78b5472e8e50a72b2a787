@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc71c59a_1cf2c47f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3602847
+      },
+      "writtenOn": "2025-05-26T03:16:53Z",
+      "side": 1,
+      "message": "Test PASS with apple dongle.\n(Cable Plug-in/Un-plug * 5)",
+      "revId": "6ce9f48457cdc9b3f7d78b5472e8e50a72b2a787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

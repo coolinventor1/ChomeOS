@@ -33,6 +33,24 @@
       "message": "Just to confirm if it\u0027s expected to continue running the flow below otherwise (since it\u0027s different from the previous patchset)?",
       "revId": "0ed8882aa13210f59910fc9b03ba8a6c95ad98f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41795207_ef75b612",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5671,
+      "author": {
+        "id": 3602847
+      },
+      "writtenOn": "2025-05-26T03:03:55Z",
+      "side": 1,
+      "message": "It\u0027s ok to running the following flow,\nWe split the IRQ_HPD handler into three separate parts,\n1) SINK_CNT Changed Handler\n2) DEVICE_SERVICE \u0026 LINK_SERVICE\n3) Link Status Handler",
+      "parentUuid": "103fe2d6_0ee693e3",
+      "revId": "0ed8882aa13210f59910fc9b03ba8a6c95ad98f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

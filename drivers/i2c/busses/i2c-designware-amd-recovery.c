@@ -78,7 +78,7 @@ static void wait_for_aoac_i2c_power(void __iomem *base_addr, bool expected)
 	} while (!done);
 }
 
-int i2c_dw_amd_recover_bus(struct i2c_adapter *adap)
+int i2c_dw_amd_recover_bus_quirk(struct i2c_adapter *adap)
 {
 	void __iomem *aoac_i2c_mmio_addr;
 

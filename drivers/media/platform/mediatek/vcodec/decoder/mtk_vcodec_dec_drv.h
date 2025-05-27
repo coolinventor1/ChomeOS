@@ -322,6 +322,10 @@ struct mtk_vcodec_dec_dev {
 #if IS_REACHABLE(CONFIG_OPTEE)
 	struct mtk_vdec_optee_private *optee_private;
 #endif
+
+	wait_queue_head_t sync_decode;
+	atomic_t sec_dec_cnt;
+	atomic_t nor_dec_cnt;
 };
 
 static inline struct mtk_vcodec_dec_ctx *fh_to_dec_ctx(struct v4l2_fh *fh)

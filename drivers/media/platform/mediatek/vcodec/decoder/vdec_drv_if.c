@@ -93,6 +93,15 @@ int vdec_if_decode(struct mtk_vcodec_dec_ctx *ctx, struct mtk_vcodec_mem *bs,
 
 	mtk_vcodec_dec_lock_hardware(ctx, ctx->hw_id, true);
 	mtk_vcodec_set_curr_ctx(ctx->dev, ctx, ctx->hw_id);
+
+	if (ctx->is_secure_playback) {
+		wait_event(ctx->dev->sync_decode, !atomic_read(&ctx->dev->nor_dec_cnt));
+		atomic_inc(&ctx->dev->sec_dec_cnt);
+	} else {
+		wait_event(ctx->dev->sync_decode, !atomic_read(&ctx->dev->sec_dec_cnt));
+		atomic_inc(&ctx->dev->nor_dec_cnt);
+	}
+	
 	ret = ctx->dec_if->decode(ctx->drv_handle, bs, fb, res_chg);
 	mtk_vcodec_set_curr_ctx(ctx->dev, NULL, ctx->hw_id);
 	mtk_vcodec_dec_unlock_hardware(ctx, ctx->hw_id, true);

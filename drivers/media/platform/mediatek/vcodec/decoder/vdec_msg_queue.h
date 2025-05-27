@@ -187,5 +187,10 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue);
  */
 void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
 			   struct mtk_vcodec_dec_ctx *ctx);
+/**
+ * vdec_msg_queue_sync_dec - sync lat and core decode.
+ * @ctx: decode ctx
+ */
+bool vdec_msg_queue_sync_dec_done(struct mtk_vcodec_dec_ctx *ctx);
 
 #endif

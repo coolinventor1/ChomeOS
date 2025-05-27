@@ -1068,6 +1068,12 @@ static int vdec_hevc_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		       inst->slice_dec_num, inst->vsi->dec.crc[0], inst->vsi->dec.crc[1],
 		       inst->vsi->dec.crc[2], inst->vsi->dec.crc[3], (unsigned int)bs->size);
 
+	err = vdec_msg_queue_sync_dec_done(inst->ctx);
+	if (!err) {
+		err = -ETIME;
+		goto err_free_fb_out;
+	}
+
 	inst->slice_dec_num++;
 	return 0;
 err_free_fb_out:

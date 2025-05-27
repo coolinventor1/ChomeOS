@@ -2154,6 +2154,12 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	vdec_msg_queue_update_ube_wptr(&ctx->msg_queue, vsi->trans.dma_addr_end);
 	vdec_msg_queue_qbuf(&ctx->msg_queue.core_ctx, lat_buf);
 
+	ret = vdec_msg_queue_sync_dec_done(ctx);
+	if (!ret) {
+		ret = -ETIME;
+		goto err_free_fb_out;
+	}
+
 	return 0;
 err_free_fb_out:
 	vdec_msg_queue_qbuf(&ctx->msg_queue.lat_ctx, lat_buf);

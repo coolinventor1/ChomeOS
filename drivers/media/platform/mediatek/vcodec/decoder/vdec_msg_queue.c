@@ -277,6 +277,11 @@ static void vdec_msg_queue_core_work(struct work_struct *work)
 		spin_unlock(&msg_queue->core_ctx.ready_lock);
 		queue_work(ctx->dev->core_workqueue, &msg_queue->core_work);
 	}
+
+	if (ctx->is_secure_playback)
+		atomic_dec(&ctx->dev->sec_dec_cnt);
+	else
+		atomic_dec(&ctx->dev->nor_dec_cnt);
 }
 
 int vdec_msg_queue_init(struct vdec_msg_queue *msg_queue,

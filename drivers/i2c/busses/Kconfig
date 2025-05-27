@@ -577,18 +577,6 @@ config I2C_DESIGNWARE_BAYTRAIL
 	  the platform firmware controlling it. You should say Y if running on
 	  a BayTrail system using the AXP288.
 
-config I2C_DESIGNWARE_AMD_15H_7XH_RECOVERY
-	bool "AMD-specific recovery of the Synopsys DesignWare platform"
-	depends on I2C_DESIGNWARE_PLATFORM
-	help
-	  This option enables I2C bus recovery procedure specific to AMD family
-	  15h Models 70h-7Fh. It allows the host to resolve an I2C bus hang that
-	  could otherwise be unrecoverable using AOAC (Always On Always
-	  Connected) register interface specific to these AMD SoCs.
-
-	  You should say Y if running on an AMD family 15h Models 70h-7Fh system
-	  with an I2C controller that does not provide any means of recovery.
-
 config I2C_DESIGNWARE_PCI
 	tristate "Synopsys DesignWare PCI"
 	depends on PCI

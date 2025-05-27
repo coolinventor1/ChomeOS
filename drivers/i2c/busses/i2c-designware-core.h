@@ -370,9 +370,7 @@ int i2c_dw_amdpsp_probe_lock_support(struct dw_i2c_dev *dev);
 void i2c_dw_amdpsp_remove_lock_support(struct dw_i2c_dev *dev);
 #endif
 
-#if IS_ENABLED(CONFIG_I2C_DESIGNWARE_AMD_15H_7XH_RECOVERY)
-int i2c_dw_amd_recover_bus(struct i2c_adapter *adap);
-#endif
+int i2c_dw_amd_recover_bus_quirk(struct i2c_adapter *adap);
 
 int i2c_dw_validate_speed(struct dw_i2c_dev *dev);
 void i2c_dw_adjust_bus_speed(struct dw_i2c_dev *dev);

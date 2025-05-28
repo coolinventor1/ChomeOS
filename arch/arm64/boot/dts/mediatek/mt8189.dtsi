@@ -1373,6 +1373,9 @@
 			status = "okay";
 			reg = <0 0x11b70000 0 0x14000>,
 			      <0 0x11e10000 0 0x1500>;
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_EDP_TX_DORMANT>;
+			clocks = <&topckgen_clk CLK_TOP_EDP_SEL>;
+			clock-names = "power";
 			interrupts = <GIC_SPI 380 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 

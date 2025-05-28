@@ -3051,6 +3051,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	struct mtk_dp *mtk_dp;
 	struct device *dev = &pdev->dev;
 	int ret;
+	void *TOP_CLK = ioremap(0x1C001F70 , 0x4);
 
 	mtk_dp = devm_kzalloc(dev, sizeof(*mtk_dp), GFP_KERNEL);
 	if (!mtk_dp)
@@ -3111,6 +3112,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	if (mtk_dp->pwr_regs)
 		mtk_edp_pm_ctl(mtk_dp, true);
 
+	writel(0xc200224d, TOP_CLK);
 	platform_set_drvdata(pdev, mtk_dp);
 
 	if (mtk_dp->data->audio_supported) {

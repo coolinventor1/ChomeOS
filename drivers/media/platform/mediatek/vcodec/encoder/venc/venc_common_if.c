@@ -178,7 +178,7 @@ static int venc_init(struct mtk_vcodec_enc_ctx *ctx)
 
 	inst->ctx = ctx;
 	inst->vpu_inst.ctx = ctx;
-	inst->vpu_inst.id = IPI_VENC;
+	inst->vpu_inst.id = mtk_vcodec_fw_get_venc_ipi(ctx->dev->fw_handler->type);
 	inst->hw_base = mtk_vcodec_get_reg_addr(inst->ctx->dev->reg_base,
 						VENC_SYS);
 
@@ -457,29 +457,40 @@ static void mtk_venc_mem_free(struct venc_inst *inst,
 	buf->size = 0;
 }
 
+static void venc_free_rc_buf(struct venc_inst *inst,
+			     struct venc_work_buf_list *bufs,
+			     unsigned int core_num)
+{
+	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
+	struct device *dev;
+	int i;
+
+	if (mtk_vcodec_fw_get_type(fw) == VCP) {
+		dev = mtk_vcodec_fw_get_io_dev(fw);
+		if (!dev) {
+			mtk_venc_err(inst->ctx, "failed get io device");
+			return;
+		}
+	} else {
+		dev = &inst->ctx->dev->plat_dev->dev;
+	}
+
+	mtk_venc_mem_free(inst, dev, &bufs->rc_code);
+
+	for (i = 0; i < core_num; i++)
+		mtk_venc_mem_free(inst, dev, &bufs->rc_info[i]);
+}
+
 static void venc_free_work_buf(struct venc_inst *inst)
 {
 	int i;
 	struct venc_work_buf_list *bufs = &inst->vsi->bufs;
 	unsigned int core_num = inst->vsi->config.core_num;
 	unsigned int dpb_size = inst->vsi->config.dpb_size;
-	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
 	struct device *dev = NULL;
 
-	if (bufs->rc_code.va) {
-		if (mtk_vcodec_fw_get_type(fw) == VCP) {
-			dev = mtk_vcodec_fw_get_io_dev(fw);
-			if (!dev)
-				mtk_venc_err(inst->ctx,
-					     "failed get vcp io device");
-
-			mtk_venc_mem_free(inst, dev, &bufs->rc_code);
-
-			for (i = 0; i < core_num; i++)
-				mtk_venc_mem_free(inst, dev,
-						  &bufs->rc_info[i]);
-		}
-	}
+	if (bufs->rc_code.va)
+		venc_free_rc_buf(inst, bufs, core_num);
 
 	dev = &inst->ctx->dev->plat_dev->dev;
 
@@ -503,35 +514,58 @@ static void venc_free_work_buf(struct venc_inst *inst)
 		mtk_vcodec_mem_free(inst->ctx, &inst->seq_buf);
 }
 
+static int venc_alloc_rc_buf(struct venc_inst *inst)
+{
+	int i;
+	struct venc_work_buf_list *bufs = &inst->vsi->bufs;
+	unsigned int core_num = inst->vsi->config.core_num;
+	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
+	struct device *dev = NULL;
+	void *tmp_va;
+
+	if (mtk_vcodec_fw_get_type(fw) == VCP) {
+		dev = mtk_vcodec_fw_get_io_dev(fw);
+		if (!dev) {
+			mtk_venc_err(inst->ctx, "failed get vcp io device");
+			return -ENODEV;
+		}
+	} else {
+		dev = &inst->ctx->dev->plat_dev->dev;
+	}
+
+	if (mtk_venc_mem_alloc(inst, dev, &bufs->rc_code))
+		return -ENOMEM;
+
+	if (mtk_vcodec_fw_get_type(fw) != VCP) {
+		tmp_va = mtk_vcodec_fw_map_dm_addr(fw, bufs->rc_code.pa);
+		memcpy(bufs->rc_code.va, tmp_va, bufs->rc_code.size);
+	}
+
+	for (i = 0; i < core_num; i++) {
+		if (mtk_venc_mem_alloc(inst, dev, &bufs->rc_info[i]))
+			goto err_alloc;
+	}
+
+	return 0;
+
+err_alloc:
+	mtk_venc_mem_free(inst, dev, &bufs->rc_code);
+	return -ENOMEM;
+}
+
 static int venc_alloc_work_buf(struct venc_inst *inst)
 {
 	int i, ret;
 	struct venc_work_buf_list *bufs = &inst->vsi->bufs;
 	unsigned int core_num = inst->vsi->config.core_num;
 	unsigned int dpb_size = inst->vsi->config.dpb_size;
-	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
 	struct device *dev = NULL;
 
-	if (bufs->rc_code.size != 0) {
-		if (mtk_vcodec_fw_get_type(fw) == VCP) {
-			dev = mtk_vcodec_fw_get_io_dev(fw);
-			if (!dev) {
-				mtk_venc_err(inst->ctx,
-					     "failed get vcp io device");
-				return -ENODEV;
-			}
-			if (mtk_venc_mem_alloc(inst, dev, &bufs->rc_code))
-				return -ENOMEM;
-
-			for (i = 0; i < core_num; i++) {
-				if (mtk_venc_mem_alloc(inst, dev,
-						       &bufs->rc_info[i]))
-					goto err_alloc;
-			}
-		}
-	}
-
 	dev = &inst->ctx->dev->plat_dev->dev;
+
+	if (bufs->rc_code.size != 0)
+		if (venc_alloc_rc_buf(inst))
+			return -ENOMEM;
 
 	for (i = 0; i < core_num; i++) {
 		if (mtk_venc_mem_alloc(inst, dev, &bufs->wpp[i]) ||
@@ -589,8 +623,8 @@ static int venc_set_param(void *handle,
 		inst->vsi->config.gop_size = enc_prm->gop_size;
 		inst->vsi->config.framerate = enc_prm->frm_rate;
 		inst->vsi->config.intra_period = enc_prm->intra_period;
-		inst->vsi->config.profile = enc_prm->h264_profile;
-		inst->vsi->config.level = enc_prm->h264_level;
+		inst->vsi->config.profile = enc_prm->profile;
+		inst->vsi->config.level = enc_prm->level;
 
 		ret = vpu_enc_set_param(&inst->vpu_inst, type, enc_prm);
 		if (ret)

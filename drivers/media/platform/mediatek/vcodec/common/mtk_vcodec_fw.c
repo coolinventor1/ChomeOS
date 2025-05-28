@@ -115,3 +115,9 @@ struct device *mtk_vcodec_fw_get_io_dev(struct mtk_vcodec_fw *fw)
 	return fw->ops->get_io_dev(fw);
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_fw_get_io_dev);
+
+struct device *mtk_vcodec_fw_get_dev(struct mtk_vcodec_fw *fw)
+{
+	return fw->ops->get_fw_dev(fw);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_fw_get_dev);

@@ -759,12 +759,6 @@ static void mtk_dvo_bridge_enable(struct drm_bridge *bridge)
 	mtk_dvo_power_on(dvo);
 	mtk_dvo_set_display_mode(dvo, &dvo->mode);
 	mtk_dvo_enable(dvo);
-	/*
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_CTRL, PRE_PAT_EN, PRE_PAT_EN);
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_CTRL, COLOR_BAR, PRE_PAT_SEL_MASK);
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_CTRL, PRE_PAT_FORCE_ON, PRE_PAT_FORCE_ON);
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_COLOR, PAT_G, PAT_G);
-	 */
 }
 
 static enum drm_mode_status

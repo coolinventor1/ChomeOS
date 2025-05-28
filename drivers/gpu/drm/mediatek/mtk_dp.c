@@ -2237,7 +2237,7 @@ static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 	mtk_dp_initialize_aux_settings(mtk_dp);
 	mtk_dp_initialize_digital_settings(mtk_dp);
 	mtk_dp_initialize_hpd_detect_settings(mtk_dp);
-
+	mtk_dp_update_bits(mtk_dp, 0x37a4, 0, 0x3);
 	mtk_dp_digital_sw_reset(mtk_dp);
 
 	if (mtk_dp->data->edp_ver)
@@ -2532,6 +2532,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 	u8 request;
 	size_t accessed_bytes = 0;
 	int ret;
+	void *TOP_CLK = ioremap(0x1C001F70 , 0x4);
 
 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP &&
 	    !mtk_dp->train_info.cable_plugged_in) {
@@ -2571,6 +2572,8 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					     to_access, &msg->reply);
 
 		if (ret) {
+			dev_err(mtk_dp->dev, "%s %d power=%x\n", __func__, __LINE__, readl(TOP_CLK));
+			dump_stack();
 			dev_info(mtk_dp->dev,
 				 "Failed to do AUX transfer: %d\n", ret);
 			goto err;
@@ -3051,6 +3054,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	struct mtk_dp *mtk_dp;
 	struct device *dev = &pdev->dev;
 	int ret;
+	void *TOP_CLK = ioremap(0x1C001F70 , 0x4);
 
 	mtk_dp = devm_kzalloc(dev, sizeof(*mtk_dp), GFP_KERNEL);
 	if (!mtk_dp)
@@ -3111,6 +3115,9 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	if (mtk_dp->pwr_regs)
 		mtk_edp_pm_ctl(mtk_dp, true);
 
+	dev_err(dev, "%s %d power=%x\n", __func__, __LINE__, readl(TOP_CLK));
+	writel(0xc200224d, TOP_CLK);
+	dev_err(dev, "%s %d power=%x\n", __func__, __LINE__, readl(TOP_CLK));
 	platform_set_drvdata(pdev, mtk_dp);
 
 	if (mtk_dp->data->audio_supported) {

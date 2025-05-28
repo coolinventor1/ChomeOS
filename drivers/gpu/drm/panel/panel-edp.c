@@ -801,10 +801,10 @@ static int generic_edp_panel_probe(struct device *dev, struct panel_edp *panel)
 	 * pm_runtime_get_sync() call below.
 	 */
 	of_property_read_u32(dev->of_node, "hpd-reliable-delay-ms", &reliable_ms);
-	desc->delay.hpd_reliable = reliable_ms;
+	desc->delay.hpd_reliable = 200;
 	of_property_read_u32(dev->of_node, "hpd-absent-delay-ms", &absent_ms);
-	desc->delay.hpd_absent = absent_ms;
-
+	desc->delay.hpd_absent = 200;
+	dev_err(dev,"edptx %s %d\n", __func__, __LINE__);
 	/* Power the panel on so we can read the EDID */
 	ret = pm_runtime_get_sync(dev);
 	if (ret < 0) {
@@ -814,6 +814,7 @@ static int generic_edp_panel_probe(struct device *dev, struct panel_edp *panel)
 		panel_edp_set_conservative_timings(panel, desc);
 		goto exit;
 	}
+	dev_err(dev,"edptx %s %d\n", __func__, __LINE__);
 
 	base_block = drm_edid_read_base_block(panel->ddc);
 	if (base_block) {
@@ -824,6 +825,7 @@ static int generic_edp_panel_probe(struct device *dev, struct panel_edp *panel)
 		goto exit;
 	}
 	drm_edid_decode_panel_id(panel_id, vend, &product_id);
+	dev_err(dev,"edptx %s %d\n", __func__, __LINE__);
 
 	panel->detected_panel = find_edp_panel(panel_id, base_block);
 

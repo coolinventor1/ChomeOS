@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e069c70_644ea1a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-05-28T20:50:26Z",
+      "side": 1,
+      "message": "Overall, this looks good to me. I have a few nit-picks about error logs and a question about the security of the power status setter.",
+      "revId": "7d22069e1a7aea9d2bd9cd0e0c581904da52275e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929f0d19_deb34570",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-05-28T20:50:26Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err(ctx-\u003edev, \"%s invoke err: %x\\n\",\n\t\t\t(cmd \u003d\u003d TA_CMD_I2C_READ) ?\n\t\t\t\t\"TA_CMD_I2C_READ\" : \"TA_CMD_I2C_WRITE\",\n\t\t\ttee_arg.ret);\n```",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 16
+      },
+      "revId": "7d22069e1a7aea9d2bd9cd0e0c581904da52275e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0413489a_a70e5402",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-05-28T20:50:26Z",
+      "side": 1,
+      "message": "I have been thinking about how to avoid having the power status TA get abused by a compromised REE. My concern is an abuse where the REE powers off the device to make the cdm-oemcrypto call to get the current HDCP status probe think that the device is not connected, and power it back on to keep normal display operations working. Doing that could make the HDCP level be over-advertised.\n\nI thought of two approaches:\n1. Add code to the `TA_CMD_POWER_STATUS` TA function to make changes on the I2C that powers on/off the display.\n2. Add a timeout to `TA_CMD_POWER_STATUS` using the secure clock where the power status cannot be set more than, say, twice per second. This keep the REE from changing the power status per-frame for 24+ FPS video. If the power status is set at a higher rate, the TA would return `TEE_ERROR_BUSY`.\n\nI think 1. is safer. What do you think?\n\nIf we add the rate limit in option 2. we may need to retry depending on the error status in a follow-on CL (I\u0027m not asking you to implement it now).",
+      "revId": "7d22069e1a7aea9d2bd9cd0e0c581904da52275e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f14770_32373259",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-05-28T20:50:26Z",
+      "side": 1,
+      "message": "Nit: `TA_CMD_POWER_STATUS`",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "7d22069e1a7aea9d2bd9cd0e0c581904da52275e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

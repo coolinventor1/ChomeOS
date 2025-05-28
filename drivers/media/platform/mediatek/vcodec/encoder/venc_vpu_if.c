@@ -26,7 +26,7 @@ static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
 			(pa_start & IPI_VSI_OFFSET_MASK));
 		vpu->vsi = mtk_vcodec_vcp_get_vsi(fw, 0) + vsi_offset;
 	} else {
-		vpu->vsi = mtk_vcodec_fw_map_dm_addr(fw, vpu->inst_addr);
+		vpu->vsi = mtk_vcodec_fw_map_dm_addr(fw, msg->vpu_vsi_addr);
 	}
 
 	/* Firmware version field value is unspecified on MT8173. */
@@ -168,8 +168,9 @@ int vpu_enc_init(struct venc_vpu_inst *vpu)
 	out.base.venc_inst = (unsigned long)vpu;
 	if (MTK_ENC_DRV_IS_COMM(vpu->ctx)) {
 		out.codec_type = vpu->ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
-		out.shared_iova =
-			mtk_vcodec_vcp_get_vsi_iova(vpu->ctx->dev->fw_handler);
+		if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VCP)
+			out.shared_iova =
+				mtk_vcodec_vcp_get_vsi_iova(vpu->ctx->dev->fw_handler);
 		msg_size = sizeof(struct venc_ap_ipi_msg_init_comm);
 	} else {
 		msg_size = sizeof(struct venc_ap_ipi_msg_init);

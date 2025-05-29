@@ -793,7 +793,7 @@
 			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
 		};
 		pins-insert {
-			pinmux = <PINMUX_GPIO02__FUNC_GPIO02>;
+			pinmux = <PINMUX_GPIO136__FUNC_GPIO136>;
 			bias-pull-up;
 		};
 	};

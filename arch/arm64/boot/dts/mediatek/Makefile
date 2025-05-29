@@ -97,6 +97,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-anakin-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku2.dtb

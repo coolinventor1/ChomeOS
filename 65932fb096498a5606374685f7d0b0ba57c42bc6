@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c2dd7ea_19740ad7",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1570567
+      },
+      "writtenOn": "2025-05-29T08:05:17Z",
+      "side": 1,
+      "message": "Check volt[0] here, avoid wrong configuration in dts/avs setting",
+      "parentUuid": "5bf05092_8bea1797",
+      "revId": "65932fb096498a5606374685f7d0b0ba57c42bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b28e9420_ba4cf265",
         "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8189_mali_kbase_runtime_pm.c",
         "patchSetId": 3

@@ -50,6 +50,23 @@
       "message": "+Ives for vis as well.",
       "revId": "3af9e9e72420639ffe97b4c387ead390b5c9bec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e525fad_e149f23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-05-29T04:02:27Z",
+      "side": 1,
+      "message": "@ives.chenjh@mediatek.corp-partner.google.com This change will be only merged on M138.",
+      "revId": "3af9e9e72420639ffe97b4c387ead390b5c9bec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

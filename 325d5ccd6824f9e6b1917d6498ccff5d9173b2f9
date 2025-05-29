@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bda2b1f_6e46f0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-05-29T17:11:05Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8713534119438115121) is being automatically retried for the following reasons:\n- Some tests are now retryable:brya-cq.hw.cq-minimal, nissa-cq.hw.bvt-tast-cq, nissa-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "325d5ccd6824f9e6b1917d6498ccff5d9173b2f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

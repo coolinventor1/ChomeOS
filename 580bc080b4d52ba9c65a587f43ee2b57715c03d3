@@ -16,6 +16,23 @@
       "message": "We are waiting for merge approval for M137 branch.",
       "revId": "580bc080b4d52ba9c65a587f43ee2b57715c03d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff42c9d9_ac1bab42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546109
+      },
+      "writtenOn": "2025-05-31T01:01:43Z",
+      "side": 1,
+      "message": "merge approved for M137 b/411317352#comment41",
+      "revId": "580bc080b4d52ba9c65a587f43ee2b57715c03d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

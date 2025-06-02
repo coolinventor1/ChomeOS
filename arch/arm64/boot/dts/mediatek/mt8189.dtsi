@@ -21,8 +21,8 @@
 	#size-cells = <2>;
 
 	aliases {
-		disp-dvo0 = &disp_dvo0;
-		dp-intf0 = &dp_intf0;
+		dvo0 = &disp_dvo0;
+		dvo1 = &disp_dvo1;
 		dsc0 = &disp_dsc_wrap0;
 		gce0 = &gce;
 		gce1 = &gce_m;
@@ -2727,8 +2727,8 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0x5000 0x1000>;
 		};
 
-		dp_intf0: disp-dp-intf@14018000 {
-			compatible = "mediatek,mt8189-dp-intf";
+		disp_dvo1: disp-dvo1@14018000 {
+			compatible = "mediatek,mt8189-dp-dvo";
 			reg = <0 0x14018000 0 0x1000>;
 			interrupts = <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&dispsys_config_clk CLK_MM_DP_INTF>,

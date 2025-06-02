@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fde240d_c1e7cfd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2025-06-02T08:13:57Z",
+      "side": 1,
+      "message": "Hi Terry, could you help review the backport series patches?",
+      "revId": "5d17baf0de54505e71a2ca44d9765da930e2554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

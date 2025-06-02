@@ -352,6 +352,17 @@
 		status = "disabled";
 	};
 
+	mipi_tx_config0: mipi-tx-config@11b40000 {
+		compatible = "mediatek,mt8189-mipi-tx";
+		reg = <0 0x11b40000 0 0x1000>;
+		clocks = <&clk26m>;
+		#clock-cells = <0>;
+		#phy-cells = <0>;
+		clock-output-names = "mipi_tx0_pll";
+		dispsys-sel-offset = <0x170 0x174>;
+		status = "disabled";
+	};
+
 	memory: memory@40000000 {
 		device_type = "memory";
 		/* This memory size is filled in by the bootloader */

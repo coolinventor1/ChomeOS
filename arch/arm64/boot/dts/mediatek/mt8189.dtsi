@@ -388,6 +388,34 @@
 		};
 	};
 
+	mipi_tx_config0: mipi-tx-config@11b40000 {
+		compatible = "mediatek,mt8189-mipi-tx";
+		reg = <0 0x11b40000 0 0x1000>;
+		clocks = <&clk26m>;
+		#clock-cells = <0>;
+		#phy-cells = <0>;
+		clock-output-names = "mipi_tx0_pll";
+		dispsys-sel-offset = <0x170 0x174>;
+		status = "disabled";
+	};
+
+	nor_flash: spi@11018000 {
+		compatible = "mediatek,mt8186-nor","mediatek,mt8189-nor";
+		reg = <0 0x11018000 0 0x1000>;
+		clocks = <&topckgen_clk CLK_TOP_SFLASH_SEL>,
+			 <&pericfg_ao_clk CLK_PERAO_SFLASH>,
+			 <&pericfg_ao_clk CLK_PERAO_SFLASH_F>,
+			 /*<&pericfg_ao_clk CLK_PERAO_SFLASH_H>*/
+			 <&pericfg_ao_clk CLK_PERAO_SFLASH_P>;
+		clock-names = "spi", "sf", "axi", "axi_s";
+		assigned-clocks = <&topckgen_clk CLK_TOP_SFLASH_SEL>;
+		assigned-clock-parents = <&topckgen_clk CLK_TOP_UNIVPLL_D6_D8>;
+		interrupts = <GIC_SPI 390 IRQ_TYPE_LEVEL_HIGH 0>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+	};
+
 	memory: memory@40000000 {
 		device_type = "memory";
 		reg = <0 0x40000000 0 0xC0000000>;
@@ -968,6 +996,24 @@
 			reg = <0 0x14000000 0 0x1000>;
 			#clock-cells = <1>;
 		};
+
+		dsi0: dsi@14016000 {
+			compatible = "mediatek,mt8189-dsi";
+			reg = <0 0x14016000 0 0x1000>;
+			interrupts = <GIC_SPI 326 IRQ_TYPE_LEVEL_HIGH 0>;
+			phys = <&mipi_tx_config0>;
+			phy-names = "dphy";
+			clocks = <&dispsys_config_clk CLK_MMSYS_0_DISP_DSI0>,
+				 <&dispsys_config_clk CLK_MMSYS_1_DISP_DSI0>,
+				 <&mipi_tx_config0>;
+			clock-names = "engine", "digital", "hs";
+			status = "disabled";
+
+			port {
+				dsi_out: endpoint { };
+			};
+		};
+
 		disp_dvo0: disp-dvo0@14017000 {
 			compatible = "mediatek,mt8189-edp-dvo";
 			reg = <0 0x14017000 0 0x1000>;

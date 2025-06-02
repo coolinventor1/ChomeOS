@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b8aa237_d2219160",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-06-02T08:17:42Z",
+      "side": 1,
+      "message": "yes， you are right, the next patch has already deleted the extra strings and is currently under review.\nPls view this cl: \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6395657",
+      "parentUuid": "dfb1e39a_9fad8b33",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 35
+      },
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d4ccfe5_bb41761b",

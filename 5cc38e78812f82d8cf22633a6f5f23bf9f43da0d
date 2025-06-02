@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a37ff0_f86542b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 52
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-06-02T08:17:42Z",
+      "side": 1,
+      "message": "yes,already done at the following cl:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6395657",
+      "parentUuid": "eeeb87c9_68345fd9",
+      "range": {
+        "startLine": 549,
+        "startChar": 3,
+        "endLine": 550,
+        "endChar": 68
+      },
+      "revId": "5cc38e78812f82d8cf22633a6f5f23bf9f43da0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5691bd6c_bad9158f",

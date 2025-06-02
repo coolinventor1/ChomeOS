@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f149ce1d_ce006b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-02T06:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64186b83_afe496db",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de772866_cef235e8",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-14T07:28:19Z",
       "side": 1,
       "message": "Pinmux node should have name matching pattern `*-pins`. `default` is redundant since you only provide one set.\n\n```suggestion\n\tspi0_pins: spi0-pins {\n```",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b4a310_32544de2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-02T06:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de772866_cef235e8",
       "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e131e154_c10cd94c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-02T06:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e421c6fb_3358eabb",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70dc85d7_45bae253",
@@ -65,6 +119,30 @@
       "writtenOn": "2025-01-14T07:28:19Z",
       "side": 1,
       "message": "Align beginning of first item on folded lines with first item on first line.\n\n\n```suggestion\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO69__FUNC_SPIM0_CSB\u003e,\n\t\t\t\t \u003cPINMUX_GPIO70__FUNC_SPIM0_CLK\u003e,\n\t\t\t\t \u003cPINMUX_GPIO71__FUNC_SPIM0_MO\u003e,\n\t\t\t\t \u003cPINMUX_GPIO72__FUNC_SPIM0_MI\u003e;\n```",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 35
+      },
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2a1511_eac28252",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-02T06:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70dc85d7_45bae253",
       "range": {
         "startLine": 271,
         "startChar": 0,

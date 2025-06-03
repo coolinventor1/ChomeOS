@@ -16,6 +16,24 @@
       "message": "I think that this could be moved to the board dts or common design dtsi file. While the ChromeOS project would want to disable it, other projects (assuming there are any based on this chip) could want to directly trigger external reset.",
       "revId": "8fe33c7344da14e347b84a3ed99c4dc89b4121e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfaa0125_e17ee6ad",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 46
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 3487454
+      },
+      "writtenOn": "2025-06-03T09:33:01Z",
+      "side": 1,
+      "message": "Hi Chen-Yu, as you requested, I moved the disable-extrst configuration of the watchdog node in the platform dtsi to the project dtsi: mt8189-skywalker.dtsi",
+      "parentUuid": "d095b71d_d63fcfb4",
+      "revId": "8fe33c7344da14e347b84a3ed99c4dc89b4121e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

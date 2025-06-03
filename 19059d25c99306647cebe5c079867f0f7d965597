@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55abb8d_e01ec309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-03T01:17:57Z",
+      "side": 1,
+      "message": "Can you add an UPSTREAM-TASK tag? I am guessing that b/353768019 works.\n\nI.e.\n\n```\nUPSTREAM-TASK\u003db:353768019\n```",
+      "revId": "19059d25c99306647cebe5c079867f0f7d965597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

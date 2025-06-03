@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db74e2d1_67a456b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-03T06:22:46Z",
+      "side": 1,
+      "message": "Copy the comments from CL:6512057",
+      "revId": "11c5c18293fbcf0765be903aa1f4c801d56f0d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b200db9b_51affe60",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-03T06:22:46Z",
+      "side": 1,
+      "message": "Don\u0027t create 2 callbacks and select it during runtime.\nJust create a single member callback, set the callback to either `smpu_check_vio_reg` or `smpu_check_vio_kp_reg` in `smpu_driver_data` / `smpu_driver_kp_data` driver data, and you can simply call `mpu-\u003esome_callback(dev_id)` here.",
+      "revId": "11c5c18293fbcf0765be903aa1f4c801d56f0d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11fe2c1c_197bd4d7",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-03T06:22:46Z",
+      "side": 1,
+      "message": "You should never use the irq number to determine path. Instead, you can separate the compatible of each of them, and set the `vio_type` in platform data.\nFor example something like:\n\n```\nenum vio_type {\n  VIO_TYPE_NSMPU,\n  VIO_TYPE_SSMPU,\n  VIO_TYPE_NKP,\n  VIO_TYPE_SKP,\n};\n\nstruct smpu_platform_data {\n  struct smpu_driver_reg_info_t *reg_info;\n  struct ... *ops; // put callbacks\n  enum vio_type vio_type; // or else, depending on what you need\n};\n\nstatic const struct smpu_driver_reg_info_t nsmpu_platform_data \u003d {\n  .vio_type \u003d VIO_TYPE_NSMPU,\n  .reg_info \u003d \u0026smpu_driver_data, // rename the object name though\n  .ops \u003d \u0026smpu_ops,\n};\n\nstatic const struct of_device_id smpu_of_ids[] \u003d {\n  {\n    .compatible \u003d \"mediatek,nsmpu\",\n    .data \u003d \u0026nsmpu_platform_data,\n  },\n  ...\n};\n```",
+      "revId": "11c5c18293fbcf0765be903aa1f4c801d56f0d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f773aa38_27b673f8",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-03T06:22:46Z",
+      "side": 1,
+      "message": "Register a callback for this different behavior (and simply set it to NULL for KP).",
+      "revId": "11c5c18293fbcf0765be903aa1f4c801d56f0d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487f42a2_37cdd59c",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-03T06:22:46Z",
+      "side": 1,
+      "message": "Perhaps also register a callback `clear_violation` to avoid runtime branching according to the device type",
+      "revId": "11c5c18293fbcf0765be903aa1f4c801d56f0d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

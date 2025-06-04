@@ -236,9 +236,14 @@ struct uvc_entity {
 			u8  *bmControls;
 			struct gpio_desc *gpio_privacy;
 			int irq;
+<<<<<<< HEAD   (fb0f2d CHROMIUM: fanotify: don't leak group ref-count on error)
 			struct mutex event_mutex;
 			int last_event_val;
 			bool is_gpio_ready;
+||||||| BASE
+=======
+			bool initialized;
+>>>>>>> BRANCH (535ec2 Linux 6.1.135)
 		} gpio;
 	};
 

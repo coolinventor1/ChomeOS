@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b121094f_9f876ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-04T19:55:30Z",
+      "side": 1,
+      "message": "Fritz, can you take a look at this patch series? This series improves the vtag setting for Intel SVP and may help with b/409473278. Thanks!",
+      "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

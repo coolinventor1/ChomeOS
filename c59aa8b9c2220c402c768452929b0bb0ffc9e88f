@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280b0994_dd7aec2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-06-04T04:38:50Z",
+      "side": 1,
+      "message": "@suleiman@google.com Looks like the CQ is failing with a function pointer signature mismatch...\n\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8713023219097377809/+/u/install_packages/sys-kernel_chromeos-kernel-5_4_log\n\n```\n/mnt/host/source/src/third_party/kernel/v5.4/drivers/usb/host/mausb/hcd.c:287:22: error: \n      incompatible function pointer types initializing \u0027int (*)(struct usb_hcd\n      *, struct usb_device *, unsigned int)\u0027 with an expression of type \u0027int\n      (struct usb_hcd *, struct usb_device *)\u0027\n      [-Wincompatible-function-pointer-types]\n  287 |         .address_device   \u003d mausb_address_device,\n      |                             ^~~~~~~~~~~~~~~~~~~~\n1 error generated.\n  CC [M]  drivers/video/fbdev/core/syscopyarea.o\nmake[4]: *** [/mnt/host/source/src/third_party/kernel/v5.4/scripts/Makefile.build:261: drivers/usb/host/mausb/hcd.o] Error 1\n```",
+      "revId": "c59aa8b9c2220c402c768452929b0bb0ffc9e88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

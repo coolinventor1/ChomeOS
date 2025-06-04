@@ -16,6 +16,24 @@
       "message": "@ribalda@chromium.org Could you check if the conflict resolution looks okay? Thanks!",
       "revId": "beee2909ee4ec6f858d83037a564259ce2c5af93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a477ea5_7056c1a0",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-06-04T12:57:34Z",
+      "side": 0,
+      "message": "LGTM, thanks!",
+      "parentUuid": "8b78587e_d4411ba7",
+      "revId": "beee2909ee4ec6f858d83037a564259ce2c5af93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

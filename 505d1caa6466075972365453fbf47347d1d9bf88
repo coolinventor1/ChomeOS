@@ -16,6 +16,23 @@
       "message": "Fritz, can you take a look at this patch series? This series improves the vtag setting for Intel SVP and may help with b/409473278. Thanks!",
       "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2fc740_70f8387d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3163966
+      },
+      "writtenOn": "2025-06-04T22:28:27Z",
+      "side": 1,
+      "message": "Excuse the unsolicited comment, i think this series is missing supporting patches from upstream (these SHAs are all from :\n\nfb99e79ee62a 2023-10-18 | mei: update mei-pxp\u0027s component interface with timeouts  [Alan Previn]\ndab79a2235e5 2023-10-18 | mei: pxp: re-enable client on errors  [Alexander Usyskin]\nee5cb39348e6 2023-10-18 | mei: pxp: recover from recv fail under memory pressure  [Alexander Usyskin]\ncf439721f667 2023-10-18 | mei: bus: add send and recv api with timeout  [Alexander Usyskin]\n\n(last one above is this patch being reviewed, without the other 3 patches, the i915 is not using the timeout and the mei isnt reacting to a timeout).",
+      "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

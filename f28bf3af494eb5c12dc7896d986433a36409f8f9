@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fec792_fd8aaf4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-06-04T23:09:23Z",
+      "side": 1,
+      "message": "The conflict resolution lgtm. I found one wrong-looking indentation (see inline comments), but that\u0027s all. I gave CQ+1, with the expectation that the indentation gets fixed before CQ submission.",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c97049_93589ed9",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-06-04T23:09:23Z",
+      "side": 1,
+      "message": "The indentation here looks wrong.",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

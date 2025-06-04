@@ -1154,7 +1154,7 @@ static int vdec_hevc_slice_single_decode(void *h_vdec, struct mtk_vcodec_mem *bs
 	inst->vsi->bs.size = bs->size;
 	inst->vsi->fb.y.dma_addr = y_fb_dma;
 	inst->vsi->fb.c.dma_addr = c_fb_dma;
-	inst->vsi->dec.vdec_fb_va = (u64)(uintptr_t)fb;
+	inst->vsi->dec.vdec_fb_va = (u64)fb;
 
 	v4l2_m2m_buf_copy_metadata(&src_buf_info->m2m_buf.vb,
 				   &dst_buf_info->m2m_buf.vb, true);

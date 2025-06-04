@@ -1371,6 +1371,7 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	struct drm_connector *connector;
 	struct drm_bridge *bridge;
 	struct mtk_dp *mtk_dp;
+	unsigned long timeout;
 	int con_id;
 	int ret;
 	u8 i;
@@ -1399,7 +1400,18 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	mtk_con->port = port;
 	drm_dp_mst_get_port_malloc(port);
 
-	mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
+	timeout = jiffies + msecs_to_jiffies(1000);
+	while (time_before(jiffies, timeout)) {
+		mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
+		if (mtk_con->dsc_aux)
+			break;
+
+		msleep(100);
+	}
+
+	if (!mtk_con->dsc_aux)
+		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] can't get the DSC AUX\n");
+
 	mtk_dp_mst_drv_read_port_dsc_caps(mtk_dp, mtk_con);
 	mtk_con->dsc_hblank_expansion_quirk =
 		mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(mtk_con);

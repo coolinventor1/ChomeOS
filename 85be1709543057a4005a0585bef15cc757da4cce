@@ -33,6 +33,24 @@
       "message": "That\u0027s not really a proper solution. It only works because we have a special config for MT8196, and that is only because of the Mali driver situation.\n\nPlease consider making it a platform quirk tied to the compatible string.",
       "revId": "85be1709543057a4005a0585bef15cc757da4cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd8c2b1_fb6ef6ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-04T08:37:02Z",
+      "side": 1,
+      "message": "vcodec dvfs driver depends on mmdvfs driver to work, whether it\u0027s necessary to add one data to separate different platform?",
+      "parentUuid": "7465b852_0c2efc49",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

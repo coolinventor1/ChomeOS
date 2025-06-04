@@ -16,6 +16,23 @@
       "message": "mt8189 and mt8196 use the same kernel v6.6, but mt8189 not support mmdvfs. need to use config to separate.",
       "revId": "85be1709543057a4005a0585bef15cc757da4cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7465b852_0c2efc49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-04T08:29:43Z",
+      "side": 1,
+      "message": "That\u0027s not really a proper solution. It only works because we have a special config for MT8196, and that is only because of the Mali driver situation.\n\nPlease consider making it a platform quirk tied to the compatible string.",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

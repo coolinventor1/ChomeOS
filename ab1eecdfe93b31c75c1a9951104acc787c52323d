@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373048f0_4c0b855f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2025-06-04T07:01:13Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:6591137",
+      "revId": "ab1eecdfe93b31c75c1a9951104acc787c52323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

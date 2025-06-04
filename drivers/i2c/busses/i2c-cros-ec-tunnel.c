@@ -64,6 +64,8 @@ static int ec_i2c_forward_msg(struct ec_i2c_device *bus, int cmd,
 	ret = cros_ec_cmd_xfer_status(bus->ec, msg);
 	if (ret >= 0 && inmsg)
 		memcpy(inmsg->buf, msg->data, inmsg->len);
+
+	kfree(msg);
 	return ret;
 }
 

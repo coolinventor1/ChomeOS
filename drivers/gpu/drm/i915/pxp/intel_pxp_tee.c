@@ -344,6 +344,7 @@ int intel_pxp_tee_cmd_create_arb_session(struct intel_pxp *pxp,
 	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
 	struct pxp42_create_arb_in msg_in = {0};
 	struct pxp42_create_arb_out msg_out = {0};
+	u8 *vtag_hack_ptrcast = (u8 *)&msg_out;
 	int ret;
 
 	msg_in.header.api_version = PXP_APIVER(4, 2);
@@ -351,6 +352,7 @@ int intel_pxp_tee_cmd_create_arb_session(struct intel_pxp *pxp,
 	msg_in.header.buffer_len = sizeof(msg_in) - sizeof(msg_in.header);
 	msg_in.protection_mode = PXP42_ARB_SESSION_MODE_HEAVY;
 	msg_in.session_id = arb_session_id;
+	*vtag_hack_ptrcast = 1;
 
 	ret = intel_pxp_tee_io_message(pxp,
 				       &msg_in, sizeof(msg_in),
@@ -382,6 +384,7 @@ static void intel_pxp_tee_end_one_fw_session(struct intel_pxp *pxp, u32 session_
 	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
 	struct pxp42_inv_stream_key_in msg_in = {0};
 	struct pxp42_inv_stream_key_out msg_out = {0};
+	u8 *vtag_hack_ptrcast = (u8 *)&msg_out;
 	int ret, trials = 0;
 
 try_again:
@@ -394,6 +397,7 @@ try_again:
 	msg_in.header.stream_id = FIELD_PREP(PXP_CMDHDR_EXTDATA_SESSION_VALID, 1);
 	msg_in.header.stream_id |= FIELD_PREP(PXP_CMDHDR_EXTDATA_APP_TYPE, 0);
 	msg_in.header.stream_id |= FIELD_PREP(PXP_CMDHDR_EXTDATA_SESSION_ID, session_id);
+	*vtag_hack_ptrcast = 1;
 
 	ret = intel_pxp_tee_io_message(pxp,
 				       &msg_in, sizeof(msg_in),

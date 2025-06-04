@@ -614,6 +614,13 @@ intel_pxp_ioctl_io_message(struct intel_pxp *pxp, struct drm_file *drmfile,
 		goto end;
 	}
 
+	/* THIS IS A TEMP HACK - vtag is stored in the first byte of the output buffer*/
+	if (copy_from_user(msg_out, u64_to_user_ptr(params->msg_out), params->msg_out_buf_size)) {
+		drm_warn(&i915->drm, "Failed to copy outbuf-vtag hack for TEE message\n");
+		ret = -EFAULT;
+		goto end;
+	}
+
 	if (HAS_ENGINE(pxp->ctrl_gt, GSC0))
 		ret = intel_pxp_gsccs_client_io_msg(pxp, drmfile,
 						    msg_in, params->msg_in_size,

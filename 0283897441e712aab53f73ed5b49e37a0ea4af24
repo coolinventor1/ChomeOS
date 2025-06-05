@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c539dce6_b2842786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2025-06-05T10:49:46Z",
+      "side": 1,
+      "message": "I would like to inform that the public disclosure date for this fix is 11th Jul 2025",
+      "revId": "0283897441e712aab53f73ed5b49e37a0ea4af24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

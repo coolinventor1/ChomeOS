@@ -46,6 +46,30 @@
       },
       "revId": "d2c9cea3393b76e275f9c14739c74e74b4504c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a22e2f_0f680099",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T07:03:24Z",
+      "side": 1,
+      "message": "Hmm, which pinctrl will be pulled low?",
+      "parentUuid": "a6d0cf5b_7ea4f9b1",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 0
+      },
+      "revId": "d2c9cea3393b76e275f9c14739c74e74b4504c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

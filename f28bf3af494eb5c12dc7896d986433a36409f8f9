@@ -87,6 +87,24 @@
       "parentUuid": "072ee0c5_05a02646",
       "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27396d77_8b8f2414",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-06-05T23:00:13Z",
+      "side": 1,
+      "message": "I\u0027m still learning the review norms among ChromeOS kernel devs. I\u0027ll remember your preference next time. (In my old project, reviewers did ask for fixes for inconsistent formatting).\n\nThe function was formatted differently from all the other functions in the file, that\u0027s why I said it looked wrong.",
+      "parentUuid": "b84727b0_5c3b9d74",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

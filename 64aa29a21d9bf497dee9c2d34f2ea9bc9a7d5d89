@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921146b9_154c442d",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:38:27Z",
+      "side": 1,
+      "message": "Sort the entries by their IDs. This should be after `0xd497` of the AUO block.",
+      "range": {
+        "startLine": 2037,
+        "startChar": 32,
+        "endLine": 2037,
+        "endChar": 38
+      },
+      "revId": "64aa29a21d9bf497dee9c2d34f2ea9bc9a7d5d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192f7953_53048318",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:38:27Z",
+      "side": 1,
+      "message": "Add a blank line between different vendors.",
+      "revId": "64aa29a21d9bf497dee9c2d34f2ea9bc9a7d5d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

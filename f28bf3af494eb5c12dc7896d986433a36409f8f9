@@ -69,6 +69,24 @@
       "parentUuid": "b28cf4dc_581fa20d",
       "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84727b0_5c3b9d74",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-05T10:10:29Z",
+      "side": 1,
+      "message": "I disagree that it\u0027s wrong, but I\u0027ve changed it. I would really prefer not to receive comments about indentation unless it\u0027s significant.",
+      "parentUuid": "072ee0c5_05a02646",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

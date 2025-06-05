@@ -16,6 +16,24 @@
       "message": "Cq-Depend: chromium:6591137",
       "revId": "ab1eecdfe93b31c75c1a9951104acc787c52323d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90bca30_dbc07c69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2025-06-05T04:55:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "373048f0_4c0b855f",
+      "revId": "ab1eecdfe93b31c75c1a9951104acc787c52323d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

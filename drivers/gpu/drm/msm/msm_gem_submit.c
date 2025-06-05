@@ -885,8 +885,15 @@ int msm_ioctl_gem_submit(struct drm_device *dev, void *data,
 			goto out;
 
 		if (!submit->cmd[i].size ||
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 			((submit->cmd[i].size + submit->cmd[i].offset) >
 				obj->size / 4)) {
+||||||| BASE
+			((submit->cmd[i].size + submit->cmd[i].offset) >
+				obj->size / 4)) {
+=======
+		    (size_add(submit->cmd[i].size, submit->cmd[i].offset) > obj->size / 4)) {
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 			SUBMIT_ERROR(submit, "invalid cmdstream size: %u\n", submit->cmd[i].size * 4);
 			ret = -EINVAL;
 			goto out;

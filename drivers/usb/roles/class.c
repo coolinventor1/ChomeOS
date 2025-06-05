@@ -382,12 +382,16 @@ usb_role_switch_register(struct device *parent,
 	dev_set_name(&sw->dev, "%s-role-switch",
 		     desc->name ? desc->name : dev_name(parent));
 
+	sw->registered = true;
+
 	ret = device_register(&sw->dev);
 	if (ret) {
+		sw->registered = false;
 		put_device(&sw->dev);
 		return ERR_PTR(ret);
 	}
 
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 	if (dev_fwnode(&sw->dev)) {
 		ret = component_add(&sw->dev, &connector_ops);
 		if (ret)
@@ -396,6 +400,11 @@ usb_role_switch_register(struct device *parent,
 
 	sw->registered = true;
 
+||||||| BASE
+	sw->registered = true;
+
+=======
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 	/* TODO: Symlinks for the host port and the device controller. */
 
 	return sw;

@@ -2259,12 +2259,24 @@ static bool it6505_hdcp_part2_ksvlist_check(struct it6505 *it6505)
 			continue;
 		}
 
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 		for (i = 0; i < 5; i++) {
 			if (bv[i][3] != av[i][0] || bv[i][2] != av[i][1] ||
 			    av[i][1] != av[i][2] || bv[i][0] != av[i][3])
 				break;
 
 			DRM_DEV_DEBUG_DRIVER(dev, "V' all match!! %d, %d", retry, i);
+||||||| BASE
+	if (err < 0) {
+=======
+		for (i = 0; i < 5; i++)
+			if (bv[i][3] != av[i][0] || bv[i][2] != av[i][1] ||
+			    bv[i][1] != av[i][2] || bv[i][0] != av[i][3])
+				break;
+
+		if (i == 5) {
+			DRM_DEV_DEBUG_DRIVER(dev, "V' all match!! %d", retry);
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 			return true;
 		}
 	}

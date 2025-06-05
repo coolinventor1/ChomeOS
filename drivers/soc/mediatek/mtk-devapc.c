@@ -358,9 +358,12 @@ static int mtk_devapc_probe(struct platform_device *pdev)
 			return -EINVAL;
 
 	devapc_irq = irq_of_parse_and_map(node, 0);
-	if (!devapc_irq)
-		return -EINVAL;
+	if (!devapc_irq) {
+		ret = -EINVAL;
+		goto err;
+	}
 
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 	/*
 	 * The new design of DAPC clock is controlled by HW power domains,
 	 * making it unnecessary to provide the clock control driver.
@@ -371,38 +374,68 @@ static int mtk_devapc_probe(struct platform_device *pdev)
 			return -EINVAL;
 	} else {
 		dev_dbg(ctx->dev, "Cannot get devapc clock from CCF\n");
+||||||| BASE
+	ctx->infra_clk = devm_clk_get_enabled(&pdev->dev, "devapc-infra-clock");
+	if (IS_ERR(ctx->infra_clk))
+=======
+	ctx->infra_clk = devm_clk_get_enabled(&pdev->dev, "devapc-infra-clock");
+	if (IS_ERR(ctx->infra_clk)) {
+		ret = -EINVAL;
+		goto err;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 	}
 
 	ret = devm_request_irq(&pdev->dev, devapc_irq, devapc_violation_irq,
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 			       IRQF_TRIGGER_NONE | IRQF_SHARED, "devapc", ctx);
 	if (ret) {
 		if (!ctx->infra_clk)
 			clk_disable_unprepare(ctx->infra_clk);
 		return ret;
 	}
+||||||| BASE
+			       IRQF_TRIGGER_NONE, "devapc", ctx);
+	if (ret)
+		return ret;
+=======
+			       IRQF_TRIGGER_NONE, "devapc", ctx);
+	if (ret)
+		goto err;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 
 	platform_set_drvdata(pdev, ctx);
 
 	start_devapc(ctx);
 
 	return 0;
+
+err:
+	iounmap(ctx->infra_base);
+	return ret;
 }
 
-static int mtk_devapc_remove(struct platform_device *pdev)
+static void mtk_devapc_remove(struct platform_device *pdev)
 {
 	struct mtk_devapc_context *ctx = platform_get_drvdata(pdev);
 
 	stop_devapc(ctx);
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 
 	if (!ctx->infra_clk)
 		clk_disable_unprepare(ctx->infra_clk);
 
 	return 0;
+||||||| BASE
+
+	return 0;
+=======
+	iounmap(ctx->infra_base);
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 }
 
 static struct platform_driver mtk_devapc_driver = {
 	.probe = mtk_devapc_probe,
-	.remove = mtk_devapc_remove,
+	.remove_new = mtk_devapc_remove,
 	.driver = {
 		.name = "mtk-devapc",
 		.of_match_table = mtk_devapc_dt_match,

@@ -77,6 +77,7 @@
 #define UVC_QUIRK_DISABLE_AUTOSUSPEND	0x00008000
 #define UVC_QUIRK_PRIVACY_DURING_STREAM	0x80000000
 #define UVC_QUIRK_INVALID_DEVICE_SOF	0x00010000
+#define UVC_QUIRK_MJPEG_NO_EOF		0x00020000
 
 /* Format flags */
 #define UVC_FMT_FLAG_COMPRESSED		0x00000001
@@ -247,9 +248,14 @@ struct uvc_entity {
 			u8  *bmControls;
 			struct gpio_desc *gpio_privacy;
 			int irq;
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 			struct mutex event_mutex;
 			int last_event_val;
 			bool is_gpio_ready;
+||||||| BASE
+=======
+			bool initialized;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 		} gpio;
 	};
 

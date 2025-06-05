@@ -1,0 +1,331 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41717e94_e71c6ac5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 68
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"unsued\" is a possible misspelling of \"unused\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"unsued\" is a possible misspelling of \"unused\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f4ba45_e63a8def",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "It looks like this CL includes many debugging codes. Can you split them to another `TEST-ONLY` patch before we continue the review?",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d7f756_b7a045cc",
+        "filename": "drivers/clk/mediatek/Kconfig",
+        "patchSetId": 68
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "Bad indentation",
+      "range": {
+        "startLine": 1110,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 86
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751fffcf_08c4cb16",
+        "filename": "drivers/clk/mediatek/Makefile",
+        "patchSetId": 68
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "You don\u0027t need this blank line, and sort the lines in dictionary order.",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf2c919_44f5f995",
+        "filename": "drivers/clk/mediatek/clk-bringup.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "This file is for debugging only, and will eventually be removed, right?",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91f7b3b_5d57e047",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "I just noticed that `clk-fmeter.c` was added by commit `TEST-ONLY: src: clk: mt8189: add clkdbg`. If this is for debugging only, please move this file to a TEST-ONLY patch.\n\nI stopped the review halfway through. Let me know if the review is needed.",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec7519f_0b2a0104",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "It seems this should have been `bool`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 16,
+        "endLine": 216,
+        "endChar": 19
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2643b9a3_a17949e7",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "Add braces for this `else if`. We need them when the previous `if` has braces.",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3e1936_ff972134",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "redundant check",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "898afb3c_5cc5acd1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 238,
+                "endChar": 0
+              },
+              "replacement": "\t} else if (((clk_readl(base + fclks[i].ofs)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47143d9d_3ef9f827",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "Use lower case.",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 3
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6418ece_2b255d01",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "`dev_dbg`. Same for many other usages.",
+      "range": {
+        "startLine": 506,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 8
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb28b1b5_185c72b6",
+        "filename": "drivers/clk/mediatek/clk-mt8189-bus.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "Use dashes for compatible strings.",
+      "range": {
+        "startLine": 313,
+        "startChar": 33,
+        "endLine": 313,
+        "endChar": 41
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947f2026_0247c968",
+        "filename": "drivers/clk/mediatek/clk-mt8189-vcodec.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "Remove `#if` like this. Same for other files.",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 18
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388fb3c0_807387f0",
+        "filename": "drivers/clk/mediatek/clk-mt8189-vcodec.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "This is just `mtk_clk_simple_probe()` with some debugging message. Use `mtk_clk_simple_probe()` instead. Same for other files.",
+      "range": {
+        "startLine": 144,
+        "startChar": 10,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d23421_55e7edae",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with clk drivers, but I feel like this should split into more driver files (e.g., `clk-mt8189-topckgen.c` and `clk-mt8189-apmixedsys`). Platforms like mt8188 doesn\u0027t even has a `clk-mt8188.c`. So, split this driver and use `mtk_clk_*_probe()` whenever applicable.",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0fb474_326971bf",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:27:00Z",
+      "side": 0,
+      "message": "Why? This looks wrong.",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 20
+      },
+      "revId": "97222ba146ed01a7f159cc283b51d79d69f0fda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

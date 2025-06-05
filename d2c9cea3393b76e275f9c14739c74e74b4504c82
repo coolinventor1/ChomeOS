@@ -70,6 +70,30 @@
       },
       "revId": "d2c9cea3393b76e275f9c14739c74e74b4504c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c3e24a_b6c40de7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-06-05T09:02:47Z",
+      "side": 1,
+      "message": "Pre offline, will fix in next CL, thanks.",
+      "parentUuid": "61a22e2f_0f680099",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 0
+      },
+      "revId": "d2c9cea3393b76e275f9c14739c74e74b4504c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

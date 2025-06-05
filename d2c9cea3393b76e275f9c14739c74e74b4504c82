@@ -94,6 +94,30 @@
       },
       "revId": "d2c9cea3393b76e275f9c14739c74e74b4504c82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18bcec2_3d5d7fc2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-06-05T09:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79c3e24a_b6c40de7",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 403,
+        "endChar": 0
+      },
+      "revId": "d2c9cea3393b76e275f9c14739c74e74b4504c82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -14,7 +14,11 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 		interrupt-parent = <&pio>;
+||||||| BASE
+=======
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
 
 		post-power-on-delay-ms = <70>;

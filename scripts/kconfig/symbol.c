@@ -321,6 +321,11 @@ static void sym_warn_unmet_dep(struct symbol *sym)
 			       "  Selected by [m]:\n");
 
 	fputs(str_get(&gs), stderr);
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
+||||||| BASE
+=======
+	str_free(&gs);
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 	sym_warnings++;
 }
 

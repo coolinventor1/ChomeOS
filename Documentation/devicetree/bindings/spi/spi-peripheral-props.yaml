@@ -83,7 +83,11 @@ properties:
       Delay, in microseconds, after a write transfer.
 
 # The controller specific properties go here.
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 allOf:
   - $ref: cdns,qspi-nor-peripheral-props.yaml#
+||||||| BASE
+=======
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 
 additionalProperties: true

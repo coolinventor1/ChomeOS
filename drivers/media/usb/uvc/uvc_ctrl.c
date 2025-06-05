@@ -1945,13 +1945,13 @@ static void uvc_ctrl_send_events(struct uvc_fh *handle,
 {
 	struct uvc_control_mapping *mapping;
 	struct uvc_control *ctrl;
-	u32 changes = V4L2_EVENT_CTRL_CH_VALUE;
 	unsigned int i;
 	unsigned int j;
 
 	for (i = 0; i < xctrls_count; ++i) {
-		ctrl = uvc_find_control(handle->chain, xctrls[i].id, &mapping);
+		u32 changes = V4L2_EVENT_CTRL_CH_VALUE;
 
+		ctrl = uvc_find_control(handle->chain, xctrls[i].id, &mapping);
 		if (ctrl->info.flags & UVC_CTRL_FLAG_ASYNCHRONOUS)
 			/* Notification will be sent from an Interrupt event. */
 			continue;
@@ -2154,7 +2154,12 @@ static int uvc_ctrl_find_ctrl_idx(struct uvc_entity *entity,
 
 	for (i = 0; i < ctrls->count; i++) {
 		__uvc_find_control(entity, ctrls->controls[i].id, &mapping,
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 				   &ctrl_found, 0, 0);
+||||||| BASE
+=======
+				   &ctrl_found, 0);
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 		if (uvc_control == ctrl_found)
 			return i;
 	}
@@ -2446,6 +2451,7 @@ int uvc_ctrl_set(struct uvc_fh *handle,
 	}
 
 
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 	if (!uvc_ctrl_mapping_is_compound(mapping)) {
 		mapping->set(mapping, value,
 			     uvc_ctrl_data(ctrl, UVC_CTRL_DATA_CURRENT));
@@ -2462,6 +2468,12 @@ int uvc_ctrl_set(struct uvc_fh *handle,
 			return ret;
 	}
 
+||||||| BASE
+	if (ctrl->info.flags & UVC_CTRL_FLAG_ASYNCHRONOUS)
+		ctrl->handle = handle;
+
+=======
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 	ctrl->dirty = 1;
 	ctrl->modified = 1;
 	return 0;
@@ -3275,6 +3287,7 @@ void uvc_ctrl_cleanup_fh(struct uvc_fh *handle)
 {
 	struct uvc_entity *entity;
 
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 
 	mutex_lock(&handle->chain->ctrl_mutex);
 
@@ -3285,6 +3298,19 @@ void uvc_ctrl_cleanup_fh(struct uvc_fh *handle)
 
 	list_for_each_entry(entity, &handle->chain->dev->entities, list) {
 		for (unsigned int i = 0; i < entity->ncontrols; ++i) {
+||||||| BASE
+=======
+	mutex_lock(&handle->chain->ctrl_mutex);
+
+	if (!handle->pending_async_ctrls) {
+		mutex_unlock(&handle->chain->ctrl_mutex);
+		return;
+	}
+
+	list_for_each_entry(entity, &handle->chain->dev->entities, list) {
+		unsigned int i;
+		for (i = 0; i < entity->ncontrols; ++i) {
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 			if (entity->controls[i].handle != handle)
 				continue;
 			uvc_ctrl_set_handle(handle, &entity->controls[i], NULL);

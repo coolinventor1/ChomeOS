@@ -74,6 +74,24 @@
       "message": "I didn\u0027t see this patch mentioned in the tracking issue. Has MTK reviewed this change?",
       "revId": "4e4b6a892153afdac7cd1573dce29b4ba9751041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6406c05d_f73c2d17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-06-05T07:25:16Z",
+      "side": 1,
+      "message": "The clock source for the PCM interface needs to be switched to 26M. It was originally using APLL, and the relevant register settings are missing.\nThanks~",
+      "parentUuid": "bb3adc8b_92f090ec",
+      "revId": "4e4b6a892153afdac7cd1573dce29b4ba9751041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

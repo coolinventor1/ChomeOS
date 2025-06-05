@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc2da8e_01a5351c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:49:35Z",
+      "side": 1,
+      "message": "Add one blank line between the summary and the actual commit message.",
+      "revId": "4e4b6a892153afdac7cd1573dce29b4ba9751041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171b3b44_8afe6d3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:49:35Z",
+      "side": 1,
+      "message": "nit: This can go to `TEST\u003d` field.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "4e4b6a892153afdac7cd1573dce29b4ba9751041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3adc8b_92f090ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:49:35Z",
+      "side": 1,
+      "message": "I didn\u0027t see this patch mentioned in the tracking issue. Has MTK reviewed this change?",
+      "revId": "4e4b6a892153afdac7cd1573dce29b4ba9751041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

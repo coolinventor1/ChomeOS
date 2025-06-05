@@ -51,6 +51,24 @@
       "parentUuid": "7465b852_0c2efc49",
       "revId": "85be1709543057a4005a0585bef15cc757da4cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7f623f_71e09eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-05T04:47:00Z",
+      "side": 1,
+      "message": "Yes, I think we want a platform data to know whether a platform supports mmdvfs.",
+      "parentUuid": "5dd8c2b1_fb6ef6ba",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

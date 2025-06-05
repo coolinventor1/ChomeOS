@@ -33,6 +33,24 @@
       "message": "Excuse the unsolicited comment, i think this series is missing supporting patches from upstream (these SHAs are all from :\n\nfb99e79ee62a 2023-10-18 | mei: update mei-pxp\u0027s component interface with timeouts  [Alan Previn]\ndab79a2235e5 2023-10-18 | mei: pxp: re-enable client on errors  [Alexander Usyskin]\nee5cb39348e6 2023-10-18 | mei: pxp: recover from recv fail under memory pressure  [Alexander Usyskin]\ncf439721f667 2023-10-18 | mei: bus: add send and recv api with timeout  [Alexander Usyskin]\n\n(last one above is this patch being reviewed, without the other 3 patches, the i915 is not using the timeout and the mei isnt reacting to a timeout).",
       "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3af2eca_2eed4cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-05T03:03:59Z",
+      "side": 1,
+      "message": "Thank you for letting me know! I\u0027ll take a look at pulling these in.",
+      "parentUuid": "ea2fc740_70f8387d",
+      "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

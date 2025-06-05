@@ -119,7 +119,7 @@
 		pinctrl-0 = <&trackpad_pins>;
 		wakeup-source;
 		vcc-supply = <&pp3300_s3>;
-		status = "fail-needs-probe";
+		status = "okay";
 	};
 
 	trackpad_goodix: trackpad@2c {
@@ -133,7 +133,7 @@
 		hid-descr-addr = <0x0020>;
 		vdd-supply = <&pp3300_s3>;
 		vddl-supply = <&pp1800_trackpad>;
-		status = "fail-needs-probe";
+		status = "okay";
 	};
 
 	trackpad_focal: trackpad@38 {
@@ -147,6 +147,22 @@
 		hid-descr-addr = <0x0020>;
 		vdd-supply = <&pp3300_s3>;
 		vddl-supply = <&pp1800_trackpad>;
-		status = "fail-needs-probe";
+		status = "okay";
+	};
+};
+
+&ap_i2c_tchscr {
+	/delete-node/ touchscreen@41;
+
+	/* goodix touchscreen */
+	touchscreen@14 {
+		compatible = "goodix,gt7986u", "goodix,gt7375p";
+		reg = <0x14>;
+		interrupts-extended = <&pio 15 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
+		vcc33-supply = <&pp3300_tchscr_x>;
+		status = "okay";
 	};
 };

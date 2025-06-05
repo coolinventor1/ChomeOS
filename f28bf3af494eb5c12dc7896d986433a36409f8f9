@@ -33,6 +33,24 @@
       "message": "The indentation here looks wrong.",
       "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28cf4dc_581fa20d",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-05T00:57:39Z",
+      "side": 1,
+      "message": "What\u0027s wrong about it?",
+      "parentUuid": "00c97049_93589ed9",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,24 @@
       "parentUuid": "00c97049_93589ed9",
       "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072ee0c5_05a02646",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-06-05T09:56:30Z",
+      "side": 1,
+      "message": "Maybe the line 1061 \"unsigned int timeout_ms)\" should start right after the open brace in the previous line (but I haven\u0027t checked if it is enforced by the checkpatch.pl)",
+      "parentUuid": "b28cf4dc_581fa20d",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

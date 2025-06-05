@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "799e90da_ed17e678",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-06-05T06:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921146b9_154c442d",
+      "range": {
+        "startLine": 2037,
+        "startChar": 32,
+        "endLine": 2037,
+        "endChar": 38
+      },
+      "revId": "64aa29a21d9bf497dee9c2d34f2ea9bc9a7d5d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "192f7953_53048318",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-05T04:38:27Z",
       "side": 1,
       "message": "Add a blank line between different vendors.",
+      "revId": "64aa29a21d9bf497dee9c2d34f2ea9bc9a7d5d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b0e7eb_da8e87b2",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2182,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-06-05T06:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192f7953_53048318",
       "revId": "64aa29a21d9bf497dee9c2d34f2ea9bc9a7d5d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

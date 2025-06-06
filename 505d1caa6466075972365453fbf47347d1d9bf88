@@ -51,6 +51,24 @@
       "parentUuid": "ea2fc740_70f8387d",
       "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba384f04_c650fd8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-06T23:01:31Z",
+      "side": 1,
+      "message": "Hi Alan. Looking at the SHA\u0027s that you shared, these are all present in the CL chain.\n\nIf you look at \"Relation chain\", you\u0027ll see the entire patch series. The first patch in the patch is at the bottom. The last is at the top. The three patches that you mention are the next three pathches in the patch series.\n\nThe first patch in the series is wrong. I plan to drop the change and replace it with the proper backport that was discussed in crrev.com/c/6621126.\n\nIf I misunderstood what you meant, or if my explanation was not clear, let me know!",
+      "parentUuid": "d3af2eca_2eed4cf3",
+      "revId": "505d1caa6466075972365453fbf47347d1d9bf88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -105,6 +105,24 @@
       "parentUuid": "b84727b0_5c3b9d74",
       "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068cb6f4_e04fa346",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-06T01:48:14Z",
+      "side": 1,
+      "message": "In patch set 2 it seems like the indentation was 4 spaces. We don\u0027t use spaces for indentation in the kernel (ref: https://www.kernel.org/doc/html/latest/process/coding-style.html#indentation), so at least that was wrong and I believe it was a correct review feedback. Alignment of a broken line is also somewhat specified by the kernel coding style, although much more vaguely, so that is also a correct comment (ref: https://www.kernel.org/doc/html/latest/process/coding-style.html#breaking-long-lines-and-strings)\n\nGenerally we should hold ourselves to our standards regardless of whether it\u0027s just a conflict resolution or not.",
+      "parentUuid": "27396d77_8b8f2414",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

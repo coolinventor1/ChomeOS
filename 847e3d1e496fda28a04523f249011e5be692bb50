@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48347c6_be5e21ff",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Similar to how \"valid values\" are listed above, I\u0027d list what nc means instead of only giving it in an example.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec4f9bb_29ad74ad",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "What does `mode_selection` emit if it\u0027s still in progress?",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76488391_7694ee7b",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Timeout will probably need to be configurable. I\u0027m thinking Kconfig with a default value to start is probably ok and I\u0027ll let upstream comment on whether they want it to be sysfs configurable.\n\nI\u0027d also just convert this to MSEC when stored.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23107df7_e5da5646",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "nit: mode selection\n\nAlso, you may want to describe in more detail what this comment means... Are you saying the remaining functions are used to implement the `mode_selection` attribute on the partner?\n\nI don\u0027t think that necessarily NEEDS to be documented but you can do so if it\u0027s helpful and you need to document additional things beyond what can be documented directly on the functions.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3145cd24_8b9b0548",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "typec code doesn\u0027t use leading underscores so I would avoid the same unless you\u0027re using to indicate some property (i.e. already locked) which it doesn\u0027t seem like it here.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6798e50a_c843dad6",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "When does this else branch run? Is it only when exiting modes? Otherwise it seems like we always get results back from `activate_mode`",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294036db_a9dc28e0",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Does this capability check already get done BEFORE usb4 is added? Why repeat here?",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f8bad7_b867f23c",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Instead of a while(1), you can just do `for (unused \u003d 0; unused \u003c TYPEC_ALTMODE_MAX; ++unused)` -- seeing a `while (1)` is a code smell for me.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f345a1_a03f2e4c",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Re-order this:\n\n```\nif mode \u003d\u003d TYPEC_ALTMODE_MAX\n  break;\n  \npartner-\u003emode_states[mode].enter \u003d true;\nkfifo_put(\u0026partner-\u003emode_sequence, \u0026partner-\u003emode_states[mode]);\npriorities[mode] \u003d MODE_PRIORITY_DISABLED;\n```",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b455f116_2f568fb2",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Does active mode mean the mode that is currently in progress? In that case, I would rename that to `pending_mode` which implies there is some mode work pending.\n\nIf it\u0027s implying that there\u0027s already a mode that\u0027s completely active, I think resetting mode selection should do nothing (leave it alone).",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b410df9e_26b12534",
+        "filename": "drivers/usb/typec/mode_selection.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-06T22:44:07Z",
+      "side": 1,
+      "message": "Please document lifecycle expectations in these apis.\n\nI.e.\n\n```\nMode selection creation + destruction is done during the partner initialization and destruction.\n\nStart and reset are used to trigger and cancel mode selection.\n```",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -348,6 +348,7 @@
 #define TX_REG_TXDRV_CTRL 0x240
 #define TX_REG_AUX_CTRL 0x244
 #define TX_REG_IPLL_CTRL 0x248
+#define TX_REG_RDROM_TRG 0x271
 
 #define TX_REG_HDCP_ARI_L 0x63
 #define TX_REG_HDCP_ARI_H 0x64
@@ -972,6 +973,9 @@ static void it61620_hdmi_reset(struct it61620 *it61620)
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x1F, 0x00);
 	usleep_range(1000, 2000);
 	it61620_hdmi_reg_set(it61620, TX_REG_RESET_1_CTRL, 0x40, 0x00);
+
+	it61620_hdmi_reg_write(it61620, TX_REG_RDROM_TRG, 0x04);
+	usleep_range(1000, 2000);
 
 	it61620_hdmi_reg_set(it61620, TX_REG_SYS_CONFIG, B_EN_HDMI, B_EN_HDMI);
 

@@ -69,6 +69,64 @@
       "parentUuid": "5dd8c2b1_fb6ef6ba",
       "revId": "85be1709543057a4005a0585bef15cc757da4cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "126c25ae_1684d170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-06T07:27:43Z",
+      "side": 1,
+      "message": "Nothing should be based on Kconfig options directly, since not all platforms support vcodec dvfs, but the kernel image must work for all platforms. Platform-specific functionality should be described with parameters tied to the compatible string, not by Kconfig options.\n\nYou can optionally add a new \"bool\" Kconfig option named VIDEO_MEDIATEK_VCODEC_DVFS if that helps you organize things better. The example below won\u0027t even \n\n```\nconfig VIDEO_MEDIATEK_VCODEC_DVFS\n\tbool\n\tdepends on VIDEO_MEDIATEK_VCODEC\n\tdefault y if MTK_MMDVFS\n```\n\nIn the code, instead of `#if` statements, please write the optional sections as:\n\n```\nif (IS_ENABLED(xxx) \u0026\u0026 pdata-\u003ehas_dvfs) {\n    ...\n}\n```\n\nso that DVFS functionality depends on both the Kconfig option for the code being enabled _and_ the platform supporting it.",
+      "parentUuid": "4d7f623f_71e09eef",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72d6b08_6ff1b5cf",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-06T07:27:43Z",
+      "side": 1,
+      "message": "Always include it.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f271886_e4f151fd",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-06T07:27:43Z",
+      "side": 1,
+      "message": "Spurious change. Please drop.",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

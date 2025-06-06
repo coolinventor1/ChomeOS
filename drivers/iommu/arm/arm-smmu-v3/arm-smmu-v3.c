@@ -3972,7 +3972,13 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
 	/* Initialise in-memory data structures */
 	ret = arm_smmu_init_structures(smmu);
 	if (ret)
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 		goto pm_put;
+||||||| BASE
+		return ret;
+=======
+		goto err_free_iopf;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 
 	/* Record our private device structure */
 	platform_set_drvdata(pdev, smmu);
@@ -3983,23 +3989,54 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
 	/* Reset the device */
 	ret = arm_smmu_device_reset(smmu, bypass);
 	if (ret)
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 		goto pm_put;
+||||||| BASE
+		return ret;
+=======
+		goto err_disable;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 
 	/* And we're up. Go go go! */
 	ret = iommu_device_sysfs_add(&smmu->iommu, dev, NULL,
 				     "smmu3.%pa", &ioaddr);
 	if (ret)
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 		goto pm_put;
+||||||| BASE
+		return ret;
+=======
+		goto err_disable;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 
 	ret = iommu_device_register(&smmu->iommu, &arm_smmu_ops, dev);
 	if (ret) {
 		dev_err(dev, "Failed to register iommu\n");
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 		iommu_device_sysfs_remove(&smmu->iommu);
 		goto pm_put;
+||||||| BASE
+		iommu_device_sysfs_remove(&smmu->iommu);
+		return ret;
+=======
+		goto err_free_sysfs;
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 	}
 
+<<<<<<< HEAD   (d04775 FROMGIT: media: platform: cros-ec: select ports ab for Dirks)
 pm_put:
 	arm_smmu_rpm_put(smmu);
+||||||| BASE
+=======
+	return 0;
+
+err_free_sysfs:
+	iommu_device_sysfs_remove(&smmu->iommu);
+err_disable:
+	arm_smmu_device_disable(smmu);
+err_free_iopf:
+	iopf_queue_free(smmu->evtq.iopf);
+>>>>>>> BRANCH (23ec0b Linux 6.6.88)
 	return ret;
 }
 

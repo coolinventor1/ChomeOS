@@ -123,6 +123,24 @@
       "parentUuid": "27396d77_8b8f2414",
       "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea3b75a_7ee8010e",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-06T06:20:05Z",
+      "side": 1,
+      "message": "This isn\u0027t a discussion worth having, as into religious grounds, and I know no one else will agree with me, but I, unfortunately for me, believe the style guide is wrong.\nMany parts of the kernel do not follow it, and the document itself is self-contradicting. For example, the part that says \"A very commonly used style is to align descendants to a function open parenthesis.\" contradicts \"Outside of comments, documentation and except in Kconfig, spaces are never used for indentation\".",
+      "parentUuid": "068cb6f4_e04fa346",
+      "revId": "f28bf3af494eb5c12dc7896d986433a36409f8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

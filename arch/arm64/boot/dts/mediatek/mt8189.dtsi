@@ -37,6 +37,7 @@
 		i2c8 = &i2c8;
 		mmc0 = &mmc0;
 		mmc1 = &mmc1;
+		mutex0 = &disp_mutex0;
 		ovl0 = &disp_ovl0_4l;
 		ovl1 = &disp_ovl1_4l;
 		rdma0 = &disp_rdma0;

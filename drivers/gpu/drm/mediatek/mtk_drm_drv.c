@@ -1266,7 +1266,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		if (comp_type == MTK_DISP_MUTEX) {
 			int id;
 
-			id = of_alias_get_id(node, "disp_mutex0");
+			id = of_alias_get_id(node, "mutex");
 			if (id < 0 || id == private->data->mmsys_id) {
 				private->mutex_node = of_node_get(node);
 				dev_info(dev, "get mutex for mmsys %d", private->data->mmsys_id);
@@ -1417,7 +1417,6 @@ static struct platform_driver mtk_drm_platform_driver = {
 	.shutdown = mtk_drm_shutdown,
 	.driver	= {
 		.name	= "mediatek-drm",
-		.of_match_table = mtk_drm_of_ids,
 		.pm     = &mtk_drm_pm_ops,
 	},
 };

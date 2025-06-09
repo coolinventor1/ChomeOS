@@ -159,6 +159,15 @@ config I2C_DEBUG_BUS
 	  a problem with I2C support and want to see more of what is going
 	  on.
 
+config I2C_DEBUG_PROBE
+	bool "I2C debug on probe"
+	depends on I2C
+	help
+	  Say Y here if you want the I2C bus divers to produce debug
+	  messages on I2C probing. Select this if you are having a problem
+	  with a specific device during probing. This was added specifically
+	  for ChromeOS-based devices.
+
 endif # I2C
 
 endmenu

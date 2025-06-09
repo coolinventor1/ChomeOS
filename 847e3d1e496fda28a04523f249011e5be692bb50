@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "465ecba0_8e50fba2",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T21:56:48Z",
+      "side": 1,
+      "message": "I\u0027m curious if it would show as \"not tried\". An example of an in-progress mode selection would be helpful here.",
+      "parentUuid": "e8361412_43082daa",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76488391_7694ee7b",
         "filename": "drivers/usb/typec/mode_selection.c",
         "patchSetId": 12
@@ -193,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1fea034_8072a1ef",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T21:56:48Z",
+      "side": 1,
+      "message": "Ah, I saw `mode_selection_activate_mode` would always set `ms-\u003eresult` but it would set it to `0` when it calls activate successfully hence entering the else. I see how it works now.",
+      "parentUuid": "a60a479f_23db86ef",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "294036db_a9dc28e0",
@@ -224,6 +260,24 @@
       "side": 1,
       "message": "It doesn\u0027t. Without this check, \"mode_selection\" can get USB4 mode even though the port does not support USB4.",
       "parentUuid": "294036db_a9dc28e0",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf339ad_d73fd5d4",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T21:56:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "377f5a54_45ad41ee",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -329,6 +383,24 @@
       "side": 1,
       "message": "active_mode points to the mode that is already entered.\nMy point is\n1.After mode selection begins, a user application or script has only a few seconds to stop. I didn’t get the scenario when only the cancellation is required.\n2. It is the only way to exit the active mode.",
       "parentUuid": "b455f116_2f568fb2",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cbb518_0a60e4b1",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-06-09T21:56:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b4d55467_574d3fe7",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

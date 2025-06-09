@@ -494,10 +494,10 @@ static int i2c_device_probe(struct device *dev)
 	if (!client)
 		return 0;
 
-	#ifdef I2C_LOG_PROBE
-	pr_info("I2C Probe: parent=%s name=%s addr=0x%02x driver=%s adapter=%s\n",
-	    dev->parent ? dev_name(dev->parent) : "none",
-	    dev_name(&client->dev),
+	#ifdef I2C_DEBUG_PROBE
+	dev_info(&client->dev,
+	    "I2C Probe: parent=%s addr=0x%02x driver=%s adapter=%s\n",
+	    client->dev.parent ? dev_name(client->dev.parent) : "none",
 	    client->addr,
 	    client->dev.driver ? client->dev.driver->name : "unbound",
 	    client->adapter->name);
@@ -611,6 +611,12 @@ static int i2c_device_probe(struct device *dev)
 	if (status)
 		goto err_release_driver_resources;
 
+	#ifdef I2C_LOG_PROBE
+	dev_info(&client->dev,
+	    "i2c: probe failed at 0x%02x, status=%d\n",
+	    client->addr, status);
+	#endif
+
 	return 0;
 
 err_release_driver_resources:
@@ -623,6 +629,12 @@ err_clear_wakeup_irq:
 put_sync_adapter:
 	if (client->flags & I2C_CLIENT_HOST_NOTIFY)
 		pm_runtime_put_sync(&client->adapter->dev);
+
+	#ifdef I2C_LOG_PROBE
+	dev_err(&client->dev,
+	    "i2c: probe successful at 0x%02x\n",
+	    client->addr);
+	#endif
 
 	return status;
 }

@@ -37,6 +37,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8361412_43082daa",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "Current status of all enabled modes. Do you think it\u0027s worth mentioning?",
+      "parentUuid": "fec4f9bb_29ad74ad",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473fa888_c46073aa",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve added this information",
+      "parentUuid": "a48347c6_be5e21ff",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76488391_7694ee7b",
         "filename": "drivers/usb/typec/mode_selection.c",
         "patchSetId": 12
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b099b1_93b38705",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "\"the remaining functions are used to implement the mode_selection attribute on the partner\" - this is correct.\n\nI\u0027m just following the style of some comments from class.c But I agree, all unnecessary comments should be removed.",
+      "parentUuid": "23107df7_e5da5646",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3145cd24_8b9b0548",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-06-06T22:44:07Z",
       "side": 1,
       "message": "typec code doesn\u0027t use leading underscores so I would avoid the same unless you\u0027re using to indicate some property (i.e. already locked) which it doesn\u0027t seem like it here.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba16d34a_7e4e1ca9",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "Particularly this function should be already locked.\nI will remove all underscores, as they are not essential.\nThanks",
+      "parentUuid": "3145cd24_8b9b0548",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a60a479f_23db86ef",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "This is the primary branch executed upon successful activation during the ENTER operation. It involves establishing a timeout and awaiting for the result.\nThe first IF checks for the timeout of the previous operation.\nThe second IF checks for ENTER activation errors or any result for EXIT activation (there is nothing we can do if EXIT fails, as well as we don’t collect EXIT errors)",
+      "parentUuid": "6798e50a_c843dad6",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "294036db_a9dc28e0",
         "filename": "drivers/usb/typec/mode_selection.c",
         "patchSetId": 12
@@ -116,6 +206,24 @@
       "writtenOn": "2025-06-06T22:44:07Z",
       "side": 1,
       "message": "Does this capability check already get done BEFORE usb4 is added? Why repeat here?",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377f5a54_45ad41ee",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "It doesn\u0027t. Without this check, \"mode_selection\" can get USB4 mode even though the port does not support USB4.",
+      "parentUuid": "294036db_a9dc28e0",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46b0713_7baf52d7",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "Agreed. Sorry about that smell. It looks really awful.\nRewritten with a used variable.",
+      "parentUuid": "97f8bad7_b867f23c",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f345a1_a03f2e4c",
@@ -150,6 +276,24 @@
       "writtenOn": "2025-06-06T22:44:07Z",
       "side": 1,
       "message": "Re-order this:\n\n```\nif mode \u003d\u003d TYPEC_ALTMODE_MAX\n  break;\n  \npartner-\u003emode_states[mode].enter \u003d true;\nkfifo_put(\u0026partner-\u003emode_sequence, \u0026partner-\u003emode_states[mode]);\npriorities[mode] \u003d MODE_PRIORITY_DISABLED;\n```",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c6c672_681a5b34",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "Thanks.\nAlso removed \u0027break\u0027.",
+      "parentUuid": "19f345a1_a03f2e4c",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +317,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4d55467_574d3fe7",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "active_mode points to the mode that is already entered.\nMy point is\n1.After mode selection begins, a user application or script has only a few seconds to stop. I didn’t get the scenario when only the cancellation is required.\n2. It is the only way to exit the active mode.",
+      "parentUuid": "b455f116_2f568fb2",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b410df9e_26b12534",
         "filename": "drivers/usb/typec/mode_selection.h",
         "patchSetId": 12
@@ -184,6 +346,24 @@
       "writtenOn": "2025-06-06T22:44:07Z",
       "side": 1,
       "message": "Please document lifecycle expectations in these apis.\n\nI.e.\n\n```\nMode selection creation + destruction is done during the partner initialization and destruction.\n\nStart and reset are used to trigger and cancel mode selection.\n```",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d69eae9_97e75a58",
+        "filename": "drivers/usb/typec/mode_selection.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-09T17:04:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b410df9e_26b12534",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

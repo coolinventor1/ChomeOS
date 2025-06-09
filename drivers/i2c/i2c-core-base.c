@@ -494,6 +494,15 @@ static int i2c_device_probe(struct device *dev)
 	if (!client)
 		return 0;
 
+	#ifdef I2C_DEBUG_PROBE
+	pr_info("I2C Probe: parent=%s name=%s addr=0x%02x driver=%s adapter=%s\n",
+	    dev->parent ? dev_name(dev->parent) : "none",
+	    dev_name(&client->dev),
+	    client->addr,
+	    client->dev.driver ? client->dev.driver->name : "unbound",
+	    client->adapter->name);
+	#endif
+
 	client->irq = client->init_irq;
 
 	if (!client->irq) {

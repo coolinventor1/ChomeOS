@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7953846c_9b9b4874",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-09T08:15:22Z",
+      "side": 1,
+      "message": "This is changing a function seemingly shared by all MTK platforms. Won\u0027t this regress other platforms?",
+      "revId": "a98dc04b34a5bf43f951a48cd6ad7606ad2c01fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

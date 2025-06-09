@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63dfd084_cbdbf894",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-09T08:05:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we add a new usid entry above and configure the `modeset_mask` from the usid?",
+      "revId": "cb4c2843d75a4dba38687bf9db062fbc8e63861d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

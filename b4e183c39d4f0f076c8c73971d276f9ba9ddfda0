@@ -22,6 +22,30 @@
       },
       "revId": "b4e183c39d4f0f076c8c73971d276f9ba9ddfda0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bb6cfd_7168e32e",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-06-10T09:42:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9147216_862cf2e9",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 75
+      },
+      "revId": "b4e183c39d4f0f076c8c73971d276f9ba9ddfda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

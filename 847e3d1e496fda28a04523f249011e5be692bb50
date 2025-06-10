@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddeb5b37_058c4982",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-10T13:11:41Z",
+      "side": 1,
+      "message": "It\u0027s a good idea.\n`in progress` is already added, it looks like \u0027DP TBT\u003d... USB4\u003d-ETIME\u0027 now. An ellipsis means the driver is currently trying to enter the mode.",
+      "parentUuid": "465ecba0_8e50fba2",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76488391_7694ee7b",
         "filename": "drivers/usb/typec/mode_selection.c",
         "patchSetId": 12
@@ -102,6 +120,24 @@
       "writtenOn": "2025-06-06T22:44:07Z",
       "side": 1,
       "message": "Timeout will probably need to be configurable. I\u0027m thinking Kconfig with a default value to start is probably ok and I\u0027ll let upstream comment on whether they want it to be sysfs configurable.\n\nI\u0027d also just convert this to MSEC when stored.",
+      "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919025e3_a028c745",
+        "filename": "drivers/usb/typec/mode_selection.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-06-10T13:11:41Z",
+      "side": 1,
+      "message": "What about setting the timeout with module_param? It\u0027s more testable, less official, and easy. \nIt\u0027s a three-line implementation with read/write access via `/sys/module/typec/parameters/mode_selection_timeout`\nAlso delay between attempts to enter/exit should be parametric.",
+      "parentUuid": "76488391_7694ee7b",
       "revId": "847e3d1e496fda28a04523f249011e5be692bb50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t we add a new usid entry above and configure the `modeset_mask` from the usid?",
       "revId": "cb4c2843d75a4dba38687bf9db062fbc8e63861d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f72c7bd_efa7b536",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 70
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3702547
+      },
+      "writtenOn": "2025-06-10T08:25:56Z",
+      "side": 1,
+      "message": "USID represents the PMIC\u0027s slave ID, but the modeset_mask may differ even with the same slave ID. Therefore, the previous method is not universally applicable. Now, the approach has been changed to add buck1-modeset-mask in the DTS and set the modeset_mask.",
+      "parentUuid": "63dfd084_cbdbf894",
+      "revId": "cb4c2843d75a4dba38687bf9db062fbc8e63861d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

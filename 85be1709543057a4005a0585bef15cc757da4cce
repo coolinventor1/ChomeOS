@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac5a24b_e9233796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-10T13:03:37Z",
+      "side": 1,
+      "message": "Thank you, I change it in patch#6. pdata is const value, but pdata is separated with feature, It\u0027s impossible to add parameter in pdata, I add it in \u0027struct mtk_vcodec_dec_drv\u0027.",
+      "parentUuid": "4d7f623f_71e09eef",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72d6b08_6ff1b5cf",
@@ -112,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44632435_74879d52",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-10T13:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72d6b08_6ff1b5cf",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f271886_e4f151fd",
@@ -125,6 +167,24 @@
       "writtenOn": "2025-06-06T07:27:43Z",
       "side": 1,
       "message": "Spurious change. Please drop.",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9fb0e6_260b5a1a",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-10T13:03:37Z",
+      "side": 1,
+      "message": "Sorry for forgetting to change it.",
+      "parentUuid": "9f271886_e4f151fd",
       "revId": "85be1709543057a4005a0585bef15cc757da4cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

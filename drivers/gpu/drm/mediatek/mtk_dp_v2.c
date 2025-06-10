@@ -3852,6 +3852,12 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 		dev_err(mtk_dp->dev, "[DPTX] SINK NOT SUPPORT SSC\n");
 	}
 
+	// 4.2.2.7, Read 80 when DOWN_STREAM_PORT were detected
+	// DPCD 00005 or 02205: DOWN_STREAM_PORT_PRESENT
+	// DPCD 00007 or 02207: DFP_COUNT
+	if ((tmp[0x5] & BIT(0)) && ((tmp[0x7] & 0x0F) > 0x0))
+		drm_dp_dpcd_read(&mtk_dp->aux, 0x80, tmp, 0x10);
+
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00021, tmp, 0x1);
 	if (ret < 0)
 		return false;
@@ -5664,8 +5670,11 @@ static bool mtk_dp_hpd_event_handler_v2(struct mtk_dp *mtk_dp)
 	u8 sink_cnt = 0;
 	bool link_ok = true;
 	bool reprobe_needed = false;
+	u8 tmp = 0;
 
 	sink_cnt = mtk_dp_get_sink_count_v2(mtk_dp);
+
+	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, &tmp, 0x6);
 
 	if (sink_cnt != mtk_dp->training_info.sink_count) {
 		dev_err(mtk_dp->dev, "[DPTX] sink count change:%d\n", sink_cnt);

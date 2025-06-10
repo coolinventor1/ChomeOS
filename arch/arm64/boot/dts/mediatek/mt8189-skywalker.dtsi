@@ -1062,6 +1062,7 @@ ap_i2c_tchpad: &i2c7 {
 		pins-hpd {
 			pinmux = <PINMUX_GPIO28__FUNC_EDP_TX_HPD>;
 			input-enable;
+			bias-disable;
 		};
 	};
 

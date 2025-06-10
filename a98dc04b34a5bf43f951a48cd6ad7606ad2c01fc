@@ -34,6 +34,24 @@
       "parentUuid": "7953846c_9b9b4874",
       "revId": "a98dc04b34a5bf43f951a48cd6ad7606ad2c01fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c72d79_f6990879",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-10T08:58:43Z",
+      "side": 1,
+      "message": "Thanks for the confirmation!",
+      "parentUuid": "1350ab00_058e7fb6",
+      "revId": "a98dc04b34a5bf43f951a48cd6ad7606ad2c01fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

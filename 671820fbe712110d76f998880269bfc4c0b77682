@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3951cd3e_ba4a25d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2025-06-10T16:06:01Z",
+      "side": 1,
+      "message": "+1 for the Landlock change",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81da3ca0_ef27422d",
@@ -104,6 +121,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1d04d0_268bdccb",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2025-06-10T16:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ef7f34_eec0f1ec",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ea2005_a2abb44b",
@@ -117,6 +152,24 @@
       "writtenOn": "2025-06-10T09:55:56Z",
       "side": 1,
       "message": "This looks like a significant behavior change. (Recommended to view in the Parent 1 vs Patchset 3 mode - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6620320/-1..3/security/landlock/fs.c#666.)",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb945a36_2715b426",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2025-06-10T16:06:01Z",
+      "side": 1,
+      "message": "Thanks for looping us in. Fortunately, this is actually a security improvement, that will help ensure Landlock is more restrictive and handles corrupted files correctly.\n\nFor more background, see Mickaël\u0027s original commit at https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/security/landlock/fs.c?id\u003d49440290a0935f428a1e43a5ac8dc275a647ff80.",
+      "parentUuid": "a1ea2005_a2abb44b",
       "revId": "671820fbe712110d76f998880269bfc4c0b77682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

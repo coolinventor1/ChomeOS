@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1260a22_b10fef1c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2025-06-10T09:59:10Z",
+      "side": 1,
+      "message": "Acknowledged and confirmed.",
+      "parentUuid": "889df507_f05f4a87",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57ef7f34_eec0f1ec",

@@ -3852,6 +3852,12 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 		dev_err(mtk_dp->dev, "[DPTX] SINK NOT SUPPORT SSC\n");
 	}
 
+	// 4.2.2.7, Read 80 when DOWN_STREAM_PORT were detected
+	// DPCD 00005 or 02205: DOWN_STREAM_PORT_PRESENT
+	// DPCD 00007 or 02207: DFP_COUNT
+	if ((tmp[0x5] & BIT(0)) && ((tmp[0x7] & 0x0F) > 0x0))
+		drm_dp_dpcd_read(&mtk_dp->aux, 0x80, tmp, 0x10);
+
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00021, tmp, 0x1);
 	if (ret < 0)
 		return false;
@@ -5083,6 +5089,8 @@ static enum dp_train_stage mtk_dp_check_training_res_v2(struct mtk_dp *mtk_dp, u
 	return res;
 }
 
+static void mtk_dp_check_device_service_irq_v2(struct mtk_dp *mtk_dp);
+
 static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 link_rate, u8 lane_count)
 {
 	u8 dpcd_buffer[0x4], dpcd_202[0x6], temp[0x6], dpcd_200c[0x3];
@@ -5094,6 +5102,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 	u8 eq_loop = 0;
 	bool ssc_enable = false;
 	enum dp_train_stage res = DP_LT_NONE;
+	u8 sink_cnt = 0;
 
 	memset(temp, 0x0, sizeof(temp));
 	memset(dpcd_buffer, 0x0, sizeof(dpcd_buffer));
@@ -5108,6 +5117,9 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 	mtk_dp_phy_training_config_v2(mtk_dp, link_rate, lane_count, ssc_enable);
 	mtk_dp_set_lane_count_v2(mtk_dp, lane_count);
 	mdelay(5);
+
+	sink_cnt = mtk_dp_get_sink_count_v2(mtk_dp);
+	mtk_dp_check_device_service_irq_v2(mtk_dp);
 
 	do {
 		loop++;

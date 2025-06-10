@@ -16,6 +16,24 @@
       "message": "This is changing a function seemingly shared by all MTK platforms. Won\u0027t this regress other platforms?",
       "revId": "a98dc04b34a5bf43f951a48cd6ad7606ad2c01fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1350ab00_058e7fb6",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1564183
+      },
+      "writtenOn": "2025-06-10T08:28:07Z",
+      "side": 1,
+      "message": "This change will not regress other platforms. Add \"bs and fb\" to get \"src_buf_info and dst_buf_info\" is common method like avc/hevc， which is not relationship with platform.",
+      "parentUuid": "7953846c_9b9b4874",
+      "revId": "a98dc04b34a5bf43f951a48cd6ad7606ad2c01fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

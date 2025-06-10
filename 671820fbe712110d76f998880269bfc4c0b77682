@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca70aa0_508181be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-10T09:55:56Z",
+      "side": 1,
+      "message": "Non-trivial changes that need review:\n - DRM display: Display Team - @seanpaul@chromium.org @ddavenport@chromium.org\n - uvcvideo: Camera Team - @ribalda@chromium.org\n - Landlock: Security Team - @akhna@google.com @jorgelo@chromium.org\n\nCC for visibility:\n - Bluetooth: @apusaka@chromium.org",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81da3ca0_ef27422d",
+        "filename": "drivers/gpu/drm/amd/display/dc/core/dc_resource.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-10T09:55:56Z",
+      "side": 1,
+      "message": "@seanpaul@chromium.org @ddavenport@chromium.org We need your help with the display-related changes in this CL. Would appreciate it if you could take a look soon. Thanks!",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00b801c_d69780d0",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-10T09:55:56Z",
+      "side": 1,
+      "message": "@ribalda@chromium.org We need your help with review of the UVC-related changes in this CL. Would appreciate it if you could take a look soon. Thanks!",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889df507_f05f4a87",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-10T09:55:56Z",
+      "side": 1,
+      "message": "Identical change as in v5.10 - assuming good, but CC @apusaka@chromium.org just in case.",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ef7f34_eec0f1ec",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-10T09:55:56Z",
+      "side": 1,
+      "message": "@akhna@google.com @jorgelo@chromium.org We need help from the Security Team to review the changes in this file. Would appreciate it if you could take a look shortly. Thanks!",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ea2005_a2abb44b",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-10T09:55:56Z",
+      "side": 1,
+      "message": "This looks like a significant behavior change. (Recommended to view in the Parent 1 vs Patchset 3 mode - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6620320/-1..3/security/landlock/fs.c#666.)",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

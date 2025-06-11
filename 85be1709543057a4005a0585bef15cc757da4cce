@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4976705_f7d59f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T04:27:25Z",
+      "side": 1,
+      "message": "Why not? DVFS is also a feature. Just add a field, and make a copy of `mtk_lat_sig_core_pdata` just for Mt8196.",
+      "parentUuid": "aac5a24b_e9233796",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a72d6b08_6ff1b5cf",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
         "patchSetId": 5

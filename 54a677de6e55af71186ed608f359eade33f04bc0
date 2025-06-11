@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6d4b58_c39472da",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T05:02:57Z",
+      "side": 1,
+      "message": "These \"hardware parameters\" should be tied to a SoC specific compatible string and moved to the driver.\n\nDT compatibles should be specific enough to encompass hardware differences. A generic compatible string is only acceptable if the hardware specifics are probable (through ID or feature registers).",
+      "range": {
+        "startLine": 796,
+        "startChar": 0,
+        "endLine": 799,
+        "endChar": 42
+      },
+      "revId": "54a677de6e55af71186ed608f359eade33f04bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ad0dd8_786fbe44",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T05:02:57Z",
+      "side": 1,
+      "message": "regulator supplies belong in the board level dtsi/dts file.",
+      "range": {
+        "startLine": 800,
+        "startChar": 0,
+        "endLine": 803,
+        "endChar": 50
+      },
+      "revId": "54a677de6e55af71186ed608f359eade33f04bc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

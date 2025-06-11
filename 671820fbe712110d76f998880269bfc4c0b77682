@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "655b2b42_117a8c1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2025-06-11T01:29:04Z",
+      "side": 1,
+      "message": "drm changes lgtm",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81da3ca0_ef27422d",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-06-10T09:55:56Z",
       "side": 1,
       "message": "@seanpaul@chromium.org @ddavenport@chromium.org We need your help with the display-related changes in this CL. Would appreciate it if you could take a look soon. Thanks!",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82ac3d9_77885b19",
+        "filename": "drivers/gpu/drm/amd/display/dc/core/dc_resource.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2025-06-11T01:29:04Z",
+      "side": 1,
+      "message": "This file LGTM",
+      "parentUuid": "81da3ca0_ef27422d",
       "revId": "671820fbe712110d76f998880269bfc4c0b77682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

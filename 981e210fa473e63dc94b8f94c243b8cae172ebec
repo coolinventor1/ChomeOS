@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1a748e_9a7e2ce7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T04:35:32Z",
+      "side": 1,
+      "message": "Applies to all nodes:\n\nOrder of properties:\n- `compatible` first\n- `reg` second\n- generic (non vendor prefixed) properties\n- vendor specific properties\n- status\n\nAlso, peripherals with external interfaces should be disabled by default and only enabled at the board level if they are actually used.\n\n```suggestion\n\t\tspi0: spi@11010800 {\n\t\t\tcompatible \u003d \"mediatek,mt8189-spi\";\n\t\t\treg \u003d \u003c0 0x11010800 0 0x100\u003e;\n\t\t\tinterrupts \u003d \u003cGIC_SPI 459 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n\t\t\tclocks \u003d \u003c\u0026topckgen_clk CLK_TOP_UNIVPLL_D6_D2\u003e,\n\t\t\t\t \u003c\u0026topckgen_clk CLK_TOP_SPI0_SEL\u003e,\n\t\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_SPI0_B\u003e,\n\t\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_SPI0_H\u003e;\n\t\t\tclock-names \u003d \"parent-clk\", \"sel-clk\", \"spi-clk\", \"hclk\";\n\t\t\t#address-cells \u003d \u003c1\u003e;\n\t\t\t#size-cells \u003d \u003c0\u003e;\n\t\t\tmediatek,pad-select \u003d \u003c0\u003e;\n\t\t\tstatus \u003d \"disabled\";\n```",
+      "range": {
+        "startLine": 1412,
+        "startChar": 0,
+        "endLine": 1423,
+        "endChar": 21
+      },
+      "revId": "981e210fa473e63dc94b8f94c243b8cae172ebec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

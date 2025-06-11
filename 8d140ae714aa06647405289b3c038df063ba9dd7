@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68420aa_dca5917d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T05:00:09Z",
+      "side": 1,
+      "message": "subject description doesn\u0027t match the actual change.",
+      "revId": "8d140ae714aa06647405289b3c038df063ba9dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17043180_2b2ba89a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T05:00:09Z",
+      "side": 1,
+      "message": "unrelated subject?",
+      "revId": "8d140ae714aa06647405289b3c038df063ba9dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

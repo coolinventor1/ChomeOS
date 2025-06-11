@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6c7f8d_bd7e7e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-11T07:45:46Z",
+      "side": 1,
+      "message": "Why do you need to change it at runtime?\n\nThe pdata field only says that the hardware does have DVFS support. Whether the driver actually uses or not depends on whether the MMDVFS config options is enabled or not (and maybe other factors I don\u0027t know about.) That\u0027s why the `if` statement I gave you considers both.",
+      "parentUuid": "d2be389b_2c2dae16",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72d6b08_6ff1b5cf",

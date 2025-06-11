@@ -16,6 +16,24 @@
       "message": "You may want to consider removing this one and restoring the function further below to be consistent with the ordering of these functions upstream. It could make future merges/backports go more smoothly",
       "revId": "0b9e39131ccb12de8f66303404d894ffc045f82f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e927134a_21e58f50",
+        "filename": "drivers/gpu/drm/amd/display/dc/dml/display_mode_vba.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-06-11T05:53:03Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "680e7b0e_e4681a07",
+      "revId": "0b9e39131ccb12de8f66303404d894ffc045f82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

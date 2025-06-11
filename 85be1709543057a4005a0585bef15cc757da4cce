@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2be389b_2c2dae16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-11T06:27:37Z",
+      "side": 1,
+      "message": "const struct mtk_vcodec_dec_pdata *vdec_pdata; and mtk_lat_sig_core_pdata are const value, Can\u0027t change the field in runtime, and 8188/8196/8195 all use mtk_lat_sig_core_pdata, redefine vdec_pdata and mtk_lat_sig_core_pdata as non const value ?",
+      "parentUuid": "a4976705_f7d59f3a",
+      "revId": "85be1709543057a4005a0585bef15cc757da4cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72d6b08_6ff1b5cf",

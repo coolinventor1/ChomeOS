@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e359efba_89b012e0",
+        "filename": "drivers/media/platform/mediatek/vcodec/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-11T13:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122175cd_5b8e290c",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "33b1da0f085955db9bdb4daf0ba9ccf6eacc53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25be4fb8_05ae1d93",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fc31d6_c96625d8",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-11T13:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25be4fb8_05ae1d93",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 68
+      },
+      "revId": "33b1da0f085955db9bdb4daf0ba9ccf6eacc53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4a01f26_25aff0c3",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-06-11T04:27:25Z",
       "side": 1,
       "message": "It seems to me that many functions added in this CL and some related to PM that already exist do not need to be exported, i.e. do not need the `EXPORT_SYMBOL_GPL()` statement. They are only used within the same module.",
+      "revId": "33b1da0f085955db9bdb4daf0ba9ccf6eacc53d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0e51f6_b31912a3",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-06-11T13:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4a01f26_25aff0c3",
       "revId": "33b1da0f085955db9bdb4daf0ba9ccf6eacc53d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

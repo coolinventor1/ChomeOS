@@ -1,0 +1,746 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ac4d9c_aa84ca51",
+        "filename": "sound/soc/mediatek/common/mtk-afe-debug.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "File mode.",
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61c88a2_2714a1b0",
+        "filename": "sound/soc/mediatek/common/mtk-afe-debug.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`dev_err` or `dev_warn` or `dev_dbg`. Depending on how you think about this error.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a82811d_e64b20b5",
+        "filename": "sound/soc/mediatek/common/mtk-afe-debug.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`dev_dbg`. Same for other debugging prints.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9330417_e4b5e11a",
+        "filename": "sound/soc/mediatek/common/mtk-afe-debug.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`dev_dbg`. All the logging should be re-visited in this file.",
+      "range": {
+        "startLine": 96,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 9
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8856b813_73133ce7",
+        "filename": "sound/soc/mediatek/common/mtk-afe-debug.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "The file mode should be `0644` (i.e., not executable).",
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbbbcb3_12989171",
+        "filename": "sound/soc/mediatek/common/mtk-afe-debug.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "This file looks like a debugging-only driver. If we don\u0027t plan to upstream this driver, should we remove this file or move it to a TEST-ONLY commit?",
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f58a4b_038a0c13",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd99cfbb_d387e70d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44103856_5acb1e95",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Unnecessary initialization. Same for other similar usages.",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 12
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7902efc8_c5c61860",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove the braces.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d823e5c0_1ac011c4",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "You have to revert the previous procedures on error.",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 3
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4674762_7b2c7d5d",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Use `guard(mutex)(\u0026mutex_request_dram)` when you need mutex for the whole function.",
+      "range": {
+        "startLine": 448,
+        "startChar": 1,
+        "endLine": 448,
+        "endChar": 33
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d66d2ab_9d25993d",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 590,
+        "endChar": 10
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281d4a35_29367bbd",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`dev_dbg`.",
+      "range": {
+        "startLine": 628,
+        "startChar": 1,
+        "endLine": 628,
+        "endChar": 9
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "494fc277_d09d1555",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+              "range": {
+                "startLine": 628,
+                "startChar": 0,
+                "endLine": 629,
+                "endChar": 0
+              },
+              "replacement": "\tdev_dbg(afe-\u003edev, \"apll: %d, clk_id: %d, rate: %lu\\n\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd92ff36_c65cb785",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Similar to a previous comment. You need to revert the enabled clocks on error.",
+      "range": {
+        "startLine": 721,
+        "startChar": 1,
+        "endLine": 724,
+        "endChar": 13
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8623ceea_94bf73cd",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a function that only minus the input by 1 and only called once... Do the minus 1 in the original function.",
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d26fe9_813dcf30",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`dev_dbg`.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 9
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca24c26_f9934feb",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Wrong indentation. Same for other similar lines.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 42
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf798f3_a23f465d",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"intefaces\" is a possible misspelling of \"interfaces\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"intefaces\" is a possible misspelling of \"interfaces\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 427,
+        "startChar": 20,
+        "endLine": 427,
+        "endChar": 29
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69c0640_8de5560f",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 848,
+        "startChar": 58,
+        "endLine": 848,
+        "endChar": 59
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aad50b9_2643d5a6",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 1796,
+        "startChar": 48,
+        "endLine": 1796,
+        "endChar": 49
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365ec433_a997635e",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 3716,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Merge them to `else if`.",
+      "range": {
+        "startLine": 3715,
+        "startChar": 4,
+        "endLine": 3716,
+        "endChar": 5
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de96301e_bd74d9bf",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 3726,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`dev_warn` or `dev_err`. All the loggings in this patch should be revisited.",
+      "range": {
+        "startLine": 3726,
+        "startChar": 2,
+        "endLine": 3726,
+        "endChar": 10
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293b7fa6_2b089011",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Just `return 0` here.",
+      "range": {
+        "startLine": 3823,
+        "startChar": 2,
+        "endLine": 3823,
+        "endChar": 19
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c553b3d9_f9e3a7cf",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 3971,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Rewrite it into:\n```\nif (!component)\n\treturn 0;\n```",
+      "range": {
+        "startLine": 3971,
+        "startChar": 1,
+        "endLine": 3971,
+        "endChar": 17
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fce207d_d13e26df",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Move this to a TEST-ONLY patch if you don\u0027t mean to send this to upstream. Also, is it possible to utilize for-loops to shrink the code size? These debugging prints make gerrit laggy during the review.",
+      "range": {
+        "startLine": 3997,
+        "startChar": 15,
+        "endLine": 3997,
+        "endChar": 36
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a957ed2c_4e26f44b",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-pcm.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 8970,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove unused codes",
+      "range": {
+        "startLine": 8965,
+        "startChar": 1,
+        "endLine": 8970,
+        "endChar": 43
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40217ee_e946c55e",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-adda.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove all custom MACRO usages like this.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a16e41_cd9afc24",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-adda.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Clean these up. Also, I expect this to be cleaned up before requesting review.",
+      "range": {
+        "startLine": 475,
+        "startChar": 2,
+        "endLine": 477,
+        "endChar": 63
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47ac98c_59f5764f",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-adda.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "`if` fits this scenario better.",
+      "range": {
+        "startLine": 533,
+        "startChar": 1,
+        "endLine": 544,
+        "endChar": 2
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c071e218_672d725a",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-adda.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn afe_priv-\u003emtkaif_chosen_phase[0] \u003e\u003d 0 \u0026\u0026\n\t       afe_priv-\u003emtkaif_chosen_phase[1] \u003e\u003d 0;\n```",
+      "range": {
+        "startLine": 551,
+        "startChar": 1,
+        "endLine": 559,
+        "endChar": 13
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e39e50_ac7387b9",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-adda.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "There seems to be a missing brace here.... I wonder how this driver compiles though.",
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a51c74_a15157c1",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-adda.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "You don\u0027t need braces in this case.",
+      "range": {
+        "startLine": 726,
+        "startChar": 1,
+        "endLine": 732,
+        "endChar": 2
+      },
+      "revId": "26d2587a3138b2690337c036323f5cad9925f6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

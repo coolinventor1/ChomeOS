@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c25ac9b_05a8dc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "I didn\u0027t really review `mt8189-reg.h`, but does it have to be that huge? It is significantly larger than other platforms.\n\nBTW, has this driver gone through the internal review in MTK?",
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1825d8_e132f2f3",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539b3ed9_be9ab099",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "You don\u0027t need to assign values for them.",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac09cc6_874848f6",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove this `else.",
+      "range": {
+        "startLine": 118,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914a5486_f236575c",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 302,
+        "startChar": 2,
+        "endLine": 302,
+        "endChar": 3
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3133eab_e80b5070",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "alignment.",
+      "range": {
+        "startLine": 346,
+        "startChar": 2,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c398db_8afe6e63",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these go to the beginning of this file?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 48
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936a109e_e26ec24d",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have discouraged expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 533,
+        "startChar": 45,
+        "endLine": 533,
+        "endChar": 49
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5238c084_d1618e77",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 962,
+        "startChar": 2,
+        "endLine": 968,
+        "endChar": 4
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296600f0_e8b9e4d2",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "Just:\n```suggestion\n\t\treturn (i2s_priv-\u003emclk_rate \u003e 0);\n```\n\nSame for the previous usage.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 9,
+        "endLine": 1055,
+        "endChar": 42
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916cd03d_16f34c10",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-i2s.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-11T10:11:09Z",
+      "side": 1,
+      "message": "This look really weird. How could an address be zero?",
+      "range": {
+        "startLine": 1783,
+        "startChar": 2,
+        "endLine": 1783,
+        "endChar": 28
+      },
+      "revId": "466eb83f3cf7c7aa91466da160437006e4b1ee1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

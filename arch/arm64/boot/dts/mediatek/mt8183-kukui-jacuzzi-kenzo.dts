@@ -20,6 +20,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 		interrupt-parent = <&pio>;
 		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
 
@@ -30,4 +31,12 @@
 
 &i2c2 {
 	mediatek,default-timing-adjust;
+||||||| BASE
+=======
+		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
+
+		post-power-on-delay-ms = <70>;
+		hid-descr-addr = <0x0001>;
+	};
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 };

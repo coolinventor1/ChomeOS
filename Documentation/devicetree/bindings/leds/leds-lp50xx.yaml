@@ -56,6 +56,13 @@ patternProperties:
   '^multi-led@[0-9a-f]$':
     type: object
     $ref: leds-class-multicolor.yaml#
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
+||||||| BASE
+      - $ref: leds-class-multicolor.yaml#
+=======
+    unevaluatedProperties: false
+
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
     properties:
       reg:
         minItems: 1

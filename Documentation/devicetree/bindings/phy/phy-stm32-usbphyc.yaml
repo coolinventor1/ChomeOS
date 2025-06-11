@@ -77,8 +77,13 @@ patternProperties:
       connector:
         type: object
         $ref: /schemas/connector/usb-connector.yaml
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
         unevaluatedProperties: false
 
+||||||| BASE
+          - $ref: ../connector/usb-connector.yaml
+=======
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
         properties:
           vbus-supply: true
 

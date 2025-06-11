@@ -947,7 +947,12 @@ bool drm_connector_helper_hpd_irq_event(struct drm_connector *connector)
 	mutex_unlock(&dev->mode_config.mutex);
 
 	if (changed) {
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 		drm_kms_helper_connector_hotplug_event(connector);
+||||||| BASE
+=======
+		drm_kms_helper_hotplug_event(dev);
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 		drm_dbg_kms(dev, "[CONNECTOR:%d:%s] Sent hotplug event\n",
 			    connector->base.id,
 			    connector->name);
@@ -988,7 +993,15 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 {
 	struct drm_connector *connector, *first_changed_connector = NULL;
 	struct drm_connector_list_iter conn_iter;
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 	int changed = 0;
+||||||| BASE
+	enum drm_connector_status old_status;
+	bool changed = false;
+	u64 old_epoch_counter;
+=======
+	bool changed = false;
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 
 	if (!dev->mode_config.poll_enabled)
 		return false;
@@ -1000,6 +1013,7 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 		if (!(connector->polled & DRM_CONNECTOR_POLL_HPD))
 			continue;
 
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 		if (check_connector_changed(connector)) {
 			if (!first_changed_connector) {
 				drm_connector_get(connector);
@@ -1008,6 +1022,38 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 
 			changed++;
 		}
+||||||| BASE
+		old_status = connector->status;
+
+		old_epoch_counter = connector->epoch_counter;
+
+		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] Old epoch counter %llu\n", connector->base.id,
+			      connector->name,
+			      old_epoch_counter);
+
+		connector->status = drm_helper_probe_detect(connector, NULL, false);
+		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] status updated from %s to %s\n",
+			      connector->base.id,
+			      connector->name,
+			      drm_get_connector_status_name(old_status),
+			      drm_get_connector_status_name(connector->status));
+
+		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] New epoch counter %llu\n",
+			      connector->base.id,
+			      connector->name,
+			      connector->epoch_counter);
+
+		/*
+		 * Check if epoch counter had changed, meaning that we need
+		 * to send a uevent.
+		 */
+		if (old_epoch_counter != connector->epoch_counter)
+			changed = true;
+
+=======
+		if (check_connector_changed(connector))
+			changed = true;
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 	}
 	drm_connector_list_iter_end(&conn_iter);
 	mutex_unlock(&dev->mode_config.mutex);

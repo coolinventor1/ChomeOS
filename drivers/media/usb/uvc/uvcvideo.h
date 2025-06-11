@@ -392,9 +392,14 @@ struct uvc_entity {
 			u8  *bmControls;
 			struct gpio_desc *gpio_privacy;
 			int irq;
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
 			struct mutex event_mutex;
 			int last_event_val;
 			bool is_gpio_ready;
+||||||| BASE
+=======
+			bool initialized;
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
 		} gpio;
 	};
 

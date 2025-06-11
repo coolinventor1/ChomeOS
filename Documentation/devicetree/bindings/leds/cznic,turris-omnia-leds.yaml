@@ -33,6 +33,13 @@ patternProperties:
   "^multi-led@[0-9a-b]$":
     type: object
     $ref: leds-class-multicolor.yaml#
+<<<<<<< HEAD   (a0f3ab Revert "FROMLIST: fanotify: wake-up all waiters on release")
+||||||| BASE
+      - $ref: leds-class-multicolor.yaml#
+=======
+    unevaluatedProperties: false
+
+>>>>>>> BRANCH (f7347f Linux 5.15.180)
     description:
       This node represents one of the RGB LED devices on Turris Omnia.
       No subnodes need to be added for subchannels since this controller only

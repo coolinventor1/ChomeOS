@@ -159,6 +159,15 @@ config I2C_DEBUG_BUS
 	  a problem with I2C support and want to see more of what is going
 	  on.
 
+config I2C_LOG_PROBE
+	bool "I2C Log on probe"
+	depends on I2C
+	help
+	  Say Y here to enable debug messages during I2C device probing.
+	  This is useful for diagnosing issues with specific devices during
+	  detection. It adds log output for probe attempts, including
+	  success and failure messages.
+
 endif # I2C
 
 endmenu

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "890c4f52_ae688dbe",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-06-12T13:59:11Z",
+      "side": 1,
+      "message": "This API is a native ARM API, and using global or static variables is the most common practice. I need it to exist throughout the entire lifecycle of the module, and if necessary, other functions within the module should be able to modify or update it.\"",
+      "parentUuid": "cbc4ea8f_af8d1ca4",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "360dfb2cd81958fda3b46a113d5f7a7e70de9fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a576d48_b79159f6",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-09T08:11:24Z",
       "side": 1,
       "message": "Dumb question: Why does this prevent the device from entering s2idle? And why to we want to disable this state?",
+      "revId": "360dfb2cd81958fda3b46a113d5f7a7e70de9fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913ac9ba_6cc7a903",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-06-12T13:59:11Z",
+      "side": 1,
+      "message": "On the 8189, suspension is achieved through the s2idle node, and it shouldn\u0027t be selected to this state by the governor. On the Chromebook, this state was selected, and it seems that ec.bin pulls a certain GPIO, causing a screen flashing issue.\n\nWe encountered a similar problem on the 8196 before. You can refer to this for more information: https://partnerissuetracker.corp.google.com/issues/383264870",
+      "parentUuid": "5a576d48_b79159f6",
       "revId": "360dfb2cd81958fda3b46a113d5f7a7e70de9fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

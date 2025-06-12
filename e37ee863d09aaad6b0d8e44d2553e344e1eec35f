@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "922836ca_3f40638f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2025-06-12T11:06:40Z",
+      "side": 1,
+      "message": "Yes, I agree. That was in fact my first approach here since `i2c_dw_irq_handler_master` already reads a hardware register that is essentially a bitwise and of interrupt mask and raw interrupt status register. The handler can be skipped if this register equals 0.\n\nSuch change didn\u0027t help for the issue though. Frankly, the current implementation doesn\u0027t either ;)",
+      "parentUuid": "5c36aefd_994b53ce",
+      "range": {
+        "startLine": 24,
+        "startChar": 69,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "e37ee863d09aaad6b0d8e44d2553e344e1eec35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5db8b9cc_d1583323",
         "filename": "drivers/i2c/busses/i2c-designware-master.c",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-06-12T06:13:58Z",
       "side": 1,
       "message": "I\u0027d have to read the controller docs to know for sure, but should we also do the mask read and write thing similarly to what the else if branch does?",
+      "revId": "e37ee863d09aaad6b0d8e44d2553e344e1eec35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b18987_4b742fd1",
+        "filename": "drivers/i2c/busses/i2c-designware-master.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2025-06-12T11:06:40Z",
+      "side": 1,
+      "message": "I think it is unnecessary. Commit [2d244c8](https://github.com/torvalds/linux/commit/2d244c81481fa5142a2ba6656ab7a8e40c849c27) that introduced this workaround states that:\n```\nAMD I2C controller can\u0027t\ntrigger pending interrupt if interrupt status has been changed\nafter clearing interrupt status bits. Then, I2C will lost\ninterrupt and IO timeout.\n```\n\nI think we don\u0027t care about lost interrupts at this point because the transfer is already finished.",
+      "parentUuid": "5db8b9cc_d1583323",
       "revId": "e37ee863d09aaad6b0d8e44d2553e344e1eec35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

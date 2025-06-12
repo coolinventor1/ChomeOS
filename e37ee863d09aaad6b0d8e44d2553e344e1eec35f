@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c36aefd_994b53ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-12T06:13:58Z",
+      "side": 1,
+      "message": "If we know some hardware variants that have this problem, then I suppose another way to fix it regardless of the hw abilities would be to make the IRQ handler itself check whether the interrupt was really expected.",
+      "range": {
+        "startLine": 24,
+        "startChar": 69,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "e37ee863d09aaad6b0d8e44d2553e344e1eec35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db8b9cc_d1583323",
+        "filename": "drivers/i2c/busses/i2c-designware-master.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-06-12T06:13:58Z",
+      "side": 1,
+      "message": "I\u0027d have to read the controller docs to know for sure, but should we also do the mask read and write thing similarly to what the else if branch does?",
+      "revId": "e37ee863d09aaad6b0d8e44d2553e344e1eec35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

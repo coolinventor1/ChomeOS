@@ -4636,12 +4636,14 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 	mtk_dp = mtk_con->mtk_dp;
 
 	if (!mtk_con->edid) {
-		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] get edid\n");
-		timeout = jiffies + msecs_to_jiffies(2000);
+		dev_err(mtk_dp->dev, "[DPTX] To get edid\n");
+		timeout = jiffies + msecs_to_jiffies(10000);
 		while (time_before(jiffies, timeout)) {
 			mtk_con->edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
-			if (mtk_con->edid)
+			if (mtk_con->edid) {
+                dev_err(mtk_dp->dev, "[DPTX] got edid\n");
 				break;
+            }
 
 			msleep(100);
 		}
@@ -4668,7 +4670,7 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 	num_modes = drm_add_edid_modes(&mtk_con->connector, mtk_con->edid);
 
 fail:
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] connector[%d] SST modes:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), num_modes);
+	dev_err(mtk_dp->dev, "[DPTX] connector[%d] SST modes:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), num_modes);
 	return num_modes;
 }
 

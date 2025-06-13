@@ -22,6 +22,30 @@
       },
       "revId": "981e210fa473e63dc94b8f94c243b8cae172ebec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5885e9d0_146f71d2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T04:25:11Z",
+      "side": 1,
+      "message": "Ping. This comment is not fixed.",
+      "parentUuid": "1c1a748e_9a7e2ce7",
+      "range": {
+        "startLine": 1412,
+        "startChar": 0,
+        "endLine": 1423,
+        "endChar": 21
+      },
+      "revId": "981e210fa473e63dc94b8f94c243b8cae172ebec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb6ca92f_8632a94d",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T03:27:07Z",
+      "side": 1,
+      "message": "I took a look at all the usages of `cpufreq_lpm_qos_request` in v6.6 kernel, and it seems most of them doesn\u0027t register it with a global variable while some of the drivers do declare them as a global variable.\n\nI don\u0027t see the need to make it a global variable here, and the lifetime of the private structure (i.e., `struct mtk_cpufreq_data`) should be pretty close to the lifecycle of the module. I would prefer to move this into `struct mtk_cpufreq_data` if possible.",
+      "parentUuid": "890c4f52_ae688dbe",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "360dfb2cd81958fda3b46a113d5f7a7e70de9fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a576d48_b79159f6",
         "filename": "drivers/cpufreq/mediatek-cpufreq-hw.c",
         "patchSetId": 15
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "On the 8189, suspension is achieved through the s2idle node, and it shouldn\u0027t be selected to this state by the governor. On the Chromebook, this state was selected, and it seems that ec.bin pulls a certain GPIO, causing a screen flashing issue.\n\nWe encountered a similar problem on the 8196 before. You can refer to this for more information: https://partnerissuetracker.corp.google.com/issues/383264870",
       "parentUuid": "5a576d48_b79159f6",
+      "revId": "360dfb2cd81958fda3b46a113d5f7a7e70de9fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34af7be_cfc6779b",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T03:27:07Z",
+      "side": 1,
+      "message": "Ack. Thanks for the explanation.",
+      "parentUuid": "913ac9ba_6cc7a903",
       "revId": "360dfb2cd81958fda3b46a113d5f7a7e70de9fc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

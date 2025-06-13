@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f98977f_600b4aec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_edp_phy.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T07:04:45Z",
+      "side": 1,
+      "message": "I didn\u0027t take a close look into this file, but is it possible to merge this file into `drivers/phy/mediatek/phy-mtk-edp.c`?",
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862d144f_0e121230",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T07:04:45Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 719,
+        "startChar": 1,
+        "endLine": 724,
+        "endChar": 4
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c6c908_6ef731c2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T07:04:45Z",
+      "side": 1,
+      "message": "I think we want to move these debugging logs into a TEST-ONLY patch.",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 9
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db725f67_3d5dc7b5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-13T07:04:45Z",
+      "side": 1,
+      "message": "`0x2`",
+      "range": {
+        "startLine": 860,
+        "startChar": 15,
+        "endLine": 860,
+        "endChar": 18
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

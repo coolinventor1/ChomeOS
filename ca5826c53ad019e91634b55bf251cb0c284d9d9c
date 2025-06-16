@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f058ea6e_2001b9f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 73
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-16T05:55:30Z",
+      "side": 1,
+      "message": "please add signed-off",
+      "revId": "ca5826c53ad019e91634b55bf251cb0c284d9d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

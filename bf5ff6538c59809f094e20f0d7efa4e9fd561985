@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f362e3_30003e7c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-06-16T12:18:54Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "bf5ff6538c59809f094e20f0d7efa4e9fd561985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e754b873_4a314ea1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-06-16T12:18:54Z",
+      "side": 1,
+      "message": "change to:\n```\n\tdai-link-0 {\n\t\tlink-name \u003d \"I2SOUT0_BE\";\n\t\tmediatek,clk-provider \u003d \"cpu\";\n\n\t\tcodec {\n\t\t\tsound-dai \u003d \u003c\u0026rt5650_codec\u003e;\n\t\t};\n\t};\n\n\tdai-link-1 {\n\t\tlink-name \u003d \"I2SIN0_BE\";\n\t\tmediatek,clk-provider \u003d \"cpu\";\n\n\t\tcodec {\n\t\t\tsound-dai \u003d \u003c\u0026rt5650_codec\u003e;\n\t\t};\n\t};\n\n```",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 0
+      },
+      "revId": "bf5ff6538c59809f094e20f0d7efa4e9fd561985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "```suggestion\n\tinst-\u003evsi-\u003edec.vdec_fb_va \u003d (u64)fb;\n```",
       "revId": "00dff280bede452c2eaa0d2cf18f0d09c55a5aef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cdaab8_848d9d82",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-06-16T06:28:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3206407c_ab88111a",
+      "revId": "00dff280bede452c2eaa0d2cf18f0d09c55a5aef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

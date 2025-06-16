@@ -171,6 +171,7 @@
 		pinctrl-0 = <&audio_spk_en_pins>;
 		enable-gpios = <&pio 5 GPIO_ACTIVE_HIGH>;
 		#sound-dai-cells = <0>;
+		status = "okay";
 	};
 
 	dmic_codec: dmic-codec {
@@ -1222,6 +1223,10 @@ ap_i2c_tchpad: &i2c7 {
 			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
 			input-enable;
 			bias-disable;
+		};
+		pins-en-codec-pwr-soc {
+			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
+			output-low;
 		};
 	};
 

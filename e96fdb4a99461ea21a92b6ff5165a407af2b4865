@@ -16,6 +16,24 @@
       "message": "No mt8189-related definition in  Documentation/devicetree/bindings/mailbox/mediatek,gce-mailbox.yaml. Please provide a patch to describe it.",
       "revId": "e96fdb4a99461ea21a92b6ff5165a407af2b4865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc95cb72_7a186618",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 47
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-06-16T05:40:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16736b26_ec2ae45e",
+      "revId": "e96fdb4a99461ea21a92b6ff5165a407af2b4865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

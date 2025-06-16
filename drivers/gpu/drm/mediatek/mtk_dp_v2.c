@@ -5981,7 +5981,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 
 			if (mtk_dp->enable_2c_feature) {
 				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Wait mux_set to complete\n");
-				wait_for_completion(&mtk_dp->mux_completion);
+				wait_for_completion_timeout(&mtk_dp->mux_completion, msecs_to_jiffies(3000));
 				drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed\n");
 			}
 
@@ -6360,9 +6360,10 @@ static void mtk_dp_typec_ports_update(struct mtk_dp *mtk_dp)
 static int mtk_dp_typec_mux_set(struct typec_mux_dev *mux, struct typec_mux_state *state)
 {
 	struct mtk_dp_typec_port_data *data = NULL;
+	struct typec_displayport_data* dp_data = state->data;
 
 	data = typec_mux_get_drvdata(mux);
-	if (!data)
+	if (!data || !dp_data)
 		return 0;
 
 	if (data->mtk_dp->num_typec_switches == 1)
@@ -6374,7 +6375,7 @@ static int mtk_dp_typec_mux_set(struct typec_mux_dev *mux, struct typec_mux_stat
 	mutex_lock(&data->mtk_dp->typec_selector_lock);
 
 	data->dp_connected = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
-			      state->alt->mode == USB_TYPEC_DP_MODE);
+			      state->alt->mode == USB_TYPEC_DP_MODE && dp_data->status & DP_STATUS_HPD_STATE);
 
 	if (data->dp_connected) {
 		drm_dbg_kms(data->mtk_dp->drm_dev, "[DPTX] mux_set dp_connected: c0=%d, c1=%d\n",

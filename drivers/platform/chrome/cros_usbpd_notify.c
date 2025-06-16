@@ -54,7 +54,7 @@ void cros_usbpd_unregister_notify(struct notifier_block *nb)
 EXPORT_SYMBOL_GPL(cros_usbpd_unregister_notify);
 
 static void cros_usbpd_get_event_and_notify(struct device  *dev,
-					    struct cros_ec_device *ec_dev)
+					    struct cros_ec_device *ec_dev, bool mux)
 {
 	struct ec_response_host_event_status host_event_status;
 	u32 event = 0;
@@ -81,6 +81,9 @@ static void cros_usbpd_get_event_and_notify(struct device  *dev,
 	event = host_event_status.status;
 
 send_notify:
+	if (mux)
+		event |= 1 << 31;
+	dev_err(dev, "mux: %d event: %u", (int)mux, event);
 	blocking_notifier_call_chain(&cros_usbpd_notifier_list, event, NULL);
 }
 
@@ -176,7 +179,7 @@ static int cros_usbpd_notify_plat(struct notifier_block *nb,
 
 	if (host_event & (EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU) |
 			  EC_HOST_EVENT_MASK(EC_HOST_EVENT_USB_MUX))) {
-		cros_usbpd_get_event_and_notify(pdnotify->dev, ec_dev);
+		cros_usbpd_get_event_and_notify(pdnotify->dev, ec_dev, host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_USB_MUX));
 		return NOTIFY_OK;
 	}
 	return NOTIFY_DONE;

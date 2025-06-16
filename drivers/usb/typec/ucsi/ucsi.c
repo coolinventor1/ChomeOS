@@ -1226,7 +1226,8 @@ static void ucsi_handle_connector_change(struct work_struct *work)
 	struct ucsi *ucsi = con->ucsi;
 	enum typec_role role;
 	u64 command;
-	int ret;
+	int ret, i;
+	u8 response[11];
 
 	mutex_lock(&con->lock);
 
@@ -1296,6 +1297,24 @@ static void ucsi_handle_connector_change(struct work_struct *work)
 	if (con->status.change & UCSI_CONSTAT_BC_CHANGE ||
 	    con->status.change & UCSI_CONSTAT_SINK_PATH_CHANGE)
 		ucsi_port_psy_changed(con);
+
+	if (con->status.change & BIT(3)) {
+		command = 0x16 | UCSI_CONNECTOR_NUMBER(con->num);
+
+		ret = ucsi_send_command_common(ucsi, command, response,
+				       11, false);
+		if (ret < 0) {
+			dev_err(ucsi->dev, "%s: GET_ATTENTION_VDO failed (%d)\n",
+			__func__, ret);
+			goto out_unlock;
+		}
+		for (i = 0; i < UCSI_MAX_ALTMODES; i++) {
+			if (con->port_altmode[i]->svid == USB_TYPEC_DP_SID) {
+				typec_altmode_attention(con->port_altmode[i], response[7] & BIT(7) ? DP_STATUS_HPD_STATE : 0);
+				break;
+			}
+		}
+	}
 
 out_unlock:
 	mutex_unlock(&con->lock);

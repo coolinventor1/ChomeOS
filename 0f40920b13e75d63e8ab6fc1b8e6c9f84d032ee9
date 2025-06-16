@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b549739_0031a2bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2025-06-16T07:31:59Z",
+      "side": 1,
+      "message": "should be typo \"stress\", perhaps can add suspend_resume command as well. for example: suspend_stress_test -c 500",
+      "revId": "0f40920b13e75d63e8ab6fc1b8e6c9f84d032ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

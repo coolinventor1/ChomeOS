@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3020ef_a805e2dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-17T15:59:26Z",
+      "side": 1,
+      "message": "Hi Alon. This is for a M138 backport. I don\u0027t see the yolo approval for the kernel repo, but I wanted to give you a chance to check this.",
+      "revId": "a1916225a3c0a81503f8721f1fe5819f59c794b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

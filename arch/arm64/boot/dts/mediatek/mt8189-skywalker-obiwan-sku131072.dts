@@ -6,13 +6,9 @@
 #include "mt8189-skywalker-obiwan.dtsi"
 
 / {
-	model = "Google Obiwan sku1/7 board";
-	compatible = "google,obiwan-sku1", "google,obiwan-sku7",
+	model = "Google Obiwan sku131072/131074 board";
+	compatible = "google,obiwan-sku131072", "google,obiwan-sku131074",
 		     "google,obiwan", "mediatek,mt8189";
-};
-
-&ap_i2c_tchscr {
-	status = "disabled";
 };
 
 &keyboard_controller {

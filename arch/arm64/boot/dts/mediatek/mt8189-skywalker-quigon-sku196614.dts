@@ -6,7 +6,7 @@
 #include "mt8189-skywalker-obiwan.dtsi"
 
 / {
-	model = "Google Quigon sku10 board";
-	compatible = "google,obiwan-sku10", "google,obiwan",
+	model = "Google Quigon sku196614 board";
+	compatible = "google,obiwan-sku196614", "google,obiwan",
 		     "mediatek,mt8189";
 };

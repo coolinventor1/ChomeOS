@@ -2164,6 +2164,7 @@
 				clocks = <&topckgen_clk CLK_TOP_USB2_PHY_RF_P0_EN>;
 				clock-names = "ref";
 				#phy-cells = <1>;
+				mediatek,pre-emphasis = <1>;
 			};
 
 			u3port0: usb-phy@11e83000 {

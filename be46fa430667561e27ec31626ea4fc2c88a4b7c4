@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b92307_b1817db0",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-18T03:47:38Z",
+      "side": 1,
+      "message": "We need to do `mtk_venc_mem_alloc()` regardless of the FW type. I would rewrite this into:\n```suggestion\n\n\tif (mtk_vcodec_fw_get_type(fw) \u003d\u003d VCP) {\n\t\tdev \u003d mtk_vcodec_fw_get_io_dev(fw);\n\t\tif (!dev) {\n\t\t\tmtk_venc_err(inst-\u003ectx, \"failed get vcp io device\");\n\t\t\treturn -ENODEV;\n\t\t}\n\t} else if (mtk_vcodec_fw_get_type(fw) \u003d\u003d SCP) {\n\t\tdev \u003d \u0026inst-\u003ectx-\u003edev-\u003eplat_dev-\u003edev;\n\t} else {\n\t\tmtk_venc_err(inst-\u003ectx, \"failed get fw type\");\n\t\treturn -ENODEV;\n\t}\n\n\tif (mtk_venc_mem_alloc(inst, dev, \u0026bufs-\u003erc_code))\n\t\treturn -ENOMEM;\n\n\tif (mtk_vcodec_fw_get_type(fw) \u003d\u003d SCP) {\n\t\ttmp_va \u003d mtk_vcodec_fw_map_dm_addr(fw, bufs-\u003erc_code.pa);\n\t\tmemcpy(bufs-\u003erc_code.va, tmp_va, bufs-\u003erc_code.size);\n\t}\n```",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 2
+      },
+      "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

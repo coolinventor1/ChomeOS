@@ -22,6 +22,40 @@
       },
       "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecbda0c6_bc8ab75f",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-18T06:51:31Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tif (venc_alloc_rc_buf(inst))\n```",
+      "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1b6e7c_84624859",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-18T06:51:31Z",
+      "side": 1,
+      "message": "Cast from `void *` to or from any other pointer type is not needed.",
+      "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

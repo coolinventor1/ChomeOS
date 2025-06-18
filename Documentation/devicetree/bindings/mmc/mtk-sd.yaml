@@ -24,6 +24,7 @@ properties:
           - mediatek,mt8135-mmc
           - mediatek,mt8173-mmc
           - mediatek,mt8183-mmc
+          - mediatek,mt8189-mmc
           - mediatek,mt8196-mmc
           - mediatek,mt8516-mmc
       - items:
@@ -312,6 +313,32 @@ allOf:
             - const: pclk_cg
             - const: axi_cg
             - const: ahb_cg
+
+  - if:
+      properties:
+        compatible:
+          contains:
+            const: mediatek,mt8189-mmc
+    then:
+      properties:
+        clocks:
+         items:
+            - description: source clock
+            - description: bus clock used for internal register access
+            - description: independent source clock gate
+            - description: HCLK which used for host
+            - description: crypto clock used for data encrypt/decrypt (optional)
+            - description: peripheral bus clock gate
+            - description: AXI bus clock gate
+        clock-names:
+          items:
+            - const: source
+            - const: bus_clk
+            - const: source_cg
+            - const: hclk
+            - const: crypto
+            - const: pclk_cg
+            - const: axi_cg
 
 unevaluatedProperties: false
 

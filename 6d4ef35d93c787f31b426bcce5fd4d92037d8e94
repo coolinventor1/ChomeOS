@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f78d97d8_0054ea11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 3965653
+      },
+      "writtenOn": "2025-06-19T00:03:25Z",
+      "side": 1,
+      "message": "is it possible override this line in mt8189-skywalker-anakin.dtsi? since it is a common dtsi here. it might impact others.",
+      "revId": "6d4ef35d93c787f31b426bcce5fd4d92037d8e94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

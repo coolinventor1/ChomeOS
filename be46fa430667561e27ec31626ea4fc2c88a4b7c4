@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4de9b9_f2d1f49f",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-06-19T02:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b92307_b1817db0",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 2
+      },
+      "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecbda0c6_bc8ab75f",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da658555_3afb8954",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-06-19T02:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecbda0c6_bc8ab75f",
+      "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1b6e7c_84624859",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-06-18T06:51:31Z",
       "side": 1,
       "message": "Cast from `void *` to or from any other pointer type is not needed.",
+      "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78252f8_e6a4d665",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c",
+        "patchSetId": 48
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-06-19T02:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1b6e7c_84624859",
       "revId": "be46fa430667561e27ec31626ea4fc2c88a4b7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

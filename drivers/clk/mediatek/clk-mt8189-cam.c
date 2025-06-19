@@ -110,13 +110,13 @@ static const struct mtk_clk_desc cam_rb_mcd = {
 
 static const struct of_device_id of_match_clk_mt8189_cam[] = {
 	{
-		.compatible = "mediatek,mt8189-camsys_main",
+		.compatible = "mediatek,mt8189-camsys-main",
 		.data = &cam_m_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-camsys_rawa",
+		.compatible = "mediatek,mt8189-camsys-rawa",
 		.data = &cam_ra_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-camsys_rawb",
+		.compatible = "mediatek,mt8189-camsys-rawb",
 		.data = &cam_rb_mcd,
 	}, {
 		/* sentinel */

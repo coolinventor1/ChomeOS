@@ -96,7 +96,7 @@ static const struct mtk_clk_desc ven1_mcd = {
 
 static const struct of_device_id of_match_clk_mt8189_vcodec[] = {
 	{
-		.compatible = "mediatek,mt8189-vdec_core",
+		.compatible = "mediatek,mt8189-vdec-core",
 		.data = &vdec_core_mcd,
 	}, {
 		.compatible = "mediatek,mt8189-venc",

@@ -200,13 +200,13 @@ static const struct of_device_id of_match_clk_mt8189_mmsys[] = {
 		.compatible = "mediatek,mt8189-dispsys",
 		.data = &mm_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-gce_d",
+		.compatible = "mediatek,mt8189-gce-d",
 		.data = &gce_d_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-gce_m",
+		.compatible = "mediatek,mt8189-gce-m",
 		.data = &gce_m_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-mm_infra",
+		.compatible = "mediatek,mt8189-mm-infra",
 		.data = &mminfra_config_mcd,
 	}, {
 		/* sentinel */

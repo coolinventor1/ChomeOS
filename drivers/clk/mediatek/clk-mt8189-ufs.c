@@ -84,10 +84,10 @@ static const struct mtk_clk_desc ufscfg_pdn_reg_mcd = {
 
 static const struct of_device_id of_match_clk_mt8189_ufs[] = {
 	{
-		.compatible = "mediatek,mt8189-ufscfg_ao",
+		.compatible = "mediatek,mt8189-ufscfg-ao",
 		.data = &ufscfg_ao_reg_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-ufscfg_pdn",
+		.compatible = "mediatek,mt8189-ufscfg-pdn",
 		.data = &ufscfg_pdn_reg_mcd,
 	}, {
 		/* sentinel */

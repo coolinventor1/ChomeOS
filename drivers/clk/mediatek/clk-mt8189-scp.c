@@ -75,7 +75,7 @@ static const struct of_device_id of_match_clk_mt8189_scp[] = {
 		.compatible = "mediatek,mt8189-scp",
 		.data = &scp_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-scp_i2c",
+		.compatible = "mediatek,mt8189-scp-i2c",
 		.data = &scp_iic_mcd,
 	}, {
 		/* sentinel */

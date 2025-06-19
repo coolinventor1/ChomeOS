@@ -740,10 +740,12 @@ static const struct mtk_mux vlp_ck_muxes[] = {
 			VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET, VLP_CLK_CFG_2_CLR,
 			24, 2, VLP_CLK_CFG_UPDATE, TOP_MUX_SCP_IIC_SHIFT),
 	/* VLP_CLK_CFG_3 */
-	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_SPI_HIGH_SPD_SEL, "vlp_scp_spi_sel", vlp_scp_spi_hs_parents,
+	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_SPI_HIGH_SPD_SEL, "vlp_scp_spi_hs_sel",
+			vlp_scp_spi_hs_parents,
 			VLP_CLK_CFG_3, VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR,
 			0, 2, VLP_CLK_CFG_UPDATE, TOP_MUX_SCP_SPI_HIGH_SPD_SHIFT),
-	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_IIC_HIGH_SPD_SEL, "vlp_scp_iic_sel", vlp_scp_iic_hs_parents,
+	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_IIC_HIGH_SPD_SEL, "vlp_scp_iic_hs_sel",
+			vlp_scp_iic_hs_parents,
 			VLP_CLK_CFG_3, VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR,
 			8, 2, VLP_CLK_CFG_UPDATE, TOP_MUX_SCP_IIC_HIGH_SPD_SHIFT),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SSPM_ULPOSC_SEL, "vlp_sspm_ulposc_sel", vlp_sspm_ulposc_parents,
@@ -2411,25 +2413,25 @@ static const struct of_device_id of_match_clk_mt8189[] = {
 		.compatible = "mediatek,mt8189-apmixedsys",
 		.data = clk_mt8189_apmixed_probe,
 	}, {
-		.compatible = "mediatek,mt8189-dbg_ao",
+		.compatible = "mediatek,mt8189-dbg-ao",
 		.data = clk_mt8189_dbgao_probe,
 	}, {
 		.compatible = "mediatek,mt8189-dem",
 		.data = clk_mt8189_dem_probe,
 	}, {
-		.compatible = "mediatek,mt8189-dvfsrc_top",
+		.compatible = "mediatek,mt8189-dvfsrc-top",
 		.data = clk_mt8189_dvfsrc_top_probe,
 	}, {
 		.compatible = "mediatek,mt8189-topckgen",
 		.data = clk_mt8189_top_probe,
 	}, {
-		.compatible = "mediatek,mt8189-vlp_ao_ckgen",
+		.compatible = "mediatek,mt8189-vlp-ao-ckgen",
 		.data = clk_mt8189_vlpcfg_ao_reg_probe,
 	}, {
-		.compatible = "mediatek,mt8189-vlpcfg_reg_bus",
+		.compatible = "mediatek,mt8189-vlpcfg-reg-bus",
 		.data = clk_mt8189_vlpcfg_reg_probe,
 	}, {
-		.compatible = "mediatek,mt8189-vlp_ckgen",
+		.compatible = "mediatek,mt8189-vlp-ckgen",
 		.data = clk_mt8189_vlp_ck_probe,
 	}, {
 		/* sentinel */

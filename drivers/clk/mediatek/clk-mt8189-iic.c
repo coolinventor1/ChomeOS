@@ -126,16 +126,16 @@ static const struct mtk_clk_desc impws_mcd = {
 
 static const struct of_device_id of_match_clk_mt8189_iic[] = {
 	{
-		.compatible = "mediatek,mt8189-iic_wrap_e",
+		.compatible = "mediatek,mt8189-iic-wrap-e",
 		.data = &impe_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-iic_wrap_en",
+		.compatible = "mediatek,mt8189-iic-wrap-en",
 		.data = &impen_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-iic_wrap_s",
+		.compatible = "mediatek,mt8189-iic-wrap-s",
 		.data = &imps_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-iic_wrap_ws",
+		.compatible = "mediatek,mt8189-iic-wrap-ws",
 		.data = &impws_mcd,
 	}, {
 		/* sentinel */

@@ -45,7 +45,7 @@ static const struct mtk_clk_desc mfg_mcd = {
 
 static const struct of_device_id of_match_clk_mt8189_mfg[] = {
 	{
-		.compatible = "mediatek,mt8189-mfgsys",
+		.compatible = "mediatek,mt8189-mfgcfg",
 		.data = &mfg_mcd,
 	}, {
 		/* sentinel */

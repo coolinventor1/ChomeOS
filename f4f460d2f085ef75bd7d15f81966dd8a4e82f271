@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbf82a4_f473b2fa",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-19T07:19:53Z",
+      "side": 1,
+      "message": "What about VPU?",
+      "revId": "f4f460d2f085ef75bd7d15f81966dd8a4e82f271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ad2917_73f2d4b3",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-19T07:19:53Z",
+      "side": 1,
+      "message": "Side note:\n\nI think it would make sense to rename this function and the callback that uses to something like `mtk_vcodec_fw_da_to_va()`.\n\nFirst, this matches existing names in kernel code (such as remoteproc). Second, a \"map\" operation implies \"mapping\" some memory in that then needs to be unmapped.",
+      "range": {
+        "startLine": 492,
+        "startChar": 11,
+        "endLine": 492,
+        "endChar": 36
+      },
+      "revId": "f4f460d2f085ef75bd7d15f81966dd8a4e82f271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

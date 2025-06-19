@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8956f14_effb8c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2025-06-19T09:03:33Z",
+      "side": 1,
+      "message": "The changes look good to me. Probably want to remove the printk and replace them with proper debug messages though.",
+      "revId": "cad844682f7f52bcb0d39c4b241bd782146c9f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

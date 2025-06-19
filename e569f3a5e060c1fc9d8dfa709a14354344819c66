@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090c9d32_36eb64a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-19T07:22:17Z",
+      "side": 1,
+      "message": "Nit: commit message should mention MT8189.",
+      "revId": "e569f3a5e060c1fc9d8dfa709a14354344819c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

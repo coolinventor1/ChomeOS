@@ -60,6 +60,11 @@
 	};
 };
 
+&mt6359_vpa_buck_reg {
+	regulator-min-microvolt = <1000000>;
+	regulator-always-on;
+};
+
 &mt6359_vfe28_ldo_reg {
 	regulator-always-on;
 };
@@ -397,12 +402,6 @@
 			sound-dai = <&rt5650>;
 		};
 	};
-
-	dai-link-2 {
-		codec {
-			sound-dai = <&rt5650>;
-		};
-	};
 };
 
 &spi1 {
@@ -429,6 +428,10 @@
 	bus-width = <8>;
 	max-frequency = <200000000>;
 	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+	mmc-hs400-1_8v;
+	mmc-hs400-enhanced-strobe;
+	supports-cqe;
 	cap-mmc-hw-reset;
 	no-sdio;
 	no-sd;

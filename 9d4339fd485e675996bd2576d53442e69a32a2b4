@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7636ee_90ea7569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2025-06-19T06:45:44Z",
+      "side": 1,
+      "message": "You may need to rebase your CLs to fix the merge conflict. Thanks!",
+      "revId": "9d4339fd485e675996bd2576d53442e69a32a2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

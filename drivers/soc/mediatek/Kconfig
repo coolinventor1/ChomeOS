@@ -181,3 +181,13 @@ config MTK_MMDVFS
 	  , such as display, camera, mdp and video codec. Say no if your device
 	  does not need to do DVFS for Multimedia hardwares.
 endmenu
+
+config MT8189_REGULATOR_COUPLER
+	bool "MediaTek MT8189 Regulator Coupler driver"
+	default ARCH_MEDIATEK
+	depends on REGULATOR
+	help
+	  Say yes here to add support for MediaTek SoC MT8189 GPU voltage
+	  control using regulator coupler. VGPU and VSRAM_GPU voltage need
+	  to be linked to switch, regulator coupler can make VSRAM_GPU
+	  on/off link to VGPU on/off.

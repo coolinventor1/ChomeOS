@@ -417,17 +417,22 @@ static void fsnotify_put_mark_wake(struct fsnotify_mark *mark)
 	}
 }
 
-bool fsnotify_prepare_user_wait(struct fsnotify_iter_info *iter_info)
+bool fsnotify_prepare_user_wait(struct fsnotify_iter_info *iter_info,
+				u32 *num_gets)
 	__releases(&fsnotify_mark_srcu)
 {
 	int type;
 
+	*num_gets = 0;
 	fsnotify_foreach_iter_type(type) {
 		/* This can fail if mark is being removed */
 		if (!fsnotify_get_mark_safe(iter_info->marks[type])) {
 			__release(&fsnotify_mark_srcu);
 			goto fail;
 		}
+
+		if (iter_info->marks[type])
+			*num_gets += 1;
 	}
 
 	/*
@@ -440,19 +445,26 @@ bool fsnotify_prepare_user_wait(struct fsnotify_iter_info *iter_info)
 	return true;
 
 fail:
-	for (type--; type >= 0; type--)
+	for (type--; type >= 0; type--) {
 		fsnotify_put_mark_wake(iter_info->marks[type]);
+		if (iter_info->marks[type])
+			*num_gets -= 1;
+	}
 	return false;
 }
 
-void fsnotify_finish_user_wait(struct fsnotify_iter_info *iter_info)
+void fsnotify_finish_user_wait(struct fsnotify_iter_info *iter_info,
+			       u32 *num_gets)
 	__acquires(&fsnotify_mark_srcu)
 {
 	int type;
 
 	iter_info->srcu_idx = srcu_read_lock(&fsnotify_mark_srcu);
-	fsnotify_foreach_iter_type(type)
+	fsnotify_foreach_iter_type(type) {
 		fsnotify_put_mark_wake(iter_info->marks[type]);
+		if (iter_info->marks[type])
+			*num_gets -= 1;
+	}
 }
 
 /*

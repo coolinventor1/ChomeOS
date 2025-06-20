@@ -525,9 +525,9 @@
 		clocks = <&topckgen_clk CLK_TOP_SFLASH_SEL>,
 			 <&pericfg_ao_clk CLK_PERAO_SFLASH>,
 			 <&pericfg_ao_clk CLK_PERAO_SFLASH_F>,
-			 /*<&pericfg_ao_clk CLK_PERAO_SFLASH_H>*/
+			 <&pericfg_ao_clk CLK_PERAO_SFLASH_H>,
 			 <&pericfg_ao_clk CLK_PERAO_SFLASH_P>;
-		clock-names = "spi", "sf", "axi", "axi_s";
+		clock-names = "spi", "sf", "axi_f", "axi_h", "axi_p";
 		assigned-clocks = <&topckgen_clk CLK_TOP_SFLASH_SEL>;
 		assigned-clock-parents = <&topckgen_clk CLK_TOP_UNIVPLL_D6_D8>;
 		interrupts = <GIC_SPI 390 IRQ_TYPE_LEVEL_HIGH 0>;

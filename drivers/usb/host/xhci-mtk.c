@@ -565,7 +565,6 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	mtk->dev = dev;
-
 	ret = xhci_mtk_vregs_get(mtk);
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to get regulators\n");

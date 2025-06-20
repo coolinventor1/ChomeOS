@@ -108,6 +108,24 @@ struct mtk_xsphy {
 	int src_coef;    /* coefficient for slew rate calibrate */
 };
 
+void xsphy_top_reset(struct mtk_xsphy *xsphy)
+{
+	void __iomem *map_addr;
+	u32 reg_val;
+
+	map_addr = ioremap(0x11036000, 4);
+	if (!map_addr)
+		dev_err(xsphy->dev, "Failed to remap 0x11036000 address\n");
+
+	reg_val = ioread32(map_addr);
+	reg_val |= (1 << 22);
+	iowrite32(reg_val, map_addr);
+	udelay(1);
+	reg_val &= ~(1 << 22);
+	iowrite32(reg_val, map_addr);
+
+	iounmap(map_addr);
+}
 static void u2_phy_slew_rate_calibrate(struct mtk_xsphy *xsphy,
 					struct xsphy_instance *inst)
 {
@@ -459,7 +477,7 @@ static int mtk_xsphy_probe(struct platform_device *pdev)
 
 	xsphy->dev = dev;
 	platform_set_drvdata(pdev, xsphy);
-
+	xsphy_top_reset(xsphy);
 	glb_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	/* optional, may not exist if no u3 phys */
 	if (glb_res) {

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c239f9d5_9600eb50",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-20T09:16:22Z",
+      "side": 1,
+      "message": "Set the `by_plat_isr_kp_clr_vio_hook` to NULL for SMPUs and you can simply check `if (mpu-\u003eby_plat_isr_kp_clr_vio_hook)` here.",
+      "revId": "148e75fd370f9ec65dbfc7c3f83c6309020ed142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698b5615_1e1fcc44",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-20T09:16:22Z",
+      "side": 1,
+      "message": "You\u0027ll need to change the compatible string to seperate `n` and `s` ones.",
+      "revId": "148e75fd370f9ec65dbfc7c3f83c6309020ed142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879bc6e6_54325c57",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-06-20T09:16:22Z",
+      "side": 1,
+      "message": "Move these hooks to platform data so that you don\u0027t need to determine which hooks to set during runtime by irq number (which is not allowed).",
+      "revId": "148e75fd370f9ec65dbfc7c3f83c6309020ed142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

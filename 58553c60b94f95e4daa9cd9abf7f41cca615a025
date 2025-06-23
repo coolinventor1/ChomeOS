@@ -16,6 +16,24 @@
       "message": "The cherry-pick itself looks good, but I wonder if this is still effective given that we\u0027re reverting the change in oemcrypto? Or, do you plan to re-land it after the builder is resolved?",
       "revId": "58553c60b94f95e4daa9cd9abf7f41cca615a025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397e37bf_d550242e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-06-23T16:20:23Z",
+      "side": 1,
+      "message": "This change is independent of the oemcrypto fix (https://chrome-internal-review.googlesource.com/c/chromeos/platform/arc-oemcrypto/+/8354205). That said, I am planning to re-land the oemcrypto change after fixing the compilation issue.",
+      "parentUuid": "4c599c99_a014c646",
+      "revId": "58553c60b94f95e4daa9cd9abf7f41cca615a025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

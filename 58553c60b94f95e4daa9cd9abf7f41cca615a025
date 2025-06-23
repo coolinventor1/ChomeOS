@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c599c99_a014c646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-23T03:45:48Z",
+      "side": 1,
+      "message": "The cherry-pick itself looks good, but I wonder if this is still effective given that we\u0027re reverting the change in oemcrypto? Or, do you plan to re-land it after the builder is resolved?",
+      "revId": "58553c60b94f95e4daa9cd9abf7f41cca615a025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

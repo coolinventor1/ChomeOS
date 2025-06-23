@@ -16,6 +16,24 @@
       "message": "I try to upload again from console by git pull and rebase, then merge these sequential patches(reviewed). No conflicts were occurred during the process.",
       "revId": "e60b6dd0bb6fc6b4914682dc36813842a4d7f2e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4bcc78_c39758ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2025-06-23T06:15:19Z",
+      "side": 1,
+      "message": "It should be the UI issue for a CL chain. Since it has passed the check from the bot(Sean Paul), I think we can ignore it.",
+      "parentUuid": "a7621c91_5089b9a1",
+      "revId": "e60b6dd0bb6fc6b4914682dc36813842a4d7f2e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

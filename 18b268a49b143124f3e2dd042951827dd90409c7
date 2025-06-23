@@ -16,6 +16,24 @@
       "message": "I think you should check the return value of `regmap_read` instead of depending on the default value?",
       "revId": "18b268a49b143124f3e2dd042951827dd90409c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ee8dda_1ef71cf4",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-06-23T08:14:37Z",
+      "side": 1,
+      "message": "Agree that it\u0027s not a good practice.\n\nPlease look for `regmap_read()` usages across the file and add the error handling in `mtk_hwv_is_done()`, `mtk_hwv_is_disable_done()`, `scpsys_hwv_power_off()` and `scpsys_hwv_power_on()`.\nAnd then you can also remove `\u003d 0` on declaration (preferred but optional).",
+      "parentUuid": "69b3a25f_3fe2bda7",
+      "revId": "18b268a49b143124f3e2dd042951827dd90409c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "e4b40d5acb13e2f4484bc2ee0c2b7be54ebcbdf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816c6959_bcf7b995",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-06-23T10:15:19Z",
+      "side": 1,
+      "message": "I think if the period is constrained to integer, there might be issues when the channel count is odd. ALSA\u0027s validation algorithm is quite complex, and it seems the validation fails because the buffer_size step and period_size step are not multiples.\nAnd this `if` is mainly intended to minimize the impact.",
+      "parentUuid": "baf681e4_453a859c",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "e4b40d5acb13e2f4484bc2ee0c2b7be54ebcbdf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

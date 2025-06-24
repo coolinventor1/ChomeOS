@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad50ef8_f8d58376",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-06-24T01:30:06Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (readl_poll_timeout_atomic(mtk_dp,\n\t\tmtk_dp-\u003edata-\u003ephyd_dig_glb_offset + DP_PHY_DIG_GLB_STATUS_02,\n\t\tphyd_rdy_status, phyd_rdy_status \u0026 phyd_rdy_bmp, 0, 10)) {\n\t\t\tdrm_dbg_kms(mtk_dp-\u003edrm_dev, \"Polling tx_ln status fail %x\\n\",\n\t\t\tphyd_rdy_status);\n\t\t\treturn;\n\t\t}\n\t}\n\tdrm_dbg_kms(mtk_dp-\u003edrm_dev, \"Polling tx_ln status pass\\n\");\n```",
+      "range": {
+        "startLine": 2982,
+        "startChar": 0,
+        "endLine": 2993,
+        "endChar": 81
+      },
+      "revId": "a3f84250c800bdc740032af1b04a3f2649e3aa8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

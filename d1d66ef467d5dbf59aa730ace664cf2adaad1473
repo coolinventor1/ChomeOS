@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df63bedb_fd673331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-06-24T11:45:11Z",
+      "side": 1,
+      "message": "Marked as unresolved.",
+      "revId": "d1d66ef467d5dbf59aa730ace664cf2adaad1473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a71a36_e7211303",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-06-24T11:45:11Z",
+      "side": 1,
+      "message": "Maybe use a variable to make it easier to shrink the char per line.\n`void *reg \u003d mtk_dp-\u003ephyd_regs + mtk_dp-\u003edata-\u003ephyd_dig_glb_offset + DP_PHY_DIG_GLB_STATUS_02;`",
+      "range": {
+        "startLine": 2975,
+        "startChar": 31,
+        "endLine": 2976,
+        "endChar": 72
+      },
+      "revId": "d1d66ef467d5dbf59aa730ace664cf2adaad1473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6cd1c3_51931743",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-06-24T11:45:11Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we add this into while condition like this?\n```\nwhile (retry_times \u003c DP_LT_RETRY_LIMIT \u0026\u0026\n       loop \u003c DPTX_TRAIN_MAX_ITERATION \u0026\u0026\n       !mtk_dp-\u003etraining_info.cr_done);\n```",
+      "range": {
+        "startLine": 5137,
+        "startChar": 4,
+        "endLine": 5137,
+        "endChar": 33
+      },
+      "revId": "d1d66ef467d5dbf59aa730ace664cf2adaad1473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

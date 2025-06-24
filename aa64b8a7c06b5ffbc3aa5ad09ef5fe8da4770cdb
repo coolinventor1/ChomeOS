@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8297fc_a6ce4590",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-24T09:20:59Z",
+      "side": 1,
+      "message": "Don\u0027t we need to revert the clk changes on error, just like what you did in `mt8189_afe_disable_apll()`?",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 29
+      },
+      "revId": "aa64b8a7c06b5ffbc3aa5ad09ef5fe8da4770cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c985de6_cfebcb18",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-24T09:20:59Z",
+      "side": 1,
+      "message": "- mt8189_afe_enable_top_cg() never returns an error\n- If `mt8189_afe_enable_top_cg()` may return error, you should make it undo the changes on error instead of undoing it from the caller.",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 21
+      },
+      "revId": "aa64b8a7c06b5ffbc3aa5ad09ef5fe8da4770cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda84f5e_821889fd",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-24T09:20:59Z",
+      "side": 1,
+      "message": "These comments look weird.",
+      "range": {
+        "startLine": 657,
+        "startChar": 1,
+        "endLine": 659,
+        "endChar": 39
+      },
+      "revId": "aa64b8a7c06b5ffbc3aa5ad09ef5fe8da4770cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e8b3fe_63ae0d9e",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-06-24T09:20:59Z",
+      "side": 1,
+      "message": "You have a couple of functions that always return 0. Should they just be `void` if they never fail?",
+      "range": {
+        "startLine": 686,
+        "startChar": 4,
+        "endLine": 686,
+        "endChar": 33
+      },
+      "revId": "aa64b8a7c06b5ffbc3aa5ad09ef5fe8da4770cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

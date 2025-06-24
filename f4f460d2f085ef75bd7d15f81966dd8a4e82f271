@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a7b8282_9098e1d7",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-06-24T08:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fbf82a4_f473b2fa",
+      "revId": "f4f460d2f085ef75bd7d15f81966dd8a4e82f271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "55ad2917_73f2d4b3",
         "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
         "patchSetId": 49

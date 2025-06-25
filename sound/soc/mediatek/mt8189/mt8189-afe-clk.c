@@ -597,8 +597,6 @@ int mt8189_mck_enable(struct mtk_base_afe *afe, int mck_id, int rate)
 		dev_err(afe->dev, "invalid div_clk_id %d\n", div_clk_id);
 		return -EINVAL;
 	}
-	if (div_clk_id == MT8189_CLK_TOP_APLL12_DIV_TDMOUT_B)
-		rate = rate * 16;
 
 	ret = mt8189_afe_enable_clk(afe, afe_priv->clk[div_clk_id]);
 	if (ret)

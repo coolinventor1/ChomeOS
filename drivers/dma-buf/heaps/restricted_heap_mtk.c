@@ -13,6 +13,7 @@
 #include <linux/module.h>
 #include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
+#include <linux/set_memory.h>
 #include <linux/sizes.h>
 #include <linux/slab.h>
 #include <linux/tee_drv.h>
@@ -176,6 +177,31 @@ static int mtk_tee_service_call(struct tee_context *tee_ctx, u32 session,
 		else
 			ret = -EOPNOTSUPP;
 	}
+	return ret;
+}
+
+static int stage1_memory_unmap(bool enable, struct sg_table *sgt)
+{
+	struct sg_page_iter piter;
+	struct page *page;
+	int ret = 0;
+
+	pr_debug("%s: Stage-1 memory unmap/map, enable=%d",
+				__func__, enable);
+
+	for_each_sgtable_page(sgt, &piter, 0) {
+		page = sg_page_iter_page(&piter);
+		if (enable)
+			ret = set_direct_map_invalid_noflush(page);
+		else
+			ret = set_direct_map_default_noflush(page);
+		if (ret) {
+			pr_debug("%s: Stage-1 memory unmap/map fail, enable=%d, ret=%d\n",
+				__func__, enable, ret);
+			return ret;
+		}
+	}
+
 	return ret;
 }
 
@@ -370,6 +396,7 @@ static int mtk_tee_restrict_memory(struct restricted_heap *rheap, struct restric
 			goto tee_secmem_free;
 		sg_set_page(buf->sg_table.sgl, phys_to_page(pa_tee), buf->size, 0);
 		buf->restricted_addr = r_addr;
+		stage1_memory_unmap(true, &buf->sg_table);
 		return 0;
 	}
 
@@ -409,7 +436,7 @@ static int mtk_tee_restrict_memory(struct restricted_heap *rheap, struct restric
 		sg_set_page(sg, phys_to_page(tee_sg_item->pa),
 			    tee_sg_item->length, 0);
 	}
-
+	stage1_memory_unmap(true, &buf->sg_table);
 	tee_shm_put(sg_shm);
 	kfree(tee_sg_buf);
 	buf->restricted_addr = r_addr;
@@ -428,6 +455,7 @@ tee_secmem_free:
 
 static void mtk_tee_unrestrict_memory(struct restricted_heap *rheap, struct restricted_buffer *buf)
 {
+	stage1_memory_unmap(false, &buf->sg_table);
 	sg_free_table(&buf->sg_table);
 	mtk_tee_secmem_free(rheap, buf->restricted_addr);
 }

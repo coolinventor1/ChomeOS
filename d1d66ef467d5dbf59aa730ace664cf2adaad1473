@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6156a8_8e3bf226",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2976,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-06-25T01:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a71a36_e7211303",
+      "range": {
+        "startLine": 2975,
+        "startChar": 31,
+        "endLine": 2976,
+        "endChar": 72
+      },
+      "revId": "d1d66ef467d5dbf59aa730ace664cf2adaad1473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa6cd1c3_51931743",
@@ -72,6 +96,30 @@
       "writtenOn": "2025-06-24T11:45:11Z",
       "side": 1,
       "message": "Shouldn\u0027t we add this into while condition like this?\n```\nwhile (retry_times \u003c DP_LT_RETRY_LIMIT \u0026\u0026\n       loop \u003c DPTX_TRAIN_MAX_ITERATION \u0026\u0026\n       !mtk_dp-\u003etraining_info.cr_done);\n```",
+      "range": {
+        "startLine": 5137,
+        "startChar": 4,
+        "endLine": 5137,
+        "endChar": 33
+      },
+      "revId": "d1d66ef467d5dbf59aa730ace664cf2adaad1473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76b1d22_79e84243",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-06-25T01:54:27Z",
+      "side": 1,
+      "message": "As discussed, it also needs to wait the EQ training done, hence can not add the cr_done condition.",
+      "parentUuid": "fa6cd1c3_51931743",
       "range": {
         "startLine": 5137,
         "startChar": 4,

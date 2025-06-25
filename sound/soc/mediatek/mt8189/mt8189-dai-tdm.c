@@ -516,6 +516,7 @@ static const struct snd_soc_dapm_route mtk_dai_tdm_routes[] = {
 
 	{"TDM_DPTX", NULL, "DPTX_OUT_MUX"},
 	{"TDM_DPTX", NULL, "TDM_DPTX_BCK"},
+	{"TDM_DPTX", NULL, "TDM_CG"},
 
 	{"TDM_BCK", NULL, "TDM_MCK"},
 	{"TDM_DPTX_BCK", NULL, "TDM_DPTX_MCK"},

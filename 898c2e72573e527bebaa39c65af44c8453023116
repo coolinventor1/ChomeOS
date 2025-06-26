@@ -52,6 +52,24 @@
       "parentUuid": "81c1cc9b_eb512c6a",
       "revId": "898c2e72573e527bebaa39c65af44c8453023116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab140eb6_173edb7a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-06-26T08:11:35Z",
+      "side": 1,
+      "message": "No, we can not do that at this.\nAccording to the CTS spec., it must read the 00200h-00205h at the same time and can not be read separately. If do so, the cts item will fail.",
+      "parentUuid": "caaf88a9_580714ca",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

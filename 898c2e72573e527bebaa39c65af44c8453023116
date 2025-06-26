@@ -16,6 +16,24 @@
       "message": "What\u0027s the purpose of this read? I don\u0027t see where `tmp` is being used?",
       "revId": "898c2e72573e527bebaa39c65af44c8453023116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c1cc9b_eb512c6a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-06-26T06:30:30Z",
+      "side": 1,
+      "message": "For pass the CTS, after Sink de-asserts HPD, the spec. request source should do it.\n\nFor ex: 4.2.2.8\n7.\nWait until the Source DUT reads DPCD Link Status field (AUX read of addresses 00200h-00205h or 2002h-2003h, 200Ch-200Fh). Stop the Link Status Read timer. Verify that the Source DUT read 00200h-00205h or 2002h-2003h, 200Ch-200Fh. Verify that the Link Status read occurred within 100ms (120 ms for USB Type C Source) of the rising edge of HPD. \n\nPass1: Source DUT read DPCD addresses 00200h-00205h or 2002h-2003h, 200Ch-200Fh Fail1: Source DUT did not read DPCD addresses 00200h-00205h or 2002h-2003h, 200Ch-200Fh\nPass2: Link Status Read started within 100ms (120 ms for USB Type C Source) Fail2: Link Status Read did not start within 100ms(120 ms for USB Type C Source)",
+      "parentUuid": "4f87cd52_75e9c24c",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f87cd52_75e9c24c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-26T06:08:59Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this read? I don\u0027t see where `tmp` is being used?",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

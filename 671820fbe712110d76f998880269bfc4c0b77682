@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6908a51d_6960257e",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-06-27T04:53:09Z",
+      "side": 1,
+      "message": "Ups, I missed this. It LGTM!",
+      "parentUuid": "e17610e7_a64dd522",
+      "revId": "671820fbe712110d76f998880269bfc4c0b77682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "889df507_f05f4a87",

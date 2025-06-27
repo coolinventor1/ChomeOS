@@ -33,6 +33,24 @@
       "message": "I tested it on R140-16329.0.0 base version, it was very bad, video recording is too laggy.  (CQ image)\n\nI need another run of build, let me CQ+1 again.",
       "revId": "5021eb427d75395d8de9b6782b0e0898bf250b02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3890803_2fce51bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546142
+      },
+      "writtenOn": "2025-06-27T04:52:40Z",
+      "side": 1,
+      "message": "oops, the CQ used cached results, I need to find another way.",
+      "parentUuid": "0a0f134a_8411b780",
+      "revId": "5021eb427d75395d8de9b6782b0e0898bf250b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

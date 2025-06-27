@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a163915_ca3a9bae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2025-06-27T14:01:33Z",
+      "side": 1,
+      "message": "Testing pending, so, please don\u0027t submit.",
+      "revId": "391e6b94d78a7eaf3b91ea7726039899a413f754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

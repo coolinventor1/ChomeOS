@@ -106,6 +106,24 @@
       "parentUuid": "62e5ef35_1f419d2f",
       "revId": "898c2e72573e527bebaa39c65af44c8453023116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e3eec1_bebb86bf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-27T10:41:45Z",
+      "side": 1,
+      "message": "I still think this is like a hack just for passing the CTS. Isn\u0027t the root cause this driver never read 203~205h? I wonder if this dirver should call `drm_dp_dpcd_read_link_status` somewhere.",
+      "parentUuid": "6724780a_d93dfd74",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

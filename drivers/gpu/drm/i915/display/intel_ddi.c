@@ -421,7 +421,7 @@ void intel_ddi_set_dp_msa(const struct intel_crtc_state *crtc_state,
 		    crtc_state->output_format != INTEL_OUTPUT_FORMAT_RGB);
 
 	if (crtc_state->limited_color_range)
-		temp |= DP_MSA_MISC_COLOR_CEA_RGB;
+		temp |= DP_MSA_MISC_COLOR_RGB;
 
 	/*
 	 * As per DP 1.2 spec section 2.3.4.3 while sending

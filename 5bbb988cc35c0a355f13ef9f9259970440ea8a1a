@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ab0037_0a299e70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514994
+      },
+      "writtenOn": "2025-06-30T06:58:32Z",
+      "side": 1,
+      "message": "Done, I have corrected them, thanks.",
+      "parentUuid": "851c7562_fe6c52e7",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "5bbb988cc35c0a355f13ef9f9259970440ea8a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca1c106c_5ff7c728",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a771434_2d3f5026",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514994
+      },
+      "writtenOn": "2025-06-30T06:58:32Z",
+      "side": 1,
+      "message": "Done, I have removed it, thanks.",
+      "parentUuid": "ca1c106c_5ff7c728",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "5bbb988cc35c0a355f13ef9f9259970440ea8a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9466ea14_35cce976",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-27T15:58:03Z",
       "side": 1,
       "message": "Please add the bug tracker that necessitates pulling this patch from upstream.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "5bbb988cc35c0a355f13ef9f9259970440ea8a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fb7e2b_84ff0158",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514994
+      },
+      "writtenOn": "2025-06-30T06:58:32Z",
+      "side": 1,
+      "message": "Done, thanks for pointing it out.",
+      "parentUuid": "9466ea14_35cce976",
       "range": {
         "startLine": 24,
         "startChar": 0,

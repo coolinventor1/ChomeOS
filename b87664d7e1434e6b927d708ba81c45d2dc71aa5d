@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43430e0c_52ce2fa8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T05:26:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75ef8867_79d9af00",
+      "range": {
+        "startLine": 1367,
+        "startChar": 3,
+        "endLine": 1367,
+        "endChar": 4
+      },
+      "revId": "b87664d7e1434e6b927d708ba81c45d2dc71aa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3855ee0a_e2c2f4db",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-30T03:31:44Z",
       "side": 1,
       "message": "Do we use `mmc1` on the reference board?",
+      "range": {
+        "startLine": 1525,
+        "startChar": 1,
+        "endLine": 1525,
+        "endChar": 5
+      },
+      "revId": "b87664d7e1434e6b927d708ba81c45d2dc71aa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80838e3_7d444cd7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T05:26:31Z",
+      "side": 1,
+      "message": "Yes, mmc1 is for SD card",
+      "parentUuid": "3855ee0a_e2c2f4db",
       "range": {
         "startLine": 1525,
         "startChar": 1,

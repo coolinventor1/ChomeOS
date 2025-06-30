@@ -142,6 +142,24 @@
       "parentUuid": "77e3eec1_bebb86bf",
       "revId": "898c2e72573e527bebaa39c65af44c8453023116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5a471c_9a3fc69c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T03:37:12Z",
+      "side": 1,
+      "message": "OK, after a closer look, I think\nmtk_dp_get_sink_count_v2 will read 200h\nmtk_dp_check_sink_cap_v2 will read 201h (under some condition?)\nmtk_dp_link_status_v2 will read 202h-207h (under some condition?)\n\nIsn\u0027t the reason that at least one of them is not being called?",
+      "parentUuid": "8270602b_bdeecd91",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

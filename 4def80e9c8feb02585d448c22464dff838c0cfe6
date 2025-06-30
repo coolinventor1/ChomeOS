@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce070f2_edce2dd0",
+        "filename": "include/dt-bindings/power/mt8189-power.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-30T08:20:51Z",
+      "side": 1,
+      "message": "IIRC this is not used in the device tree. In the driver, use `ARRAY_SIZE` instead.",
+      "revId": "4def80e9c8feb02585d448c22464dff838c0cfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2560ce_58fe5e66",
+        "filename": "include/dt-bindings/power/mt8192-power.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-06-30T08:20:51Z",
+      "side": 1,
+      "message": "Please drop unrelated change.",
+      "revId": "4def80e9c8feb02585d448c22464dff838c0cfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

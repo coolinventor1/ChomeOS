@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2330a91_6108e519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Most of the comments are focused on reducing driver size to make it easier for tracing code.\n\nSince the original plan for thermal driver cannot meet the deadline of cleaning ToT, IMO it\u0027s slightly concerning and I wonder if we can prioritize it.",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58aef826_56e5bc04",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Can we just print out what you want directly instead of using snprintf?\nSame for irq_handler.",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd4611b_750b16c4",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "```suggestion\n\tchar cell_name[8] \u003d {0};\n```",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b88625_31cd3dbd",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tsnprintf(cell_name, sizeof(cell_name), \"e_data%d\", i + 1)\n```",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e658a37_da82045f",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Can we remove this since mt8189 doesn\u0027t have this feature?\nSame for other place",
+      "range": {
+        "startLine": 1319,
+        "startChar": 1,
+        "endLine": 1326,
+        "endChar": 3
+      },
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24604c54_ed2dc142",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "If the sensor is disabled here, when will it be enabled?",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec934f85_42159197",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Move related code to a TEST-ONLY patch",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

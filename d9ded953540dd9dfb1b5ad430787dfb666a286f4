@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d21c084_114f5508",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "d9ded953540dd9dfb1b5ad430787dfb666a286f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92da4520_6770b40d",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Could you move these to a TEST-ONLY patch?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 6
+      },
+      "revId": "d9ded953540dd9dfb1b5ad430787dfb666a286f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e781a6b_b96f5d20",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "When will NULL be passed to this function?",
+      "revId": "d9ded953540dd9dfb1b5ad430787dfb666a286f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996f8d4f_c3264b71",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "```suggestion\n\tdata \u003d readl(LVTSRDATA0_0 + base);\n```",
+      "revId": "d9ded953540dd9dfb1b5ad430787dfb666a286f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c72672_6010608d",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Looks like `ts_offset` will never be 1?\n```suggestion\n\t\twritel(flag, LVTSMONCTL0_0 + base);\n```",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 38
+      },
+      "revId": "d9ded953540dd9dfb1b5ad430787dfb666a286f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31050602_e78e0728",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 84
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-06-30T10:10:01Z",
+      "side": 1,
+      "message": "Can we also move everything related to this flag to a TEST-ONLY patch?",
+      "revId": "d9ded953540dd9dfb1b5ad430787dfb666a286f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

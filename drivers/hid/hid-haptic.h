@@ -53,9 +53,7 @@ struct hid_haptic_device {
 	u16 *hid_usage_map;
 	u32 *duration_map;
 	u16 press_ordinal_orig;
-	u16 press_ordinal_cur;
 	u16 release_ordinal_orig;
-	u16 release_ordinal_cur;
 	struct hid_haptic_effect *effect;
 	struct hid_haptic_effect stop_effect;
 };
@@ -74,3 +72,4 @@ int hid_haptic_input_mapping(struct hid_device *hdev,
 int hid_haptic_input_configured(struct hid_device *hdev,
 				struct hid_haptic_device *haptic,
 				struct hid_input *hi);
+int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device **haptic_ptr);

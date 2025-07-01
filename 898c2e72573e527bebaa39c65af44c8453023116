@@ -178,6 +178,24 @@
       "parentUuid": "8270602b_bdeecd91",
       "revId": "898c2e72573e527bebaa39c65af44c8453023116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293e57b6_c9f07c51",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-07-01T07:46:54Z",
+      "side": 1,
+      "message": "\u003e  The sink_cnt is 1 and it will run mtk_dp_check_sink_cap_v2. And it will not read 2003 because the dpcd not supports mst at this moment and also we do not support automation test too.\n\nI thought it should read 201 when executing `ret \u003d drm_dp_dpcd_read(\u0026mtk_dp-\u003eaux, DPCD_00201, \u0026dpcd_201, 1);`?",
+      "parentUuid": "808846ab_cce156bd",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

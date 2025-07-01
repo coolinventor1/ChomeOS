@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a29dc2_a3eeaff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-01T08:58:12Z",
+      "side": 1,
+      "message": "I updated the change. Please CR+2 again, thanks.",
+      "revId": "29a5fce53aa02ca1e31c1ee6440e94d6fd9f2282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

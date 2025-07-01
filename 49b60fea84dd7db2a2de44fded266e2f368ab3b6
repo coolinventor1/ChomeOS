@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ae796a_d2ae8ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-07-01T09:44:10Z",
+      "side": 1,
+      "message": "Hi all,\n\nThis CL is to add yoda touchpad to platform prober, to fix b:427129615.  \nPlease review, thanks.",
+      "revId": "49b60fea84dd7db2a2de44fded266e2f368ab3b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

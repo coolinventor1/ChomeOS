@@ -18,7 +18,7 @@
 #define HID_HAPTIC_RELEASE_THRESH 180
 
 #define HID_HAPTIC_MODE_DEVICE 0
-#define HID_HAPTIC_MODE_KERNEL 1
+#define HID_HAPTIC_MODE_HOST 1
 
 struct hid_haptic_effect {
 	u8 *report_buf;
@@ -79,3 +79,4 @@ int hid_haptic_input_mapping(struct hid_device *hdev,
 int hid_haptic_input_configured(struct hid_device *hdev,
 				struct hid_haptic_device *haptic,
 				struct hid_input *hi);
+int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device **haptic_ptr);

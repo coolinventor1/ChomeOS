@@ -16,6 +16,46 @@
       "message": "Much thanks for review, updated~",
       "revId": "b5dd1f1a60e729f86dd54e621b1721815400a97d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5b56dc_c5ffe6c9",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-01T08:12:15Z",
+      "side": 1,
+      "message": "Is it okay to not revert previous changes on error?",
+      "revId": "b5dd1f1a60e729f86dd54e621b1721815400a97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8082e42_99442c46",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-dai-pcm.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-01T08:12:15Z",
+      "side": 1,
+      "message": "```suggestion\nenum AUD_PCM1_1X_EN_DOMAIN {\n```\n\nSame for the following usage.",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "b5dd1f1a60e729f86dd54e621b1721815400a97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

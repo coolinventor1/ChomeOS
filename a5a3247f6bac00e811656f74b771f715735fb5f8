@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76067282_15219d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1287426
+      },
+      "writtenOn": "2025-07-02T19:17:52Z",
+      "side": 1,
+      "message": "I believe Shawn need to rebase his changes before backporting",
+      "revId": "a5a3247f6bac00e811656f74b771f715735fb5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

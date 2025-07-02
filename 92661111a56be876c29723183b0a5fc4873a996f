@@ -16,6 +16,24 @@
       "message": "Following example of MT8196 on the mailing list, this file should be moved under `arch/arm64/boot/dts/mediatek/`, since it is not actually a binding (a agreed upon, fixed, interface between the device tree and driver implementation), but simply convenience macros in place of raw numbers that are only used in the device tree.\n\nAlso, please remove the executable permission.",
       "revId": "92661111a56be876c29723183b0a5fc4873a996f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbaad63_240ded3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-02T12:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c42a011_d58b9211",
+      "revId": "92661111a56be876c29723183b0a5fc4873a996f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

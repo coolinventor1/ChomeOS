@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488359e7_25026505",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda-sku0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-07-02T03:54:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "fbcdecc7_3ddc76d6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "4a74495c091fc84521f67c46616cecd0a7272a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63d39659_59b6ad50",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-02T03:22:22Z",
       "side": 1,
       "message": "nit: alignment.",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "4a74495c091fc84521f67c46616cecd0a7272a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4ab6ac_596b0a33",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-07-02T03:54:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63d39659_59b6ad50",
       "range": {
         "startLine": 71,
         "startChar": 40,

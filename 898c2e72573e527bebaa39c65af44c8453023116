@@ -196,6 +196,24 @@
       "parentUuid": "808846ab_cce156bd",
       "revId": "898c2e72573e527bebaa39c65af44c8453023116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ca1a83_fc1971a2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 5655,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-02T07:49:43Z",
+      "side": 1,
+      "message": "I modified the code\n(1) not send\n        // 4.2.1.4, 4.2.2.8, 4.3.2.1, 4.3.2.2, 4.3.2.3, 4.3.2.4\n\t// Request the DUT to read \"200-205h\" or \"2002h-2003h, 200Ch-200Fh\"\n\tdrm_dp_dpcd_read(\u0026mtk_dp-\u003eaux, DP_SINK_COUNT, tmp, 0x6);\n(2) refine the mtk_dp_get_sink_count_v2 to check the consistency of the dpcd_200 and the dpcd_2002.",
+      "parentUuid": "293e57b6_c9f07c51",
+      "revId": "898c2e72573e527bebaa39c65af44c8453023116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

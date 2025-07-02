@@ -16,6 +16,29 @@
       "message": "Hi all,\n\nThis CL is to add more SKUs and devices supports on yoda.\nPlease review, thanks.",
       "revId": "4a74495c091fc84521f67c46616cecd0a7272a45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d39659_59b6ad50",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-02T03:22:22Z",
+      "side": 1,
+      "message": "nit: alignment.",
+      "range": {
+        "startLine": 71,
+        "startChar": 40,
+        "endLine": 71,
+        "endChar": 48
+      },
+      "revId": "4a74495c091fc84521f67c46616cecd0a7272a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa16fdd2_6e2c2584",
+        "filename": "include/dt-bindings/power/mt8189-power.h",
+        "patchSetId": 54
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3471520
+      },
+      "writtenOn": "2025-07-02T13:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce070f2_edce2dd0",
+      "revId": "4def80e9c8feb02585d448c22464dff838c0cfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e2560ce_58fe5e66",

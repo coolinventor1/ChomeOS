@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0100d0c3_eb2e16aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 19
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-02T06:23:10Z",
+      "side": 1,
+      "message": "I believe I also mentioned this for the binding, but please place the optional \"crypto\" clock at the end of the list.",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 39
+      },
+      "revId": "f04ae0969a7aae1a32e558b8de6f55386e2a97ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

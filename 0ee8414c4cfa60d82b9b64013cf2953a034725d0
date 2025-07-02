@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60ecc59_4416d900",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-02T06:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0ee1dc2_4a00483b",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 27
+      },
+      "revId": "0ee8414c4cfa60d82b9b64013cf2953a034725d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a850faf7_3d1c427b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102e4e4f_7bc06d69",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-02T06:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a850faf7_3d1c427b",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 43
+      },
+      "revId": "0ee8414c4cfa60d82b9b64013cf2953a034725d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eca9f17_c742c187",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-30T08:05:44Z",
       "side": 1,
       "message": "```suggestion\n\t\tclocks \u003d \u003c\u0026topckgen_clk CLK_TOP_MSDC30_1_SEL\u003e,\n\t\t\t \u003c\u0026topckgen_clk CLK_TOP_MSDC30_1_HCLK_SEL\u003e,\n\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_MSDC1\u003e,\n\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_MSDC1_H\u003e,\n\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_MSDC1_SLV_H\u003e,\n\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_MSDC1_MST_F\u003e;\n```",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 43
+      },
+      "revId": "0ee8414c4cfa60d82b9b64013cf2953a034725d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6594acb8_16bc54f9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-02T06:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eca9f17_c742c187",
       "range": {
         "startLine": 432,
         "startChar": 0,

@@ -16,6 +16,24 @@
       "message": "Just want to confirm you don\u0027t need any information from downstream port.",
       "revId": "8b63196cc47dd2bf2edf25ff5a48586459c4f86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8101de_9dc825f2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 3838,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-02T09:42:19Z",
+      "side": 1,
+      "message": "Yes, we do not need it.\nThanks for the reminder.",
+      "parentUuid": "b4c5e88c_a57bc761",
+      "revId": "8b63196cc47dd2bf2edf25ff5a48586459c4f86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

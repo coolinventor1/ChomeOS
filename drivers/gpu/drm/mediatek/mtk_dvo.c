@@ -208,6 +208,8 @@ struct mtk_dvo_conf {
 	u32 pixels_per_iter;
 	bool edge_cfg_in_mmsys;
 	bool has_commit;
+	bool is_dp;
+	bool hfp_adjustment_for_bs;
 };
 
 static struct mtk_dvo_gs_info mtk_dvo_gs[MTK_DVO_GSL_MAX] = {
@@ -590,6 +592,13 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	hsync.back_porch = vm.hback_porch / dvo->conf->pixels_per_iter;
 	hsync.front_porch = vm.hfront_porch / dvo->conf->pixels_per_iter;
 
+	if (dvo->conf->hfp_adjustment_for_bs) {
+		/* Tuning the DVO H front porch to generate BS normally */
+		u16 hfp_adjustment = 0;
+		hsync.back_porch += (hsync.front_porch - hfp_adjustment);
+		hsync.front_porch = hfp_adjustment;
+	}
+
 	hsync.shift_half_line = false;
 	vsync_lodd.sync_width = vm.vsync_len;
 	vsync_lodd.back_porch = vm.vback_porch;
@@ -612,11 +621,13 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 
 	mtk_dvo_info_queue_start(dvo);
 	mtk_dvo_buffer_ctrl(dvo);
-	mtk_dvo_trailing_blank_setting(dvo);
 
-	mtk_dvo_get_gs_level(dvo);
-	mtk_dvo_golden_setting(dvo);
-	mtk_dvo_sodi_setting(dvo, mode);
+	if (!dvo->conf->is_dp) {
+		mtk_dvo_trailing_blank_setting(dvo);
+		mtk_dvo_get_gs_level(dvo);
+		mtk_dvo_golden_setting(dvo);
+		mtk_dvo_sodi_setting(dvo, mode);
+	}
 
 	if (dvo->conf->pixels_per_iter)
 		mtk_dvo_shadow_ctrl(dvo);
@@ -907,6 +918,7 @@ static const struct mtk_dvo_conf mt8189_conf = {
 static int mtk_dvo_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct device_node *endpoint, *port;
 	struct mtk_dvo *dvo;
 	int ret;
 
@@ -963,20 +975,34 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	dvo->irq = platform_get_irq(pdev, 0);
 	if (dvo->irq < 0)
 		return dvo->irq;
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
-	dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
-	if (IS_ERR(dvo->next_bridge)) {
-		dev_info(dev, "[eDPTX] Found bridge node: %pOF faile!!!!!!!!\n", dev->of_node);
-		return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
-				     "Failed to get bridge\n");
-	}
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
-	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	platform_set_drvdata(pdev, dvo);
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+
+	if (!dvo->conf->is_dp) {
+		dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
+		if (IS_ERR(dvo->next_bridge))
+			return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
+					      "Failed to get bridge node: %pOF\n", dev->of_node);
+	} else {
+		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
+		if (!endpoint)
+			return dev_err_probe(dev, -ENODEV, "Failed to find endpoint!\n");
+
+		/* To support MST,
+		 * the DP bridge (dp-tx) driver registers one bridge per input port.
+		 * which is different from devm_drm_of_get_bridge.
+		 */
+		port = of_graph_get_remote_port(endpoint);
+		of_node_put(endpoint);
+		if (!port)
+			return dev_err_probe(dev, -ENODEV, "Failed to find remote port!\n");
+
+		dvo->next_bridge = of_drm_find_bridge(port);
+		of_node_put(port);
+		if (!dvo->next_bridge)
+			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to find next bridge!\n");
+	}
+	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	dvo->bridge.funcs = &mtk_dvo_bridge_funcs;
 	dvo->bridge.of_node = dev->of_node;

@@ -16,6 +16,24 @@
       "message": "Thank you Sergey!",
       "revId": "bb913d7bd13e08ae7414c66c28afc606b1ae073b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51683e7a_ea12dbce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-07-03T10:37:06Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "9137115a_4afab847",
+      "revId": "bb913d7bd13e08ae7414c66c28afc606b1ae073b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

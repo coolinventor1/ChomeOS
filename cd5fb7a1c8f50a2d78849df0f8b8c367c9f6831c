@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78693ffe_a393d3f4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 3842,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T08:15:17Z",
+      "side": 1,
+      "message": "If it\u0027s CTS that wants you to read the reg but you don\u0027t need to check anything, add a comment to explain that.",
+      "parentUuid": "5df41403_4b40aa2d",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5777ba1d_8745fe90",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 32
@@ -77,6 +95,23 @@
         "endLine": 5120,
         "endChar": 19
       },
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8234db1b_b43efd99",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T08:15:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure why you need a second `loop++` here - so loop can be added twice in one while{} loop..?",
       "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

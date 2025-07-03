@@ -78,6 +78,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acdd395d_230dd76b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5099,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T10:14:48Z",
+      "side": 1,
+      "message": "I\u0027m tried to compare the DP spec and this loop, and it\u0027s just my two cents about how you might be able to further improve this training flow and make it easier to read.\nIf you think that doesn\u0027t make sense or doesn\u0027t apply in practice, just let me know and we can skip this.\n\nThe idea is to only keep one variable for looping (up to 5), which I believe it should be enough. No second `loop`, no `control` needed. The workflow is more streamlined.\n\nIIUC from the code, EQ training can only happen after CR training is done, so maybe you can simplify the flow like this:\n\n```\n/* check HPD */\nif (!mtk_dp-\u003etraining_info.cable_plug_in)\n    ...\n\n/* write 0x21 to DPCD_00102... */\n/* seems like only need once, so don\u0027t put in loop */\n\n/* CR training */\nfor (retry \u003d 0; retry \u003c 5; retry++) {\n    /* check HPD (if need to check repeatedly) */\n    if (!mtk_dp-\u003etraining_info.cable_plug_in)\n        ...\n\n    mtk_dp_training_check_swing_pre_v2(...);\n\n    /* write to DPCD_00103, CR training etc... */\n\n    if (drm_dp_clock_recovery_ok(dpcd_202, lane_count)) {\n        /* success */\n        mtk_dp-\u003etraining_info.cr_done \u003d true;\n        break;\n    } else {\n        /* fail, leave it to you to figure out what to do when DPCD_00206 \u003d\u003d 0x3 */\n        /* e.g. break the loop? contrinue retrying? */\n    }\n}\nif (!mtk_dp-\u003etraining_info.cr_done)\n    goto training_fail;\n\n/* write 0x07, 0x22 or 0x23 to DPCD_00102... */\n/* seems like only need once, so don\u0027t put in loop */\n\n/* EQ training */\nfor (retry \u003d 0; retry \u003c 5; retry++) {\n    /* check HPD (if need to check repeatedly) */\n    if (!mtk_dp-\u003etraining_info.cable_plug_in)\n        ...\n\n    mtk_dp_training_check_swing_pre_v2(...);\n\n    /* write to DPCD_00103, EQ training etc... */\n\n    if (!drm_dp_clock_recovery_ok(dpcd_202, lane_count)) {\n        mtk_dp-\u003etraining_info.cr_done \u003d false;\n        mtk_dp-\u003etraining_info.eq_done \u003d false;\n        break;\n    }\n\n    if (drm_dp_channel_eq_ok(dpcd_202, lane_count)) {\n        /* success */\n        mtk_dp-\u003etraining_info.eq_done \u003d true;\n        break;\n    } else {\n        /* fail, do something and break/retry? */\n    }\n}\n\n/* post-EQ training work */\n\nif (!mtk_dp-\u003etraining_info.eq_done)\n    goto training_fail;\n\n/* post-work after training all done... */\nreturn DP_LT_PASS;\n\ntraining_fail:\ndev_err(mtk_dp-\u003edev, \"[DPTX] Training Fail\\n\");\nreturn mtk_dp_check_training_res_v2(...);\n```\n\nBut again, I\u0027m not sure if my understanding is fully correct... so just another thoughts. Up to you.",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fed3ad7_3595bf52",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 32
@@ -95,6 +112,23 @@
         "endLine": 5120,
         "endChar": 19
       },
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac7c68e_56a86c1c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5140,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T10:14:48Z",
+      "side": 1,
+      "message": "IIRC this will later make the loop stop and without further doing EQ training. Is that expected?",
       "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

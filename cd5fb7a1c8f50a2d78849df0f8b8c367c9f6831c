@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745e0e84_ab8e06c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T07:46:10Z",
+      "side": 1,
+      "message": "As for the retry flow I\u0027m still thinking if there\u0027s a more organized way to do that.",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df41403_4b40aa2d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 3842,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T07:46:10Z",
+      "side": 1,
+      "message": "I guess you want to check the value (0x80?) after reading?",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5777ba1d_8745fe90",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T07:46:10Z",
+      "side": 1,
+      "message": "`dpcd_200c` seems unused now.",
+      "range": {
+        "startLine": 5077,
+        "startChar": 48,
+        "endLine": 5077,
+        "endChar": 62
+      },
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fed3ad7_3595bf52",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5120,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-03T07:46:10Z",
+      "side": 1,
+      "message": "AFAIK nothing changes `temp[4]` and `temp[5]` after drm_dp_dpcd_read() is gone?\n\nIf so, drop these lines.",
+      "range": {
+        "startLine": 5118,
+        "startChar": 0,
+        "endLine": 5120,
+        "endChar": 19
+      },
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

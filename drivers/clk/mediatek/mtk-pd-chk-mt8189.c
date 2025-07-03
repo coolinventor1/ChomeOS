@@ -82,53 +82,6 @@ static void dump_power_event(void)
  * The clk names in Mediatek CCF.
  */
 
-/* afe */
-struct pd_check_swcg afe_swcgs[] = {
-	SWCG("afe_dl0_dac_tml"),
-	SWCG("afe_dl0_dac_hires"),
-	SWCG("afe_dl0_dac"),
-	SWCG("afe_dl0_predis"),
-	SWCG("afe_dl0_nle"),
-	SWCG("afe_pcm0"),
-	SWCG("afe_cm1"),
-	SWCG("afe_cm0"),
-	SWCG("afe_hw_gain23"),
-	SWCG("afe_hw_gain01"),
-	SWCG("afe_fm_i2s"),
-	SWCG("afe_mtkaifv4"),
-	SWCG("afe_dmic1_aht"),
-	SWCG("afe_dmic1_adc_hires"),
-	SWCG("afe_dmic1_tml"),
-	SWCG("afe_dmic1_adc"),
-	SWCG("afe_dmic0_aht"),
-	SWCG("afe_dmic0_adc_hires"),
-	SWCG("afe_dmic0_tml"),
-	SWCG("afe_dmic0_adc"),
-	SWCG("afe_ul0_aht"),
-	SWCG("afe_ul0_adc_hires"),
-	SWCG("afe_ul0_tml"),
-	SWCG("afe_ul0_adc"),
-	SWCG("afe_etdm_in1"),
-	SWCG("afe_etdm_in0"),
-	SWCG("afe_etdm_out4"),
-	SWCG("afe_etdm_out1"),
-	SWCG("afe_etdm_out0"),
-	SWCG("afe_tdm_out"),
-	SWCG("afe_general4_asrc"),
-	SWCG("afe_general3_asrc"),
-	SWCG("afe_general2_asrc"),
-	SWCG("afe_general1_asrc"),
-	SWCG("afe_general0_asrc"),
-	SWCG("afe_connsys_i2s_asrc"),
-	SWCG("afe_audio_hopping_ck"),
-	SWCG("afe_audio_f26m_ck"),
-	SWCG("afe_apll1_ck"),
-	SWCG("afe_apll2_ck"),
-	SWCG("afe_h208m_ck"),
-	SWCG("afe_apll_tuner2"),
-	SWCG("afe_apll_tuner1"),
-	SWCG(NULL),
-};
 /* ufscfg_pdn_reg */
 struct pd_check_swcg ufscfg_pdn_reg_swcgs[] = {
 	SWCG("ufscfg_ufshci_ufs"),
@@ -281,7 +234,6 @@ struct subsys_cgs_check {
 };
 
 struct subsys_cgs_check mtk_subsys_check[] = {
-	{MT8189_CHK_PD_AUDIO, PD_NULL, afe_swcgs, afe},
 	{MT8189_CHK_PD_MFG0, PD_NULL, mfg_swcgs, mfg},
 	{MT8189_CHK_PD_DIS0, MT8189_CHK_PD_MM_INFRA, dispsys_config_swcgs, mm},
 	{MT8189_CHK_PD_ISP_IMG1, MT8189_CHK_PD_MM_INFRA, imgsys1_swcgs, imgsys1},

@@ -807,6 +807,15 @@ void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base)
 					 1000000);
 }
 
+unsigned int mtk_dvo_encoder_index(struct device *dev)
+{
+	struct mtk_dvo *dvo = dev_get_drvdata(dev);
+	unsigned int encoder_index = drm_encoder_index(&dvo->encoder);
+
+	dev_dbg(dev, "encoder index:%d\n", encoder_index);
+	return encoder_index;
+}
+
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
@@ -896,6 +905,20 @@ static const struct mtk_dvo_conf mt8189_conf = {
 	.has_commit = true,
 	.dimension_mask = HFP_MASK,
 	.hvsize_mask = PIC_HSIZE_MASK,
+};
+
+static const struct mtk_dvo_conf mt8189_dp_conf = {
+	.cal_factor = mt8196_calculate_factor,
+	.out_np_sel = 0X2,
+	.reg_h_fre_con = 0xb0,
+	.max_clock_khz = 640000,
+	.output_fmts = mt8196_output_fmts,
+	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
+	.pixels_per_iter = 4,
+	.has_commit = true,
+	.dimension_mask = HFP_MASK,
+	.hvsize_mask = PIC_HSIZE_MASK,
+	.is_dp = true,
 };
 
 static int mtk_dvo_probe(struct platform_device *pdev)
@@ -1011,6 +1034,7 @@ static void mtk_dvo_remove(struct platform_device *pdev)
 static const struct of_device_id mtk_dvo_of_ids[] = {
 	{ .compatible = "mediatek,mt8196-edp-dvo", .data = &mt8196_conf },
 	{ .compatible = "mediatek,mt8189-edp-dvo", .data = &mt8189_conf },
+	{ .compatible = "mediatek,mt8189-dp-dvo", .data = &mt8189_dp_conf },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, mtk_dvo_of_ids);

@@ -324,8 +324,6 @@ static const struct mtk_fixed_factor vlp_ck_divs[] = {
 };
 
 static const struct mtk_fixed_factor top_divs[] = {
-	FACTOR(CLK_TOP_CCIPLL, "ccipll_ck", "ccipll", 1, 1),
-	FACTOR(CLK_TOP_MAINPLL, "mainpll_ck", "mainpll", 1, 1),
 	FACTOR(CLK_TOP_MAINPLL_D3, "mainpll_d3", "mainpll", 1, 3),
 	FACTOR(CLK_TOP_MAINPLL_D4, "mainpll_d4", "mainpll", 1, 4),
 	FACTOR(CLK_TOP_MAINPLL_D4_D2, "mainpll_d4_d2", "mainpll", 1, 8),
@@ -344,7 +342,6 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_MAINPLL_D7_D4, "mainpll_d7_d4", "mainpll", 1, 28),
 	FACTOR(CLK_TOP_MAINPLL_D7_D8, "mainpll_d7_d8", "mainpll", 1, 56),
 	FACTOR(CLK_TOP_MAINPLL_D9, "mainpll_d9", "mainpll", 1, 9),
-	FACTOR(CLK_TOP_UNIVPLL, "univpll_ck", "univpll", 1, 1),
 	FACTOR(CLK_TOP_UNIVPLL_D2, "univpll_d2", "univpll", 1, 2),
 	FACTOR(CLK_TOP_UNIVPLL_D3, "univpll_d3", "univpll", 1, 3),
 	FACTOR(CLK_TOP_UNIVPLL_D4, "univpll_d4", "univpll", 1, 4),
@@ -380,8 +377,6 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_APLL2_D4, "apll2_d4", "apll2", 1, 4),
 	FACTOR(CLK_TOP_APLL2_D8, "apll2_d8", "apll2", 1, 8),
 	FACTOR(CLK_TOP_APLL2_D3, "apll2_d3", "apll2", 1, 3),
-	FACTOR(CLK_TOP_MFGPLL, "mfgpll_ck", "mfgpll", 1, 1),
-	FACTOR(CLK_TOP_MMPLL, "mmpll_ck", "mmpll", 1, 1),
 	FACTOR(CLK_TOP_MMPLL_D4, "mmpll_d4", "mmpll", 1, 4),
 	FACTOR(CLK_TOP_MMPLL_D4_D2, "mmpll_d4_d2", "mmpll", 1, 8),
 	FACTOR(CLK_TOP_MMPLL_D4_D4, "mmpll_d4_d4", "mmpll", 1, 16),
@@ -393,26 +388,19 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12),
 	FACTOR(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7),
 	FACTOR(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9),
-	FACTOR(CLK_TOP_TVDPLL1, "tvdpll1_ck", "tvdpll1", 1, 1),
 	FACTOR(CLK_TOP_TVDPLL1_D2, "tvdpll1_d2", "tvdpll1", 1, 2),
 	FACTOR(CLK_TOP_TVDPLL1_D4, "tvdpll1_d4", "tvdpll1", 1, 4),
 	FACTOR(CLK_TOP_TVDPLL1_D8, "tvdpll1_d8", "tvdpll1", 1, 8),
 	FACTOR(CLK_TOP_TVDPLL1_D16, "tvdpll1_d16", "tvdpll1", 92, 1473),
-	FACTOR(CLK_TOP_TVDPLL2, "tvdpll2_ck", "tvdpll2", 1, 1),
 	FACTOR(CLK_TOP_TVDPLL2_D2, "tvdpll2_d2", "tvdpll2", 1, 2),
 	FACTOR(CLK_TOP_TVDPLL2_D4, "tvdpll2_d4", "tvdpll2", 1, 4),
 	FACTOR(CLK_TOP_TVDPLL2_D8, "tvdpll2_d8", "tvdpll2", 1, 8),
 	FACTOR(CLK_TOP_TVDPLL2_D16, "tvdpll2_d16", "tvdpll2", 92, 1473),
-	FACTOR(CLK_TOP_ETHPLL, "ethpll_ck", "ethpll", 1, 1),
 	FACTOR(CLK_TOP_ETHPLL_D2, "ethpll_d2", "ethpll", 1, 2),
 	FACTOR(CLK_TOP_ETHPLL_D8, "ethpll_d8", "ethpll", 1, 8),
 	FACTOR(CLK_TOP_ETHPLL_D10, "ethpll_d10", "ethpll", 1, 10),
-	FACTOR(CLK_TOP_EMIPLL, "emipll_ck", "emipll", 1, 1),
-	FACTOR(CLK_TOP_MSDCPLL, "msdcpll_ck", "msdcpll", 1, 1),
 	FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
-	FACTOR(CLK_TOP_UFSPLL, "ufspll_ck", "ufspll", 1, 1),
 	FACTOR(CLK_TOP_UFSPLL_D2, "ufspll_d2", "ufspll", 1, 2),
-	FACTOR(CLK_TOP_APUPLL, "apupll_ck", "apupll", 1, 1),
 	FACTOR(CLK_TOP_CLKRTC, "clkrtc", "clk32k", 1, 1),
 	FACTOR(CLK_TOP_RTC32K_CK_I, "rtc32k_i", "clk32k", 1, 1),
 	FACTOR(CLK_TOP_TCK_26M_MX9, "tck_26m_mx9_ck", "clk26m", 1, 1),
@@ -825,8 +813,8 @@ static const char * const disp0_parents[] = {
 	"mainpll_d6",
 	"univpll_d6",
 	"mmpll_d6",
-	"tvdpll1_ck",
-	"tvdpll2_ck",
+	"tvdpll1",
+	"tvdpll2",
 	"univpll_d4",
 	"mmpll_d4"
 };
@@ -923,7 +911,7 @@ static const char * const spi5_parents[] = {
 
 static const char * const msdc_macro_0p_parents[] = {
 	"tck_26m_mx9_ck",
-	"msdcpll_ck",
+	"msdcpll",
 	"mmpll_d5_d4",
 	"univpll_d4_d2"
 };
@@ -936,7 +924,7 @@ static const char * const msdc5hclk_parents[] = {
 
 static const char * const msdc50_0_parents[] = {
 	"tck_26m_mx9_ck",
-	"msdcpll_ck",
+	"msdcpll",
 	"msdcpll_d2",
 	"mainpll_d6_d2",
 	"mainpll_d4_d4",
@@ -949,12 +937,12 @@ static const char * const aes_msdcfde_parents[] = {
 	"mainpll_d4_d2",
 	"mainpll_d6",
 	"mainpll_d4_d4",
-	"msdcpll_ck"
+	"msdcpll"
 };
 
 static const char * const msdc_macro_1p_parents[] = {
 	"tck_26m_mx9_ck",
-	"msdcpll_ck",
+	"msdcpll",
 	"mmpll_d5_d4",
 	"univpll_d4_d2"
 };
@@ -976,7 +964,7 @@ static const char * const msdc30_1_h_parents[] = {
 
 static const char * const msdc_macro_2p_parents[] = {
 	"tck_26m_mx9_ck",
-	"msdcpll_ck",
+	"msdcpll",
 	"mmpll_d5_d4",
 	"univpll_d4_d2"
 };
@@ -1365,8 +1353,8 @@ static const char * const mdp0_parents[] = {
 	"mainpll_d6",
 	"univpll_d6",
 	"mmpll_d6",
-	"tvdpll1_ck",
-	"tvdpll2_ck",
+	"tvdpll1",
+	"tvdpll2",
 	"univpll_d4",
 	"mmpll_d4"
 };
@@ -1536,7 +1524,7 @@ static const char * const apll_tdmout_m_parents[] = {
 
 static const char * const mfg_sel_mfgpll_parents[] = {
 	"mfg_ref_sel",
-	"mfgpll_ck"
+	"mfgpll"
 };
 
 static const struct mtk_mux top_muxes[] = {

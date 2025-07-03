@@ -817,9 +817,14 @@ static int get_pages_per_zspage(int class_size)
 	return max_usedpc_order;
 }
 
+static struct zspage *__page_zspage(struct page *page)
+{
+	return (struct zspage *)page->private;
+}
+
 static struct zspage *get_zspage(struct page *page)
 {
-	struct zspage *zspage = (struct zspage *)page->private;
+	struct zspage *zspage = __page_zspage(page);
 
 	BUG_ON(zspage->magic != ZSPAGE_MAGIC);
 	return zspage;
@@ -1912,7 +1917,10 @@ static bool zs_page_isolate(struct page *page, isolate_mode_t mode)
 	VM_BUG_ON_PAGE(!PageMovable(page), page);
 	VM_BUG_ON_PAGE(PageIsolated(page), page);
 
-	zspage = get_zspage(page);
+	/* ... but zspage might have been already destroyed */
+	zspage = __page_zspage(page);
+	if (WARN_ON_ONCE(!zspage))
+		return false;
 
 	/*
 	 * Without class lock, fullness could be stale while class_idx is okay
@@ -1979,7 +1987,13 @@ static int zs_page_migrate(struct address_space *mapping, struct page *newpage,
 	VM_BUG_ON_PAGE(!PageMovable(page), page);
 	VM_BUG_ON_PAGE(!PageIsolated(page), page);
 
-	zspage = get_zspage(page);
+	/*
+	 * zspage could have been destroyed in between ->isolate and ->migrate
+	 * calls, because zspage chain-page gets unlocked after ->isolate.
+	 */
+	zspage = __page_zspage(page);
+	if (!zspage)
+		return MIGRATEPAGE_SUCCESS;
 
 	/* Concurrent compactor cannot migrate any subpage in zspage */
 	migrate_write_lock(zspage);
@@ -2093,7 +2107,11 @@ static void zs_page_putback(struct page *page)
 	VM_BUG_ON_PAGE(!PageMovable(page), page);
 	VM_BUG_ON_PAGE(!PageIsolated(page), page);
 
-	zspage = get_zspage(page);
+	zspage = __page_zspage(page);
+	/* just in case */
+	if (WARN_ON_ONCE(!zspage))
+		return;
+
 	get_zspage_mapping(zspage, &class_idx, &fg);
 	mapping = page_mapping(page);
 	pool = mapping->private_data;

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03911bb_547bcd90",
+        "filename": "drivers/base/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-07-03T09:08:35Z",
+      "side": 1,
+      "message": "Ditto. Seems like a conflict?",
+      "range": {
+        "startLine": 1279,
+        "startChar": 0,
+        "endLine": 1287,
+        "endChar": 84
+      },
+      "revId": "40dfc8e815687fe003bf74e84000dc9bd62ce688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

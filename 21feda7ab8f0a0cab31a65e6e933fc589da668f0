@@ -46,6 +46,30 @@
       },
       "revId": "21feda7ab8f0a0cab31a65e6e933fc589da668f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21049e5b_6c44dc98",
+        "filename": "drivers/base/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-07-03T09:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260ef8da_6011ecea",
+      "range": {
+        "startLine": 2015,
+        "startChar": 0,
+        "endLine": 2024,
+        "endChar": 84
+      },
+      "revId": "21feda7ab8f0a0cab31a65e6e933fc589da668f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

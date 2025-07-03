@@ -228,6 +228,7 @@
 		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
 		vcc33-supply = <&pp3300_tchscr_x>;
 		vccio-supply = <&pp1800_tchscr_report_disable>;
+		status = "fail-needs-probe";
 	};
 
 	/* goodix touchscreen */
@@ -239,6 +240,7 @@
 		pinctrl-0 = <&touchscreen_pins>;
 		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
 		vdd-supply = <&pp3300_tchscr_x>;
+		status = "fail-needs-probe";
 	};
 };
 

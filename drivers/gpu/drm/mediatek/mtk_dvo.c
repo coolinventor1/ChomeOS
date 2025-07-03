@@ -208,6 +208,7 @@ struct mtk_dvo_conf {
 	u32 pixels_per_iter;
 	bool edge_cfg_in_mmsys;
 	bool has_commit;
+	bool is_dp;
 };
 
 static struct mtk_dvo_gs_info mtk_dvo_gs[MTK_DVO_GSL_MAX] = {
@@ -613,11 +614,13 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 
 	mtk_dvo_info_queue_start(dvo);
 	mtk_dvo_buffer_ctrl(dvo);
-	mtk_dvo_trailing_blank_setting(dvo);
 
-	mtk_dvo_get_gs_level(dvo);
-	mtk_dvo_golden_setting(dvo);
-	mtk_dvo_sodi_setting(dvo, mode);
+	if (!dvo->conf->is_dp) {
+		mtk_dvo_trailing_blank_setting(dvo);
+		mtk_dvo_get_gs_level(dvo);
+		mtk_dvo_golden_setting(dvo);
+		mtk_dvo_sodi_setting(dvo, mode);
+	}
 
 	if (dvo->conf->pixels_per_iter)
 		mtk_dvo_shadow_ctrl(dvo);
@@ -910,6 +913,7 @@ static const struct mtk_dvo_conf mt8189_conf = {
 static int mtk_dvo_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct device_node *endpoint, *port;
 	struct mtk_dvo *dvo;
 	int ret;
 
@@ -970,20 +974,39 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	dvo->irq = platform_get_irq(pdev, 0);
 	if (dvo->irq < 0)
 		return dvo->irq;
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
-	dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
-	if (IS_ERR(dvo->next_bridge)) {
-		dev_info(dev, "[eDPTX] Found bridge node: %pOF faile!!!!!!!!\n", dev->of_node);
-		return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
-				     "Failed to get bridge\n");
-	}
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
-	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	platform_set_drvdata(pdev, dvo);
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+
+	if (!dvo->conf->is_dp) {
+		dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
+		if (IS_ERR(dvo->next_bridge)) {
+			dev_err(dev, "[eDPTX] Found bridge node: %pOF faile!!!!!!!!\n",
+				dev->of_node);
+			return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
+					"Failed to get bridge\n");
+		}
+	} else {
+		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
+		if (!endpoint) {
+			dev_err(dev, "[DPTX] fail to find endpoint!\n");
+			return -ENODEV;
+		}
+
+		port = of_graph_get_remote_port(endpoint);
+		of_node_put(endpoint);
+		if (!port) {
+			dev_err(dev, "[DPTX] fail to find remote port!\n");
+			return -ENODEV;
+		}
+
+		dvo->next_bridge = of_drm_find_bridge(port);
+		of_node_put(port);
+		if (!dvo->next_bridge) {
+			dev_err(dev, "[DPTX] fail to find next bridge\n");
+			return -EPROBE_DEFER;
+		}
+	}
+	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	dvo->bridge.funcs = &mtk_dvo_bridge_funcs;
 	dvo->bridge.of_node = dev->of_node;

@@ -22,6 +22,30 @@
       },
       "revId": "9fe7c0e7a864c5c97c93e83898fa86da902e39b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd076478_b23e675b",
+        "filename": "drivers/base/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-07-03T09:25:02Z",
+      "side": 1,
+      "message": "Hmm curious, I synced from Cider-V. let me try again.",
+      "parentUuid": "659cc18e_e345da79",
+      "range": {
+        "startLine": 2408,
+        "startChar": 0,
+        "endLine": 2416,
+        "endChar": 52
+      },
+      "revId": "9fe7c0e7a864c5c97c93e83898fa86da902e39b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

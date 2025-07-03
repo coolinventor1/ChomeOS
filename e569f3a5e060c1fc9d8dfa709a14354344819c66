@@ -16,6 +16,24 @@
       "message": "Nit: commit message should mention MT8189.",
       "revId": "e569f3a5e060c1fc9d8dfa709a14354344819c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192b84f8_481c1fa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-03T03:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "090c9d32_36eb64a2",
+      "revId": "e569f3a5e060c1fc9d8dfa709a14354344819c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

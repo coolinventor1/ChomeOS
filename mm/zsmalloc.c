@@ -756,9 +756,14 @@ out:
 	return newfg;
 }
 
+static struct zspage *__page_zspage(struct page *page)
+{
+	return (struct zspage *)page_private(page);
+}
+
 static struct zspage *get_zspage(struct page *page)
 {
-	struct zspage *zspage = (struct zspage *)page_private(page);
+	struct zspage *zspage = __page_zspage(page);
 
 	BUG_ON(zspage->magic != ZSPAGE_MAGIC);
 	return zspage;
@@ -1823,7 +1828,11 @@ static bool zs_page_isolate(struct page *page, isolate_mode_t mode)
 	VM_BUG_ON_PAGE(!PageMovable(page), page);
 	VM_BUG_ON_PAGE(PageIsolated(page), page);
 
-	zspage = get_zspage(page);
+	/* ... but zspage might have been already destroyed */
+	zspage = __page_zspage(page);
+	if (WARN_ON_ONCE(!zspage))
+		return false;
+
 	class = zspage_class(zspage->pool, zspage);
 	spin_lock(&class->lock);
 	inc_zspage_isolation(zspage);
@@ -1862,7 +1871,15 @@ static int zs_page_migrate(struct address_space *mapping, struct page *newpage,
 	 * and zs_free.
 	 */
 	write_lock(&pool->migrate_lock);
-	zspage = get_zspage(page);
+	/*
+	 * zspage could have been destoyed in between ->isolate and ->migrate
+	 * calls, because zspage chain-page gets unlocked after ->isolate.
+	 */
+	zspage = __page_zspage(page);
+	if (!zspage) {
+		write_unlock(&pool->migrate_lock);
+		return MIGRATEPAGE_SUCCESS;
+	}
 	class = zspage_class(pool, zspage);
 
 	/*
@@ -1925,7 +1942,11 @@ static void zs_page_putback(struct page *page)
 	VM_BUG_ON_PAGE(!PageMovable(page), page);
 	VM_BUG_ON_PAGE(!PageIsolated(page), page);
 
-	zspage = get_zspage(page);
+	/* just in case */
+	zspage = __page_zspage(page);
+	if (WARN_ON_ONCE(!zspage))
+		return;
+
 	class = zspage_class(zspage->pool, zspage);
 	spin_lock(&class->lock);
 	dec_zspage_isolation(zspage);

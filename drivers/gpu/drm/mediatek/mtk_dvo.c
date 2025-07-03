@@ -391,7 +391,7 @@ static void mtk_dvo_golden_setting(struct mtk_dvo *dvo)
 	struct mtk_dvo_gs_info *gs_info = NULL;
 
 	if (dvo->gs_level >= MTK_DVO_GSL_MAX) {
-		dev_info(dvo->dev,"%s invalid gs_level %d\n",
+		dev_err(dvo->dev,"%s invalid gs_level %d\n",
 			 __func__, dvo->gs_level);
 		return;
 	}
@@ -459,6 +459,7 @@ static void mtk_dvo_config_fb_size(struct mtk_dvo *dvo, u32 width, u32 height)
 
 	mtk_dvo_mask(dvo, DVO_TGEN_H1, (width / dvo->conf->pixels_per_iter) << HACT,
 		     dvo->conf->hvsize_mask << HACT);
+
 	mtk_dvo_mask(dvo, DVO_TGEN_V1, height << VACT,
 		     dvo->conf->hvsize_mask << VACT);
 }
@@ -537,7 +538,7 @@ static void mtk_dvo_config_yuv422_disable_v2(struct mtk_dvo *dvo)
 static void mtk_dvo_config_color_format(struct mtk_dvo *dvo,
 					enum mtk_dvo_out_color_format format)
 {
-	dev_dbg(dvo->dev, "[DPTX] format:%d", format);
+	dev_dbg(dvo->dev, "Config color format:%d", format);
 
 	if (format == MTK_DVO_COLOR_FORMAT_YCBCR_422) {
 		mtk_dvo_config_yuv422_enable_v2(dvo);
@@ -556,8 +557,6 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
 	unsigned int factor;
-
-	pr_info("[eDPTX] %s+\n", __func__);
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dvo->conf->cal_factor(mode->clock);
@@ -645,7 +644,7 @@ static u32 *mtk_dvo_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
 	*num_output_fmts = 0;
 
 	if (!dvo->conf->output_fmts) {
-		dev_err(dvo->dev, "output_fmts should not be null\n");
+		dev_err(dvo->dev, "Output formats are not set\n");
 		return NULL;
 	}
 
@@ -698,7 +697,7 @@ static int mtk_dvo_bridge_atomic_check(struct drm_bridge *bridge,
 		if (dvo->conf->num_output_fmts)
 			out_bus_format = dvo->conf->output_fmts[0];
 
-	dev_dbg(dvo->dev, "input format 0x%04x, output format 0x%04x\n",
+	dev_dbg(dvo->dev, "Input format 0x%04x, output format 0x%04x\n",
 		bridge_state->input_bus_cfg.format,
 		bridge_state->output_bus_cfg.format);
 
@@ -719,7 +718,6 @@ static int mtk_dvo_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
 	int ret = 0;
-	dev_info(dvo->dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 
 	ret = drm_bridge_attach(bridge->encoder, dvo->next_bridge,
 				&dvo->bridge, 1);
@@ -758,12 +756,6 @@ static void mtk_dvo_bridge_enable(struct drm_bridge *bridge)
 	mtk_dvo_power_on(dvo);
 	mtk_dvo_set_display_mode(dvo, &dvo->mode);
 	mtk_dvo_enable(dvo);
-	/*
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_CTRL, PRE_PAT_EN, PRE_PAT_EN);
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_CTRL, COLOR_BAR, PRE_PAT_SEL_MASK);
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_CTRL, PRE_PAT_FORCE_ON, PRE_PAT_FORCE_ON);
-	 * mtk_dvo_mask(dvo, DVO_PATTERN_COLOR, PAT_G, PAT_G);
-	 */
 }
 
 static enum drm_mode_status
@@ -821,7 +813,6 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm_dev = data;
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	int ret;
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 
 	dvo->mmsys_dev = priv->mmsys_dev;
 	ret = drm_simple_encoder_init(drm_dev, &dvo->encoder,
@@ -830,14 +821,13 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 		dev_err(dev, "Failed to initialize decoder: %d\n", ret);
 		return ret;
 	}
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+
 	dvo->encoder.possible_crtcs = mtk_find_possible_crtcs(drm_dev, dvo->dev);
 
 	ret = drm_bridge_attach(&dvo->encoder, &dvo->bridge, NULL,
 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
 	if (ret)
 		goto err_cleanup;
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 
 	dvo->connector = drm_bridge_connector_init(drm_dev, &dvo->encoder);
 	if (IS_ERR(dvo->connector)) {
@@ -846,8 +836,6 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 		goto err_cleanup;
 	}
 	drm_connector_attach_encoder(dvo->connector, &dvo->encoder);
-
-	dev_info(dev, "[eDPTX] %s-\n", __func__);
 
 	return 0;
 
@@ -924,52 +912,44 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	dvo->dev = dev;
 	dvo->conf = (struct mtk_dvo_conf *)of_device_get_match_data(dev);
 	dvo->output_fmt = MEDIA_BUS_FMT_RGB888_1X24;
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 	dvo->pinctrl = devm_pinctrl_get(&pdev->dev);
 	if (IS_ERR(dvo->pinctrl)) {
 		dvo->pinctrl = NULL;
-		dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+		dev_err(dev, "Failed to get pinctrl\n");
 	}
 	if (dvo->pinctrl) {
 		dvo->pins_gpio = pinctrl_lookup_state(dvo->pinctrl, "sleep");
 		if (IS_ERR(dvo->pins_gpio)) {
 			dvo->pins_gpio = NULL;
-			dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+			dev_err(dev, "Failed to get sleep state\n");
 		}
-		if (dvo->pins_gpio)
-			dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 
 		dvo->pins_dvo = pinctrl_lookup_state(dvo->pinctrl, "default");
 		if (IS_ERR(dvo->pins_dvo)) {
 			dvo->pins_dvo = NULL;
-			dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+			dev_err(dev, "Failed to get default state\n");
 		}
 	}
 	dvo->regs = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(dvo->regs))
-		dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
+		dev_err(dev, "Failed to get register region\n");
 
 	dvo->engine_clk = devm_clk_get(dev, "engine");
 	if (IS_ERR(dvo->engine_clk))
-		dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
+		dev_err(dev, "Failed to get engine clock\n");
 
 	dvo->pixel_clk = devm_clk_get(dev, "pixel");
 	if (IS_ERR(dvo->pixel_clk))
-		dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
+		dev_err(dev, "Failed to get pixel clock\n");
 
 	dvo->tvd_clk = devm_clk_get(dev, "pll");
 	if (IS_ERR(dvo->tvd_clk))
-		dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
+		dev_err(dev, "Failed to get pll clock\n");
 
 	dvo->hf_fdvo_clk = devm_clk_get(dev, "hf_fdvo_clk");
 	if (IS_ERR(dvo->hf_fdvo_clk))
 		dev_err_probe(dev, PTR_ERR(dvo->hf_fdvo_clk),
 			      "Failed to get hf_fdvo_clk clock\n");
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 
 	dvo->irq = platform_get_irq(pdev, 0);
 	if (dvo->irq < 0)
@@ -980,7 +960,7 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	if (!dvo->conf->is_dp) {
 		dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
 		if (IS_ERR(dvo->next_bridge)) {
-			dev_err(dev, "[eDPTX] Found bridge node: %pOF faile!!!!!!!!\n",
+			dev_err(dev, "Found bridge node: %pOF failed!\n",
 				dev->of_node);
 			return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
 					"Failed to get bridge\n");
@@ -988,21 +968,21 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	} else {
 		endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
 		if (!endpoint) {
-			dev_err(dev, "[DPTX] fail to find endpoint!\n");
+			dev_err(dev, "Failed to find endpoint!\n");
 			return -ENODEV;
 		}
 
 		port = of_graph_get_remote_port(endpoint);
 		of_node_put(endpoint);
 		if (!port) {
-			dev_err(dev, "[DPTX] fail to find remote port!\n");
+			dev_err(dev, "Failed to find remote port!\n");
 			return -ENODEV;
 		}
 
 		dvo->next_bridge = of_drm_find_bridge(port);
 		of_node_put(port);
 		if (!dvo->next_bridge) {
-			dev_err(dev, "[DPTX] fail to find next bridge\n");
+			dev_err(dev, "Failed to find next bridge\n");
 			return -EPROBE_DEFER;
 		}
 	}
@@ -1015,7 +995,6 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	ret = devm_drm_bridge_add(dev, &dvo->bridge);
 	if (ret)
 		return ret;
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
 
 	ret = component_add(dev, &mtk_dvo_component_ops);
 	if (ret)

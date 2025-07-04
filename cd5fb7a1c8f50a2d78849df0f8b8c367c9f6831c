@@ -111,6 +111,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3140371a_6cabb126",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5099,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-04T04:01:08Z",
+      "side": 1,
+      "message": "Per offline chat with Ives, the change is non-trivial and MTK has a different team maintaining the DP driver, so we better not to refactor this here and cause divergence from source. Ives will bring this to the team.",
+      "parentUuid": "8ac29440_61a484d2",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fed3ad7_3595bf52",

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94d835f_e16c36e3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 3842,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-04T09:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78693ffe_a393d3f4",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5777ba1d_8745fe90",
@@ -66,6 +84,30 @@
       "writtenOn": "2025-07-03T07:46:10Z",
       "side": 1,
       "message": "`dpcd_200c` seems unused now.",
+      "range": {
+        "startLine": 5077,
+        "startChar": 48,
+        "endLine": 5077,
+        "endChar": 62
+      },
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "315c44e8_c098dd10",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5077,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-04T09:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5777ba1d_8745fe90",
       "range": {
         "startLine": 5077,
         "startChar": 48,
@@ -152,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cb046d_a1a765ed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5120,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-04T09:35:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fed3ad7_3595bf52",
+      "range": {
+        "startLine": 5118,
+        "startChar": 0,
+        "endLine": 5120,
+        "endChar": 19
+      },
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac7c68e_56a86c1c",
@@ -169,6 +235,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b221713d_0517bc73",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5140,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-04T09:35:21Z",
+      "side": 1,
+      "message": "Yes, this is the condition of the CR training that needs to exit the training.",
+      "parentUuid": "6ac7c68e_56a86c1c",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8234db1b_b43efd99",
@@ -182,6 +266,24 @@
       "writtenOn": "2025-07-03T08:15:17Z",
       "side": 1,
       "message": "I\u0027m not sure why you need a second `loop++` here - so loop can be added twice in one while{} loop..?",
+      "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4558b8c0_42c55b53",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5142,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-04T09:35:21Z",
+      "side": 1,
+      "message": "This is used for counting the same swing \u0026 emp times can not exceed 5 times.",
+      "parentUuid": "8234db1b_b43efd99",
       "revId": "cd5fb7a1c8f50a2d78849df0f8b8c367c9f6831c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

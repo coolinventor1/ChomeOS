@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ee2d7c_a9b94f9e",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-afe-clk.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-04T02:40:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "086289e6_a4648604",
+      "revId": "b5dd1f1a60e729f86dd54e621b1721815400a97d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8082e42_99442c46",

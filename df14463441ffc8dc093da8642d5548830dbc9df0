@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3a8bd1_1be38c61",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-07T09:01:14Z",
+      "side": 1,
+      "message": "One note that eventually this should be `MT8189...`",
+      "range": {
+        "startLine": 60,
+        "startChar": 30,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "df14463441ffc8dc093da8642d5548830dbc9df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

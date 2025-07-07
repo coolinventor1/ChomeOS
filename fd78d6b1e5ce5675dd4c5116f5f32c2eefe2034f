@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72fcea1_caf284f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-07-07T02:58:58Z",
+      "side": 1,
+      "message": "Hi,\n\nThis CL is to add Elan touchscreen to platform prober.\nPlease review, thanks.",
+      "revId": "fd78d6b1e5ce5675dd4c5116f5f32c2eefe2034f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

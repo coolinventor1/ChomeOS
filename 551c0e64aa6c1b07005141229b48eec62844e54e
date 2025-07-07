@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfc8bd0_126849b7",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-07T08:59:33Z",
+      "side": 1,
+      "message": "Can you simply pass `struct smpu *mpu` instead of `void*` as the argument for all these functions? Of if there\u0027s any reason to use `void*`?",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7096057e_1069f9d9",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-07T08:59:33Z",
+      "side": 1,
+      "message": "Replace `-1` with proper error code (as well as LOC:103).",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c727f04_abef5ccf",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-07T08:59:33Z",
+      "side": 1,
+      "message": "Add braces.",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62fd463_a2910c20",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-07T08:59:33Z",
+      "side": 1,
+      "message": "Is it okay to pass KP\u0027s `vio_type` as 2 and 3, which looks different from before?",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6bd7299_c7719201",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-07T08:59:33Z",
+      "side": 1,
+      "message": "Do not determine the device type by checking whether an unrelated callback is NULL.\nInstead, register another callback for these different implementations.",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74331fe_c30c9f96",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-07T08:59:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

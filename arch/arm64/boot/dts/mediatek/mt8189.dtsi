@@ -1010,6 +1010,8 @@
 			      <0 0x11e10000 0 0x1500>;
 			interrupts = <GIC_SPI 380 IRQ_TYPE_LEVEL_HIGH 0>;
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_EDP_TX_DORMANT>;
+			clocks = <&topckgen_clk CLK_TOP_EDP_SEL>;
+			clock-names = "power";
 		};
 
 		i2c0: i2c@11c20000 {

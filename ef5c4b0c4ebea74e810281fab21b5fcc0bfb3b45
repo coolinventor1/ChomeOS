@@ -16,6 +16,24 @@
       "message": "Don\u0027t you need to add ` \u003c\u0026topckgen_clk CLK_TOP_VDEC_SEL\u003e` and ` \u003c\u0026topckgen_clk CLK_TOP_MAINPLL_D4\u003e`?",
       "revId": "ef5c4b0c4ebea74e810281fab21b5fcc0bfb3b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f836ac_36144c1a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-08T07:52:34Z",
+      "side": 1,
+      "message": "These are not direct inputs to the hardware block, and thus should not need to be referenced.",
+      "parentUuid": "98516f75_9ea8c958",
+      "revId": "ef5c4b0c4ebea74e810281fab21b5fcc0bfb3b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

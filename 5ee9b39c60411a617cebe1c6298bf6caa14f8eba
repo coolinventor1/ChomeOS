@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cb574d_a5b15d19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1590684
+      },
+      "writtenOn": "2025-07-08T01:00:42Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, \nthough I told you in the comment below that I planned to verify those cherry-pick CLs with new tast test, I ended up testing manually. Thanks!\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6696305/comments/57221e32_2ece4f74",
+      "revId": "5ee9b39c60411a617cebe1c6298bf6caa14f8eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,23 @@
       "parentUuid": "bb6b7374_1c7a1deb",
       "revId": "abdd447cf1a9666b75693f6c924c0cf00a7db45f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b67b997_f53b932d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2025-07-08T10:14:44Z",
+      "side": 1,
+      "message": "Hi,\nThe public disclosure date for this fix is 08-Aug-2025.",
+      "revId": "abdd447cf1a9666b75693f6c924c0cf00a7db45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

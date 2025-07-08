@@ -498,6 +498,7 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.max_width = 8191,
 	.min_width = 1,
 	.min_height = 1,
+	.disable_sec_mode = true,
 };
 
 static const struct of_device_id mtk_drm_of_ids[] = {

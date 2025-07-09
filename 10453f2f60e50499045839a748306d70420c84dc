@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18f18f0_fd57d0f8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-09T03:39:14Z",
+      "side": 1,
+      "message": "Just keep the `return dev_err_probe(...)`. It will print the error message if the error is not `-EPROBE_DEFER`.",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 31
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71ce54e_d12ae7cf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-09T03:39:14Z",
+      "side": 1,
+      "message": "You can shorten as:\n\n```suggestion\n\t\tif (!endpoint)\n\t\t\treturn dev_err_probe(dev, -ENODEV, \"[DPTX] fail to find endpoint!\\n\");\n```",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 993,
+        "endChar": 3
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d615718_71e454d6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-09T03:39:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this more or less the same as `devm_drm_of_get_bridge()`, except that it doesn\u0027t handle the panel case?\n\nIf it\u0027s DP then it won\u0027t have a panel anyway.",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 1008,
+        "endChar": 2
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

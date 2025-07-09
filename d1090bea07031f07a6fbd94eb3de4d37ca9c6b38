@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ccfedc_6f3b9a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-07-09T15:07:37Z",
+      "side": 1,
+      "message": "Please include the patch that fixes an error introduced by this one: https://patchwork.kernel.org/project/linux-wireless/patch/f5d216bcd79cc444b7f7039dd3898e08aff70286.1681416097.git.ryder.lee@mediatek.com/.",
+      "revId": "d1090bea07031f07a6fbd94eb3de4d37ca9c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

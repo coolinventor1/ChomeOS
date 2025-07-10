@@ -86,6 +86,24 @@
       "parentUuid": "c97dce34_c5a87356",
       "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cba2a99_9934e360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-10T07:43:14Z",
+      "side": 1,
+      "message": "Did this happen even before an earlier version of this FROMLIST patch (CL:6091134) landed? I.e., if we revert CL:6091134, does it still fail?",
+      "parentUuid": "6ead4313_3bed75f8",
+      "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

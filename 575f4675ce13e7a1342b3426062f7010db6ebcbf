@@ -104,6 +104,24 @@
       "parentUuid": "6ead4313_3bed75f8",
       "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12c934e_b6df4fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-07-10T08:47:30Z",
+      "side": 1,
+      "message": "Hi Chen-Yu,\n\nYes, even if we revert CL:6091134, the problem will still exist.\nIf you add this change, you can test pass.",
+      "parentUuid": "5cba2a99_9934e360",
+      "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

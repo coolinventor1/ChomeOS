@@ -50,6 +50,24 @@
       "message": "Note that this patch was NAKed upstream, and also was suggested that the flash chip supports SFDP and shouldn\u0027t even need an entry.",
       "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ead4313_3bed75f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2025-07-10T06:47:43Z",
+      "side": 1,
+      "message": "Hi Chen-Yu,\n\nThank you for your reply.\nI have confirmed with the Vendor that this model supports SFDP, but since we have a report fail when performing the following verification, it seems that there are missing flags, which makes WP unable to support it, so we need to add flags to support it.\nhttps://partnerissuetracker.corp.google.com/issues/430176430#comment2",
+      "parentUuid": "c97dce34_c5a87356",
+      "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

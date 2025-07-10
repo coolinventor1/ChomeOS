@@ -33,6 +33,23 @@
       "message": "Hi Googler team, \n\nI have updated the comment in the issue tracker. \n\nBasically, we want to perform material verification in EVT, so let\u0027s see if we can first fromlist to chromium",
       "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97dce34_c5a87356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-10T03:39:29Z",
+      "side": 1,
+      "message": "Note that this patch was NAKed upstream, and also was suggested that the flash chip supports SFDP and shouldn\u0027t even need an entry.",
+      "revId": "575f4675ce13e7a1342b3426062f7010db6ebcbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

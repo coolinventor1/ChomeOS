@@ -34,6 +34,7 @@
 #include <linux/list.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/pm.h>
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
 #include <linux/string.h>
@@ -232,6 +233,107 @@ static const char *spi_hid_power_mode_string(enum hidspi_power_state power_state
 		return "d3";
 	default:
 		return "unknown";
+	}
+}
+
+static void spi_hid_suspend(struct spi_hid *shid)
+{
+	int ret;
+	struct device *dev = &shid->spi->dev;
+
+	guard(mutex)(&shid->power_lock);
+	if (shid->power_state == HIDSPI_OFF)
+		return;
+
+	if (shid->hid) {
+		ret = hid_driver_suspend(shid->hid, PMSG_SUSPEND);
+		if (ret) {
+			dev_err(dev, "%s failed to suspend hid driver: %d",
+				__func__, ret);
+			return;
+		}
+	}
+
+	if (shid->irq_enabled) {
+		disable_irq(shid->spi->irq);
+		shid->irq_enabled = false;
+	} else {
+		dev_err(dev, "%s called with interrupt already disabled.",
+			__func__);
+	}
+
+	clear_bit(SPI_HID_READY, &shid->flags);
+
+	if (!device_may_wakeup(dev)) {
+		set_bit(SPI_HID_RESET_PENDING, &shid->flags);
+
+		shid->ops->assert_reset(shid->ops);
+
+		ret = shid->ops->power_down(shid->ops);
+		if (ret) {
+			dev_err(dev, "%s: could not power down.", __func__);
+			shid->regulator_error_count++;
+			shid->regulator_last_error = ret;
+			return;
+		}
+
+		shid->power_state = HIDSPI_OFF;
+	} else {
+		ret = enable_irq_wake(shid->spi->irq);
+		if (!ret)
+			shid->irq_wake_enabled = true;
+		else
+			dev_warn(dev, "%s Failed to enable irq wake: %d\n",
+				__func__, ret);
+	}
+}
+
+static void spi_hid_resume(struct spi_hid *shid)
+{
+	int ret;
+	struct device *dev = &shid->spi->dev;
+
+	guard(mutex)(&shid->power_lock);
+	if (shid->power_state == HIDSPI_ON)
+		return;
+
+	if (!shid->irq_enabled) {
+		enable_irq(shid->spi->irq);
+		shid->irq_enabled = true;
+	} else {
+		dev_err(dev, "%s called with interrupt already enabled.",
+			__func__);
+	}
+
+	if (!device_may_wakeup(dev)) {
+		shid->ops->assert_reset(shid->ops);
+
+		shid->ops->sleep_minimal_reset_delay(shid->ops);
+
+		ret = shid->ops->power_up(shid->ops);
+		if (ret) {
+			dev_err(dev, "%s: could not power up.", __func__);
+			shid->regulator_error_count++;
+			shid->regulator_last_error = ret;
+			return;
+		}
+		shid->power_state = HIDSPI_ON;
+
+		shid->ops->deassert_reset(shid->ops);
+	} else if (shid->irq_wake_enabled) {
+		ret = disable_irq_wake(shid->spi->irq);
+		if (!ret)
+			shid->irq_wake_enabled = false;
+		else
+			dev_warn(dev, "%s Failed to disable irq wake: %d\n",
+				__func__, ret);
+	}
+
+	if (shid->hid) {
+		ret = hid_driver_reset_resume(shid->hid);
+		if (ret)
+			dev_err(dev, "%s: failed to reset resume hid driver: %d.",
+				__func__, ret);
 	}
 }
 
@@ -555,7 +657,8 @@ static void spi_hid_reset_work(struct work_struct *work)
 		if (!shid->hid) {
 			ret = spi_hid_create_device(shid);
 			if (ret) {
-				dev_err(dev, "%s: Failed to create hid device: %d.", __func__, ret);
+				dev_err(dev, "%s: Failed to create hid device: %d.",
+					__func__, ret);
 				return;
 			}
 		} else
@@ -820,7 +923,8 @@ static void spi_hid_free_buffers(struct spi_hid *shid)
 
 static int spi_hid_alloc_buffers(struct spi_hid *shid, size_t report_size)
 {
-	int inbufsize = sizeof(shid->input->header) + sizeof(shid->input->body) + report_size;
+	int inbufsize = sizeof(shid->input->header) + sizeof(shid->input->body) +
+			report_size;
 	int outbufsize = sizeof(shid->output->header) + report_size;
 
 	shid->output = kzalloc(outbufsize, GFP_KERNEL);
@@ -1211,6 +1315,29 @@ void spi_hid_core_remove(struct spi_device *spi)
 		spi_hid_free_buffers(shid);
 }
 EXPORT_SYMBOL_GPL(spi_hid_core_remove);
+
+static int spi_hid_core_pm_suspend(struct device *dev)
+{
+	struct spi_hid *shid = dev_get_drvdata(dev);
+
+	spi_hid_suspend(shid);
+
+	return 0;
+}
+
+static int spi_hid_core_pm_resume(struct device *dev)
+{
+	struct spi_hid *shid = dev_get_drvdata(dev);
+
+	spi_hid_resume(shid);
+
+	return 0;
+}
+
+const struct dev_pm_ops spi_hid_core_pm = {
+	SYSTEM_SLEEP_PM_OPS(spi_hid_core_pm_suspend, spi_hid_core_pm_resume)
+};
+EXPORT_SYMBOL_GPL(spi_hid_core_pm);
 
 MODULE_DESCRIPTION("HID over SPI transport driver");
 MODULE_AUTHOR("Dmitry Antipov <dmanti@microsoft.com>");

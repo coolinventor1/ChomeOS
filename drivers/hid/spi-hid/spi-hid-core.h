@@ -63,6 +63,7 @@ struct spi_hid {
 	unsigned long flags;	/* device flags. */
 
 	bool irq_enabled;
+	bool irq_wake_enabled;
 
 	struct work_struct reset_work;
 

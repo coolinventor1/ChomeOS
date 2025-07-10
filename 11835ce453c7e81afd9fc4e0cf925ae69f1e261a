@@ -16,6 +16,24 @@
       "message": "Can it be that the desired flags aren\u0027t presented in the SFDP table? Maybe you can double check with the vendor.",
       "revId": "11835ce453c7e81afd9fc4e0cf925ae69f1e261a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9edd280f_2a216b96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-07-10T09:13:11Z",
+      "side": 1,
+      "message": "OK, we will confirm the status with the vendor and reply in the issue tracker later.",
+      "parentUuid": "891912df_dd56e20e",
+      "revId": "11835ce453c7e81afd9fc4e0cf925ae69f1e261a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

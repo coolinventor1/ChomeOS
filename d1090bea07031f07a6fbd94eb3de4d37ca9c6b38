@@ -16,6 +16,24 @@
       "message": "Please include the patch that fixes an error introduced by this one: https://patchwork.kernel.org/project/linux-wireless/patch/f5d216bcd79cc444b7f7039dd3898e08aff70286.1681416097.git.ryder.lee@mediatek.com/.",
       "revId": "d1090bea07031f07a6fbd94eb3de4d37ca9c6b38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bebf2a_e6367c9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514994
+      },
+      "writtenOn": "2025-07-11T08:58:27Z",
+      "side": 1,
+      "message": "Done, thanks for reminding. The patch has been submitted for review.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6718790",
+      "parentUuid": "59ccfedc_6f3b9a45",
+      "revId": "d1090bea07031f07a6fbd94eb3de4d37ca9c6b38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "df14463441ffc8dc093da8642d5548830dbc9df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb9ba1b_9acb0b21",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-07-11T08:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3a8bd1_1be38c61",
+      "range": {
+        "startLine": 60,
+        "startChar": 30,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "df14463441ffc8dc093da8642d5548830dbc9df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

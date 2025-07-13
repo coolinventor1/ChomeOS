@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff95c40_04e98d2e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-07-13T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c18f18f0_fd57d0f8",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 31
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a71ce54e_d12ae7cf",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-07-09T03:39:14Z",
       "side": 1,
       "message": "Isn\u0027t this more or less the same as `devm_drm_of_get_bridge()`, except that it doesn\u0027t handle the panel case?\n\nIf it\u0027s DP then it won\u0027t have a panel anyway.",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 1008,
+        "endChar": 2
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f899a8_9ffbdaa3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-07-13T23:40:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d615718_71e454d6",
       "range": {
         "startLine": 989,
         "startChar": 0,

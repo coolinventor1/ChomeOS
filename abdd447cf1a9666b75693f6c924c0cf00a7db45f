@@ -51,6 +51,23 @@
       "message": "Hi,\nThe public disclosure date for this fix is 08-Aug-2025.",
       "revId": "abdd447cf1a9666b75693f6c924c0cf00a7db45f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88398305_9b2d0573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2025-07-14T09:10:06Z",
+      "side": 1,
+      "message": "Hi Guys,\nDo you need any input from our side to progress this review?",
+      "revId": "abdd447cf1a9666b75693f6c924c0cf00a7db45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f36a107_b7dfc828",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-14T03:17:57Z",
+      "side": 1,
+      "message": "Sorry I was not clear. There are two error messages here. Please remove the first one, or merge them together.",
+      "parentUuid": "2ff95c40_04e98d2e",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 31
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a71ce54e_d12ae7cf",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 1

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77892bd_842521a7",
+        "filename": "Documentation/devicetree/bindings/input/hid-over-spi.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2025-07-15T01:11:47Z",
+      "side": 1,
+      "message": "Possible unresolved upstream comment:\n\u003e Are all these properties common to HID-over-SPI or all of HID? If so, \nthen they should be in a common, shared schema doc and referenced here.\n\nAppreciate any advice on this.",
+      "revId": "04db46a42b1c7a6151f0e80596445954439b42b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8498bec1_9c2e75f1",
+        "filename": "Documentation/devicetree/bindings/input/hid-over-spi.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2025-07-15T01:11:47Z",
+      "side": 1,
+      "message": "Possible unresolved upstream comment:\n\u003eThese delays should really be implied by the compatible string.\n\nAppreciate any advice on this.",
+      "revId": "04db46a42b1c7a6151f0e80596445954439b42b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

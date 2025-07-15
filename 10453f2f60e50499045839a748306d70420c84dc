@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa04cf52_da8b916e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-07-15T23:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f36a107_b7dfc828",
+      "range": {
+        "startLine": 983,
+        "startChar": 0,
+        "endLine": 986,
+        "endChar": 31
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a71ce54e_d12ae7cf",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "It seems this is still not fixed?",
       "parentUuid": "12f899a8_9ffbdaa3",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 1008,
+        "endChar": 2
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b77c47f_227a9d89",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-07-15T23:30:47Z",
+      "side": 1,
+      "message": "fixed merged two log printtogether.",
+      "parentUuid": "5ca07216_2eb71227",
       "range": {
         "startLine": 989,
         "startChar": 0,

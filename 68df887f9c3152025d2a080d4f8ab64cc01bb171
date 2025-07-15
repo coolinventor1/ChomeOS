@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e68b66_3d6c7c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4181737
+      },
+      "writtenOn": "2025-07-15T02:30:18Z",
+      "side": 1,
+      "message": "Conflicts:\n   drivers/net/wireless/realtek/rtw89/fw.c\n\t(contextual conflicts)",
+      "revId": "68df887f9c3152025d2a080d4f8ab64cc01bb171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

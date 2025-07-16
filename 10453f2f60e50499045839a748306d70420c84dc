@@ -284,6 +284,30 @@
       },
       "revId": "10453f2f60e50499045839a748306d70420c84dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf708b9_29d57052",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-16T03:23:42Z",
+      "side": 1,
+      "message": "After careful inspection, there\u0027s a slight difference:\n`devm_drm_of_get_bridge()` expects the bridge to be tied to the controller device node (using `of_graph_get_remote_port_parent()`), while in the dp-tx MST case, the bridge is tied to the port node.\n\nPlease add a comment before `of_graph_get_remote_port()` here to explain this.",
+      "parentUuid": "7be38629_5e37ca49",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 1008,
+        "endChar": 2
+      },
+      "revId": "10453f2f60e50499045839a748306d70420c84dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

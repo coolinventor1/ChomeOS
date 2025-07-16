@@ -272,12 +272,14 @@ v9fs_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
 	return n ? n : err;
 }
 
-static int v9fs_write_begin(struct file *filp, struct address_space *mapping,
+static int v9fs_write_begin(const struct kiocb *iocb,
+			    struct address_space *mapping,
 			    loff_t pos, unsigned int len,
 			    struct page **subpagep, void **fsdata)
 {
 	int retval;
 	struct folio *folio;
+	struct file *filp = iocb ? iocb->ki_filp : NULL;
 	struct v9fs_inode *v9inode = V9FS_I(mapping->host);
 
 	p9_debug(P9_DEBUG_VFS, "filp %p, mapping %p\n", filp, mapping);
@@ -294,11 +296,13 @@ static int v9fs_write_begin(struct file *filp, struct address_space *mapping,
 	return retval;
 }
 
-static int v9fs_write_end(struct file *filp, struct address_space *mapping,
+static int v9fs_write_end(const struct kiocb *iocb,
+			  struct address_space *mapping,
 			  loff_t pos, unsigned int len, unsigned int copied,
 			  struct page *subpage, void *fsdata)
 {
 	loff_t last_pos = pos + copied;
+	struct file *filp = iocb ? iocb->ki_filp : NULL;
 	struct folio *folio = page_folio(subpage);
 	struct inode *inode = mapping->host;
 

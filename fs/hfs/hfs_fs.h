@@ -209,7 +209,7 @@ extern int hfs_get_block(struct inode *inode, sector_t block,
 extern const struct address_space_operations hfs_aops;
 extern const struct address_space_operations hfs_btree_aops;
 
-int hfs_write_begin(struct file *file, struct address_space *mapping,
+int hfs_write_begin(const struct kiocb *iocb, struct address_space *mapping,
 		loff_t pos, unsigned int len, struct page **pagep,
 		void **fsdata);
 extern struct inode *hfs_new_inode(struct inode *dir, const struct qstr *name,

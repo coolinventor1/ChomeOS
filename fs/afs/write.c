@@ -65,11 +65,12 @@ static int afs_flush_conflicting_write(struct address_space *mapping,
 /*
  * prepare to perform part of a write to a page
  */
-int afs_write_begin(struct file *file, struct address_space *mapping,
+int afs_write_begin(const struct kiocb *iocb, struct address_space *mapping,
 		    loff_t pos, unsigned len,
 		    struct page **_page, void **fsdata)
 {
-	struct afs_vnode *vnode = AFS_FS_I(file_inode(file));
+	struct file *file = iocb ? iocb->ki_filp : NULL;
+	struct afs_vnode *vnode = AFS_FS_I(mapping->host);
 	struct folio *folio;
 	unsigned long priv;
 	unsigned f, from;
@@ -150,12 +151,12 @@ error:
 /*
  * finalise part of a write to a page
  */
-int afs_write_end(struct file *file, struct address_space *mapping,
+int afs_write_end(const struct kiocb *iocb, struct address_space *mapping,
 		  loff_t pos, unsigned len, unsigned copied,
 		  struct page *subpage, void *fsdata)
 {
 	struct folio *folio = page_folio(subpage);
-	struct afs_vnode *vnode = AFS_FS_I(file_inode(file));
+	struct afs_vnode *vnode = AFS_FS_I(mapping->host);
 	unsigned long priv;
 	unsigned int f, from = offset_in_folio(folio, pos);
 	unsigned int t, to = from + copied;

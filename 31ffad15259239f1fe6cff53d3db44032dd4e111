@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43626f56_8cf51206",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-16T08:05:48Z",
+      "side": 1,
+      "message": "Now, the DRM will automatically clear the payload ID table when plugging in the DP. There is no need to do anything extra in this case. If the scenario changes to a timing change, since we will allocate the payload again for both, it is not necessary to clear the payload.\n\nHowever, we can still clear the payload before we re-allocate it. But using the code pair below will only send the sideband clear payload ID table without the DPCD 1c0 to 1c3 (0/0/0x3f), which will confuse the sink and cause some issues (for example, HDMI will always show black).\n    mtk_dp-\u003emgr.payload_id_table_cleared \u003d false;\n    drm_dp_mst_topology_queue_probe(\u0026mtk_dp-\u003emgr);\n\nHence, revert it first to fix those issues, and then create a new patch if we still want to clear the payload before we re-allocate it.",
+      "parentUuid": "c84027a3_9e0fb6aa",
+      "revId": "31ffad15259239f1fe6cff53d3db44032dd4e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28786ef6_7a4a1ccc",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-16T07:08:52Z",
       "side": 1,
       "message": "```suggestion\nBUG\u003db:421781781, b:421014104, b:427370441, b:427379747\n```",
+      "revId": "31ffad15259239f1fe6cff53d3db44032dd4e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66c9214_6c6b9471",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-07-16T08:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28786ef6_7a4a1ccc",
       "revId": "31ffad15259239f1fe6cff53d3db44032dd4e111",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

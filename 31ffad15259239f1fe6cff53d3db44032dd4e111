@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c84027a3_9e0fb6aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-16T07:09:08Z",
+      "side": 1,
+      "message": "Please explain why.",
+      "revId": "31ffad15259239f1fe6cff53d3db44032dd4e111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28786ef6_7a4a1ccc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eda38a6_3fe2e08d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-07-16T08:40:37Z",
+      "side": 1,
+      "message": "If it\u0027s a backport then we should pick it as a BACKPORT CL, with the original subject and description, and describe how we backported it in the commit message.",
+      "revId": "a9fdc2d24f4b5f5edb5a62de7cbca5474f2dece3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

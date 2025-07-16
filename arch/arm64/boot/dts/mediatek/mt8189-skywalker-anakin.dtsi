@@ -60,10 +60,13 @@
 	};
 };
 
+&hdmibrdg {
+	ivdd-supply = <&mt6359_vpa_buck_reg>;
+};
+
 &mt6359_vpa_buck_reg {
 	regulator-min-microvolt = <1000000>;
 	regulator-max-microvolt = <1000000>;
-	regulator-always-on;
 };
 
 &mt6359_vfe28_ldo_reg {

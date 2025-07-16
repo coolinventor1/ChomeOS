@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d849b1_65f2d243",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-07-16T03:45:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Tag Checker: The subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject w...\n\nAnalyzer Description: Checks missing or bad tags for ChromeOS kernel upstream CLs\nOwner: cros-kernel-upstream-debt-review@google.com\n\nThe subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject with \"WIP:\" or \"DO-NOT-SUBMIT:\"",
+      "revId": "dc9fe91ed979a18bf63909afe5c5bb0df7d6e8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

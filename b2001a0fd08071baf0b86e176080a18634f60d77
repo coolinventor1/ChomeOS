@@ -16,6 +16,24 @@
       "message": "Why is this marked as FROMGIT while the link only shows LKML posting?",
       "revId": "b2001a0fd08071baf0b86e176080a18634f60d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db24dc9_6d356494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-07-16T10:23:18Z",
+      "side": 1,
+      "message": "Update label to FROMLIST",
+      "parentUuid": "2ff39d75_1f28a8b9",
+      "revId": "b2001a0fd08071baf0b86e176080a18634f60d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

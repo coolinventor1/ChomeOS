@@ -94,6 +94,30 @@
       },
       "revId": "e4b40d5acb13e2f4484bc2ee0c2b7be54ebcbdf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2169b17f_e1321dcd",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-07-17T08:41:32Z",
+      "side": 1,
+      "message": "To be more clear, I wonder if this issue also happen on other memif. If so, I prefer remove `if` and always set this constraint regardless the value of `memif_num`.",
+      "parentUuid": "ef5f9ad1_2c890760",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "e4b40d5acb13e2f4484bc2ee0c2b7be54ebcbdf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d112c3fe_3c351e43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1524952
+      },
+      "writtenOn": "2025-07-17T08:30:24Z",
+      "side": 1,
+      "message": "am `from`",
+      "revId": "42e7ec88c531b903e7bea6f4a8b4ddfc7e0f2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

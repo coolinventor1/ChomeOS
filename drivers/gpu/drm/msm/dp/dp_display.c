@@ -433,16 +433,23 @@ static void dp_display_host_phy_exit(struct dp_display_private *dp)
 	}
 }
 
-static void dp_display_host_init(struct dp_display_private *dp)
+static int dp_display_host_init(struct dp_display_private *dp)
 {
+	int rc;
+
 	drm_dbg_dp(dp->drm_dev, "type=%d core_init=%d phy_init=%d\n",
 		dp->dp_display.connector_type, dp->core_initialized,
 		dp->phy_initialized);
 
-	dp_ctrl_core_clk_enable(dp->ctrl);
+	rc = dp_ctrl_core_clk_enable(dp->ctrl);
+	if (rc)
+		return rc;
+
 	dp_ctrl_reset_irq_ctrl(dp->ctrl, true);
 	dp_aux_init(dp->aux);
 	dp->core_initialized = true;
+
+	return 0;
 }
 
 static void dp_display_host_deinit(struct dp_display_private *dp)
@@ -1346,6 +1353,7 @@ static int dp_pm_runtime_suspend(struct device *dev)
 static int dp_pm_runtime_resume(struct device *dev)
 {
 	struct dp_display_private *dp = dev_get_dp_display_private(dev);
+	int rc;
 
 	/*
 	 * for eDP, host cotroller, HPD block and PHY are enabled here
@@ -1355,14 +1363,14 @@ static int dp_pm_runtime_resume(struct device *dev)
 	 * HPD block is enabled at dp_bridge_hpd_enable()
 	 * PHY will be enabled at plugin handler later
 	 */
-	dp_display_host_init(dp);
+	rc = dp_display_host_init(dp);
 	if (dp->dp_display.is_edp) {
 		dp_catalog_ctrl_hpd_enable(dp->catalog);
 		dp_display_host_phy_init(dp);
 	}
 
 	enable_irq(dp->irq);
-	return 0;
+	return rc;
 }
 
 static const struct dev_pm_ops dp_pm_ops = {

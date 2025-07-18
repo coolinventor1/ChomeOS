@@ -182,7 +182,7 @@ struct mtk_composite {
 		.gate_reg = _gate_reg,					\
 		.gate_shift = _gate_shift,				\
 		.mux_shift = -1,					\
-		.flags = 0,						\
+		.flags = CLK_SET_RATE_PARENT,				\
 	}
 
 int mtk_clk_register_composites(struct device *dev,

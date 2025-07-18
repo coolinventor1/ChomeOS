@@ -103,9 +103,7 @@ struct cros_ec_xfer_work_params {
 static void debug_packet(struct device *dev, const char *name, u8 *ptr,
 			 int len)
 {
-#ifdef DEBUG
-	dev_dbg(dev, "%s: %*ph\n", name, len, ptr);
-#endif
+	dev_err(dev, "%s: %*ph\n", name, len, ptr);
 }
 
 static int terminate_request(struct cros_ec_device *ec_dev)
@@ -209,7 +207,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		ptr = ec_dev->din;
 		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
 			if (*ptr == EC_SPI_FRAME_START) {
-				dev_dbg(ec_dev->dev, "msg found at %zd\n",
+				dev_err(ec_dev->dev, "msg found at %zd\n",
 					ptr - ec_dev->din);
 				break;
 			}
@@ -224,6 +222,9 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		 */
 		if (time_after(start_jiffies, deadline)) {
 			dev_warn(ec_dev->dev, "EC failed to respond in time\n");
+			dev_warn(ec_dev->dev, "wait EC resp: need_len=%d, din_size=%d\n", 
+         need_len, ec_dev->din_size);
+
 			return -ETIMEDOUT;
 		}
 	}
@@ -236,7 +237,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 	todo = min(todo, need_len);
 	memmove(ec_dev->din, ptr, todo);
 	ptr = ec_dev->din + todo;
-	dev_dbg(ec_dev->dev, "need %d, got %d bytes from preamble\n",
+	dev_err(ec_dev->dev, "need %d, got %d bytes from preamble\n",
 		need_len, todo);
 	need_len -= todo;
 
@@ -264,7 +265,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		 * maximum-supported transfer size.
 		 */
 		todo = min(need_len, 256);
-		dev_dbg(ec_dev->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
+		dev_err(ec_dev->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
 			todo, need_len, ptr - ec_dev->din);
 
 		ret = receive_n_bytes(ec_dev, ptr, todo);
@@ -275,7 +276,7 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		need_len -= todo;
 	}
 
-	dev_dbg(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
+	dev_err(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
 
 	return 0;
 }
@@ -317,7 +318,7 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 		ptr = ec_dev->din;
 		for (end = ptr + EC_MSG_PREAMBLE_COUNT; ptr != end; ptr++) {
 			if (*ptr == EC_SPI_FRAME_START) {
-				dev_dbg(ec_dev->dev, "msg found at %zd\n",
+				dev_err(ec_dev->dev, "msg found at %zd\n",
 					ptr - ec_dev->din);
 				break;
 			}
@@ -331,7 +332,8 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 		 * in case we got context switched out for a while.
 		 */
 		if (time_after(start_jiffies, deadline)) {
-			dev_warn(ec_dev->dev, "EC failed to respond in time\n");
+			dev_warn(ec_dev->dev, "EC failed to respond in time first\n");
+			
 			return -ETIMEDOUT;
 		}
 	}
@@ -344,7 +346,7 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 	todo = min(todo, need_len);
 	memmove(ec_dev->din, ptr, todo);
 	ptr = ec_dev->din + todo;
-	dev_dbg(ec_dev->dev, "need %d, got %d bytes from preamble\n",
+	dev_err(ec_dev->dev, "need %d, got %d bytes from preamble\n",
 		 need_len, todo);
 	need_len -= todo;
 
@@ -357,7 +359,7 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 		 * maximum-supported transfer size.
 		 */
 		todo = min(need_len, 256);
-		dev_dbg(ec_dev->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
+		dev_err(ec_dev->dev, "loop, todo=%d, need_len=%d, ptr=%zd\n",
 			todo, need_len, ptr - ec_dev->din);
 
 		ret = receive_n_bytes(ec_dev, ptr, todo);
@@ -369,7 +371,7 @@ static int cros_ec_spi_receive_response(struct cros_ec_device *ec_dev,
 		need_len -= todo;
 	}
 
-	dev_dbg(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
+	dev_err(ec_dev->dev, "loop done, ptr=%zd\n", ptr - ec_dev->din);
 
 	return 0;
 }
@@ -398,7 +400,7 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	if (len < 0)
 		return len;
-	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
+	dev_err(ec_dev->dev, "prepared, len=%d\n", len);
 
 	/* If it's too soon to do another transaction, wait */
 	delay = ktime_get_ns() - ec_spi->last_transfer_ns;
@@ -430,6 +432,8 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	trans.len = len;
 	trans.cs_change = 1;
 	spi_message_add_tail(&trans, &msg);
+	dev_err(ec_dev->dev,"vince pkt");
+	dev_err(ec_dev->dev,"SPI pkt TX: %*ph\n", len, ec_dev->dout);
 	ret = spi_sync_locked(ec_spi->spi, &msg);
 
 	/* Get the response */
@@ -543,7 +547,7 @@ static int do_cros_ec_cmd_xfer_spi(struct cros_ec_device *ec_dev,
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	if (len < 0)
 		return len;
-	dev_dbg(ec_dev->dev, "prepared, len=%d\n", len);
+	dev_err(ec_dev->dev, "prepared, len=%d\n", len);
 
 	/* If it's too soon to do another transaction, wait */
 	delay = ktime_get_ns() - ec_spi->last_transfer_ns;
@@ -565,6 +569,8 @@ static int do_cros_ec_cmd_xfer_spi(struct cros_ec_device *ec_dev,
 	trans.cs_change = 1;
 	spi_message_init(&msg);
 	spi_message_add_tail(&trans, &msg);
+	dev_err(ec_dev->dev,"vince");
+	dev_err(ec_dev->dev,"SPI TX: %*ph\n", len, ec_dev->dout);
 	ret = spi_sync_locked(ec_spi->spi, &msg);
 
 	/* Get the response */

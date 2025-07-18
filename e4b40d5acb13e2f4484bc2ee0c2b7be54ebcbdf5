@@ -118,6 +118,30 @@
       },
       "revId": "e4b40d5acb13e2f4484bc2ee0c2b7be54ebcbdf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c722b051_f227afd9",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-07-18T03:03:33Z",
+      "side": 1,
+      "message": "The added \"if\" is because this issue can only occur when the channel is an odd number (3, 5, ...), which for 8196 means MT8196_MEMIF_VUL_CM0.\nI noticed that previous platform(8188) also had some restrictions only for specific `memif` and it also upstreamed, so I added this `if` to avoid potentially affect the `hw_params` that other users are already using in other `mimif`.",
+      "parentUuid": "2169b17f_e1321dcd",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "e4b40d5acb13e2f4484bc2ee0c2b7be54ebcbdf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

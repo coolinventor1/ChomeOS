@@ -16,6 +16,24 @@
       "message": "Well.. so how did TOT fix this ?\nWe\u0027d prefer follow same flow and cherry-pick from TOT to keep the history aligned.\nIs that doable ?",
       "revId": "294975e879de412a138d20bce52299665b440a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f671d40c_6ad39b87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4181737
+      },
+      "writtenOn": "2025-07-21T06:26:04Z",
+      "side": 1,
+      "message": "The problem originated from the sequence of cherry-pick operations in branch:factory\n\nAs CL#6763336 was not included in the initial set of 260 CLs and was added later among the 10 supplementary ones, CL#6732281 was merged prior to cherry-picking CL#6763336, which caused contextual conflicts in CL#6732281.\n\nThe commit context has been updated to more accurately reflect the issue caused by the cherry-pick sequence.",
+      "parentUuid": "117ec566_9b042d24",
+      "revId": "294975e879de412a138d20bce52299665b440a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01ff7d07_c0aba705",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-21T13:05:07Z",
+      "side": 1,
+      "message": "But why don\u0027t you merge those fixes to this change? This change hasn\u0027t been merged yet.",
+      "parentUuid": "c8bc3140_a956f7c7",
+      "range": {
+        "startLine": 719,
+        "startChar": 1,
+        "endLine": 724,
+        "endChar": 4
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44c6c908_6ef731c2",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 67

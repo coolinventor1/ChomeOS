@@ -17,3 +17,7 @@
 		compatible = "google,cros-kbd-led-backlight";
 	};
 };
+
+&touchscreen {
+	/delete-property/ panel;
+};

@@ -52,6 +52,24 @@
       "parentUuid": "f671d40c_6ad39b87",
       "revId": "294975e879de412a138d20bce52299665b440a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe876da_0aa63cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-07-22T03:08:45Z",
+      "side": 1,
+      "message": "Got it, thanks for the update.",
+      "parentUuid": "f671d40c_6ad39b87",
+      "revId": "294975e879de412a138d20bce52299665b440a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

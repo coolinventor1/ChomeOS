@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea4579e_bb852741",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-22T03:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862d144f_0e121230",
+      "range": {
+        "startLine": 719,
+        "startChar": 1,
+        "endLine": 724,
+        "endChar": 4
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c6c908_6ef731c2",
@@ -125,6 +149,30 @@
       "writtenOn": "2025-07-17T02:11:37Z",
       "side": 1,
       "message": "Is it ok fixed in another commit?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6713911",
+      "parentUuid": "44c6c908_6ef731c2",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 782,
+        "endChar": 9
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22974709_ff10076d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-22T03:16:23Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "44c6c908_6ef731c2",
       "range": {
         "startLine": 782,

@@ -351,9 +351,8 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 };
 
 &gpu {
-	supply-names = "mali", "sram";
-	mali-supply = <&mt6359_vproc1_buck_reg>;
-	sram-supply = <&mt6359_vsram_proc1_ldo_reg>;
+	supply-names = "mali";
+	mali-supply = <&mt6359_vsram_proc1_ldo_reg>;
 };
 
 &scp {

@@ -113,6 +113,10 @@
 	};
 };
 
+&cros_ec {
+	spi-max-frequency = <1000000>;
+};
+
 &i2c_tunnel {
 	/delete-node/ sbs-battery@b;
 	battery: sbs-battery@f {

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "531b35e6_7dacd79a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_edp_phy.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-23T02:27:17Z",
+      "side": 1,
+      "message": "Since mt8189 phy registers are difference form mt8196, so I rename this to drivers/phy/mediatek/phy-mtk-edp-mt8189.c",
+      "parentUuid": "8f98977f_600b4aec",
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "862d144f_0e121230",
@@ -197,6 +215,30 @@
       "writtenOn": "2025-06-13T07:04:45Z",
       "side": 1,
       "message": "`0x2`",
+      "range": {
+        "startLine": 860,
+        "startChar": 15,
+        "endLine": 860,
+        "endChar": 18
+      },
+      "revId": "e4ae26d69694cac3bf5c71f97aeecaaf61d1fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16577d2_ce56d846",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-23T02:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db725f67_3d5dc7b5",
       "range": {
         "startLine": 860,
         "startChar": 15,

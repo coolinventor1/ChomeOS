@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3153b98e_d56eb0a6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-23T02:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b55e3eb8_bda2c07b",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 36
+      },
+      "revId": "95296fccfe6a8fcebccdadeee256403ac7451d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43da849f_a81e243b",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-07-21T13:05:07Z",
       "side": 1,
       "message": "`dev_dbg`. Same for other debugging logs.",
+      "range": {
+        "startLine": 839,
+        "startChar": 1,
+        "endLine": 839,
+        "endChar": 9
+      },
+      "revId": "95296fccfe6a8fcebccdadeee256403ac7451d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda5140d_012383ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 95
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-23T02:27:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43da849f_a81e243b",
       "range": {
         "startLine": 839,
         "startChar": 1,

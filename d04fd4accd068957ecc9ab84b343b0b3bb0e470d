@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c4c03b2_959e9b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000741
+      },
+      "writtenOn": "2025-07-23T23:27:13Z",
+      "side": 1,
+      "message": "Approved for R137 in https://issuetracker.google.com/issues/425506630#comment33",
+      "revId": "d04fd4accd068957ecc9ab84b343b0b3bb0e470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

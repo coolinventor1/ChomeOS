@@ -16,6 +16,23 @@
       "message": "Approved for R137 in https://issuetracker.google.com/issues/425506630#comment33",
       "revId": "d04fd4accd068957ecc9ab84b343b0b3bb0e470d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af00ed6_ed651c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-07-23T23:54:25Z",
+      "side": 1,
+      "message": "Approved for R139 in https://partnerissuetracker.corp.google.com/issues/425506630#comment33",
+      "revId": "d04fd4accd068957ecc9ab84b343b0b3bb0e470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

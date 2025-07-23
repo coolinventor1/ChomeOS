@@ -116,6 +116,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196612.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196614.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku4.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku16.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-hayato-r1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-spherion-r0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb

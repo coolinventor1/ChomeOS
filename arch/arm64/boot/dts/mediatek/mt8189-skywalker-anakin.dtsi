@@ -123,6 +123,28 @@
 	};
 };
 
+&keyboard_controller {
+        keypad,num-columns = <18>;
+
+        function-row-physmap = <
+                MATRIX_KEY(0x00, 0x02, 0)               /* T1 */
+                MATRIX_KEY(0x03, 0x02, 0)               /* T2 */
+                MATRIX_KEY(0x02, 0x02, 0)               /* T3 */
+                MATRIX_KEY(0x01, 0x02, 0)               /* T4 */
+                MATRIX_KEY(0x03, 0x04, 0)               /* T5 */
+                MATRIX_KEY(0x02, 0x04, 0)               /* T6 */
+                MATRIX_KEY(0x01, 0x04, 0)               /* T7 */
+                MATRIX_KEY(0x02, 0x09, 0)               /* T8 */
+                MATRIX_KEY(0x01, 0x09, 0)               /* T9 */
+                MATRIX_KEY(0x00, 0x04, 0)               /* T10 */
+                MATRIX_KEY(0x00, 0x01, 0)               /* T11 */
+                MATRIX_KEY(0x01, 0x05, 0)               /* T12 */
+                MATRIX_KEY(0x03, 0x05, 0)               /* T13 */
+                MATRIX_KEY(0x00, 0x09, 0)               /* T14 */
+                MATRIX_KEY(0x00, 0x0b, 0)               /* T15 */
+        >;
+};
+
 &pio{
 	/* 182 lines */
 	gpio-line-names =

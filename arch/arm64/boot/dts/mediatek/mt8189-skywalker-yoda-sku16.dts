@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-yoda.dtsi"
+
+/ {
+	model = "Google Yoda sku16 board";
+	compatible = "google,yoda-sku16", "google,yoda-sku17", "google,yoda-sku18", "google,yoda-sku19",
+		     "google,yoda-sku20", "google,yoda-sku21", "google,yoda-sku22", "google,yoda-sku23",
+		     "google,yoda", "mediatek,mt8189";
+};
+
+&xhci0 {
+	status = "disable";
+};

@@ -1579,7 +1579,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dsi->driver_data = of_device_get_match_data(dev);
 
 	dsi->engine_clk = devm_clk_get(dev, "engine");
@@ -1587,55 +1587,67 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
 
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->digital_clk),
 				     "Failed to get digital clock\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dsi->hs_clk = devm_clk_get(dev, "hs");
 	if (IS_ERR(dsi->hs_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->hs_clk), "Failed to get hs clock\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dsi->regs = devm_ioremap_resource(dev, regs);
 	if (IS_ERR(dsi->regs))
 		return dev_err_probe(dev, PTR_ERR(dsi->regs), "Failed to ioremap memory\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy))
 		return dev_err_probe(dev, PTR_ERR(dsi->phy), "Failed to get MIPI-DPHY\n");
+<<<<<<< PATCH SET (d0c0333ad2991d537344d26481b0f57f0d6eab16 test-only: add debug log for vt2 black screen2)
+	pr_info("payne %s %d\n", __func__, __LINE__);
+||||||| BASE      (36adf97d1cd72b15817ff9bef059f464235caf7b CHROMIUM: dts: mt8189-skywalker-baze: Add parade touchscreen)
+
+=======
 
 	dsi->is_cphy = of_property_read_bool(dev->of_node, "mediatek,is-cphy");
+>>>>>>> BASE      (2685b3afa7ae37107d8d3008be004ee7a4b1c853 CHROMIUM: arm64: dts: mt8189-skywalker-anakin: Support stylu)
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0)
 		return irq_num;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dsi->host.ops = &mtk_dsi_ops;
 	dsi->host.dev = dev;
 	ret = mipi_dsi_host_register(&dsi->host);
 	if (ret < 0)
 		return dev_err_probe(dev, ret, "Failed to register DSI host\n");
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	ret = devm_request_irq(&pdev->dev, irq_num, mtk_dsi_irq,
 			       IRQF_TRIGGER_NONE, dev_name(&pdev->dev), dsi);
 	if (ret) {
 		mipi_dsi_host_unregister(&dsi->host);
 		return dev_err_probe(&pdev->dev, ret, "Failed to request DSI irq\n");
 	}
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	init_waitqueue_head(&dsi->irq_wait_queue);
 
 	platform_set_drvdata(pdev, dsi);
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	dsi->bridge.funcs = &mtk_dsi_bridge_funcs;
 	dsi->bridge.of_node = dev->of_node;
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
+<<<<<<< PATCH SET (d0c0333ad2991d537344d26481b0f57f0d6eab16 test-only: add debug log for vt2 black screen2)
+	pr_info("payne %s %d\n", __func__, __LINE__);
+||||||| BASE      (36adf97d1cd72b15817ff9bef059f464235caf7b CHROMIUM: dts: mt8189-skywalker-baze: Add parade touchscreen)
+
+=======
 
 	mtk_dsi_stop(dsi);
 
 	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
+>>>>>>> BASE      (2685b3afa7ae37107d8d3008be004ee7a4b1c853 CHROMIUM: arm64: dts: mt8189-skywalker-anakin: Support stylu)
 	return 0;
 }
 

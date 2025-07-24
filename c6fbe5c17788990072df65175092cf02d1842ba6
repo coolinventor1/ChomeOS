@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4362be_0bf98439",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T06:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "626be76a_783811be",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9712b94_c0bbe028",
@@ -139,6 +157,24 @@
       "writtenOn": "2025-05-06T01:37:19Z",
       "side": 1,
       "message": "This should be the last property.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19125d5_17bfb434",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T06:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9712b94_c0bbe028",
       "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +239,30 @@
       "writtenOn": "2025-05-06T01:37:19Z",
       "side": 1,
       "message": "The panel is not part of the SoC. This should be moved to the board dts or board common dtsi file.",
+      "range": {
+        "startLine": 1167,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 4
+      },
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773e4a5d_149fa39e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T06:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f43f4ebe_144ffc85",
       "range": {
         "startLine": 1167,
         "startChar": 0,

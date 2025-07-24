@@ -37,7 +37,7 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	int tmp_uV = 0;
 	int ret;
 	const char *rdev_name = rdev_get_name(rdev);
-
+	printk("this is mediatek_regulator_balance_voltage start %s\n", rdev_name);
 	ret = regulator_check_consumers(rdev, &min_uV, &max_uV, state);
 	if (ret < 0)
 		return ret;
@@ -76,17 +76,22 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 			return ret;
 	}
 
+	printk("this is mediatek_regulator_balance_voltage vsram_gpu status:%d, vsram_gpu use_count:%d, vgpu status:%d, use_count:%d\n",
+		regulator_is_enabled_regmap(rdev), rdev->use_count, regulator_is_enabled_regmap(mrc->vsram_rdev), mrc->vsram_rdev->use_count);
+
 	if (strstr(rdev_name, "sram")) {
 		if (!regulator_is_enabled_regmap(rdev) &&
 				regulator_is_enabled_regmap(mrc->vsram_rdev)) {
 			ret = regulator_disable_regmap(mrc->vsram_rdev);
 			mrc->vsram_rdev->use_count = 0;
+			printk("this is mediatek_regulator_balance_voltage vgpu disable\n");
 		} else {
 			ret = regulator_enable_regmap(mrc->vsram_rdev);
 			mrc->vsram_rdev->use_count = 1;
+			printk("this is mediatek_regulator_balance_voltage vgpu enable\n");
 		}
 	}
-
+	printk("mediatek_regulator_balance_voltage end\n");
 	return ret;
 }
 

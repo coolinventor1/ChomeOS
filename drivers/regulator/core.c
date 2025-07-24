@@ -2710,6 +2710,7 @@ static inline int _regulator_check_status_enabled(struct regulator_dev *rdev)
 static int _regulator_do_enable(struct regulator_dev *rdev)
 {
 	int ret, delay;
+	const char *rdev_name = rdev_get_name(rdev);
 
 	/* Query before enabling in case configuration dependent.  */
 	ret = _regulator_get_enable_time(rdev);
@@ -2721,6 +2722,14 @@ static int _regulator_do_enable(struct regulator_dev *rdev)
 	}
 
 	trace_regulator_enable(rdev_get_name(rdev));
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is _regulator_do_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is _regulator_do_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	if (rdev->desc->off_on_delay) {
 		/* if needed, keep a distance of off_on_delay from last time
@@ -2860,6 +2869,15 @@ static int _regulator_enable(struct regulator *regulator)
 {
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret;
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is _regulator_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is _regulator_enable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	lockdep_assert_held_once(&rdev->mutex.base);
 
@@ -2941,7 +2959,9 @@ int regulator_enable(struct regulator *regulator)
 	int ret;
 
 	regulator_lock_dependent(rdev, &ww_ctx);
+	printk("this is regulator_enable start\n");
 	ret = _regulator_enable(regulator);
+	printk("this is regulator_enable end\n");
 	regulator_unlock_dependent(rdev, &ww_ctx);
 
 	return ret;
@@ -2951,8 +2971,17 @@ EXPORT_SYMBOL_GPL(regulator_enable);
 static int _regulator_do_disable(struct regulator_dev *rdev)
 {
 	int ret;
+	const char *rdev_name = rdev_get_name(rdev);
 
 	trace_regulator_disable(rdev_get_name(rdev));
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is _regulator_do_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is _regulator_do_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	if (rdev->ena_pin) {
 		if (rdev->ena_gpio_state) {
@@ -2981,8 +3010,17 @@ static int _regulator_disable(struct regulator *regulator)
 {
 	struct regulator_dev *rdev = regulator->rdev;
 	int ret = 0;
+	const char *rdev_name = rdev_get_name(rdev);
 
 	lockdep_assert_held_once(&rdev->mutex.base);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is _regulator_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is _regulator_disable %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	if (WARN(regulator->enable_count == 0,
 		 "unbalanced disables for %s\n", rdev_get_name(rdev)))
@@ -3053,7 +3091,9 @@ int regulator_disable(struct regulator *regulator)
 	int ret;
 
 	regulator_lock_dependent(rdev, &ww_ctx);
+	printk("this is regulator_disable start\n");
 	ret = _regulator_disable(regulator);
+	printk("this is regulator_disable end\n");
 	regulator_unlock_dependent(rdev, &ww_ctx);
 
 	return ret;
@@ -3777,6 +3817,15 @@ static int regulator_set_voltage_unlocked(struct regulator *regulator,
 	int ret = 0;
 	int old_min_uV, old_max_uV;
 	int current_uV;
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (strstr(rdev_name, "sram_gpu")) {
+		printk("this is regulator_set_voltage_unlocked %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+		printk("this is regulator_set_voltage_unlocked %s, use_count:%d status:%d\n", rdev_name, rdev->use_count, _regulator_is_enabled(rdev));
+	}
 
 	/* If we're setting the same range as last time the change
 	 * should be a noop (some cpufreq implementations use the same
@@ -4206,10 +4255,10 @@ int regulator_set_voltage(struct regulator *regulator, int min_uV, int max_uV)
 	int ret;
 
 	regulator_lock_dependent(regulator->rdev, &ww_ctx);
-
+	printk("this is regulator_set_voltage start\n");
 	ret = regulator_set_voltage_unlocked(regulator, min_uV, max_uV,
 					     PM_SUSPEND_ON);
-
+	printk("this is regulator_set_voltage end\n");
 	regulator_unlock_dependent(regulator->rdev, &ww_ctx);
 
 	return ret;

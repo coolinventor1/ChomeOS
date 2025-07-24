@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80498ee_b15dd856",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096ca989_e029405a",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f2d2e6_27c2f93e",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-06T01:37:19Z",
       "side": 1,
       "message": "No need for the empty line here.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "220b3253_27bf4fb9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f2d2e6_27c2f93e",
       "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1ff3ea_6dc31c7f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c66a6b_d377eeb7",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "081a8d46_e72c6f17",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-05-06T01:37:19Z",
       "side": 1,
       "message": "```suggestion\n\t\tpins-hpd {\n```",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "863e9ae2_c3b960cf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081a8d46_e72c6f17",
       "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b593dbea_ecca9740",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e429dbb0_a69d5723",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00bd7303_a770ca67",
@@ -105,6 +201,24 @@
       "writtenOn": "2025-05-06T01:37:19Z",
       "side": 1,
       "message": "Not sure what these pins are for, but please avoid using `output-high` and describe the actual GPIO use based on the panel bindings.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be022acd_94545c12",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-24T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00bd7303_a770ca67",
       "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

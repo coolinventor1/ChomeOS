@@ -895,6 +895,7 @@
 			compatible = "mediatek,mt8189-peri-ao", "syscon", "simple-mfd";
 			reg = <0 0x11036000 0 0x1000>;
 			#clock-cells = <1>;
+			clocks = <&topckgen_clk CLK_TOP_F26M>;
 			usb_rst: reset-controller{
 				compatible = "ti,syscon-reset";
 				#reset-cells = <1>;

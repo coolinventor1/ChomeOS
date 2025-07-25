@@ -12,7 +12,9 @@
 
 / {
 	model = "Google Ciri sku6(rev4) board";
-	compatible = "google,ciri-sku6", "google,ciri", "mediatek,mt8188";
+	compatible = "google,ciri-sku6", "google,ciri-sku1553",
+	            "google,ciri-sku1570", "google,ciri-sku1587",
+	            "google,ciri", "mediatek,mt8188";
 };
 
 &i2c0 {

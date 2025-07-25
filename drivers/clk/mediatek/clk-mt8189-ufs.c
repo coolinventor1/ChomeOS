@@ -36,17 +36,17 @@ static const struct mtk_gate_regs ufscfg_ao_reg_cg_regs = {
 
 static const struct mtk_gate ufscfg_ao_reg_clks[] = {
 	GATE_UFSCFG_AO_REG(CLK_UFSCFG_AO_REG_UNIPRO_TX_SYM, "ufscfg_ao_unipro_tx_sym",
-			   "f26m_ck", 1),
+			   "clk26m", 1),
 	GATE_UFSCFG_AO_REG(CLK_UFSCFG_AO_REG_UNIPRO_RX_SYM0, "ufscfg_ao_unipro_rx_sym0",
-			   "f26m_ck", 2),
+			   "clk26m", 2),
 	GATE_UFSCFG_AO_REG(CLK_UFSCFG_AO_REG_UNIPRO_RX_SYM1, "ufscfg_ao_unipro_rx_sym1",
-			   "f26m_ck", 3),
+			   "clk26m", 3),
 	GATE_UFSCFG_AO_REG(CLK_UFSCFG_AO_REG_UNIPRO_SYS, "ufscfg_ao_unipro_sys",
-			   "ufs_ck", 4),
+			   "ufs_sel", 4),
 	GATE_UFSCFG_AO_REG(CLK_UFSCFG_AO_REG_U_SAP_CFG, "ufscfg_ao_u_sap_cfg",
-			   "f26m_ck", 5),
+			   "clk26m", 5),
 	GATE_UFSCFG_AO_REG(CLK_UFSCFG_AO_REG_U_PHY_TOP_AHB_S_BUS, "ufscfg_ao_u_phy_ahb_s_bus",
-			   "axi_u_ck", 6),
+			   "axi_u_sel", 6),
 };
 
 static const struct mtk_clk_desc ufscfg_ao_reg_mcd = {
@@ -71,10 +71,10 @@ static const struct mtk_gate_regs ufscfg_pdn_reg_cg_regs = {
 	}
 
 static const struct mtk_gate ufscfg_pdn_reg_clks[] = {
-	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_UFS, "ufscfg_ufshci_ufs", "ufs_ck", 0),
-	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_AES, "ufscfg_ufshci_aes", "aes_ufsfde_ck", 1),
-	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_U_AHB, "ufscfg_ufshci_u_ahb", "axi_u_ck", 3),
-	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_U_AXI, "ufscfg_ufshci_u_axi", "mem_sub_u_ck", 5),
+	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_UFS, "ufscfg_ufshci_ufs", "ufs_sel", 0),
+	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_AES, "ufscfg_ufshci_aes", "aes_ufsfde_sel", 1),
+	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_U_AHB, "ufscfg_ufshci_u_ahb", "axi_u_sel", 3),
+	GATE_UFSCFG_PDN_REG(CLK_UFSCFG_REG_UFSHCI_U_AXI, "ufscfg_ufshci_u_axi", "mem_sub_u_sel", 5),
 };
 
 static const struct mtk_clk_desc ufscfg_pdn_reg_mcd = {

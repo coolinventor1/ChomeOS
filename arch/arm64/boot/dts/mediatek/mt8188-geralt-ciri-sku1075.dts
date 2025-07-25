@@ -10,8 +10,9 @@
 /delete-node/ &max98390_39;
 
 / {
-	model = "Google Ciri sku10 board";
-	compatible = "google,ciri-sku10", "google,ciri", "mediatek,mt8188";
+	model = "Google Ciri sku1075 board";
+	compatible = "google,ciri-sku1075", "google,ciri-sku1843",
+		"google,ciri", "mediatek,mt8188";
 };
 
 &dsi_panel {
@@ -23,10 +24,10 @@
 		#sound-dai-cells = <0>;
 		compatible = "ti,tas2563";
 		reg = <0x4f>, /* left-channel */
-		      <0x4c>; /* right-channel */
+			  <0x4c>; /* right-channel */
 		reset-gpios = <&pio 118 GPIO_ACTIVE_HIGH>;
 		status = "okay";
-	};
+     };
 };
 
 &sound {

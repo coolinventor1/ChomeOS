@@ -895,7 +895,7 @@
 			compatible = "mediatek,mt8189-peri-ao", "syscon", "simple-mfd";
 			reg = <0 0x11036000 0 0x1000>;
 			#clock-cells = <1>;
-			clocks = <&topckgen_clk CLK_TOP_F26M>;
+			topckgen_clk-handle = <&topckgen_clk>;
 			usb_rst: reset-controller{
 				compatible = "ti,syscon-reset";
 				#reset-cells = <1>;
@@ -1255,7 +1255,7 @@
 		imp_iic_wrap_ws_clk: syscon@11b21000 {
 			compatible = "mediatek,mt8189-iic-wrap-ws", "syscon";
 			reg = <0 0x11b21000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C>;
+			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -1317,7 +1317,7 @@
 		imp_iic_wrap_e_clk: syscon@11c22000 {
 			compatible = "mediatek,mt8189-iic-wrap-e", "syscon";
 			reg = <0 0x11c22000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C>;
+			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -1380,7 +1380,7 @@
 		imp_iic_wrap_s_clk: syscon@11d74000 {
 			compatible = "mediatek,mt8189-iic-wrap-s", "syscon";
 			reg = <0 0x11d74000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C>;
+			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -1515,7 +1515,7 @@
 		imp_iic_wrap_en_clk: syscon@11f32000 {
 			compatible = "mediatek,mt8189-iic-wrap-en", "syscon";
 			reg = <0 0x11f32000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C>;
+			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -2319,6 +2319,7 @@
 			vlpcfg-reg-bus = <&vlpcfg_reg_bus_clk>;
 			clocks = /* MFG */
 				<&topckgen_clk CLK_TOP_MFG_REF_SEL>,
+				<&apmixedsys_clk CLK_APMIXED_MFGPLL>,
 				/* AUDIO */
 				<&topckgen_clk CLK_TOP_AUD_INTBUS_SEL>,
 				/* VEN */
@@ -2371,7 +2372,7 @@
 				<&venc_gcon_clk CLK_VEN1_CKE0_LARB>,
 				/* MDP0 */
 				<&mdpsys_config_clk CLK_MDP_SMI0>;
-			clock-names = "mfg", "audio", "venc", "vdec", "ipe", "cam",
+			clock-names = "mfg", "mfg_top", "audio", "venc", "vdec", "ipe", "cam",
 				      "img1", "disp_ao_config", "mdp", "mm", "vadsp",
 				      "ipe-0", "ipe-1", "ipe-2", "ipe-3",
 				      "cam_main-0", "cam_main-1", "cam_main-2",

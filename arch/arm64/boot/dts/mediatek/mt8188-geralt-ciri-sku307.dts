@@ -7,12 +7,11 @@
 #include "mt8188-ciri-camera-v4l2.dtsi"
 
 /delete-node/ &rt5682s;
-/delete-node/ &max98390_38;
-/delete-node/ &max98390_39;
 
 / {
-	model = "Google Ciri sku11 board";
-	compatible = "google,ciri-sku11", "google,ciri", "mediatek,mt8188";
+	model = "Google Ciri sku307";
+	compatible = "google,ciri-sku307", "google,ciri-sku563",
+		"google,ciri", "mediatek,mt8188";
 };
 
 &dsi_panel {
@@ -32,20 +31,11 @@
 		everest,interrupt-clk = [00];
 		status = "okay";
 	};
-
-	tas2563: tas2563@4f {
-		#sound-dai-cells = <0>;
-		compatible = "ti,tas2563";
-		reg = <0x4f>, /* left-channel */
-		      <0x4c>; /* right-channel */
-		reset-gpios = <&pio 118 GPIO_ACTIVE_HIGH>;
-		status = "okay";
-	};
 };
 
 &sound {
 	compatible = "mediatek,mt8188-es8326";
-	model = "mt8188_tas2563_8326";
+	model = "mt8188_m98390_8326";
 
 	audio-routing =
 		"ETDM1_OUT", "ETDM_SPK_PIN",
@@ -55,7 +45,9 @@
 		"ADDA Capture", "MTKAIF_PIN",
 		"Headphone Jack", "HPOL",
 		"Headphone Jack", "HPOR",
-		"MIC1", "Headset Mic";
+		"MIC1", "Headset Mic",
+		"Left Spk", "Front Left BE_OUT",
+		"Right Spk", "Front Right BE_OUT";
 	status = "okay";
 
 	dai-link-0 {
@@ -71,15 +63,6 @@
 		mediatek,clk-provider = "cpu";
 		codec {
 			sound-dai = <&es8326>;
-		};
-	};
-
-	dai-link-2 {
-		link-name = "ETDM1_OUT_BE";
-		dai-format = "i2s";
-		mediatek,clk-provider = "cpu";
-		codec {
-			sound-dai = <&tas2563>;
 		};
 	};
 };

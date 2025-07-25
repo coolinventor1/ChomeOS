@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77495074_384066ba",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 0,
+      "message": "Keep this blank line.\n\nIt\u0027s fine to add/remove empty lines when refactoring a particular function, but since this patch focuses on adding new code, don\u0027t touch irrelevant lines.",
+      "revId": "942156e12a3244f2f1c01754306a281ec06cd729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5467570a_a88b6360",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 0,
+      "message": "And here",
+      "revId": "942156e12a3244f2f1c01754306a281ec06cd729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

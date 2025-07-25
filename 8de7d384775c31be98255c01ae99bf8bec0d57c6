@@ -1,0 +1,237 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891d750a_84751b55",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 99
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "This goes to https://crrev.com/c/6253419",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc0a93c_35dd4de3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "Now you have 3 SoC types: MT8196, MT8189, and others (MT8195 and MT8188).\n\nBefore this change, this regmap_update_bits() applies to all 3 types; but with this now MT8195 and MT8188 is likely broken because they have `MTK_EDP_SOC_TYPE_NONE`.\n\nYou might need to figure out how to categorize new and existing SoCs, and make sure the new changes are backward-compatible for MT8188 and MT8195.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaccb852_aa994212",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "Similar here, what about the generic \"mediatek-edp-phy\"?",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e6444d_d6ad0966",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "It\u0027s already in L1125 and L1129.",
+      "range": {
+        "startLine": 1099,
+        "startChar": 0,
+        "endLine": 1102,
+        "endChar": 29
+      },
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d4864f_5013342b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.h",
+        "patchSetId": 99
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "Duplicated. They are defined right above.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab5a8aa_8ca66eb0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "don\u0027t add a blank line here",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceaa9b07_c49c17ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "```suggestion\n\tdev_dbg(dvo-\u003edev, \"[DPTX] Config color format:%d\", format);\n```",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1980cd5f_a2e76744",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "I don\u0027t think this change is strongly needed in this patch.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67645316_3e7a8927",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "Can you make a separate patch to update **all** the debug print and blank line modifications? I\u0027d like to keep this patch only focus on adding MT8189 eDP support.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43d7e08_08e0fdb3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a888031_fdac0520",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "If these are real errors, that means the probe function shouldn\u0027t keep going and should return right away.\n\nThat means you either keep them as debug, or add associated error path to return errors. This also needs to be backward-compatible and can\u0027t break existing SoCs.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7383bd8_6ad3e07c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "First, dev_err_probe() already tells you which device this is.\nSecond, this shouldn\u0027t get printed as INFO if it\u0027s a deferred probe.\n\nDrop this.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f941a3e0_f69d0586",
+        "filename": "drivers/phy/mediatek/phy-mtk-edp-mt8189.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-25T03:48:21Z",
+      "side": 1,
+      "message": "Any reason that this can\u0027t reuse phy-mtk-edp.c by adding MT8189 platform data?",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

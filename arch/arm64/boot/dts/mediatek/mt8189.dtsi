@@ -2453,6 +2453,19 @@
 			#clock-cells = <1>;
 		};
 
+		mminfra@1e800000 {
+			compatible = "mediatek,mt8189-mminfra";
+			reg = <0 0x1e800000 0 0x1000>;
+			clocks = <&mminfra_config_clk CLK_MMINFRA_GCE_D>,
+				 <&mminfra_config_clk CLK_MMINFRA_GCE_M>,
+				 <&mminfra_config_clk CLK_MMINFRA_GCE_26M>;
+			clock-names = "clk0", "clk1", "clk2";
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+			mediatek,mminfra-bkrs = <1>;
+			mediatek,bkrs-reg = <0x1e801100>;
+			mediatek,init-clk-on;
+		};
+
 		smi_disp_common: smi-disp-comm@1e801000 {
 			compatible = "mediatek,mt8189-smi-common";
 			reg = <0 0x1e801000 0 0x1000>;

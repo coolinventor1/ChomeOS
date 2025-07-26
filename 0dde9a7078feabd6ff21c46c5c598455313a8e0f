@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43329e4b_5b936730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2025-07-26T03:30:24Z",
+      "side": 1,
+      "message": "Run into this issue whiles verifying [crrev/c/6770126](http://crrev.com/c/6770126). \n\nTested with cherry-pick and it was more stable. Without cherry pick ~every other boot would hit the issue and restart.",
+      "revId": "0dde9a7078feabd6ff21c46c5c598455313a8e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

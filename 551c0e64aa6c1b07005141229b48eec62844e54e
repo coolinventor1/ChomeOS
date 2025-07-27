@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2b15a7a_9f900c7e",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-27T20:35:09Z",
+      "side": 1,
+      "message": "But it seems like the value of `vio_type` will be directly pass to ARM SMC call in `clear_kp_violation`(?)\nCompared to the previous version `vio_type % 2` (i.e. 0 or 1), the passed value is changed in this version (i.e. 2 or 3), so I want to make sure if it\u0027s correct or not?",
+      "parentUuid": "aca13487_6eef3a48",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6bd7299_c7719201",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 5
@@ -124,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a27c31f_1859d79a",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-27T20:35:09Z",
+      "side": 1,
+      "message": "There\u0027s `else` case here so I guess both smpu and kp devices should have their own non-empty callbacks?",
+      "parentUuid": "f7ec6eb1_3779c71e",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74331fe_c30c9f96",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 5
@@ -153,6 +189,24 @@
       "side": 1,
       "message": "If register callback, another callback actually has nothing to do. Does it have necessary to register a function?",
       "parentUuid": "f74331fe_c30c9f96",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3fe7ce_a64120c6",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-27T20:35:09Z",
+      "side": 1,
+      "message": "In this case, you can simply set the callback of the empty one to NULL, just like `by_plat_isr_kp_clr_vio_hook`.",
+      "parentUuid": "0b35bfd8_ba8ec680",
       "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

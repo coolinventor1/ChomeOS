@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aca13487_6eef3a48",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-07-27T07:32:57Z",
+      "side": 1,
+      "message": "Each smpu_driver_reg_info_t has ddefined its own vio_type. Pass its own vio_type maybe it\u0027s correct",
+      "parentUuid": "b62fd463_a2910c20",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6bd7299_c7719201",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 5
@@ -88,6 +106,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ec6eb1_3779c71e",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-07-27T07:32:57Z",
+      "side": 1,
+      "message": "If register callback, another callback actually has nothing to do. Does it have necessary to register a function?",
+      "parentUuid": "e6bd7299_c7719201",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74331fe_c30c9f96",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 5
@@ -99,6 +135,24 @@
       "writtenOn": "2025-07-07T08:59:33Z",
       "side": 1,
       "message": "ditto",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b35bfd8_ba8ec680",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-07-27T07:32:57Z",
+      "side": 1,
+      "message": "If register callback, another callback actually has nothing to do. Does it have necessary to register a function?",
+      "parentUuid": "f74331fe_c30c9f96",
       "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

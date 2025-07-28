@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa874b1_c1666149",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-07-28T11:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2b15a7a_9f900c7e",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6bd7299_c7719201",
@@ -212,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9abbd6_10543cf4",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-07-28T11:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a27c31f_1859d79a",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f74331fe_c30c9f96",
@@ -261,6 +297,24 @@
       "side": 1,
       "message": "In this case, you can simply set the callback of the empty one to NULL, just like `by_plat_isr_kp_clr_vio_hook`.",
       "parentUuid": "0b35bfd8_ba8ec680",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f30cc76_f87974ed",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-07-28T11:25:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df3fe7ce_a64120c6",
       "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

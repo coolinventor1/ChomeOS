@@ -1845,7 +1845,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 					GENMASK(4, 0));
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
-			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
+			//WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SENT SDP TYPE PPS0\n");
 		}
 
@@ -1860,7 +1860,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 					GENMASK(4, 0));
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
-			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
+			//WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SENT SDP TYPE PPS1\n");
 		}
 
@@ -1875,7 +1875,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 					GENMASK(4, 0));
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
-			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
+			//WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SENT SDP TYPE PPS2\n");
 		}
 
@@ -1890,7 +1890,7 @@ static void mtk_dp_spkg_sdp_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id e
 					GENMASK(4, 0));
 			WRITE_BYTE_MASK(mtk_dp, REG_3280_DP_ENCODER1_P0 + reg_offset,
 					BIT(5), BIT(5));
-			WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
+			//WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SENT SDP TYPE PPS3\n");
 		}
 
@@ -2743,6 +2743,7 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 		vdsc_cfg->slice_height = 4;
 	else
 		vdsc_cfg->slice_height = 2;
+	vdsc_cfg->slice_height = 0x3c;
 
 	vdsc_cfg->convert_rgb = mtk_dp->info[encoder_id].format == DP_PIXELFORMAT_RGB;
 	vdsc_cfg->native_420 = false;
@@ -2758,6 +2759,7 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 	drm_dsc_set_const_params(vdsc_cfg);
 
 	ret = drm_dsc_setup_rc_params(vdsc_cfg, DRM_DSC_1_2_444);
+	vdsc_cfg->first_line_bpg_offset = 15;
 
 	if (ret < 0)
 		dev_err(mtk_dp->dev, "[DPTX] drm_dsc_setup_rc_params ret %d\n", ret);
@@ -2781,9 +2783,9 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] line_buf_depth:%d\n", vdsc_cfg->line_buf_depth);
 
-	vdsc_cfg->block_pred_enable =
-		mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
-		DP_DSC_BLK_PREDICTION_IS_SUPPORTED;
+	vdsc_cfg->block_pred_enable = 0;
+		//mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
+		//DP_DSC_BLK_PREDICTION_IS_SUPPORTED;
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] block_pred_enable:%d\n", vdsc_cfg->block_pred_enable);
 
@@ -2803,6 +2805,19 @@ void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 	mtk_dsc_compute_params_v2(mtk_dp, encoder_id, &mtk_dsc_cfg,
 				  mtk_dp->mode[encoder_id].hdisplay,
 				  mtk_dp->mode[encoder_id].vdisplay, 2, 8, 8);
+	
+	mtk_dsc_cfg.initial_dec_delay = 0x0421;
+	mtk_dsc_cfg.scale_increment_interval = 0x0709;
+	mtk_dsc_cfg.rc_range_params[9].range_bpg_offset = 0x36;
+	mtk_dsc_cfg.rc_range_params[9].range_max_qp = 0xa;
+	mtk_dsc_cfg.rc_range_params[9].range_min_qp = 0x4;
+	mtk_dsc_cfg.rc_range_params[11].range_bpg_offset = 0x36;
+	mtk_dsc_cfg.rc_range_params[11].range_max_qp = 0xb;
+	mtk_dsc_cfg.rc_range_params[11].range_min_qp = 0x5;
+	mtk_dsc_cfg.rc_range_params[13].range_bpg_offset = 0x34;
+	mtk_dsc_cfg.rc_range_params[13].range_max_qp = 0xc;
+	mtk_dsc_cfg.rc_range_params[13].range_min_qp = 0x8;
+
 	drm_dsc_pps_payload_pack(&pps, &mtk_dsc_cfg);
 	mtk_dp_dsc_parse_pps_param_v2(mtk_dp, encoder_id, (u8 *)&pps);
 
@@ -3633,9 +3648,17 @@ static void mtk_dp_verify_clock_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 
 void mtk_dp_video_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Output Video[%d] enable\n", encoder_id);
 
 	mtk_dp_set_dp_out_v2(mtk_dp, encoder_id);
+	
+	if (mtk_dp->dsc_enable[encoder_id]) {
+		mdelay(20);
+		WRITE_BYTE(mtk_dp, REG_31E8_DP_ENCODER0_P0 + reg_offset, 0x05);
+	}
+	
 	mtk_dp_verify_clock_v2(mtk_dp, encoder_id);
 }
 
@@ -4033,7 +4056,8 @@ static void mtk_dp_digital_setting_v2(struct mtk_dp *mtk_dp, const enum dp_encod
 			 0x1 << SDP_ASP_INSERT_IN_HBLANK_DP_ENCODER1_P0_FLDMASK_POS,
 			 SDP_ASP_INSERT_IN_HBLANK_DP_ENCODER1_P0_FLDMASK);
 
-	WRITE_BYTE_MASK(mtk_dp, REG_304C_DP_ENCODER0_P0 + reg_offset, 0,
+	WRITE_BYTE_MASK(mtk_dp, REG_304C_DP_ENCODER0_P0 + reg_offset,
+			VBID_VIDEO_MUTE_DP_ENCODER0_P0_FLDMASK,
 			VBID_VIDEO_MUTE_DP_ENCODER0_P0_FLDMASK);
 	/* MISC0 */
 	mtk_dp_color_set_format_v2(mtk_dp, encoder_id, mtk_dp->info[encoder_id].format);

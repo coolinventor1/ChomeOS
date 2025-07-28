@@ -16,6 +16,24 @@
       "message": "please add signed-off",
       "revId": "ca5826c53ad019e91634b55bf251cb0c284d9d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41972932_9d235eab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 73
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3874298
+      },
+      "writtenOn": "2025-07-28T02:36:20Z",
+      "side": 1,
+      "message": "Already added.",
+      "parentUuid": "f058ea6e_2001b9f5",
+      "revId": "ca5826c53ad019e91634b55bf251cb0c284d9d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

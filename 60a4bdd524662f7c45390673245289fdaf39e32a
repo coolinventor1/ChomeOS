@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9ee471_89bb3eb2",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 26
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-28T20:39:05Z",
+      "side": 1,
+      "message": "Given how lots of system have PD driven mode entry, I would be curious to see Heikki\u0027s response to how we should handle visibility of \"entry result\" (I.e. if we did not do kernel driven mode selection, we have NO entry results for UCSI systems for example).\n\nWe may need additional documentation that states that you can only see these fields if the driver implements kernel driven mode selection (I.e. the `mode_selection` sysfs entry exists)",
+      "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6ce011_d0f7916b",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 26
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-28T20:39:05Z",
+      "side": 1,
+      "message": "Merge `pending` and `in progress` -- this seems like an internal implementation detail.",
+      "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf943963_d894d039",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 26
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-28T20:39:05Z",
+      "side": 1,
+      "message": "`busy`, `activation failed` and `failed` all seem to fall under the same bucket of \"mode entry failed\". We don\u0027t want to expose driver internals so much as provide a functional reason for failure. I think we want to combine all of these into a single \"mode entry failed\" and log detailed reasons into dmesg.\n\nThe entry_result API should give userspace something actionable and details should be reserved for logs.",
+      "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -732,6 +732,7 @@ static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 		mtk_dpi_mask_v2(dpi, DPI_CONFIG_1TNP, DPI_CONFIG_1T2P,
 			     DPI_CONFIG_1TNP_MASK);
 	}
+	mdelay(50);
 	mtk_dpi_sw_reset_v2(dpi, false);
 
 	return 0;

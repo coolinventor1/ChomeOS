@@ -326,6 +326,24 @@
       "message": "I\u0027m not familiar with clk drivers, but I feel like this should split into more driver files (e.g., `clk-mt8189-topckgen.c` and `clk-mt8189-apmixedsys`). Platforms like mt8188 doesn\u0027t even has a `clk-mt8188.c`. So, split this driver and use `mtk_clk_*_probe()` whenever applicable.",
       "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607f14c4_16d6e4a8",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-28T03:00:24Z",
+      "side": 1,
+      "message": "Agreed. There is no need to stuff all the critical clock drivers in one file.\n\nHardware blocks share the same driver when they are very similar and can share most of their code. That is not the case here.",
+      "parentUuid": "d1d23421_55e7edae",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

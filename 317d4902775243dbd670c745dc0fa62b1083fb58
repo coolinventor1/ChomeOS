@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd6046b_7e8a100a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-07-28T03:18:35Z",
+      "side": 1,
+      "message": "FTR: As mentioned over chat, this is weird because directly above we are passing `DRM_BRIDGE_ATTACH_NO_CONNECTOR` to `drm_bridge_attach()`. It seems the dptx_v2 driver is not honoring this flag.\n\nThe trend seems to be using DRM_BRIDGE_ATTACH_NO_CONNECTOR and not letting bridge drivers add their own connectors, instead letting the bridge connector framework delegate each connector functionality to the bridge stage that supports it.",
+      "revId": "317d4902775243dbd670c745dc0fa62b1083fb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

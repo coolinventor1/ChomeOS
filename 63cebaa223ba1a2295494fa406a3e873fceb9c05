@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4975f89_ee61bcc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "To bring this patch back onto the radar according to b/409850466#comment44\n\nMy comments are mostly nitpicks and don\u0027t have functional impact. It\u0027d be nice to fix them, but OTOH I don\u0027t want to block merging just because of them.\n\nI\u0027m no expert about OPTEE, but the code structure is generally fine IMHO.\n\nLet\u0027s resolve the remaining comments and start merging this patch?",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa842f4_f6adee1d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "nit: init `data` on declaration instead.",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa20dc82_07bbca19",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "nit: this is redundant IIUC - ret will be assigned to a return value anyway.\n\nPlease drop it when upstreaming.",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48948f5_155f33bd",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7548c832_10dc8d5c",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2d7409_3d547b42",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccec27e_7aa61723",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82fcd06_826c1f0f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "nit: C-style comment when upstreaming: `/* ... */`",
+      "range": {
+        "startLine": 481,
+        "startChar": 30,
+        "endLine": 481,
+        "endChar": 33
+      },
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "704c4dc5_b4a20c9b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-29T07:03:28Z",
+      "side": 1,
+      "message": "nit: move struct pointers together\n\n\n```suggestion\n\tstruct tee_context *ctx;\n\tstruct tee_shm *anx7625_shm_pool;\n\tu32 session_id;\n```",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 34
+      },
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

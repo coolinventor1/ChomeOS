@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbd591d9_7923e702",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 26
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2025-07-29T14:08:01Z",
+      "side": 1,
+      "message": "Technically, they all depend only on HW \"alt_mode_override\" field.\nIf the \"alt_mode_override\" is set, whole mode selection possibilities are available. Or nothing is visible.\nIf some UCSI system reports AP driven mode support, all entries become visible.\nDocument it?",
+      "parentUuid": "3c9ee471_89bb3eb2",
+      "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6ce011_d0f7916b",
         "filename": "Documentation/ABI/testing/sysfs-class-typec",
         "patchSetId": 26

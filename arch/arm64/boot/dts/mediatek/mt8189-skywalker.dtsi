@@ -1535,22 +1535,6 @@ ap_i2c_tchpad: &i2c7 {
 	interrupts-extended = <&pio 194 IRQ_TYPE_LEVEL_HIGH>;
 };
 
-&mt6359_vproc1_buck_reg {
-	regulator-name = "buck_vgpu";
-	regulator-min-microvolt = <550000>;
-	regulator-max-microvolt = <900000>;
-	regulator-coupled-with = <&mt6359_vsram_proc1_ldo_reg>;
-	regulator-coupled-max-spread = <6250>;
-};
-
-&mt6359_vsram_proc1_ldo_reg {
-	regulator-name = "ldo_sram_gpu";
-	regulator-min-microvolt = <550000>;
-	regulator-max-microvolt = <900000>;
-	regulator-coupled-with = <&mt6359_vproc1_buck_reg>;
-	regulator-coupled-max-spread = <6250>;
-};
-
 &sound {
 	compatible = "mediatek,mt8189-nau8825-sound";
 	model = "mt8189_rt9123_8825";

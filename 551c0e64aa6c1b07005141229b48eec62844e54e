@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0477a3be_c38f97b2",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-29T12:47:30Z",
+      "side": 1,
+      "message": "Though I think doing arithmetic on an enum won\u0027t be accepted.\nIt might be better to still pass `vio_type` here and explicitly check the `vio_type` and assign the corresponding parameter in `by_plat_isr_kp_clr_vio_hook` (i.e. `clear_kp_violation`).\n\ne.g. something like (but with proper naming)\n```\n#define NKP_VALUE 0\n#define SKP_VALUE 1\n...\nunsigned int value;\nswitch (vio_type) {\ncase VIO_TYPE_NKP:\n  value \u003d NKP_VALUE;\n  break;\ncase VIO_TYPE_SKP:\n  value \u003d SKP_VALUE;\n  break;\ndefault:\n  ...\n}\narm_smccc_smc(..., value, ...);\n```",
+      "parentUuid": "4fa874b1_c1666149",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6bd7299_c7719201",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 5
@@ -250,6 +268,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91ef8a93_37620a4e",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-29T12:47:30Z",
+      "side": 1,
+      "message": "Didn\u0027t change to callback yet. It\u0027s discouraged to directly check the device type to do specific/different actions in the driver.",
+      "parentUuid": "5e9abbd6_10543cf4",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f74331fe_c30c9f96",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 5
@@ -315,6 +351,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "df3fe7ce_a64120c6",
+      "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c50f99_a545ddbc",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-07-29T12:47:30Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "7f30cc76_f87974ed",
       "revId": "551c0e64aa6c1b07005141229b48eec62844e54e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

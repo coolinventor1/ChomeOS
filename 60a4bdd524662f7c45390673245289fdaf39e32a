@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2322018d_680ad7d2",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 26
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-29T17:24:41Z",
+      "side": 1,
+      "message": "Yes I would document what the dependency is so that it\u0027s clear to an end user when the path will be visible or not. Focus on functionality (I.e. altmodes entry is controllable or overridable by the kernel) and not driver specific things (I.e. UCSI alt-mode override field).",
+      "parentUuid": "fbd591d9_7923e702",
+      "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d6ce011_d0f7916b",
         "filename": "Documentation/ABI/testing/sysfs-class-typec",
         "patchSetId": 26
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I just tried to provide as much information as possible since ERROR codes are not allowed.\nI\u0027m a little afraid to print anything to dmesg after Greg\u0027s: \"What can a user do with this error message?\", \"Again, please remove the debug code. When the drivers are working properly, they don\u0027t respond.\"",
       "parentUuid": "cf943963_d894d039",
+      "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33078cac_ff61b9ee",
+        "filename": "Documentation/ABI/testing/sysfs-class-typec",
+        "patchSetId": 26
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2025-07-29T17:24:41Z",
+      "side": 1,
+      "message": "He\u0027s suggesting making it dev_dbg(\"...\") instead of dev_info or dev_err, which I am ok with. There actually isn\u0027t anything an end user can do with this information normally so printing to dbg sounds like the right plan.",
+      "parentUuid": "3ee4b0e4_6b4be91f",
       "revId": "60a4bdd524662f7c45390673245289fdaf39e32a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

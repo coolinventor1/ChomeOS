@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfdb381f_d938282e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-29T16:09:05Z",
+      "side": 1,
+      "message": "Just curiosity: why do we need to do this? Why didn\u0027t we need this in previous platforms?",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "98b475a685e1899ba6cc12844c5f4a3925f7dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d49b41b_e3954b47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-29T16:09:05Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be the same as the `BUG\u003d` field. There should be another bug dedicated to upstream work. If there\u0027s no such issue, please create one.",
+      "range": {
+        "startLine": 15,
+        "startChar": 14,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "98b475a685e1899ba6cc12844c5f4a3925f7dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

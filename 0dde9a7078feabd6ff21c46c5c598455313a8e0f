@@ -16,6 +16,23 @@
       "message": "Run into this issue whiles verifying [crrev/c/6770126](http://crrev.com/c/6770126). \n\nTested with cherry-pick and it was more stable. Without cherry pick ~every other boot would hit the issue and restart.",
       "revId": "0dde9a7078feabd6ff21c46c5c598455313a8e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b315373a_39aec658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-29T08:41:52Z",
+      "side": 1,
+      "message": "I\u0027m a bit curious about why we didn\u0027t need this before. IIRC we only see this issue when we worked on kernel upstreaming, and that\u0027s why we didn\u0027t apply this to kernel v6.1. I guess some stable backport brought this issue back to v6.1 kernel.",
+      "revId": "0dde9a7078feabd6ff21c46c5c598455313a8e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

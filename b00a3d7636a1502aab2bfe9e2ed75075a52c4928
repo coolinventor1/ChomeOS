@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801fe11b_483fc604",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-29T15:59:50Z",
+      "side": 1,
+      "message": "nit: This could have been sorted. That is, move it right after mt8188-gce.",
+      "range": {
+        "startLine": 929,
+        "startChar": 26,
+        "endLine": 929,
+        "endChar": 32
+      },
+      "revId": "b00a3d7636a1502aab2bfe9e2ed75075a52c4928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

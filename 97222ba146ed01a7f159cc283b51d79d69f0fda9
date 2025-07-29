@@ -22,6 +22,30 @@
       },
       "revId": "97222ba146ed01a7f159cc283b51d79d69f0fda9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a3f8bb_21f9761b",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-29T16:17:08Z",
+      "side": 0,
+      "message": "This part was removed, and added back in the new patchset. Close this comment.",
+      "parentUuid": "7c0fb474_326971bf",
+      "range": {
+        "startLine": 579,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 20
+      },
+      "revId": "97222ba146ed01a7f159cc283b51d79d69f0fda9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -77,15 +77,13 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	}
 
 	if (strstr(rdev_name, "sram")) {
-		if (tmp_uV == min_uV) {
-			if (!regulator_is_enabled_regmap(rdev) &&
-					regulator_is_enabled_regmap(mrc->vsram_rdev)) {
-				ret = regulator_disable_regmap(mrc->vsram_rdev);
-				mrc->vsram_rdev->use_count = 0;
-			} else {
-				ret = regulator_enable_regmap(mrc->vsram_rdev);
-				mrc->vsram_rdev->use_count = 1;
-			}
+		if (!regulator_is_enabled_regmap(rdev) &&
+				regulator_is_enabled_regmap(mrc->vsram_rdev)) {
+			ret = regulator_disable_regmap(mrc->vsram_rdev);
+			mrc->vsram_rdev->use_count = 0;
+		} else {
+			ret = regulator_enable_regmap(mrc->vsram_rdev);
+			mrc->vsram_rdev->use_count = 1;
 		}
 	}
 

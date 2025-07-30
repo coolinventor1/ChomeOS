@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1ca50f_fad7f1c9",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 99
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891d750a_84751b55",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edc0a93c_35dd4de3",
@@ -129,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f808b5db_f6829a01",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6e6444d_d6ad0966",
+      "range": {
+        "startLine": 1099,
+        "startChar": 0,
+        "endLine": 1102,
+        "endChar": 29
+      },
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d4864f_5013342b",
@@ -152,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cabe7fa_d3e11c4b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.h",
+        "patchSetId": 99
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d4864f_5013342b",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ab5a8aa_8ca66eb0",
@@ -165,6 +231,24 @@
       "writtenOn": "2025-07-25T03:48:21Z",
       "side": 1,
       "message": "don\u0027t add a blank line here",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0927e2a0_091d51ad",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab5a8aa_8ca66eb0",
       "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -392,6 +476,24 @@
       "writtenOn": "2025-07-25T03:48:21Z",
       "side": 1,
       "message": "Any reason that this can\u0027t reuse phy-mtk-edp.c by adding MT8189 platform data?",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bf2020_dc8e7e75",
+        "filename": "drivers/phy/mediatek/phy-mtk-edp-mt8189.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f941a3e0_f69d0586",
       "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

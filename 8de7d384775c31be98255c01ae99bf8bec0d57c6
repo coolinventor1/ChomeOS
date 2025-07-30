@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf052f8f_0269e2c6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "MT8188 and MT8195 mtk_dp-\u003ephy_regs is NULL, so MT8188 and MT8195 do not need to use regmap_update_bits to set phyd register for swing and pre_emphasis.",
+      "parentUuid": "edc0a93c_35dd4de3",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaccb852_aa994212",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-07-25T03:48:21Z",
       "side": 1,
       "message": "Similar here, what about the generic \"mediatek-edp-phy\"?",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f4b3b1_4806abff",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaccb852_aa994212",
       "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430a9580_78bc1423",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceaa9b07_c49c17ec",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1980cd5f_a2e76744",
@@ -163,6 +217,24 @@
       "writtenOn": "2025-07-25T03:48:21Z",
       "side": 1,
       "message": "I don\u0027t think this change is strongly needed in this patch.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5dc9f9_cad7e0e4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1980cd5f_a2e76744",
       "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +256,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c578b9bf_a5ca5f91",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67645316_3e7a8927",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b43d7e08_08e0fdb3",
@@ -197,6 +287,24 @@
       "writtenOn": "2025-07-25T03:48:21Z",
       "side": 1,
       "message": "And here",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00eee18_2c4f5594",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b43d7e08_08e0fdb3",
       "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +326,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d8a0c1_c3502087",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a888031_fdac0520",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7383bd8_6ad3e07c",
@@ -231,6 +357,24 @@
       "writtenOn": "2025-07-25T03:48:21Z",
       "side": 1,
       "message": "First, dev_err_probe() already tells you which device this is.\nSecond, this shouldn\u0027t get printed as INFO if it\u0027s a deferred probe.\n\nDrop this.",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddbeeb5_88ddc986",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-07-30T15:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7383bd8_6ad3e07c",
       "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

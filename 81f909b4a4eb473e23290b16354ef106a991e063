@@ -20,6 +20,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92aaff3c_1e1c0d4a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "Check `mac_regs`",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5549e952_50e47899",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "If missing mac_regs is an error, return an error code, and caller should check the error; if not, use dev_dbg() or dev_info().",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466c7ee4_b4a95053",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "Declaration has to come first.\n\n```suggestion\n\tu32 tmp;\n\n\tif (dvo-\u003emac_regs \u003d\u003d NULL) {\n\t\tdev_err(dvo-\u003edev, \"mac_regs is null!!\\n\");\n\t\treturn 0;\n\t}\n\ttmp \u003d readl(dvo-\u003emac_regs + offset);\n```",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 41
+      },
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13212739_5caeb26c",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 15
@@ -43,6 +100,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83f35554_a2dc6fc5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "Just to make sure: change from new porch to old porch?",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410ff519_7a5e03a9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "Is it expected that no actual old -\u003e new update is done here?\n\nIf it\u0027s just for checking / debugging, better to rename this to `..._check_config()` or something.",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168d9446_26e9b8c4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "You might need to check whether `cmdq_reg` is valid, or guard it with IS_REACHABLE(). And maybe also check other pointers/data are valid.",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf43933_d48537a4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "if new_mode-\u003evtotal \u003e dvo-\u003emode.vtotal:\n  `tmp + val` -\u003e `tmp + new_mode-\u003evtotal - dvo-\u003emode.vtotal`\n\nelse:\n  `tmp - val` -\u003e `tmp - (dvo-\u003emode.vtotal - new_mode-\u003evtotal)` -\u003e `tmp + new_mode-\u003evtotal - dvo-\u003emode.vtotal`\n  \nSo they should be the same down the line? Not sure if I missed anything.\n\nYou can add a comment to explain the matter if needed.",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0f0c4c0_5dbd980e",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 15
@@ -60,6 +185,23 @@
         "endLine": 935,
         "endChar": 3
       },
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c63135_71bb6c7d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-30T08:13:18Z",
+      "side": 1,
+      "message": "Use devm_platform_ioremap_resource()",
       "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

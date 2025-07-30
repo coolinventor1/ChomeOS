@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cec6dc63_794587ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:47:57Z",
+      "side": 1,
+      "message": "Then, this shouldn\u0027t affect other platforms that use this driver, right?",
+      "parentUuid": "5bb297f7_ebd70932",
+      "range": {
+        "startLine": 10,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "98b475a685e1899ba6cc12844c5f4a3925f7dfb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d49b41b_e3954b47",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

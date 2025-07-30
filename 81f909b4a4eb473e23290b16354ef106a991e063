@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1c8b20_aa4f0985",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:33:42Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK",
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13212739_5caeb26c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:33:42Z",
+      "side": 1,
+      "message": "Can we use `drm_mode_match` for this? Also, when will `info-\u003emonitor_range.min_vfreq` be 0?",
+      "range": {
+        "startLine": 850,
+        "startChar": 0,
+        "endLine": 863,
+        "endChar": 49
+      },
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f0c4c0_5dbd980e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-07-30T03:33:42Z",
+      "side": 1,
+      "message": "Is there any real difference between `if` and `else` if we allow `val` to be negative?\n\nYou effectively make `val` become `-val` in the `else` case, and you changed it from `tmp + val` to `tmp - val`. It should work the same even if you remove this `if`.",
+      "range": {
+        "startLine": 914,
+        "startChar": 0,
+        "endLine": 935,
+        "endChar": 3
+      },
+      "revId": "81f909b4a4eb473e23290b16354ef106a991e063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "nit: s/faction/function/",
       "revId": "428bae4ece81fe4303aa572da07860b3bb31a90f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce706914_0d6d8d4a",
+        "filename": "drivers/hid/hid-himax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4009,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2025-07-31T18:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43bf811_80f8bb2a",
+      "revId": "428bae4ece81fe4303aa572da07860b3bb31a90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

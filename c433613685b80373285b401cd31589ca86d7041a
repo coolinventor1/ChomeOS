@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fd9ed9_364f256b",
+        "filename": "drivers/phy/mediatek/phy-mtk-edp.c",
+        "patchSetId": 102
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-31T05:19:15Z",
+      "side": 1,
+      "message": "I think this is on the right direction and looks better. It\u0027s nice to see MT8189 support can be integrated into this.\n\nEventually I think we should migrate this to a platform data format e.g.\n\n```\nconst struct mtk_dp_phy mt8196_dp_phy_data \u003d {\n\t.bit_rate_rbr \u003d BIT_RATE_RBR,\n\t...\n};\n\nconst struct mtk_dp_phy mt8189_dp_phy_data \u003d {\n\t.bit_rate_rbr \u003d BIT_RATE_RBR_MT8189,\n\t...\n};\n```\n\nand then get / memcpy the data according to edp_ver in probe function. But that\u0027s more about upstream purpose.\n\nIn the meantime I think I\u0027m okay with current approach in downstream.",
+      "revId": "c433613685b80373285b401cd31589ca86d7041a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

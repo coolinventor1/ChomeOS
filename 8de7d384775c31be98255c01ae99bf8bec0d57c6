@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba9331d_14e18803",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-07-31T05:19:15Z",
+      "side": 1,
+      "message": "Ah I see, so they never go into this if branch.",
+      "parentUuid": "bf052f8f_0269e2c6",
+      "revId": "8de7d384775c31be98255c01ae99bf8bec0d57c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaccb852_aa994212",

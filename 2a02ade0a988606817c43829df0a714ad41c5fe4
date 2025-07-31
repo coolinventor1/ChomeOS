@@ -16,6 +16,24 @@
       "message": "I\u0027d rephrase it as\n\n```\nMove mtk_common_platform_coremask_init() invocation into\nkbase_device_early_init() to ensure the GPU is powered on\nwhile initializing the core mask.\n\nPerforming this late in the device init sequence can be too\nlate and cause crashes while reading gpuprop during GPU\nauto-suspension.\n```",
       "revId": "2a02ade0a988606817c43829df0a714ad41c5fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad31c04_1ee5c6b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-07-31T23:17:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "144b9220_b94aaca4",
+      "revId": "2a02ade0a988606817c43829df0a714ad41c5fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

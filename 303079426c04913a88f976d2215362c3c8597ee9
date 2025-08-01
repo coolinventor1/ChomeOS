@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc065e94_d3396c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3732628
+      },
+      "writtenOn": "2025-08-01T00:49:11Z",
+      "side": 1,
+      "message": "This CL has been approved for inclusion in R139\nb/433350746#comment10",
+      "revId": "303079426c04913a88f976d2215362c3c8597ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

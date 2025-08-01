@@ -215,8 +215,21 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
 	if (xhci->quirks & XHCI_INTEL_HOST)
 		udelay(1000);
 
+<<<<<<< HEAD   (59348fd7e327ae58edcf6e814f2ed95b3ec4eb07 CHROMIUM: media: mediatek: vcodec: Remove custom V4L2 ctrls )
 	ret = xhci_handshake(&xhci->op_regs->command,
 			CMD_RESET, 0, 20 * 1000 * 1000);
+||||||| BASE   (68f871022569b5d0562a04b3baba2a912b853d9f UPSTREAM: usb: typec: ucsi: resume work after EC init)
+	ret = xhci_handshake_check_state(xhci, &xhci->op_regs->command,
+				CMD_RESET, 0, 20 * 1000 * 1000, XHCI_STATE_REMOVING);
+=======
+	/* HACK(crbug.com/35562311,crbug.com/35561696): On Cherryview/Brasswell
+	 * platforms, the reset operation can require more than 10s.
+	 */
+	u64 reset_timeout_us = max(timeout_us, 20 * 1000 * 1000);
+
+	ret = xhci_handshake_check_state(xhci, &xhci->op_regs->command,
+				CMD_RESET, 0, reset_timeout_us, XHCI_STATE_REMOVING);
+>>>>>>> CHANGE (762d587202177dea8fb8930b82b90ad09c324c99 CHROMIUM: xhci: Improve hack to increase to reset handshake )
 	if (ret)
 		return ret;
 

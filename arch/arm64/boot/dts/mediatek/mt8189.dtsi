@@ -875,7 +875,6 @@
 			compatible = "mediatek,mt8189-peri-ao", "syscon", "simple-mfd";
 			reg = <0 0x11036000 0 0x1000>;
 			#clock-cells = <1>;
-			topckgen_clk-handle = <&topckgen_clk>;
 			usb_rst: reset-controller {
 				compatible = "ti,syscon-reset";
 				#reset-cells = <1>;
@@ -1235,7 +1234,6 @@
 		imp_iic_wrap_ws_clk: syscon@11b21000 {
 			compatible = "mediatek,mt8189-iic-wrap-ws", "syscon";
 			reg = <0 0x11b21000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -1297,7 +1295,6 @@
 		imp_iic_wrap_e_clk: syscon@11c22000 {
 			compatible = "mediatek,mt8189-iic-wrap-e", "syscon";
 			reg = <0 0x11c22000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -1360,7 +1357,6 @@
 		imp_iic_wrap_s_clk: syscon@11d74000 {
 			compatible = "mediatek,mt8189-iic-wrap-s", "syscon";
 			reg = <0 0x11d74000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 
@@ -1495,7 +1491,6 @@
 		imp_iic_wrap_en_clk: syscon@11f32000 {
 			compatible = "mediatek,mt8189-iic-wrap-en", "syscon";
 			reg = <0 0x11f32000 0 0x1000>;
-			clocks = <&topckgen_clk CLK_TOP_I2C_SEL>;
 			#clock-cells = <1>;
 		};
 

@@ -215,8 +215,13 @@ int xhci_reset(struct xhci_hcd *xhci, u64 timeout_us)
 	if (xhci->quirks & XHCI_INTEL_HOST)
 		udelay(1000);
 
+	/* HACK(crbug.com/35562311,crbug.com/35561696): On Cherryview/Brasswell
+	 * platforms, the reset operation can require more than 10s.
+	 */
+	u64 reset_timeout_us = max(timeout_us, 20 * 1000 * 1000);
+
 	ret = xhci_handshake(&xhci->op_regs->command,
-			CMD_RESET, 0, 20 * 1000 * 1000);
+			CMD_RESET, 0, reset_timeout_us);
 	if (ret)
 		return ret;
 

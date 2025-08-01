@@ -6255,11 +6255,37 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 	return 0;
 }
 
+static struct device_node *mtk_of_graph_get_next_port
+	(const struct device_node *parent, struct device_node *prev)
+{
+	if (!parent)
+		return NULL;
+
+	if (!prev) {
+		struct device_node *node __free(device_node) =
+			of_get_child_by_name(parent, "ports");
+
+		if (node)
+			parent = node;
+
+		return of_get_child_by_name(parent, "port");
+	}
+
+	do {
+		prev = of_get_next_child(parent, prev);
+		if (!prev)
+			break;
+	} while (!of_node_name_eq(prev, "port"));
+
+	return prev;
+}
+
 static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp;
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
+	struct device_node *port = NULL;
 	int ret;
 	struct mtk_drm_private *mtk_priv = dev_get_drvdata(dev);
 	int i = 0;
@@ -6357,7 +6383,10 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	if (ret)
 		dev_err(mtk_dp->dev, "[DPTX] register pm notifier failed %d", ret);
 
-	for_each_of_graph_port(np, port) {
+	for (struct device_node *child __free(device_node) =
+			mtk_of_graph_get_next_port(np, NULL);
+		 port != NULL;
+		 port = mtk_of_graph_get_next_port(np, port)) {
 		if (i >= mtk_dp->data->encoder_num)
 			break;
 

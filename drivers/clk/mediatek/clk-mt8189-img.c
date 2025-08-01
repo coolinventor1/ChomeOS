@@ -35,10 +35,10 @@ static const struct mtk_gate_regs imgsys1_cg_regs = {
 	}
 
 static const struct mtk_gate imgsys1_clks[] = {
-	GATE_IMGSYS1(CLK_IMGSYS1_LARB9, "imgsys1_larb9", "img1_sel", 0),
-	GATE_IMGSYS1(CLK_IMGSYS1_LARB11, "imgsys1_larb11", "img1_sel", 1),
-	GATE_IMGSYS1(CLK_IMGSYS1_DIP, "imgsys1_dip", "img1_sel", 2),
-	GATE_IMGSYS1(CLK_IMGSYS1_GALS, "imgsys1_gals", "img1_sel", 12),
+	GATE_IMGSYS1(CLK_IMGSYS1_LARB9, "imgsys1_larb9", "img1_ck", 0),
+	GATE_IMGSYS1(CLK_IMGSYS1_LARB11, "imgsys1_larb11", "img1_ck", 1),
+	GATE_IMGSYS1(CLK_IMGSYS1_DIP, "imgsys1_dip", "img1_ck", 2),
+	GATE_IMGSYS1(CLK_IMGSYS1_GALS, "imgsys1_gals", "img1_ck", 12),
 };
 
 static const struct mtk_clk_desc imgsys1_mcd = {
@@ -63,12 +63,12 @@ static const struct mtk_gate_regs imgsys2_cg_regs = {
 	}
 
 static const struct mtk_gate imgsys2_clks[] = {
-	GATE_IMGSYS2(CLK_IMGSYS2_LARB9, "imgsys2_larb9", "img1_sel", 0),
-	GATE_IMGSYS2(CLK_IMGSYS2_LARB11, "imgsys2_larb11", "img1_sel", 1),
-	GATE_IMGSYS2(CLK_IMGSYS2_MFB, "imgsys2_mfb", "img1_sel", 6),
-	GATE_IMGSYS2(CLK_IMGSYS2_WPE, "imgsys2_wpe", "img1_sel", 7),
-	GATE_IMGSYS2(CLK_IMGSYS2_MSS, "imgsys2_mss", "img1_sel", 8),
-	GATE_IMGSYS2(CLK_IMGSYS2_GALS, "imgsys2_gals", "img1_sel", 12),
+	GATE_IMGSYS2(CLK_IMGSYS2_LARB9, "imgsys2_larb9", "img1_ck", 0),
+	GATE_IMGSYS2(CLK_IMGSYS2_LARB11, "imgsys2_larb11", "img1_ck", 1),
+	GATE_IMGSYS2(CLK_IMGSYS2_MFB, "imgsys2_mfb", "img1_ck", 6),
+	GATE_IMGSYS2(CLK_IMGSYS2_WPE, "imgsys2_wpe", "img1_ck", 7),
+	GATE_IMGSYS2(CLK_IMGSYS2_MSS, "imgsys2_mss", "img1_ck", 8),
+	GATE_IMGSYS2(CLK_IMGSYS2_GALS, "imgsys2_gals", "img1_ck", 12),
 };
 
 static const struct mtk_clk_desc imgsys2_mcd = {
@@ -93,13 +93,13 @@ static const struct mtk_gate_regs ipe_cg_regs = {
 	}
 
 static const struct mtk_gate ipe_clks[] = {
-	GATE_IPE(CLK_IPE_LARB19, "ipe_larb19", "ipe_sel", 0),
-	GATE_IPE(CLK_IPE_LARB20, "ipe_larb20", "ipe_sel", 1),
-	GATE_IPE(CLK_IPE_SMI_SUBCOM, "ipe_smi_subcom", "ipe_sel", 2),
-	GATE_IPE(CLK_IPE_FD, "ipe_fd", "ipe_sel", 3),
-	GATE_IPE(CLK_IPE_FE, "ipe_fe", "ipe_sel", 4),
-	GATE_IPE(CLK_IPE_RSC, "ipe_rsc", "ipe_sel", 5),
-	GATE_IPE(CLK_IPESYS_GALS, "ipesys_gals", "ipe_sel", 8),
+	GATE_IPE(CLK_IPE_LARB19, "ipe_larb19", "ipe_ck", 0),
+	GATE_IPE(CLK_IPE_LARB20, "ipe_larb20", "ipe_ck", 1),
+	GATE_IPE(CLK_IPE_SMI_SUBCOM, "ipe_smi_subcom", "ipe_ck", 2),
+	GATE_IPE(CLK_IPE_FD, "ipe_fd", "ipe_ck", 3),
+	GATE_IPE(CLK_IPE_FE, "ipe_fe", "ipe_ck", 4),
+	GATE_IPE(CLK_IPE_RSC, "ipe_rsc", "ipe_ck", 5),
+	GATE_IPE(CLK_IPESYS_GALS, "ipesys_gals", "ipe_ck", 8),
 };
 
 static const struct mtk_clk_desc ipe_mcd = {

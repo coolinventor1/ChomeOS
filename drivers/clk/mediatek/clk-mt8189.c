@@ -300,13 +300,25 @@
 static DEFINE_SPINLOCK(mt8189_clk_lock);
 
 static const struct mtk_fixed_factor vlp_ck_divs[] = {
+	FACTOR(CLK_VLP_CK_SCP, "vlp_scp_ck", "vlp_scp_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_PWRAP_ULPOSC, "vlp_pwrap_ulposc_ck", "vlp_pwrap_ulposc_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_SPMI_P_MST, "vlp_spmi_p_ck", "vlp_spmi_p_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_DVFSRC, "vlp_dvfsrc_ck", "vlp_dvfsrc_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_PWM_VLP, "vlp_pwm_vlp_ck", "vlp_pwm_vlp_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_SSPM, "vlp_sspm_ck", "vlp_sspm_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_SSPM_F26M, "vlp_sspm_f26m_ck", "vlp_sspm_f26m_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_SRCK, "vlp_srck_ck", "vlp_srck_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_SCP_IIC, "vlp_scp_iic_ck", "vlp_scp_iic_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_VADSP, "vlp_vadsp_ck", "vlp_vadsp_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_VADSP_VOWPLL, "vlp_vadsp_vowpll_ck", "vlp_vadsp_vowpll_sel", 1, 1),
 	FACTOR(CLK_VLP_CK_VADSP_VLP_26M, "vlp_vadsp_vlp_26m_ck", "tck_26m_mx9_ck", 1, 1),
 	FACTOR(CLK_VLP_CK_SEJ_26M, "vlp_sej_26m_ck", "tck_26m_mx9_ck", 1, 1),
 	FACTOR(CLK_VLP_CK_SPMI_P_MST_32K, "vlp_spmi_p_32k_ck", "rtc32k_i", 1, 1),
 	FACTOR(CLK_VLP_CK_VLP_F32K_COM, "vlp_vlp_f32k_com_ck", "rtc32k_i", 1, 1),
-	FACTOR(CLK_VLP_CK_VLP_F26M_COM, "vlp_vlp_f26m_com_ck", "clk26m", 1, 1),
+	FACTOR(CLK_VLP_CK_VLP_F26M_COM, "vlp_vlp_f26m_com_ck", "f26m_ck", 1, 1),
 	FACTOR(CLK_VLP_CK_SSPM_F32K, "vlp_sspm_f32k_ck", "rtc32k_i", 1, 1),
-	FACTOR(CLK_VLP_CK_DPMSRCK, "vlp_dpmsrck_ck", "clk26m", 1, 1),
+	FACTOR(CLK_VLP_CK_SSPM_ULPOSC, "vlp_sspm_ulposc_ck", "vlp_sspm_ulposc_sel", 1, 1),
+	FACTOR(CLK_VLP_CK_DPMSRCK, "vlp_dpmsrck_ck", "f26m_ck", 1, 1),
 	FACTOR(CLK_VLP_CK_DPMSRULP, "vlp_dpmsrulp_ck", "osc_d10", 1, 1),
 	FACTOR(CLK_VLP_CK_DPMSRRTC, "vlp_dpmsrrtc_ck", "rtc32k_i", 1, 1),
 };
@@ -355,10 +367,12 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_UNIVPLL_192M_D10, "univpll_192m_d10", "univpll", 1, 130),
 	FACTOR(CLK_TOP_UNIVPLL_192M_D16, "univpll_192m_d16", "univpll", 1, 208),
 	FACTOR(CLK_TOP_UNIVPLL_192M_D32, "univpll_192m_d32", "univpll", 1, 416),
+	FACTOR(CLK_TOP_APLL1, "apll1_ck", "apll1", 1, 1),
 	FACTOR(CLK_TOP_APLL1_D2, "apll1_d2", "apll1", 1, 2),
 	FACTOR(CLK_TOP_APLL1_D4, "apll1_d4", "apll1", 1, 4),
 	FACTOR(CLK_TOP_APLL1_D8, "apll1_d8", "apll1", 1, 8),
 	FACTOR(CLK_TOP_APLL1_D3, "apll1_d3", "apll1", 1, 3),
+	FACTOR(CLK_TOP_APLL2, "apll2_ck", "apll2", 1, 1),
 	FACTOR(CLK_TOP_APLL2_D2, "apll2_d2", "apll2", 1, 2),
 	FACTOR(CLK_TOP_APLL2_D4, "apll2_d4", "apll2", 1, 4),
 	FACTOR(CLK_TOP_APLL2_D8, "apll2_d8", "apll2", 1, 8),
@@ -392,6 +406,7 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_TCK_26M_MX9, "tck_26m_mx9_ck", "clk26m", 1, 1),
 	FACTOR(CLK_TOP_VOWPLL, "vowpll_ck", "clk26m", 1, 1),
 	FACTOR(CLK_TOP_F26M_CK_D2, "f26m_d2", "clk26m", 1, 2),
+	FACTOR(CLK_TOP_OSC, "osc_ck", "ulposc", 1, 1),
 	FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
 	FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
 	FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
@@ -400,6 +415,69 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
 	FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
 	FACTOR(CLK_TOP_OSC_D20, "osc_d20", "ulposc", 1, 20),
+	FACTOR(CLK_TOP_F26M, "f26m_ck", "clk26m", 1, 1),
+	FACTOR(CLK_TOP_RTC, "rtc_ck", "clk32k", 1, 1),
+	FACTOR(CLK_TOP_AXI, "axi_ck", "axi_sel", 1, 1),
+	FACTOR(CLK_TOP_AXI_PERI, "axi_peri_ck", "axi_peri_sel", 1, 1),
+	FACTOR(CLK_TOP_AXI_UFS, "axi_u_ck", "axi_u_sel", 1, 1),
+	FACTOR(CLK_TOP_BUS_AXIMEM, "bus_aximem_ck", "bus_aximem_sel", 1, 1),
+	FACTOR(CLK_TOP_DISP0, "disp0_ck", "disp0_sel", 1, 1),
+	FACTOR(CLK_TOP_MMINFRA, "mminfra_ck", "mminfra_sel", 1, 1),
+	FACTOR(CLK_TOP_UART, "uart_ck", "uart_sel", 1, 1),
+	FACTOR(CLK_TOP_SPI0, "spi0_ck", "spi0_sel", 1, 1),
+	FACTOR(CLK_TOP_SPI1, "spi1_ck", "spi1_sel", 1, 1),
+	FACTOR(CLK_TOP_SPI2, "spi2_ck", "spi2_sel", 1, 1),
+	FACTOR(CLK_TOP_SPI3, "spi3_ck", "spi3_sel", 1, 1),
+	FACTOR(CLK_TOP_SPI4, "spi4_ck", "spi4_sel", 1, 1),
+	FACTOR(CLK_TOP_SPI5, "spi5_ck", "spi5_sel", 1, 1),
+	FACTOR(CLK_TOP_MSDC50_0_HCLK, "msdc5hclk_ck", "msdc5hclk_sel", 1, 1),
+	FACTOR(CLK_TOP_MSDC50_0, "msdc50_0_ck", "msdc50_0_sel", 1, 1),
+	FACTOR(CLK_TOP_AES_MSDCFDE, "aes_msdcfde_ck", "aes_msdcfde_sel", 1, 1),
+	FACTOR(CLK_TOP_MSDC30_1, "msdc30_1_ck", "msdc30_1_sel", 1, 1),
+	FACTOR(CLK_TOP_MSDC30_1_HCLK, "msdc30_1_h_ck", "msdc30_1_h_sel", 1, 1),
+	FACTOR(CLK_TOP_MSDC30_2, "msdc30_2_ck", "msdc30_2_sel", 1, 1),
+	FACTOR(CLK_TOP_MSDC30_2_HCLK, "msdc30_2_h_ck", "msdc30_2_h_sel", 1, 1),
+	FACTOR(CLK_TOP_AUD_INTBUS, "aud_intbus_ck", "aud_intbus_sel", 1, 1),
+	FACTOR(CLK_TOP_ATB, "atb_ck", "atb_sel", 1, 1),
+	FACTOR(CLK_TOP_DISP_PWM, "disp_pwm_ck", "disp_pwm_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_TOP_P0, "usb_p0_ck", "usb_p0_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_XHCI_P0, "ssusb_xhci_p0_ck", "ssusb_xhci_p0_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_TOP_P1, "usb_p1_ck", "usb_p1_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_XHCI_P1, "ssusb_xhci_p1_ck", "ssusb_xhci_p1_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_TOP_P2, "usb_p2_ck", "usb_p2_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_XHCI_P2, "ssusb_xhci_p2_ck", "ssusb_xhci_p2_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_TOP_P3, "usb_p3_ck", "usb_p3_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_XHCI_P3, "ssusb_xhci_p3_ck", "ssusb_xhci_p3_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_TOP_P4, "usb_p4_ck", "usb_p4_sel", 1, 1),
+	FACTOR(CLK_TOP_USB_XHCI_P4, "ssusb_xhci_p4_ck", "ssusb_xhci_p4_sel", 1, 1),
+	FACTOR(CLK_TOP_I2C, "i2c_ck", "i2c_sel", 1, 1),
+	FACTOR(CLK_TOP_AUD_ENGEN1, "aud_engen1_ck", "aud_engen1_sel", 1, 1),
+	FACTOR(CLK_TOP_AUD_ENGEN2, "aud_engen2_ck", "aud_engen2_sel", 1, 1),
+	FACTOR(CLK_TOP_AES_UFSFDE, "aes_ufsfde_ck", "aes_ufsfde_sel", 1, 1),
+	FACTOR(CLK_TOP_UFS, "ufs_ck", "ufs_sel", 1, 1),
+	FACTOR(CLK_TOP_AUD_1, "aud_1_ck", "aud_1_sel", 1, 1),
+	FACTOR(CLK_TOP_AUD_2, "aud_2_ck", "aud_2_sel", 1, 1),
+	FACTOR(CLK_TOP_VENC, "venc_ck", "venc_sel", 1, 1),
+	FACTOR(CLK_TOP_VDEC, "vdec_ck", "vdec_sel", 1, 1),
+	FACTOR(CLK_TOP_PWM, "pwm_ck", "pwm_sel", 1, 1),
+	FACTOR(CLK_TOP_AUDIO_H, "audio_h_ck", "audio_h_sel", 1, 1),
+	FACTOR(CLK_TOP_MEM_SUB, "mem_sub_ck", "mem_sub_sel", 1, 1),
+	FACTOR(CLK_TOP_MEM_SUB_PERI, "mem_sub_peri_ck", "mem_sub_peri_sel", 1, 1),
+	FACTOR(CLK_TOP_MEM_SUB_UFS, "mem_sub_u_ck", "mem_sub_u_sel", 1, 1),
+	FACTOR(CLK_TOP_DSI_OCC, "dsi_occ_ck", "dsi_occ_sel", 1, 1),
+	FACTOR(CLK_TOP_IMG1, "img1_ck", "img1_sel", 1, 1),
+	FACTOR(CLK_TOP_IPE, "ipe_ck", "ipe_sel", 1, 1),
+	FACTOR(CLK_TOP_CAM, "cam_ck", "cam_sel", 1, 1),
+	FACTOR(CLK_TOP_DXCC, "dxcc_ck", "dxcc_sel", 1, 1),
+	FACTOR(CLK_TOP_MDP0, "mdp0_ck", "mdp0_sel", 1, 1),
+	FACTOR(CLK_TOP_DP, "dp_ck", "dp_sel", 1, 1),
+	FACTOR(CLK_TOP_EDP, "edp_ck", "edp_sel", 1, 1),
+	FACTOR(CLK_TOP_EDP_FAVT, "edp_favt_ck", "edp_favt_sel", 1, 1),
+	FACTOR(CLK_TOP_SFLASH, "sflash_ck", "sflash_sel", 1, 1),
+	FACTOR(CLK_TOP_MAC_TL, "pcie_mac_tl_ck", "pcie_mac_tl_sel", 1, 1),
+	FACTOR(CLK_TOP_VDSTX_DG_CTS, "vdstx_dg_cts_ck", "vdstx_dg_cts_sel", 1, 1),
+	FACTOR(CLK_TOP_PLL_DPIX, "pll_dpix_ck", "pll_dpix_sel", 1, 1),
+	FACTOR(CLK_TOP_ECC, "ecc_ck", "ecc_sel", 1, 1),
 	FACTOR(CLK_TOP_USB_FRMCNT_CK_P0, "ssusb_frmcnt_p0", "univpll_192m_d4", 1, 1),
 	FACTOR(CLK_TOP_USB_FRMCNT_CK_P1, "ssusb_frmcnt_p1", "univpll_192m_d4", 1, 1),
 	FACTOR(CLK_TOP_USB_FRMCNT_CK_P2, "ssusb_frmcnt_p2", "univpll_192m_d4", 1, 1),
@@ -413,7 +491,7 @@ static const char * const vlp_scp_parents[] = {
 	"univpll_d3",
 	"mainpll_d3",
 	"univpll_d6",
-	"apll1",
+	"apll1_ck",
 	"mainpll_d4",
 	"mainpll_d6",
 	"mainpll_d7",
@@ -472,7 +550,7 @@ static const char * const vlp_sspm_parents[] = {
 	"tck_26m_mx9_ck",
 	"osc_d10",
 	"mainpll_d5_d2",
-	"ulposc",
+	"osc_ck",
 	"mainpll_d6"
 };
 
@@ -515,7 +593,7 @@ static const char * const vlp_scp_iic_hs_parents[] = {
 };
 
 static const char * const vlp_sspm_ulposc_parents[] = {
-	"ulposc",
+	"osc_ck",
 	"univpll_d5_d2",
 	"osc_d10"
 };
@@ -530,7 +608,7 @@ static const char * const vlp_vadsp_parents[] = {
 	"osc_d20",
 	"osc_d10",
 	"osc_d2",
-	"ulposc",
+	"osc_ck",
 	"mainpll_d4_d2"
 };
 
@@ -1060,12 +1138,12 @@ static const char * const ufs_mbist_parents[] = {
 
 static const char * const aud_1_parents[] = {
 	"tck_26m_mx9_ck",
-	"apll1"
+	"apll1_ck"
 };
 
 static const char * const aud_2_parents[] = {
 	"tck_26m_mx9_ck",
-	"apll2"
+	"apll2_ck"
 };
 
 static const char * const venc_parents[] = {
@@ -1114,8 +1192,8 @@ static const char * const pwm_parents[] = {
 static const char * const audio_h_parents[] = {
 	"tck_26m_mx9_ck",
 	"univpll_d7_d2",
-	"apll1",
-	"apll2"
+	"apll1_ck",
+	"apll2_ck"
 };
 
 static const char * const mcupm_parents[] = {
@@ -1782,31 +1860,31 @@ static const struct mtk_gate top_clks[] = {
 	GATE_TOP_FLAGS(CLK_TOP_FMCNT_P2_EN, "fmcnt_p2_en", "univpll_192m_d4", 2, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_FMCNT_P3_EN, "fmcnt_p3_en", "univpll_192m_d4", 3, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_FMCNT_P4_EN, "fmcnt_p4_en", "univpll_192m_d4", 4, CLK_IS_CRITICAL),
-	GATE_TOP_FLAGS(CLK_TOP_USB_F26M_CK_EN, "ssusb_f26m", "clk26m", 5, CLK_IS_CRITICAL),
-	GATE_TOP_FLAGS(CLK_TOP_SSPXTP_F26M_CK_EN, "sspxtp_f26m", "clk26m", 6, CLK_IS_CRITICAL),
-	GATE_TOP(CLK_TOP_USB2_PHY_RF_P0_EN, "usb2_phy_rf_p0_en", "clk26m", 7),
-	GATE_TOP(CLK_TOP_USB2_PHY_RF_P1_EN, "usb2_phy_rf_p1_en", "clk26m", 10),
-	GATE_TOP(CLK_TOP_USB2_PHY_RF_P2_EN, "usb2_phy_rf_p2_en", "clk26m", 11),
-	GATE_TOP(CLK_TOP_USB2_PHY_RF_P3_EN, "usb2_phy_rf_p3_en", "clk26m", 12),
-	GATE_TOP(CLK_TOP_USB2_PHY_RF_P4_EN, "usb2_phy_rf_p4_en", "clk26m", 13),
+	GATE_TOP_FLAGS(CLK_TOP_USB_F26M_CK_EN, "ssusb_f26m", "f26m_ck", 5, CLK_IS_CRITICAL),
+	GATE_TOP_FLAGS(CLK_TOP_SSPXTP_F26M_CK_EN, "sspxtp_f26m", "f26m_ck", 6, CLK_IS_CRITICAL),
+	GATE_TOP(CLK_TOP_USB2_PHY_RF_P0_EN, "usb2_phy_rf_p0_en", "f26m_ck", 7),
+	GATE_TOP(CLK_TOP_USB2_PHY_RF_P1_EN, "usb2_phy_rf_p1_en", "f26m_ck", 10),
+	GATE_TOP(CLK_TOP_USB2_PHY_RF_P2_EN, "usb2_phy_rf_p2_en", "f26m_ck", 11),
+	GATE_TOP(CLK_TOP_USB2_PHY_RF_P3_EN, "usb2_phy_rf_p3_en", "f26m_ck", 12),
+	GATE_TOP(CLK_TOP_USB2_PHY_RF_P4_EN, "usb2_phy_rf_p4_en", "f26m_ck", 13),
 	GATE_TOP_FLAGS(CLK_TOP_USB2_26M_CK_P0_EN, "usb2_26m_p0_en",
-		       "clk26m", 14, CLK_IS_CRITICAL),
+		       "f26m_ck", 14, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_USB2_26M_CK_P1_EN, "usb2_26m_p1_en",
-		       "clk26m", 15, CLK_IS_CRITICAL),
+		       "f26m_ck", 15, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_USB2_26M_CK_P2_EN, "usb2_26m_p2_en",
-		       "clk26m", 18, CLK_IS_CRITICAL),
+		       "f26m_ck", 18, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_USB2_26M_CK_P3_EN, "usb2_26m_p3_en",
-		       "clk26m", 19, CLK_IS_CRITICAL),
+		       "f26m_ck", 19, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_USB2_26M_CK_P4_EN, "usb2_26m_p4_en",
-		       "clk26m", 20, CLK_IS_CRITICAL),
-	GATE_TOP(CLK_TOP_F26M_CK_EN, "pcie_f26m", "clk26m", 21),
-	GATE_TOP_FLAGS(CLK_TOP_AP2CON_EN, "ap2con", "clk26m", 24, CLK_IS_CRITICAL),
-	GATE_TOP_FLAGS(CLK_TOP_EINT_N_EN, "eint_n", "clk26m", 25, CLK_IS_CRITICAL),
+		       "f26m_ck", 20, CLK_IS_CRITICAL),
+	GATE_TOP(CLK_TOP_F26M_CK_EN, "pcie_f26m", "f26m_ck", 21),
+	GATE_TOP_FLAGS(CLK_TOP_AP2CON_EN, "ap2con", "f26m_ck", 24, CLK_IS_CRITICAL),
+	GATE_TOP_FLAGS(CLK_TOP_EINT_N_EN, "eint_n", "f26m_ck", 25, CLK_IS_CRITICAL),
 	GATE_TOP_FLAGS(CLK_TOP_TOPCKGEN_FMIPI_CSI_UP26M_CK_EN, "TOPCKGEN_fmipi_csi_up26m",
 		       "osc_d10", 26, CLK_IS_CRITICAL),
-	GATE_TOP_FLAGS(CLK_TOP_EINT_E_EN, "eint_e", "clk26m", 28, CLK_IS_CRITICAL),
-	GATE_TOP_FLAGS(CLK_TOP_EINT_W_EN, "eint_w", "clk26m", 30, CLK_IS_CRITICAL),
-	GATE_TOP_FLAGS(CLK_TOP_EINT_S_EN, "eint_s", "clk26m", 31, CLK_IS_CRITICAL),
+	GATE_TOP_FLAGS(CLK_TOP_EINT_E_EN, "eint_e", "f26m_ck", 28, CLK_IS_CRITICAL),
+	GATE_TOP_FLAGS(CLK_TOP_EINT_W_EN, "eint_w", "f26m_ck", 30, CLK_IS_CRITICAL),
+	GATE_TOP_FLAGS(CLK_TOP_EINT_S_EN, "eint_s", "f26m_ck", 31, CLK_IS_CRITICAL),
 };
 
 static const struct mtk_gate_regs vlpcfg_ao_reg_cg_regs = {
@@ -1825,7 +1903,7 @@ static const struct mtk_gate_regs vlpcfg_ao_reg_cg_regs = {
 	}
 
 static const struct mtk_gate vlpcfg_ao_reg_clks[] = {
-	GATE_VLPCFG_AO_REG(EN, "en", "clk26m", 8),
+	GATE_VLPCFG_AO_REG(EN, "en", "f26m_ck", 8),
 };
 
 static const struct mtk_gate_regs vlp_ck_cg_regs = {
@@ -1854,7 +1932,7 @@ static const struct mtk_gate_regs vlp_ck_cg_regs = {
 	GATE_VLP_CK_FLAGS(_id, _name, _parent, _shift, 0)
 
 static const struct mtk_gate vlp_ck_clks[] = {
-	GATE_VLP_CK(CLK_VLP_CK_VADSYS_VLP_26M_EN, "vlp_vadsys_vlp_26m", "clk26m", 1),
+	GATE_VLP_CK(CLK_VLP_CK_VADSYS_VLP_26M_EN, "vlp_vadsys_vlp_26m", "f26m_ck", 1),
 	GATE_VLP_CK_FLAGS(CLK_VLP_CK_FMIPI_CSI_UP26M_CK_EN, "VLP_fmipi_csi_up26m",
 			  "osc_d10", 11, CLK_IS_CRITICAL),
 };
@@ -1880,7 +1958,7 @@ static const struct mtk_gate_regs vlpcfg_reg_cg_regs = {
 
 static const struct mtk_gate vlpcfg_reg_clks[] = {
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SCP, "vlpcfg_scp_ck",
-			      "vlp_scp_sel", 28, CLK_IS_CRITICAL),
+			      "vlp_scp_ck", 28, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_RG_R_APXGPT_26M, "vlpcfg_r_apxgpt_26m_ck",
 			      "vlp_sej_26m_ck", 24, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_DPMSRCK_TEST, "vlpcfg_dpmsrck_test_ck",
@@ -1890,29 +1968,29 @@ static const struct mtk_gate vlpcfg_reg_clks[] = {
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_DPMSRULP_TEST, "vlpcfg_dpmsrulp_test_ck",
 			      "vlp_dpmsrulp_ck", 21, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SPMI_P_MST, "vlpcfg_spmi_p_ck",
-			      "vlp_spmi_p_sel", 20, CLK_IS_CRITICAL),
+			      "vlp_spmi_p_ck", 20, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SPMI_P_MST_32K, "vlpcfg_spmi_p_32k_ck",
 			      "vlp_spmi_p_32k_ck", 18, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_PMIF_SPMI_P_SYS, "vlpcfg_pmif_spmi_p_sys_ck",
-			      "vlp_pwrap_ulposc_sel", 13, CLK_IS_CRITICAL),
+			      "vlp_pwrap_ulposc_ck", 13, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_PMIF_SPMI_P_TMR, "vlpcfg_pmif_spmi_p_tmr_ck",
-			      "vlp_pwrap_ulposc_sel", 12, CLK_IS_CRITICAL),
+			      "vlp_pwrap_ulposc_ck", 12, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG(CLK_VLPCFG_REG_PMIF_SPMI_M_SYS, "vlpcfg_pmif_spmi_m_sys_ck",
-			      "vlp_pwrap_ulposc_sel", 11),
+			      "vlp_pwrap_ulposc_ck", 11),
 	GATE_VLPCFG_REG(CLK_VLPCFG_REG_PMIF_SPMI_M_TMR, "vlpcfg_pmif_spmi_m_tmr_ck",
-			      "vlp_pwrap_ulposc_sel", 10),
+			      "vlp_pwrap_ulposc_ck", 10),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_DVFSRC, "vlpcfg_dvfsrc_ck",
-			      "vlp_dvfsrc_sel", 9, CLK_IS_CRITICAL),
+			      "vlp_dvfsrc_ck", 9, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_PWM_VLP, "vlpcfg_pwm_vlp_ck",
-			      "vlp_pwm_vlp_sel", 8, CLK_IS_CRITICAL),
+			      "vlp_pwm_vlp_ck", 8, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SRCK, "vlpcfg_srck_ck",
-			      "vlp_srck_sel", 7, CLK_IS_CRITICAL),
+			      "vlp_srck_ck", 7, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SSPM_F26M, "vlpcfg_sspm_f26m_ck",
-			      "vlp_sspm_f26m_sel", 4, CLK_IS_CRITICAL),
+			      "vlp_sspm_f26m_ck", 4, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SSPM_F32K, "vlpcfg_sspm_f32k_ck",
 			      "vlp_sspm_f32k_ck", 3, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_SSPM_ULPOSC, "vlpcfg_sspm_ulposc_ck",
-			      "vlp_sspm_ulposc_sel", 2, CLK_IS_CRITICAL),
+			      "vlp_sspm_ulposc_ck", 2, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_VLP_32K_COM, "vlpcfg_vlp_32k_com_ck",
 			      "vlp_vlp_f32k_com_ck", 1, CLK_IS_CRITICAL),
 	GATE_VLPCFG_REG_FLAGS(CLK_VLPCFG_REG_VLP_26M_COM, "vlpcfg_vlp_26m_com_ck",
@@ -1935,7 +2013,7 @@ static const struct mtk_gate_regs dbgao_cg_regs = {
 	}
 
 static const struct mtk_gate dbgao_clks[] = {
-	GATE_DBGAO(CLK_DBGAO_ATB_EN, "dbgao_atb_en", "atb_sel", 0),
+	GATE_DBGAO(CLK_DBGAO_ATB_EN, "dbgao_atb_en", "atb_ck", 0),
 };
 
 static const struct mtk_gate_regs dem0_cg_regs = {
@@ -1985,11 +2063,11 @@ static const struct mtk_gate_regs dem2_cg_regs = {
 
 static const struct mtk_gate dem_clks[] = {
 	/* DEM0 */
-	GATE_DEM0(CLK_DEM_BUSCLK_EN, "dem_busclk_en", "axi_sel", 0),
+	GATE_DEM0(CLK_DEM_BUSCLK_EN, "dem_busclk_en", "axi_ck", 0),
 	/* DEM1 */
-	GATE_DEM1(CLK_DEM_SYSCLK_EN, "dem_sysclk_en", "axi_sel", 0),
+	GATE_DEM1(CLK_DEM_SYSCLK_EN, "dem_sysclk_en", "axi_ck", 0),
 	/* DEM2 */
-	GATE_DEM2(CLK_DEM_ATB_EN, "dem_atb_en", "atb_sel", 0),
+	GATE_DEM2(CLK_DEM_ATB_EN, "dem_atb_en", "atb_ck", 0),
 };
 
 static const struct mtk_gate_regs dvfsrc_top_cg_regs = {
@@ -2010,7 +2088,7 @@ static const struct mtk_gate_regs dvfsrc_top_cg_regs = {
 
 static const struct mtk_gate dvfsrc_top_clks[] = {
 	GATE_DVFSRC_TOP_FLAGS(CLK_DVFSRC_TOP_DVFSRC_EN, "dvfsrc_dvfsrc_en",
-			      "clk26m", 0, CLK_IS_CRITICAL),
+			      "f26m_ck", 0, CLK_IS_CRITICAL),
 };
 
 enum subsys_id {
@@ -2065,7 +2143,7 @@ static const struct mtk_pll_data apmixed_plls[] = {
 	PLL_SETCLR(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, 13,
 		   0, HAVE_RST_BAR, MMPLL_CON1, 24, 0, 0, 0, MMPLL_CON1, 0, 22),
 	PLL_SETCLR(CLK_APMIXED_MFGPLL, "mfgpll", MFGPLL_CON0, 7,
-		   0, 0, MFGPLL_CON1, 24, 0, 0, 0, MFGPLL_CON1, 0, 22),
+		   0, PLL_AO, MFGPLL_CON1, 24, 0, 0, 0, MFGPLL_CON1, 0, 22),
 	PLL_SETCLR(CLK_APMIXED_APLL1, "apll1", APLL1_CON0, 11,
 		   0, 0, APLL1_CON1, 24, APLL1_TUNER_CON0, AP_PLL_CON3, 0, APLL1_CON2, 0, 32),
 	PLL_SETCLR(CLK_APMIXED_APLL2, "apll2", APLL2_CON0, 10,
@@ -2079,7 +2157,7 @@ static const struct mtk_pll_data apmixed_plls[] = {
 	PLL_SETCLR(CLK_APMIXED_TVDPLL1, "tvdpll1", TVDPLL1_CON0, 9,
 		   0, 0, TVDPLL1_CON1, 24, 0, 0, 0, TVDPLL1_CON1, 0, 22),
 	PLL_SETCLR(CLK_APMIXED_TVDPLL2, "tvdpll2", TVDPLL2_CON0, 8,
-		   0, 0, TVDPLL2_CON1, 24, 0, 0, 0, TVDPLL2_CON1, 0, 22),
+		   0, PLL_AO, TVDPLL2_CON1, 24, 0, 0, 0, TVDPLL2_CON1, 0, 22),
 	PLL_SETCLR(CLK_APMIXED_ETHPLL, "ethpll", ETHPLL_CON0, 6,
 		   0, 0, ETHPLL_CON1, 24, 0, 0, 0, ETHPLL_CON1, 0, 22),
 	PLL_SETCLR(CLK_APMIXED_MSDCPLL, "msdcpll", MSDCPLL_CON0, 5,

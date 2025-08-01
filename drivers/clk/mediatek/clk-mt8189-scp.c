@@ -35,8 +35,8 @@ static const struct mtk_gate_regs scp_cg_regs = {
 	}
 
 static const struct mtk_gate scp_clks[] = {
-	GATE_SCP(CLK_SCP_SET_SPI0, "scp_set_spi0", "clk26m", 0),
-	GATE_SCP(CLK_SCP_SET_SPI1, "scp_set_spi1", "clk26m", 1),
+	GATE_SCP(CLK_SCP_SET_SPI0, "scp_set_spi0", "f26m_ck", 0),
+	GATE_SCP(CLK_SCP_SET_SPI1, "scp_set_spi1", "f26m_ck", 1),
 };
 
 static const struct mtk_clk_desc scp_mcd = {
@@ -61,8 +61,8 @@ static const struct mtk_gate_regs scp_iic_cg_regs = {
 	}
 
 static const struct mtk_gate scp_iic_clks[] = {
-	GATE_SCP_IIC(CLK_SCP_IIC_I2C0_W1S, "scp_iic_i2c0_w1s", "vlp_scp_iic_sel", 0),
-	GATE_SCP_IIC(CLK_SCP_IIC_I2C1_W1S, "scp_iic_i2c1_w1s", "vlp_scp_iic_sel", 1),
+	GATE_SCP_IIC(CLK_SCP_IIC_I2C0_W1S, "scp_iic_i2c0_w1s", "vlp_scp_iic_ck", 0),
+	GATE_SCP_IIC(CLK_SCP_IIC_I2C1_W1S, "scp_iic_i2c1_w1s", "vlp_scp_iic_ck", 1),
 };
 
 static const struct mtk_clk_desc scp_iic_mcd = {

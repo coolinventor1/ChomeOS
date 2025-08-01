@@ -35,8 +35,8 @@ static const struct mtk_gate_regs impe_cg_regs = {
 	}
 
 static const struct mtk_gate impe_clks[] = {
-	GATE_IMPE(CLK_IMPE_I2C0, "impe_i2c0", "i2c_sel", 0),
-	GATE_IMPE(CLK_IMPE_I2C1, "impe_i2c1", "i2c_sel", 1),
+	GATE_IMPE(CLK_IMPE_I2C0, "impe_i2c0", "i2c_ck", 0),
+	GATE_IMPE(CLK_IMPE_I2C1, "impe_i2c1", "i2c_ck", 1),
 };
 
 static const struct mtk_clk_desc impe_mcd = {
@@ -61,8 +61,8 @@ static const struct mtk_gate_regs impen_cg_regs = {
 	}
 
 static const struct mtk_gate impen_clks[] = {
-	GATE_IMPEN(CLK_IMPEN_I2C7, "impen_i2c7", "i2c_sel", 0),
-	GATE_IMPEN(CLK_IMPEN_I2C8, "impen_i2c8", "i2c_sel", 1),
+	GATE_IMPEN(CLK_IMPEN_I2C7, "impen_i2c7", "i2c_ck", 0),
+	GATE_IMPEN(CLK_IMPEN_I2C8, "impen_i2c8", "i2c_ck", 1),
 };
 
 static const struct mtk_clk_desc impen_mcd = {
@@ -87,10 +87,10 @@ static const struct mtk_gate_regs imps_cg_regs = {
 	}
 
 static const struct mtk_gate imps_clks[] = {
-	GATE_IMPS(CLK_IMPS_I2C3, "imps_i2c3", "i2c_sel", 0),
-	GATE_IMPS(CLK_IMPS_I2C4, "imps_i2c4", "i2c_sel", 1),
-	GATE_IMPS(CLK_IMPS_I2C5, "imps_i2c5", "i2c_sel", 2),
-	GATE_IMPS(CLK_IMPS_I2C6, "imps_i2c6", "i2c_sel", 3),
+	GATE_IMPS(CLK_IMPS_I2C3, "imps_i2c3", "i2c_ck", 0),
+	GATE_IMPS(CLK_IMPS_I2C4, "imps_i2c4", "i2c_ck", 1),
+	GATE_IMPS(CLK_IMPS_I2C5, "imps_i2c5", "i2c_ck", 2),
+	GATE_IMPS(CLK_IMPS_I2C6, "imps_i2c6", "i2c_ck", 3),
 };
 
 static const struct mtk_clk_desc imps_mcd = {
@@ -115,7 +115,8 @@ static const struct mtk_gate_regs impws_cg_regs = {
 	}
 
 static const struct mtk_gate impws_clks[] = {
-	GATE_IMPWS(CLK_IMPWS_I2C2, "impws_i2c2", "i2c_sel", 0),
+	GATE_IMPWS(CLK_IMPWS_I2C2, "impws_i2c2",
+			"i2c_ck", 0),
 };
 
 static const struct mtk_clk_desc impws_mcd = {

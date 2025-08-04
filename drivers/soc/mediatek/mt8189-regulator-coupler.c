@@ -42,10 +42,10 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	if (ret < 0)
 		return ret;
 
-	ret = regulator_get_voltage_rdev(rdev);
+	ret = regulator_get_voltage_rdev(mrc->vsram_rdev);
 	if (ret < 0)
 		return ret;
-
+	printk("this is mediatek_regulator_balance_voltage start %s min_uV:%d, tmp_uV:%d\n", rdev_name, min_uV, ret);
 	tmp_uV = ret;
 	if (min_uV == 0)
 		min_uV = tmp_uV;
@@ -54,41 +54,41 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	if (ret < 0)
 		return ret;
 
-	if (min_uV >= tmp_uV) {
-		ret = regulator_set_voltage_rdev(rdev, min_uV, max_uV, state);
+	if (min_uV <= VSRAM_GPU_MIN_VOLTAGE) {
+		ret = regulator_set_voltage_rdev(mrc->vsram_rdev, min_uV, max_uV, state);
 		if (ret)
 			return ret;
 
-		ret = regulator_set_voltage_rdev(mrc->vsram_rdev, min_uV, max_uV, state);
+		ret = regulator_set_voltage_rdev(rdev, VSRAM_GPU_MIN_VOLTAGE, VSRAM_GPU_MIN_VOLTAGE, state);
 		if (ret)
 			return ret;
 	} else {
-		ret = regulator_set_voltage_rdev(mrc->vsram_rdev, min_uV, max_uV, state);
-		if (ret)
-			return ret;
-
-		if (strstr(rdev_name, "sram") && min_uV <= VSRAM_GPU_MIN_VOLTAGE)  {
-			min_uV = VSRAM_GPU_MIN_VOLTAGE;
-			max_uV = VSRAM_GPU_MIN_VOLTAGE;
-		}
 		ret = regulator_set_voltage_rdev(rdev, min_uV, max_uV, state);
 		if (ret)
 			return ret;
+
+		ret = regulator_set_voltage_rdev(mrc->vsram_rdev, min_uV, max_uV, state);
+		if (ret)
+			return ret;	
 	}
 
+printk("this is mediatek_regulator_balance_voltage vsram_gpu status:%d, vsram_gpu use_count:%d, vgpu status:%d, use_count:%d, min_uV:%d, tmp_uV:%d, vsram_uv:%d\n",
+		regulator_is_enabled_regmap(rdev), rdev->use_count, regulator_is_enabled_regmap(mrc->vsram_rdev), mrc->vsram_rdev->use_count, min_uV, tmp_uV, regulator_get_voltage_rdev(rdev));
 	if (strstr(rdev_name, "sram")) {
 		if (tmp_uV == min_uV) {
 			if (!regulator_is_enabled_regmap(rdev) &&
 					regulator_is_enabled_regmap(mrc->vsram_rdev)) {
 				ret = regulator_disable_regmap(mrc->vsram_rdev);
 				mrc->vsram_rdev->use_count = 0;
+				printk("this is mediatek_regulator_balance_voltage vgpu disable\n");
 			} else {
 				ret = regulator_enable_regmap(mrc->vsram_rdev);
 				mrc->vsram_rdev->use_count = 1;
+				printk("this is mediatek_regulator_balance_voltage vgpu enable\n");
 			}
 		}
 	}
-
+	printk("mediatek_regulator_balance_voltage end\n");
 	return ret;
 }
 

@@ -42,6 +42,12 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	int max_uV = INT_MAX;
 	int ret;
 
+	const char *rdev_name = rdev_get_name(rdev);
+
+	if (of_machine_is_compatible("mediatek,mt8189") && (rdev == mrc->vsram_rdev)) {
+		return 0;
+	}
+
 	/*
 	 * If the target device is on, setting the SRAM voltage directly
 	 * is not supported as it scales through its coupled supply voltage.
@@ -61,6 +67,12 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	ret = regulator_check_consumers(rdev, &min_uV, &max_uV, state);
 	if (ret < 0)
 		return ret;
+
+	if (strstr(rdev_name, "sram_gpu")) {
+	}
+
+	if (strstr(rdev_name, "buck_vgpu")) {
+	}
 
 	if (min_uV == 0) {
 		ret = regulator_get_voltage_rdev(rdev);
@@ -84,9 +96,9 @@ static int mediatek_regulator_balance_voltage(struct regulator_coupler *coupler,
 	/* Make sure we're not out of range */
 	vsram_target_min_uV = min(vsram_target_min_uV, vsram_max_uV);
 
-	pr_debug("Setting voltage %d-%duV on %s (minuV %d)\n",
+	pr_err("Setting voltage %d-%duV on %s (minuV %d), max_spread:%d, now_uV:%d\n",
 		 vsram_target_min_uV, vsram_target_max_uV,
-		 rdev_get_name(mrc->vsram_rdev), min_uV);
+		 rdev_get_name(mrc->vsram_rdev), min_uV, max_spread, regulator_get_voltage_rdev(mrc->vsram_rdev));
 
 	ret = regulator_set_voltage_rdev(mrc->vsram_rdev, vsram_target_min_uV,
 					 vsram_target_max_uV, state);
@@ -148,7 +160,8 @@ static int mediatek_regulator_coupler_init(void)
 	if (!of_machine_is_compatible("mediatek,mt8183") &&
 	    !of_machine_is_compatible("mediatek,mt8186") &&
 	    !of_machine_is_compatible("mediatek,mt8188") &&
-	    !of_machine_is_compatible("mediatek,mt8192"))
+	    !of_machine_is_compatible("mediatek,mt8192") &&
+		!of_machine_is_compatible("mediatek,mt8189"))
 		return 0;
 
 	return regulator_coupler_register(&mediatek_coupler.coupler);

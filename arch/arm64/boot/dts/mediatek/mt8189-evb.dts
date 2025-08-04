@@ -169,7 +169,7 @@
 
 &gpu {
 	supply-names = "mali";
-	mali-supply = <&mt6359_vsram_proc1_ldo_reg>;
+	mali-supply = <&mt6359_vproc1_buck_reg>;
 };
 
 &i2c0 {

@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2025 Google Inc.
+ */
+/dts-v1/;
+#include "mt8189-skywalker-baze.dtsi"
+
+/ {
+	model = "Google Baze unprovisioned design and sku0/5 board";
+	compatible = "google,baze-sku2147483647", "google,baze-sku0", "google,baze-sku5",
+		     "google,baze", "mediatek,mt8189";
+};

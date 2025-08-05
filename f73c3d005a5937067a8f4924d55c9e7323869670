@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f4de0f_5bf744d9",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "Drop unless they have actual controls. We do not want placeholders as that makes the clock tree unnecessarily deep.",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 66
+      },
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710c0136_afd944cb",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "This one should not be needed either.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ee2451_0b19b181",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "This one as well.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93464f7_bbedd4c5",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "Drop.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65bf75c_a257e228",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "Drop. Unless there is an actual control for it.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47878856_3fa4b771",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "Drop. Unless there is an actual control for it.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227f4279_a4a3c8b4",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "Drop.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb59aaa2_bd928d14",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T10:48:02Z",
+      "side": 0,
+      "message": "Drop.",
+      "revId": "f73c3d005a5937067a8f4924d55c9e7323869670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

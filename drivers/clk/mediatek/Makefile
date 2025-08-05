@@ -179,7 +179,6 @@ obj-$(CONFIG_COMMON_CLK_MT8365_VENC) += clk-mt8365-venc.o
 obj-$(CONFIG_COMMON_CLK_MT8516) += clk-mt8516-apmixedsys.o clk-mt8516.o
 obj-$(CONFIG_COMMON_CLK_MT8516_AUDSYS) += clk-mt8516-aud.o
 
-ifneq ($(wildcard $(srctree)/$(src)/clk-mt8189.c),)
 obj-$(CONFIG_COMMON_CLK_MT8189) += clk-chk-mt8189.o
 clk-chk-mt8189-$(CONFIG_COMMON_CLK_MT8189) += clkchk-mt8189.o
 obj-$(CONFIG_COMMON_CLK_MT8189) += clk-fmeter-mt8189.o clk-fmeter.o clkchk.o clkdbg.o mtk-pd-chk.o
@@ -188,5 +187,4 @@ obj-$(CONFIG_COMMON_CLK_MT8189) += clk-fmeter-mt8189.o clk-fmeter.o clkchk.o clk
 ifeq ($(CONFIG_DEBUG_FS), y)
 obj-$(CONFIG_COMMON_CLK_MT8189) += clk-dbg-mt8189.o
 clk-dbg-mt8189-$(CONFIG_COMMON_CLK_MT8189) += clkdbg-mt8189.o
-endif
 endif

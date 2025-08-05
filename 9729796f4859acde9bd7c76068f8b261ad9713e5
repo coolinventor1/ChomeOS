@@ -16,6 +16,24 @@
       "message": "Since this file is not used by the driver, it is not a real binding; it is simply convenience macros giving values meaningful names. Please move it under `arch/arm64/boot/dts/mediatek`.",
       "revId": "9729796f4859acde9bd7c76068f8b261ad9713e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b47b51_3fdf05e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a758d8_7f31798f",
+      "revId": "9729796f4859acde9bd7c76068f8b261ad9713e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

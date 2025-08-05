@@ -85,7 +85,7 @@ EXPORT_SYMBOL(flush_dcache_page);
  */
 EXPORT_SYMBOL(caches_clean_inval_pou);
 
-#ifdef CONFIG_ARCH_HAS_PMEM_API
+//#ifdef CONFIG_ARCH_HAS_PMEM_API
 void arch_wb_cache_pmem(void *addr, size_t size)
 {
 	/* Ensure order against any prior non-cacheable writes */
@@ -99,4 +99,4 @@ void arch_invalidate_pmem(void *addr, size_t size)
 	dcache_inval_poc((unsigned long)addr, (unsigned long)addr + size);
 }
 EXPORT_SYMBOL_GPL(arch_invalidate_pmem);
-#endif
+//#endif

@@ -18,6 +18,7 @@
 #include <linux/slab.h>
 #include <linux/tee_drv.h>
 #include <linux/uuid.h>
+#include <linux/io.h>
 
 #include "restricted_heap.h"
 
@@ -331,6 +332,7 @@ static int mtk_tee_restrict_memory(struct restricted_heap *rheap, struct restric
 	struct tee_shm *sg_shm;
 	struct scatterlist *sg;
 	phys_addr_t pa_tee;
+	void __iomem *vaddr;
 	int ret = 0, index;
 	u64 r_addr;
 
@@ -397,6 +399,9 @@ static int mtk_tee_restrict_memory(struct restricted_heap *rheap, struct restric
 		sg_set_page(buf->sg_table.sgl, phys_to_page(pa_tee), buf->size, 0);
 		buf->restricted_addr = r_addr;
 		stage1_memory_unmap(true, &buf->sg_table);
+		vaddr = memremap(pa_tee, buf->size, MEMREMAP_WC);	
+		arch_invalidate_pmem(vaddr, buf->size);
+		memunmap(vaddr);	
 		return 0;
 	}
 
@@ -436,7 +441,15 @@ static int mtk_tee_restrict_memory(struct restricted_heap *rheap, struct restric
 		sg_set_page(sg, phys_to_page(tee_sg_item->pa),
 			    tee_sg_item->length, 0);
 	}
+
 	stage1_memory_unmap(true, &buf->sg_table);
+	for_each_sgtable_sg(&buf->sg_table, sg, i) {
+		tee_sg_item = tee_sg_buf + i;
+		vaddr = memremap(tee_sg_item->pa, tee_sg_item->length, MEMREMAP_WC);
+		arch_invalidate_pmem(vaddr, tee_sg_item->length);
+		memunmap(vaddr);	
+	}
+
 	tee_shm_put(sg_shm);
 	kfree(tee_sg_buf);
 	buf->restricted_addr = r_addr;

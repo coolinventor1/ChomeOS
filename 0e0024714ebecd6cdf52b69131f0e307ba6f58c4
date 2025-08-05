@@ -16,6 +16,24 @@
       "message": "Is the problem already fixed upstream?\n\nIf not, please send a patch upstream and pick it as FROMLIST.",
       "revId": "0e0024714ebecd6cdf52b69131f0e307ba6f58c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e88b954_4691c7a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2025-08-05T08:33:37Z",
+      "side": 1,
+      "message": "This is upstreamed. According to google doc:\nCode backported that you had to change to make it run with an older kernel version, including conflict resolutions, will use the tag BACKPORT. \n\nI think i should directly use BACKPORT",
+      "parentUuid": "26b9203d_3e6fd58c",
+      "revId": "0e0024714ebecd6cdf52b69131f0e307ba6f58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

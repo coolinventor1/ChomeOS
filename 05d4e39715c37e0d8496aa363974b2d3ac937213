@@ -98,6 +98,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03a5fcc_d0a5a7f1",
+        "filename": "drivers/clk/mediatek/clk-bringup.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T14:20:54Z",
+      "side": 1,
+      "message": "removed by later patch set",
+      "parentUuid": "ddf2c919_44f5f995",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f91f7b3b_5d57e047",

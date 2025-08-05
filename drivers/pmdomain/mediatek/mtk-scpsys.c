@@ -143,6 +143,7 @@ enum clk_id {
 	CLK_NONE,
 	CLK_MM,
 	CLK_MFG,
+	CLK_MFG_TOP,
 	CLK_VENC,
 	CLK_VENC_LT,
 	CLK_ETHIF,
@@ -160,6 +161,7 @@ static const char * const clk_names[] = {
 	NULL,
 	"mm",
 	"mfg",
+	"mfg_top",
 	"venc",
 	"venc_lt",
 	"ethif",
@@ -292,10 +294,8 @@ static bool scpsys_domain_is_on(struct scp_domain *scpd)
 
 	if (status && status2)
 		return true;
-	if (!status && !status2)
-		return false;
 
-	return -EINVAL;
+	return false;
 }
 
 static bool scpsys_pwr_ack_is_on(struct scp_domain *scpd)
@@ -2644,6 +2644,7 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 		.name = "mfg0",
 		.ctl_offs = MT8189_SPM_MFG0_PWR_CON,
 		.caps = MTK_SCPD_IS_PWR_CON_ON,
+		.clk_id = {CLK_MFG_TOP},
 	},
 	[MT8189_POWER_DOMAIN_MFG1] = {
 		.name = "mfg1",

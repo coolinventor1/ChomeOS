@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9f5f14_452e1aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-08-05T16:16:15Z",
+      "side": 1,
+      "message": "Hi Kang,\n\nI don\u0027t think we need this in the stabilize-starline branch, unless there is a specific reason. I cherry-picked this CL to chromeos-6.6.",
+      "revId": "74f5ebbdb0dc899d94444dba1d3f63233a4704c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

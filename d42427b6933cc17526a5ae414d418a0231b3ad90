@@ -1,0 +1,272 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e38e738_1b95a74b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Explain not what you did but why you did it. So please explain the difference of the new `baze` design from the original `skywalker` in ways like:\n\n- Switch from UFS to eMMC for internal storage\n- Switched audio codecs\n- Removed x \u0026 y components / features (which led to spi1, i2c5, i2c6 being disabled.\n- Form factor difference (which adds keyboard)\n  - BTW there should be a `chassis-type` property at the top level",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f3479f_d837ec80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "If possible please explain the numbering scheme.\n\nPlease also mention what other differences the SKUs have, even if it\u0027s not relevant in the DT.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ab197a_2c6bbca2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Ideally you should delete the original `audio-codec` inherited from `skywalker` first.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38698e51_a0870501",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "This is not a valid property based on the DT bindings. It also doesn\u0027t serve any purpose.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39cb45d_10cba65d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Is `IRQ_TYPE_EDGE_BOTH` correct?",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b657c137_0ce8d5aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "This is missing `VBAT-supply`, which is required by the bindings.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b47d4c_56e9de5c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Not needed. `status \u003d \"okay\"` is the default.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3a1fb4_490cc035",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "What about output routes to the speaker and headphone?",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f2a855_13a3a1bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "First level node name needs to be *-pins.\n\n```suggestion\n\tmmc0_pins_default: mmc0-default-pins {\n```",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2afbdd_53baf138",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Align the later lines with the `\u003c` on the first line.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9287c19d_89a86825",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Just use the raw value for drive strength. Fix _all_ instances.\n\n```suggestion\n\t\t\tdrive-strength \u003d \u003c6\u003e;\n```",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17d87d6_a4c44d0f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Please add one empty line between _every_ device node.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f02694_1442c1f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Name. See comment above.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba867b8_5d59085b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T04:38:46Z",
+      "side": 1,
+      "message": "Same here. Alignment.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 38
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

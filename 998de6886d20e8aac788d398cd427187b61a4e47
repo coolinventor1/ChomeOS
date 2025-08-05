@@ -46,6 +46,30 @@
       },
       "revId": "998de6886d20e8aac788d398cd427187b61a4e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9040155_1c802926",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-05T06:24:07Z",
+      "side": 1,
+      "message": "Please just use `roundup()`, or `round_up()` if it is power of 2. This makes it much easier to read.",
+      "parentUuid": "0cb1a35d_7b7281df",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 567,
+        "endChar": 43
+      },
+      "revId": "998de6886d20e8aac788d398cd427187b61a4e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

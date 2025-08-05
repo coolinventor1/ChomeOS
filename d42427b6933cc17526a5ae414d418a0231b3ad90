@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9ef383_5b7c5956",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e38e738_1b95a74b",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83f3479f_d837ec80",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-05T04:38:46Z",
       "side": 1,
       "message": "If possible please explain the numbering scheme.\n\nPlease also mention what other differences the SKUs have, even if it\u0027s not relevant in the DT.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f940c565_d96b3074",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f3479f_d837ec80",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8134739a_8aef2ebf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ab197a_2c6bbca2",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38698e51_a0870501",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-08-05T04:38:46Z",
       "side": 1,
       "message": "This is not a valid property based on the DT bindings. It also doesn\u0027t serve any purpose.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9adc6b1_187bba10",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38698e51_a0870501",
       "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3a5ffb_2ade66a3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "It\u0027s leverage from other skywalker project.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6688088",
+      "parentUuid": "f39cb45d_10cba65d",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b657c137_0ce8d5aa",
@@ -111,6 +213,24 @@
       "writtenOn": "2025-08-05T04:38:46Z",
       "side": 1,
       "message": "This is missing `VBAT-supply`, which is required by the bindings.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffc92fb_74533ef8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b657c137_0ce8d5aa",
       "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +252,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cd51fc_6442face",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b47d4c_56e9de5c",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3a1fb4_490cc035",
@@ -149,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc3d1c9_64dcab16",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "It\u0027s leverage from other skywalker project.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6688088",
+      "parentUuid": "ab3a1fb4_490cc035",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75f2a855_13a3a1bd",
@@ -162,6 +318,24 @@
       "writtenOn": "2025-08-05T04:38:46Z",
       "side": 1,
       "message": "First level node name needs to be *-pins.\n\n```suggestion\n\tmmc0_pins_default: mmc0-default-pins {\n```",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1dbcf9_36088139",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f2a855_13a3a1bd",
       "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beca6f57_0bdc7790",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2afbdd_53baf138",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9287c19d_89a86825",
@@ -206,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "370da442_ddc50374",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9287c19d_89a86825",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d17d87d6_a4c44d0f",
@@ -219,6 +435,24 @@
       "writtenOn": "2025-08-05T04:38:46Z",
       "side": 1,
       "message": "Please add one empty line between _every_ device node.",
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f387c0_af101716",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d17d87d6_a4c44d0f",
       "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +480,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f480689d_b312bcfe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f02694_1442c1f5",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba867b8_5d59085b",
@@ -259,6 +517,30 @@
       "writtenOn": "2025-08-05T04:38:46Z",
       "side": 1,
       "message": "Same here. Alignment.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 38
+      },
+      "revId": "d42427b6933cc17526a5ae414d418a0231b3ad90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7cd10e_c2c6884e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T10:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba867b8_5d59085b",
       "range": {
         "startLine": 161,
         "startChar": 0,

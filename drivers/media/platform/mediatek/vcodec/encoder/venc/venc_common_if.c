@@ -169,9 +169,8 @@ struct venc_inst {
 
 static int venc_init(struct mtk_vcodec_enc_ctx *ctx)
 {
-	struct mtk_vcodec_fw *fw;
-	struct venc_inst *inst;
 	int ret = 0;
+	struct venc_inst *inst;
 
 	inst = kzalloc(sizeof(*inst), GFP_KERNEL);
 	if (!inst)
@@ -179,12 +178,7 @@ static int venc_init(struct mtk_vcodec_enc_ctx *ctx)
 
 	inst->ctx = ctx;
 	inst->vpu_inst.ctx = ctx;
-	fw = inst->ctx->dev->fw_handler;
-	if (mtk_vcodec_fw_get_type(fw) == VCP)
-		inst->vpu_inst.id = IPI_VENC;
-	else
-		inst->vpu_inst.id = SCP_IPI_VENC_H264;
-
+	inst->vpu_inst.id = IPI_VENC;
 	inst->hw_base = mtk_vcodec_get_reg_addr(inst->ctx->dev->reg_base,
 						VENC_SYS);
 
@@ -463,45 +457,6 @@ static void mtk_venc_mem_free(struct venc_inst *inst,
 	buf->size = 0;
 }
 
-static int venc_alloc_rc_buf(struct venc_inst *inst)
-{
-	int i;
-	struct venc_work_buf_list *bufs = &inst->vsi->bufs;
-	unsigned int core_num = inst->vsi->config.core_num;
-	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
-	struct device *dev = NULL;
-	void *tmp_va;
-
-	if (mtk_vcodec_fw_get_type(fw) == VCP) {
-		dev = mtk_vcodec_fw_get_io_dev(fw);
-		if (!dev) {
-			mtk_venc_err(inst->ctx, "failed get vcp io device");
-			return -ENODEV;
-		}
-	} else {
-		dev = &inst->ctx->dev->plat_dev->dev;
-	}
-
-	if (mtk_venc_mem_alloc(inst, dev, &bufs->rc_code))
-		return -ENOMEM;
-
-	if (mtk_vcodec_fw_get_type(fw) != VCP) {
-		tmp_va = mtk_vcodec_fw_map_dm_addr(fw, bufs->rc_code.pa);
-		memcpy(bufs->rc_code.va, tmp_va, bufs->rc_code.size);
-	}
-
-	for (i = 0; i < core_num; i++) {
-		if (mtk_venc_mem_alloc(inst, dev, &bufs->rc_info[i]))
-			goto err_alloc;
-	}
-
-	return 0;
-
-err_alloc:
-	mtk_venc_mem_free(inst, dev, &bufs->rc_code);
-	return -ENOMEM;
-}
-
 static void venc_free_work_buf(struct venc_inst *inst)
 {
 	int i;
@@ -511,23 +466,22 @@ static void venc_free_work_buf(struct venc_inst *inst)
 	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
 	struct device *dev = NULL;
 
-	if (mtk_vcodec_fw_get_type(fw) == VCP) {
-		dev = mtk_vcodec_fw_get_io_dev(fw);
-		if (!dev) {
-			mtk_venc_err(inst->ctx, "failed get io device");
-			return;
-		}
-	} else {
-		dev = &inst->ctx->dev->plat_dev->dev;
-	}
-
 	if (bufs->rc_code.va) {
-		mtk_venc_mem_free(inst, dev, &bufs->rc_code);
+		if (mtk_vcodec_fw_get_type(fw) == VCP) {
+			dev = mtk_vcodec_fw_get_io_dev(fw);
+			if (!dev)
+				mtk_venc_err(inst->ctx,
+					     "failed get vcp io device");
 
-		for (i = 0; i < core_num; i++)
-			mtk_venc_mem_free(inst, dev,
-					  &bufs->rc_info[i]);
+			mtk_venc_mem_free(inst, dev, &bufs->rc_code);
+
+			for (i = 0; i < core_num; i++)
+				mtk_venc_mem_free(inst, dev,
+						  &bufs->rc_info[i]);
+		}
 	}
+
+	dev = &inst->ctx->dev->plat_dev->dev;
 
 	for (i = 0; i < core_num; i++) {
 		mtk_venc_mem_free(inst, dev, &bufs->wpp[i]);
@@ -555,13 +509,29 @@ static int venc_alloc_work_buf(struct venc_inst *inst)
 	struct venc_work_buf_list *bufs = &inst->vsi->bufs;
 	unsigned int core_num = inst->vsi->config.core_num;
 	unsigned int dpb_size = inst->vsi->config.dpb_size;
+	struct mtk_vcodec_fw *fw = inst->ctx->dev->fw_handler;
 	struct device *dev = NULL;
 
-	dev = &inst->ctx->dev->plat_dev->dev;
+	if (bufs->rc_code.size != 0) {
+		if (mtk_vcodec_fw_get_type(fw) == VCP) {
+			dev = mtk_vcodec_fw_get_io_dev(fw);
+			if (!dev) {
+				mtk_venc_err(inst->ctx,
+					     "failed get vcp io device");
+				return -ENODEV;
+			}
+			if (mtk_venc_mem_alloc(inst, dev, &bufs->rc_code))
+				return -ENOMEM;
 
-	if (bufs->rc_code.size != 0)
-		if (venc_alloc_rc_buf(inst))
-			return -ENOMEM;
+			for (i = 0; i < core_num; i++) {
+				if (mtk_venc_mem_alloc(inst, dev,
+						       &bufs->rc_info[i]))
+					goto err_alloc;
+			}
+		}
+	}
+
+	dev = &inst->ctx->dev->plat_dev->dev;
 
 	for (i = 0; i < core_num; i++) {
 		if (mtk_venc_mem_alloc(inst, dev, &bufs->wpp[i]) ||

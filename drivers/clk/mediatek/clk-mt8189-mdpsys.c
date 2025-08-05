@@ -14,10 +14,6 @@
 
 #include <dt-bindings/clock/mt8189-clk.h>
 
-/* Regular Number Definition */
-#define INV_OFS			-1
-#define INV_BIT			-1
-
 static const struct mtk_gate_regs mdp0_cg_regs = {
 	.set_ofs = 0x104,
 	.clr_ofs = 0x108,
@@ -88,29 +84,12 @@ static const struct mtk_clk_desc mdp_mcd = {
 };
 
 static const struct of_device_id of_match_clk_mt8189_mdpsys[] = {
-	{
-		.compatible = "mediatek,mt8189-mdpsys",
-		.data = &mdp_mcd,
-	}, {
-		/* sentinel */
-	}
+	{ .compatible = "mediatek,mt8189-mdpsys", .data = &mdp_mcd },
+	{ /* sentinel */ }
 };
 
-static int clk_mt8189_mdpsys_grp_probe(struct platform_device *pdev)
-{
-	int r;
-
-	r = mtk_clk_simple_probe(pdev);
-	if (r)
-		dev_info(&pdev->dev,
-			"could not register clock provider: %s: %d\n",
-			pdev->name, r);
-
-	return r;
-}
-
 static struct platform_driver clk_mt8189_mdpsys_drv = {
-	.probe = clk_mt8189_mdpsys_grp_probe,
+	.probe = mtk_clk_simple_probe,
 	.driver = {
 		.name = "clk-mt8189-mdpsys",
 		.of_match_table = of_match_clk_mt8189_mdpsys,

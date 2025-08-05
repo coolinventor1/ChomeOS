@@ -14,10 +14,6 @@
 
 #include <dt-bindings/clock/mt8189-clk.h>
 
-/* Regular Number Definition */
-#define INV_OFS			-1
-#define INV_BIT			-1
-
 static const struct mtk_gate_regs mm0_cg_regs = {
 	.set_ofs = 0x104,
 	.clr_ofs = 0x108,
@@ -196,38 +192,15 @@ static const struct mtk_clk_desc mminfra_config_mcd = {
 };
 
 static const struct of_device_id of_match_clk_mt8189_mmsys[] = {
-	{
-		.compatible = "mediatek,mt8189-dispsys",
-		.data = &mm_mcd,
-	}, {
-		.compatible = "mediatek,mt8189-gce-d",
-		.data = &gce_d_mcd,
-	}, {
-		.compatible = "mediatek,mt8189-gce-m",
-		.data = &gce_m_mcd,
-	}, {
-		.compatible = "mediatek,mt8189-mm-infra",
-		.data = &mminfra_config_mcd,
-	}, {
-		/* sentinel */
-	}
+	{ .compatible = "mediatek,mt8189-dispsys", .data = &mm_mcd },
+	{ .compatible = "mediatek,mt8189-gce-d", .data = &gce_d_mcd },
+	{ .compatible = "mediatek,mt8189-gce-m", .data = &gce_m_mcd },
+	{ .compatible = "mediatek,mt8189-mm-infra", .data = &mminfra_config_mcd },
+	{ /* sentinel */ }
 };
 
-static int clk_mt8189_mmsys_grp_probe(struct platform_device *pdev)
-{
-	int r;
-
-	r = mtk_clk_simple_probe(pdev);
-	if (r)
-		dev_info(&pdev->dev,
-			"could not register clock provider: %s: %d\n",
-			pdev->name, r);
-
-	return r;
-}
-
 static struct platform_driver clk_mt8189_mmsys_drv = {
-	.probe = clk_mt8189_mmsys_grp_probe,
+	.probe = mtk_clk_simple_probe,
 	.driver = {
 		.name = "clk-mt8189-mmsys",
 		.of_match_table = of_match_clk_mt8189_mmsys,

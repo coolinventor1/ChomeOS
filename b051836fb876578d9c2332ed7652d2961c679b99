@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855534a7_f9d54242",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-05T04:31:38Z",
+      "side": 1,
+      "message": "nit: This should be places before the mt8196 one. Always sort them in dictionary order.",
+      "range": {
+        "startLine": 975,
+        "startChar": 1,
+        "endLine": 975,
+        "endChar": 67
+      },
+      "revId": "b051836fb876578d9c2332ed7652d2961c679b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -457,6 +457,24 @@
       "message": "Note that the i2c nodes should be in a separate patch when you upstream them. Also, all the subnodes under `soc` should be sorted by their mmio address.",
       "revId": "802d6696813a18c54068a42a65483b0f87544d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1159be48_45d3b8b1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493d1294_869aa51a",
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

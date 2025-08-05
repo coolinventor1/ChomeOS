@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd598c40_83c6a474",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137b85d5_786f34ac",
+      "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca0556c5_c558ed5c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-14T11:13:43Z",
       "side": 1,
       "message": "add `#address-cells` and `#size-cells`",
+      "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7503050b_403bba25",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0556c5_c558ed5c",
       "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda4ca6b_2ad4ec4e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad717644_af893144",
+      "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d717cc_dba58409",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-14T11:13:43Z",
       "side": 1,
       "message": "add `#address-cells` and `#size-cells`",
+      "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b465d69_27bf5746",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d717cc_dba58409",
       "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ce78ca_9a231de7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7caf938_3d70a379",
+      "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3b7c4d_7fc46a75",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-02-14T11:13:43Z",
       "side": 1,
       "message": "add `#address-cells` and `#size-cells`",
+      "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc01e16_e7075519",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T12:06:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f3b7c4d_7fc46a75",
       "revId": "985b5fb5e4e1a9205c924a00ac150c972755a1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

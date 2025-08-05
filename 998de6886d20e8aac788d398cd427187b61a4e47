@@ -22,6 +22,30 @@
       },
       "revId": "998de6886d20e8aac788d398cd427187b61a4e47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb1a35d_7b7281df",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-05T05:45:59Z",
+      "side": 1,
+      "message": "+1 Please add some comments about this.\n\nIIUC pixels_per_iter is power of 2 and this will be equivalent to the number that is divisible by pixels_per_iter and is bigger than vm.hactive?",
+      "parentUuid": "2633a99d_c3290ce4",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 567,
+        "endChar": 43
+      },
+      "revId": "998de6886d20e8aac788d398cd427187b61a4e47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I think your changes got overwritten by Sirius.",
       "revId": "3bc34fac8c47ea2d61f43de11af90886d170215c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25550a50_99b760e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-05T12:30:10Z",
+      "side": 1,
+      "message": "The CL:6817802 has added to TOT, I will submit new CL to update. Thanks.",
+      "parentUuid": "6073c3e7_ebcf84b7",
+      "revId": "3bc34fac8c47ea2d61f43de11af90886d170215c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

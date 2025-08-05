@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26697fc_4e9dfcd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470771
+      },
+      "writtenOn": "2025-08-05T06:10:44Z",
+      "side": 1,
+      "message": "HDCP 2.3 CTS all passed.",
+      "revId": "238e7c50a834d04656a4d3d1a0fb06567683be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

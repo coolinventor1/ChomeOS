@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d51c9f_ab796900",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 50
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-05T13:09:29Z",
+      "side": 1,
+      "message": "Done, already updated new patch set",
+      "parentUuid": "65dbd08d_4d872f12",
+      "revId": "3a8cd8584b6421707e30bd8d818e53f4456daa71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c454b8dd_95790c8f",

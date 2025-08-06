@@ -50,6 +50,23 @@
       "message": "Actually, could you please cherry-pick it to ToT `chromeos-6.6` branch",
       "revId": "74f5ebbdb0dc899d94444dba1d3f63233a4704c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568cb543_287937dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-08-06T13:37:56Z",
+      "side": 1,
+      "message": "This is not the correct branch for this change. It should be on ToT kernel 6.6, not a stabilize branch.",
+      "revId": "74f5ebbdb0dc899d94444dba1d3f63233a4704c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

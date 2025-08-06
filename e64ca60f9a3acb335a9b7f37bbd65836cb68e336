@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b42be8_ab70f8fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-08-06T09:08:58Z",
+      "side": 1,
+      "message": "Can\u0027t find this hash. Do you mean a94bc93a305bdcb20cc62978c334cace932b1be0?",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "e64ca60f9a3acb335a9b7f37bbd65836cb68e336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

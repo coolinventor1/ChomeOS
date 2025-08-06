@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7ed6b8_07bed30f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 110
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T03:44:38Z",
+      "side": 1,
+      "message": "Change this to CHROMIUM.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "979f7fa7f365361d2121da6808457682fe3ca1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e0d002_af5b98ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 110
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T03:44:38Z",
+      "side": 1,
+      "message": "Use paragraphs instead of bullet-ins in the commit message. Also, this looks more like the change log of this patch instead of describing this patch.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "979f7fa7f365361d2121da6808457682fe3ca1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241f9d15_d95b749a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 110
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T03:44:38Z",
+      "side": 1,
+      "message": "Add and UPSTREAM-TASK.",
+      "revId": "979f7fa7f365361d2121da6808457682fe3ca1ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

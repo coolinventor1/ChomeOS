@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fea921d_b5fb0133",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 110
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T03:44:38Z",
+      "side": 0,
+      "message": "Add this line back.\n\nGenerally, do not touch the code blocks that you don\u0027t need to change, even if it makes the style better.",
+      "revId": "5e0ee00dbc491bc842930d89db241ff6dbb371bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

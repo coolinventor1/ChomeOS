@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0f0dfb_53fbad86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-08-06T02:16:14Z",
+      "side": 1,
+      "message": "Did you copy the commit message manually?  It seems \"Signed-off-by\", \"Reviewed-by\", and \"Link\" from the original commit c256a94d1b1b aren\u0027t included.",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fd6a77_0cd57667",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-08-06T02:16:14Z",
+      "side": 1,
+      "message": "Conventionally, ChromeOS kernel branches only uses \"BACKPORT: \" prefix if the commit is conflicted and from upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616f2cff_059d00de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-08-06T02:16:14Z",
+      "side": 1,
+      "message": "The hash doesn\u0027t look correct.\n\n$ git log --pretty\u003d%s -n 1 e563b01208f4d1f609bcab13333b6c0e24ce6a01\nusb: cdc-acm: Check control transfer buffer size before access\n\n$ git lo --grep\u003d\"ath10k: shutdown driver when hardware is unreliable\"\nc256a94d1b1b wifi: ath10k: shutdown driver when hardware is unreliable",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 67
+      },
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8358b8_bf76858d",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-08-06T02:16:14Z",
+      "side": 1,
+      "message": "The original commit c256a94d1b1b doesn\u0027t have the change.",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

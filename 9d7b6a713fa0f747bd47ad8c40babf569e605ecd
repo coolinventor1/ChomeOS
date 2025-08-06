@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2692a3_a3667658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-08-06T09:33:18Z",
+      "side": 1,
+      "message": "LGTM. Hi @johnlai@google.com as Michael and Archie are OOO, please kindly help provide the owner vote, thanks!",
+      "revId": "9d7b6a713fa0f747bd47ad8c40babf569e605ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

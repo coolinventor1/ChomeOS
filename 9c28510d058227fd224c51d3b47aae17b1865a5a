@@ -108,6 +108,30 @@
       },
       "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6f31dd_a456deee",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-06T07:58:16Z",
+      "side": 1,
+      "message": "yes, the lane numbers is always between 0 and 3",
+      "parentUuid": "d2aaa14a_6c68b7fc",
+      "range": {
+        "startLine": 1054,
+        "startChar": 2,
+        "endLine": 1058,
+        "endChar": 9
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

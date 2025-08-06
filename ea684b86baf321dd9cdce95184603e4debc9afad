@@ -46,6 +46,30 @@
       },
       "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726c08f5_777f57d7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:03:33Z",
+      "side": 0,
+      "message": "Given that this driver was added for mt8196, does that mean these lines are never really needed?",
+      "parentUuid": "fecf9a62_69373019",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 927,
+        "endChar": 2
+      },
+      "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

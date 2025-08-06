@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce37db3_f9c32c26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 105
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:03:33Z",
+      "side": 1,
+      "message": "CHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d883a4_57cdafe0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 105
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:03:33Z",
+      "side": 1,
+      "message": "Use paragraphs to describe what this patch does. Also, some of the items are outdated.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7544c832_c63b240e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 105
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:03:33Z",
+      "side": 1,
+      "message": "b:395506663 appears twice.\n```suggestion\nBUG\u003db:395498472, b:406334511, b:395506663, b:413192958\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 54
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a59f4468_cfeb719f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 105
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:03:33Z",
+      "side": 1,
+      "message": "Add an UPSTREAM-TASK for this.",
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2aaa14a_6c68b7fc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:03:33Z",
+      "side": 1,
+      "message": "Although this is not added in this patch, what does this switch-case do? Aren\u0027t lane numbers always between 0 and 3?",
+      "range": {
+        "startLine": 1054,
+        "startChar": 2,
+        "endLine": 1058,
+        "endChar": 9
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

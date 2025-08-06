@@ -132,6 +132,30 @@
       },
       "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5e39c3_6a9df08c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T08:03:27Z",
+      "side": 1,
+      "message": "Then we can remove this switch case if there will be a clean-up patch.",
+      "parentUuid": "4d6f31dd_a456deee",
+      "range": {
+        "startLine": 1054,
+        "startChar": 2,
+        "endLine": 1058,
+        "endChar": 9
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

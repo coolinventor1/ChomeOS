@@ -94,6 +94,30 @@
       },
       "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc19049_4538948e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T08:03:27Z",
+      "side": 0,
+      "message": "Acknowledged. Per another comment, please move the clean-ups to a separate patch.",
+      "parentUuid": "fcdcfb45_12fc7710",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 927,
+        "endChar": 2
+      },
+      "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

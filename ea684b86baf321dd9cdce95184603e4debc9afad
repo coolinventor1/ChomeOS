@@ -22,6 +22,30 @@
       },
       "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecf9a62_69373019",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-06T01:51:16Z",
+      "side": 0,
+      "message": "Both mt8189 and mt8196 don\u0027t need these pinctrl control. DVO is the abbreviation of “digital video output”. It\u0027s a hardware IP inside SoC designed for eDP/DP.",
+      "parentUuid": "7102ad0c_7cc24e8f",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 927,
+        "endChar": 2
+      },
+      "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

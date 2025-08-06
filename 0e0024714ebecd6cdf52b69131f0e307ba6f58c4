@@ -34,6 +34,24 @@
       "parentUuid": "26b9203d_3e6fd58c",
       "revId": "0e0024714ebecd6cdf52b69131f0e307ba6f58c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08ed724_b3e1a183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-06T01:58:28Z",
+      "side": 1,
+      "message": "Correct. If this is a backport of an upstream patch, then the current commit subject is good (as confirmed by the Sean Paul\u0027s bot comment). Thanks!",
+      "parentUuid": "1e88b954_4691c7a4",
+      "revId": "0e0024714ebecd6cdf52b69131f0e307ba6f58c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -2355,7 +2355,8 @@
 				      "img1-0", "img1-1", "img1-2",
 				      "img2-0", "img2-1", "img2-2",
 				      "mm_infra-0", "disp-0", "vdec-0", "venc-0", "mdp0-0";
-			mfg0-supply = <&mt6359_vsram_proc1_ldo_reg>;
+			mfg0-supply = <&mt6359_vproc1_buck_reg>;
+			mfg1-supply = <&mt6359_vsram_proc1_ldo_reg>;
 		};
 
 		watchdog: watchdog@1c00a000 {

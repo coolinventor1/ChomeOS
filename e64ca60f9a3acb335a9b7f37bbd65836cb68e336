@@ -22,6 +22,30 @@
       },
       "revId": "e64ca60f9a3acb335a9b7f37bbd65836cb68e336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc9cdcd_30a57372",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 4074701
+      },
+      "writtenOn": "2025-08-06T09:18:03Z",
+      "side": 1,
+      "message": "Thanks Hsin-chen.",
+      "parentUuid": "19b42be8_ab70f8fa",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "e64ca60f9a3acb335a9b7f37bbd65836cb68e336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

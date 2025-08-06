@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55c06a8_d15da6d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:12:46Z",
+      "side": 1,
+      "message": "```suggestion\nWe also use round_up() to make vm.hatcive multiple of 4.\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "7ff64211606f9db9a56813463a379c6866cf560b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbd8443_4fa9324c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:12:46Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK",
+      "revId": "7ff64211606f9db9a56813463a379c6866cf560b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd24a90_77a7fcb1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:12:46Z",
+      "side": 1,
+      "message": "I would have put `round_up(vm.hactive, 4)` into the calculation and not adding a new tmp variable.\n\n```suggestion\n\n\t/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */\n\tfactor \u003d dvo-\u003econf-\u003ecal_factor(mode-\u003eclock);\n\tdrm_display_mode_to_videomode(mode, \u0026vm);\n\tif (vm.hactive % 4 !\u003d 0) {\n\t\tvm.pixelclock \u003d (vm.hsync_len + vm.hback_porch + vm.hfront_porch + round_up(vm.hactive, 4)) *\n\t\t\t(vm.vsync_len + vm.vback_porch + vm.vfront_porch + vm.vactive) *\n\t\t\t drm_mode_vrefresh(mode);\n\t}\n```\n\nYou might want to wrap the line though.",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 2
+      },
+      "revId": "7ff64211606f9db9a56813463a379c6866cf560b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

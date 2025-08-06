@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef794b8_03c28e7d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 100
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-06T04:20:22Z",
+      "side": 1,
+      "message": "nit: Remove extra blank line.",
+      "revId": "e445b9bf10c009e021dbc550ff865421986d404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

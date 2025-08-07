@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d7f98c_7980be75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 105
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-07T11:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d883a4_57cdafe0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7544c832_c63b240e",
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "Then we can remove this switch case if there will be a clean-up patch.",
       "parentUuid": "4d6f31dd_a456deee",
+      "range": {
+        "startLine": 1054,
+        "startChar": 2,
+        "endLine": 1058,
+        "endChar": 9
+      },
+      "revId": "9c28510d058227fd224c51d3b47aae17b1865a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3003f6f0_af03d88f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-07T11:29:52Z",
+      "side": 1,
+      "message": "remove this switch case in\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6827541",
+      "parentUuid": "4a5e39c3_6a9df08c",
       "range": {
         "startLine": 1054,
         "startChar": 2,

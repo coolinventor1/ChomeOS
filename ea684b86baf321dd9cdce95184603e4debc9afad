@@ -118,6 +118,30 @@
       },
       "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34517cb9_7dd4c6dc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-07T11:29:52Z",
+      "side": 0,
+      "message": "move to\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6826930/1",
+      "parentUuid": "0cc19049_4538948e",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 927,
+        "endChar": 2
+      },
+      "revId": "ea684b86baf321dd9cdce95184603e4debc9afad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

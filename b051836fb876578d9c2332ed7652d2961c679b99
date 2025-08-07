@@ -46,6 +46,30 @@
       },
       "revId": "b051836fb876578d9c2332ed7652d2961c679b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca6ebc6_7bacf731",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 104
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-08-07T11:29:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855534a7_f9d54242",
+      "range": {
+        "startLine": 975,
+        "startChar": 1,
+        "endLine": 975,
+        "endChar": 67
+      },
+      "revId": "b051836fb876578d9c2332ed7652d2961c679b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

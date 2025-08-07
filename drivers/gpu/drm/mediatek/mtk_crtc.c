@@ -1480,9 +1480,10 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	}
 
 	priv = crtc->dev->dev_private;
-	if (priv->data->disable_sec_mode) {
+	/* We should disable the secure state before use the display in some SOC,such as,mt8189 */
+	if (priv->data->default_sec_mode) {
 		arm_smccc_smc(MTK_SIP_KERNEL_DISP_CONTROL, DISP_ATF_CMD_CONFIG_DISP_CONFIG,
-			0, 0, 0, 0, 0, 0, &res);
+			      0, 0, 0, 0, 0, 0, &res);
 		if (res.a0 != 0) {
 			DRM_DEV_ERROR(comp->dev, "Disp disable security fail, ret %ld\n", res.a0);
 			return;

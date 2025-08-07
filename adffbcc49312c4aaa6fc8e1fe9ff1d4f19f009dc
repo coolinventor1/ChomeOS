@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bec4f20_dc58519f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 109
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-07T07:23:16Z",
+      "side": 1,
+      "message": "Pending update on the unresolved comments.",
+      "revId": "adffbcc49312c4aaa6fc8e1fe9ff1d4f19f009dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

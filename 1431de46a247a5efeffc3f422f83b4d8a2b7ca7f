@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c113d361_ef4e0e3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 113
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-07T07:11:58Z",
+      "side": 1,
+      "message": "nit: This is okay for downstream patch, but please use imperative tone when you send this to upstream.\n```suggestion\nIntroduce a new clock (clk) driver port for the MediaTek\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "1431de46a247a5efeffc3f422f83b4d8a2b7ca7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

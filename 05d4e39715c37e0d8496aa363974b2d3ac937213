@@ -65,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b80961_0abb1f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f4ba45_e63a8def",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0d7f756_b7a045cc",
@@ -88,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef1393d_3d3d82fc",
+        "filename": "drivers/clk/mediatek/Kconfig",
+        "patchSetId": 68
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d7f756_b7a045cc",
+      "range": {
+        "startLine": 1110,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 86
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751fffcf_08c4cb16",
@@ -101,6 +143,24 @@
       "writtenOn": "2025-06-05T04:27:00Z",
       "side": 1,
       "message": "You don\u0027t need this blank line, and sort the lines in dictionary order.",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d647cae8_39bfb225",
+        "filename": "drivers/clk/mediatek/Makefile",
+        "patchSetId": 68
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751fffcf_08c4cb16",
       "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e77a30_d3a017c2",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f91f7b3b_5d57e047",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec7519f_0b2a0104",
@@ -170,6 +248,30 @@
       "writtenOn": "2025-06-05T04:27:00Z",
       "side": 1,
       "message": "It seems this should have been `bool`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 16,
+        "endLine": 216,
+        "endChar": 19
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9472f990_d2778531",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec7519f_0b2a0104",
       "range": {
         "startLine": 216,
         "startChar": 16,
@@ -238,6 +340,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e89c25_dfbf7a95",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2643b9a3_a17949e7",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe60a66_6f9f90be",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af3e1936_ff972134",
+      "range": {
+        "startLine": 237,
+        "startChar": 12,
+        "endLine": 237,
+        "endChar": 26
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47143d9d_3ef9f827",
@@ -261,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936c8653_1b7c4adb",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47143d9d_3ef9f827",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 3
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6418ece_2b255d01",
@@ -274,6 +442,30 @@
       "writtenOn": "2025-06-05T04:27:00Z",
       "side": 1,
       "message": "`dev_dbg`. Same for many other usages.",
+      "range": {
+        "startLine": 506,
+        "startChar": 1,
+        "endLine": 506,
+        "endChar": 8
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7264a5_1b5dfc46",
+        "filename": "drivers/clk/mediatek/clk-fmeter-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6418ece_2b255d01",
       "range": {
         "startLine": 506,
         "startChar": 1,
@@ -401,6 +593,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c93e2cc_b94767c2",
+        "filename": "drivers/clk/mediatek/clk-mt8189-vcodec.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "388fb3c0_807387f0",
+      "range": {
+        "startLine": 144,
+        "startChar": 10,
+        "endLine": 144,
+        "endChar": 37
+      },
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1d23421_55e7edae",
@@ -432,6 +648,24 @@
       "side": 1,
       "message": "Agreed. There is no need to stuff all the critical clock drivers in one file.\n\nHardware blocks share the same driver when they are very similar and can share most of their code. That is not the case here.",
       "parentUuid": "d1d23421_55e7edae",
+      "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3c6a9a_537f9c03",
+        "filename": "drivers/clk/mediatek/clk-mt8189.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-07T06:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607f14c4_16d6e4a8",
       "revId": "05d4e39715c37e0d8496aa363974b2d3ac937213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

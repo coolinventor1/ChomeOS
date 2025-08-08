@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47498c69_b0a17f0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f2481a_b8698a55",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "9dd369b846d90246f7c4f7d239a9dd0a0bfcfb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f269bb6_e3ba586f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-08T02:53:38Z",
       "side": 1,
       "message": "Use paragraphs instead of bullet-ins in the commit message, especially when there is only one item here.\n\n```suggestion\nRemove picctrl in mtk_dvo.c because DVO is\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 2
+      },
+      "revId": "9dd369b846d90246f7c4f7d239a9dd0a0bfcfb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3892d0_7e72ffcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f269bb6_e3ba586f",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cadc68_6f8f6893",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5f473e_31e8ef46",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "9dd369b846d90246f7c4f7d239a9dd0a0bfcfb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1991ae56_a619caa5",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-08T02:53:38Z",
       "side": 1,
       "message": "```suggestion\nTEST\u003demerge-skywalker chromeos-kernel-6_6\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 31,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "9dd369b846d90246f7c4f7d239a9dd0a0bfcfb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ef2f61_d6f73ad1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1991ae56_a619caa5",
       "range": {
         "startLine": 15,
         "startChar": 31,

@@ -16,6 +16,24 @@
       "message": "So I\u0027m not going to go through the whole clk-mt8189.c file, but what I see is very similar to what I saw on MT8196. Please go through the whole file and fix the following:\n\n1. Drop all 1:1 factor clocks. These all look like placeholders at hardware boundaries. They are unnecessary.\n2. Merge all XXX_parents arrays that are the same. This is typical for clocks for the same type of peripheral, such as I2S mclks\n3. Some clocks are split into two stages: selector / mux and divider+gate. Please combine them into just one clock. You can cherry-pick the patch \"clk: mediatek: clk-mtk: Add MUX_DIV_GATE macro\" [1] from the mailing list to help with that.\n\n[1] https://lore.kernel.org/all/20250624143220.244549-9-laura.nao@collabora.com/",
       "revId": "6cb81743e03f6b26f8d8d201574f75d4f71aa0c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71617f17_c87085c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 105
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3471520
+      },
+      "writtenOn": "2025-08-08T09:12:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b04ccce7_e872eae7",
+      "revId": "6cb81743e03f6b26f8d8d201574f75d4f71aa0c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

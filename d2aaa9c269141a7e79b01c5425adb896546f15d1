@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e54d9b_9e10710f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50e3559_71c59c6b",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "d2aaa9c269141a7e79b01c5425adb896546f15d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118c42d4_e960b92e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca6b971_76d55bce",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "d2aaa9c269141a7e79b01c5425adb896546f15d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bd28ecd_90615e53",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-08T07:22:13Z",
       "side": 1,
       "message": "```suggestion\nUPSTREAM-TASK: b:395506659\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "d2aaa9c269141a7e79b01c5425adb896546f15d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7a8b8e_5d191cbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-08T09:11:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bd28ecd_90615e53",
       "range": {
         "startLine": 16,
         "startChar": 9,

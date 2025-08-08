@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37c2917_1055bf8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-08-08T04:58:29Z",
+      "side": 1,
+      "message": "Just curious, why do you want to cherry-pick these patches?",
+      "revId": "66989cd75bdca8b56d300755a3bd6a5262f50f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7326b0_68e8a276",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-08T02:32:15Z",
+      "side": 1,
+      "message": "removed LVTS development debug patch",
+      "parentUuid": "58aef826_56e5bc04",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd4611b_750b16c4",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5f63c5_5a2feb2c",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-08T02:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd4611b_750b16c4",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b88625_31cd3dbd",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-06-30T10:10:01Z",
       "side": 1,
       "message": "```suggestion\n\t\tsnprintf(cell_name, sizeof(cell_name), \"e_data%d\", i + 1)\n```",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b35bef1_3e27e172",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-08T02:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b88625_31cd3dbd",
       "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1506b9_01e42ea6",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-08T02:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e658a37_da82045f",
+      "range": {
+        "startLine": 1319,
+        "startChar": 1,
+        "endLine": 1326,
+        "endChar": 3
+      },
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24604c54_ed2dc142",
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f71301_0c3020dd",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-08T02:32:15Z",
+      "side": 1,
+      "message": "If irq_handler is triggered, the system will reset or reboot, and the sensor will be reinitialized.",
+      "parentUuid": "24604c54_ed2dc142",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec934f85_42159197",
@@ -122,6 +218,24 @@
       "writtenOn": "2025-06-30T10:10:01Z",
       "side": 1,
       "message": "Move related code to a TEST-ONLY patch",
+      "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2997855_ec2c7b9a",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-08T02:32:15Z",
+      "side": 1,
+      "message": "removed LVTS development debug patch",
+      "parentUuid": "ec934f85_42159197",
       "revId": "2e1fc550e8b7cd5a723eadb21cd132cb5353e96a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

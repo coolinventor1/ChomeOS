@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacfe0cd_635adeaa",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-08T10:41:18Z",
+      "side": 1,
+      "message": "Will this regress existing platforms?",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "451c264ec3fe055564fc02bff485798c8a576e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

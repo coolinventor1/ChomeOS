@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1527150_e2e2d958",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 100
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-11T15:58:40Z",
+      "side": 1,
+      "message": "No need. You can run `./chromeos/scripts/kernelconfig checkconfig` to check if it\u0027s necessary.",
+      "revId": "ae578e12e64d9315cc7666e9e42f95cefacea24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

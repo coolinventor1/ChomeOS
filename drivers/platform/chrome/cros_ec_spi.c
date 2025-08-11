@@ -9,6 +9,7 @@
 #include <linux/of.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/platform_data/spi-mt65xx.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
@@ -223,6 +224,9 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 		 * in case we got context switched out for a while.
 		 */
 		if (time_after(start_jiffies, deadline)) {
+			spi_dump_reg();
+				 dev_err(ec_dev->dev, "RX buffer: %*ph\n",
+               EC_MSG_PREAMBLE_COUNT, ec_dev->din);
 			dev_warn(ec_dev->dev, "EC failed to respond in time\n");
 			return -ETIMEDOUT;
 		}
@@ -430,6 +434,7 @@ static int do_cros_ec_pkt_xfer_spi(struct cros_ec_device *ec_dev,
 	trans.len = len;
 	trans.cs_change = 1;
 	spi_message_add_tail(&trans, &msg);
+	dev_err(ec_dev->dev,"SPI pkt TX: %*ph\n", len, ec_dev->dout);
 	ret = spi_sync_locked(ec_spi->spi, &msg);
 
 	/* Get the response */

@@ -34,7 +34,7 @@
 #define SPI_TX_SRC_REG_64		0x002c
 #define SPI_RX_DST_REG_64		0x0030
 #define SPI_CFG3_IPM_REG		0x0040
-
+#define SPI_STATUS1_REG			0x0020
 #define SPI_CFG0_SCK_HIGH_OFFSET	0
 #define SPI_CFG0_SCK_LOW_OFFSET		8
 #define SPI_CFG0_CS_HOLD_OFFSET		16
@@ -175,6 +175,8 @@ struct mtk_spi {
 	dma_addr_t rx_dma;
 };
 
+struct mtk_spi *g_mtk_spi;
+
 static const struct mtk_spi_compatible mtk_common_compat;
 
 static const struct mtk_spi_compatible mt2712_compat = {
@@ -288,6 +290,32 @@ static const struct of_device_id mtk_spi_of_match[] = {
 	{}
 };
 MODULE_DEVICE_TABLE(of, mtk_spi_of_match);
+
+void spi_dump_reg(void)
+{
+	struct mtk_spi *mdata = g_mtk_spi;
+	
+	if (!mdata) {
+		pr_err("mtk-spi: spi_dump_reg(): controller not ready\n");
+		return;
+	}
+	
+	pr_err("||**************%s**************||\n", __func__);
+	pr_err("cfg0:0x%.8x\n", readl(mdata->base + SPI_CFG0_REG));
+	pr_err("cfg1:0x%.8x\n", readl(mdata->base + SPI_CFG1_REG));
+	pr_err("cfg2:0x%.8x\n", readl(mdata->base + SPI_CFG2_REG));
+	if (mdata->dev_comp->ipm_design)
+		pr_err("cfg3:0x%.8x\n", readl(mdata->base + SPI_CFG3_IPM_REG));
+	pr_err("cmd :0x%.8x\n", readl(mdata->base + SPI_CMD_REG));
+	pr_err("tx_s:0x%.8x\n", readl(mdata->base + SPI_TX_SRC_REG));
+	pr_err("tx_s_64:0x%.8x\n", readl(mdata->base + SPI_TX_SRC_REG_64));
+	pr_err("rx_d:0x%.8x\n", readl(mdata->base + SPI_RX_DST_REG));
+	pr_err("rx_d_64:0x%.8x\n", readl(mdata->base + SPI_RX_DST_REG_64));
+	pr_err("status1:0x%.8x\n", readl(mdata->base + SPI_STATUS1_REG));
+	pr_err("pad_sel:0x%.8x\n", readl(mdata->base + SPI_PAD_SEL_REG));
+	pr_err("||**************%s end**************||\n", __func__);
+}
+EXPORT_SYMBOL(spi_dump_reg);
 
 static void mtk_spi_reset(struct mtk_spi *mdata)
 {
@@ -1304,6 +1332,9 @@ static int mtk_spi_probe(struct platform_device *pdev)
 		pm_runtime_disable(dev);
 		return dev_err_probe(dev, ret, "failed to register master\n");
 	}
+
+	if(master->bus_num == 0 && !g_mtk_spi)            
+		g_mtk_spi = mdata;
 
 	return 0;
 }

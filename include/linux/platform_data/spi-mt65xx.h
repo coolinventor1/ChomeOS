@@ -15,3 +15,4 @@ struct mtk_chip_config {
 	u32 tick_delay;
 };
 #endif
+void spi_dump_reg(void);

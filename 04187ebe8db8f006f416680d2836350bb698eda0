@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1518a6_81b29925",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-11T09:36:40Z",
+      "side": 1,
+      "message": "The s-o-b issue reported by seanbot is already fixed. The bot doesn\u0027t seem to work right now so it didn\u0027t come and fix its -1.",
+      "revId": "04187ebe8db8f006f416680d2836350bb698eda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

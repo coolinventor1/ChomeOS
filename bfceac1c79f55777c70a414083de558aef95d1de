@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bd7151_4e685d57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-11T10:09:16Z",
+      "side": 1,
+      "message": "Rather than add support, it looks like a fix to me. Isn\u0027t the purpose of this patch to prevent access vpu related data in non-VCP path?",
+      "revId": "bfceac1c79f55777c70a414083de558aef95d1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "84804e75_d4a976ce",

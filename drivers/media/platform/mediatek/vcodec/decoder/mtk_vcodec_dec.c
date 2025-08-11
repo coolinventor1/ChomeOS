@@ -300,10 +300,40 @@ static int vidioc_vdec_qbuf(struct file *file, void *priv,
 			    struct v4l2_buffer *buf)
 {
 	struct mtk_vcodec_dec_ctx *ctx = fh_to_dec_ctx(priv);
+	struct vb2_queue *vq;
+	unsigned int ret;
+
+	vq = v4l2_m2m_get_vq(ctx->m2m_ctx, buf->type);
+	if (!vq) {
+		mtk_v4l2_vdec_err(ctx, "no vb2 queue for type=%d", buf->type);
+		return -EINVAL;
+	}
 
 	if (ctx->state == MTK_STATE_ABORT) {
 		mtk_v4l2_vdec_err(ctx, "[%d] Call on QBUF after unrecoverable error", ctx->id);
 		return -EIO;
+	}
+
+
+	if (buf->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+		if (vq->restricted_mem && !ctx->is_secure_playback) {
+			ret = mtk_vcodec_dec_optee_open(ctx->dev);
+			if (ret) {
+				mtk_v4l2_vdec_err(ctx, "Failed to open decoder optee os");
+				return ret;
+			}
+			ctx->is_secure_playback = vq->restricted_mem;
+			mtk_v4l2_vdec_dbg(1, ctx, "Getting secure decoder mode:%d",
+					  ctx->is_secure_playback);
+		}
+
+		if (ctx->state == MTK_STATE_FREE) {
+			ret = mtk_vcodec_dec_init_pic_info(ctx, buf->type);
+			if (ret) {
+				mtk_v4l2_vdec_err(ctx, "Failed to init picture information");
+				return ret;
+			}
+		}
 	}
 
 	return v4l2_m2m_qbuf(file, ctx->m2m_ctx, buf);
@@ -605,6 +635,7 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 		ctx->picinfo.pic_h = pix_mp->height;
 
 		if (ctx->state != MTK_STATE_FREE)
+			mtk_v4l2_vdec_err(ctx, "[used to test]: type:%d ", f->type);
 			ret = mtk_vcodec_dec_init_pic_info(ctx, f->type);
 	}
 
@@ -789,7 +820,7 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 {
 	struct mtk_vcodec_dec_ctx *ctx = vb2_get_drv_priv(vq);
 	struct mtk_q_data *q_data;
-	unsigned int i, ret;
+	unsigned int i;
 
 	q_data = mtk_vdec_get_q_data(ctx, vq->type);
 
@@ -798,7 +829,7 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 		return -EINVAL;
 	}
 
-	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+	/*if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		if (vq->restricted_mem && !ctx->is_secure_playback) {
 			ret = mtk_vcodec_dec_optee_open(ctx->dev);
 			if (ret) {
@@ -817,7 +848,7 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 				return ret;
 			}
 		}
-	}
+	}*/
 
 	if (*nplanes) {
 		if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {

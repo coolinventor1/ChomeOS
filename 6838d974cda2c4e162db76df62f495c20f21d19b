@@ -16,6 +16,29 @@
       "message": "The s-o-b issue reported by seanbot is already fixed. The bot doesn\u0027t seem to work right now so it didn\u0027t come and fix its -1.",
       "revId": "6838d974cda2c4e162db76df62f495c20f21d19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da6bae7_a0a10c85",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-11T09:51:36Z",
+      "side": 1,
+      "message": "The error handling for this seems wrong. If there\u0027s an error on `i\u003d1`, you won\u0027t free the memory allocated for `i\u003d0`.",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "6838d974cda2c4e162db76df62f495c20f21d19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794dbc67_5738e703",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 112
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22744dd9_3423276b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d34751_5496eb06",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "Other drivers usually wrap their lines like this. Same for other functions.\n```suggestion\nstatic int lvts_raw_to_temp_v1(\n\tstruct formula_coeff *co, unsigned int sensor_id, unsigned int msr_raw)\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb431849_a296674f",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d34751_5496eb06",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c634f69_cecf7718",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Merge lvts_read_all_tc_temperature into lvts_read_tc_temperature, and add a check for tc[i].sensor_on_off[j] !\u003d SEN_ON in the function.",
+      "parentUuid": "2d5197cc_b292756f",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 35
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53538e83_86838f35",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "Why 80?",
+      "range": {
+        "startLine": 319,
+        "startChar": 14,
+        "endLine": 319,
+        "endChar": 16
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6c5926_15f1bca3",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Correct comment: this will spend extra 160us of suspend flow",
+      "parentUuid": "53538e83_86838f35",
       "range": {
         "startLine": 319,
         "startChar": 14,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a4bd63_22ae0bc1",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e842dfc7_6e53f46d",
+      "range": {
+        "startLine": 322,
+        "startChar": 3,
+        "endLine": 322,
+        "endChar": 13
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84afe0ec_b66e36f3",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "Wrong indentation. Also, should this be `dev_err`?",
+      "range": {
+        "startLine": 335,
+        "startChar": 3,
+        "endLine": 336,
+        "endChar": 19
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e13aea_d95822d6",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84afe0ec_b66e36f3",
       "range": {
         "startLine": 335,
         "startChar": 3,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36df8e1_fa2d5d6f",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa9df08b_f179edeb",
+      "range": {
+        "startLine": 351,
+        "startChar": 1,
+        "endLine": 351,
+        "endChar": 12
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddcbf86e_6a455e3d",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "Move this `if` before you get the `trip_point`.",
+      "range": {
+        "startLine": 524,
+        "startChar": 2,
+        "endLine": 525,
+        "endChar": 12
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4225208b_398c76c3",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddcbf86e_6a455e3d",
       "range": {
         "startLine": 524,
         "startChar": 2,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8c8007_98756d83",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4219acf_0780ff1d",
+      "range": {
+        "startLine": 558,
+        "startChar": 1,
+        "endLine": 562,
+        "endChar": 33
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6551970_5a23e912",
@@ -221,6 +437,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "I would not wrap this line because it only slightly exceed the limit. But if you want to, wrap it like this:\n\n```suggestion\n\t\t\tif (cal_data-\u003ecount_r[i] !\u003d 0 ||\n\t\t\t    cal_data-\u003ecount_rc[i] !\u003d 0) {\n```",
+      "range": {
+        "startLine": 584,
+        "startChar": 3,
+        "endLine": 585,
+        "endChar": 33
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670dbf99_2531f304",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6551970_5a23e912",
       "range": {
         "startLine": 584,
         "startChar": 3,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e9db5a_ec356e45",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b4b76da_3ec92d90",
+      "range": {
+        "startLine": 618,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 9
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287a5e9a_c33d4fe2",
@@ -267,6 +531,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "Alignment.",
+      "range": {
+        "startLine": 665,
+        "startChar": 0,
+        "endLine": 667,
+        "endChar": 44
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a742c87_193fd043",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "287a5e9a_c33d4fe2",
       "range": {
         "startLine": 665,
         "startChar": 0,
@@ -294,6 +582,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a74851e_a5728801",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733394db_2cdfab80",
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d93d0b_cbc6fe34",
@@ -311,6 +617,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87ffc6c_99532454",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d93d0b_cbc6fe34",
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06caeb26_f838deec",
@@ -324,6 +648,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "These should be `dev_dbg`, or just remove them.",
+      "range": {
+        "startLine": 840,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 9
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314ad5d8_c71eb0d7",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06caeb26_f838deec",
       "range": {
         "startLine": 840,
         "startChar": 1,
@@ -357,6 +705,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fdb61e_39e9b1eb",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "975b338c_c1f60bbe",
+      "range": {
+        "startLine": 870,
+        "startChar": 2,
+        "endLine": 870,
+        "endChar": 10
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2abb64f7_fe3ffce9",
@@ -370,6 +742,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "dev_dbg",
+      "range": {
+        "startLine": 1160,
+        "startChar": 1,
+        "endLine": 1160,
+        "endChar": 9
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225e548c_1ec37905",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 112
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2abb64f7_fe3ffce9",
       "range": {
         "startLine": 1160,
         "startChar": 1,
@@ -403,6 +799,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff006e1c_16a9c65e",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.h",
+        "patchSetId": 112
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "b3dbcd95_55e9d3ba",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a3ad37_83f2fca5",
@@ -416,6 +836,30 @@
       "writtenOn": "2025-08-08T03:18:51Z",
       "side": 1,
       "message": "This is unused. Remove it.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "39b3ac9d6512fe8a3feadba610defa13c6f85cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33da0264_3cab90c9",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.h",
+        "patchSetId": 112
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-08-12T13:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a3ad37_83f2fca5",
       "range": {
         "startLine": 32,
         "startChar": 0,

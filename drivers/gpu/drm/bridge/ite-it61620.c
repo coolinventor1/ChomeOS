@@ -862,10 +862,11 @@ static void it61620_mipi_irq_handler(struct it61620 *it61620)
 static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 {
 	u8 seldckval;
+	u8 d2vffrd_adr_dly;
 	u32 htotal, hfp, hsw, hbp, hdew;
 	u32 vtotal, vfp, vsw, vbp, vdew;
 	u32 clock;
-	bool hpol_high = 0, vpol_high = 0, prog = true;
+	bool hpol_high = false, vpol_high = false, prog = true;
 	struct videomode *vm = &it61620->vm;
 
 	it61620_show_drm_video_mode(it61620, &it61620->vm);
@@ -907,10 +908,16 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 		it61620_mipi_reg_set(it61620, RX_REG_SELDCLK, 0x1C, seldckval);
 	}
 
-	if (hdew > 2000)
-		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, 0x50);
-	else
+	if (hdew > 1920) {
+		if (htotal < 4272) {
+			d2vffrd_adr_dly = abs(htotal - 2880) / 24;
+			it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, d2vffrd_adr_dly);
+		} else {
+			it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, 0x50);
+		}
+	} else {
 		it61620_mipi_reg_write(it61620, RX_REG_DSC_VFRD, hdew / 36);
+	}
 
 	it61620_mipi_reg_write(it61620, RX_REG_HFP_L, LO_BYTE(hfp));
 	it61620_mipi_reg_write(it61620, RX_REG_HFP_H, HI_BYTE(hfp));
@@ -1308,7 +1315,7 @@ static int it61620_hdmi_hdcp_ksvlist_rd(struct it61620 *it61620,
 	return ret;
 }
 
-static int it61620_hdmi_enable_hdcp(struct it61620 *it61620)
+static bool it61620_hdmi_enable_hdcp(struct it61620 *it61620)
 {
 	struct drm_device *drm = it61620->drm;
 	unsigned int sts, auth_cs;
@@ -1409,7 +1416,7 @@ static void it61620_hdmi_disable_hdcp(struct it61620 *it61620)
 	it61620_hdmi_reset_hdcp(it61620);
 }
 
-static int it61620_hdmi_start_hdcp(struct it61620 *it61620)
+static bool it61620_hdmi_start_hdcp(struct it61620 *it61620)
 {
 	struct drm_device *drm = it61620->drm;
 	u8 rx_hdmi_mode;

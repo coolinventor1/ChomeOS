@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b6e57d_32971102",
+        "filename": "include/linux/mfd/mt6397/rtc.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-12T07:07:41Z",
+      "side": 1,
+      "message": "Unrelated change",
+      "revId": "6c2d0e391aba20c4a64f31850c041e6d04f9c649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

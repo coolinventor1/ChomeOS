@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99ac541b_e5622c6c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T12:10:40Z",
+      "side": 1,
+      "message": "I don\u0027t see the difference between that and my suggestion.",
+      "parentUuid": "df2a888f_8ec20934",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c17737e7_bf4f3947",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 108
@@ -141,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd26479a_8efbf2ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T12:10:40Z",
+      "side": 1,
+      "message": "My suggestion is based on mt8195.dtsi. IMO your recommandation is also fine, but I\u0027m not sure if upstream will ask you to keep the name consistent.",
+      "parentUuid": "6d63d471_0dc28810",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ac8a59_f3979f4e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 108
@@ -170,6 +206,24 @@
       "side": 1,
       "message": "Maybe changing it to smi-comm@1e801000 will make it easier to identify and also facilitate debugging. What do you think?",
       "parentUuid": "c9ac8a59_f3979f4e",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ffcdb9_1fc2d3ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T12:10:40Z",
+      "side": 1,
+      "message": "My suggestion is based on mt8195.dtsi. IMO your recommandation is also fine, but I\u0027m not sure if upstream will ask you to keep the name consistent.",
+      "parentUuid": "1df0ebca_3fc516fb",
       "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

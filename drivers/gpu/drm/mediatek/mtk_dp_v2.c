@@ -6228,6 +6228,10 @@ static int mtk_dp_resume_v2(struct device *dev)
 
 	mtk_dp_hpd_interrupt_enable_v2(mtk_dp, true);
 
+	ret = drm_dp_link_power_up(&mtk_dp->aux, mtk_dp->training_info.dpcd_rev);
+	if (ret != 0)
+		dev_err(mtk_dp->dev, "[DPTX] Power up a DisplayPort link fail\n");
+
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] resume done\n");
 
 	return 0;

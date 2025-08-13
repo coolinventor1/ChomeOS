@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96f6036_d3d8b82a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 62
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4265990
+      },
+      "writtenOn": "2025-08-13T09:43:05Z",
+      "side": 1,
+      "message": "WIP: arm64: dts: mediatek: add cpudvfs node for mt8189\n\nAdd the cpudvfs device node to the MT8189 device tree to support the\nCPU Dynamic Voltage and Frequency Scaling (DVFS) feature.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "a5c808fe6ac2bdb165476aa8e925c8bd3fb26a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e5ca00e_653a602d",

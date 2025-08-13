@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a807d3e1_d4ca026c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 51
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-13T09:25:11Z",
+      "side": 1,
+      "message": "This range length is different from `mmc1`. Is this by design?",
+      "range": {
+        "startLine": 359,
+        "startChar": 24,
+        "endLine": 359,
+        "endChar": 31
+      },
+      "revId": "31d4527c999b48e76c22902f8340dc299c5f39c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

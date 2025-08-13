@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa80218_4b1fe8fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-13T13:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a073383a_eb1207b4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "de79343bbb818ef527bfdafe72c2eedfb387a9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6354d0cf_6ba4b9ff",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1855fb_0e7f5c41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-13T13:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6354d0cf_6ba4b9ff",
+      "revId": "de79343bbb818ef527bfdafe72c2eedfb387a9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69060b86_6fe2d6ac",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-08-13T04:48:16Z",
       "side": 1,
       "message": "Sort the entries.",
+      "revId": "de79343bbb818ef527bfdafe72c2eedfb387a9a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e737d261_8af4b497",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-13T13:44:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69060b86_6fe2d6ac",
       "revId": "de79343bbb818ef527bfdafe72c2eedfb387a9a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

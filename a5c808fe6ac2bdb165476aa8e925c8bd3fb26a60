@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5ca00e_653a602d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-13T09:23:15Z",
+      "side": 1,
+      "message": "Previous comments are not addressed. If you don\u0027t have bandwidth to modify the driver, at least move the regulators to board-level dtsi.",
+      "revId": "a5c808fe6ac2bdb165476aa8e925c8bd3fb26a60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f2d5d6_69550d6e",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T07:18:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure if adding another usid is more suitable.",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 47
+      },
+      "revId": "6e72311d217903a812ce80d2e32ba9194c69e5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

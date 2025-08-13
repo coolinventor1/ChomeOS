@@ -16,6 +16,108 @@
       "message": "UPSTREAM-TASK\u003db:387252011",
       "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3c3d05_563c7105",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T10:56:36Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tinfra_iommu_m4: iommu@10330000 {\n```",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1b957e_aba025bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T10:56:36Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tinfra_iommu_m7: iommu@1033a000 {\n```",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1b3d94_1ef594ee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T10:56:36Z",
+      "side": 1,
+      "message": "node name should be generic. Apply to all smi-larb\n```suggestion\n\t\tsmi_larb0: larb@1401c000 {\n```",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17737e7_bf4f3947",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T10:56:36Z",
+      "side": 1,
+      "message": "move above `mediatek,larb-id`. Apply to all smi-larb",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce7fc79_d4d03e1b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T10:56:36Z",
+      "side": 1,
+      "message": "Apply to all smi-sub-comm node\n```suggestion\n\t\tsmi_img_2x1_sub_comm: smi@1502f000 {\n```",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ac8a59_f3979f4e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-13T10:56:36Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tsmi_disp_common: smi@1e801000 {\n```",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

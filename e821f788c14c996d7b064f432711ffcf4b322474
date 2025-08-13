@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df2a888f_8ec20934",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-13T11:58:54Z",
+      "side": 1,
+      "message": "Maybe changing it to larb@1401c000 will make it easier to identify and also facilitate debugging. What do you think?",
+      "parentUuid": "1a1b3d94_1ef594ee",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c17737e7_bf4f3947",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 108
@@ -105,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d63d471_0dc28810",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-13T11:58:54Z",
+      "side": 1,
+      "message": "There are many sub commons, maybe changing it to smi-sub-comm@1502f000 will make it easier to identify and also facilitate debugging.",
+      "parentUuid": "dce7fc79_d4d03e1b",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ac8a59_f3979f4e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 108
@@ -116,6 +152,24 @@
       "writtenOn": "2025-08-13T10:56:36Z",
       "side": 1,
       "message": "```suggestion\n\t\tsmi_disp_common: smi@1e801000 {\n```",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df0ebca_3fc516fb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-08-13T11:58:54Z",
+      "side": 1,
+      "message": "Maybe changing it to smi-comm@1e801000 will make it easier to identify and also facilitate debugging. What do you think?",
+      "parentUuid": "c9ac8a59_f3979f4e",
       "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

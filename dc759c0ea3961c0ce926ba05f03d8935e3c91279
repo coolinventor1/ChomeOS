@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93edba8a_c2ab5d97",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 102
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5aaf55_ef6a5b4e",
+      "revId": "dc759c0ea3961c0ce926ba05f03d8935e3c91279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9589729_5bc19f96",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-12T05:47:20Z",
       "side": 1,
       "message": "```suggestion\n\t\tdisp_dvo1: dvo@14018000 {\n```",
+      "revId": "dc759c0ea3961c0ce926ba05f03d8935e3c91279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5436e8e8_5203c1ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 102
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-14T14:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9589729_5bc19f96",
       "revId": "dc759c0ea3961c0ce926ba05f03d8935e3c91279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

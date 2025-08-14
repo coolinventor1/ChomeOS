@@ -16,6 +16,24 @@
       "message": "Just curious, why do you want to cherry-pick these patches?",
       "revId": "66989cd75bdca8b56d300755a3bd6a5262f50f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24166bcf_ada85fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-08-14T02:40:22Z",
+      "side": 1,
+      "message": "Findmissing robot finds the fix based on:\nFixes: e30a0361b851 (\"kasan: make report_lock a raw spinlock\")\n\nThe previous patch fixes the build error.",
+      "parentUuid": "c37c2917_1055bf8d",
+      "revId": "66989cd75bdca8b56d300755a3bd6a5262f50f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

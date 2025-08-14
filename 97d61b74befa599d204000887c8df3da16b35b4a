@@ -39,6 +39,30 @@
       },
       "revId": "97d61b74befa599d204000887c8df3da16b35b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a5de40_a7a644dc",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-14T04:33:13Z",
+      "side": 1,
+      "message": "venc_alloc_rc_buf is called by venc_alloc_work_buf. If the error occurred when i \u003d 1, venc_alloc_work_buf reutrn -ENOMEM, and venc_alloc_work_buf will call venc_free_work_buf to go to error handling flow. The alloced memory, inclding rc_code and rc_info[0], will be freed.",
+      "parentUuid": "9d42752b_033bbeca",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "97d61b74befa599d204000887c8df3da16b35b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,24 @@
       "message": "```suggestion\n#define VDEC_XPC_CLEAN_ADDR 0xc\n```",
       "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520e9544_9b716bed",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-08-14T09:19:58Z",
+      "side": 1,
+      "message": "yes, it should be 3",
+      "parentUuid": "9fda25ec_81f28028",
+      "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

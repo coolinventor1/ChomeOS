@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "56b46201_dd93d62b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-14T03:18:44Z",
+      "side": 1,
+      "message": "This patch is used to support different up architecture encoder, such as: vcp, scp and vpu.\n1. For allocing rc buffer, it will use different device between vcp and scp/vpu.\n2. For vsi using, it has different methods to get the accessing addr in kernel space. \nThanks.",
+      "parentUuid": "60bd7151_4e685d57",
+      "revId": "bfceac1c79f55777c70a414083de558aef95d1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "84804e75_d4a976ce",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7

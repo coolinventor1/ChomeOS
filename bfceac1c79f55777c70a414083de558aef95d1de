@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad3f815_64a29cac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-14T08:44:59Z",
+      "side": 1,
+      "message": "The one in the mailing list looks fit with the commit message, but this commit (patchset 13) is not. Maybe it\u0027s due to backporting. If so, Add BACKPORT: in title.\n\nI also noticed that patchset 13 is very different from the mailing list version while patchset 12 looks similar to the mailing list version. I wonder if we can use patchset 12 or not.",
+      "parentUuid": "56b46201_dd93d62b",
+      "revId": "bfceac1c79f55777c70a414083de558aef95d1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "84804e75_d4a976ce",

@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87de3107_8efe09d8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 108
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-14T11:30:40Z",
+      "side": 1,
+      "message": "No. Node name should be generic i.e. no index is included.",
+      "parentUuid": "7ca1b8b2_adfde46a",
+      "revId": "e821f788c14c996d7b064f432711ffcf4b322474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c17737e7_bf4f3947",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
         "patchSetId": 108

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b428f479_1e375f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-14T03:26:33Z",
+      "side": 1,
+      "message": "Please fix the `Signed-off-by` issue reported by seanbot.",
+      "revId": "008ab83e029eea9d29146f1a75f6e4a7cd8f6992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

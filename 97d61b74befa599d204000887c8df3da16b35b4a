@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9464922_3c1cc8c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-14T06:47:28Z",
+      "side": 1,
+      "message": "Got it. \nthanks.",
+      "parentUuid": "3451f33a_b1f7f8c6",
+      "revId": "97d61b74befa599d204000887c8df3da16b35b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d42752b_033bbeca",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "I understand that the allocated memory is freed properly in the latest patchset. However, I\u0027m asking to do that in the same function. Typically, when there is an error, the allocated memory should be freed at the same function.",
       "parentUuid": "05a5de40_a7a644dc",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "97d61b74befa599d204000887c8df3da16b35b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743063b9_a2bde2e2",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-14T06:47:28Z",
+      "side": 1,
+      "message": "ok. understand. I\u0027m going to send a new version to fix this request and backport it.",
+      "parentUuid": "3e0ba188_c7c97c83",
       "range": {
         "startLine": 528,
         "startChar": 0,

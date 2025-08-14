@@ -39,6 +39,30 @@
       },
       "revId": "6838d974cda2c4e162db76df62f495c20f21d19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bf4f45_fecc0849",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-14T03:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da6bae7_a0a10c85",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 547,
+        "endChar": 2
+      },
+      "revId": "6838d974cda2c4e162db76df62f495c20f21d19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

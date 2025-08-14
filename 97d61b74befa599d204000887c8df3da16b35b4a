@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3451f33a_b1f7f8c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-14T03:54:02Z",
+      "side": 1,
+      "message": "This issue is now tagged as FROMLIST. Please either:\n- Send out a v2 with the fix, and pull the v2 back as a new FROMLIST\n- Change the tag to CHROMIUM, and explain clearly in the commit message that \"This was originally sent to the mailing list as \u003cpatch_link\u003e. Because  \u003center_the_reason_here\u003e, we decide to apply the fix to ChromeOS downstream first\"",
+      "revId": "97d61b74befa599d204000887c8df3da16b35b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d42752b_033bbeca",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-14T03:54:02Z",
+      "side": 1,
+      "message": "Free the allocated memory on errors in the same function. That is, when you see an error here, you should free `bufs-\u003erc_code` and the allocated `bufs-\u003erc_info[i]`.\n\nIt\u0027s a convention that a function completes its error handling by itself, so the caller doesn\u0027t need to do anything when the function returns an error.",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "97d61b74befa599d204000887c8df3da16b35b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

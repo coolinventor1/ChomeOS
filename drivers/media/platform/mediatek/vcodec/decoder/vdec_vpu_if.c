@@ -316,6 +316,51 @@ int vpu_dec_start(struct vdec_vpu_inst *vpu, uint32_t *data, unsigned int len)
 	return err;
 }
 
+static void vdec_get_fb_sz(struct vdec_vpu_inst *vpu, uint32_t *data,
+		      unsigned int len, unsigned int param_type)
+{
+	struct mtk_vcodec_dec_ctx *ctx = vpu->ctx;
+	unsigned int pic_sz_y, pic_sz_c;
+	unsigned int pic_width, pic_height;
+
+	pic_width = (data[0] + 63) & ~63;
+	pic_height = (data[1] + 63) & ~63;
+
+	ctx->picinfo.buf_w = ALIGN(ctx->picinfo.pic_w, 64);
+	ctx->picinfo.buf_h = ALIGN(ctx->picinfo.pic_h, 64);
+
+	pic_sz_y = ((pic_width * pic_height + 511) >> 9) << 9;
+	pic_sz_c = pic_sz_y >> 1;
+
+	switch (data[2]) {
+	case V4L2_PIX_FMT_MM21:
+		ctx->picinfo.fb_sz[0] = pic_sz_y;
+		ctx->picinfo.fb_sz[1] = pic_sz_c;
+
+		vpu->fb_sz[0] = pic_sz_y;
+		vpu->fb_sz[1] = pic_sz_c;
+		break;
+	case V4L2_PIX_FMT_MT2110T:
+	case V4L2_PIX_FMT_MT2110R:
+		ctx->picinfo.fb_sz[0] = pic_sz_y * 5/4;
+		ctx->picinfo.fb_sz[1] = pic_sz_c * 5/4;
+
+		vpu->fb_sz[0] = pic_sz_y * 5/4;
+		vpu->fb_sz[1] = pic_sz_c * 5/4;
+		break;
+	default:
+		ctx->picinfo.fb_sz[0] = pic_sz_y;
+		ctx->picinfo.fb_sz[1] = pic_sz_c;
+
+		vpu->fb_sz[0] = pic_sz_y;
+		vpu->fb_sz[1] = pic_sz_c;
+		mtk_vdec_err(ctx, "Unsupported capture fourcc:0x%x w/h(%d %d)\n",
+			data[2], pic_width, pic_height);
+		mtk_vdec_err(ctx, "FOURCC_MM21:0x%x FOURCC_MT21C:0x%x FOURCC_MTHF:0x%x\n",
+			V4L2_PIX_FMT_MM21, V4L2_PIX_FMT_MT2110T, V4L2_PIX_FMT_MT2110R);
+	}
+}
+
 int vpu_dec_get_param(struct vdec_vpu_inst *vpu, uint32_t *data,
 		      unsigned int len, unsigned int param_type)
 {
@@ -325,6 +370,12 @@ int vpu_dec_get_param(struct vdec_vpu_inst *vpu, uint32_t *data,
 	if (len > ARRAY_SIZE(msg.data)) {
 		mtk_vdec_err(vpu->ctx, "invalid len = %d\n", len);
 		return -EINVAL;
+	}
+
+	if (param_type == GET_PARAM_PIC_INFO){
+		vdec_get_fb_sz(vpu, data, len, param_type);
+
+		return 0;
 	}
 
 	memset(&msg, 0, sizeof(msg));

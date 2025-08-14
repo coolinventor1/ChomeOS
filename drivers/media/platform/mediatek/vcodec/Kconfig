@@ -56,4 +56,4 @@ config VIDEO_MEDIATEK_VCODEC_TEE
 config VIDEO_MEDIATEK_VCODEC_DVFS
 	bool
 	depends on VIDEO_MEDIATEK_VCODEC
-	default y if MTK_MMDVFS
+	default n if MTK_MMDVFS

@@ -7,12 +7,13 @@
 
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
-#include <media/videobuf2-dma-contig.h>
 
 #include "mtk_vcodec_dec_drv.h"
 #include "mtk_vcodec_dec.h"
 #include "vdec_drv_if.h"
 #include "mtk_vcodec_dec_pm.h"
+#include "mtk-videobuf2-dma-contig.h"
+
 
 #define DFT_CFG_WIDTH	MTK_VDEC_MIN_W
 #define DFT_CFG_HEIGHT	MTK_VDEC_MIN_H
@@ -234,6 +235,81 @@ void mtk_vcodec_dec_set_default_params(struct mtk_vcodec_dec_ctx *ctx)
 	ctx->update_mmpc = true;
 }
 
+void mtk_vdec_get_fb_sz(struct mtk_vcodec_dec_ctx *ctx)
+{
+	unsigned int pic_sz_y, pic_sz_c;
+	unsigned int pic_width, pic_height;
+
+	pic_width = (ctx->picinfo.pic_w + 63) & ~63;
+	pic_height = (ctx->picinfo.pic_h + 63) & ~63;
+
+	pic_sz_y = ((pic_width * pic_height + 511) >> 9) << 9;
+	pic_sz_c = pic_sz_y >> 1;
+
+	ctx->picinfo.buf_w = ALIGN(ctx->picinfo.pic_w, 64);
+	ctx->picinfo.buf_h = ALIGN(ctx->picinfo.pic_h, 64);
+
+	switch (ctx->capture_fourcc) {
+	case V4L2_PIX_FMT_MM21:
+		ctx->picinfo.fb_sz[0] = pic_sz_y;
+		ctx->picinfo.fb_sz[1] = pic_sz_c;
+		break;
+	case V4L2_PIX_FMT_MT2110T:
+	case V4L2_PIX_FMT_MT2110R:
+		ctx->picinfo.fb_sz[0] = pic_sz_y * 5/4;
+		ctx->picinfo.fb_sz[1] = pic_sz_c * 5/4;
+		break;
+	default:
+		ctx->picinfo.fb_sz[0] = pic_sz_y;
+		ctx->picinfo.fb_sz[1] = pic_sz_c;
+		mtk_vdec_err(ctx, "Unsupported capture fourcc:0x%x w/h(%d %d)\n",
+			ctx->capture_fourcc, pic_width, pic_height);
+		mtk_vdec_err(ctx, "FOURCC_MM21:0x%x FOURCC_MT21C:0x%x FOURCC_MTHF:0x%x\n",
+			V4L2_PIX_FMT_MM21, V4L2_PIX_FMT_MT2110T, V4L2_PIX_FMT_MT2110R);
+	}
+}
+
+static int mtk_vcodec_dec_get_pic_info(struct mtk_vcodec_dec_ctx *ctx, enum v4l2_buf_type type)
+{
+	const struct mtk_vcodec_dec_pdata *dec_pdata = ctx->dev->vdec_pdata;
+	struct mtk_q_data *q_data;
+
+	if (!ctx->current_codec)
+		return 0;
+
+	if (!dec_pdata->uses_stateless_api)
+		return 0;
+
+	mtk_vdec_get_fb_sz(ctx);
+
+	q_data = mtk_vdec_get_q_data(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	if (q_data->fmt->num_planes == 1) {
+		q_data->sizeimage[0] = ctx->picinfo.fb_sz[0] + ctx->picinfo.fb_sz[1];
+		q_data->bytesperline[0] = ctx->picinfo.buf_w;
+	} else {
+		if (ctx->is_secure_playback)
+			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0] + ctx->picinfo.fb_sz[1];
+		else
+			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0]  + ctx->picinfo.fb_sz[1];
+
+		q_data->bytesperline[0] = ctx->picinfo.buf_w;
+		q_data->sizeimage[1] = ctx->picinfo.fb_sz[1];
+		q_data->bytesperline[1] = ctx->picinfo.buf_w;
+	}
+
+	q_data->coded_width = ctx->picinfo.buf_w;
+	q_data->coded_height = ctx->picinfo.buf_h;
+
+	ctx->last_decoded_picinfo = ctx->picinfo;
+	mtk_v4l2_vdec_dbg(2, ctx,
+			  "[%d] init() plane:%d wxh=%dx%d pic wxh=%dx%d sz=0x%x_0x%x",
+			  ctx->id, q_data->fmt->num_planes,
+			  ctx->picinfo.buf_w, ctx->picinfo.buf_h,
+			  ctx->picinfo.pic_w, ctx->picinfo.pic_h,
+			  q_data->sizeimage[0], q_data->sizeimage[1]);
+	return 0;
+}
+
 static int mtk_vcodec_dec_init_pic_info(struct mtk_vcodec_dec_ctx *ctx, enum v4l2_buf_type type)
 {
 	const struct mtk_vcodec_dec_pdata *dec_pdata = ctx->dev->vdec_pdata;
@@ -276,7 +352,7 @@ static int mtk_vcodec_dec_init_pic_info(struct mtk_vcodec_dec_ctx *ctx, enum v4l
 		if (ctx->is_secure_playback)
 			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0] + ctx->picinfo.fb_sz[1];
 		else
-			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0];
+			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0] + ctx->picinfo.fb_sz[1];
 
 		q_data->bytesperline[0] = ctx->picinfo.buf_w;
 		q_data->sizeimage[1] = ctx->picinfo.fb_sz[1];
@@ -296,14 +372,81 @@ static int mtk_vcodec_dec_init_pic_info(struct mtk_vcodec_dec_ctx *ctx, enum v4l
 	return 0;
 }
 
+
+static bool mtk_dma_contig_get_secure_flag(struct mtk_vcodec_dec_ctx *ctx, int fd)
+{
+	struct device *dev = &ctx->dev->plat_dev->dev;
+	const char name[20] = "restricted_mtk_cm";
+	struct dma_buf_attachment *dba;
+	bool is_secure = false;
+	struct dma_buf *buf;
+	int len = -1;
+
+	if (!fd)
+		goto err_dmabuf;
+
+	buf = dma_buf_get(fd);
+	if (IS_ERR(buf)) {
+		mtk_v4l2_vdec_err(ctx, "dma_buf_get fail fd:%d", fd);
+		goto err_dmabuf;
+	}
+
+	dba = dma_buf_attach(buf, dev);
+	if (IS_ERR(dba)) {
+		mtk_v4l2_vdec_err(ctx, "dma_buf_attach fail fd:%d", fd);
+		goto err_attach;
+	}
+
+	if (dba->dmabuf && dba->dmabuf->exp_name) {
+		len = strlen(dba->dmabuf->exp_name);
+		if (len > 0 && len == strlen(name) &&
+		    !strncmp(dba->dmabuf->exp_name, name, len))
+		    is_secure = true;
+	}
+
+	dma_buf_detach(buf, dba);
+err_attach:
+	dma_buf_put(buf);
+err_dmabuf:
+	return is_secure;
+}
+
 static int vidioc_vdec_qbuf(struct file *file, void *priv,
 			    struct v4l2_buffer *buf)
 {
 	struct mtk_vcodec_dec_ctx *ctx = fh_to_dec_ctx(priv);
+	unsigned int ret;
+	int fd;
+	bool is_secure;
 
 	if (ctx->state == MTK_STATE_ABORT) {
 		mtk_v4l2_vdec_err(ctx, "[%d] Call on QBUF after unrecoverable error", ctx->id);
 		return -EIO;
+	}
+
+	if (buf->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+		fd = buf->m.planes[0].m.fd;
+		mtk_v4l2_vdec_dbg(1, ctx, "Try to Getting secure decoder fd:%d, buf->type(%d)",
+				  fd, buf->type);
+		is_secure = mtk_dma_contig_get_secure_flag(ctx, fd);
+		if (is_secure && !ctx->is_secure_playback) {
+			ret = mtk_vcodec_dec_optee_open(ctx->dev);
+			if (ret) {
+				mtk_v4l2_vdec_err(ctx, "Failed to open decoder optee os");
+				return ret;
+			}
+			ctx->is_secure_playback = is_secure;
+			mtk_v4l2_vdec_err(ctx, "Getting secure decoder mode:%d",
+					  ctx->is_secure_playback);
+		}
+
+		if (ctx->state == MTK_STATE_FREE) {
+			ret = mtk_vcodec_dec_init_pic_info(ctx, buf->type);
+			if (ret) {
+				mtk_v4l2_vdec_err(ctx, "Failed to init picture information");
+				return ret;
+			}
+		}
 	}
 
 	return v4l2_m2m_qbuf(file, ctx->m2m_ctx, buf);
@@ -604,8 +747,9 @@ static int vidioc_vdec_s_fmt(struct file *file, void *priv,
 		ctx->picinfo.pic_w = pix_mp->width;
 		ctx->picinfo.pic_h = pix_mp->height;
 
-		if (ctx->state != MTK_STATE_FREE)
-			ret = mtk_vcodec_dec_init_pic_info(ctx, f->type);
+		//if (ctx->state != MTK_STATE_FREE)
+		ret = mtk_vcodec_dec_get_pic_info(ctx, f->type);
+
 	}
 
 	return ret;
@@ -724,7 +868,7 @@ static int vidioc_vdec_g_fmt(struct file *file, void *priv,
 		if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 1 || ctx->is_secure_playback)
 			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0] + ctx->picinfo.fb_sz[1];
 		else
-			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0];
+			q_data->sizeimage[0] = ctx->picinfo.fb_sz[0] + ctx->picinfo.fb_sz[1];
 
 		q_data->sizeimage[1] = ctx->picinfo.fb_sz[1];
 		q_data->bytesperline[0] = ctx->last_decoded_picinfo.buf_w;
@@ -789,7 +933,7 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 {
 	struct mtk_vcodec_dec_ctx *ctx = vb2_get_drv_priv(vq);
 	struct mtk_q_data *q_data;
-	unsigned int i, ret;
+	unsigned int i;
 
 	q_data = mtk_vdec_get_q_data(ctx, vq->type);
 
@@ -798,7 +942,7 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 		return -EINVAL;
 	}
 
-	if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+	/*if (vq->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
 		if (vq->restricted_mem && !ctx->is_secure_playback) {
 			ret = mtk_vcodec_dec_optee_open(ctx->dev);
 			if (ret) {
@@ -811,13 +955,13 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 		}
 
 		if (ctx->state == MTK_STATE_FREE) {
-			ret = mtk_vcodec_dec_init_pic_info(ctx, vq->type);
+			ret = mtk_vcodec_dec_get_pic_info(ctx, vq->type);
 			if (ret) {
 				mtk_v4l2_vdec_err(ctx, "Failed to init picture information");
 				return ret;
 			}
 		}
-	}
+	}*/
 
 	if (*nplanes) {
 		if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
@@ -1072,7 +1216,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	src_vq->drv_priv	= ctx;
 	src_vq->buf_struct_size = sizeof(struct mtk_video_dec_buf);
 	src_vq->ops		= ctx->dev->vdec_pdata->vdec_vb2_ops;
-	src_vq->mem_ops		= &vb2_dma_contig_memops;
+	src_vq->mem_ops		= &mtk_vb2_dma_contig_memops;
 	src_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	src_vq->lock		= &ctx->dev->dev_mutex;
 	src_vq->dev             = &ctx->dev->plat_dev->dev;
@@ -1089,7 +1233,7 @@ int mtk_vcodec_dec_queue_init(void *priv, struct vb2_queue *src_vq,
 	dst_vq->drv_priv	= ctx;
 	dst_vq->buf_struct_size = sizeof(struct mtk_video_dec_buf);
 	dst_vq->ops		= ctx->dev->vdec_pdata->vdec_vb2_ops;
-	dst_vq->mem_ops		= &vb2_dma_contig_memops;
+	dst_vq->mem_ops		= &mtk_vb2_dma_contig_memops;
 	dst_vq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	dst_vq->lock		= &ctx->dev->dev_mutex;
 	dst_vq->dev             = &ctx->dev->plat_dev->dev;

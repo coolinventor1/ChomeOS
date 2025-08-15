@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac5a818_8809a87a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-15T03:48:08Z",
+      "side": 1,
+      "message": "The patch LGTM, but I\u0027m a bit confused right now. This patch has changed a bit from patchset#5 to patchset#14, and it looks pretty much the same to the patch on the mailing list.\n\nThen, why didn\u0027t seanbot find any issue during its review at patchset#5?",
+      "revId": "69999350d696e4be3bc1b1df9898c5c3f7a6f7da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

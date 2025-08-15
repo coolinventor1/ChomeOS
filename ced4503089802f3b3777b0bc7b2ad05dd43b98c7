@@ -77,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17d956bd_63d29984",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-08-15T08:46:59Z",
+      "side": 1,
+      "message": "This `mtk_dp_audio_trigger` is called from https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/sound/soc/codecs/hdmi-codec.c;l\u003d750\nIn this case, unlike other operations such as `hw_params`, there is no mechanism to pass DP device info through void *data, so we cannot directly determine which codec is being triggered.\n\nTherefore, we must associate the context when registering the 2nd HDMI codec, specifically by creating it through the dp_dev\u0027s parent.\n```\n\t\tmtk_dp-\u003eaudio_pdev[1] \u003d platform_device_register_data(dev-\u003eparent,\n\t\t\t\t\t\t\t\tHDMI_CODEC_DRV_NAME,\n\t\t\t\t\t\t\t\tPLATFORM_DEVID_NONE,\n\t\t\t\t\t\t\t\t\u0026codec_data,\n\t\t\t\t\t\t\t\tsizeof(codec_data));\n\n```\n\nAdditionally, it\u0027s important to note that since we want to register two HDMI codecs in the one DP driver, we cannot use the same `dp_dev` for registration with `platform_device_register_data`. Otherwise, the ALSA core will consider these two HDMI codecs as the same entity and will not be able to link them correctly.",
+      "parentUuid": "e3a6387a_993e43b9",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

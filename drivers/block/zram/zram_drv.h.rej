@@ -1,0 +1,10 @@
+--- drivers/block/zram/zram_drv.h
++++ drivers/block/zram/zram_drv.h
+@@ -68,6 +68,7 @@ struct zram_table_entry {
+ 	};
+ 	unsigned int flags;
+ 	spinlock_t lock;
++	u32 num_reads;
+ #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
+ 	ktime_t ac_time;
+ #endif

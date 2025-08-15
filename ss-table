@@ -1,0 +1,35 @@
+#!/bin/sh
+
+KERN=5.4
+TAG=v${KERN}.296
+
+step0() {
+	git remote add stable https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux.git
+	git fetch stable
+	git branch stable-$TAG stable/linux-${KERN}.y
+
+	git checkout -b cros-$TAG cros/chromeos-${KERN}
+	git merge $TAG
+	# Resolve conflicts, revert patches etc
+}
+
+step1() {
+	git checkout -b stable-$TAG $TAG
+	git push --no-verify -o push-justification="b/338297531" cros "refs/tags/${TAG}" # push tag
+	git checkout cros-$TAG
+	git push cros -o uploadvalidator~skip -o push-justification='b/432490811' `git rev-parse --abbrev-ref HEAD`^2:refs/heads/merge/`git describe --tags` # push to merge namespace
+	repo upload --no-verify -o uploadvalidator~skip --wip --cbr .
+}
+
+case "$1" in
+	step0)
+		step0
+		;;
+	step1)
+		step1
+		;;
+	*)
+		echo "Usage: $0 {step0|step1}"
+		exit 1
+		;;
+esac

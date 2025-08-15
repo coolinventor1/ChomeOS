@@ -56,15 +56,22 @@ static int igt_add_request(void *arg)
 {
 	struct drm_i915_private *i915 = arg;
 	struct i915_request *request;
+	int err = -ENOMEM;
 
 	/* Basic preliminary test to create a request and let it loose! */
 
+	mutex_lock(&i915->drm.struct_mutex);
 	request = mock_request(i915->engine[RCS0]->kernel_context, HZ / 10);
-	if (!request)
-		return -ENOMEM;
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
+		goto out_unlock;
+	}
 
 	i915_request_add(request);
 
+	err = 0;
+out_unlock:
+	mutex_unlock(&i915->drm.struct_mutex);
 	return 0;
 }
 
@@ -77,10 +84,12 @@ static int igt_wait_request(void *arg)
 
 	/* Submit a request, then wait upon it */
 
+	mutex_lock(&i915->drm.struct_mutex);
 	request = mock_request(i915->engine[RCS0]->kernel_context, T);
-	if (!request)
-		return -ENOMEM;
-
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
+		goto out_unlock;
+	}
 	i915_request_get(request);
 
 	if (i915_request_wait(request, 0, 0) != -ETIME) {
@@ -133,7 +142,9 @@ static int igt_wait_request(void *arg)
 	err = 0;
 out_request:
 	i915_request_put(request);
+out_unlock:
 	mock_device_flush(i915);
+	mutex_unlock(&i915->drm.struct_mutex);
 	return err;
 }
 
@@ -146,9 +157,12 @@ static int igt_fence_wait(void *arg)
 
 	/* Submit a request, treat it as a fence and wait upon it */
 
+	mutex_lock(&i915->drm.struct_mutex);
 	request = mock_request(i915->engine[RCS0]->kernel_context, T);
-	if (!request)
-		return -ENOMEM;
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
+		goto out_locked;
+	}
 
 	if (dma_fence_wait_timeout(&request->fence, false, T) != -ETIME) {
 		pr_err("fence wait success before submit (expected timeout)!\n");
@@ -156,6 +170,7 @@ static int igt_fence_wait(void *arg)
 	}
 
 	i915_request_add(request);
+	mutex_unlock(&i915->drm.struct_mutex);
 
 	if (i915_request_fence_is_signaled(request)) {
 		pr_err("fence signaled immediately!\n");
@@ -184,7 +199,10 @@ static int igt_fence_wait(void *arg)
 
 	err = 0;
 out:
+	mutex_lock(&i915->drm.struct_mutex);
+out_locked:
 	mock_device_flush(i915);
+	mutex_unlock(&i915->drm.struct_mutex);
 	return err;
 }
 
@@ -196,14 +214,14 @@ static int igt_request_rewind(void *arg)
 	struct intel_context *ce;
 	int err = -EINVAL;
 
+	mutex_lock(&i915->drm.struct_mutex)
 	ctx[0] = mock_context(i915, "A");
-
 	ce = i915_gem_context_get_engine(ctx[0], RCS0);
 	GEM_BUG_ON(IS_ERR(ce));
 	request = mock_request(ce, 2 * HZ);
 	intel_context_put(ce);
-	if (!request) {
-		err = -ENOMEM;
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
 		goto err_context_0;
 	}
 
@@ -216,8 +234,8 @@ static int igt_request_rewind(void *arg)
 	GEM_BUG_ON(IS_ERR(ce));
 	vip = mock_request(ce, 0);
 	intel_context_put(ce);
-	if (!vip) {
-		err = -ENOMEM;
+	if (IS_ERR(vip)) {
+		err = PTR_ERR(vip);
 		goto err_context_1;
 	}
 
@@ -233,6 +251,7 @@ static int igt_request_rewind(void *arg)
 	request->engine->submit_request(request);
 	rcu_read_unlock();
 
+	mutex_unlock(&i915->drm.struct_mutex);
 
 	if (i915_request_wait(vip, 0, HZ) == -ETIME) {
 		pr_err("timed out waiting for high priority request\n");
@@ -247,12 +266,14 @@ static int igt_request_rewind(void *arg)
 	err = 0;
 err:
 	i915_request_put(vip);
+	mutex_lock(&i915->drm.struct_mutex);
 err_context_1:
 	mock_context_close(ctx[1]);
 	i915_request_put(request);
 err_context_0:
 	mock_context_close(ctx[0]);
 	mock_device_flush(i915);
+	mutex_unlock(&i915->drm.struct_mutex);
 	return err;
 }
 

@@ -1,0 +1,26 @@
+--- drivers/block/zram/zram_drv.c
++++ drivers/block/zram/zram_drv.c
+@@ -1584,6 +1603,11 @@ static int zram_read_from_zspool(struct zram *zram, struct page *page,
+ 	u32 prio;
+ 	int ret;
+ 
++	zram->table[index].num_reads++;
++
++	if (!WARN_ON_ONCE(zram->table[index].num_reads >= 4096))
++		reads[zram->table[index].num_reads] += 1;
++
+ 	handle = zram_get_handle(zram, index);
+ 	if (!handle || zram_test_flag(zram, index, ZRAM_SAME)) {
+ 		unsigned long value;
+@@ -1598,6 +1622,11 @@ static int zram_read_from_zspool(struct zram *zram, struct page *page,
+ 
+ 	size = zram_get_obj_size(zram, index);
+ 
++	/* SAME pages are of no interest */
++	if (zram->table[index].num_reads > 1)
++		pr_err(":: decomp %u/%lx/%u -> %u\n", index, handle, size,
++		       zram->table[index].num_reads);
++
+ 	if (size != PAGE_SIZE) {
+ 		prio = zram_get_priority(zram, index);
+ 		zstrm = zcomp_stream_get(zram->comps[prio]);

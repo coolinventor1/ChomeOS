@@ -104,6 +104,24 @@
       "parentUuid": "413fee5d_e7424b70",
       "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd9f7f6_eb67fc29",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-15T10:12:03Z",
+      "side": 1,
+      "message": "sorry, wait for new modification",
+      "parentUuid": "7f077949_c5014362",
+      "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

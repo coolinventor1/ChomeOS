@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da36b46f_1f328053",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5423,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-15T08:09:05Z",
+      "side": 1,
+      "message": "Blank line after declarations, and use the right enum values (DP_ENCODER_ID_0 etc.)\n\n```suggestion\n\n\tencoder_id \u003d (dev \u003d\u003d mtk_dp-\u003edev) ? DP_ENCODER_ID_0 : DP_ENCODER_ID_1;\n```",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3761ef_84f27686",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5438,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-15T08:09:05Z",
+      "side": 1,
+      "message": "Same\n\n```suggestion\n\n\tencoder_id \u003d (dev \u003d\u003d mtk_dp-\u003edev) ? DP_ENCODER_ID_0 : DP_ENCODER_ID_1;\n```",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf7df4f_26d1e622",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5450,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-15T08:09:05Z",
+      "side": 1,
+      "message": "This shows up multiple times, so make this a static helper function that returns DP_ENCODER_ID_0 or DP_ENCODER_ID_1.",
+      "range": {
+        "startLine": 5450,
+        "startChar": 40,
+        "endLine": 5450,
+        "endChar": 58
+      },
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a6387a_993e43b9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-15T08:09:05Z",
+      "side": 1,
+      "message": "Not very sure why this is needed, but don\u0027t find child with hardcoded name anyway.",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a12c9dd_4a35783f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5612,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-15T08:09:05Z",
+      "side": 1,
+      "message": "Not sure, but maybe `DP_ENCODER_ID_0`?",
+      "range": {
+        "startLine": 5612,
+        "startChar": 20,
+        "endLine": 5612,
+        "endChar": 21
+      },
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6b0278_4ef204e5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-15T08:09:05Z",
+      "side": 1,
+      "message": "something like\n\n```\nmtk_dp-\u003eaudio_pdev[0] \u003d platform_device_register_data(...);\nif (PTR_ERR_OR_ZERO(mtk_dp-\u003eaudio_pdev[0])) {\n\tdev_err(dev, \"Failed to register audio platform device 0\");\n\treturn PTR_ERR_OR_ZERO(mtk_dp-\u003eaudio_pdev[0]);\n}\n```\n\nSince there\u0027s no need to do the rest if the first one fails.",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

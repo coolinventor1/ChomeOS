@@ -16,6 +16,24 @@
       "message": "The modified code LGTM. Is there a plan to send out a v2 before we clean up the ToT?",
       "revId": "1d04c03b92f0dbe491ddacd6c45f5058f754975e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d634d47_053e47ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-18T03:16:50Z",
+      "side": 1,
+      "message": "For this patch, we focus on the miss writing of mtk_vdec_hw_write_reg_mask, the character changing from \"0xC\" to \"0xc\", will fix in the next vesion.\nThanks.",
+      "parentUuid": "d3305700_b2e88a5b",
+      "revId": "1d04c03b92f0dbe491ddacd6c45f5058f754975e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9e45e1_05b64ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307765
+      },
+      "writtenOn": "2025-08-18T01:34:50Z",
+      "side": 1,
+      "message": "To be submitted after PSA, late-Aug/early-Sept",
+      "revId": "355b5bd26b5357179e5229b97401bdc1233e8275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

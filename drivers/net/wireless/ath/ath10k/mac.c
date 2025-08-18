@@ -7972,10 +7972,16 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 		ar->state = ATH10K_STATE_ON;
 		ieee80211_wake_queues(ar->hw);
 
+		pr_err("%s, %d, fail_cont_count %d, pending_recovery %d",
+				__func__, __LINE__, atomic_read(&ar->fail_cont_count),
+				atomic_read(&ar->pending_recovery));
 		/* Clear recovery state. */
 		complete(&ar->driver_recovery);
 		atomic_set(&ar->fail_cont_count, 0);
 		atomic_set(&ar->pending_recovery, 0);
+		pr_err("%s, %d, fail_cont_count %d, pending_recovery %d",
+                                __func__, __LINE__, atomic_read(&ar->fail_cont_count),
+                                atomic_read(&ar->pending_recovery));
 	}
 
 	mutex_unlock(&ar->conf_mutex);

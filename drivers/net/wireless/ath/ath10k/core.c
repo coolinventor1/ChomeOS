@@ -2328,7 +2328,8 @@ static bool ath10k_core_needs_recovery(struct ath10k *ar)
 		return false;
 	}
 
-	ath10k_dbg(ar, ATH10K_DBG_BOOT, "total recovery count: %d", ++ar->recovery_count);
+	pr_err("total recovery count: %d, pending_recovery %d, fail_cont_count %d",
+			++ar->recovery_count, atomic_read(&ar->pending_recovery), atomic_read(&ar->fail_cont_count));
 
 	if (atomic_read(&ar->pending_recovery)) {
 		/* Sometimes it happened another recovery work before the previous one
@@ -2392,6 +2393,9 @@ static void ath10k_core_restart(struct work_struct *work)
 {
 	struct ath10k *ar = container_of(work, struct ath10k, restart_work);
 	int ret;
+
+       pr_err("core restart: state=%d flags=0x%lx pending_recovery=%d fail_cont_count=%d\n",
+	       ar->state, ar->dev_flags, atomic_read(&ar->pending_recovery), atomic_read(&ar->fail_cont_count));
 
 	reinit_completion(&ar->driver_recovery);
 

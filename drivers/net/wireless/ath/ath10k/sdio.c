@@ -562,6 +562,7 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 				    ATH10K_HTC_MBOX_MAX_PAYLOAD_LENGTH);
 			ret = -ENOMEM;
 
+			pr_err("%s, %d, sdio rx invalid case, will start recovery\n",__func__, __LINE__);
 			ath10k_core_start_recovery(ar);
 			ath10k_warn(ar, "exceeds length, start recovery\n");
 
@@ -1721,6 +1722,7 @@ static int ath10k_sdio_enable_intrs(struct ath10k *ar)
 			    ret);
 
 	mutex_unlock(&irq_data->mtx);
+
 	return ret;
 }
 
@@ -2495,6 +2497,8 @@ void ath10k_sdio_fw_crashed_dump(struct ath10k *ar)
 	ar->stats.fw_crash_counter++;
 
 	ath10k_sdio_disable_intrs(ar);
+
+	msleep(50);
 
 	crash_data = ath10k_coredump_new(ar);
 

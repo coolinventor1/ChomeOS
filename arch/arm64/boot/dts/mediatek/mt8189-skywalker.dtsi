@@ -142,7 +142,7 @@
 		vin-supply = <&pp5000_z1>;
 	};
 
-	connector-hdmi {
+	connector_hdmi: connector-hdmi {
 		compatible = "hdmi-connector";
 		label = "hdmi";
 		type = "a";

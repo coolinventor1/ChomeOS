@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b748098_09032fd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T06:26:45Z",
+      "side": 1,
+      "message": "Remove the newline here. This confuses seanbot.\n\n```suggestion\n(am from https://marc.info/?i\u003d20250814085642.17343-2-kyrie.wu@mediatek.com)\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "7c9b9cd7c79bad70ecfcd4c0cf4040e7778df1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

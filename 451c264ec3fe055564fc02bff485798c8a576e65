@@ -22,6 +22,54 @@
       },
       "revId": "451c264ec3fe055564fc02bff485798c8a576e65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacc502e_9810df71",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T08:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bacfe0cd_635adeaa",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "451c264ec3fe055564fc02bff485798c8a576e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f624466_10a45d7c",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T08:47:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bacfe0cd_635adeaa",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 43
+      },
+      "revId": "451c264ec3fe055564fc02bff485798c8a576e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

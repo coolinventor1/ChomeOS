@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fb027e_a97cfe39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T08:22:04Z",
+      "side": 1,
+      "message": "```suggestion\n(am from https://marc.info/?i\u003d20250814085642.17343-2-kyrie.wu@mediatek.com)\n```",
+      "revId": "9c7994779b32863b13e3e980c150d5abab5081a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b237fded_4059e74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T08:22:04Z",
+      "side": 1,
+      "message": "These BACKPORTs are pretty non-trivial. Thanks for the hard works on this!",
+      "revId": "9c7994779b32863b13e3e980c150d5abab5081a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

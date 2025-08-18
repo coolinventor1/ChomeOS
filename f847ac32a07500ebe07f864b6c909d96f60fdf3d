@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e4fe3f_d4e38c39",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-18T08:22:04Z",
+      "side": 0,
+      "message": "Technically this should probably goes to CL:6823978, but both this and CL:6823978 are BACKPORTs anyway, so let\u0027s keep it here and save another rebase.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 44
+      },
+      "revId": "f847ac32a07500ebe07f864b6c909d96f60fdf3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

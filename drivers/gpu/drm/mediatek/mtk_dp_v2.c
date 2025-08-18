@@ -4553,6 +4553,16 @@ static void mtk_dp_bridge_atomic_disable_v2(struct drm_bridge *bridge,
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 }
 
+static void mtk_dp_avi_sdp_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+{
+	u8 SDP_DB[32] = {0};
+	u8 SDP_HB[4] = {0, DP_SDP_HB1_PKG_AVI_INFO, 0x1b, 0x4e};
+
+	SDP_DB[0x3] = 0x4;
+
+	mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, true, DP_SDP_PKG_AVI, SDP_HB, SDP_DB);
+}
+
 static void mtk_dp_bridge_atomic_enable_v2(struct drm_bridge *bridge,
 					   struct drm_bridge_state *old_state)
 {
@@ -4612,6 +4622,8 @@ static void mtk_dp_bridge_atomic_enable_v2(struct drm_bridge *bridge,
 		    id, mtk_dp->con_state[id].hdcp_content_type, mtk_dp->con_state[id].content_protection);
 	if (mtk_dp->con_state[id].content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED)
 		mtk_dp_hdcp_enable(mtk_dp);
+
+	mtk_dp_avi_sdp_config_v2(mtk_dp, id);
 }
 
 static enum drm_connector_status mtk_dp_con_detect_v2

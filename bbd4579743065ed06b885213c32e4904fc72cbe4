@@ -16,6 +16,29 @@
       "message": "Generally, this patch is a bit different from the one on the mailing list... But anyway, the patch looks okay to me.",
       "revId": "bbd4579743065ed06b885213c32e4904fc72cbe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b27a043_ebc106ae",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-18T08:51:33Z",
+      "side": 1,
+      "message": "Use tab for indentation.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 1
+      },
+      "revId": "bbd4579743065ed06b885213c32e4904fc72cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

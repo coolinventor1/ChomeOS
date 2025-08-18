@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77f9a39_8a543895",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-18T02:22:05Z",
+      "side": 1,
+      "message": "mtk_vdec_hw_write_reg_mask is changed like follow:\nvoid __iomem *reg_addr \u003d reg_base + reg_offset;\nso the addr should keep as 0xc.",
+      "parentUuid": "33f0190d_9bf552e1",
+      "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fda25ec_81f28028",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "sorry, wait for new modification",
       "parentUuid": "7f077949_c5014362",
+      "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ec53b7_dd892034",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-08-18T02:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd9f7f6_eb67fc29",
       "revId": "4c8eeeeb8385799762549263a50ada6bb65c65cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -95,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5925fe4_5677602e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-18T07:06:15Z",
+      "side": 1,
+      "message": "What\u0027s dp_dev\u0027s parent device? I doubt if registering the context to the parent device is the right thing to do... stuffing the data to another (i.e. parent) device and expecting that device never registers its own platform data sounds like a hacky workaround to me. But OTOH I see your point about what you\u0027re trying to deal with, , and I don\u0027t have a better solution for it either\n\nWhat I wanted to say is that using `3ec00000.dp-tx` to find a device is fragile and should be avoided when possible.\n\nLeave it open for now to see if anyone has other thoughts.",
+      "parentUuid": "17d956bd_63d29984",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

@@ -5208,6 +5208,7 @@ static void ath10k_stop(struct ieee80211_hw *hw)
 	cancel_work_sync(&ar->set_coverage_class_work);
 	cancel_delayed_work_sync(&ar->scan.timeout);
 	cancel_work_sync(&ar->restart_work);
+	cancel_work_sync(&ar->recovery_check_work);
 }
 
 static int ath10k_config_ps(struct ath10k *ar)
@@ -7972,10 +7973,16 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 		ar->state = ATH10K_STATE_ON;
 		ieee80211_wake_queues(ar->hw);
 
+		pr_err("%s, %d, fail_cont_count %d, pending_recovery %d",
+				__func__, __LINE__, atomic_read(&ar->fail_cont_count),
+				atomic_read(&ar->pending_recovery));
 		/* Clear recovery state. */
 		complete(&ar->driver_recovery);
 		atomic_set(&ar->fail_cont_count, 0);
 		atomic_set(&ar->pending_recovery, 0);
+		pr_err("%s, %d, fail_cont_count %d, pending_recovery %d",
+                                __func__, __LINE__, atomic_read(&ar->fail_cont_count),
+                                atomic_read(&ar->pending_recovery));
 	}
 
 	mutex_unlock(&ar->conf_mutex);

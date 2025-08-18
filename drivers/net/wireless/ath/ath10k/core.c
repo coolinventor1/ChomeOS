@@ -2314,55 +2314,6 @@ static int ath10k_init_hw_params(struct ath10k *ar)
 	return 0;
 }
 
-static bool ath10k_core_needs_recovery(struct ath10k *ar)
-{
-	long time_left;
-
-	/* Sometimes the recovery will fail and then the next all recovery fail,
-	 * so avoid infinite recovery.
-	 */
-	if (atomic_read(&ar->fail_cont_count) >= ATH10K_RECOVERY_MAX_FAIL_COUNT) {
-		ath10k_err(ar, "consecutive fail %d times, will shutdown driver!",
-			   atomic_read(&ar->fail_cont_count));
-		ar->state = ATH10K_STATE_WEDGED;
-		return false;
-	}
-
-	ath10k_dbg(ar, ATH10K_DBG_BOOT, "total recovery count: %d", ++ar->recovery_count);
-
-	if (atomic_read(&ar->pending_recovery)) {
-		/* Sometimes it happened another recovery work before the previous one
-		 * completed, then the second recovery work will destroy the previous
-		 * one, thus below is to avoid that.
-		 */
-		time_left = wait_for_completion_timeout(&ar->driver_recovery,
-							ATH10K_RECOVERY_TIMEOUT_HZ);
-		if (time_left) {
-			ath10k_warn(ar, "previous recovery succeeded, skip this!\n");
-			return false;
-		}
-
-		/* Record the continuous recovery fail count when recovery failed. */
-		atomic_inc(&ar->fail_cont_count);
-
-		/* Avoid having multiple recoveries at the same time. */
-		return false;
-	}
-
-	atomic_inc(&ar->pending_recovery);
-
-	return true;
-}
-
-void ath10k_core_start_recovery(struct ath10k *ar)
-{
-	if (!ath10k_core_needs_recovery(ar))
-		return;
-
-	queue_work(ar->workqueue, &ar->restart_work);
-}
-EXPORT_SYMBOL(ath10k_core_start_recovery);
-
 void ath10k_core_napi_enable(struct ath10k *ar)
 {
 	lockdep_assert_held(&ar->conf_mutex);
@@ -2392,6 +2343,9 @@ static void ath10k_core_restart(struct work_struct *work)
 {
 	struct ath10k *ar = container_of(work, struct ath10k, restart_work);
 	int ret;
+
+       pr_err("core restart: state=%d flags=0x%lx pending_recovery=%d fail_cont_count=%d\n",
+	       ar->state, ar->dev_flags, atomic_read(&ar->pending_recovery), atomic_read(&ar->fail_cont_count));
 
 	reinit_completion(&ar->driver_recovery);
 
@@ -2460,6 +2414,58 @@ static void ath10k_core_restart(struct work_struct *work)
 		ath10k_warn(ar, "failed to send firmware crash dump via devcoredump: %d",
 			    ret);
 }
+
+static void ath10k_core_recovery_check_work(struct work_struct *work)
+{
+	struct ath10k *ar = container_of(work, struct ath10k, recovery_check_work);
+	long time_left;
+
+	/* Sometimes the recovery will fail and then the next all recovery fail,
+	 * so avoid infinite recovery.
+	 */
+	if (atomic_read(&ar->fail_cont_count) >= ATH10K_RECOVERY_MAX_FAIL_COUNT) {
+		ath10k_err(ar, "consecutive fail %d times, will shutdown driver!",
+			   atomic_read(&ar->fail_cont_count));
+		ar->state = ATH10K_STATE_WEDGED;
+		return;
+	}
+
+	pr_err("total recovery count: %d, pending_recovery %d, fail_cont_count %d",
+			++ar->recovery_count, atomic_read(&ar->pending_recovery), atomic_read(&ar->fail_cont_count));
+
+	if (atomic_read(&ar->pending_recovery)) {
+		/* Sometimes it happened another recovery work before the previous one
+		 * completed, then the second recovery work will destroy the previous
+		 * one, thus below is to avoid that.
+		 */
+		pr_err("%s, %d, pending_recovery %d",__func__, __LINE__, atomic_read(&ar->pending_recovery));
+		time_left = wait_for_completion_timeout(&ar->driver_recovery,
+							ATH10K_RECOVERY_TIMEOUT_HZ);
+		if (time_left) {
+			ath10k_warn(ar, "previous recovery succeeded, skip this!\n");
+			return;
+		}
+
+		/* Record the continuous recovery fail count when recovery failed. */
+		atomic_inc(&ar->fail_cont_count);
+
+		pr_err("%s, %d, fail_cont_count %d",__func__, __LINE__, atomic_read(&ar->fail_cont_count));
+
+		/* Avoid having multiple recoveries at the same time. */
+		return;
+	}
+
+	atomic_inc(&ar->pending_recovery);
+	queue_work(ar->workqueue, &ar->restart_work);
+
+	return;
+}
+
+void ath10k_core_start_recovery(struct ath10k *ar)
+{
+	queue_work(ar->workqueue, &ar->recovery_check_work);
+}
+EXPORT_SYMBOL(ath10k_core_start_recovery);
 
 static void ath10k_core_set_coverage_class_work(struct work_struct *work)
 {
@@ -3448,6 +3454,7 @@ struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
 
 	INIT_WORK(&ar->register_work, ath10k_core_register_work);
 	INIT_WORK(&ar->restart_work, ath10k_core_restart);
+	INIT_WORK(&ar->recovery_check_work, ath10k_core_recovery_check_work);
 	INIT_WORK(&ar->set_coverage_class_work,
 		  ath10k_core_set_coverage_class_work);
 

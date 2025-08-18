@@ -522,6 +522,7 @@ static void ath10k_htc_control_rx_complete(struct ath10k *ar,
 	case ATH10K_HTC_MSG_READY_ID:
 	case ATH10K_HTC_MSG_CONNECT_SERVICE_RESP_ID:
 		/* handle HTC control message */
+		pr_err("%s, %d",__func__, __LINE__);
 		if (completion_done(&htc->ctl_resp)) {
 			/* this is a fatal error, target should not be
 			 * sending unsolicited messages on the ep 0
@@ -538,6 +539,7 @@ static void ath10k_htc_control_rx_complete(struct ath10k *ar,
 		memcpy(htc->control_resp_buffer, skb->data,
 		       htc->control_resp_len);
 
+		pr_err("%s, %d, ctl_resp is set",__func__, __LINE__);
 		complete(&htc->ctl_resp);
 		break;
 	case ATH10K_HTC_MSG_SEND_SUSPEND_COMPLETE:

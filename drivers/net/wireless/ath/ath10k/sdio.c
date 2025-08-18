@@ -562,6 +562,7 @@ static int ath10k_sdio_mbox_rx_alloc(struct ath10k *ar,
 				    ATH10K_HTC_MBOX_MAX_PAYLOAD_LENGTH);
 			ret = -ENOMEM;
 
+			pr_err("%s, %d, sdio rx invalid case, will start recovery\n",__func__, __LINE__);
 			ath10k_core_start_recovery(ar);
 			ath10k_warn(ar, "exceeds length, start recovery\n");
 
@@ -1021,9 +1022,7 @@ static int ath10k_sdio_mbox_proc_pending_irqs(struct ath10k *ar,
 	}
 
 	if (lookahead) {
-		ath10k_dbg(ar, ATH10K_DBG_SDIO,
-			   "sdio pending mailbox msg lookahead 0x%08x\n",
-			   lookahead);
+		pr_err("sdio pending mailbox msg lookahead 0x%08x\n", lookahead);
 
 		ret = ath10k_sdio_mbox_rxmsg_pending_handler(ar,
 							     lookahead,
@@ -1721,6 +1720,7 @@ static int ath10k_sdio_enable_intrs(struct ath10k *ar)
 			    ret);
 
 	mutex_unlock(&irq_data->mtx);
+
 	return ret;
 }
 

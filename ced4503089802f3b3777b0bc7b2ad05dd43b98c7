@@ -227,6 +227,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "022b5b37_9b9fad10",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-19T09:57:09Z",
+      "side": 1,
+      "message": "Ah thanks for pointing out, I misread is as `platform_device_add_data()`. You\u0027re right.\n\nHere\u0027s some random thoughts based on the refreshed graph in my head, but still none of them really fix the issue. Just for reference.\n\n1. If future ICs supports MST, I think the hardcoded string can be stored in mtk_dp_data instead.\n\n2. Instead of checking the child, maybe checking the parent will be easier, as dp_dev\u0027s parent is likely always \"soc\".\ni.e. if current device\u0027s parent is \"soc\", it\u0027s for first HDMI codec, otherwise for the second HDMI codec.\n\n3. Instead of registering the second HDMI codec under soc, you can register a pseudo subdevice under DP device and use that as the parent device for it:\n\n```\ndp_dev --- first HDMI codec\n        |\n        -- pseudo subdevice --- second HDMI codec\n```\n\nI\u0027m not sure if this would work, but at least the dependency graph will be more reasonable as both codecs are now under dp_dev.\n\n\nI\u0027d personally prefer (2) or (3). (2) should only add little diff to the current code, while (3) need more effort to manage the pseudo subdevice.",
+      "parentUuid": "9353f3e1_4f7cb32a",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

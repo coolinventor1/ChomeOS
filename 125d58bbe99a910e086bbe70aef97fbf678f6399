@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b83e75e_ae4b3478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-08-19T14:17:49Z",
+      "side": 1,
+      "message": "Khaled, would you please take a look at this patch to ensure we won\u0027t have any unintended consequences applying the WA to GKL?",
+      "revId": "125d58bbe99a910e086bbe70aef97fbf678f6399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -6,8 +6,9 @@
 #include "mt8189-skywalker-baze.dtsi"
 
 / {
-	model = "Google Jye sku1048586 board";
-	compatible = "google,baze-sku1048586", "google,baze", "mediatek,mt8189";
+	model = "Google Jye sku1048578/sku1048586 board";
+	compatible = "google,baze-sku1048578", "google,baze-sku1048586",
+	             "google,baze", "mediatek,mt8189";
 	chassis-type = "laptop";
 };
 

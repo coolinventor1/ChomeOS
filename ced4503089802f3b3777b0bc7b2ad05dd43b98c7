@@ -191,6 +191,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cc0e4e3_aac8053c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-19T07:58:39Z",
+      "side": 1,
+      "message": "You mean now the platform data will only be stored in the actual DP device right? This sounds better to me.\n\nFor the hardcoded dp-tx name, let\u0027s just leave it as-is.",
+      "parentUuid": "763535bd_5224510c",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

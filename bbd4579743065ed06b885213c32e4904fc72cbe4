@@ -39,6 +39,30 @@
       },
       "revId": "bbd4579743065ed06b885213c32e4904fc72cbe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f515b6fa_c69fdab8",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-19T02:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b27a043_ebc106ae",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 1
+      },
+      "revId": "bbd4579743065ed06b885213c32e4904fc72cbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

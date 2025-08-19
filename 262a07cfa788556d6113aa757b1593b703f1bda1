@@ -16,6 +16,23 @@
       "message": "Sean bot does not handle cherry-picks from the upstream stable branches correctly... so please ignore the CR-1 from it.",
       "revId": "262a07cfa788556d6113aa757b1593b703f1bda1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dc7020_f7d5685f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-08-19T12:34:57Z",
+      "side": 1,
+      "message": "This patch is from the upstream stable branch, and has been included on M137 so its stability is verified.",
+      "revId": "262a07cfa788556d6113aa757b1593b703f1bda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b58680_80d1b235",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2025-08-19T02:22:40Z",
+      "side": 1,
+      "message": "@timlee@realtek.com",
+      "parentUuid": "d31f3533_c07cd91c",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

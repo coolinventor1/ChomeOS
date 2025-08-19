@@ -173,6 +173,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "763535bd_5224510c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-08-19T05:23:34Z",
+      "side": 1,
+      "message": "\u003e What\u0027s dp_dev\u0027s parent device?\n\nThe string name is \"soc\".\n\n\u003e stuffing the data to another (i.e. parent) device and expecting that device never registers its own platform data\n\nIt is indeed a issue that need to be care. I modified the judgment method, which should help avoid the issue.\n\n```\nstatic int mtk_dp_audio_trigger(struct device *dev, int event)\n{\n\tstruct mtk_dp *mtk_dp;\n\tstruct device *dp_dev \u003d\n\t\tdevice_find_child_by_name(dev, \"3ec00000.dp-tx\");\n\n\tmtk_dp \u003d dp_dev ? dev_get_drvdata(dp_dev) :\n\t\tdev_get_drvdata(dev);\n\n\t/*\n\t * The audio module will send data to the DP only when\n\t * the trigger callback function returns.\n\t * We hope that the audio module can send data to the\n\t * DP module as soon as possible without causing delay\n\t * due to DP reset audio SRAM.\n\t * Therefore, we adopt asynchronous work.\n\t */\n\tif (event)\n\t\tschedule_work(\u0026mtk_dp-\u003eaudio_work);\n\n\treturn 0;\n}\n```\nBut I still can\u0027t think of a better way to avoid using \"3ec00000.dp-tx\". I tried to generate a sub-device from dp_dev and use this sub-device to call `platform_device_register_data`, but it failed.",
+      "parentUuid": "c5925fe4_5677602e",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

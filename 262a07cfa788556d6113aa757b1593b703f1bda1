@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46f4932_4f2ec854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-08-19T08:50:08Z",
+      "side": 1,
+      "message": "Sean bot does not handle cherry-picks from the upstream stable branches correctly... so please ignore the CR-1 from it.",
+      "revId": "262a07cfa788556d6113aa757b1593b703f1bda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

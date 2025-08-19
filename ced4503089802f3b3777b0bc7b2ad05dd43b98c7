@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9353f3e1_4f7cb32a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-08-19T08:48:26Z",
+      "side": 1,
+      "message": "\u003e You mean now the platform data will only be stored in the actual DP device right?\n\nYes, but originally we didn\u0027t place the DP platform data in the parent device(soc) either. We just used the device(soc) as the parent device for the second HDMI codec, the reason as mentioned in the previous comment.\n\nIf one day the “soc” does register its own platform data, the original way of writing the null-checking(`if (!mtk_dp)`) if statement could cause issues.\n\nPerhaps we can add some notes here, indicating that if future ICs support MST, the hard-coded string here should be modified according to the real dp_dev\u0027s name.",
+      "parentUuid": "1cc0e4e3_aac8053c",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

@@ -8,7 +8,6 @@
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/gpio/consumer.h>
-#include <linux/hid.h>
 #include <linux/i2c.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
@@ -133,8 +132,7 @@ static int i2c_hid_of_elan_probe(struct i2c_client *client)
 	}
 
 	ret = i2c_hid_core_probe(client, &ihid_elan->ops,
-				 ihid_elan->chip_data->hid_descriptor_address,
-				 HID_QUIRK_POWER_ON_AFTER_BACKLIGHT);
+				 ihid_elan->chip_data->hid_descriptor_address, 0);
 	if (ret)
 		goto err_deassert_reset;
 

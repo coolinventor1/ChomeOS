@@ -16,6 +16,24 @@
       "message": "nit: lowercase\n```suggestion\n#define CMDQ_EVENT_MAX\t\t\t\t\t0x3ff\n```",
       "revId": "f00f755435be49845ff5f316b11828c598612e60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b186d7_e0172619",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-gce.h",
+        "patchSetId": 129
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T01:31:29Z",
+      "side": 1,
+      "message": "Given that this is already sent to the mailing list. Let\u0027s just keep it the same as the mailing list version for now, and just remember to update this when you send out the next version.",
+      "parentUuid": "8bd93046_efda9cf6",
+      "revId": "f00f755435be49845ff5f316b11828c598612e60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

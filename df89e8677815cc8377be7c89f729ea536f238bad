@@ -63,6 +63,24 @@
       "message": "Hi David,\nWe don\u0027t have the google servo and additional command to measure the power value, instead, we just directly measure the power of wifi chip it by external ammeter.\n\nSo could we refine to \nTEST\u003d use external ammeter to measure VoIP/Video Conference/Video Streaming of power consumption in AVL report and get improvement on nissa",
       "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce625f84_be0d5812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-08-20T16:26:43Z",
+      "side": 1,
+      "message": "I would definitely qualify that with a link to a comment in the bug, and ensure that a comment in the bug has artifacts that explain the power consumption improvements and demonstrates them.",
+      "parentUuid": "2769accd_d8a352e5",
+      "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

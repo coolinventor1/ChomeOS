@@ -22,6 +22,30 @@
       },
       "revId": "6e72311d217903a812ce80d2e32ba9194c69e5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824e0c5c_b7a988e2",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 118
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-08-20T09:46:12Z",
+      "side": 1,
+      "message": "USID represents the PMIC\u0027s slave ID, but the modeset_mask may differ even with the same slave ID. Therefore, the previous method is not universally applicable. Now, the approach has been changed to add buck1-modeset-mask in the DTS and set the modeset_mask.",
+      "parentUuid": "99f2d5d6_69550d6e",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 47
+      },
+      "revId": "6e72311d217903a812ce80d2e32ba9194c69e5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

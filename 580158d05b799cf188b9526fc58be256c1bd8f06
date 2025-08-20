@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89098006_00b67e1b",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-20T11:04:23Z",
+      "side": 1,
+      "message": "This file is not MT8189-specific. Why don\u0027t we need this in the previous platforms?",
+      "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

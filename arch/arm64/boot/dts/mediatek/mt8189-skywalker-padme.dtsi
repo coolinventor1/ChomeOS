@@ -19,15 +19,6 @@
 		vin-supply = <&pp3300_z1>;
 	};
 
-	pp1800_tchscr_report_disable: regulator-pp1800-tchscr-report-disable {
-		compatible = "regulator-fixed";
-		regulator-name = "pp1800_tchscr_report_disable";
-		pinctrl-names = "default";
-		regulator-boot-on;
-		pinctrl-0 = <&touch_pin_report>;
-		gpio = <&pio 14 GPIO_ACTIVE_LOW>;
-	};
-
 	rt9123: audio-codec {
 		status = "disabled";
 	};
@@ -127,6 +118,10 @@
 	};
 };
 
+&ap_i2c_tchscr {
+	/delete-node/ touchscreen@41;
+};
+
 &hdmibrdg {
 	ivdd-supply = <&mt6359_vpa_buck_reg>;
 };
@@ -142,12 +137,6 @@
 
 &ap_sar_sensor {
 	status = "disabled";
-};
-
-&ap_i2c_tchscr {
-	touchscreen@41 {
-		vccio-supply = <&pp1800_tchscr_report_disable>;
-	};
 };
 
 &trackpad {

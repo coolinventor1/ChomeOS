@@ -245,6 +245,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6494d54_8724eae2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5573,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-08-21T10:06:57Z",
+      "side": 1,
+      "message": "Thank you for providing some ideas.\n\nFor (2), since we not only need to distinguish which codec is currently in use but also need to obtain `mtk_dp`, and `mtk_dp` always needs to be obtained from `dp_dev`, this approach might still not work.\n\nSo I made some changes according to (3), and now it works. I used the wrong API when I tried this method before... We are discussing the implementation and will push the changes later.",
+      "parentUuid": "022b5b37_9b9fad10",
+      "revId": "ced4503089802f3b3777b0bc7b2ad05dd43b98c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a12c9dd_4a35783f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 2

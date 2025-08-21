@@ -16,6 +16,24 @@
       "message": "Missing UPSTREAM-TASK for this one.",
       "revId": "fdd726e0d5dba13e03edc7a99a3ca7a7dbc5fc75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b5bb2c_de1526e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 59
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2025-08-21T15:41:25Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "10e51401_d7b532b2",
+      "revId": "fdd726e0d5dba13e03edc7a99a3ca7a7dbc5fc75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

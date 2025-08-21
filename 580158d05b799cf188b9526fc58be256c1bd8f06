@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df947da_dc8d14f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 138
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-21T05:14:21Z",
+      "side": 1,
+      "message": "Currently the dependency between these clock driver relies on the link order, which is quiet fragile. I asked MTK to at least add a comment about this, and they will do that soon.",
+      "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89098006_00b67e1b",

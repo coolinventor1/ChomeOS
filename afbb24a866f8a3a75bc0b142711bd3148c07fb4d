@@ -22,6 +22,30 @@
       },
       "revId": "afbb24a866f8a3a75bc0b142711bd3148c07fb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4603f60d_5e445779",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2025-08-21T00:52:50Z",
+      "side": 1,
+      "message": "I’ve updated it again with the correct project, and we’ve run the MTK test mode utility to ensure the function is working properly.",
+      "parentUuid": "7d7ca372_70a94b8f",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "afbb24a866f8a3a75bc0b142711bd3148c07fb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

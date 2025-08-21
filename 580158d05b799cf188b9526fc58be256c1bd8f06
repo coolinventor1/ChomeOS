@@ -33,6 +33,24 @@
       "message": "This file is not MT8189-specific. Why don\u0027t we need this in the previous platforms?",
       "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f67548_5ecf1c8c",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 3471520
+      },
+      "writtenOn": "2025-08-21T11:57:27Z",
+      "side": 1,
+      "message": "MFG mux architecture and control flow is not the same for every chips.",
+      "parentUuid": "89098006_00b67e1b",
+      "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

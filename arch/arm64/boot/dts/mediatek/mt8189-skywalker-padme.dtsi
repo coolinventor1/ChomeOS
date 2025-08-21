@@ -7,18 +7,6 @@
 
 / {
 
-	pp1800_trackpad: regulator-pp1800-trackpad {
-		compatible = "regulator-fixed";
-		regulator-name = "pp1800_trackpad";
-		regulator-min-microvolt = <1800000>;
-		regulator-max-microvolt = <1800000>;
-		enable-active-high;
-		gpio = <&pio 3 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&trackpad_pwr_pins>;
-		vin-supply = <&pp3300_z1>;
-	};
-
 	rt9123: audio-codec {
 		status = "disabled";
 	};
@@ -118,6 +106,10 @@
 	};
 };
 
+&ap_i2c_tchpad {
+    /delete-node/ trackpad@15;
+};
+
 &ap_i2c_tchscr {
 	/delete-node/ touchscreen@41;
 };
@@ -137,11 +129,6 @@
 
 &ap_sar_sensor {
 	status = "disabled";
-};
-
-&trackpad {
-	vdd-supply = <&pp3300_s3>;
-	vddl-supply = <&pp1800_trackpad>;
 };
 
 &cros_ec {
@@ -401,13 +388,6 @@
 	touch_pin_report: pin-report-pins {
 		pins-touch-en {
 			pinmux = <PINMUX_GPIO14__FUNC_GPIO14>;
-			output-low;
-		};
-	};
-
-	trackpad_pwr_pins: trackpad-pwr-pins {
-		pins-pwr {
-			pinmux = <PINMUX_GPIO3__FUNC_GPIO3>;
 			output-low;
 		};
 	};

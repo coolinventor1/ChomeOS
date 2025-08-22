@@ -183,7 +183,8 @@
 		wakeup-delay-ms = <100>;
 	};
 
-	usb-a-connector {
+	usb_a0: connector@0 {
+		compatible = "usb-a-connector";
 		vbus-supply = <&pp5000_usb>;
 
 		ports {
@@ -191,16 +192,12 @@
 			#size-cells = <0>;
 			port@0 {
 				reg = <0>;
-				usb_a_hs_in: endpoint {
-					remote-endpoint = <&usb_a_hs_out>;
-				};
+				usb_a0_hs: endpoint { };
 			};
 
 			port@1 {
 				reg = <1>;
-				usb_a_ss_in: endpoint {
-					remote-endpoint = <&usb_a_ss_out>;
-				};
+				usb_a0_ss: endpoint { };
 			};
 		};
 	};
@@ -589,6 +586,23 @@ ap_i2c_tchpad: &i2c7 {
 				power-role = "dual";
 				data-role = "host";
 				try-power-role = "source";
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+
+						usb_c0_hs: endpoint { };
+					};
+
+					port@1 {
+						reg = <1>;
+
+						usb_c0_ss: endpoint { };
+					};
+				};
 			};
 
 			usb_c1: connector@1 {
@@ -598,6 +612,22 @@ ap_i2c_tchpad: &i2c7 {
 				power-role = "dual";
 				data-role = "host";
 				try-power-role = "source";
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+
+						usb_c1_hs: endpoint { };
+					};
+
+					port@1 {
+						reg = <1>;
+
+						usb_c1_ss: endpoint { };
+					};
+				};
 			};
 		};
 	};
@@ -1712,11 +1742,23 @@ ap_i2c_tchpad: &i2c7 {
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
+			port@1 {
+				reg = <1>;
+				usb_hub_dsp1_hs: endpoint { };
+			};
+			port@2 {
+				reg = <2>;
+				usb_hub_dsp2_hs: endpoint { };
+			};
 			port@3 {
 				reg = <3>;
-				usb_a_hs_out: endpoint {
-					remote-endpoint = <&usb_a_hs_in>;
-				};
+				usb_hub_dsp3_hs: endpoint { };
+			};
+			port@4 {
+				reg = <4>;
+
+				/* On-board WWAN card */
+				usb_hub_dsp4_hs: endpoint { };
 			};
 		};
 	};
@@ -1731,11 +1773,23 @@ ap_i2c_tchpad: &i2c7 {
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;
+			port@1 {
+				reg = <1>;
+				usb_hub_dsp1_ss: endpoint { };
+			};
+			port@2 {
+				reg = <2>;
+				usb_hub_dsp2_ss: endpoint { };
+			};
 			port@3 {
 				reg = <3>;
-				usb_a_ss_out: endpoint {
-					remote-endpoint = <&usb_a_ss_in>;
-				};
+				usb_hub_dsp3_ss: endpoint { };
+			};
+			port@4 {
+				reg = <4>;
+
+				/* On-board WWAN card */
+				usb_hub_dsp4_ss: endpoint { };
 			};
 		};
 	};

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfe8c26_9452c181",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 152
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-22T10:00:57Z",
+      "side": 1,
+      "message": "It would be better to elaborate the link order is important and cannot be modified.",
+      "revId": "229a41403a25d99b447f8d5d2142a64eff7389a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

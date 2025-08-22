@@ -22,6 +22,30 @@
       },
       "revId": "bf01ac63a7ff90589bc3c12247ff2329dffa37ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5243b711_4ec66d03",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8189.c",
+        "patchSetId": 139
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-08-22T06:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8cd3d09_d3c5c87d",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "bf01ac63a7ff90589bc3c12247ff2329dffa37ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

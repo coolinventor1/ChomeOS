@@ -69,6 +69,24 @@
       "parentUuid": "81f67548_5ecf1c8c",
       "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1909af_eec77f9e",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-08-22T09:43:13Z",
+      "side": 1,
+      "message": "This should be fine. I think on the MT8195 and MT8188 this is theoretically needed as well: the bypass clock also has a gate that is likely not enabled all the time. OOTH switching to it would just make the GPU stall for a bit before it is switched back, so perhaps no one noticed this.\n\nEither way, this is safe to add. The clk core takes care of recursive locking from the clk_prepare_enable() call, and enabling the bypass clock is the right thing to do.",
+      "parentUuid": "c2258830_b88f011e",
+      "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

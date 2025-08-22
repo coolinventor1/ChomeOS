@@ -51,6 +51,24 @@
       "parentUuid": "89098006_00b67e1b",
       "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2258830_b88f011e",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 138
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-22T06:58:39Z",
+      "side": 1,
+      "message": "But if you modify this file, this applies to all MTK chips. Would this regress previous platforms?",
+      "parentUuid": "81f67548_5ecf1c8c",
+      "revId": "580158d05b799cf188b9526fc58be256c1bd8f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

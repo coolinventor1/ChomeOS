@@ -16,6 +16,24 @@
       "message": "typo: sreen",
       "revId": "ad8fb0a987418c9858b37e63e08e4f49da1b1afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb449e9a_f1d6c3fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-08-22T13:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b3bc29_aa8ba356",
+      "revId": "ad8fb0a987418c9858b37e63e08e4f49da1b1afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

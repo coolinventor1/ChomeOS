@@ -112,6 +112,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad69f6db_c1c108b5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-22T06:20:21Z",
+      "side": 1,
+      "message": "```suggestion\n\t/delete-node/ audio-codec@1a\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328b4ea9_b119c90a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
         "patchSetId": 10
@@ -146,6 +169,23 @@
         "endLine": 63,
         "endChar": 5
       },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe47a91d_1bd67490",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-22T06:20:21Z",
+      "side": 1,
+      "message": "this should be the last property",
       "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

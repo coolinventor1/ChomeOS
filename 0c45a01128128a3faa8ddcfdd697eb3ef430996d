@@ -22,6 +22,30 @@
       },
       "revId": "0c45a01128128a3faa8ddcfdd697eb3ef430996d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743d22e1_7506a097",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-08-25T23:49:23Z",
+      "side": 1,
+      "message": "This should be vm.hactive.\nThanks",
+      "parentUuid": "b2107d30_72307b53",
+      "range": {
+        "startLine": 710,
+        "startChar": 36,
+        "endLine": 710,
+        "endChar": 46
+      },
+      "revId": "0c45a01128128a3faa8ddcfdd697eb3ef430996d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

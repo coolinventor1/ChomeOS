@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d7e20c_87c357f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T09:14:43Z",
+      "side": 1,
+      "message": "Given that other DTS patches (e.g., `mt8189.dtsi` and `mt8189-skywalker.dtsi`) have been merged to `chromeos-6.6` and we\u0027re eliminating kernel ToT, you can squash the patch by yourself and update load the patch based on `chromeos-6.6`. If reviewed, we can merge this patch to the kernel tree.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "4640fb5e8f5eb85d5a9ce80705af288bc745281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d9e0b516_2730ca9b",
@@ -14,6 +37,29 @@
       "writtenOn": "2025-08-25T08:34:57Z",
       "side": 1,
       "message": "The schematic of baze --\u003e https://drive.google.com/drive/folders/1uTLINcchrNwV-vm_dad4gA2LPoSdzaWW",
+      "revId": "4640fb5e8f5eb85d5a9ce80705af288bc745281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae1ad0f_0444522c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T09:14:43Z",
+      "side": 1,
+      "message": "In the latest DT, I decided to add `usb_a1` in `mt8189-skywalker.dtsi`. So please remove this node here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
       "revId": "4640fb5e8f5eb85d5a9ce80705af288bc745281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

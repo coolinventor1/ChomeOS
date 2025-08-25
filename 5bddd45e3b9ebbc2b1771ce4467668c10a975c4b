@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4391e11_5f6dfc5f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T10:24:34Z",
+      "side": 1,
+      "message": "Would it work if we keep this `hpd-gpios` and still let `display-connector` driver to handle the HPD?\n\nIf we want to remove `hpd-gpios`, we should probably add a tag to `mt8189-skywalker.dtsi` and use the tag and `remove-property` to only remove the GPIO.",
+      "parentUuid": "3c4e372b_c8dd1e37",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12177664_f2d8123c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
         "patchSetId": 10

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2107d30_72307b53",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-08-25T03:39:03Z",
+      "side": 1,
+      "message": "Should this be `hsize`? (just to confirm)",
+      "range": {
+        "startLine": 710,
+        "startChar": 36,
+        "endLine": 710,
+        "endChar": 46
+      },
+      "revId": "0c45a01128128a3faa8ddcfdd697eb3ef430996d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

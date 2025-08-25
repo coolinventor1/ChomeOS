@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ff6655_9857f560",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T10:09:37Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: arm64: dts: mt8189-skywalker-baze: Add new SKUs for baze and jye\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5af861_cbb9475f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T10:09:37Z",
+      "side": 1,
+      "message": "Add an UPSTREAM-TASK for this.",
+      "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d3f5ca_fc999bf7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze-sku0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-25T10:09:37Z",
+      "side": 1,
+      "message": "We have compatible for sku 0/2/3/4/5/6/7 now. what about sku1?",
+      "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

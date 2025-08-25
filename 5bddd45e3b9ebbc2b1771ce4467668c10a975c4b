@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c4e372b_c8dd1e37",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-25T03:47:35Z",
+      "side": 1,
+      "message": "LT9611 has an interrupt detection and reporting mechanism inside the chip; when it detects insertion or removal, it will obtain information and report it.",
+      "parentUuid": "f8461b44_bda347e5",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12177664_f2d8123c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
         "patchSetId": 10
@@ -83,6 +107,24 @@
       "writtenOn": "2025-08-22T05:47:47Z",
       "side": 1,
       "message": "What is this for?",
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f12b03_cd3672f1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-25T03:47:35Z",
+      "side": 1,
+      "message": "For HDMI I2C 1.8V power supply",
+      "parentUuid": "27ffbe46_e2f5e6a5",
       "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

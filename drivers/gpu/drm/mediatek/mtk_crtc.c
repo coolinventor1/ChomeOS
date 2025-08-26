@@ -544,6 +544,7 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 static unsigned int mtk_crtc_hrt_frame_bw(struct drm_crtc *crtc)
 {
 	unsigned int bw = 0;
+	return 0;
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *output_comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
 
@@ -1124,16 +1125,13 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	unsigned long flags;
 
 	mutex_lock(&mtk_crtc->hw_lock);
-
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = true;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
-
 	mtk_crtc_pre_update_hrt_state(crtc);
 	mtk_crtc_update_srt_state(crtc);
 	if (needs_vblank)
 		mtk_crtc->pending_needs_vblank = true;
-
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
@@ -1153,7 +1151,6 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		mtk_crtc->pending_planes = true;
 	if (pending_async_planes)
 		mtk_crtc->pending_async_planes = true;
-
 	if (priv->data->shadow_register) {
 		for (i = 0; i < MAX_MMSYS; i++)
 			if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
@@ -1231,7 +1228,6 @@ update_config_err:
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = false;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
-
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 update_config_out:
 #endif

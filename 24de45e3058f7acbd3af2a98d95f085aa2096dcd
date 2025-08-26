@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca7ac95_42673932",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-26T01:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ff6655_9857f560",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a5af861_cbb9475f",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c01fd5d_be7b8001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-26T01:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a5af861_cbb9475f",
+      "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39d3f5ca_fc999bf7",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-08-25T10:09:37Z",
       "side": 1,
       "message": "We have compatible for sku 0/2/3/4/5/6/7 now. what about sku1?",
+      "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb5ad2f_0c437b21",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze-sku0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-26T01:24:36Z",
+      "side": 1,
+      "message": "According to b:432344753#comment7 (SKU ID table https://docs.google.com/spreadsheets/d/1Xw4IGQFvQ3YGUDorsMi97UhnJhHBsrGHkzLsfTWfSDw/edit?pli\u003d1\u0026gid\u003d0#gid\u003d0), sku1 will not be enabled. Thanks.",
+      "parentUuid": "39d3f5ca_fc999bf7",
       "revId": "24de45e3058f7acbd3af2a98d95f085aa2096dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

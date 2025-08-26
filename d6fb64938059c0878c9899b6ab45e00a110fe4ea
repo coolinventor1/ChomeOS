@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193cea0f_e9b999cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-26T08:53:30Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"stardard\" is a possible misspelling of \"standard\".\n\nTo bypass Spellchecker, add...\n\n\"stardard\" is a possible misspelling of \"standard\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 57,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "d6fb64938059c0878c9899b6ab45e00a110fe4ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

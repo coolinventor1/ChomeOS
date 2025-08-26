@@ -142,7 +142,7 @@
 		vin-supply = <&pp5000_z1>;
 	};
 
-	connector-hdmi {
+	connector_hdmi: connector-hdmi {
 		compatible = "hdmi-connector";
 		label = "hdmi";
 		type = "a";
@@ -185,9 +185,7 @@
 		wakeup-delay-ms = <100>;
 	};
 
-	usb_a0: connector-0 {
-		/* HACK(b/431714486):Workaround the resume hang */
-		/* compatbile = "usb-a-connector"; */
+	usb_a_connector: usb-a-connector {
 		vbus-supply = <&pp5000_usb>;
 
 		ports {

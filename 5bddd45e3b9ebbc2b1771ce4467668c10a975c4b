@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "583005a8_cbf708f4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 3732628
+      },
+      "writtenOn": "2025-08-26T03:05:28Z",
+      "side": 1,
+      "message": "You can keep hpd-gpio and only change remote-endpoint; hpd-gpio interrupts will be handled in the driver.\n```\n        compatible \u003d \"google,tarkin-sku4100\", \"google,tarkin\",\n                     \"mediatek,mt8189\";\n        \n-       /delete-node/ connector-hdmi;\n-\n        connector-hdmi {\n-               compatible \u003d \"hdmi-connector\";\n-               label \u003d \"hdmi\";\n-               type \u003d \"a\";\n-               pinctrl-names \u003d \"default\";\n-               pinctrl-0 \u003d \u003c\u0026hdmi_hpd_pins\u003e;\n-               //hpd-gpios \u003d \u003c\u0026pio 139 GPIO_ACTIVE_LOW\u003e;\n-\n                port {\n                        hdmi_connector_in: endpoint {\n                                remote-endpoint \u003d \u003c\u0026lt9611ex_out\u003e;\n```",
+      "parentUuid": "c4391e11_5f6dfc5f",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12177664_f2d8123c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
         "patchSetId": 10

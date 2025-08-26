@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73cbb45_01bf2a3b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jye-sku1048576.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-08-26T06:50:51Z",
+      "side": 1,
+      "message": "is this for Jye or for baze?",
+      "revId": "062c6f7f24f0b5dad5ab6521a5572558de4cb4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6b36e8_2d53e289",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jye-sku1048576.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-08-26T06:50:51Z",
+      "side": 1,
+      "message": "Same here, this is for Jye or for Baze?",
+      "revId": "062c6f7f24f0b5dad5ab6521a5572558de4cb4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9210a0ab_7413e757",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jye-sku1048578.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-08-26T06:50:51Z",
+      "side": 1,
+      "message": "Baze or Jye?",
+      "revId": "062c6f7f24f0b5dad5ab6521a5572558de4cb4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96bb05d2_c25a2b54",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jye-sku1048580.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-08-26T06:50:51Z",
+      "side": 1,
+      "message": "Baze? or Jye?",
+      "revId": "062c6f7f24f0b5dad5ab6521a5572558de4cb4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79d3a7f_5564a149",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jye-sku1048582.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-08-26T06:50:51Z",
+      "side": 1,
+      "message": "Baze? or Jye?",
+      "revId": "062c6f7f24f0b5dad5ab6521a5572558de4cb4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

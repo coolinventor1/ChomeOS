@@ -16,6 +16,24 @@
       "message": "Let\u0027s still add an `off-on-delay-us` just in case.\n\n```suggestion\n\t\tregulator-boot-on;\n\t\toff-on-delay-us \u003d \u003c500000\u003e;\n```",
       "revId": "c101f4fe6afd2e1616facccd9b4ad25ba49bf95f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffddeefe_36618aaa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-08-27T04:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aef2730_2d0508df",
+      "revId": "c101f4fe6afd2e1616facccd9b4ad25ba49bf95f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

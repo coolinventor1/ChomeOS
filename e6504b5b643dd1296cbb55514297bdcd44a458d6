@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b16ced_6dfee83d",
+        "filename": "drivers/hid/hid-himax.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-27T12:56:52Z",
+      "side": 0,
+      "message": "We should put a guard here to check if `ts-\u003eheatmap_data_size + HIMAX_HEAT_MAP_INFO_SZ + 1)` is not greater than `HIMAX_HX83102J_HEATMAP_MAX_SZ`",
+      "revId": "e6504b5b643dd1296cbb55514297bdcd44a458d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

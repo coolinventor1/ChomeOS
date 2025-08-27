@@ -5,7 +5,7 @@
 //
 // Authors: David Yang <yangxiaohua@everest-semi.com>
 //
-
+#define DEBUG
 #include <linux/clk.h>
 #include <linux/i2c.h>
 #include <linux/interrupt.h>

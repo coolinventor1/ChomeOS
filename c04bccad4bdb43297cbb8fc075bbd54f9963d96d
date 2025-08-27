@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de489c16_c9a68b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-27T12:51:57Z",
+      "side": 1,
+      "message": "I\u0027m pretty confident this CL introduced lots of lots of crashes on geralt, b/441372673 being the most prominent. I\u0027d suggest reverting this.",
+      "revId": "c04bccad4bdb43297cbb8fc075bbd54f9963d96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa08e8a_fa8db631",
+        "filename": "drivers/hid/hid-himax.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-27T12:51:57Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `*` (multiplication)?",
+      "range": {
+        "startLine": 85,
+        "startChar": 28,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "c04bccad4bdb43297cbb8fc075bbd54f9963d96d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

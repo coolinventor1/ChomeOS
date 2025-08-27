@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a9decf2_c89e0f87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3732628
+      },
+      "writtenOn": "2025-08-27T06:38:18Z",
+      "side": 1,
+      "message": "This is a hardware change, and the HDMI VDD power supply logic needs to be changed; so this line of code is added",
+      "parentUuid": "12177664_f2d8123c",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27ffbe46_e2f5e6a5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
         "patchSetId": 10

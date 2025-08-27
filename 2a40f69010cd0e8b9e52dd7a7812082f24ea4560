@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e8bdd3_492d24aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-27T13:41:15Z",
+      "side": 1,
+      "message": "FYI we\u0027ve removed the kernel ToT ebuild, so this patch will no longer appear the CPFE images. Please apply this manually for testing, and we can submit this patch directly once reviewed. Don\u0027t forget to pick this to the factory branch as well after it merges.",
+      "revId": "2a40f69010cd0e8b9e52dd7a7812082f24ea4560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

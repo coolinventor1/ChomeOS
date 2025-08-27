@@ -81,6 +81,24 @@
       "parentUuid": "2769accd_d8a352e5",
       "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e136583a_03bd9c5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2025-08-27T08:07:28Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. But due to our limited access rights, could you kindly help provide how to provide a link to a page for us to describe the the power consumption improvements and demonstration?",
+      "parentUuid": "ce625f84_be0d5812",
+      "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

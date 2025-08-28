@@ -293,6 +293,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb120e41_820b716a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-28T01:39:15Z",
+      "side": 1,
+      "message": "I have updated the schematic to https://partnerissuetracker.corp.google.com/issues/434129233#comment2. Do we need to add any description in the dts to make it clear what this setting does?",
+      "parentUuid": "f5cb7309_efaa48fd",
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "260be0f8_f5dbfb0d",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
         "patchSetId": 10

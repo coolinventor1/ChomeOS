@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2a3368_ea2e9122",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-08-28T11:53:39Z",
+      "side": 1,
+      "message": "Add an UPSTREAM-TASK for this.",
+      "revId": "1910a9aff9c1330a8b504a3978f7dd6f63b070d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5e7edee8_e4acc845",

@@ -309,6 +309,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b77c69_aaa325cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-28T08:11:42Z",
+      "side": 1,
+      "message": "After checking the schematic, this is used as external pull up for the reset pin, not as power supply. Hence, no need to add other description beside this.",
+      "parentUuid": "bb120e41_820b716a",
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "260be0f8_f5dbfb0d",

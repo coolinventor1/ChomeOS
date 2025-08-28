@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec217fe_11de64a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1438457
+      },
+      "writtenOn": "2025-08-28T07:19:14Z",
+      "side": 1,
+      "message": "Upstream means that the change landed in the linux tree - https://chromium.googlesource.com/website/+/HEAD/site/chromium-os/developer-library/guides/kernel/kernel-development/index.md#upstream_backport_fromlist_and-you\nIs that the case?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5c591f8be6507f0d73801d8f8fbb8eabf039fac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,29 @@
       "message": "FYI we\u0027ve removed the kernel ToT ebuild, so this patch will no longer appear the CPFE images. Please apply this manually for testing, and we can submit this patch directly once reviewed. Don\u0027t forget to pick this to the factory branch as well after it merges.",
       "revId": "2a40f69010cd0e8b9e52dd7a7812082f24ea4560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c644eec_370860e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 50
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-08-28T06:30:16Z",
+      "side": 1,
+      "message": "Move this above the keyboard_controller node. label is supposed to be sorted alphabetically.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "2a40f69010cd0e8b9e52dd7a7812082f24ea4560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

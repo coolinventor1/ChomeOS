@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b318049_42dba29c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-28T01:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd6518d_0ec11801",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8461b44_bda347e5",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eead6037_2cfcacff",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-28T01:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583005a8_cbf708f4",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12177664_f2d8123c",
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "This is a hardware change, and the HDMI VDD power supply logic needs to be changed; so this line of code is added",
       "parentUuid": "12177664_f2d8123c",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "5bddd45e3b9ebbc2b1771ce4467668c10a975c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cf9c64_ee49e404",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin-sku4100.dts",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-08-28T01:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9decf2_c89e0f87",
       "range": {
         "startLine": 72,
         "startChar": 0,

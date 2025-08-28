@@ -16,6 +16,24 @@
       "message": "We need to describe USB port connections for baze. See CL:6874726 as an example. I added them for other projects, but I don\u0027t have the schematics for baze.",
       "revId": "3c6f004b1f344821e402c921b4a69f35beea38e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9715e4b_df9ea1aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 42
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-28T04:15:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6fb18e8_cc77c869",
+      "revId": "3c6f004b1f344821e402c921b4a69f35beea38e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

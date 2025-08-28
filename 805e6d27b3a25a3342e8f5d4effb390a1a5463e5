@@ -33,6 +33,42 @@
       "message": "Tomasz confirmed that kernel policy is revert ASAP in most situations. Giving +2 now.",
       "revId": "805e6d27b3a25a3342e8f5d4effb390a1a5463e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf98dff_86a7f7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-28T01:10:38Z",
+      "side": 1,
+      "message": "Yeah, the kernel follows the overall ChromeOS revert-first policy, although it\u0027s as always a bit case-by-case basis to favor being reasonable rather than strict policies. In this case it\u0027s a really bad crash that warrants a revert.",
+      "parentUuid": "506296e9_3458d18e",
+      "revId": "805e6d27b3a25a3342e8f5d4effb390a1a5463e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6685a4f5_2c321cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-08-28T01:10:38Z",
+      "side": 1,
+      "message": "Yep, thanks!",
+      "parentUuid": "320de45a_0ebd5e13",
+      "revId": "805e6d27b3a25a3342e8f5d4effb390a1a5463e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

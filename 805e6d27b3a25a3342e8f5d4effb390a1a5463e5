@@ -16,6 +16,23 @@
       "message": "Being new, I have a question about process. If a CL fixes some things but also creates worse regressions elsewhere, is it our kernel policy to usually revert ASAP? Even if we\u0027ve identified a possible fixup for the CL? Just asking because I\u0027m trying to learn here.\n\nAnyway, I looked at the bug and original CL, this CL lgtm. Since you want this reverted quickly, it has my +1. Because it has Auto-Submit, and I\u0027m new, I want to ping you in chat before giving +2.",
       "revId": "805e6d27b3a25a3342e8f5d4effb390a1a5463e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "320de45a_0ebd5e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-08-28T00:14:44Z",
+      "side": 1,
+      "message": "Tomasz confirmed that kernel policy is revert ASAP in most situations. Giving +2 now.",
+      "revId": "805e6d27b3a25a3342e8f5d4effb390a1a5463e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

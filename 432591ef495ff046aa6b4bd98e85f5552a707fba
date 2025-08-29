@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d945911_0ba7c0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-08-29T02:05:36Z",
+      "side": 1,
+      "message": "Hi Pin-yen\u0026Hsin-Te, the CL has been ready to merge, please help to review it. thanks.",
+      "revId": "432591ef495ff046aa6b4bd98e85f5552a707fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

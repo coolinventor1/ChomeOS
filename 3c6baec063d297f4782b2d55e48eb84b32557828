@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2071c9c_c490289f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin-sku0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-01T09:45:39Z",
+      "side": 1,
+      "message": "The implementation on the CL is basically no-op because `connector@1` is not a sub-node of `usb_c1`.\n\n```suggestion\n\tstatus \u003d \"disabled\";\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "3c6baec063d297f4782b2d55e48eb84b32557828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

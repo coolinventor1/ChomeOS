@@ -854,7 +854,7 @@ static int mtk_drm_bind(struct device *dev)
 	struct drm_device *drm;
 	struct platform_device *pdev_pmqos;
 	int ret, i;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (!iommu_present(&platform_bus_type)) {
 		dev_err(dev, "%s iommu_present is null\n", __func__);
 		return -EPROBE_DEFER;
@@ -867,7 +867,7 @@ static int mtk_drm_bind(struct device *dev)
 		ret = -EPROBE_DEFER;
 		goto defer_node_put;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	private->mutex_dev = &pdev->dev;
 
 	if (private->vdisp_ao_node) {
@@ -880,7 +880,7 @@ static int mtk_drm_bind(struct device *dev)
 		}
 		private->vdisp_ao_dev = &pdev->dev;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (private->dpc_node) {
 		pdev = of_find_device_by_node(private->dpc_node);
 		if (!pdev) {
@@ -891,19 +891,19 @@ static int mtk_drm_bind(struct device *dev)
 		}
 		private->dpc_dev = &pdev->dev;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	private->mtk_drm_bound = true;
 	private->dev = dev;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (!mtk_drm_get_all_drm_priv(dev))
 		return 0;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm)) {
 		ret = PTR_ERR(drm);
 		goto defer_node_put;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	private->drm_master = true;
 	drm->dev_private = private;
 	for (i = 0; i < MAX_MMSYS; i++)
@@ -919,21 +919,21 @@ static int mtk_drm_bind(struct device *dev)
 		}
 		mtk_disp_pmqos_mmdvfs_init(&pdev_pmqos->dev, private->dpc_dev);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = mtk_drm_kms_init(drm);
 	if (ret < 0) {
 		dev_err(dev, "%s mtk_drm_kms_init fail\n", __func__);
 		goto err_free;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = drm_dev_register(drm, 0);
 	if (ret < 0) {
 		dev_err(dev, "%s drm_dev_register fail\n", __func__);
 		goto err_deinit;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	drm_fbdev_generic_setup(drm, 32);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	return 0;
 
 err_deinit:
@@ -1141,6 +1141,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
@@ -1150,11 +1151,11 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to get MMSYS device\n");
 		return -ENODEV;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	of_id = of_match_node(mtk_drm_of_ids, phandle);
 	if (!of_id)
 		return -ENODEV;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	private->data = of_id->data;
 
 	private->all_drm_private = devm_kmalloc_array(dev, MAX_MMSYS,
@@ -1162,7 +1163,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 						      GFP_KERNEL);
 	if (!private->all_drm_private)
 		return -ENOMEM;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	/* Bringup ovl_adaptor */
 	if (mtk_drm_find_mmsys_comp(private, DDP_COMPONENT_DRM_OVL_ADAPTOR)) {
 		ovl_adaptor = platform_device_register_data(dev, "mediatek-disp-ovl-adaptor",
@@ -1174,7 +1175,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 				  DDP_COMPONENT_DRM_OVL_ADAPTOR);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (mtk_drm_find_mmsys_comp(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0)) {
 		struct mtk_drm_ovlsys_private ovlsys_priv;
 
@@ -1196,7 +1197,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (mtk_drm_find_mmsys_comp(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1)) {
 		struct mtk_drm_ovlsys_private ovlsys_priv;
 
@@ -1219,7 +1220,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (mtk_drm_find_mmsys_comp(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2)) {
 		struct mtk_drm_ovlsys_private ovlsys_priv;
 
@@ -1241,7 +1242,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	/* Iterate over sibling DISP function blocks */
 	for_each_child_of_node(phandle->parent, node) {
 		const struct of_device_id *of_id;
@@ -1331,23 +1332,23 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			goto err_node;
 		}
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (!private->mutex_node) {
 		dev_err(dev, "Failed to find disp-mutex node\n");
 		ret = -ENODEV;
 		goto err_node;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	mtk_drm_dbg_init(pdev);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	pm_runtime_enable(dev);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	platform_set_drvdata(pdev, private);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = component_master_add_with_match(dev, &mtk_drm_ops, match);
 	if (ret)
 		goto err_pm;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	return 0;
 
 err_pm:

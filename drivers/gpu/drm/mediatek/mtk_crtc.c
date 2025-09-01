@@ -1288,12 +1288,15 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
 	struct mtk_drm_private *priv;
 	unsigned int encoder_mask = crtc_state->encoder_mask;
 
-	if (!crtc_state->connectors_changed)
+	if (!crtc_state->connectors_changed) {
+		pr_info("%s %d: no connector change\n",__func__, __LINE__);
 		return;
+	}
 
-	if (!mtk_crtc->num_conn_routes)
+	if (!mtk_crtc->num_conn_routes) {
+		pr_info("%s %d: no connector route\n",__func__,__LINE__);
 		return;
-
+	}
 	mmsys = mtk_crtc->conn_routes_sys;
 	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[mmsys];
 	dev = priv->dev;
@@ -1452,11 +1455,11 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct arm_smccc_res res;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
 			mmsys_cnt++;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (mmsys_cnt == 1) {
 		ret = mtk_ddp_comp_power_on(comp);
 		if (ret < 0) {
@@ -1478,7 +1481,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 			}
 		}
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	priv = crtc->dev->dev_private;
 	/* We should disable the secure state before use the display in some SOC,such as,mt8189 */
 	if (priv->data->default_sec_mode) {
@@ -1489,7 +1492,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 			return;
 		}
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 #if IS_REACHABLE(CONFIG_MTK_DPC)
 	if (mtk_crtc->dpc_dev) {
 		ret = pm_runtime_resume_and_get(mtk_crtc->dpc_dev);
@@ -1502,7 +1505,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	}
 #endif
 	mtk_crtc_update_output(crtc, state);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	/* Get dsc_info from output comp */
 	comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
 	i = mtk_crtc->conn_routes_sys;
@@ -1510,7 +1513,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	dev_dbg(priv->dev, "Updated DSC info path index %d\n",
 		mtk_crtc->ddp_comp_nr - 1);
 	mtk_ddp_comp_get_dsc_info(comp, &mtk_crtc_state->dsc);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	/* Set dsc_info in current crtc */
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		comp = mtk_crtc->ddp_comp[i];

@@ -617,21 +617,21 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 	struct resource *res;
 	int irq;
 	int ret;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
 		return irq;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	priv->clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(priv->clk)) {
 		dev_err(dev, "failed to get ovl clk\n");
 		return PTR_ERR(priv->clk);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	priv->regs = devm_ioremap_resource(dev, res);
 	if (IS_ERR(priv->regs)) {
@@ -643,25 +643,25 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 	if (ret)
 		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
 #endif
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	priv->data = of_device_get_match_data(dev);
 	platform_set_drvdata(pdev, priv);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = devm_request_irq(dev, irq, mtk_disp_ovl_irq_handler,
 			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
 	if (ret < 0) {
 		dev_err(dev, "Failed to request irq %d: %d\n", irq, ret);
 		return ret;
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	pm_runtime_enable(dev);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = component_add(dev, &mtk_disp_ovl_component_ops);
 	if (ret) {
 		pm_runtime_disable(dev);
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	return ret;
 }
 

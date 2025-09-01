@@ -316,21 +316,21 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 	struct resource *res;
 	int irq;
 	int ret;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
 		return irq;
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	priv->clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(priv->clk)) {
 		dev_err(dev, "failed to get rdma clk\n");
 		return PTR_ERR(priv->clk);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	priv->regs = devm_ioremap_resource(dev, res);
 	if (IS_ERR(priv->regs)) {
@@ -342,7 +342,7 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 	if (ret)
 		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
 #endif
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	if (of_find_property(dev->of_node, "mediatek,rdma-fifo-size", &ret)) {
 		ret = of_property_read_u32(dev->of_node,
 					   "mediatek,rdma-fifo-size",
@@ -352,11 +352,11 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 			return ret;
 		}
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	/* Disable and clear pending interrupts */
 	writel(0x0, priv->regs + DISP_REG_RDMA_INT_ENABLE);
 	writel(0x0, priv->regs + DISP_REG_RDMA_INT_STATUS);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = devm_request_irq(dev, irq, mtk_disp_rdma_irq_handler,
 			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
 	if (ret < 0) {
@@ -369,13 +369,13 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, priv);
 
 	pm_runtime_enable(dev);
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	ret = component_add(dev, &mtk_disp_rdma_component_ops);
 	if (ret) {
 		pm_runtime_disable(dev);
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
-
+	pr_info("[XD] %s %d",__func__,__LINE__);
 	return ret;
 }
 

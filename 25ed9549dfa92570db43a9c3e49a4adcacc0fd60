@@ -16,6 +16,24 @@
       "message": "Please fix this WARNING reported by Tag Checker: The subject of this patch does not include a valid tag. Please check: https://ch...\n\nThe subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject with \"WIP:\" or \"DO-NOT-SUBMIT:\"",
       "revId": "25ed9549dfa92570db43a9c3e49a4adcacc0fd60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b46fa9f_e9675f08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-09-01T16:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3292c855_567a124a",
+      "revId": "25ed9549dfa92570db43a9c3e49a4adcacc0fd60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

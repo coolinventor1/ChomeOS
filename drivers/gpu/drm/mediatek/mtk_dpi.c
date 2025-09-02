@@ -448,9 +448,9 @@ static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 
 	mtk_dpi_disable(dpi);
 	clk_disable_unprepare(dpi->pixel_clk);
-	clk_disable_unprepare(dpi->engine_clk);
-	clk_disable_unprepare(dpi->dpi_ck_cg);
 	clk_disable_unprepare(dpi->tvd_clk);
+	clk_disable_unprepare(dpi->dpi_ck_cg);
+	clk_disable_unprepare(dpi->engine_clk);
 }
 
 static int mtk_dpi_power_on(struct mtk_dpi *dpi)
@@ -459,12 +459,6 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 
 	if (++dpi->refcount != 1)
 		return 0;
-
-	ret = clk_prepare_enable(dpi->tvd_clk);
-	if (ret) {
-		dev_err(dpi->dev, "Failed to enable tvd pll: %d\n", ret);
-		goto err_pixel;
-	}
 
 	ret = clk_prepare_enable(dpi->engine_clk);
 	if (ret) {
@@ -475,6 +469,12 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	ret = clk_prepare_enable(dpi->dpi_ck_cg);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable dpi_ck_cg clock: %d\n", ret);
+		goto err_engine;
+	}
+
+	ret = clk_prepare_enable(dpi->tvd_clk);
+	if (ret) {
+		dev_err(dpi->dev, "Failed to enable tvd pll: %d\n", ret);
 		goto err_ck_cg;
 	}
 
@@ -487,8 +487,10 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	return 0;
 
 err_pixel:
-	clk_disable_unprepare(dpi->dpi_ck_cg);
+	clk_disable_unprepare(dpi->tvd_clk);
 err_ck_cg:
+	clk_disable_unprepare(dpi->dpi_ck_cg);
+err_engine:
 	clk_disable_unprepare(dpi->engine_clk);
 err_refcount:
 	dpi->refcount--;

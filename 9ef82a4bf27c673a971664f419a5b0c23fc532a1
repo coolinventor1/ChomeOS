@@ -16,6 +16,24 @@
       "message": "Per DT coding style, vendor specific properties (ones with a vendor prefix such as `mediatek,` need to be after properties without a prefix.\n\nPlease move this after `power-domains \u003d `.",
       "revId": "9ef82a4bf27c673a971664f419a5b0c23fc532a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a50562_e9a223d6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 3471520
+      },
+      "writtenOn": "2025-09-03T07:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "090b69f5_03a9878e",
+      "revId": "9ef82a4bf27c673a971664f419a5b0c23fc532a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

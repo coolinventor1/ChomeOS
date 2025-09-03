@@ -3,18 +3,13 @@
  * Copyright (C) 2025 Google Inc.
  */
 /dts-v1/;
-#include "mt8189-skywalker-yoda.dtsi"
+/plugin/;
 
-/ {
-	model = "Google Yoda sku4 board";
-	compatible = "google,yoda-sku4", "google,yoda-sku5", "google,yoda-sku6",
-		     "google,yoda-sku7", "google,yoda-sku12", "google,yoda-sku13", "google,yoda-sku14",
-		     "google,yoda-sku15", "google,yoda", "mediatek,mt8189";
-};
+#include <dt-bindings/interrupt-controller/irq.h>
 
 &i2c2 {
-	/delete-node/ audio-codec@1a;
-
+	#address-cells = <1>;
+	#size-cells = <0>;
 	rt5682i: audio-codec@1a {
 		compatible = "realtek,rt5682i";
 		reg = <0x1a>;

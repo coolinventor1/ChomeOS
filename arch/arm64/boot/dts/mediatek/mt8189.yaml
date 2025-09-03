@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: BSD-3-Clause
+DEFAULT: {}
+
+yoda:
+  dtb:
+    mt8189-skywalker-yoda.dtb: {}
+  dtbo:
+    mt8189-skywalker-yoda-rt5682i.dtbo:
+      fw_config: [0x01800000, 0x01000000]
+    mt8189-skywalker-yoda-rt5682s.dtbo:
+      fw_config: [0x01800000, 0x00800000]
+    mt8189-skywalker-yoda-wwan.dtbo:
+      fw_config: [0x00000004, 0x00000004]

@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
+DEFAULT: {}
+
+skywalker:
+  skus:
+    - sku: 0x7FFFFFFF
+      fw_config: 0x0
+  dtb:
+    mt8189-skywalker.dtb: {}
+
+baze:
+  skus:
+    - sku: 0x0
+      fw_config: 0x82000004
+    - sku: 0x2
+      fw_config: 0x82000005
+    - sku: 0x3
+      fw_config: 0x82000005
+    - sku: 0x4
+      fw_config: 0x82000004
+    - sku: 0x5
+      fw_config: 0x82000004
+    - sku: 0x6
+      fw_config: 0x82000005
+    - sku: 0x7
+      fw_config: 0x82000005
+    - sku: 0x100000
+      fw_config: 0x92000004
+    - sku: 0x100001
+      fw_config: 0x92000004
+    - sku: 0x100002
+      fw_config: 0x92000000
+    - sku: 0x100004
+      fw_config: 0x92000005
+    - sku: 0x100005
+      fw_config: 0x92000005
+    - sku: 0x100006
+      fw_config: 0x92000001
+    - sku: 0x100007
+      fw_config: 0x92000001
+    - sku: 0x100008
+      fw_config: 0x92000004
+    - sku: 0x10000A
+      fw_config: 0x92000000
+    - sku: 0x200001
+      fw_config: 0x92000004
+    - sku: 0x200002
+      fw_config: 0x92000000
+    - sku: 0x7FFFFFFF
+      fw_config: 0x82000004
+  dtb:
+    mt8189-skywalker-baze-sku0.dtb:
+      sku: [0x0, 0x4, 0x5, 0x7FFFFFFF]
+    mt8189-skywalker-baze-sku2.dtb:
+      sku: [0x2, 0x3, 0x6, 0x7]
+    mt8189-skywalker-jye-sku1048576.dtb:
+      sku: [0x100000, 0x100001, 0x100008]
+    mt8189-skywalker-jye-sku1048578.dtb:
+      sku: [0x100002, 0x10000A]
+    mt8189-skywalker-jye-sku1048580.dtb:
+      sku: [0x100004, 0x100005]
+    mt8189-skywalker-jye-sku1048582.dtb:
+      sku: [0x100006, 0x100007]
+    mt8189-skywalker-shaak-sku2097153.dtb:
+      sku: [0x200001]
+    mt8189-skywalker-shaak-sku2097154.dtb:
+      sku: [0x200002]
+
+obiwan:
+  skus:
+    - sku: 0x20000
+      fw_config: 0x02000001
+    - sku: 0x20001
+      fw_config: 0x02000000
+    - sku: 0x20002
+      fw_config: 0x02000001
+    - sku: 0x20003
+      fw_config: 0x02000000
+    - sku: 0x20004
+      fw_config: 0x02000000
+    - sku: 0x20005
+      fw_config: 0x02000000
+    - sku: 0x20006
+      fw_config: 0x02000001
+    - sku: 0x30000
+      fw_config: 0x02000003
+    - sku: 0x30001
+      fw_config: 0x02000002
+    - sku: 0x30002
+      fw_config: 0x02000002
+    - sku: 0x30003
+      fw_config: 0x02000003
+    - sku: 0x30004
+      fw_config: 0x02000000
+    - sku: 0x30005
+      fw_config: 0x02000000
+    - sku: 0x30006
+      fw_config: 0x02000001
+    - sku: 0x30007
+      fw_config: 0x02000002
+    - sku: 0x30008
+      fw_config: 0x02000002
+    - sku: 0x30009
+      fw_config: 0x02000002
+    - sku: 0x7FFFFFFF
+      fw_config: 0x02000001
+  dtb:
+    mt8189-skywalker-obiwan-sku131072.dtb:
+      sku: [0x20000, 0x20002]
+    mt8189-skywalker-obiwan-sku131073.dtb:
+      sku: [0x20001, 0x20003, 0x20004, 0x20005]
+    mt8189-skywalker-obiwan-sku131078.dtb:
+      sku: [0x20006]
+    mt8189-skywalker-quigon-sku196608.dtb:
+      sku: [0x30000, 0x30003, 0x7FFFFFFF]
+    mt8189-skywalker-quigon-sku196609.dtb:
+      sku: [0x30001, 0x30002, 0x30007, 0x30008]
+    mt8189-skywalker-quigon-sku196612.dtb:
+      sku: [0x30004, 0x30005]
+    mt8189-skywalker-quigon-sku196614.dtb:
+      sku: [0x30006]
+    mt8189-skywalker-quigon-sku196617.dtb:
+      sku: [0x30009]
+
+tarkin:
+  skus:
+    - sku: 0x1000
+      fw_config: 0x96000102
+    - sku: 0x1001
+      fw_config: 0x96000100
+    - sku: 0x1002
+      fw_config: 0x96000100
+    - sku: 0x1003
+      fw_config: 0x96000100
+    - sku: 0x1004
+      fw_config: 0x96000100
+    - sku: 0x7FFFFFFF
+      fw_config: 0x96000102
+  dtb:
+    mt8189-skywalker-tarkin-sku4096.dtb:
+      sku: [0x1000, 0x7FFFFFFF]
+    mt8189-skywalker-tarkin-sku4097.dtb:
+      sku: [0x1001, 0x1002, 0x1003, 0x1004]
+
+yoda:
+  skus:
+    - sku: 0x0
+      fw_config: 0x42800004
+    - sku: 0x1
+      fw_config: 0x42800004
+    - sku: 0x2
+      fw_config: 0x42800006
+    - sku: 0x3
+      fw_config: 0x42800006
+    - sku: 0x4
+      fw_config: 0x43000004
+    - sku: 0x5
+      fw_config: 0x43000004
+    - sku: 0x6
+      fw_config: 0x43000006
+    - sku: 0x7
+      fw_config: 0x43000006
+    - sku: 0x8
+      fw_config: 0x42800005
+    - sku: 0x9
+      fw_config: 0x42800005
+    - sku: 0xA
+      fw_config: 0x42800007
+    - sku: 0xB
+      fw_config: 0x42800007
+    - sku: 0xC
+      fw_config: 0x43000005
+    - sku: 0xD
+      fw_config: 0x43000005
+    - sku: 0xE
+      fw_config: 0x43000007
+    - sku: 0xF
+      fw_config: 0x43000007
+    - sku: 0x10
+      fw_config: 0x42800000
+    - sku: 0x11
+      fw_config: 0x42800000
+    - sku: 0x12
+      fw_config: 0x42800002
+    - sku: 0x13
+      fw_config: 0x42800002
+    - sku: 0x18
+      fw_config: 0x42800001
+    - sku: 0x19
+      fw_config: 0x42800001
+    - sku: 0x1A
+      fw_config: 0x42800003
+    - sku: 0x1B
+      fw_config: 0x42800003
+    - sku: 0x7FFFFFFF
+      fw_config: 0x42800006
+  dtb:
+    mt8189-skywalker-yoda-sku0.dtb:
+      sku: [0x0, 0x1, 0x2, 0x3, 0x8, 0x9, 0xA, 0xB, 0x7FFFFFFF]
+    mt8189-skywalker-yoda-sku4.dtb:
+      sku: [0x4, 0x5, 0x6, 0x7, 0xC, 0xD, 0xE, 0xF]
+    mt8189-skywalker-yoda-sku16.dtb:
+      sku: [0x10, 0x11, 0x12, 0x13, 0x18, 0x19, 0x1A, 0x1B]

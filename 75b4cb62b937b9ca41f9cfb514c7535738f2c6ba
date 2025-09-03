@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a426104_5a48f0f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-03T09:25:39Z",
+      "side": 1,
+      "message": "Please do a proper upstream cherry pick of https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/firmware/efi/cper-x86.c?h\u003dv6.17-rc4\u0026id\u003d174e5e9da4f5946de3d09c32ee56cbbc9d70505b as described in https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#upstream-development",
+      "revId": "75b4cb62b937b9ca41f9cfb514c7535738f2c6ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

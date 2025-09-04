@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7f4b6c_185148c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-04T13:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9acc5dd8_c7c75d79",
+      "revId": "5e302bc91574ce52cb558df8ab8a62bac4d074f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce157f2_0f565fe8",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "DSI on skywalker reference is for HDMI. So we should disable this if the board does not have an HDMI port. Though, just like Hsin-Te mentioned, it\u0027s better to disable `connector-hdmi` as well.",
       "parentUuid": "3ce157f2_0f565fe8",
+      "revId": "5e302bc91574ce52cb558df8ab8a62bac4d074f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af15f124_5111843f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-04T13:06:51Z",
+      "side": 1,
+      "message": "Could you tell me how to disable `connector-hdmi`? Thanks.",
+      "parentUuid": "d1091278_e8f784b8",
       "revId": "5e302bc91574ce52cb558df8ab8a62bac4d074f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

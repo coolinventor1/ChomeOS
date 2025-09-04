@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf27008_3d807c89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2025-09-04T15:44:46Z",
+      "side": 1,
+      "message": "This seems fine to me to enable as there are few devices matching the USB ids for this driver. However, I don\u0027t understand how this would fix the issue, comments in the bug.",
+      "revId": "11d97a6035bb7298d03859b3bfdf43218872c3a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

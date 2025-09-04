@@ -34,6 +34,10 @@
 	status = "disabled";
 };
 
+&dsi0 {
+	status = "disabled";
+};
+
 &i2c2 {
 	/delete-node/ audio-codec@1a;
 
@@ -103,6 +107,10 @@
 	bus-width = <8>;
 	max-frequency = <200000000>;
 	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+	mmc-hs400-1_8v;
+	mmc-hs400-enhanced-strobe;
+	supports-cqe;
 	cap-mmc-hw-reset;
 	no-sdio;
 	no-sd;
@@ -241,7 +249,7 @@
 };
 
 &ufshci {
-        status = "disabled";
+	status = "disabled";
 };
 
 /* USB hub port 1 */

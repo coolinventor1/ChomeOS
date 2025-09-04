@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a229c368_02987743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-09-04T17:23:44Z",
+      "side": 1,
+      "message": "You need to push the version in your working repo to gerrit again.\n\nThis is the version pushed to gerrit right now https://chromium.googlesource.com/chromiumos/third_party/kernel/+/3a7ce5e9ee1bc4afa2c73f376e6b3700c4f622c5\n\nand it has the conflict markers.\n\nOn Thu, Sep 4, 2025 at 9:59 AM Nangia, Prathyushi \u003c\u003e wrote:",
+      "tag": "mailMessageId\u003d\u003cCAKeWOr\u003dwEXJo+Nx727nhgR1bx7XV+dw6qef3dafRVxzRnB3wBw@mail.gmail.com\u003e",
+      "revId": "3a7ce5e9ee1bc4afa2c73f376e6b3700c4f622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1186fb17_ef784985",

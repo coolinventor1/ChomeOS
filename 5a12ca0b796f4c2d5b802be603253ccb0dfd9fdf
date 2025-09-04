@@ -16,6 +16,24 @@
       "message": "could we also fix the indent to tab here?",
       "revId": "5a12ca0b796f4c2d5b802be603253ccb0dfd9fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31c3fa4_ba3d0393",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-04T04:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605ca108_c040b943",
+      "revId": "5a12ca0b796f4c2d5b802be603253ccb0dfd9fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "a924611ef41e5a3bd4a5bc16f0f31a92ad7e1ee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2a98a5_ece290b7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-09-04T04:34:35Z",
+      "side": 0,
+      "message": "There is no HDMI port, but simply 2 type-c configuration.",
+      "parentUuid": "8674abbf_60c4f819",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "a924611ef41e5a3bd4a5bc16f0f31a92ad7e1ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

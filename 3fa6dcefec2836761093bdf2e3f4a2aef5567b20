@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d667b69b_3e17dc69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-09-04T15:31:09Z",
+      "side": 1,
+      "message": "Add the tag `UPSTREAM`.\n\n* https://www.chromium.org/chromium-os/chromiumos-design-docs/chromium-os-kernel/#changelog-entries\n\nThis is automatically applied when using the `fromupstream.py` script to cherrypick patches from upstream.\n\n* https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#how-do-i-backport-an-upstream-patch",
+      "revId": "3fa6dcefec2836761093bdf2e3f4a2aef5567b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

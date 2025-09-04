@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1186fb17_ef784985",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-09-04T15:58:33Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Conflict Markers: Complete set of conflict markers found. If this is a false alarm, add IGNORE_MER...\n\nComplete set of conflict markers found. If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 0
+      },
+      "revId": "3a7ce5e9ee1bc4afa2c73f376e6b3700c4f622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13f6874_737a5d2d",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-09-04T15:58:33Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Conflict Markers: Complete set of conflict markers found. If this is a false alarm, add IGNORE_MER...\n\nComplete set of conflict markers found. If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 0
+      },
+      "revId": "3a7ce5e9ee1bc4afa2c73f376e6b3700c4f622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

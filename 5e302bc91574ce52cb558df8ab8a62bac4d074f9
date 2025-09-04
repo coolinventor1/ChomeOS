@@ -122,6 +122,24 @@
       "message": "I wonder if we want to disable `connector-hdmi` as well.",
       "revId": "5e302bc91574ce52cb558df8ab8a62bac4d074f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9546118f_6094d8a9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-baze.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-04T13:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a42b009_5047433f",
+      "revId": "5e302bc91574ce52cb558df8ab8a62bac4d074f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

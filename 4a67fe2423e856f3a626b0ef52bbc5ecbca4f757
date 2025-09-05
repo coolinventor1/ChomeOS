@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2517c6_fdc92938",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-05T02:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4cdfe4_ceb66115",
+      "revId": "4a67fe2423e856f3a626b0ef52bbc5ecbca4f757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83e12630_cb5e2e91",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-05T01:55:15Z",
       "side": 1,
       "message": "I would suggest to revise to below:\n1. disable connector-hdmi given there is no HDMI support for projects\n2. disable dsi given it is for HDMI on skywalker design",
+      "revId": "4a67fe2423e856f3a626b0ef52bbc5ecbca4f757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b37c57_cd62c6e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-05T02:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83e12630_cb5e2e91",
       "revId": "4a67fe2423e856f3a626b0ef52bbc5ecbca4f757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

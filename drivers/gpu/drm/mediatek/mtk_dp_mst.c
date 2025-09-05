@@ -530,6 +530,7 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 	bool first_stream = mtk_dp_mst_drv_first_stream_enable(mtk_dp);
 	int i, ret;
 	struct drm_dp_mst_atomic_payload *payload;
+	int retry = 5;
 
 	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
 	if (IS_ERR_OR_NULL(mst_state)) {
@@ -571,8 +572,12 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 		return;
 	}
 
-	mtk_dp_mst_hal_trigger_act(mtk_dp);
-	ret = drm_dp_check_act_status(&mtk_dp->mgr);
+	do {
+		mtk_dp_mst_hal_trigger_act(mtk_dp);
+		ret = drm_dp_check_act_status(&mtk_dp->mgr);
+		dev_err(mtk_dp->dev, "DPCD_002C0 status %x\n", ret);
+		retry--;
+	} while (retry && ret);
 	if (ret != 0)
 		dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
 
@@ -677,6 +682,7 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 	const struct drm_dp_mst_atomic_payload *old_payload;
 	struct drm_dp_mst_atomic_payload *new_payload;
 	int ret;
+	int retry = 5;
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] MST stop\n");
 
@@ -713,8 +719,12 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 		goto end;
 	}
 
-	mtk_dp_mst_hal_trigger_act(mtk_dp);
-	ret = drm_dp_check_act_status(&mtk_dp->mgr);
+	do {
+		mtk_dp_mst_hal_trigger_act(mtk_dp);
+		ret = drm_dp_check_act_status(&mtk_dp->mgr);
+		dev_err(mtk_dp->dev, "DPCD_002C0 status %x\n", ret);
+		retry--;
+	} while (retry && ret);
 	if (ret != 0)
 		dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
 

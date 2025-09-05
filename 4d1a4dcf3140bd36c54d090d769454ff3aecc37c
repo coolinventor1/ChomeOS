@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53438cf0_f60f81f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-05T02:57:52Z",
+      "side": 1,
+      "message": "To kernel owners reviewer:\nPlease help to review this patch and also CL:6915174 and CL:6918494. All these three patches only update devicetree sources for unreleased devices.",
+      "revId": "4d1a4dcf3140bd36c54d090d769454ff3aecc37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

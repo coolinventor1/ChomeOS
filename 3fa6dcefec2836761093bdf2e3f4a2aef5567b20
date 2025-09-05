@@ -34,6 +34,24 @@
       "parentUuid": "d667b69b_3e17dc69",
       "revId": "3fa6dcefec2836761093bdf2e3f4a2aef5567b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889ea727_37eed421",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-05T08:32:26Z",
+      "side": 1,
+      "message": "Hmm, weird, this commit is already upstream, so UPSTREAM should work. (Maybe the script broke or something...) I\u0027ve edited it manually.",
+      "parentUuid": "1fc33224_d8eac476",
+      "revId": "3fa6dcefec2836761093bdf2e3f4a2aef5567b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

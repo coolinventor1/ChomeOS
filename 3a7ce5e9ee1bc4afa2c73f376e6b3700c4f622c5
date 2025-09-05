@@ -19,6 +19,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d05a773_c37dc737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-09-05T17:10:42Z",
+      "side": 1,
+      "message": "I doubt this compiles.  For one, there are conflict markers in `amdgpu_vram_mgr.c`.  Then hidden behind the mess, it seems the dependency, https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d96950929eb232038022abd961be46d492d7a6f0f, is not cherry-picked.",
+      "revId": "3a7ce5e9ee1bc4afa2c73f376e6b3700c4f622c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1186fb17_ef784985",

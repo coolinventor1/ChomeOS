@@ -52,6 +52,24 @@
       "parentUuid": "1fc33224_d8eac476",
       "revId": "3fa6dcefec2836761093bdf2e3f4a2aef5567b20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b74d05_278b96d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1418450
+      },
+      "writtenOn": "2025-09-05T15:05:10Z",
+      "side": 1,
+      "message": "Maybe it is the network or firewall issue.",
+      "parentUuid": "889ea727_37eed421",
+      "revId": "3fa6dcefec2836761093bdf2e3f4a2aef5567b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

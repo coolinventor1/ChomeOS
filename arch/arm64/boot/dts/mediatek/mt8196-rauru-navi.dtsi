@@ -115,7 +115,7 @@
 			port@0 {
 				reg = <0>;
 				anx7625_dp_in: endpoint {
-					remote-endpoint = <&dsi_out>;
+					remote-endpoint = <&dsi2_out>;
 				};
 			};
 		};
@@ -143,12 +143,77 @@
 	};
 };
 
-&dsi0 {
+&dsi2 {
 	status = "okay";
 
 	port {
-		dsi_out: endpoint {
+		dsi2_out: endpoint {
 			remote-endpoint = <&anx7625_dp_in>;
+		};
+	};
+};
+
+&dsi1 {
+	mediatek,dual-dsi-slave;
+	status = "okay";
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@1 {
+			reg = <1>;
+			dsi1_out: endpoint {
+				remote-endpoint = <&panel_in_1>;
+			};
+		};
+		port@2 {
+			reg = <2>;
+			slave_in: endpoint {
+				remote-endpoint = <&master_out>;
+			};
+		};
+	};
+};
+
+&dsi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	panel1@0 {
+		compatible = "boe,ts127qfmll1dkp0,120hz";
+		reg = <0>;
+		pm-enable-gpios = <&pio 149 0>;
+		reset-gpios = <&pio 90 0>;
+		gate-ic = <4831>;
+		pinctrl-names = "default";
+		ports {
+			port@0 {
+				reg = <0>;
+				panel_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+				};
+			};
+			port@1 {
+				reg = <1>;
+				panel_in_1: endpoint {
+					remote-endpoint = <&dsi1_out>;
+				};
+			};
+		};
+	};
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@1 {
+			reg = <1>;
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+		port@2 {
+			reg = <2>;
+			master_out: endpoint {
+				remote-endpoint = <&slave_in>;
+			};
 		};
 	};
 };
@@ -278,7 +343,6 @@
 	dai-link-4 {
 		link-name = "I2SOUT3_BE";
 		mediatek,clk-provider = "cpu";
-
 		codec {
 			sound-dai = <&anx_bridge>;
 		};

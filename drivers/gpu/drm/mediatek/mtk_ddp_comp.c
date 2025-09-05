@@ -390,6 +390,7 @@ static const struct mtk_ddp_comp_funcs ddp_dpi_v2 = {
 	.stop = mtk_dpi_stop_v2,
 	.encoder_index = mtk_dpi_encoder_index_v2,
 	.get_dsc_info = mtk_dpi_get_dsc_info_v2,
+	.get_port_info = mtk_dsi_get_port_info,
 	.get_hrt_bw_by_datarate = mtk_dpi_get_hrt_bw_by_datarate,
 };
 

@@ -115,6 +115,7 @@ struct mtk_dsc {
 	struct mtk_ddp_comp	 ddp_comp;
 	const struct mtk_dsc_data *data;
 	struct drm_dsc_config dsc_cfg;
+	bool dual_dsc;
 	bool compression_enable;
 };
 
@@ -159,6 +160,7 @@ void mtk_dsc_set_dsc_info(struct device *dev, const struct dsc_info *dsc_info)
 
 	if (dsc_info) {
 		mtk_dsc->compression_enable = dsc_info->compression_enable;
+		mtk_dsc->dual_dsc = dsc_info->dual_dsc;
 		memcpy(&mtk_dsc->dsc_cfg, &dsc_info->dsc_config, sizeof(struct drm_dsc_config));
 	}
 

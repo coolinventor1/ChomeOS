@@ -53,6 +53,9 @@
 		dp-intf1 = &dp_intf1;
 		dsc0 = &disp_dsc0;
 		dsc1 = &disp_dsc1;
+		dsi2 = &dsi2;
+		dsi1 = &dsi1;
+		dsi0 = &dsi0;
 		dvo0 = &disp_dvo0;
 		exdma2 = &disp_ovl0_exdma2;
 		exdma3 = &disp_ovl0_exdma3;
@@ -1809,6 +1812,24 @@
 			#clock-cells = <0>;
 			#phy-cells = <0>;
 			clock-output-names = "mipi_tx0_pll";
+		};
+
+		mipi_tx_config1: mipi-tx-config@130c0000 {
+			compatible = "mediatek,mt8196-mipi-tx";
+			reg = <0 0x130c0000 0 0x1000>;
+			clocks = <&clk26m>;
+			#clock-cells = <0>;
+			#phy-cells = <0>;
+			clock-output-names = "mipi_tx1_pll";
+		};
+
+		mipi_tx_config2: mipi-tx-config@130d0000 {
+			compatible = "mediatek,mt8196-mipi-tx";
+			reg = <0 0x130d0000 0 0x1000>;
+			clocks = <&clk26m>;
+			#clock-cells = <0>;
+			#phy-cells = <0>;
+			clock-output-names = "mipi_tx2_pll";
 		};
 
 		i2c0: i2c@13130000 {
@@ -3956,6 +3977,34 @@
 			compatible = "mediatek,mt8196-disp-dsc";
 			reg = <0 0x32460000 0 0x1000>;
 			clocks = <&dispsys1_config_clk CLK_MM1_DISP_DSC_WRAP1>;
+		};
+
+		dsi2: dsi@324b0000 {
+			compatible = "mediatek,mt8196-dsi";
+			reg = <0 0x324b0000 0 0x1000>;
+			interrupts = <GIC_SPI 456 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&dispsys1_config_clk CLK_MM1_DISP_DSI2_DISP>,
+				 <&dispsys1_config_clk CLK_MM1_MOD3_DISP>,
+				 <&mipi_tx_config2>;
+			clock-names = "engine", "digital", "hs";
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_DSI_PHY2>;
+			phys = <&mipi_tx_config2>;
+			phy-names = "dphy";
+			status = "disabled";
+		};
+
+		dsi1: dsi@324a0000 {
+			compatible = "mediatek,mt8196-dsi";
+			reg = <0 0x324a0000 0 0x1000>;
+			interrupts = <GIC_SPI 455 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&dispsys1_config_clk CLK_MM1_DISP_DSI1_DISP>,
+				 <&dispsys1_config_clk CLK_MM1_MOD2_DISP>,
+				 <&mipi_tx_config1>;
+			clock-names = "engine", "digital", "hs";
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_DSI_PHY1>;
+			phys = <&mipi_tx_config1>;
+			phy-names = "dphy";
+			status = "disabled";
 		};
 
 		dsi0: dsi@32490000 {

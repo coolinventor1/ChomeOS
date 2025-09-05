@@ -99,6 +99,7 @@ void mtk_dpi_start_v2(struct device *dev);
 void mtk_dpi_stop_v2(struct device *dev);
 unsigned int mtk_dpi_encoder_index_v2(struct device *dev);
 void mtk_dpi_get_dsc_info_v2(struct device *dev, struct dsc_info *dsc_info);
+void mtk_dsi_get_port_info(struct device *dev, unsigned int *port_info);
 
 void mtk_dsi_ddp_start(struct device *dev);
 void mtk_dsi_ddp_stop(struct device *dev);

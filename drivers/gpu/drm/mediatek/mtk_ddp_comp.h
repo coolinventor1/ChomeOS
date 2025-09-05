@@ -61,6 +61,11 @@ enum mtk_ddp_comp_type {
 struct dsc_info {
 	bool compression_enable;
 	struct drm_dsc_config dsc_config;
+	bool dual_dsc;
+};
+
+struct mtk_dsi_port_info {
+	unsigned int dsi_port_num;
 };
 
 struct mtk_ddp_comp;
@@ -111,6 +116,7 @@ struct mtk_ddp_comp_funcs {
 	void (*crc_read)(struct device *dev);
 	void (*get_dsc_info)(struct device *dev, struct dsc_info *dsc_info);
 	void (*set_dsc_info)(struct device *dev, const struct dsc_info *dsc_info);
+	void (*get_port_info)(struct device *dev, unsigned int *port_info);
 	void (*fifo_sel)(struct device *dev, struct device *mmsys_dev, unsigned int id);
 	void (*get_hrt_bw_by_datarate)(struct device *dev, unsigned int *base_bw);
 	void (*get_smi_channel_id)(struct device *dev, unsigned int idx, unsigned int *channel_id);
@@ -369,6 +375,12 @@ static inline void mtk_ddp_comp_get_dsc_info(struct mtk_ddp_comp *comp, struct d
 {
 	if (comp->funcs && comp->funcs->get_dsc_info)
 		comp->funcs->get_dsc_info(comp->dev, dsc_info);
+}
+
+static inline void mtk_ddp_comp_get_port_info(struct mtk_ddp_comp *comp, unsigned int *port_info)
+{
+	if (comp->funcs && comp->funcs->get_port_info)
+		comp->funcs->get_port_info(comp->dev, port_info);
 }
 
 static inline void mtk_ddp_comp_set_dsc_info(struct mtk_ddp_comp *comp, const struct dsc_info *dsc_info)

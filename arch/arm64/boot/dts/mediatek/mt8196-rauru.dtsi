@@ -226,7 +226,7 @@
 };
 
 &disp_dvo0 {
-	status = "okay";
+	status = "disable";
 
 	ports {
 		port {
@@ -576,6 +576,14 @@
 	pinctrl-0 = <&i2c6_pins>;
 
 	status = "okay";
+
+	gate_ic: gate-ic@11 {
+		compatible = "rt,rt4831a";
+		gate-power-gpios = <&pio 174 0>;
+		reg = <0x11>;
+		id = <6>;
+		status = "okay";
+	};
 };
 
 &main_pmic {

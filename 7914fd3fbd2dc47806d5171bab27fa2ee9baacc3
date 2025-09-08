@@ -16,6 +16,24 @@
       "message": "Please fix this WARNING reported by Technical debt: This patch is not fully upstream. Please open a tracking bug here: go/cros-kerne...\n\nThis patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.",
       "revId": "7914fd3fbd2dc47806d5171bab27fa2ee9baacc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc0e9fa_20f1a807",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-08T04:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cbd03ed_b1593cd4",
+      "revId": "7914fd3fbd2dc47806d5171bab27fa2ee9baacc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

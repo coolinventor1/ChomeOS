@@ -177,6 +177,24 @@
       "parentUuid": "c1f3bf05_7d0c02ac",
       "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5783d35f_78e3d4ed",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-08T08:48:57Z",
+      "side": 1,
+      "message": "I\u0027m worried that if yoda updates `chromeos_i2c_probe_yoda_touchscreen`, we will be affected.",
+      "parentUuid": "e34bb442_86e6ccfb",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

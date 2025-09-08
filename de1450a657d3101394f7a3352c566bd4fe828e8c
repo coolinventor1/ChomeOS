@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a7709f4_1475a80f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-08T05:15:41Z",
+      "side": 1,
+      "message": "Refer to CL:6567046 and CL:6692575. We don\u0027t know why it can not submit to upstream. should we submit it to upstream?",
+      "parentUuid": "6515eec4_617470bf",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "776af599_e32e6783",
         "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-08T02:00:03Z",
       "side": 1,
       "message": "This looks the same as chromeos_i2c_probe_yoda_touchscreen.",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f3bf05_7d0c02ac",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-09-08T05:15:41Z",
+      "side": 1,
+      "message": "Yes, the same as chromeos_i2c_probe_yoda_touchscreen.",
+      "parentUuid": "776af599_e32e6783",
       "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

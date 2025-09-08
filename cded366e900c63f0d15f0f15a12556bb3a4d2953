@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b7465c_a64518bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-08T09:32:45Z",
+      "side": 1,
+      "message": "This commit seems to be already merged to the Linus\u0027 tree: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003ddec8b38be4b35cae5f7fa086daf2631e2cfa09c1\n\nPlease change it to `BACKPORT:` (i.e. non-FROMGIT) and update the \"cherry picked from\" line accordingly.",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "03cdb075_83bf9e76",
@@ -14,6 +31,23 @@
       "writtenOn": "2025-09-08T06:31:54Z",
       "side": 1,
       "message": "Hi,\nPlease help to review this CL, also please let me know if there is anything that needs to be modified.",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5610428e_4f491ace",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-08T09:32:45Z",
+      "side": 1,
+      "message": "This introduces a functional change despite the patch being a simple refactor. Do we perhaps need to cherry pick one more upstream patch that added the pci_find_ext_capability() call in the first place?",
       "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

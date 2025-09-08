@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c83efe_2f70739d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2025-09-08T09:33:04Z",
+      "side": 1,
+      "message": "Fix a typo and submit patchset 2",
+      "revId": "2ffe8b63e237de589f84332fe39efe4a867799c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -15,6 +15,8 @@
 
 #include <linux/log2.h>
 #include <linux/bitfield.h>
+#include <linux/ip.h>
+#include <linux/icmp.h>
 
 /* when under memory pressure rx ring refill may fail and needs a retry */
 #define HTT_RX_RING_REFILL_RETRY_MS 50
@@ -1312,8 +1314,25 @@ static void ath10k_process_rx(struct ath10k *ar, struct sk_buff *skb)
 		return;
 	}
 
-	ath10k_dbg(ar, ATH10K_DBG_DATA,
-		   "rx skb %pK len %u peer %pM %s %s sn %u %s%s%s%s%s%s %srate_idx %u vht_nss %u freq %u band %u flag 0x%x fcs-err %i mic-err %i amsdu-more %i\n",
+	u8 *payload = skb->data;
+	int hdrlen = ieee80211_hdrlen(hdr->frame_control);
+	payload += hdrlen + 8;
+	struct iphdr *iph = (struct iphdr *)payload;
+
+	if (iph->version == 4 && iph->protocol == IPPROTO_ICMP) {
+		int ip_header_len = iph->ihl * 4;
+		struct icmphdr *icmph = (struct icmphdr *)(payload + ip_header_len);
+
+		if (icmph->type == ICMP_ECHOREPLY) {
+			pr_err("%s, %d, ICMP Echo Reply received: ident=0x%04x seq=0x%04x\n",
+					__func__, __LINE__, ntohs(icmph->un.echo.id), ntohs(icmph->un.echo.sequence));
+               } else if (icmph->type == ICMP_ECHO) {
+                       pr_err("%s, %d, ICMP Echo Request received: ident=0x%04x seq=0x%04x\n",
+				       __func__, __LINE__, ntohs(icmph->un.echo.id), ntohs(icmph->un.echo.sequence));
+           }
+       }
+
+	pr_err("rx skb %pK len %u peer %pM %s %s sn %u %s%s%s%s%s%s %srate_idx %u vht_nss %u freq %u band %u flag 0x%x fcs-err %i mic-err %i amsdu-more %i\n",
 		   skb,
 		   skb->len,
 		   ieee80211_get_SA(hdr),
@@ -2435,6 +2454,33 @@ static bool ath10k_htt_rx_proc_rx_ind_hl(struct ath10k_htt *htt,
 	skb_pull(skb, tot_hdr_len);
 
 	hdr = (struct ieee80211_hdr *)skb->data;
+	u8 *payload = skb->data;
+	int hdrlen = ieee80211_hdrlen(hdr->frame_control);
+
+	// 跳过 LLC/SNAP 封装（通常是 8 字节）
+	payload += hdrlen + 8;
+
+	struct iphdr *iph = (struct iphdr *)payload;
+
+	pr_err("%s, %d",__func__, __LINE__);
+	
+	if (iph->version == 4 && iph->protocol == IPPROTO_ICMP) {
+		int ip_header_len = iph->ihl * 4;
+		struct icmphdr *icmph = (struct icmphdr *)(payload + ip_header_len);
+
+		if (icmph->type == ICMP_ECHOREPLY) {
+			pr_err(
+                   "ICMP Echo Reply received: ident=0x%04x seq=0x%04x\n",
+                   ntohs(icmph->un.echo.id),
+                   ntohs(icmph->un.echo.sequence));
+		} else if (icmph->type == ICMP_ECHO) {
+			pr_err(
+                   "ICMP Echo Request received: ident=0x%04x seq=0x%04x\n",
+                   ntohs(icmph->un.echo.id),
+                   ntohs(icmph->un.echo.sequence));
+	    }
+	}
+
 	qos = ieee80211_is_data_qos(hdr->frame_control);
 
 	rx_status = IEEE80211_SKB_RXCB(skb);
@@ -2660,6 +2706,8 @@ static bool ath10k_htt_rx_proc_rx_frag_ind_hl(struct ath10k_htt *htt,
 	struct ath10k_peer *peer;
 	struct htt_resp *resp;
 	size_t tot_hdr_len;
+
+	pr_err("%s, %d",__func__, __LINE__);
 
 	resp = (struct htt_resp *)(skb->data + HTT_RX_FRAG_IND_INFO0_HEADER_LEN);
 	skb_pull(skb, HTT_RX_FRAG_IND_INFO0_HEADER_LEN);

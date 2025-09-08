@@ -14,6 +14,11 @@
 #include <linux/of.h>
 #include <linux/bitfield.h>
 
+#include <linux/ip.h>
+#include <linux/icmp.h>
+#include <linux/in.h>
+#include <linux/inet.h>
+
 #include "hif.h"
 #include "core.h"
 #include "debug.h"
@@ -3880,6 +3885,33 @@ static int ath10k_mac_tx(struct ath10k *ar,
 			ieee80211_free_txskb(hw, skb);
 			return -ENOTSUPP;
 		}
+	}
+
+	if (txmode == ATH10K_HW_TXRX_NATIVE_WIFI || txmode == ATH10K_HW_TXRX_MGMT) {
+	    struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+	    int hdrlen = ieee80211_hdrlen(hdr->frame_control);
+	    u8 *payload = skb->data + hdrlen;
+	
+	    if (payload[0] == 0xAA && payload[1] == 0xAA && payload[2] == 0x03) {
+	        u16 ethertype = (payload[6] << 8) | payload[7];
+	        if (ethertype == 0x0800) { // IPv4
+	            struct iphdr *iph = (struct iphdr *)(payload + 8);
+	            if (iph->protocol == IPPROTO_ICMP) {
+	                int ip_header_len = iph->ihl * 4;
+	                struct icmphdr *icmph = (struct icmphdr *)((u8 *)iph + ip_header_len);
+	
+	                if (icmph->type == ICMP_ECHO) {
+				char src_ip[16], dst_ip[16];
+				snprintf(src_ip, sizeof(src_ip), "%pI4", &iph->saddr);
+				snprintf(dst_ip, sizeof(dst_ip), "%pI4", &iph->daddr);
+
+				pr_err("ICMP Echo Request TX: ident=0x%04x seq=0x%04x, src=%s dst=%s\n",
+	                        ntohs(icmph->un.echo.id), ntohs(icmph->un.echo.sequence),
+				src_ip, dst_ip);
+	                }
+	            }
+	        }
+	    }
 	}
 
 	if (!noque_offchan && info->flags & IEEE80211_TX_CTL_TX_OFFCHAN) {

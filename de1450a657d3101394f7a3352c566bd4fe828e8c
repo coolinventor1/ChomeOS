@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60162834_ea366662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1603064
+      },
+      "writtenOn": "2025-09-08T06:23:24Z",
+      "side": 1,
+      "message": "Due to the accelerated timeline, uploading the CL to upstream first and then pulling it back to Chromium would cause the project to fall behind schedule. \nWe have reviewed the Chromium kernel 6.6 driver code and found that two CLs (55e0b83, 7ce153f) also proceeded in this manner. \nTherefore, we hope to upload directly to Chromium first, and if there are any concerns, we can have a chat immediately.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+log/refs/heads/chromeos-6.6/drivers/platform/chrome/chromeos_of_hw_prober.c",
+      "parentUuid": "fd6c42a6_8fbee6cd",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "776af599_e32e6783",
         "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
         "patchSetId": 3

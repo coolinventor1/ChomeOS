@@ -16,6 +16,23 @@
       "message": "Fix a typo and submit patchset 2",
       "revId": "2ffe8b63e237de589f84332fe39efe4a867799c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050aa02d_49bf85c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-09-08T12:21:49Z",
+      "side": 1,
+      "message": "@treapking@, we need this CL to be picked for baze/shaak/jye",
+      "revId": "2ffe8b63e237de589f84332fe39efe4a867799c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

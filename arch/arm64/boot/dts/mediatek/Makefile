@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
+
+DTC_FLAGS += -@
+
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
@@ -124,9 +127,10 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097153.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097154.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4096.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4097.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku0.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku4.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku16.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-rt5682i.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-rt5682s.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-wwan.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-hayato-r1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-spherion-r0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb

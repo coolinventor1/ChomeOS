@@ -52,9 +52,11 @@ tarkin:
 
 yoda:
   dtb:
-    mt8189-skywalker-yoda-sku0.dtb:
-      sku: [0x0, 0x1, 0x2, 0x3, 0x8, 0x9, 0xA, 0xB, 0x7FFFFFFF]
-    mt8189-skywalker-yoda-sku4.dtb:
-      sku: [0x4, 0x5, 0x6, 0x7, 0xC, 0xD, 0xE, 0xF]
-    mt8189-skywalker-yoda-sku16.dtb:
-      sku: [0x10, 0x11, 0x12, 0x13, 0x18, 0x19, 0x1A, 0x1B]
+    mt8189-skywalker-yoda.dtb: {}
+  dtbo:
+    mt8189-skywalker-yoda-rt5682i.dtbo:
+      fw_config: [0x01800000, 0x01000000]
+    mt8189-skywalker-yoda-rt5682s.dtbo:
+      fw_config: [0x01800000, 0x00800000]
+    mt8189-skywalker-yoda-wwan.dtbo:
+      fw_config: [0x00000004, 0x00000004]

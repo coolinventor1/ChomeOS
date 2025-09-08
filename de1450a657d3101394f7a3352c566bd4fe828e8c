@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6515eec4_617470bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-08T02:00:03Z",
+      "side": 1,
+      "message": "Any reason this CL can\u0027t submit to upstream?  Also the UPSTREAM-TASK\u003db:440284724 is obviously not for this CL.",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776af599_e32e6783",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-08T02:00:03Z",
+      "side": 1,
+      "message": "This looks the same as chromeos_i2c_probe_yoda_touchscreen.",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

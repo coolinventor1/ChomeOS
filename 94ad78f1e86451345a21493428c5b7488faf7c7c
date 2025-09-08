@@ -16,6 +16,23 @@
       "message": "Hi,\nPlease help to review this CL, also please let me know if there is anything that needs to be modified.",
       "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ad855d_4296a958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-08T08:33:50Z",
+      "side": 1,
+      "message": "Looks good to me. We have to wait for the merge window so please wait until the next release branch is created (Mon, Sep 29, 2025).\n\nAlso, should this patch be cherry-picked into other kernel branches as well? I\u0027m wondering why 6.6 is chosen (maybe since your Chromebook device is running the 6.6 kernel?)\n\nThank you!",
+      "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

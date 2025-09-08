@@ -871,11 +871,9 @@ static int xhci_td_cleanup(struct xhci_hcd *xhci, struct xhci_td *td,
 	inc_td_cnt(urb);
 	/* Giveback the urb when all the tds are completed */
 	if (last_td_in_urb(td)) {
-		if ((urb->actual_length != urb->transfer_buffer_length &&
-		     (urb->transfer_flags & URB_SHORT_NOT_OK)) ||
-		    (status != 0 && !usb_endpoint_xfer_isoc(&urb->ep->desc)))
-			xhci_dbg(xhci, "Giveback URB %p, len = %d, expected = %d, status = %d\n",
-				 urb, urb->actual_length,
+		if (usb_endpoint_xfer_isoc(&urb->ep->desc))
+			xhci_err(xhci, "Giveback URB %p, len = %d,microframe_index:%d, expected = %d, status = %d\n",
+				 urb, urb->actual_length, readl(&xhci->run_regs->microframe_index),
 				 urb->transfer_buffer_length, status);
 
 		/* set isoc urb status to 0 just as EHCI, UHCI, and OHCI */
@@ -2758,6 +2756,9 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 	if (ep->skip)
 		td_num += list_count_nodes(&ep_ring->td_list);
 
+	if (trb_comp_code != COMP_SUCCESS) {
+        xhci_err(xhci, "EP[%d] : completion code = %d, microframe_index:%d\n", ep_index, trb_comp_code, readl(&xhci->run_regs->microframe_index));
+    }
 	/* Look for common error cases */
 	switch (trb_comp_code) {
 	/* Skip codes that require special handling depending on
@@ -2774,16 +2775,16 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 		break;
 	/* Completion codes for endpoint stopped state */
 	case COMP_STOPPED:
-		xhci_dbg(xhci, "Stopped on Transfer TRB for slot %u ep %u\n",
+		xhci_err(xhci, "Stopped on Transfer TRB for slot %u ep %u\n",
 			 slot_id, ep_index);
 		break;
 	case COMP_STOPPED_LENGTH_INVALID:
-		xhci_dbg(xhci,
+		xhci_err(xhci,
 			 "Stopped on No-op or Link TRB for slot %u ep %u\n",
 			 slot_id, ep_index);
 		break;
 	case COMP_STOPPED_SHORT_PACKET:
-		xhci_dbg(xhci,
+		xhci_err(xhci,
 			 "Stopped with short packet transfer detected for slot %u ep %u\n",
 			 slot_id, ep_index);
 		break;

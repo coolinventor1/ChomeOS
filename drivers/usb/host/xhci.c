@@ -1620,6 +1620,10 @@ static int xhci_urb_enqueue(struct usb_hcd *hcd, struct urb *urb, gfp_t mem_flag
 		ret = -EINVAL;
 		goto free_priv;
 	}
+	if (usb_endpoint_xfer_isoc(&urb->ep->desc))
+		xhci_err(xhci, "enqueue URB %p, len = %d, expected = %d, status = %d\n",
+		urb, urb->actual_length,
+		urb->transfer_buffer_length, urb->status);
 
 	switch (usb_endpoint_type(&urb->ep->desc)) {
 

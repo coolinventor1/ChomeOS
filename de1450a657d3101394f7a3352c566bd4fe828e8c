@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bcb72c5_37fc107f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-08T07:09:17Z",
+      "side": 1,
+      "message": "Yeah, this depends on the DT. If the DT isn\u0027t sent upstream, there is nothing for this change to target.",
+      "parentUuid": "addc5135_7cdbdb07",
+      "revId": "de1450a657d3101394f7a3352c566bd4fe828e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "776af599_e32e6783",
         "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
         "patchSetId": 3

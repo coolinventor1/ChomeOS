@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5941fbe_4356cf3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1547397
+      },
+      "writtenOn": "2025-09-09T08:25:45Z",
+      "side": 1,
+      "message": "This commit seems to be already backported to the Linus\u0027s tree(branch: linux-6.6.y): https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dlinux-6.6.y\u0026id\u003df0aa8591ba0c2df3fa02e92247fc25aad68895f2\n\nBut the code is still a little different, so I still keep \"BACKPORT: FROMGIT\" and update the \"cherry pciked from\" accordingly. Is this effective?",
+      "parentUuid": "d4b7465c_a64518bf",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03cdb075_83bf9e76",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-08T09:32:45Z",
       "side": 1,
       "message": "This introduces a functional change despite the patch being a simple refactor. Do we perhaps need to cherry pick one more upstream patch that added the pci_find_ext_capability() call in the first place?",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79106d97_94b15606",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1547397
+      },
+      "writtenOn": "2025-09-09T08:25:45Z",
+      "side": 1,
+      "message": "For the upstream patch that added the pci_find_ext_capability() call in the first place is in the Linus\u0027s tree(stable): https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id\u003d951b7ccc54591ba48755b5e0c7fc8b9623a64640\n\nThis patch already includes the changes from the above patches. Do you think it is necessary to add another CL to separate it?",
+      "parentUuid": "5610428e_4f491ace",
       "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

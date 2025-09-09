@@ -39,6 +39,30 @@
       },
       "revId": "ec5fee1a7c7ee35bf27b2e99728d9129b8836c3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b50920_1abc2482",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-09-09T07:09:07Z",
+      "side": 1,
+      "message": "We have two touchpad ICs, but currently only one is available due to material reasons. However, we will need to add this option later.",
+      "parentUuid": "c6ff593f_3be9966d",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "ec5fee1a7c7ee35bf27b2e99728d9129b8836c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

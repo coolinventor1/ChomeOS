@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b55c1f_5c30864f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-09T03:50:45Z",
+      "side": 1,
+      "message": "Let\u0027s land 6.6 first and see if it helps with the crashes that we\u0027re seeing.",
+      "revId": "fa96664f33b895167d82ec47607058d65c1e08bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

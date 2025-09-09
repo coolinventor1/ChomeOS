@@ -1051,18 +1051,21 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int bpp;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
 	if (bpp < 0)
 		return MODE_ERROR;
-
+	pr_info("payne %s %d\n", __func__, __LINE__);
 	if (mode->hdisplay > 3840)
 		return MODE_BAD_HVALUE;
-	if (mode->vdisplay > 2160)
+	pr_info("payne %s %d\n", __func__, __LINE__);
+	if (mode->vdisplay > 2560)
 		return MODE_BAD_VVALUE;
+	pr_info("payne %s %d\n", __func__, __LINE__);
 
 	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps)
 		return MODE_CLOCK_HIGH;
+	pr_info("payne %s %d\n", __func__, __LINE__);
 
 	return MODE_OK;
 }

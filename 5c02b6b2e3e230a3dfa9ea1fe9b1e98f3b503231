@@ -16,6 +16,23 @@
       "message": "Dear All Google Leaders, \n     We do super URGENT need your help to CR+2 \u0026 merge in today for tomorrow EVT build useing. We do look for all key parts have functional.",
       "revId": "5c02b6b2e3e230a3dfa9ea1fe9b1e98f3b503231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970c8e2c_cee4e9cf",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-09T03:06:58Z",
+      "side": 1,
+      "message": "This touchscreen is disabled on baze, i.e. it is not one of the available options. Please consider switching to one that actually exists, i.e. one of the elan ones. This avoids the prober failing when the DT is written to /delete/ the ilitek node.\n\nThis can be done in a follow-up CL.",
+      "revId": "5c02b6b2e3e230a3dfa9ea1fe9b1e98f3b503231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

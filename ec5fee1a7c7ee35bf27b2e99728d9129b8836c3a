@@ -16,6 +16,29 @@
       "message": "rebase Main branch to solve conflict",
       "revId": "ec5fee1a7c7ee35bf27b2e99728d9129b8836c3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ff593f_3be9966d",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-09T07:07:04Z",
+      "side": 1,
+      "message": "Is the trackpad part still needed? It seems the latest dts doesn\u0027t have the changes for it?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "ec5fee1a7c7ee35bf27b2e99728d9129b8836c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

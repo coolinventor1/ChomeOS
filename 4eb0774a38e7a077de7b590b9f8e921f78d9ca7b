@@ -186,6 +186,30 @@
       },
       "revId": "4eb0774a38e7a077de7b590b9f8e921f78d9ca7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ac761b_a58549df",
+        "filename": "drivers/platform/chrome/cros_ec_chardev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-09T03:49:54Z",
+      "side": 1,
+      "message": "I don\u0027t see why not if it would simplify it and also it isn\u0027t really change in flow, just simple error condition checks that are independent from each other, but I don\u0027t have a strong opinion and it sounds like there isn\u0027t a need to minimize the amount of code inside a revocable block, so I\u0027m okay with leaving it as is.",
+      "parentUuid": "876b01e5_ba6241ae",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 18
+      },
+      "revId": "4eb0774a38e7a077de7b590b9f8e921f78d9ca7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

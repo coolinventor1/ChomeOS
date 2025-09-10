@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9599ae23_52840416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-09-10T06:05:02Z",
+      "side": 1,
+      "message": "Hi tonytcc, please CQ+2, thanks.",
+      "revId": "e6bc0dddbac1cec7daa07a4b13728b37fb4716ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

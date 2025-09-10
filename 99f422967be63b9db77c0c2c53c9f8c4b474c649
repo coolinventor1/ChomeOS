@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc8df30_426adb7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-09-10T08:13:46Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8704139001074158305) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "99f422967be63b9db77c0c2c53c9f8c4b474c649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -4081,10 +4081,16 @@ void amdgpu_device_fini_hw(struct amdgpu_device *adev)
 
 void amdgpu_device_fini_sw(struct amdgpu_device *adev)
 {
+<<<<<<< HEAD   (85b7b251d0105ef4cc3d4b775b947a21878b3777 UPSTREAM: arm64: dts: mediatek: Add MT8186 Ponyta Chromebook)
 	int idx;
 
 	amdgpu_fence_driver_sw_fini(adev);
+||||||| BASE   (f7347f4005727f3155551c0550f4deb9c40b56c2 Linux 5.15.180)
+	amdgpu_fence_driver_sw_fini(adev);
+=======
+>>>>>>> BRANCH (3dea0e7f549ee8ce3ce9d058d6d5c494d9ad02dc Linux 5.15.186)
 	amdgpu_device_ip_fini(adev);
+	amdgpu_fence_driver_sw_fini(adev);
 	release_firmware(adev->firmware.gpu_info_fw);
 	adev->firmware.gpu_info_fw = NULL;
 	adev->accel_working = false;

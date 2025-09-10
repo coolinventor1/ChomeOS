@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2348d2_a802f01b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-10T03:46:34Z",
+      "side": 1,
+      "message": "`BACKPORT: FROMGIT:` means the patch is not in Linus\u0027 tree yet *and* it had some merge conflicts resolved. `BACKPORT:` means the patch was in upstream already and only needed some merge conflicts resolved. So please use `BACKPORT:`.",
+      "parentUuid": "a5941fbe_4356cf3a",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "03cdb075_83bf9e76",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "For the upstream patch that added the pci_find_ext_capability() call in the first place is in the Linus\u0027s tree(stable): https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id\u003d951b7ccc54591ba48755b5e0c7fc8b9623a64640\n\nThis patch already includes the changes from the above patches. Do you think it is necessary to add another CL to separate it?",
       "parentUuid": "5610428e_4f491ace",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a1d549_98e64561",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-10T03:46:34Z",
+      "side": 1,
+      "message": "Yes, we shouldn\u0027t mix different upstream changes in one CL.",
+      "parentUuid": "79106d97_94b15606",
       "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

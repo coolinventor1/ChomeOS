@@ -74,6 +74,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a6b0aed_7ea33511",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1547397
+      },
+      "writtenOn": "2025-09-10T06:18:07Z",
+      "side": 1,
+      "message": "Thank you for your explanation, I understand.",
+      "parentUuid": "05cfc842_b16cfc75",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03cdb075_83bf9e76",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "Yes, we shouldn\u0027t mix different upstream changes in one CL.",
       "parentUuid": "79106d97_94b15606",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86d7413_b3e4d5e0",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1547397
+      },
+      "writtenOn": "2025-09-10T06:18:07Z",
+      "side": 1,
+      "message": "Ok, I will create a new CL with the above upstream patch.",
+      "parentUuid": "97a1d549_98e64561",
       "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

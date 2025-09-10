@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cfc842_b16cfc75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-10T03:47:31Z",
+      "side": 1,
+      "message": "Please take a look at https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#upstream-backport-fromlist-and-you for refrence of how to describe various types of cherry picks.",
+      "parentUuid": "5c2348d2_a802f01b",
+      "revId": "cded366e900c63f0d15f0f15a12556bb3a4d2953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "03cdb075_83bf9e76",

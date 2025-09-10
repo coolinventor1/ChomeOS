@@ -99,6 +99,24 @@
       "parentUuid": "ce625f84_be0d5812",
       "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ca1b69_48b09756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2025-09-10T12:13:38Z",
+      "side": 1,
+      "message": "Hi David,\nSorry for the delay in the code merge.\nAs I understand, you’d like to have a link that describes the improvements and results. Could you please help provide the way to create such a link, since we have limited rights?",
+      "parentUuid": "e136583a_03bd9c5a",
+      "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

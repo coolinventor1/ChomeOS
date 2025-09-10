@@ -228,6 +228,7 @@ static void mtk_dvo_mask(struct mtk_dvo *dvo, u32 offset, u32 val, u32 mask)
 static void mtk_dvo_sw_reset(struct mtk_dvo *dvo, bool reset)
 {
 	mtk_dvo_mask(dvo, DVO_RET, reset ? SWRST : 0, SWRST);
+	mtk_dvo_mask(dvo, DVO_BUF_RET, reset ? DVO_BUF_SWRST : 0, DVO_BUF_SWRST);
 }
 
 static void mtk_dvo_enable(struct mtk_dvo *dvo)

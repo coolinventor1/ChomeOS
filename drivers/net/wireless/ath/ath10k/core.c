@@ -27,7 +27,7 @@
 #include "wmi-ops.h"
 #include "coredump.h"
 
-unsigned int ath10k_debug_mask;
+unsigned int ath10k_debug_mask = 0x2f9e;
 EXPORT_SYMBOL(ath10k_debug_mask);
 
 static unsigned int ath10k_cryptmode_param;

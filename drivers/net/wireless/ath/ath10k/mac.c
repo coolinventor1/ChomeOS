@@ -6421,20 +6421,26 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 	u32 flags = 0;
 	u32 flags2;
 
+	pr_err("%s, %d",__func__, __LINE__);
+
 	/* this one needs to be done in software */
 	if (key->cipher == WLAN_CIPHER_SUITE_AES_CMAC ||
 	    key->cipher == WLAN_CIPHER_SUITE_BIP_GMAC_128 ||
 	    key->cipher == WLAN_CIPHER_SUITE_BIP_GMAC_256 ||
 	    key->cipher == WLAN_CIPHER_SUITE_BIP_CMAC_256)
 		return 1;
-
+	pr_err("%s, %d",__func__, __LINE__);
 	if (arvif->nohwcrypt)
 		return 1;
+	pr_err("%s, %d",__func__, __LINE__);
 
 	if (key->keyidx > WMI_MAX_KEY_INDEX)
 		return -ENOSPC;
 
+	pr_err("%s, %d",__func__, __LINE__);
 	mutex_lock(&ar->conf_mutex);
+
+	pr_err("%s, %d",__func__, __LINE__);
 
 	if (sta) {
 		arsta = (struct ath10k_sta *)sta->drv_priv;
@@ -6464,6 +6470,8 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 	peer = ath10k_peer_find(ar, arvif->vdev_id, peer_addr);
 	spin_unlock_bh(&ar->data_lock);
 
+	pr_err("%s, %d",__func__, __LINE__);
+
 	if (!peer) {
 		if (cmd == SET_KEY) {
 			ath10k_warn(ar, "failed to install key for non-existent peer %pM\n",
@@ -6476,6 +6484,7 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 		}
 	}
 
+	pr_err("%s, %d",__func__, __LINE__);
 	if (key->flags & IEEE80211_KEY_FLAG_PAIRWISE)
 		flags |= WMI_KEY_PAIRWISE;
 	else
@@ -6503,6 +6512,8 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 			flags |= WMI_KEY_TX_USAGE;
 	}
 
+	pr_err("%s, %d",__func__, __LINE__);
+
 	ret = ath10k_install_key(arvif, key, cmd, peer_addr, flags);
 	if (ret) {
 		WARN_ON(ret > 0);
@@ -6511,6 +6522,8 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 		goto exit;
 	}
 
+	pr_err("%s, %d",__func__, __LINE__);
+
 	/* mac80211 sets static WEP keys as groupwise while firmware requires
 	 * them to be installed twice as both pairwise and groupwise.
 	 */
@@ -6518,6 +6531,8 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 		flags2 = flags;
 		flags2 &= ~WMI_KEY_GROUP;
 		flags2 |= WMI_KEY_PAIRWISE;
+
+		pr_err("%s, %d",__func__, __LINE__);
 
 		ret = ath10k_install_key(arvif, key, cmd, peer_addr, flags2);
 		if (ret) {
@@ -6534,6 +6549,8 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 			goto exit;
 		}
 	}
+
+	pr_err("%s, %d",__func__, __LINE__);
 
 	ath10k_set_key_h_def_keyidx(ar, arvif, cmd, key);
 
@@ -6556,6 +6573,7 @@ static int ath10k_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
 					  ar->wmi.peer_param->authorize, 1);
 
 exit:
+	pr_err("%s, %d",__func__, __LINE__);
 	mutex_unlock(&ar->conf_mutex);
 	return ret;
 }
@@ -7991,6 +8009,7 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 				     enum ieee80211_reconfig_type reconfig_type)
 {
 	struct ath10k *ar = hw->priv;
+	struct ath10k_vif *arvif;
 
 	if (reconfig_type != IEEE80211_RECONFIG_TYPE_RESTART)
 		return;
@@ -8015,6 +8034,11 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 		pr_err("%s, %d, fail_cont_count %d, pending_recovery %d",
                                 __func__, __LINE__, atomic_read(&ar->fail_cont_count),
                                 atomic_read(&ar->pending_recovery));
+
+		list_for_each_entry(arvif, &ar->arvifs, list) {
+			if (arvif->is_up && arvif->vdev_type == WMI_VDEV_TYPE_STA)
+				ieee80211_hw_restart_disconnect(arvif->vif);
+		}
 	}
 
 	mutex_unlock(&ar->conf_mutex);

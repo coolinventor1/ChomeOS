@@ -323,3 +323,9 @@
 &xhci0 {
 	status = "okay";
 };
+
+&dp_tx {
+	phy-by-link-rate;
+	phy-params = <0x221a1612 0x2425201a 0x00003028 0x0e080400 0x020b0600 0x00000008>;
+	phy-params-hbr2 = <0x20181410 0x22241e18 0x00003028 0x10080400 0x020c0600 0x00000008>;
+};

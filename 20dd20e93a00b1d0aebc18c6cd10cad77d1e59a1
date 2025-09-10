@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935439a1_20ebbf54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-09-10T03:17:08Z",
+      "side": 1,
+      "message": "Just curious\n\n\u003e https://lore.kernel.org/r/msgid://20220124190013.221601-2-ribalda@chromium.org\n\nDoes fromupstream generate such links?  This looks broken,\nit should be \nhttps://lore.kernel.org/all/20220124190013.221601-2-ribalda@chromium.org/",
+      "revId": "20dd20e93a00b1d0aebc18c6cd10cad77d1e59a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

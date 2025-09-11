@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9876be_f4b7b387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3965653
+      },
+      "writtenOn": "2025-09-11T11:07:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"rquired\" is a possible misspelling of \"required\".",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "d64840eaf5af8d3737e8ca71f3e3c9473ecf1f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

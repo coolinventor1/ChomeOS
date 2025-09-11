@@ -16,6 +16,23 @@
       "message": "I locally tested the build on hatch. Waiting for the CQ dry run to test more boards.",
       "revId": "e2abb0b88b86b0d7ebac470f517b8157e5d26180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d05ed60_fb644cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-09-11T04:47:34Z",
+      "side": 1,
+      "message": "LGTM:)",
+      "revId": "e2abb0b88b86b0d7ebac470f517b8157e5d26180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -127,6 +127,13 @@ static inline void pm_suspend_ignore_children(struct device *dev, bool enable)
  */
 static inline void pm_runtime_get_noresume(struct device *dev)
 {
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
+
+	if (name && !strcmp(name, "16710000.usb1")) {
+		pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count + 1);
+		dump_stack();
+	}
 	atomic_inc(&dev->power.usage_count);
 }
 
@@ -138,6 +145,13 @@ static inline void pm_runtime_get_noresume(struct device *dev)
  */
 static inline void pm_runtime_put_noidle(struct device *dev)
 {
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
+
+	if (name && !strcmp(name, "16710000.usb1")) {
+		pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count - 1);
+		dump_stack();
+	}
 	atomic_add_unless(&dev->power.usage_count, -1, 0);
 }
 

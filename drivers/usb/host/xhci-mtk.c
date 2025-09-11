@@ -794,6 +794,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 
 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
 	usb_wakeup_set(mtk, true);
+	xhci_err(xhci, "%s: Runtime Suspend Done !!!\n", __func__);
 	return 0;
 
 restart_poll_rh:
@@ -831,6 +832,7 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	}
 	set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	usb_hcd_poll_rh_status(hcd);
+	xhci_err(xhci, "%s: Runtime Resume Done !!!\n", __func__);
 	return 0;
 
 disable_clks:
@@ -845,7 +847,7 @@ static int __maybe_unused xhci_mtk_runtime_suspend(struct device *dev)
 	struct xhci_hcd_mtk  *mtk = dev_get_drvdata(dev);
 	struct xhci_hcd *xhci = hcd_to_xhci(mtk->hcd);
 	int ret = 0;
-
+	xhci_err(xhci, "%s: Runtime Suspend Start !!!\n", __func__);
 	if (xhci->xhc_state)
 		return -ESHUTDOWN;
 
@@ -861,6 +863,7 @@ static int __maybe_unused xhci_mtk_runtime_resume(struct device *dev)
 	struct xhci_hcd_mtk  *mtk = dev_get_drvdata(dev);
 	struct xhci_hcd *xhci = hcd_to_xhci(mtk->hcd);
 	int ret = 0;
+	xhci_err(xhci, "%s: Runtime Resume Start !!!\n", __func__);
 
 	if (xhci->xhc_state)
 		return -ESHUTDOWN;

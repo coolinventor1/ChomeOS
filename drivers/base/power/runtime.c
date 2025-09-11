@@ -1052,6 +1052,13 @@ EXPORT_SYMBOL_GPL(pm_schedule_suspend);
 static int rpm_drop_usage_count(struct device *dev)
 {
 	int ret;
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
+
+	if (name && !strcmp(name, "16710000.usb1")) {
+		pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count - 1);
+		dump_stack();
+	}
 
 	ret = atomic_sub_return(1, &dev->power.usage_count);
 	if (ret >= 0)
@@ -1159,12 +1166,19 @@ int __pm_runtime_resume(struct device *dev, int rpmflags)
 {
 	unsigned long flags;
 	int retval;
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
 
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe &&
 			dev->power.runtime_status != RPM_ACTIVE);
 
-	if (rpmflags & RPM_GET_PUT)
+	if (rpmflags & RPM_GET_PUT) {
+		if (name && !strcmp(name, "16710000.usb1")) {
+			pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count + 1);
+			dump_stack();
+		}
 		atomic_inc(&dev->power.usage_count);
+	}
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = rpm_resume(dev, rpmflags);
@@ -1200,6 +1214,8 @@ int pm_runtime_get_if_active(struct device *dev, bool ign_usage_count)
 {
 	unsigned long flags;
 	int retval;
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	if (dev->power.disable_depth > 0) {
@@ -1208,8 +1224,16 @@ int pm_runtime_get_if_active(struct device *dev, bool ign_usage_count)
 		retval = 0;
 	} else if (ign_usage_count) {
 		retval = 1;
+		if (name && !strcmp(name, "16710000.usb1")) {
+			pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count + 1);
+			dump_stack();
+		}
 		atomic_inc(&dev->power.usage_count);
 	} else {
+		if (name && !strcmp(name, "16710000.usb1")) {
+			pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count + 1);
+			dump_stack();
+		}
 		retval = atomic_inc_not_zero(&dev->power.usage_count);
 	}
 	trace_rpm_usage(dev, 0);
@@ -1544,10 +1568,17 @@ EXPORT_SYMBOL_GPL(devm_pm_runtime_enable);
  */
 void pm_runtime_forbid(struct device *dev)
 {
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
+
 	spin_lock_irq(&dev->power.lock);
 	if (!dev->power.runtime_auto)
 		goto out;
 
+	if (name && !strcmp(name, "16710000.usb1")) {
+		pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count + 1);
+		dump_stack();
+	}
 	dev->power.runtime_auto = false;
 	atomic_inc(&dev->power.usage_count);
 	rpm_resume(dev, 0);
@@ -1637,12 +1668,18 @@ EXPORT_SYMBOL_GPL(pm_runtime_irq_safe);
 static void update_autosuspend(struct device *dev, int old_delay, int old_use)
 {
 	int delay = dev->power.autosuspend_delay;
+	const char* name = dev_name(dev);
+	int usage_count = atomic_read(&dev->power.usage_count);
 
 	/* Should runtime suspend be prevented now? */
 	if (dev->power.use_autosuspend && delay < 0) {
 
 		/* If it used to be allowed then prevent it. */
 		if (!old_use || old_delay >= 0) {
+			if (name && !strcmp(name, "16710000.usb1")) {
+				pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count + 1);
+				dump_stack();
+			}
 			atomic_inc(&dev->power.usage_count);
 			rpm_resume(dev, 0);
 		} else {
@@ -1654,8 +1691,13 @@ static void update_autosuspend(struct device *dev, int old_delay, int old_use)
 	else {
 
 		/* If it used to be prevented then allow it. */
-		if (old_use && old_delay < 0)
+		if (old_use && old_delay < 0) {
+			if (name && !strcmp(name, "16710000.usb1")) {
+				pr_notice("%s(%s) usage_count: %d -> %d\n", __func__, name, usage_count, usage_count - 1);
+				dump_stack();
+			}
 			atomic_dec(&dev->power.usage_count);
+		}
 
 		/* Maybe we can autosuspend now. */
 		rpm_idle(dev, RPM_AUTO);

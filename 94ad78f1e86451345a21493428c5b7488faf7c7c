@@ -33,6 +33,23 @@
       "message": "Looks good to me. We have to wait for the merge window so please wait until the next release branch is created (Mon, Sep 29, 2025).\n\nAlso, should this patch be cherry-picked into other kernel branches as well? I\u0027m wondering why 6.6 is chosen (maybe since your Chromebook device is running the 6.6 kernel?)\n\nThank you!",
       "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f3d921_dc705472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-11T11:12:25Z",
+      "side": 1,
+      "message": "It looks like it\u0027s failing to build:\n```\nchromeos-kernel-6_6-6.6.88-r1138: /mnt/host/source/src/third_party/kernel/v6.6/drivers/mmc/host/sdhci-pci-gli.c:1376:9: error: \nchromeos-kernel-6_6-6.6.88-r1138:       call to undeclared function \u0027sdhci_gli_mask_replay_timer_timeout\u0027; ISO C99\nchromeos-kernel-6_6-6.6.88-r1138:       and later do not support implicit function declarations\nchromeos-kernel-6_6-6.6.88-r1138:       [-Wimplicit-function-declaration]\nchromeos-kernel-6_6-6.6.88-r1138:  1376 |         sdhci_gli_mask_replay_timer_timeout(pdev);\n```",
+      "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

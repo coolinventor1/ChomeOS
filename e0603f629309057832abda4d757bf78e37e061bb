@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a78bf3d_61923cc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T10:28:46Z",
+      "side": 1,
+      "message": "Sulieman is from (another) kernel team for code-owners review. For code-owners votes, please add chromeos-kernel-owners-reviews@ instead of adding a person directly.",
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82612b3d_2ad4a17c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T10:28:46Z",
+      "side": 1,
+      "message": "Remove the blank line here.",
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8813fd4_f12183d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T10:28:46Z",
+      "side": 1,
+      "message": "This nodes looks the same as the one used in the reference board, while the only difference is the `post-power-on-delay-ms` property.\nIs there a reason to add this node here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ad3a77_f899c233",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T10:28:46Z",
+      "side": 1,
+      "message": "Sort these nodes by the \u0027reg\u0027 property. So, move this before the elan one.",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

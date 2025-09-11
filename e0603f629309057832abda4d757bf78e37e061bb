@@ -79,6 +79,30 @@
       },
       "revId": "e0603f629309057832abda4d757bf78e37e061bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf16e1d_d31e6352",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T10:29:41Z",
+      "side": 1,
+      "message": "Or maybe we should remove the `power-power-on-delay-ms` in `mt8189-skywalker.dtsi`? We checked the datasheet and that doesn\u0027t seem to be correct...",
+      "parentUuid": "f8813fd4_f12183d9",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

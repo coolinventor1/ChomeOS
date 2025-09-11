@@ -22,6 +22,30 @@
       },
       "revId": "d64840eaf5af8d3737e8ca71f3e3c9473ecf1f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68472ca_1296cfdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-11T11:19:51Z",
+      "side": 1,
+      "message": "Given that this patch is already accepted by the maintainers, I prefer to keep the typo to make it exactly the same as the upstream kernel.",
+      "parentUuid": "ab9876be_f4b7b387",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "d64840eaf5af8d3737e8ca71f3e3c9473ecf1f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

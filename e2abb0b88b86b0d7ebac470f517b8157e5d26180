@@ -67,6 +67,23 @@
       "message": "The CQ dry runs are failing due to network errors. I suspect that this is an infra issue and not a kernel bug, but I\u0027m going to try one more dry run overnight (tz\u003dPDT). If that run fails, then I\u0027ll begin investigating and poking infra folks.",
       "revId": "e2abb0b88b86b0d7ebac470f517b8157e5d26180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca98703b_edfca95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-09-12T22:25:53Z",
+      "side": 1,
+      "message": "tl;dr I think puff is failing due to infra/hw flake.\n\nI inspected yesterday\u0027s CQ dry run results. Yesterday, puff passed the dry run (https://ci.chromium.org/ui/p/chromeos/builders/puff/puff-cq/b8703999999937277297/overview) with the full CL chain applied. But in later runs (including today)puff is failing at cq-minimal_[puff]-shard-0 - status_dut_unreachable_post_provision. Therefore I infer that this is a device flake will do CQ+2 now.",
+      "revId": "e2abb0b88b86b0d7ebac470f517b8157e5d26180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

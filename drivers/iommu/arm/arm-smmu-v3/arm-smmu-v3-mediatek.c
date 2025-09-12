@@ -256,8 +256,8 @@ static int mtk_smmu_pm_get(struct device *dev, uint32_t smmu_type)
 
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_GET);
 	if (ret) {
-		dev_dbg(dev, "%s, smc call fail. ret:%d, type:%u\n", __func__, ret, smmu_type);
-		return -ENODEV;
+		dev_info(dev, "%s, smc call fail. ret:%d, type:%u\n", __func__, ret, smmu_type);
+		return 0;
 	}
 	return 0;
 }
@@ -268,7 +268,7 @@ static int mtk_smmu_pm_put(struct device *dev, uint32_t smmu_type)
 
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_PUT);
 	if (ret) {
-		dev_dbg(dev, "%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
+		dev_info(dev, "%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
 		return -EINVAL;
 	}
 	return 0;
@@ -484,9 +484,11 @@ static int mtk_smmu_power_get(struct arm_smmu_device *smmu)
 	struct mtk_smmu_v3 *mtk_smmuv3 = to_mtk_smmu_v3(smmu);
 	const struct mtk_smmu_v3_plat *plat_data = mtk_smmuv3->plat_data;
 
+	dev_info(smmu->dev, "Jarried 0\n");
 	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN) ||
 	    MTK_SMMU_HAS_FLAG(plat_data, SMMU_SKIP_PM_CLK))
 		return 0;
+	dev_info(smmu->dev, "Jarried 1\n");
 
 	return mtk_smmu_pm_get(smmu->dev, plat_data->smmu_type);
 }

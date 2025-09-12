@@ -521,7 +521,7 @@
 	firmware: firmware {
 		mtk-svp-heap {
 			compatible = "mediatek,secure-heap";
-			memory-region = <&restricted_region>;
+			//memory-region = <&restricted_region>;
 		};
 
 		optee {
@@ -575,21 +575,21 @@
 		#size-cells = <2>;
 		ranges;
 
-		adsp_mem_reserved: adsp-mem-region@90000000 {
+		adsp_mem_reserved: adsp-mem-region@160000000 {
 			compatible = "mediatek,adsp-reserved-memory";
-			reg = <0 0x90000000 0 0x600000>;
+			reg = <0 0x160000000 0 0x600000>;
 			no-map;
 		};
 
-		afe_dma_mem_reserved: snd-dma-mem-region@90600000 {
+		afe_dma_mem_reserved: snd-dma-mem-region@160600000 {
 			compatible = "shared-dma-pool";
-			reg = <0 0x90600000 0 0x200000>;
+			reg = <0 0x160600000 0 0x200000>;
 			no-map;
 		};
 
-		adsp_dma_mem_reserved: adsp-dma-mem-region@90800000 {
+		adsp_dma_mem_reserved: adsp-dma-mem-region@160800000 {
 			compatible = "shared-dma-pool";
-			reg = <0 0x90800000 0 0x100000>;
+			reg = <0 0x160800000 0 0x100000>;
 			no-map;
 		};
 
@@ -617,12 +617,12 @@
 			reg = <0x0 0xa2000000 0x0 0x1000000>;
 			no-map;
 		};
-
-		restricted_region: secure-region@a3000000 {
-			compatible = "mediatek,dynamic-restricted-region";
-			reg = <0 0xa3000000 0 0x1bc00000>; /* 444MB */
-			no-map;
-		};
+		
+		//restricted_region: secure-region@a3000000 {
+		//	compatible = "mediatek,dynamic-restricted-region";
+	//		reg = <0 0xa3000000 0 0x1bc00000>; /* 444MB */
+	//		no-map;
+	//	};
 
 		apu_smmu_reserve_memory0: apu-smmu-reserve-memory0 {
 			compatible = "mediatek,apu-smmu-resv-mem";
@@ -1556,6 +1556,100 @@
 			interrupt-controller;
 			interrupts = <GIC_SPI 396 IRQ_TYPE_LEVEL_HIGH 0>;
 			#interrupt-cells = <2>;
+		};
+
+		sspm: sspm@1c300000 {
+		compatible = "mediatek,sspm";
+		reg = <0 0x1c300000 0 0x40000>,
+			<0 0x1c340000 0 0x10000>,
+			<0 0x1c380000 0 0x80>;
+
+		reg-names = "sspm_base",
+				"cfgreg",
+				"mbox_share";
+
+		interrupts = <GIC_SPI 812 IRQ_TYPE_LEVEL_HIGH 0>;
+
+		interrupt-names = "ipc";
+		sspm-res-ram-start = <0x0>;
+		sspm-res-ram-size = <0x110000>; /* 1M + 64K, shared mem size*/
+
+		/*  reserved memory ID need to align sspm_resrvedmem_define.h */
+		/* <reserved memory ID, size> */
+		sspm-mem-tbl = <0 0x100100>, /* logger */
+				<1 0x0>, /* pwarp */
+				<2 0x0>, /* pmic */
+				<3 0x1800>, /* upd */
+				<4 0x1000>, /* qos */
+				<5 0x2000>, /* swpm */
+				<6 0x9000>, /* smi */
+				<7 0x1000>, /* gpu */
+				<8 0x1000>; /* slbc */
+
+		sspm-share-region-base = <0x38000>; /* 224K */
+		sspm-share-region-size = <0x8000>; /* 32K */
+		};
+
+		dramc: dramc@10230000 {
+			compatible = "mediatek,mt8196-dramc",
+					"mediatek,common-dramc";
+			reg = <0 0x10230000 0 0x2000>, /* DRAMC AO CHA */
+				<0 0x10240000 0 0x2000>, /* DRAMC AO CHB */
+				<0 0x10250000 0 0x2000>, /* DRAMC AO CHC */
+				<0 0x10260000 0 0x2000>, /* DRAMC AO CHD */
+				<0 0x10234000 0 0x1000>, /* DRAMC NAO CHA */
+				<0 0x10244000 0 0x1000>, /* DRAMC NAO CHB */
+				<0 0x10254000 0 0x1000>, /* DRAMC NAO CHC */
+				<0 0x10264000 0 0x1000>, /* DRAMC NAO CHD */
+				<0 0x10238000 0 0x2000>, /* DDRPHY AO CHA */
+				<0 0x10248000 0 0x2000>, /* DDRPHY AO CHB */
+				<0 0x10258000 0 0x2000>, /* DDRPHY AO CHC */
+				<0 0x10268000 0 0x2000>, /* DDRPHY AO CHD */
+				<0 0x10236000 0 0x2000>, /* DDRPHY NAO CHA */
+				<0 0x10246000 0 0x2000>, /* DDRPHY NAO CHB */
+				<0 0x10256000 0 0x2000>, /* DDRPHY NAO CHC */
+				<0 0x10266000 0 0x2000>, /* DDRPHY NAO CHD */
+				<0 0x10006000 0 0x1000>; /* SLEEP BASE */
+			mr4-version = <0>;
+			mr4-rg = <0x0090 0x0000ffff 0>;
+			fmeter-version = <3>;
+			use-real-freq = <1>;
+			crystal-freq = <26>;
+			pll-id = <0x0e98 0x02000000 25>;
+			shu-lv = <0x0e98 0x0000c000 14>;
+			shu-of = <0x700>;
+			sdmpcw = <0x0908 0x0007fff8 3>,
+					<0x0928 0x0007fff8 3>;
+			posdiv = <0x090c 0x00003800 11>,
+					<0x092c 0x00003800 11>;
+			fbksel = <0x0910 0x00000040 6>,
+					<0x0910 0x00000040 6>;
+			dqsopen = <0x0d94 0x04000000 26>,
+					<0x0d94 0x04000000 26>;
+			async-ca = <0x0d08 0x00000001 0>,
+					<0x0d08 0x00000001 0>;
+			dq-ser-mode = <0x0dc4 0x00000018 3>,
+					<0x0dc4 0x00000018 3>;
+			fmeter-v3-update = <1>;
+		};
+
+		emichn: emichn@10235000 {
+			compatible = "mediatek,common-emichn";
+			reg = <0 0x10235000 0 0x1000>,
+				<0 0x10245000 0 0x1000>,
+				<0 0x10255000 0 0x1000>,
+				<0 0x10265000 0 0x1000>;
+		};
+
+		emicen: emicen@10469000 {
+			compatible = "mediatek,mt6877-emicen";
+			reg = <0 0x10469000 0 0x1000>,
+				<0 0x10569000 0 0x1000>;
+			mediatek,emi-reg = <&emichn>;
+		};
+		emiisu {
+			compatible = "mediatek,common-emiisu";
+			ctrl-intf = <1>;
 		};
 
 		memory-controller@10236000 {

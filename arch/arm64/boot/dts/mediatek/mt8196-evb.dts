@@ -26,7 +26,12 @@
 
 	/* chosen */
 	chosen: chosen {
-		stdout-path = "serial0:115200n8";
+	bootargs = "console=tty0 earlycon=uart8250,mmio32,0x16000000 \
+				rdinit=/linuxrc \
+				loglevel=8 \
+			    clk_ignore_unused pd_ignore_unused";
+		stdout-path = "serial0:921600n8";
+		kaslr-seed = <0 0>;
 	};
 
 	panel: panel {

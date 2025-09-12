@@ -1140,8 +1140,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8189-edp-dvo",
 	  .data = (void *)MTK_DVO },
-	{ .compatible = "mediatek,mt8196-edp-dvo",
-	  .data = (void *)MTK_DVO },
+	//{ .compatible = "mediatek,mt8196-edp-dvo",
+	//  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8196-vdisp-ao",
 	  .data = (void *)MTK_VDISP_AO },
 	{ }

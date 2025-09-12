@@ -50,6 +50,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8703988511741845105) is being automatically retried for the following reasons:\n- Some tests are now retryable:puff-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "e2abb0b88b86b0d7ebac470f517b8157e5d26180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b00e1e0_e18e713e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-09-12T04:00:38Z",
+      "side": 1,
+      "message": "The CQ dry runs are failing due to network errors. I suspect that this is an infra issue and not a kernel bug, but I\u0027m going to try one more dry run overnight (tz\u003dPDT). If that run fails, then I\u0027ll begin investigating and poking infra folks.",
+      "revId": "e2abb0b88b86b0d7ebac470f517b8157e5d26180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

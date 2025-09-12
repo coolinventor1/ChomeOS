@@ -22,6 +22,30 @@
       },
       "revId": "45e60b0adda9c75a87142152e5ad473fb23cc64d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7807d33_f53f43a1",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-nau8825.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-09-12T08:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5892b3e_54583ff7",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 34
+      },
+      "revId": "45e60b0adda9c75a87142152e5ad473fb23cc64d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -67,6 +67,7 @@
 			"I2SOUT0", "ETDMOUT_HP_PIN",
 			"I2SIN0", "ETDMIN_HP_PIN",
 			"I2SIN0", "ETDMOUT_HP_PIN",
+			"IN1P", "Headset Mic",
 			"PCM 0 Playback", "ETDMOUT_HDMI_PIN",
 			"AP DMIC Capture", "AP_DMIC0_PIN",
 			"AP DMIC CH34 Capture", "AP_DMIC1_PIN";

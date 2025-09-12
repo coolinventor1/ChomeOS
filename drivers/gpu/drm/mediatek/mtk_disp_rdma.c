@@ -209,7 +209,7 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	 * threhold will not overflow
 	 */
 	if (RDMA_THRESHOLD_SIZE(rdma))
-		threshold = RDMA_THRESHOLD_SIZE(rdma);
+		threshold = rdma_fifo_size * 7 / 10;
 	else
 		threshold = rdma_fifo_size * 7 / 10;
 	reg = RDMA_FIFO_UNDERFLOW_EN |

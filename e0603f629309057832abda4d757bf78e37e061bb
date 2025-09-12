@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7696c5e5_68780b0c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1486294
+      },
+      "writtenOn": "2025-09-12T01:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82612b3d_2ad4a17c",
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8813fd4_f12183d9",
@@ -100,6 +118,54 @@
         "startChar": 1,
         "endLine": 49,
         "endChar": 16
+      },
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fed2943_5de75e6d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1486294
+      },
+      "writtenOn": "2025-09-12T01:56:44Z",
+      "side": 1,
+      "message": "Yes, touchpad is the same as the reference board.Use the previous properties.",
+      "parentUuid": "4bf16e1d_d31e6352",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "e0603f629309057832abda4d757bf78e37e061bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c995875_3ef56c09",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1486294
+      },
+      "writtenOn": "2025-09-12T01:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ad3a77_f899c233",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 29
       },
       "revId": "e0603f629309057832abda4d757bf78e37e061bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

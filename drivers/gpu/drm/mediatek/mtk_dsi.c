@@ -530,6 +530,7 @@ static void mtk_dsi_rxtx_control(struct mtk_dsi *dsi)
 	if (dsi->mode_flags & MIPI_DSI_MODE_NO_EOT_PACKET)
 		regval |= DIS_EOT;
 	writel(regval, dsi->regs + DSI_TXRX_CTRL(dsi->driver_data));
+	writel(0x3c, dsi->regs + 0x90);
 }
 
 static void mtk_dsi_ps_control(struct mtk_dsi *dsi, bool config_vact)
@@ -572,6 +573,7 @@ static void mtk_dsi_ps_control(struct mtk_dsi *dsi, bool config_vact)
 		writel(ps_wc, dsi->regs + DSI_HSTX_CKL_WC(dsi->driver_data));
 	}
 	writel(ps_val, dsi->regs + DSI_PSCTRL(dsi->driver_data));
+	writel(0x0, dsi->regs + 0x6c);
 }
 
 static void mtk_dsi_config_vdo_timing_per_frame_lp(struct mtk_dsi *dsi)
@@ -773,8 +775,6 @@ static void mtk_dsi_start(struct mtk_dsi *dsi)
 {
 	writel(0, dsi->regs + DSI_START);
 	writel(1, dsi->regs + DSI_START);
-	writel(0xc31, dsi->regs + 0x178);
-	writel(0x10, dsi->regs + 0x1dc);
 }
 
 static void mtk_dsi_stop(struct mtk_dsi *dsi)
@@ -852,7 +852,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 	int dli_relay_1tnp = 2;
 	u32 buf_con = 1554;
 	u32 data_rate_per_buf;
-
+	return;
 	dsi_buf_bpp = mtk_get_dsi_buffer_bpp(dsi->format);
 	mmsys_clk_rate = dsi->vm.pixelclock / 1000000;
 	if (!mmsys_clk_rate) {
@@ -1112,7 +1112,6 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_dsi_set_mode(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 1);
-pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_dsi_start(dsi);
 
 	dsi->enabled = true;
@@ -1157,27 +1156,13 @@ static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-	int k = 0;
 
 	if (dsi->refcount == 0)
 		return;
 pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_output_dsi_enable(dsi);
+	writel(0xc31, dsi->regs + 0x178);
 pr_info("bincai %s %d\n", __func__, __LINE__);
-		for (k = 0; k < 0x200; k += 16) {
-			pr_info("bincai 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			readl(dsi->regs + k),
-			readl(dsi->regs + k + 0x4),
-			readl(dsi->regs + k + 0x8),
-			readl(dsi->regs + k + 0xc));
-		}
-		for (k = 0x400; k < 0x440; k += 16) {
-			pr_info("bincai 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			readl(dsi->regs + k),
-			readl(dsi->regs + k + 0x4),
-			readl(dsi->regs + k + 0x8),
-			readl(dsi->regs + k + 0xc));
-		}
 }
 
 static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -1214,11 +1199,8 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 
 	if (mode->hdisplay > 3840)
 		return MODE_BAD_HVALUE;
-	if (mode->vdisplay > 2160)
+	if (mode->vdisplay > 2560)
 		return MODE_BAD_HVALUE;
-	pr_info("mode->clock: %d\n", mode->clock);
-	pr_info("dsi->lanes: %d\n", dsi->lanes);
-	pr_info("dsi->driver_data->max_linkrate_kbps: %d\n", dsi->driver_data->max_linkrate_kbps);
 	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps)
 		return MODE_OK;
 
@@ -1439,6 +1421,9 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 	u32 reg_val, cmdq_mask, i;
 	u32 reg_cmdq_off = dsi->driver_data->reg_cmdq_off;
 
+	for(i = 0; i < msg->tx_len; i++) {
+		pr_info("bincai tx_buf[%d] = %02x\n", i, tx_buf[i]);
+	}
 	if (MTK_DSI_HOST_IS_READ(type))
 		config = BTA;
 	else
@@ -1458,9 +1443,8 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 
 	for (i = 0; i < msg->tx_len; i++)
 		mtk_dsi_mask(dsi, (reg_cmdq_off + cmdq_off + i) & (~0x3U),
-			     (0xffUL << (((i + cmdq_off) & 3U) * 8U)),
-			     tx_buf[i] << (((i + cmdq_off) & 3U) * 8U));
-
+						(0xffUL << (((i + cmdq_off) & 3U) * 8U)),
+						tx_buf[i] << (((i + cmdq_off) & 3U) * 8U));
 	mtk_dsi_mask(dsi, reg_cmdq_off, cmdq_mask, reg_val);
 	mtk_dsi_mask(dsi, DSI_CMDQ_SIZE(dsi->driver_data), CMDQ_SIZE, cmdq_size);
 	if (dsi->driver_data->cmdq_long_packet_ctl) {
@@ -1682,6 +1666,7 @@ static const struct mtk_dsi_driver_data mt8189_dsi_driver_data = {
 	.support_per_frame_lp = true,
 	.dsi_vm_cmd_con = 0x200,
 	.max_linkrate_kbps = 2500000,
+	.dsi_shadow_dbg = 0xc00,
 };
 
 static const struct mtk_dsi_driver_data mt8196_dsi_driver_data = {

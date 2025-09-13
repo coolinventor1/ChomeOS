@@ -54,8 +54,8 @@ static int mtk_mipi_tx_pll_enable(struct clk_hw *hw)
 	void __iomem *base = mipi_tx->regs;
 	unsigned int txdiv, txdiv0;
 	u64 pcw;
-	pr_info("bincai %s %d\n", __func__, __LINE__);
-	dev_info(mipi_tx->dev, "enable: %u bps\n", mipi_tx->data_rate);
+
+	dev_dbg(mipi_tx->dev, "enable: %u bps\n", mipi_tx->data_rate);
 
 	if (mipi_tx->data_rate >= 2000000000) {
 		txdiv = 1;
@@ -99,7 +99,7 @@ static void mtk_mipi_tx_pll_disable(struct clk_hw *hw)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
 	void __iomem *base = mipi_tx->regs;
-	pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	mtk_phy_clear_bits(base + MIPITX_PLL_CON1, RG_DSI_PLL_EN);
 
 	mtk_phy_set_bits(base + MIPITX_PLL_PWR, AD_DSI_PLL_SDM_ISO_EN);
@@ -109,7 +109,6 @@ static void mtk_mipi_tx_pll_disable(struct clk_hw *hw)
 static long mtk_mipi_tx_pll_round_rate(struct clk_hw *hw, unsigned long rate,
 				       unsigned long *prate)
 {
-	pr_info("bincai %s %d\n", __func__, __LINE__);
 	return clamp_val(rate, 125000000, 2500000000);
 }
 
@@ -143,10 +142,8 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	void __iomem *base = mipi_tx->regs;
-	pr_info("bincai %s %d\n", __func__, __LINE__);
-	int k;
+
 	/* BG_LPF_EN / BG_CORE_EN */
-	
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN, base + MIPITX_LANE_CON);
 	usleep_range(30, 100);
 	writel(RG_DSI_BG_CORE_EN | RG_DSI_BG_LPF_EN, base + MIPITX_LANE_CON);
@@ -165,23 +162,17 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 		mtk_phy_update_field(base + MIPITX_VOLTAGE_SEL, RG_DSI_HSTX_LDO_REF_SEL, 0xd);
 
 	mtk_mipi_tx_config_calibration_data(mipi_tx);
-pr_info("bincai %s %d\n", __func__, __LINE__);
-	mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
-pr_info("bincai %s %d\n", __func__, __LINE__);
-		for (k = 0; k < 0x698; k += 16) {
-			pr_info("bincai 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			readl(mipi_tx->regs + k),
-			readl(mipi_tx->regs + k + 0x4),
-			readl(mipi_tx->regs + k + 0x8),
-			readl(mipi_tx->regs + k + 0xc));
-		}
+	if (mipi_tx->is_cphy)
+		mtk_phy_clear_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+	else
+		mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
 }
 
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	void __iomem *base = mipi_tx->regs;
-	pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	/* Switch ON each Lane */
 	mtk_phy_set_bits(base + MIPITX_D0_SW_CTL_EN, DSI_SW_CTL_EN);
 	mtk_phy_set_bits(base + MIPITX_D1_SW_CTL_EN, DSI_SW_CTL_EN);

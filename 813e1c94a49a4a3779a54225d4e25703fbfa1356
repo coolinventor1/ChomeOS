@@ -34,6 +34,24 @@
       "parentUuid": "aef00d47_d82d3519",
       "revId": "813e1c94a49a4a3779a54225d4e25703fbfa1356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b712e9_5b14f06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-15T06:48:37Z",
+      "side": 1,
+      "message": "Ah, I see.  I wasn\u0027t aware this is for an unreleased device.",
+      "parentUuid": "a68a053f_9446da42",
+      "revId": "813e1c94a49a4a3779a54225d4e25703fbfa1356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

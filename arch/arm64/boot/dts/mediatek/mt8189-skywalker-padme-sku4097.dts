@@ -57,10 +57,6 @@
 	status = "disabled";
 };
 
-&connector_hdmi {
-	status = "disabled";
-};
-
 &dsi_out {
 	remote-endpoint = <&panel_in>;
 };

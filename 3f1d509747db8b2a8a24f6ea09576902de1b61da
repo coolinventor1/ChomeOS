@@ -16,6 +16,23 @@
       "message": "Hi Pin-yen, please help review.",
       "revId": "3f1d509747db8b2a8a24f6ea09576902de1b61da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6bb4c5_183903ec",
+        "filename": "sound/soc/mediatek/mt8189/mt8189-nau8825.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-15T06:05:22Z",
+      "side": 1,
+      "message": "Sort the header file i.e. move this before nau8825.h",
+      "revId": "3f1d509747db8b2a8a24f6ea09576902de1b61da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

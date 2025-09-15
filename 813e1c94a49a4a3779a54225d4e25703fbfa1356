@@ -16,6 +16,24 @@
       "message": "Per go/cros-kernel-merge-control, the merge window isn\u0027t open yet.",
       "revId": "813e1c94a49a4a3779a54225d4e25703fbfa1356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68a053f_9446da42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-15T03:11:39Z",
+      "side": 1,
+      "message": "This is for a new device, and only for a new device. Per the FAQ this should be allowed outside the merge window.",
+      "parentUuid": "aef00d47_d82d3519",
+      "revId": "813e1c94a49a4a3779a54225d4e25703fbfa1356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

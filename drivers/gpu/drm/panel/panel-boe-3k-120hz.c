@@ -54,6 +54,7 @@ struct boe {
 	unsigned int gate_ic;
 	bool display_dual_swap;
 	struct drm_dsc_config dsc;
+	bool dsc_enable;
 	char pps_table[128];
 };
 #define boe_dcs_write_seq(ctx, seq...)                                     \
@@ -690,7 +691,7 @@ static int boe_disable(struct drm_panel *panel)
 		ctx->backlight->props.power = FB_BLANK_POWERDOWN;
 		backlight_update_status(ctx->backlight);
 	}
-	lcd_bl_set_led_brightness(0x0);
+	//lcd_bl_set_led_brightness(0x0);
 	ctx->enabled = false;
 	pr_info("%s---\n", __func__);
 	return 0;
@@ -733,10 +734,12 @@ static int boe_prepare(struct drm_panel *panel)
 {
 	struct boe *ctx = panel_to_boe(panel);
 	int ret;
-	pr_info("%s+++\n", __func__);
+	pr_info("%s+++ %d\n", __func__, __LINE__);
+	dump_stack();
 	if (ctx->prepared)
 		return 0;
 	if (ctx->gate_ic == 0) {
+		pr_info("%s+++ %d\n", __func__, __LINE__);
 		ctx->bias_pos =
 			devm_gpiod_get_index(ctx->dev, "bias", 0, GPIOD_OUT_HIGH);
 		gpiod_set_value(ctx->bias_pos, 1);
@@ -779,9 +782,6 @@ static int boe_enable(struct drm_panel *panel)
 		_gate_ic_backlight_set(0xFFF);
 	}
 
-	lcd_bl_set_led_brightness(0xFF7);
-	pr_info("%s, line=%d\n", __func__, __LINE__);
-
 	ctx->enabled = true;
 	pr_info("%s---\n", __func__);
 	return 0;
@@ -802,16 +802,21 @@ static int boe_get_modes(struct drm_panel *panel,
 					struct drm_connector *connector)
 {
 	struct drm_display_mode *mode;
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	mode = drm_mode_duplicate(connector->dev, &default_mode);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	if (!mode) {
 		pr_info("failed to add mode %ux%ux@%u\n",
 			default_mode.hdisplay, default_mode.vdisplay,
 			drm_mode_vrefresh(&default_mode));
 		return -ENOMEM;
 	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	drm_mode_set_name(mode);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
 	drm_mode_probed_add(connector, mode);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	connector->display_info.width_mm = 273;
 	connector->display_info.height_mm = 171;
 	return 1;
@@ -857,6 +862,7 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 	dsi->lanes = 4;
 	dsi->format = MIPI_DSI_FMT_RGB888;
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE;
+	ctx->dsc_enable = true;
 	backlight = of_parse_phandle(dev->of_node, "backlight", 0);
 	if (backlight) {
 		ctx->backlight = of_find_backlight_by_node(backlight);
@@ -875,6 +881,7 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 		pr_info("%s, Find gate-ic, value=%d\n", __func__, value);
 		ctx->gate_ic = value;
 	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	if (ctx->gate_ic == 0) {
 		ctx->bias_pos = devm_gpiod_get_index(dev, "bias", 0, GPIOD_OUT_HIGH);
 		if (IS_ERR(ctx->bias_pos)) {
@@ -891,12 +898,14 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 		}
 		devm_gpiod_put(dev, ctx->bias_neg);
 	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
 	if (IS_ERR(ctx->reset_gpio)) {
 		dev_err(dev, "cannot get reset-gpios %ld\n",
 			PTR_ERR(ctx->reset_gpio));
 		return PTR_ERR(ctx->reset_gpio);
 	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	devm_gpiod_put(dev, ctx->reset_gpio);
 	/*
 	 * ctx->hwen = devm_gpiod_get(dev, "pm-enable", GPIOD_OUT_HIGH);
@@ -909,17 +918,8 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 	 */
 	//ctx->prepared = true; //need to remove, otherwise it will not be lighted up
 	//ctx->enabled = true; //need to remove, otherwise it will not be lighted up
-	drm_panel_init(&ctx->panel, dev, &boe_drm_funcs, DRM_MODE_CONNECTOR_DSI);
-	ctx->panel.dev = dev;
-	ctx->panel.funcs = &boe_drm_funcs;
-	drm_panel_add(&ctx->panel);
-	ret = mipi_dsi_attach(dsi);
-	if (ret < 0) {
-		drm_panel_remove(&ctx->panel);
-		dev_err(dev, "mipi_dsi_attach fail, ret=%d\n", ret);
-		return -EPROBE_DEFER;
-	}
-
+	
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	if (1) {
 		ctx->dsc.dsc_version_major = 1;
 		ctx->dsc.dsc_version_minor = 1;
@@ -1027,7 +1027,7 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 		ctx->dsc.initial_scale_value = 32;
 		if (ret < 0)
 			dev_warn(dev, "drm_dsc_setup_rc_params ret %d\n", ret);
-
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 		//drm_dsc_compute_rc_parameters(&ctx->dsc);
 		ctx->dsc.slice_chunk_size = 736;
 		ctx->dsc.initial_dec_delay = 656;
@@ -1039,9 +1039,27 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 		ctx->dsc.slice_bpg_offset = 940;
 		dev_dbg(dev, "boe 3K enable dsc\n");
 	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	dsi->dsc = &ctx->dsc;
 	ctx->dsi = dsi;
-
+	pr_info(" dsi->dsc->nfl_bpg_offset %d, %s @%d +++\n", dsi->dsc->nfl_bpg_offset, __func__, __LINE__);
+	pr_info(" dsi->dsc->final_offset %d, %s @%d +++\n", dsi->dsc->final_offset, __func__, __LINE__);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	drm_panel_init(&ctx->panel, dev, &boe_drm_funcs, DRM_MODE_CONNECTOR_DSI);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	ctx->panel.dev = dev;
+	ctx->panel.funcs = &boe_drm_funcs;
+	drm_panel_add(&ctx->panel);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	ret = mipi_dsi_attach(dsi);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	if (ret < 0) {
+		drm_panel_remove(&ctx->panel);
+		dev_err(dev, "mipi_dsi_attach fail, ret=%d\n", ret);
+		return -EPROBE_DEFER;
+	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	pr_info("%s-\n", __func__);
 	return ret;
 }

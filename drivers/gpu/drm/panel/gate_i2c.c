@@ -207,11 +207,11 @@ EXPORT_SYMBOL_GPL(_gate_ic_i2c_write_bytes);
 void _gate_ic_Power_on(void)
 {
 	struct gate_ic_client *gate_client = i2c_get_clientdata(_gate_ic_i2c_client);
-
+	dump_stack();
 	pr_info("%s+: status = (%d, %d)\n", __func__,
 		atomic_read(&gate_client->gate_ic_power_status),
 		atomic_read(&gate_client->backlight_status));
-
+	dump_stack();
 	if (IS_ERR(gate_client->pinctrl)) {
 		pr_info("ERROR!! pinctrl is error!\n");
 	} else if (!atomic_read(&gate_client->gate_ic_power_status)) {

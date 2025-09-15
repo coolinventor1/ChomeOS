@@ -49,8 +49,11 @@
 #define DSI_CON_CTRL(data)		(0x10 + (data)->reg_20_ofs)
 #define DSI_RESET			BIT(0)
 #define DSI_EN				BIT(1)
-#define DPHY_RESET			BIT(2)
-#define DSI_CM_MODE_WAIT_DATA_EVERY_LINE_EN	BIT(24)
+#define DPHY_RESET BIT(2)
+#define DSI_DUAL_EN BIT(4)
+#define CON_CTRL_FLD_REG_DUAL_EN REG_FLD_MSB_LSB(4, 4)
+#define DSI_CM_MODE_WAIT_DATA_EVERY_LINE_EN BIT(24)
+#define DSI_CM_WAIT_FIFO_FULL_EN BIT(27)
 
 #define DSI_MODE_CTRL(data)		(0x14 + (data)->reg_20_ofs)
 #define MODE				(3)
@@ -279,6 +282,7 @@ struct mtk_dsi {
 	wait_queue_head_t irq_wait_queue;
 	const struct mtk_dsi_driver_data *driver_data;
 	struct drm_dsc_config *dsc_config;
+	struct mipi_dsi_device *device;
 	bool dsc_enable;
 };
 
@@ -356,6 +360,21 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	writel(timcon2, dsi->regs + DSI_PHY_TIMECON2(dsi->driver_data));
 	writel(timcon3, dsi->regs + DSI_PHY_TIMECON3(dsi->driver_data));
 }
+#if 0 //dual
+static void mtk_dsi_dual_enable(struct mtk_dsi *dsi, bool enable)
+{
+	u32 temp;
+
+	if (!dsi || !dsi->driver_data) {
+		dev_err(dsi->dev,"%s:%d NULL Pointer\n", __func__, __LINE__);
+		return;
+	}
+
+	temp = readl(dsi->regs + DSI_CON_CTRL(dsi->driver_data));
+	writel((temp & ~DSI_DUAL_EN) | (enable ? DSI_DUAL_EN : 0),
+	       dsi->regs + DSI_CON_CTRL(dsi->driver_data));
+}
+#endif
 
 static void mtk_dsi_enable(struct mtk_dsi *dsi)
 {
@@ -997,7 +1016,7 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	mtk_dsi_clk_hs_mode(dsi, 1);
 
 	mtk_dsi_start(dsi);
-
+	dev_info(dsi->dev, "dsi enable, %s@%d\n",  __func__, __LINE__);
 	dsi->enabled = true;
 }
 
@@ -1005,7 +1024,7 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 {
 	if (!dsi->enabled)
 		return;
-
+	dev_info(dsi->dev, "dsi disable, %s@%d\n",  __func__, __LINE__);
 	dsi->enabled = false;
 }
 
@@ -1013,10 +1032,10 @@ static int mtk_dsi_bridge_attach(struct drm_bridge *bridge,
 				 enum drm_bridge_attach_flags flags)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-
+	dev_info(dsi->dev, " %s@%d\n",  __func__, __LINE__);
 	if (dsi->is_slave)
 		return 0;
-
+	dev_info(dsi->dev, " %s@%d\n",  __func__, __LINE__);
 	/* Attach the panel or bridge to the dsi bridge */
 	return drm_bridge_attach(bridge->encoder, dsi->next_bridge,
 				 &dsi->bridge, flags);
@@ -1027,42 +1046,45 @@ static void mtk_dsi_bridge_mode_set(struct drm_bridge *bridge,
 				    const struct drm_display_mode *adjusted)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-
-	if (dsi->is_slave)
-		return ;
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	drm_display_mode_to_videomode(adjusted, &dsi->vm);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	if (!dsi->is_slave || dsi->slave_dsi) {
 		drm_display_mode_to_videomode(adjusted, &dsi->slave_dsi->vm);
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	}
 }
 
 static void mtk_dsi_bridge_atomic_disable(struct drm_bridge *bridge,
 					  struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-
-	if (dsi->is_slave)
-		return;
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	mtk_output_dsi_disable(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	if (!dsi->is_slave || dsi->slave_dsi) {
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_output_dsi_disable(dsi->slave_dsi);
+	}
 }
 
 static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	if (dsi->refcount == 0)
 		return;
-
-	if (dsi->is_slave)
-		return;
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	mtk_output_dsi_enable(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	if (!dsi->is_slave || dsi->slave_dsi) {
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_output_dsi_enable(dsi->slave_dsi);
+	}
+
 }
 
 static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -1071,29 +1093,31 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int ret;
 	int ret_1;
-
-	if (dsi->is_slave)
-		return;
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	ret = mtk_dsi_poweron(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	if (!dsi->is_slave || dsi->slave_dsi) {
 		ret_1 = mtk_dsi_poweron(dsi->slave_dsi);
-
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	}
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	if (ret < 0 || ret_1 < 0)
 		DRM_ERROR("failed to power on dsi\n");
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 }
 
 static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
 					       struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-
-	if (dsi->is_slave)
-		return;
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	mtk_dsi_poweroff(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	if (!dsi->is_slave || dsi->slave_dsi) {
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_dsi_poweroff(dsi->slave_dsi);
+	}
 }
 
 static enum drm_mode_status
@@ -1103,19 +1127,38 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int bpp;
-
 	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
+	dev_info(dsi->dev, "bpp %d, %s@%d\n", bpp, __func__, __LINE__);
 	if (bpp < 0)
 		return MODE_ERROR;
+
+	dev_info(dsi->dev, "mode->hdisplay %d, %s@%d\n", mode->hdisplay,__func__, __LINE__);
+	dev_info(dsi->dev, "mode->vdisplay %d, %s@%d\n", mode->vdisplay, __func__, __LINE__);
 
 	if (mode->hdisplay > 3840)
 		return MODE_BAD_HVALUE;
 	if (mode->vdisplay > 2160)
 		return MODE_BAD_VVALUE;
-
-	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps)
-		return MODE_CLOCK_HIGH;
-
+	dev_info(dsi->dev, "dsi->driver_data->max_linkrate_kbps %d, %s@%d\n", dsi->driver_data->max_linkrate_kbps, __func__, __LINE__);
+	dev_info(dsi->dev, "mode->clock %d, %s@%d\n", mode->clock, __func__, __LINE__);
+	dev_info(dsi->dev, "bpp %d, %s@%d\n", bpp, __func__, __LINE__);
+	dev_info(dsi->dev, "dsi->lanes %d, %s@%d\n", dsi->lanes, __func__, __LINE__);
+	dev_info(dsi->dev, "calculate clock %d, %s@%d\n", mode->clock * bpp / dsi->lanes, __func__, __LINE__);
+	dev_info(dsi->dev, "dsi->dsc_enable %d, %s@%d\n", dsi->dsc_enable, __func__, __LINE__);
+	dsi->dsc_enable = true;
+	if (dsi->dsc_enable) {
+		if (mode->clock * bpp / dsi->lanes / 3 > dsi->driver_data->max_linkrate_kbps) {
+			dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
+			return MODE_CLOCK_HIGH;
+		}	
+	} else {
+		if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps) {
+			dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
+			return MODE_CLOCK_HIGH;
+		}
+			
+	}
+	dev_info(dsi->dev, "MODE_OK %d, %s@%d\n", bpp, __func__, __LINE__);
 	return MODE_OK;
 }
 
@@ -1159,35 +1202,37 @@ void mtk_dsi_ddp_stop(struct device *dev)
 static int mtk_dsi_encoder_init(struct drm_device *drm, struct mtk_dsi *dsi)
 {
 	int ret;
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	if(dsi->is_slave || dsi->master_dsi)
 		return 0;
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	ret = drm_simple_encoder_init(drm, &dsi->mtk_encoder.encoder,
 				      DRM_MODE_ENCODER_DSI);
 	if (ret) {
 		DRM_ERROR("Failed to encoder init to drm\n");
 		return ret;
 	}
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	ret = mtk_find_possible_crtcs(drm, dsi->host.dev);
 	if (ret < 0)
 		goto err_cleanup_encoder;
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	dsi->mtk_encoder.encoder.possible_crtcs = ret;
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	ret = drm_bridge_attach(&dsi->mtk_encoder.encoder, &dsi->bridge, NULL,
 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
 	if (ret)
 		goto err_cleanup_encoder;
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	dsi->connector = drm_bridge_connector_init(drm, &dsi->mtk_encoder.encoder);
 	if (IS_ERR(dsi->connector)) {
 		DRM_ERROR("Unable to create bridge connector\n");
 		ret = PTR_ERR(dsi->connector);
 		goto err_cleanup_encoder;
 	}
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	drm_connector_attach_encoder(dsi->connector, &dsi->mtk_encoder.encoder);
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	return 0;
 
 err_cleanup_encoder:
@@ -1225,11 +1270,12 @@ void mtk_dsi_get_port_info(struct device *dev, unsigned int *port_info)
 void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
-
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	if (!dsi || !dsc_info) {
 		dev_err(dev,"Invalid dsi or dsc_info is NULL\n");
 		return;
 	}
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	if (!dsi->dsc_config || dsi->dsc_config->dsc_version_major == 0) {
 		dev_err(dev,"Invalid dsc version or dsc_config is NULL\n");
 		dsc_info->compression_enable = false;
@@ -1237,11 +1283,13 @@ void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info)
 		memset(&dsc_info->dsc_config, 0, sizeof(dsc_info->dsc_config));
 		return;
 	}
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	dsc_info->compression_enable = true;
 	dsi->dsc_enable = true;
 	if (dsi->is_slave || dsi->slave_dsi)
 		dsc_info->dual_dsc = true;
 	memcpy(&dsc_info->dsc_config, dsi->dsc_config, sizeof(dsc_info->dsc_config));
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 }
 
 void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base)
@@ -1264,13 +1312,14 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
-	dump_stack();
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	if (dsi->is_slave)
 		return 0;
-	dump_stack();
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	dump_stack();
 	return device_reset_optional(dev);
 }
@@ -1296,26 +1345,19 @@ static struct device *dsi_find_slave(struct mtk_dsi *dsi)
 	struct device_node *remote;
 	struct mtk_dsi *slave_dsi;
 	struct platform_device *pdev;
-	dump_stack();
 	remote = of_graph_get_remote_node(dsi->dev->of_node, 2, 0);
-	dump_stack();
 	if (!remote)
 		return NULL;
-	dump_stack();
 	pdev = of_find_device_by_node(remote);
-	dump_stack();
 	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	of_node_put(remote);
-	dump_stack();
 	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
-	dump_stack();
 	if (!pdev)
 		return ERR_PTR(-EPROBE_DEFER);
 	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	slave_dsi = platform_get_drvdata(pdev);
 	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
 	if (!slave_dsi) {
-		dump_stack();
 		platform_device_put(pdev);
 		return ERR_PTR(-EPROBE_DEFER);
 	}
@@ -1348,13 +1390,25 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 	struct mtk_dsi *slave_dsi;
 	int ret;
 
-	dump_stack();
+	dsi->device = device;
 	dsi->lanes = device->lanes;
-	dev_info(dsi->dev, "dsi->lanes %d, %s@%d\n", dsi->lanes, __func__, __LINE__);
+	dev_info(dev, "dsi->lanes %d, %s@%d\n", dsi->lanes, __func__, __LINE__);
 	dsi->format = device->format;
-	dev_info(dsi->dev, "dsi->format %d, %s@%d\n", dsi->format, __func__, __LINE__);
+	dev_info(dev, "dsi->format %d, %s@%d\n", dsi->format, __func__, __LINE__);
 	dsi->mode_flags = device->mode_flags;
 	dsi->dsc_config = device->dsc;
+	if (!dsi->dsc_config) {
+		dev_info(dev, "dsi->dsc_config is null %s@%d\n", __func__, __LINE__);
+		dsi->dsc_enable = false;
+	} else {
+		dev_info(dev, " dsi->dsc_config->nfl_bpg_offset %d, %s @%d +++\n", dsi->dsc_config->nfl_bpg_offset, __func__, __LINE__);
+		dev_info(dev, " dsi->dsc_config->final_offset %d, %s @%d +++\n", dsi->dsc_config->final_offset, __func__, __LINE__);
+		if (dsi->dsc_config->dsc_version_major == 0)
+			dsi->dsc_enable = false;
+		else
+			dsi->dsc_enable = true;
+	}
+	dev_info(dev, "dsi->dsc_enable : %d, %s@%d\n", dsi->dsc_enable, __func__, __LINE__);
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	dsi->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
@@ -1373,26 +1427,20 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	slave = dsi_find_slave(dsi);
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
-	dump_stack();
 	if (IS_ERR(slave))
 		return PTR_ERR(slave);
-	dump_stack();
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	if (slave) {
-		dump_stack();
 		dev_info(dev, "%s@%d\n", __func__, __LINE__);
 		slave_dsi = dev_get_drvdata(slave);
-		dump_stack();
 		if (!slave_dsi) {
 			DRM_DEV_ERROR(dsi->dev, "could not get slaves data\n");
 			return -ENODEV;
 		}
-		dump_stack();
 		mtk_dsi_config_slave(dsi, slave_dsi);
 		put_device(slave);
 	}
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
-	dump_stack();
 	if (IS_ERR(dsi->next_bridge))
 		return PTR_ERR(dsi->next_bridge);
 	dump_stack();
@@ -1507,7 +1555,42 @@ static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
 	else
 		return 0;
 }
+#if 0
+static ssize_t mtk_dsi_host_send_cmd_dual_sync(struct mtk_dsi *dsi,
+				     const struct mipi_dsi_msg *msg, u8 flag)
+{
+	mtk_dsi_wait_for_idle(dsi);
+	mtk_dsi_irq_data_clear(dsi, flag);
+	mtk_dsi_cmdq(dsi, msg);
 
+	if (dsi->slave_dsi) {
+		mtk_dsi_wait_for_idle(dsi->slave_dsi);
+		mtk_dsi_irq_data_clear(dsi->slave_dsi, flag);
+		mtk_dsi_cmdq(dsi->slave_dsi, msg);
+		mtk_dsi_dual_enable(dsi->slave_dsi, true);
+	}
+	mtk_dsi_start(dsi);
+	/* unset DSI_START after trigger */
+	writel(0, dsi->regs + DSI_START);
+
+	if (!mtk_dsi_wait_for_irq_done(dsi, flag, 2000)) {
+		if (dsi->slave_dsi) {
+			writel(0, dsi->regs + DSI_START);
+			mtk_dsi_dual_enable(dsi->slave_dsi, false);
+		}
+		return -ETIME;
+	}
+	else {
+		if (dsi->slave_dsi) {
+			if (!mtk_dsi_wait_for_irq_done(dsi->slave_dsi, flag, 2000)) {
+				writel(0, dsi->regs + DSI_START);
+				mtk_dsi_dual_enable(dsi->slave_dsi, false);
+			}
+		}
+		return 0;
+	}
+}
+#endif
 static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 				     const struct mipi_dsi_msg *msg)
 {
@@ -1531,8 +1614,14 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 		irq_flag |= LPRX_RD_RDY_INT_FLAG;
 
 	mtk_dsi_lane_ready(dsi);
+#if 0
+	if (dsi->slave_dsi) 
+		ret = mtk_dsi_host_send_cmd_dual_sync(dsi, msg, irq_flag);
+	else
+#endif
+		ret = mtk_dsi_host_send_cmd(dsi, msg, irq_flag);
 
-	ret = mtk_dsi_host_send_cmd(dsi, msg, irq_flag);
+		
 	if (ret)
 		goto restore_dsi_mode;
 
@@ -1591,15 +1680,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int irq_num;
 	int ret;
-	dump_stack();
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
-	dump_stack();
 	dsi->is_slave = of_property_read_bool(dev->of_node,
 					      "mediatek,dual-dsi-slave");
 	dev_info(dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
-	dump_stack();
 	dsi->driver_data = of_device_get_match_data(dev);
 
 	dsi->engine_clk = devm_clk_get(dev, "engine");
@@ -1607,13 +1693,11 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
 
-	dump_stack();
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->digital_clk),
 				     "Failed to get digital clock\n");
-	dump_stack();
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	dsi->hs_clk = devm_clk_get(dev, "hs");
 	if (IS_ERR(dsi->hs_clk))
@@ -1623,13 +1707,11 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->regs = devm_ioremap_resource(dev, regs);
 	if (IS_ERR(dsi->regs))
 		return dev_err_probe(dev, PTR_ERR(dsi->regs), "Failed to ioremap memory\n");
-	dump_stack();
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy))
 		return dev_err_probe(dev, PTR_ERR(dsi->phy), "Failed to get MIPI-DPHY\n");
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
-	dump_stack();
 	irq_num = platform_get_irq(pdev, 0);
 	dev_info(dev, "irq_num %d, %s@%d\n", irq_num, __func__, __LINE__);
 	if (irq_num < 0)
@@ -1650,7 +1732,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	}
 
-	dump_stack();
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	ret = devm_request_irq(&pdev->dev, irq_num, mtk_dsi_irq,
 			       IRQF_TRIGGER_NONE, dev_name(&pdev->dev), dsi);
@@ -1658,7 +1739,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		mipi_dsi_host_unregister(&dsi->host);
 		return dev_err_probe(&pdev->dev, ret, "Failed to request DSI irq\n");
 	}
-	dump_stack();
 	init_waitqueue_head(&dsi->irq_wait_queue);
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	platform_set_drvdata(pdev, dsi);

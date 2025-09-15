@@ -1022,7 +1022,7 @@
 	status = "okay";
 
 	gate_ic: gate-ic@11 {
-		compatible = "rt,rt4831a";
+		compatible = "mediatek,gate-ic-i2c";
 		gate-power-gpios = <&pio 174 0>;
 		reg = <0x11>;
 		id = <6>;

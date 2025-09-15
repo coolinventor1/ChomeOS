@@ -428,7 +428,7 @@
 };
 
 &disp_dvo0 {
-	status = "okay";
+	status = "disabled";
 
 	port {
 		disp_dvo0_out: endpoint {
@@ -444,7 +444,7 @@
 	max-linkrate-mhz = <8100>;
 	use-edid;
 
-	status = "okay";
+	status = "disabled";
 
 	ports {
 		#address-cells = <1>;
@@ -475,6 +475,535 @@
 	pinctrl-0 = <&disp_pwm1_pin_default>;
 };
 
+&ovlsys_config_clk {
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		ovlsys_ep_main: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&ovl0_exdma2_in>;
+		};
+
+		ovlsys_ep_main_dual: endpoint@a {
+			reg = <0xa>;
+			remote-endpoint = <&ovl0_exdma6_in>;
+		};
+	};
+};
+
+&disp_ovl0_exdma2 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			ovl0_exdma2_in: endpoint {
+				remote-endpoint =<&ovlsys_ep_main>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			ovl0_exdma2_out: endpoint {
+				remote-endpoint = <&dispsys_ep_main>;
+			};
+		};
+	};
+};
+
+&disp_ovl0_exdma6 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			ovl0_exdma6_in: endpoint {
+				remote-endpoint =<&ovlsys_ep_main_dual>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			ovl0_exdma6_out: endpoint {
+				remote-endpoint = <&dispsys_ep_main_dual>;
+			};
+		};
+	};
+};
+
+&ovlsys1_config_clk {
+
+};
+
+&dispsys_config_clk {
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		dispsys_ep_main: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&disp_mdp_rsz0_in>;
+		};
+
+		dispsys_ep_main_dual: endpoint@a {
+			reg = <0xa>;
+			remote-endpoint = <&disp_mdp_rsz1_in>;
+		};
+	};
+};
+
+&disp_mdp_rsz0 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_mdp_rsz0_in: endpoint {
+				remote-endpoint = <&dispsys_ep_main>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_mdp_rsz0_out: endpoint {
+				remote-endpoint = <&disp_tdshp0_in>;
+			};
+		};
+	};
+};
+
+&disp_mdp_rsz1 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_mdp_rsz1_in: endpoint {
+				remote-endpoint = <&dispsys_ep_main_dual>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_mdp_rsz1_out: endpoint {
+				remote-endpoint = <&disp_tdshp1_in>;
+			};
+		};
+	};
+};
+
+&disp_tdshp0 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_tdshp0_in: endpoint {
+				remote-endpoint = <&disp_mdp_rsz0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_tdshp0_out: endpoint {
+				remote-endpoint = <&disp_ccorr0_in>;
+			};
+		};
+	};
+};
+
+&disp_tdshp1 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_tdshp1_in: endpoint {
+				remote-endpoint = <&disp_mdp_rsz1_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_tdshp1_out: endpoint {
+				remote-endpoint = <&disp_ccorr2_in>;
+			};
+		};
+	};
+};
+
+&disp_ccorr0 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_ccorr0_in: endpoint {
+				remote-endpoint = <&disp_tdshp0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_ccorr0_out: endpoint {
+				remote-endpoint = <&disp_ccorr1_in>;
+			};
+		};
+	};
+};
+
+&disp_ccorr1 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_ccorr1_in: endpoint {
+				remote-endpoint = <&disp_ccorr0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_ccorr1_out: endpoint {
+				remote-endpoint = <&disp_gamma0_in>;
+			};
+		};
+	};
+};
+
+&disp_ccorr2 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_ccorr2_in: endpoint {
+				remote-endpoint = <&disp_tdshp1_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_ccorr2_out: endpoint {
+				remote-endpoint = <&disp_ccorr3_in>;
+			};
+		};
+	};
+};
+
+&disp_ccorr3 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_ccorr3_in: endpoint {
+				remote-endpoint = <&disp_ccorr2_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_ccorr3_out: endpoint {
+				remote-endpoint = <&disp_gamma1_in>;
+			};
+		};
+	};
+};
+
+&disp_gamma0 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_gamma0_in: endpoint {
+				remote-endpoint = <&disp_ccorr1_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_gamma0_out: endpoint {
+				remote-endpoint = <&disp_postmask0_in>;
+			};
+		};
+	};
+};
+
+&disp_gamma1 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_gamma1_in: endpoint {
+				remote-endpoint = <&disp_ccorr3_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_gamma1_out: endpoint {
+				remote-endpoint = <&disp_postmask1_in>;
+			};
+		};
+	};
+};
+
+&disp_postmask0 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_postmask0_in: endpoint {
+				remote-endpoint = <&disp_gamma0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_postmask0_out: endpoint {
+				remote-endpoint = <&disp_dither0_in>;
+			};
+		};
+	};
+};
+
+&disp_postmask1 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_postmask1_in: endpoint {
+				remote-endpoint = <&disp_gamma1_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_postmask1_out: endpoint {
+				remote-endpoint = <&disp_dither1_in>;
+			};
+		};
+	};
+};
+
+&disp_dither0 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_dither0_in: endpoint {
+				remote-endpoint = <&disp_postmask0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_dither0_out: endpoint {
+				remote-endpoint = <&dispsys1_ep_main>;
+			};
+		};
+	};
+};
+
+&disp_dither1 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_dither1_in: endpoint {
+				remote-endpoint = <&disp_postmask1_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_dither1_out: endpoint {
+				remote-endpoint = <&dispsys1_ep_main_dual>;
+			};
+		};
+	};
+};
+
+&dispsys1_config_clk {
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		dispsys1_ep_main: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&disp_dsc2_in>;
+		};
+
+		dispsys1_ep_main_dual: endpoint@a {
+			reg = <0xa>;
+			remote-endpoint = <&disp_dsc3_in>;
+		};
+	};
+};
+
+&disp_dsc2 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_dsc2_in: endpoint {
+				remote-endpoint = <&dispsys1_ep_main>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_dsc2_out: endpoint {
+				remote-endpoint = <&dsi0_in>;
+			};
+		};
+	};
+};
+
+&disp_dsc3 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_dsc3_in: endpoint {
+				remote-endpoint = <&dispsys1_ep_main_dual>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_dsc3_out: endpoint {
+				remote-endpoint = <&dsi1_in>;
+			};
+		};
+	};
+};
+
+&dsi1 {
+	mediatek,dual-dsi-slave;
+	status = "okay";
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			dsi1_in: endpoint {
+				remote-endpoint = <&disp_dsc3_out>;
+			};
+		};
+		port@1 {
+			reg = <1>;
+			dsi1_out: endpoint {
+				remote-endpoint = <&panel_in_1>;
+			};
+		};
+		port@2 {
+			reg = <2>;
+			slave_in: endpoint {
+				remote-endpoint = <&master_out>;
+			};
+		};
+
+	};
+};
+
+&dsi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	panel1@0 {
+		compatible = "boe,ts127qfmll1dkp0,120hz";
+		reg = <0>;
+		pm-enable-gpios = <&pio 149 0>;
+		reset-gpios = <&pio 90 0>;
+		gate-ic = <4831>;
+		pinctrl-names = "default";
+		ports {
+			port@0 {
+				reg = <0>;
+				panel_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+				};
+			};
+			port@1 {
+				reg = <1>;
+				panel_in_1: endpoint {
+					remote-endpoint = <&dsi1_out>;
+				};
+			};
+		};
+	};
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			reg = <0>;
+			dsi0_in: endpoint {
+				remote-endpoint = <&disp_dsc2_out>;
+			};
+		};
+		port@1 {
+			reg = <1>;
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+		port@2 {
+			reg = <2>;
+			master_out: endpoint {
+				remote-endpoint = <&slave_in>;
+			};
+		};
+	};
+};
+
+&i2c6 {
+	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c6_pins>;
+
+	status = "okay";
+
+	gate_ic: gate-ic@11 {
+		compatible = "mediatek,gate-ic-i2c";
+		//compatible = "rt,rt4831a";
+		gate-power-gpios = <&pio 174 0>;
+		reg = <0x11>;
+		id = <6>;
+		status = "okay";
+	};
+};
+
 &pio {
 	edp_hpd_pins: edp-hpd-pins {
 		pins1 {
@@ -495,6 +1024,15 @@
 			<PINMUX_GPIO33__FUNC_GPIO33>;
 			bias-pull-up;
 			output-high;
+		};
+	};
+
+	i2c6_pins: i2c6-pins {
+		pins-bus {
+			pinmux = <PINMUX_GPIO105__FUNC_SDA6>,
+				 <PINMUX_GPIO104__FUNC_SCL6>;
+			bias-disable;
+			drive-strength = <4>;
 		};
 	};
 };

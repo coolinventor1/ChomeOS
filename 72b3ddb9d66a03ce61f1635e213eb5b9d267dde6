@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78eacc8_172b1c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-09-15T06:18:55Z",
+      "side": 1,
+      "message": "I think factory branch doesn\u0027t need OWNER\u0027s approval (but the CL needs 2 Googlers\u0027 review).",
+      "revId": "72b3ddb9d66a03ce61f1635e213eb5b9d267dde6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

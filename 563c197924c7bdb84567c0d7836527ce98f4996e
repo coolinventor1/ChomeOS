@@ -16,6 +16,24 @@
       "message": "Looks good to me. We have to wait for the merge window so please wait until the next release branch is created (Mon, Sep 29, 2025). ( go/cros-kernel-merge-control ) Thank you!",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123ba359_602bf3e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2025-09-15T03:38:56Z",
+      "side": 1,
+      "message": "Hi Hikalium，\n\nthe wifi avl cert,tracker as below:\nhttps://partnerissuetracker.corp.google.com/issues/394501774,\n\nhave RVR tput Item,\nThis patch will block the RVR test. \nAt the same time, this change is minor; in fact, it only involves modifications to the IE bits on the WiFi associate frame.\nThe mt7925 has already been enabled, and it is a safe modification.\nCould you please merge it as soon as possible?",
+      "parentUuid": "603e1a91_dbf38fca",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

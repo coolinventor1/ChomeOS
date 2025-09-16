@@ -52,6 +52,24 @@
       "parentUuid": "123ba359_602bf3e9",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80ebe02_08a2f9d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-16T08:36:22Z",
+      "side": 1,
+      "message": "We understood the situation. @druth@chromium.org Could you (as a Wi-Fi team) help us assess the stability risk of this CL? We would like to know which board will be affected and if the Wi-Fi team had tested that the change does not affect the stability for those boards. go/cros-kernel-stability-review describes the process around landing CLs outside of the window. Thank you!",
+      "parentUuid": "0a8214c1_f31556dc",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19ce7b56_355a201f",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-16T09:18:14Z",
+      "side": 1,
+      "message": "If the purpose is for the script to create a FIT image configuration with SKU-based compatible string and a dtb + list of dtbos using \"SKU -\u003e FW config\" mapping, then I think the aforementioned mapping also needs to live with the dts files. Otherwise we lose the context of what SKU maps to which files. I don\u0027t think it would go well when we start upstreaming the overlay splits.",
+      "parentUuid": "8fcd94b3_74fe56d2",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "a35b4cb536781d7bc8165ec62de85a388023fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73696ae4_65847188",
         "filename": "chromeos/scripts/cros_make_fit.py",
         "patchSetId": 2

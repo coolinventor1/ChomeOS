@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcd94b3_74fe56d2",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-16T09:12:15Z",
+      "side": 1,
+      "message": "It\u0027s true that the initial DTB config file (CL:6918093) contains all SKUs. However, after changing to `fw_config` (for example CL:6910741) for *all* models, the SKU information will cease to exist in the DTB config file. That\u0027s why we need CrOS config.\n\nCommit message body is added in PS3. Please also take a look.",
+      "parentUuid": "71e05102_c27ef1e9",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "a35b4cb536781d7bc8165ec62de85a388023fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73696ae4_65847188",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-16T08:06:37Z",
       "side": 1,
       "message": "You could probably use the mutually exclusive group feature in argparse to deal with this?",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 75
+      },
+      "revId": "a35b4cb536781d7bc8165ec62de85a388023fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148b97a1_219d3dc4",
+        "filename": "chromeos/scripts/cros_make_fit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-16T09:12:15Z",
+      "side": 1,
+      "message": "Unfortunately mutually exclusive group doesn\u0027t support positional args like `args.dtbs`. Only optional args are supported.",
+      "parentUuid": "73696ae4_65847188",
       "range": {
         "startLine": 338,
         "startChar": 0,

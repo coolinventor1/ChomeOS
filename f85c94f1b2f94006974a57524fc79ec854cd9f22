@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3688dc_5a7a6bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-16T05:53:44Z",
+      "side": 1,
+      "message": "Should this CL now be rebased on top of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6934120 ?",
+      "revId": "f85c94f1b2f94006974a57524fc79ec854cd9f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

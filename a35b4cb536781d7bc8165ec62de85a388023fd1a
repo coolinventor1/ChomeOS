@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e05102_c27ef1e9",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-16T08:06:37Z",
+      "side": 1,
+      "message": "Not sure why you need this if the DTB config file already contains all the SKU or FW config combinations?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "a35b4cb536781d7bc8165ec62de85a388023fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73696ae4_65847188",
+        "filename": "chromeos/scripts/cros_make_fit.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-16T08:06:37Z",
+      "side": 1,
+      "message": "You could probably use the mutually exclusive group feature in argparse to deal with this?",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 75
+      },
+      "revId": "a35b4cb536781d7bc8165ec62de85a388023fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

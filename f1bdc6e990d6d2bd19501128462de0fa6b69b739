@@ -16,6 +16,24 @@
       "message": "shouldn\u0027t be none",
       "revId": "f1bdc6e990d6d2bd19501128462de0fa6b69b739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8725b73d_ed81f4c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1293891
+      },
+      "writtenOn": "2025-09-16T06:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7443d25_d282b681",
+      "revId": "f1bdc6e990d6d2bd19501128462de0fa6b69b739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

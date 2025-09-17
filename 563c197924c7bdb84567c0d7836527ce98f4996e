@@ -70,6 +70,24 @@
       "parentUuid": "0a8214c1_f31556dc",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6b951c_ad0d86e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-17T06:08:34Z",
+      "side": 1,
+      "message": "According to [DLM], MT7922 chip is used by Nissa, Skyrim, and MT8189 (in development). As Quan mentioned, this feature was also enabled for MT7925 so the risk should be low, though I\u0027ll let David to do the stability assessment.\n\n[DLM]: https://chromeos.google.com/partner/dlm/avl/component/5423/qualification/list",
+      "parentUuid": "c80ebe02_08a2f9d8",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

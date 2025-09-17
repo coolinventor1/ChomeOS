@@ -368,6 +368,7 @@ enum hdcp_state {
 	HDCP_AUTH_IDLE,
 	HDCP_AUTH_GOING,
 	HDCP_AUTH_DONE,
+	HDCP_AUTH_FAIL,
 };
 
 struct it6505_platform_data {
@@ -2283,6 +2284,8 @@ static void it6505_hdcp_wait_ksv_list(struct work_struct *work)
 	unsigned long timeout = jiffies +
 				msecs_to_jiffies(5000) + 1;
 
+	return ;
+
 	for (;;) {
 		if (!it6505_get_sink_hpd_status(it6505))
 			return;
@@ -2660,9 +2663,11 @@ static void it6505_irq_hdcp_fail(struct it6505 *it6505)
 	struct device *dev = &it6505->client->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "hdcp fail interrupt");
-	it6505->hdcp_status = HDCP_AUTH_IDLE;
+	//it6505->hdcp_status = HDCP_AUTH_IDLE;
 	it6505_show_hdcp_info(it6505);
-	it6505_start_hdcp(it6505);
+	it6505_reset_hdcp(it6505);
+	it6505->hdcp_status = HDCP_AUTH_FAIL;
+	//it6505_start_hdcp(it6505);
 }
 
 static void it6505_irq_aux_cmd_fail(struct it6505 *it6505)

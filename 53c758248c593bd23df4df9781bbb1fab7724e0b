@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a27a8f93_b8049f09",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T09:21:23Z",
+      "side": 1,
+      "message": "Do you mean to put this on the lowest side of the code?",
+      "parentUuid": "02fd399e_1dcde748",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7fdf922_6ea0222a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
         "patchSetId": 5

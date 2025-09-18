@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec0220e_04b17ae7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "If the i2c address is overlapped, use /delete-node instead of disable to remove the node.\n```suggestion\n\t/delete-node/ audio-codec@1a;\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fd399e_1dcde748",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "This should be the latest property",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fdf922_6ea0222a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "Can you briefly explain why we need this?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb63b31_74989549",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "you have already add this at line 132",
+      "range": {
+        "startLine": 446,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 3
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbdec5c_efba9bba",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "```suggestion\n\tmmc0_pins_uhs: mmc0-uhs-pins {\n```",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1b0d4e_dc4d7fcb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this. It should be enabled by default.",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 2
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95115d07_69cb8b65",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:02:50Z",
+      "side": 1,
+      "message": "alignment\n```suggestion\n\tphys \u003d \u003c\u0026u2port0 PHY_TYPE_USB2\u003e,\n\t       \u003c\u0026u3port0 PHY_TYPE_USB3\u003e;\n```",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 27
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

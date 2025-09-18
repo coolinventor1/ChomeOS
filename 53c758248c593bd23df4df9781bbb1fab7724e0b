@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c016c1a0_f898e582",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec0220e_04b17ae7",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02fd399e_1dcde748",
@@ -77,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112cd7ad_48b54266",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4019b199_1c0f03d7",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7fdf922_6ea0222a",
@@ -90,6 +132,30 @@
       "writtenOn": "2025-09-18T09:02:50Z",
       "side": 1,
       "message": "Can you briefly explain why we need this?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de47db12_119dc056",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "Power supply to camera DVDD, supply voltage 0.9v",
+      "parentUuid": "a7fdf922_6ea0222a",
       "range": {
         "startLine": 249,
         "startChar": 0,
@@ -123,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f44581_651a6045",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "ok, remove this",
+      "parentUuid": "4eb63b31_74989549",
+      "range": {
+        "startLine": 446,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 3
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbdec5c_efba9bba",
@@ -136,6 +226,24 @@
       "writtenOn": "2025-09-18T09:02:50Z",
       "side": 1,
       "message": "```suggestion\n\tmmc0_pins_uhs: mmc0-uhs-pins {\n```",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "695cd9e9_302af3cd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbdec5c_efba9bba",
       "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1eb7ac2_61ae0c18",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "remove it",
+      "parentUuid": "5c1b0d4e_dc4d7fcb",
+      "range": {
+        "startLine": 619,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 2
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95115d07_69cb8b65",
@@ -176,6 +308,30 @@
       "writtenOn": "2025-09-18T09:02:50Z",
       "side": 1,
       "message": "alignment\n```suggestion\n\tphys \u003d \u003c\u0026u2port0 PHY_TYPE_USB2\u003e,\n\t       \u003c\u0026u3port0 PHY_TYPE_USB3\u003e;\n```",
+      "range": {
+        "startLine": 632,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 27
+      },
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8ebcef_078dc5fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-18T12:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95115d07_69cb8b65",
       "range": {
         "startLine": 632,
         "startChar": 0,

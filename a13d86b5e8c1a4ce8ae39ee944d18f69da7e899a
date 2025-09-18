@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114e1215_cd94dd65",
+        "filename": "chromeos/scripts/cros_make_fit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-18T07:38:47Z",
+      "side": 1,
+      "message": "With the new scheme, I think chromeos-config is now optional?",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 79
+      },
+      "revId": "a13d86b5e8c1a4ce8ae39ee944d18f69da7e899a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

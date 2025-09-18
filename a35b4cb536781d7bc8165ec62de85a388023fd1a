@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "405795c4_7ebc338c",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-18T07:04:37Z",
+      "side": 1,
+      "message": "I see your point. Done.\n\nThe ChromeOS config support is moved to CL:6963863. PTAL.",
+      "parentUuid": "19ce7b56_355a201f",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "a35b4cb536781d7bc8165ec62de85a388023fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73696ae4_65847188",

@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4019b199_1c0f03d7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-18T09:27:47Z",
+      "side": 1,
+      "message": "Yeah, I mean the last property. Sorry for typo.",
+      "parentUuid": "a27a8f93_b8049f09",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7fdf922_6ea0222a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
         "patchSetId": 5

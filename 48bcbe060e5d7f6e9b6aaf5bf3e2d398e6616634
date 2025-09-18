@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ee0c46_c46b99b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-18T09:12:03Z",
+      "side": 1,
+      "message": "I wonder if we shouldn\u0027t just call them \"mask\" and \"value\" instead...",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687b4339_4a213c2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-18T09:12:03Z",
+      "side": 1,
+      "message": "typo\n\n```suggestion\nthese two mappings, the SKU-to-DTBs/DTBOs mapping can be built, which is\n```",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f2f369_be8fcfdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-18T09:12:03Z",
+      "side": 1,
+      "message": "Is this still true?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154cabd9_8c0d1f2f",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-18T09:12:03Z",
+      "side": 1,
+      "message": "`dtb.endswith(\".dtb\")` is maybe simpler?",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a528b4_8a888189",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-18T09:12:03Z",
+      "side": 1,
+      "message": "`dtbo.endswith(\".dtbo\")` is maybe simpler?",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

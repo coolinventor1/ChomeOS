@@ -142,6 +142,30 @@
       },
       "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e495c3bf_836be0ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-19T03:13:59Z",
+      "side": 1,
+      "message": "It seems to be used for camera (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6953070/comment/a7fdf922_6ea0222a/).",
+      "parentUuid": "f2c35266_3d128868",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 2
+      },
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

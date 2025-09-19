@@ -137,6 +137,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fbade7_2be90208",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-09-19T03:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b156323_4614bba9",
+      "revId": "53c758248c593bd23df4df9781bbb1fab7724e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7fdf922_6ea0222a",

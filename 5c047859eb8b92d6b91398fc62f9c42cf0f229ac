@@ -22,6 +22,30 @@
       },
       "revId": "5c047859eb8b92d6b91398fc62f9c42cf0f229ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1b7565_d0244721",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-19T07:44:25Z",
+      "side": 0,
+      "message": "This is the combined USB PHY. The host controller and PHY are separate IP blocks.",
+      "parentUuid": "5ea49b66_91844e7f",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 7
+      },
+      "revId": "5c047859eb8b92d6b91398fc62f9c42cf0f229ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

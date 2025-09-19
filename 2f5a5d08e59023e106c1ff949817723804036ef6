@@ -16,6 +16,132 @@
       "message": "Hi Hsin, please help review again",
       "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423ea2ff_dfd738d3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku546.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T02:56:01Z",
+      "side": 1,
+      "message": "We usually list SKUs here instead of describing the difference.",
+      "range": {
+        "startLine": 13,
+        "startChar": 23,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1976699a_ad29dc8a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku546.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T02:56:01Z",
+      "side": 1,
+      "message": "Alignment.",
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da852ff_84765369",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-sku802.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T02:56:01Z",
+      "side": 1,
+      "message": "Alignment.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bf249c_c91748e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T02:56:01Z",
+      "side": 1,
+      "message": "This is already defined in `mt8189-skywalker.dtsi`.",
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e91274_47bd8e98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T02:56:01Z",
+      "side": 1,
+      "message": "These two lines are also defined in `mt8189-skywalker.dtsi`.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c35266_3d128868",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T02:56:01Z",
+      "side": 1,
+      "message": "What is this for? This regulator is used for `mmc1` on skywalker. If it\u0027s no longer used for `mmc1`, we should update this in the `mmc1` node.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 2
+      },
+      "revId": "2f5a5d08e59023e106c1ff949817723804036ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

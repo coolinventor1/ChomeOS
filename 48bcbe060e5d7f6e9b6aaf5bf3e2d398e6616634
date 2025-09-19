@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38880b7b_c5028259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-09-19T10:25:29Z",
+      "side": 1,
+      "message": "Hmm, might be a good idea. I think explicitly naming the fields (bit offset, length, value) would be easier to read though.",
+      "parentUuid": "b0a9d66e_c336bdab",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "687b4339_4a213c2a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

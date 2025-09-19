@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0a9d66e_c336bdab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-19T09:57:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean. What\u0027s your suggestion?\n\nBTW, going forward with go/al-fw-config (FW config standardization), the mask and value will be 160 bits long. I wonder if a triplet `[BIT_OFFSET, BIT_LENGTH, VALUE]` will be better. For example, `[8, 3, 0x3]` means bits [8:6] is `0x3`.",
+      "parentUuid": "b3ee0c46_c46b99b8",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "687b4339_4a213c2a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-18T09:12:03Z",
       "side": 1,
       "message": "typo\n\n```suggestion\nthese two mappings, the SKU-to-DTBs/DTBOs mapping can be built, which is\n```",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d25750_2a2df956",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-19T09:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687b4339_4a213c2a",
       "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af823a1e_5a1f7473",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-19T09:57:02Z",
+      "side": 1,
+      "message": "Yes, here means the \"sku\" key in \"dtb\"/\"dtbo\", not \"sku\" in \"skus\".",
+      "parentUuid": "19f2f369_be8fcfdf",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "154cabd9_8c0d1f2f",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4837510c_ad1190be",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-19T09:57:02Z",
+      "side": 1,
+      "message": "I believe `splitext()` is the standard way in Python to get the extension. There\u0027s also a same usage in cros_make_fit.py.",
+      "parentUuid": "154cabd9_8c0d1f2f",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a528b4_8a888189",
@@ -88,6 +166,24 @@
       "writtenOn": "2025-09-18T09:12:03Z",
       "side": 1,
       "message": "`dtbo.endswith(\".dtbo\")` is maybe simpler?",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb01d25_f5955821",
+        "filename": "chromeos/scripts/cros_fit_lib.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-19T09:57:02Z",
+      "side": 1,
+      "message": "I believe `splitext()` is the standard way in Python to get the extension.",
+      "parentUuid": "02a528b4_8a888189",
       "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

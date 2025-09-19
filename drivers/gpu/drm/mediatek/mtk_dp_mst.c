@@ -886,9 +886,12 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 end:
 	drm_dbg_kms(mtk_dp->drm_dev,
 		    "[DPTX] pbn_div:%d, slots:%d, valid_pbn:%d, need_pbn:%d, dsc:%d, "
-		    "port_full:%d, ret:%d\n",
+		    "port_full:%d, ret:%d, fec1:%d, fec2:%d, supprt_dsc:%d\n",
 		    dfixed_trunc(mst_state->pbn_div), slots, valid_pbn, need_pbn, *dsc,
-		    mtk_con->port->full_pbn, ret);
+		    mtk_con->port->full_pbn, ret,
+		    drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap),
+		    drm_dp_sink_supports_fec(mtk_con->fec_cap),
+		    drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd));
 
 	return ret;
 }
@@ -928,9 +931,13 @@ static bool mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(const struct mtk_dp
 	return true;
 }
 
-static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_dp_con *connector)
+static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_dp_con *connector,
+					      struct drm_dp_mst_port *port,
+					      struct drm_dp_mst_topology_mgr *mgr)
 {
 	u8 dpcd_caps[DP_RECEIVER_CAP_SIZE];
+	u8 bytes_tmp = 0;
+	struct drm_dp_aux *aux = connector->dsc_aux;
 	memset(dpcd_caps, 0, sizeof(dpcd_caps));
 
 	if (!connector->dsc_aux)
@@ -959,7 +966,41 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
 		return;
 	}
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] FEC cap:0x%x\n", connector->fec_cap);
+
+	dev_err(mtk_dp->dev, "[DPTX] read_port 1 FEC cap:0x%x, mst FEC:0x%x, port_num:%d\n", connector->fec_cap, bytes_tmp, connector->port->port_num);
+
+	if (drm_dp_dpcd_readb(mgr->aux, DP_FEC_CAPABILITY,
+		&connector->fec_cap) < 0) {
+		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
+		return;
+	}
+
+	dev_err(mtk_dp->dev, "[DPTX] read_port 2 FEC cap:0x%x, mst FEC:0x%x, port_num:%d\n", connector->fec_cap, bytes_tmp, connector->port->port_num);
+
+	if (drm_dp_mst_dpcd_read(&port->aux, DP_FEC_CAPABILITY,
+		&connector->fec_cap, 0x1) < 0) {
+		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
+		return;
+	}
+
+	dev_err(mtk_dp->dev, "[DPTX] read_port 3 FEC cap:0x%x, mst FEC:0x%x, port_num:%d\n", connector->fec_cap, bytes_tmp, connector->port->port_num);
+
+	if (drm_dp_mst_port_is_logical(connector->port)) {
+		aux = drm_dp_mst_aux_for_parent(connector->port);
+		dev_err(mtk_dp->dev, "[DPTX] aux by drm_dp_mst_aux_for_parent\n");
+		if (!aux) {
+			aux = &connector->mtk_dp->aux;
+			dev_err(mtk_dp->dev, "[DPTX] using connector->mtk_dp->aux\n");
+		}
+	}
+
+	if (drm_dp_dpcd_readb(aux, DP_FEC_CAPABILITY,
+		&connector->fec_cap) < 0) {
+		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
+		return;
+	}
+
+	dev_err(mtk_dp->dev, "[DPTX] read_port 4 FEC cap:0x%x, mst FEC:0x%x, port_num:%d\n", connector->fec_cap, bytes_tmp, connector->port->port_num);
 }
 
 void mtk_dp_mst_drv_set_hdcp_setting(struct mtk_dp *mtk_dp)
@@ -1402,7 +1443,7 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	drm_dp_mst_get_port_malloc(port);
 
 	mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
-	mtk_dp_mst_drv_read_port_dsc_caps(mtk_dp, mtk_con);
+	mtk_dp_mst_drv_read_port_dsc_caps(mtk_dp, mtk_con, port, mgr);
 	mtk_con->dsc_hblank_expansion_quirk =
 		mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(mtk_con);
 

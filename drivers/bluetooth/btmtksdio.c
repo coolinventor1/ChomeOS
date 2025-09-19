@@ -428,6 +428,14 @@ static int btmtksdio_recv_acl(struct hci_dev *hdev, struct sk_buff *skb)
 		 * device can no longer suspend and thus disable auto-suspend.
 		 */
 		pm_runtime_forbid(bdev->dev);
+
+		/* Process FW dump log to devcoredump */
+		if (IS_ENABLED(CONFIG_DEV_COREDUMP)) {
+			struct sk_buff *skb_cd = skb_clone(skb, GFP_ATOMIC);
+
+			if (skb_cd)
+				btmtk_process_coredump(hdev, skb_cd);
+		}
 		fallthrough;
 	case 0x05ff:
 	case 0x05fe:
@@ -1076,9 +1084,52 @@ static int btmtksdio_reset_setting(struct hci_dev *hdev)
 	return btmtksdio_mtk_reg_write(hdev, MT7921_BTSYS_RST, val, ~0);
 }
 
+static int btmtksdio_cmd_timeout(struct hci_dev *hdev, void *rst_data)
+{
+	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+	u32 status;
+	int err;
+
+	if (!bdev->reset || bdev->data->chipid != 0x7921)
+		return -EOPNOTSUPP;
+
+	pm_runtime_get_sync(bdev->dev);
+
+	if (test_and_set_bit(BTMTKSDIO_HW_RESET_ACTIVE, &bdev->tx_state))
+		return -EBUSY;
+
+	sdio_claim_host(bdev->func);
+
+	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
+	skb_queue_purge(&bdev->txq);
+	cancel_work_sync(&bdev->txrx_work);
+
+	gpiod_set_value_cansleep(bdev->reset, 1);
+	msleep(100);
+	gpiod_set_value_cansleep(bdev->reset, 0);
+
+	err = readx_poll_timeout(btmtksdio_chcr_query, bdev, status,
+				 status & BT_RST_DONE, 100000, 2000000);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to reset (%d)", err);
+		goto err;
+	}
+
+	clear_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state);
+err:
+	sdio_release_host(bdev->func);
+
+	pm_runtime_put_noidle(bdev->dev);
+	pm_runtime_disable(bdev->dev);
+
+	hci_reset_dev(hdev);
+
+	return err;
+}
 static int btmtksdio_setup(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+	struct btmediatek_data *btmtk_data = hci_get_priv(hdev);
 	ktime_t calltime, delta, rettime;
 	unsigned long long duration;
 	char fwname[64];
@@ -1120,6 +1171,12 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 			bt_dev_err(hdev, "Failed to get fw version (%d)", err);
 			return err;
 		}
+
+		btmtk_data->reset_sync = btmtksdio_cmd_timeout;
+		/* Register CONFIG_DEV_COREDUMP */
+		err = btmtk_register_coredump(hdev, "btmtksdio", fw_version);
+		if (err < 0)
+			bt_dev_err(hdev, "Failed to register coredump (%d)", err);
 
 		snprintf(fwname, sizeof(fwname),
 			 "mediatek/BT_RAM_CODE_MT%04x_1_%x_hdr.bin",
@@ -1252,47 +1309,6 @@ static int btmtksdio_send_frame(struct hci_dev *hdev, struct sk_buff *skb)
 	return 0;
 }
 
-static void btmtksdio_cmd_timeout(struct hci_dev *hdev)
-{
-	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
-	u32 status;
-	int err;
-
-	if (!bdev->reset || bdev->data->chipid != 0x7921)
-		return;
-
-	pm_runtime_get_sync(bdev->dev);
-
-	if (test_and_set_bit(BTMTKSDIO_HW_RESET_ACTIVE, &bdev->tx_state))
-		return;
-
-	sdio_claim_host(bdev->func);
-
-	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
-	skb_queue_purge(&bdev->txq);
-	cancel_work_sync(&bdev->txrx_work);
-
-	gpiod_set_value_cansleep(bdev->reset, 1);
-	msleep(100);
-	gpiod_set_value_cansleep(bdev->reset, 0);
-
-	err = readx_poll_timeout(btmtksdio_chcr_query, bdev, status,
-				 status & BT_RST_DONE, 100000, 2000000);
-	if (err < 0) {
-		bt_dev_err(hdev, "Failed to reset (%d)", err);
-		goto err;
-	}
-
-	clear_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state);
-err:
-	sdio_release_host(bdev->func);
-
-	pm_runtime_put_noidle(bdev->dev);
-	pm_runtime_disable(bdev->dev);
-
-	hci_reset_dev(hdev);
-}
-
 static bool btmtksdio_sdio_inband_wakeup(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
@@ -1347,7 +1363,7 @@ static int btmtksdio_probe(struct sdio_func *func,
 {
 	struct btmtksdio_dev *bdev;
 	struct hci_dev *hdev;
-	int err;
+	int err, priv_size;
 
 	bdev = devm_kzalloc(&func->dev, sizeof(*bdev), GFP_KERNEL);
 	if (!bdev)
@@ -1363,8 +1379,11 @@ static int btmtksdio_probe(struct sdio_func *func,
 	INIT_WORK(&bdev->txrx_work, btmtksdio_txrx_work);
 	skb_queue_head_init(&bdev->txq);
 
+	/* Allocate extra space for Mediatek device */
+	priv_size = sizeof(struct btmediatek_data);
+
 	/* Initialize and register HCI device */
-	hdev = hci_alloc_dev();
+	hdev = hci_alloc_dev_priv(priv_size);
 	if (!hdev) {
 		dev_err(&func->dev, "Can't allocate HCI device\n");
 		return -ENOMEM;
@@ -1377,7 +1396,7 @@ static int btmtksdio_probe(struct sdio_func *func,
 
 	hdev->open     = btmtksdio_open;
 	hdev->close    = btmtksdio_close;
-	hdev->cmd_timeout = btmtksdio_cmd_timeout;
+	hdev->cmd_timeout = btmtk_reset_sync;
 	hdev->flush    = btmtksdio_flush;
 	hdev->setup    = btmtksdio_setup;
 	hdev->shutdown = btmtksdio_shutdown;

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35db5766_1fab53d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T07:29:39Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK",
+      "revId": "25778bef2db89fc199b2fdae1225ad1a06967fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe602cc_c60be822",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-19T07:29:39Z",
+      "side": 1,
+      "message": "Both `xhci2` and `xhci4` are enabled in `mt8189-skywalker.dtsi`. Remove this line.",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 17
+      },
+      "revId": "25778bef2db89fc199b2fdae1225ad1a06967fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ffb6e2_78440ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-22T03:35:09Z",
+      "side": 1,
+      "message": "Just noticed that Sergey is OOO.\n\nTzung-bi, can you help with the owner\u0027s vote?",
+      "revId": "b37ae7ac28209ecee1de6cbf59ca966b7dd76049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,9 +24,12 @@
 #include <linux/revocable.h>
 #include <linux/slab.h>
 #include <linux/types.h>
+#include <asm/cpuid.h>
 #include <linux/uaccess.h>
 
 #define DRV_NAME		"cros-ec-chardev"
+
+#define PUJJOTEEN		"Intel(R) Core(TM) i3-N305"
 
 /* Arbitrary bounded size for the event queue */
 #define CROS_MAX_EVENT_LEN	PAGE_SIZE
@@ -336,12 +339,82 @@ static long cros_ec_chardev_ioctl_xcmd(struct chardev_priv *priv, void __user *a
 			goto exit;
 		}
 
-		ret = cros_ec_cmd_xfer(ec_dev, s_cmd);
-		/* Only copy data to userland if data was received. */
-		if (ret < 0)
-			goto exit;
-	}
+		if (s_cmd->command == EC_CMD_GET_CROS_BOARD_INFO) {
+			pr_info("cros_ec_chardev: EC_CMD_GET_CROS_BOARD_INFO called, insize=%d, result=0x%x\n",
+			s_cmd->insize, s_cmd->result);
+			struct ec_params_get_cbi tag = *(struct ec_params_get_cbi *)(s_cmd->data);
 
+			pr_info("cros_ec_chardev: raw tag=0x%x\n", tag.tag);
+
+			ret = cros_ec_cmd_xfer(ec_dev, s_cmd);
+			/* Only copy data to userland if data was received. */
+			if (ret < 0)
+				goto exit;
+
+			if (tag.tag == CBI_TAG_SKU_ID) {
+
+				uint32_t regs[12];
+				char str[sizeof(regs)+1];
+
+				cpuid(0x80000002, &regs[0], &regs[1], &regs[2], &regs[3]);
+				cpuid(0x80000003, &regs[4], &regs[5], &regs[6], &regs[7]);
+				cpuid(0x80000004, &regs[8], &regs[9], &regs[10], &regs[11]);
+
+
+				memcpy(str, regs, sizeof(regs));
+				str[sizeof(regs)] = '\0';
+
+				pr_info("cros_ec_chardev: CPU brand string: %s\n", str);
+
+				if (!strncmp(str, PUJJOTEEN, strlen(PUJJOTEEN))) {
+					pr_info("cros_ec_chardev: target CPU detected, applying SKU override\n");
+					uint32_t correct_sku = *(uint32_t *)(s_cmd->data);
+
+					switch (correct_sku) {
+					case 0xA002A:
+						correct_sku = 0xa0055;
+						break;
+					case 0xA0012:
+						correct_sku = 0xa0012;
+						break;
+					case 0xA0013:
+						correct_sku = 0xa0056;
+						break;
+					case 0xA0015:
+						correct_sku = 0xa0015;
+						break;
+					case 0xA0016:
+						correct_sku  = 0xa005C;
+						break;
+					case 0xA002B:
+						correct_sku = 0xa0057;
+						break;
+					case 0xA002D:
+						correct_sku = 0xa005B;
+						break;
+					case 0xA002E:
+						correct_sku = 0xa005D;
+						break;
+					default:
+							pr_info("cros_ec_chardev: NOT OVERRIDING SKU");
+							break;
+					}
+					pr_info("cros_ec_chardev: overriding SKU 0x%x -> 0x%x\n",
+					 *(uint32_t *)(s_cmd->data), correct_sku);
+
+					memcpy(s_cmd->data, &correct_sku, sizeof(uint32_t));
+				}
+			} else {
+				pr_info("cros_ec_chardev: tag=0x%x not CBI_TAG_SKU_ID, skip\n",
+				tag.tag);
+			}
+		} else {
+			ret = cros_ec_cmd_xfer(ec_dev, s_cmd);
+			/* Only copy data to userland if data was received. */
+			if (ret < 0)
+				goto exit;
+		}
+	}
 	if (copy_to_user(arg, s_cmd, sizeof(*s_cmd) + s_cmd->insize))
 		ret = -EFAULT;
 exit:

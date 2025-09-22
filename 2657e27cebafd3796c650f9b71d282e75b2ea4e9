@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f5c712_58504b45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-22T07:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c61021c2_0799bd89",
+      "revId": "2657e27cebafd3796c650f9b71d282e75b2ea4e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa1af968_d0e4c5fd",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-22T03:04:58Z",
       "side": 1,
       "message": "Put `TEST\u003d` in a separate line.",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "2657e27cebafd3796c650f9b71d282e75b2ea4e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7429a39_b52714d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-22T07:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa1af968_d0e4c5fd",
       "range": {
         "startLine": 14,
         "startChar": 15,

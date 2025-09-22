@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545c40fc_74f2cd11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu-sku0.dts",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-22T04:30:06Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "ba562f7e7ae92c55ab64af8237447edeb78c9da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "971e9b96_adbc67a3",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
         "patchSetId": 8

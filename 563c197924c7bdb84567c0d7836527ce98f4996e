@@ -88,6 +88,24 @@
       "parentUuid": "c80ebe02_08a2f9d8",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8056885_ab5c9d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-09-22T17:32:30Z",
+      "side": 1,
+      "message": "Risk is generally low.\n\nIf I understand correctly, this will only take effect when a connection is made at 80MHz width or 160MHz width (320MHz isn\u0027t supported by MT7922) and beamforming is enabled. It\u0027s possible that other parts of the stack (likely the firmware) don\u0027t correctly support beamforming in ways that may introduce interoperability issues with specific AP implementations, which will be viewed as regressions.\n\nI don\u0027t understand how this is blocking AVL. Other devices were able to AVL without this change.",
+      "parentUuid": "0f6b951c_ad0d86e7",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61021c2_0799bd89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-22T03:04:58Z",
+      "side": 1,
+      "message": "Can you mention that the HPD status reported from the SoC changed after using IRQF_ONESHOT, so we had to use delay instead?",
+      "revId": "2657e27cebafd3796c650f9b71d282e75b2ea4e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa1af968_d0e4c5fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-22T03:04:58Z",
+      "side": 1,
+      "message": "Put `TEST\u003d` in a separate line.",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "2657e27cebafd3796c650f9b71d282e75b2ea4e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

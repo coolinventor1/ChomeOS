@@ -46,6 +46,30 @@
       },
       "revId": "5c047859eb8b92d6b91398fc62f9c42cf0f229ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db6ea31_1f6c3bee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-22T04:18:48Z",
+      "side": 0,
+      "message": "I understand it\u0027s a USB PHY, but I don\u0027t know which controller it\u0027s attached to.",
+      "parentUuid": "2f1b7565_d0244721",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 7
+      },
+      "revId": "5c047859eb8b92d6b91398fc62f9c42cf0f229ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

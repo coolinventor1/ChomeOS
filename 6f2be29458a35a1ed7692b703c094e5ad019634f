@@ -34,6 +34,24 @@
       "parentUuid": "0b311fc4_a5e7ecad",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36073eae_b92aff7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-23T09:05:54Z",
+      "side": 1,
+      "message": "I see that mtk_dp_video_mute_v2 will wait less frequently after CL:6965268. Is the intention is shorten the time of handling hpd con? If so, I\u0027m not convinced that this can fully resolve the race condition. I might want more detailed about \"misjudged to be hpd discon event\".",
+      "parentUuid": "2ec9bcb5_bc2d4e61",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -106,6 +106,24 @@
       "parentUuid": "0f6b951c_ad0d86e7",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3646b71_5922837a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2025-09-23T02:55:05Z",
+      "side": 1,
+      "message": "For this AVL tracker https://partnerissuetracker.corp.google.com/issues/394501774, we need to submit the RVR tput test report for 7922.\nThe absence of this change will prevent the 160M beamform from being enabled, which will affect the RVR throughput test results. Therefore, I believe this will block this RVR tput test.",
+      "parentUuid": "a8056885_ab5c9d68",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

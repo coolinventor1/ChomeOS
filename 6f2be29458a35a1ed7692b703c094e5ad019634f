@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b311fc4_a5e7ecad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-23T07:30:35Z",
+      "side": 1,
+      "message": "Where\u0027s the delay? I don\u0027t see any extra delay that would prevent the race condition",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

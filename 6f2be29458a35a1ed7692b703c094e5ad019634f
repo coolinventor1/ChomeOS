@@ -16,6 +16,24 @@
       "message": "Where\u0027s the delay? I don\u0027t see any extra delay that would prevent the race condition",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec9bcb5_bc2d4e61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-23T08:57:52Z",
+      "side": 1,
+      "message": "Exist delay 100ms in the bottom of mtk_dp_video_mute_v2, which will cause race condition if hpd pulse length is short enough.\n\nError happened when hpd discon event not finish then hpd con event happened, then misjudged to be hpd discon event.",
+      "parentUuid": "0b311fc4_a5e7ecad",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

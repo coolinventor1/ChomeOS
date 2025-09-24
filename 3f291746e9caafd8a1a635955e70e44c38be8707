@@ -16,6 +16,23 @@
       "message": "Conflict resolved. Looks like it came from https://patchwork.freedesktop.org/patch/612069/",
       "revId": "3f291746e9caafd8a1a635955e70e44c38be8707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60939b90_a03421bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1479707
+      },
+      "writtenOn": "2025-09-24T17:23:25Z",
+      "side": 1,
+      "message": "Seems like this doesn\u0027t build. Incompatible pointer types, undeclared identifier \u0027i915\u0027. \n\n@jdenose@google.com, do you want to take this? I don\u0027t think it\u0027s super urgent. If not, I can try to muddle through it.",
+      "revId": "3f291746e9caafd8a1a635955e70e44c38be8707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

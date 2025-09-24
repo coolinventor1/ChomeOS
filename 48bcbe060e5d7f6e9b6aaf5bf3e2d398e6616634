@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c3e40b_29920c89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-24T09:18:59Z",
+      "side": 1,
+      "message": "After spending more time thinking about this, I decided to keep \"mask\" and \"value\" for now, as go/al-fw-config is still under review. In the future, if the FW_CONFIG is expanded to more than 32 bits, we can add another sub-key \"offset\" in addition to \"mask\" and \"value\". One advantage of this approach over \"offset\"+\"length\" is that, it allows discontinuous FW_CONFIG field bits (which are supported in both Boxster and coreboot implementation).",
+      "parentUuid": "38880b7b_c5028259",
+      "revId": "48bcbe060e5d7f6e9b6aaf5bf3e2d398e6616634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "687b4339_4a213c2a",

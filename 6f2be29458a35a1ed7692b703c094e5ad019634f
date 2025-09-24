@@ -88,6 +88,24 @@
       "parentUuid": "8180156c_aad7969a",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4314a0_16013da1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-24T06:17:52Z",
+      "side": 1,
+      "message": "Okay. I understand how the race condition happend now, but it\u0027s still unclear to me how shorten the delay can solve this issue.",
+      "parentUuid": "6cd4a711_2922ce11",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

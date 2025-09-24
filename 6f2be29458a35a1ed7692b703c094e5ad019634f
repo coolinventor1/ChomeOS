@@ -52,6 +52,24 @@
       "parentUuid": "2ec9bcb5_bc2d4e61",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8180156c_aad7969a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-24T01:07:17Z",
+      "side": 1,
+      "message": "CL:6965268 is for shorten the delay in the bottom of mtk_dp_video_mute_v2, from 100ms to be 50ms.\n\nFor NG progress like below if hpd pulse length short enough when execute mac cts 4.2.1.3\nhpd irq discon happened,  \ndiscon irq top half will set plug parameter false\ndiscon irq bottom half execute but not reach init function which will clear plug parameter to false, then hpd irq con happened.\ncon irq top half will set plug parameter true.\nback to discon bottom, set plug parameter false\ncon irq bottom half according plug parameter to judgement to discon but should be con",
+      "parentUuid": "36073eae_b92aff7e",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

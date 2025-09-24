@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0bb89f_974cac1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-09-24T13:43:33Z",
+      "side": 1,
+      "message": "Why does the mali kernel codes look different across different versions, and it also looks different from the mali-ddk repo?\nIt\u0027s better to organize the kernel changes during uprev and make them consistent on all repos to increase the maintenability; otherwise, it would be hard to track the KMD changes and/or apply patches in the future.",
+      "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

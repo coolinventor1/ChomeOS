@@ -33,6 +33,24 @@
       "message": "Seems like this doesn\u0027t build. Incompatible pointer types, undeclared identifier \u0027i915\u0027. \n\n@jdenose@google.com, do you want to take this? I don\u0027t think it\u0027s super urgent. If not, I can try to muddle through it.",
       "revId": "3f291746e9caafd8a1a635955e70e44c38be8707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a2fcef_ee6f9c99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2025-09-24T18:07:23Z",
+      "side": 1,
+      "message": "@tbrandston@google.com, yes I can give this a shot",
+      "parentUuid": "60939b90_a03421bf",
+      "revId": "3f291746e9caafd8a1a635955e70e44c38be8707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -142,6 +142,24 @@
       "parentUuid": "b0bb0a0d_4c17a445",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c017db9d_eca1b6e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-24T09:57:55Z",
+      "side": 1,
+      "message": "Also, I\u0027m consider the solution to not control the plug parameter in the bottom half.",
+      "parentUuid": "b0bb0a0d_4c17a445",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

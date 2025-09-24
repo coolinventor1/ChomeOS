@@ -70,6 +70,24 @@
       "parentUuid": "36073eae_b92aff7e",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd4a711_2922ce11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3906982
+      },
+      "writtenOn": "2025-09-24T01:35:27Z",
+      "side": 1,
+      "message": "typo fix to be\nCL:6965268 is for shorten the remove mute enable delay in the bottom of mtk_dp_video_mute_v2, to improve execute time of the discon irq bottom half.",
+      "parentUuid": "8180156c_aad7969a",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4286556_3f5373b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-24T10:01:39Z",
+      "side": 1,
+      "message": "Should we check the usage of `mtk_dp-\u003eneed_debounce` and `mtk_dp-\u003etraining_info.phy_status` as well?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "9c18717808188973de034be8d4584e9b61efb272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4a5ade_1ee01123",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-24T10:01:39Z",
+      "side": 1,
+      "message": "I think you can just modify `mtk_dp-\u003etraining_info.cable_plug_in` instead of adding a one-line function.",
+      "range": {
+        "startLine": 3996,
+        "startChar": 0,
+        "endLine": 3999,
+        "endChar": 1
+      },
+      "revId": "9c18717808188973de034be8d4584e9b61efb272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

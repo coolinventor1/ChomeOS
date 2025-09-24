@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f041282c_cbb629de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2025-09-24T02:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3120e7f_d30efe4a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "f70a13710b2cc305b88b5bc0cee236aab554c009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce58ac32_10a796d7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-23T04:12:08Z",
       "side": 1,
       "message": "Your conflict resolution seems correct, but this doesn\u0027t explain the conflict of this patch.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 69
+      },
+      "revId": "f70a13710b2cc305b88b5bc0cee236aab554c009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e685ad_35b48c48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2025-09-24T02:26:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce58ac32_10a796d7",
       "range": {
         "startLine": 16,
         "startChar": 0,

@@ -117,6 +117,24 @@
       "parentUuid": "e136583a_03bd9c5a",
       "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7c8307_45b4363f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-09-24T19:41:50Z",
+      "side": 1,
+      "message": "I don\u0027t believe the link you\u0027ve provided has results from a test done on kernel 6.6 (this would have to be a nissa, and those results were from dedede).\n\nIf the patch has the same results on kernel 6.6 and kernel 6.1, please point this to https://partnerissuetracker.corp.google.com/issues/381813067#comment12. It\u0027s also preferable to have multiple TEST lines in a case like this like:\n\nTEST\u003dCommand(s) you used to build the kernel with the patch included\nTEST\u003dCommand(s) you used pushed the new kernel to the device\nTEST\u003dCommand(s) you used to run tests to verify there are no regressions\nTEST\u003dDescription of how you measured power improvements + link to table representing improvements, this can be a link to the bug, or a PDF file somewhere (it could be attached to the bug)\n\nThe goal should be to have steps that a reviewer could run to verify that this patch does what you say it does if they had to. See https://www.chromium.org/chromium-os/developer-library/guides/development/contributing/#describe-testing-performed.",
+      "parentUuid": "83ca1b69_48b09756",
+      "revId": "df89e8677815cc8377be7c89f729ea536f238bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

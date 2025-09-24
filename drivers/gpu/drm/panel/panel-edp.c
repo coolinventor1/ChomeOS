@@ -607,7 +607,7 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 			       struct drm_connector *connector)
 {
 	struct panel_edp *p = to_panel_edp(panel);
-	int num = 0;
+	int num = 0, i = 0;
 	bool has_hard_coded_modes = p->desc->num_timings || p->desc->num_modes;
 	bool has_override_edid_mode = p->detected_panel &&
 				      p->detected_panel != ERR_PTR(-EINVAL) &&
@@ -623,6 +623,20 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 		 * If both edid and hard-coded modes exists, skip edid modes to
 		 * avoid multiple preferred modes.
 		 */
+		dev_warn(p->base.dev, "has_hard_coded_modes : %d\n", has_hard_coded_modes);
+		dev_warn(p->base.dev, "has_override_edid_mode : %d\n", has_override_edid_mode);
+		//dev_warn(p->base.dev, "p->desc->num_timings : %d\n", p->desc->num_timings);
+		//dev_warn(p->base.dev, "p->desc->num_modes : %d\n", p->desc->num_modes);
+		//dev_warn(p->base.dev, "p->detected_panel : %d\n", p->detected_panel);
+		//dev_warn(p->base.dev, "p->detected_panel->override_edid_mode : %d\n", p->detected_panel->override_edid_mode);
+		const u8 *edid = (const u8 *)p->edid;
+		dev_warn(p->base.dev, "EDID dump\n");
+		for (i = 0; i < 128; i++) {
+			dev_warn(p->base.dev, "%02x\n", edid[i]);
+			if ((i & 0xf) == 0xf)
+				dev_warn(p->base.dev, "\n");
+		}
+		
 		if (p->edid && !has_hard_coded_modes) {
 			if (has_override_edid_mode) {
 				/*

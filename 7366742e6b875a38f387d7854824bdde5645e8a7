@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e33c6da_27cd4cc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-09-24T07:32:01Z",
+      "side": 1,
+      "message": "This patch is already in the mainline so please remove this\n```suggestion\n(cherry picked from commit 18bdb386a1a30e7a3d7732a98e45e69cf6b5710d)\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 67,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "7366742e6b875a38f387d7854824bdde5645e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

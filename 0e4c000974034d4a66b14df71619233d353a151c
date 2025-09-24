@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69178b80_8c1c8059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1479707
+      },
+      "writtenOn": "2025-09-24T17:12:28Z",
+      "side": 1,
+      "message": "@ballway@google.com, feel free to revert when you get back if I\u0027m picking this in error.",
+      "revId": "0e4c000974034d4a66b14df71619233d353a151c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

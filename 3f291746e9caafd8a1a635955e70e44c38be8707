@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f68572_780e05eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1479707
+      },
+      "writtenOn": "2025-09-24T15:19:43Z",
+      "side": 1,
+      "message": "Conflict resolved. Looks like it came from https://patchwork.freedesktop.org/patch/612069/",
+      "revId": "3f291746e9caafd8a1a635955e70e44c38be8707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

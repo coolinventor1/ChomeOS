@@ -124,6 +124,24 @@
       "parentUuid": "2b4314a0_16013da1",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b6aed6_b8edfa75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-24T07:47:05Z",
+      "side": 1,
+      "message": "Sounds fragile to me. IMO the order between \"discon irq bottom half\" and \"hpd irq\" is not guaranteed. If the system is kind of busy or hpd irq comes earlier, it is still a problem.",
+      "parentUuid": "b0bb0a0d_4c17a445",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

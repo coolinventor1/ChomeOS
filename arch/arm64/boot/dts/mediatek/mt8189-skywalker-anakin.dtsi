@@ -588,6 +588,10 @@
 	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
 };
 
+&mmc1 {
+	status = "disabled";
+}
+
 &xhci0 {
 	status = "okay";
 };

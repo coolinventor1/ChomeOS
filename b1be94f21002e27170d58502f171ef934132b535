@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a749f6c9_7d34b385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-25T04:28:48Z",
+      "side": 1,
+      "message": "It looks like the comment in the upstream task says:\n\nhttps://b.corp.google.com/issues/262748749#comment13\n\u003e We won\u0027t be porting this driver to newer kernels on the main branch and it will live exclusively in the CfM release branch\n\nIf this is still true, maybe we should change the target branch to the CfM release branch instead of 6.6 ChromiumOS kernel branch to avoid stability risk. Please let me know what you think. Thank you!",
+      "revId": "b1be94f21002e27170d58502f171ef934132b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -587,9 +587,16 @@
 	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
 };
 
+<<<<<<< PATCH SET (d69e660225071710e7fece4b293c34784ce58019 CHROMIUM: arm64: dts: mt8189-skywalker-anakin: disable mmc1)
+&mmc1 {
+	status = "disabled";
+}
+||||||| BASE      (35d0e9c3d6a20138eeb2cf42f2db94198d1205f4 CHROMIUM: arm64: dts: mt8189-skywalker-tarkin: revise mmc0 d)
+=======
 &mt6359_vufs_ldo_reg {
 	regulator-always-on;
 };
+>>>>>>> BASE      (d5c9b0b4eee28ce8b498c74a9c09fde8932dfd56 BACKPORT: ASoC: codecs: Modify the bin file parsing method)
 
 &xhci0 {
 	status = "okay";

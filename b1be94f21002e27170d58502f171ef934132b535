@@ -34,6 +34,24 @@
       "parentUuid": "a749f6c9_7d34b385",
       "revId": "b1be94f21002e27170d58502f171ef934132b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e883c7_baf5e914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2025-09-25T12:14:54Z",
+      "side": 1,
+      "message": "We should also note that we ported this to 5.10 for the same device",
+      "parentUuid": "400992e0_47d4348b",
+      "revId": "b1be94f21002e27170d58502f171ef934132b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "7366742e6b875a38f387d7854824bdde5645e8a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3ca044_085771af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2025-09-25T07:42:04Z",
+      "side": 1,
+      "message": "removed in PS2",
+      "parentUuid": "5e33c6da_27cd4cc4",
+      "range": {
+        "startLine": 16,
+        "startChar": 67,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "7366742e6b875a38f387d7854824bdde5645e8a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

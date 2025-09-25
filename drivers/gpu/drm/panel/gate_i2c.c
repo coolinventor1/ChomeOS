@@ -226,6 +226,9 @@ void _gate_ic_Power_on(void)
 		devm_gpiod_put(gate_client->dev, gate_client->pinctrl);
 
 		atomic_set(&gate_client->gate_ic_power_status, 1);
+		pr_info("%s+@%d: power status, real gpio status = (%d, %d)\n", __func__, __LINE__,
+		atomic_read(&gate_client->gate_ic_power_status),
+		gpiod_get_value(gate_client->pinctrl));
 		_gate_ic_backlight_enable();
 	}
 }
@@ -254,6 +257,9 @@ void _gate_ic_Power_off(void)
 		devm_gpiod_put(gate_client->dev, gate_client->pinctrl);
 
 		atomic_set(&gate_client->gate_ic_power_status, 0);
+		pr_info("%s+@%d: power status, real gpio status = (%d, %d)\n", __func__, __LINE__,
+		atomic_read(&gate_client->gate_ic_power_status),
+		gpiod_get_value(gate_client->pinctrl));
 	}
 }
 EXPORT_SYMBOL_GPL(_gate_ic_Power_off);

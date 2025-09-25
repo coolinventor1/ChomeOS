@@ -322,7 +322,7 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 
 	timing->lpx = (60 * data_rate_mhz / (8 * 1000)) + 1;
 	timing->da_hs_prepare = (80 * data_rate_mhz + 4 * 1000) / 8000;
-	timing->da_hs_zero = (170 * data_rate_mhz + 10 * 1000) / 8000 + 1 -
+	timing->da_hs_zero 	= (170 * data_rate_mhz + 10 * 1000) / 8000 + 1 -
 			     timing->da_hs_prepare;
 	timing->da_hs_trail = timing->da_hs_prepare + 1;
 
@@ -360,16 +360,16 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	writel(timcon2, dsi->regs + DSI_PHY_TIMECON2(dsi->driver_data));
 	writel(timcon3, dsi->regs + DSI_PHY_TIMECON3(dsi->driver_data));
 }
-#if 0 //dual
+#if 1 //dual
 static void mtk_dsi_dual_enable(struct mtk_dsi *dsi, bool enable)
 {
 	u32 temp;
-
+	//dev_info(dsi->dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
 	if (!dsi || !dsi->driver_data) {
 		dev_err(dsi->dev,"%s:%d NULL Pointer\n", __func__, __LINE__);
 		return;
 	}
-
+	//dev_info(dsi->dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
 	temp = readl(dsi->regs + DSI_CON_CTRL(dsi->driver_data));
 	writel((temp & ~DSI_DUAL_EN) | (enable ? DSI_DUAL_EN : 0),
 	       dsi->regs + DSI_CON_CTRL(dsi->driver_data));
@@ -1014,9 +1014,19 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	mtk_dsi_lane_ready(dsi);
 	mtk_dsi_set_mode(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 1);
+	dev_info(dsi->dev, "dsi enable++, %s@%d\n",  __func__, __LINE__);
+	if (dsi->is_slave) {
+		mtk_dsi_dual_enable(dsi, true);
+		dev_info(dsi->dev, "dsi dual Enable, %s@%d\n",  __func__, __LINE__);
+	}
+	if (!dsi->is_slave) {
+		if (dsi->slave_dsi) {
+			mtk_dsi_start(dsi);
+			dev_info(dsi->dev, "dsi start, %s@%d\n",  __func__, __LINE__);
+		}
+	}
 
-	mtk_dsi_start(dsi);
-	dev_info(dsi->dev, "dsi enable, %s@%d\n",  __func__, __LINE__);
+	dev_info(dsi->dev, "dsi enable--, %s@%d\n",  __func__, __LINE__);
 	dsi->enabled = true;
 }
 
@@ -1049,7 +1059,7 @@ static void mtk_dsi_bridge_mode_set(struct drm_bridge *bridge,
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	drm_display_mode_to_videomode(adjusted, &dsi->vm);
-	if (!dsi->is_slave || dsi->slave_dsi) {
+	if (dsi->slave_dsi) {
 		drm_display_mode_to_videomode(adjusted, &dsi->slave_dsi->vm);
 		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	}
@@ -1063,7 +1073,7 @@ static void mtk_dsi_bridge_atomic_disable(struct drm_bridge *bridge,
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	mtk_output_dsi_disable(dsi);
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
-	if (!dsi->is_slave || dsi->slave_dsi) {
+	if (dsi->slave_dsi) {
 		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_output_dsi_disable(dsi->slave_dsi);
 	}
@@ -1077,14 +1087,13 @@ static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 	if (dsi->refcount == 0)
 		return;
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
-	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
-	mtk_output_dsi_enable(dsi);
-	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
-	if (!dsi->is_slave || dsi->slave_dsi) {
+	if (dsi->slave_dsi) {
 		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_output_dsi_enable(dsi->slave_dsi);
 	}
-
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+	mtk_output_dsi_enable(dsi);
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 }
 
 static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -1096,7 +1105,7 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	ret = mtk_dsi_poweron(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi) {
+	if (dsi->slave_dsi) {
 		ret_1 = mtk_dsi_poweron(dsi->slave_dsi);
 		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	}
@@ -1114,7 +1123,7 @@ static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	mtk_dsi_poweroff(dsi);
 	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
-	if (!dsi->is_slave || dsi->slave_dsi) {
+	if (dsi->slave_dsi) {
 		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_dsi_poweroff(dsi->slave_dsi);
 	}
@@ -1183,7 +1192,7 @@ void mtk_dsi_ddp_start(struct device *dev)
 		return;
 
 	mtk_dsi_poweron(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	if (dsi->slave_dsi)
 		mtk_dsi_poweron(dsi->slave_dsi);
 }
 
@@ -1195,7 +1204,7 @@ void mtk_dsi_ddp_stop(struct device *dev)
 		return;
 
 	mtk_dsi_poweroff(dsi);
-	if (!dsi->is_slave || dsi->slave_dsi)
+	if (dsi->slave_dsi)
 		mtk_dsi_poweroff(dsi->slave_dsi);
 }
 
@@ -1371,6 +1380,10 @@ static void mtk_dsi_config_slave(struct mtk_dsi *dsi, struct mtk_dsi *slave)
 	/* introduce controllers to each other */
 	dsi->slave_dsi = slave;
 
+	dev_info(dsi->dev, "%s@%d\n", __func__, __LINE__);
+	dev_info(dsi->slave_dsi->dev, "%s@%d\n", __func__, __LINE__);
+	dev_info(slave->dev, "%s@%d\n", __func__, __LINE__);
+
 	/* migrate settings for already attached displays */
 	dsi->slave_dsi->lanes = dsi->lanes;
 	dsi->slave_dsi->format = dsi->format;
@@ -1379,6 +1392,7 @@ static void mtk_dsi_config_slave(struct mtk_dsi *dsi, struct mtk_dsi *slave)
 	dsi->slave_dsi->bridge = dsi->bridge;
 	dsi->slave_dsi->dsc_config = dsi->dsc_config;
 	dsi->slave_dsi->next_bridge = dsi->next_bridge;
+	dsi->slave_dsi->dsc_enable = dsi->dsc_enable;
 }
 
 static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
@@ -1423,7 +1437,6 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
                 if (IS_ERR(dsi->next_bridge))
                         return PTR_ERR(dsi->next_bridge);
     }
-	dsi->dev = dev;
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
 	slave = dsi_find_slave(dsi);
 	dev_info(dev, "%s@%d\n", __func__, __LINE__);
@@ -1555,7 +1568,7 @@ static ssize_t mtk_dsi_host_send_cmd(struct mtk_dsi *dsi,
 	else
 		return 0;
 }
-#if 0
+#if 1
 static ssize_t mtk_dsi_host_send_cmd_dual_sync(struct mtk_dsi *dsi,
 				     const struct mipi_dsi_msg *msg, u8 flag)
 {
@@ -1585,7 +1598,10 @@ static ssize_t mtk_dsi_host_send_cmd_dual_sync(struct mtk_dsi *dsi,
 			if (!mtk_dsi_wait_for_irq_done(dsi->slave_dsi, flag, 2000)) {
 				writel(0, dsi->regs + DSI_START);
 				mtk_dsi_dual_enable(dsi->slave_dsi, false);
+				return -ETIME;
 			}
+			writel(0, dsi->regs + DSI_START);
+			mtk_dsi_dual_enable(dsi->slave_dsi, false);
 		}
 		return 0;
 	}
@@ -1604,22 +1620,43 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL(dsi->driver_data));
 	if (dsi_mode & MODE) {
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_dsi_stop(dsi);
 		ret = mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
 		if (ret)
 			goto restore_dsi_mode;
+
+		if (dsi->slave_dsi) {
+			dev_info(dsi->slave_dsi->dev, "%s@%d\n",  __func__, __LINE__);
+			mtk_dsi_stop(dsi->slave_dsi);
+			ret = mtk_dsi_switch_to_cmd_mode(dsi->slave_dsi, VM_DONE_INT_FLAG, 500);
+			if (ret)
+				goto restore_dsi_mode;
+		}
 	}
 
 	if (MTK_DSI_HOST_IS_READ(msg->type))
 		irq_flag |= LPRX_RD_RDY_INT_FLAG;
 
 	mtk_dsi_lane_ready(dsi);
-#if 0
-	if (dsi->slave_dsi) 
+	if (dsi->slave_dsi) {
+		//dev_info(dsi->slave_dsi->dev, "%s@%d\n",  __func__, __LINE__);
+		mtk_dsi_lane_ready(dsi->slave_dsi);
+	}
+	
+
+#if 1
+	if (dsi->slave_dsi) {
+	//if (0) {
 		ret = mtk_dsi_host_send_cmd_dual_sync(dsi, msg, irq_flag);
+		//dev_info(dsi->dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
+	}
 	else
 #endif
+	{
+		//dev_info(dsi->dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
 		ret = mtk_dsi_host_send_cmd(dsi, msg, irq_flag);
+	}
 
 		
 	if (ret)
@@ -1661,6 +1698,11 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 restore_dsi_mode:
 	if (dsi_mode & MODE) {
 		mtk_dsi_set_mode(dsi);
+		if (dsi->slave_dsi) {
+			dev_info(dsi->slave_dsi->dev, "%s@%d\n",  __func__, __LINE__);
+			mtk_dsi_set_mode(dsi->slave_dsi);
+			mtk_dsi_dual_enable(dsi->slave_dsi, true);
+		}
 		mtk_dsi_start(dsi);
 	}
 
@@ -1719,6 +1761,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	dsi->host.ops = &mtk_dsi_ops;
 	dsi->host.dev = dev;
+	dsi->dev = dev;
 	ret = mipi_dsi_host_register(&dsi->host);
 	if (ret < 0)
 		return dev_err_probe(dev, ret, "Failed to register DSI host\n");

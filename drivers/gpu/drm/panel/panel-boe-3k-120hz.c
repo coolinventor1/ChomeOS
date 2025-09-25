@@ -940,6 +940,7 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 		ctx->dsc.vbr_enable = 0;
 
 		//drm_dsc_set_rc_buf_thresh(&ctx->dsc);
+		#if 0
 		ctx->dsc.rc_buf_thresh[0] = 896;
 		ctx->dsc.rc_buf_thresh[1] = 1792;
 		ctx->dsc.rc_buf_thresh[2] = 2688;
@@ -954,6 +955,22 @@ static int boe_probe(struct mipi_dsi_device *dsi)
 		ctx->dsc.rc_buf_thresh[11] = 7872;
 		ctx->dsc.rc_buf_thresh[12] = 8000;
 		ctx->dsc.rc_buf_thresh[13] = 8064;
+		#else
+		ctx->dsc.rc_buf_thresh[0] = 14;
+		ctx->dsc.rc_buf_thresh[1] = 28;
+		ctx->dsc.rc_buf_thresh[2] = 42;
+		ctx->dsc.rc_buf_thresh[3] = 56;
+		ctx->dsc.rc_buf_thresh[4] = 70;
+		ctx->dsc.rc_buf_thresh[5] = 84;
+		ctx->dsc.rc_buf_thresh[6] = 98;
+		ctx->dsc.rc_buf_thresh[7] = 105;
+		ctx->dsc.rc_buf_thresh[8] = 112;
+		ctx->dsc.rc_buf_thresh[9] = 119;
+		ctx->dsc.rc_buf_thresh[10] = 121;
+		ctx->dsc.rc_buf_thresh[11] = 123;
+		ctx->dsc.rc_buf_thresh[12] = 125;
+		ctx->dsc.rc_buf_thresh[13] = 126;
+		#endif
 		//drm_dsc_set_c
 		ctx->dsc.rc_model_size = DSC_RC_MODEL_SIZE_CONST;
 		ctx->dsc.rc_edge_factor = DSC_RC_EDGE_FACTOR_CONST;

@@ -231,7 +231,7 @@
 	panel1@0 {
 		compatible = "boe,ts127qfmll1dkp0,120hz";
 		reg = <0>;
-		pm-enable-gpios = <&pio 149 0>;
+		pm-enable-gpios = <&pio 174 0>;
 		reset-gpios = <&pio 90 0>;
 		gate-ic = <4831>;
 		pinctrl-names = "default";
@@ -589,6 +589,16 @@
 			pinmux = <PINMUX_GPIO83__FUNC_GPIO83>;
 			output-low;
 		};
+	};
+
+	gate_power_pins: gate-power-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO174__FUNC_GPIO174>,
+			<PINMUX_GPIO33__FUNC_GPIO33>;
+			bias-pull-up;
+			output-high;
+		};
+
 	};
 };
 

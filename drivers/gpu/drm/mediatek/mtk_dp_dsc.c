@@ -180,7 +180,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	unsigned int rgb_swap = 0;
 	unsigned int dsc_cfg = 0xb687d82b;
 
-	dev_dbg(dsc->dev, "w:%d, h:%d, compression_enable:%d\n", w, h, dsc->compression_enable);
+	dev_err(dsc->dev, "w:%d, h:%d, compression_enable:%d\n", w, h, dsc->compression_enable);
 
 	if(dsc->data->dsc_bypass_enable) {
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_BYPASS , DSC_BYPASS);

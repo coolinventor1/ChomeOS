@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26278891_f870e259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-26T07:20:01Z",
+      "side": 1,
+      "message": "It seems that the upstreame style is `ASoC: mediatek: mt8189:`",
+      "parentUuid": "271b4974_d69ef425",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "9e9d6fe4b2ebe3172f724e85d7afc6e768599ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bec2424b_8e343cca",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

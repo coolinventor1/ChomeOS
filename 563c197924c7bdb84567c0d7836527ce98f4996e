@@ -142,6 +142,24 @@
       "parentUuid": "c3646b71_5922837a",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2963885f_c398b44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-26T07:18:43Z",
+      "side": 1,
+      "message": "I guess I\u0027m suppoosed to ping David again to check Quan\u0027s comment, but it\u0027s already Sep 26th today.\n\nI guess we can just wait another 3 days and land this in the merge window?",
+      "parentUuid": "847b0960_acdb7cfb",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

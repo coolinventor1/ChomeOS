@@ -125,6 +125,7 @@ static void cmdq_vm_toggle(struct cmdq *cmdq, bool enable)
 static void cmdq_gctl_value_toggle(struct cmdq *cmdq, bool ddr_enable)
 {
 	u32 val = (cmdq->pdata->control_by_sw) ? GCE_CTRL_BY_SW : 0;
+	void *reg = ioremap(0x30080000, 0x1000) + 0x418;
 
 	if (!cmdq->pdata->control_by_sw && !cmdq->pdata->sw_ddr_en)
 		return;
@@ -133,6 +134,10 @@ static void cmdq_gctl_value_toggle(struct cmdq *cmdq, bool ddr_enable)
 		val |= GCE_DDR_EN;
 
 	writel(val, cmdq->base + GCE_GCTL_VALUE);
+
+	//Nancy set mminfra ao ddren
+	val = ddr_enable ? BIT(0) : 0;
+	writel((readl(reg) & ~0xff) | val, reg);
 }
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)

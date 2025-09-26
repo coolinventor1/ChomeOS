@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b5e3e0_bf4d1f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-26T02:21:05Z",
+      "side": 1,
+      "message": "LGTM. Per go/cros-kernel-stability-review, this CL will be submitted once the merge window opens on the next branch date (2025-09-29). If you need an exception to submit this before that, please refer to go/cros-kernel-stability-review for details. Thank you!",
+      "revId": "0c31d9df0308ec5cd9e6848357b8953f34cc20fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

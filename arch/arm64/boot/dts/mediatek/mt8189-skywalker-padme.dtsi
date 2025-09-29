@@ -622,3 +622,7 @@
 &xhci2 {
 	vbus-supply = <&mt6359_vpa_buck_reg>;
 };
+
+&dispsys_config {
+	dsi-main = <1>;
+};

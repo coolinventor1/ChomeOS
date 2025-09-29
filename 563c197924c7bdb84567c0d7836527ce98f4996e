@@ -160,6 +160,24 @@
       "parentUuid": "847b0960_acdb7cfb",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33c7ab4_ade1f884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-29T12:34:27Z",
+      "side": 1,
+      "message": "If it is being submitted within the merge window, it\u0027s okay to proceed without waiting for the strict stability assessment (well, it\u0027s always a good idea to have one though...). It seems that the branch has not been made yet so once it got branched let me CR+1 and CQ+2. Thank you!",
+      "parentUuid": "2963885f_c398b44a",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

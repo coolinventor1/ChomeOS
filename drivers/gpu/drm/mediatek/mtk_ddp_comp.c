@@ -736,26 +736,27 @@ int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
 	struct mtk_drm_private *private = drm->dev_private;
 	int ret;
 
+
 	if (mtk_ddp_comp_find(dev,
-			      private->data->main_path,
-			      private->data->main_len,
-			      private->ddp_comp))
+			private->data->main_path,
+			private->data->main_len,
+			private->ddp_comp))
 		ret = BIT(0);
 	else if (mtk_ddp_comp_find(dev,
-				   private->data->ext_path,
-				   private->data->ext_len,
-				   private->ddp_comp))
+			private->data->ext_path,
+			private->data->ext_len,
+			private->ddp_comp))
 		ret = BIT(1);
 	else if (mtk_ddp_comp_find(dev,
-				   private->data->third_path,
-				   private->data->third_len,
-				   private->ddp_comp))
+			private->data->third_path,
+			private->data->third_len,
+			private->ddp_comp))
 		ret = BIT(2);
 	else
 		ret = mtk_ddp_comp_find_in_route(dev,
-						 private->data->conn_routes,
-						 private->data->num_conn_routes,
-						 private->ddp_comp);
+			private->data->conn_routes,
+			private->data->num_conn_routes,
+			private->ddp_comp);
 
 	return ret;
 }

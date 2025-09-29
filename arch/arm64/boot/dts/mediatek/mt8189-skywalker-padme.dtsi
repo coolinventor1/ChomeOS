@@ -111,6 +111,10 @@
 	/delete-property/ mediatek,phy-flip-gpios;
 };
 
+&dispsys_config {
+	mediatek,dsi-main = <1>;
+};
+
 &i2c0 {
 	touchpad: trackpad@56 {
 		compatible = "hid-over-i2c";

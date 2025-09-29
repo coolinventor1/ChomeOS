@@ -549,3 +549,7 @@
 &xhci2 {
 	vbus-supply = <&mt6359_vpa_buck_reg>;
 };
+
+&dispsys_config {
+	mediatek,dsi-main = <1>;
+};

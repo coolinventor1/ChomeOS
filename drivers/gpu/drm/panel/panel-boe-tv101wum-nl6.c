@@ -1401,37 +1401,6 @@ static int starry_qfh032011_53g_init(struct boe_panel *boe)
 	return 0;
 };
 
-static int tm_tl121bvms07_00_init(struct boe_panel *boe)
-{
-	struct mipi_dsi_multi_context ctx = { .dsi = boe->dsi };
-	struct mipi_dsi_device *dsi = ctx.dsi;
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0xff, 0x5a, 0xa5, 0x06);
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0x3e, 0x62);
-	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x02);
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0x1b, 0x20);
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0x5d, 0x00);
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0x5e, 0x40);
-
-	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x07);
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0X29, 0x00);
-
-	mipi_dsi_generic_write_seq(dsi, 0xff, 0x5a, 0xa5, 0x00);
-
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0X11, 0x00);
-	if (ctx.accum_err)
-		return ctx.accum_err;
-
-	msleep(120);
-
-	mipi_dsi_dcs_write_seq_multi(&ctx, 0X29, 0x00);
-	if (ctx.accum_err)
-		return ctx.accum_err;
-
-	msleep(80);
-	pr_err("YLY %s %d\n", __func__, __LINE__);
-	return 0;
-};
-
 static inline struct boe_panel *to_boe_panel(struct drm_panel *panel)
 {
 	return container_of(panel, struct boe_panel, base);
@@ -1783,18 +1752,6 @@ static const struct drm_display_mode starry_qfh032011_53g_default_mode = {
 	.vtotal = 1920 + 14 + 10 + 15,
 };
 
-static const struct drm_display_mode tm_tl121bvms07_00_default_mode = {
-	.clock = 264355,
-	.hdisplay = 1600,
-	.hsync_start = 1600 + 20,
-	.hsync_end = 1600 + 20 + 4,
-	.htotal = 1600 + 20 + 4 + 20,
-	.vdisplay = 2560,
-	.vsync_start = 2560 + 82,
-	.vsync_end = 2560 + 82 + 2,
-	.vtotal = 2560 + 82 + 2 + 36,
-};
-
 static const struct panel_desc starry_qfh032011_53g_desc = {
 	.modes = &starry_qfh032011_53g_default_mode,
 	.bpc = 8,
@@ -1807,21 +1764,6 @@ static const struct panel_desc starry_qfh032011_53g_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init = starry_qfh032011_53g_init,
-	.lp11_before_reset = true,
-};
-
-static const struct panel_desc tm_tl121bvms07_00_desc = {
-	.modes = &tm_tl121bvms07_00_default_mode,
-	.bpc = 8,
-	.size = {
-		.width_mm = 163,
-		.height_mm = 260,
-	},
-	.lanes = 3,
-	.format = MIPI_DSI_FMT_RGB888,
-	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
-		      MIPI_DSI_MODE_LPM | MIPI_DSI_CLOCK_NON_CONTINUOUS,
-	.init = tm_tl121bvms07_00_init,
 	.lp11_before_reset = true,
 };
 
@@ -2015,9 +1957,6 @@ static const struct of_device_id boe_of_match[] = {
 	},
 	{ .compatible = "starry,2081101qfh032011-53g",
 	  .data = &starry_qfh032011_53g_desc
-	},
-	{ .compatible = "tm,tl121bvms07-00",
-	  .data = &tm_tl121bvms07_00_desc
 	},
 	{ /* sentinel */ }
 };

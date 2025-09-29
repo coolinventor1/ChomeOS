@@ -55,7 +55,7 @@ static int mtk_mipi_tx_pll_enable(struct clk_hw *hw)
 	unsigned int txdiv, txdiv0;
 	u64 pcw;
 
-	dev_dbg(mipi_tx->dev, "enable: %u bps\n", mipi_tx->data_rate);
+	dev_info(mipi_tx->dev, "enable: %u bps\n", mipi_tx->data_rate);
 
 	if (mipi_tx->data_rate >= 2000000000) {
 		txdiv = 1;
@@ -142,8 +142,9 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	void __iomem *base = mipi_tx->regs;
-
+	
 	/* BG_LPF_EN / BG_CORE_EN */
+	
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN, base + MIPITX_LANE_CON);
 	usleep_range(30, 100);
 	writel(RG_DSI_BG_CORE_EN | RG_DSI_BG_LPF_EN, base + MIPITX_LANE_CON);
@@ -162,10 +163,11 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 		mtk_phy_update_field(base + MIPITX_VOLTAGE_SEL, RG_DSI_HSTX_LDO_REF_SEL, 0xd);
 
 	mtk_mipi_tx_config_calibration_data(mipi_tx);
+
 	if (mipi_tx->is_cphy)
-		mtk_phy_clear_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+	mtk_phy_clear_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
 	else
-		mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+	mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
 }
 
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)

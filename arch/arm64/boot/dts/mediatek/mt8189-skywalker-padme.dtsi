@@ -125,7 +125,7 @@
  		compatible = "tm,tl121bvms07-00";
 		reg = <0>;
  		enable-gpios = <&pio 25 0>;
-		enable1-gpios = <&pio 126 0>;
+		//enable1-gpios = <&pio 126 0>;
  		pinctrl-names = "default";
  		pinctrl-0 = <&panel_default_pins>;
  		avdd-supply = <&en_pp5800_mipi_disp>;
@@ -579,6 +579,43 @@
 			bias-disable;
 		};
 	};
+
+	spi2_default: spi2-default-pins {
+		pins-bus {
+			pinmux = <PINMUX_GPIO77__FUNC_SPIM2_CSB>,
+				 <PINMUX_GPIO78__FUNC_SPIM2_CLK>,
+				 <PINMUX_GPIO79__FUNC_SPIM2_MO>,
+				 <PINMUX_GPIO80__FUNC_SPIM2_MI>;
+			bias-disable;
+			drive-strength = <MTK_DRIVE_10mA>;
+		};
+	};
+
+	spi2_sleep: spi2-sleep-pins {
+		pins-bus {
+			pinmux = <PINMUX_GPIO77__FUNC_GPIO77>,
+				 <PINMUX_GPIO78__FUNC_GPIO78>,
+				 <PINMUX_GPIO79__FUNC_GPIO79>,
+				 <PINMUX_GPIO80__FUNC_GPIO80>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	tchscr_int: tchscr-int-pins {
+		pins-tchscr-int {
+			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
+			input-enable;
+		};
+	};
+
+	tchscr_rst: touch-reset-pins {
+		pins-tchscr-rst {
+			pinmux = <PINMUX_GPIO126__FUNC_GPIO126>;
+			output-high;
+		};
+	};
+
 };
 
 &pmic {
@@ -647,6 +684,38 @@
 
 &spi1 {
 	status = "disabled";
+};
+
+&spi2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	num-cs = <1>;
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&spi2_default>;
+	pinctrl-1 = <&spi2_sleep>;
+
+	touchscreen: hid-ili-common-spi@0 {
+		compatible = "hid-over-spi";
+		reg = <0>;
+		interrupt-parent = <&pio>;
+		interrupts = <15 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tchscr_int &tchscr_rst>;
+		//irq-gpios = <&pio 15 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&mt6359_vcn18_ldo_reg>;
+		spi-max-frequency = <10000000>;
+		//spi-cs-setup-delay-ns = <30>;
+
+		input-report-header-address = <0x001000>;
+		input-report-body-address   = <0x001000>;
+		output-report-address       = <0x002000>;
+		read-opcode                 = <0x83>;
+		write-opcode                = <0x82>;
+		post-power-on-delay-ms	    = <0>;
+		minimal-reset-delay-ms      = <10>;
+		status = "okay";
+	};
 };
 
 &thermal_zones {

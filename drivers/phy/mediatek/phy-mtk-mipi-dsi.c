@@ -14,6 +14,7 @@ int mtk_mipi_tx_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 			     unsigned long parent_rate)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
+
 	dev_dbg(mipi_tx->dev, "set rate: %lu Hz\n", rate);
 
 	mipi_tx->data_rate = rate;

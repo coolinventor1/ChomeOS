@@ -369,16 +369,16 @@ static void mtk_dsi_cphy_timconfig(struct mtk_dsi *dsi)
 	dsi->data_phy_cycle = timing->da_hs_prepare + timing->da_hs_zero + timing->da_hs_exit + timing->lpx + 5;
 	pr_info("data_phy_cycle = %d\n", dsi->data_phy_cycle);
 	value = REG_FLD_VAL(FLD_LPX, timing->lpx)
-		| REG_FLD_VAL(FLD_HS_PREP, 0x8)
+		| REG_FLD_VAL(FLD_HS_PREP, timing->da_hs_prepare)
 		| REG_FLD_VAL(FLD_HS_ZERO, timing->da_hs_zero)
-		| REG_FLD_VAL(FLD_HS_TRAIL, 0x20);
+		| REG_FLD_VAL(FLD_HS_TRAIL, timing->da_hs_trail);
 
 	writel(value, dsi->regs + DSI_PHY_TIMECON0(dsi->driver_data));
 
 	value = REG_FLD_VAL(FLD_TA_GO, timing->ta_go)
 		| REG_FLD_VAL(FLD_TA_SURE, timing->ta_sure)
 		| REG_FLD_VAL(FLD_TA_GET, timing->ta_get)
-		| REG_FLD_VAL(FLD_DA_HS_EXIT, 0x11);
+		| REG_FLD_VAL(FLD_DA_HS_EXIT, timing->da_hs_exit);
 
 
 	writel(value, dsi->regs + DSI_PHY_TIMECON1(dsi->driver_data));
@@ -628,9 +628,7 @@ static void mtk_dsi_config_vdo_timing_per_frame_lp(struct mtk_dsi *dsi)
 		v_active_adjust = 32 + horizontal_sync_active_byte;
 		cklp_wc_min_adjust = 12 + 2 + 4 + horizontal_sync_active_byte;
 		cklp_wc_max_adjust = 20 + 6 + 4 + horizontal_sync_active_byte;
-		pr_info("bincai %s %d\n", __func__, __LINE__);
 	} else {
-		pr_info("bincai %s %d\n", __func__, __LINE__);
 		horizontal_sync_active_byte = vm->hsync_len * dsi_tmp_buf_bpp - 4;
 		horizontal_backporch_byte = (vm->hback_porch + vm->hsync_len) *
 			dsi_tmp_buf_bpp - 10;
@@ -686,7 +684,6 @@ static void mtk_dsi_config_vdo_timing_per_frame_lp(struct mtk_dsi *dsi)
 	writel(horizontal_backporch_byte, dsi->regs + DSI_HBP_WC(dsi->driver_data));
 	writel(horizontal_frontporch_byte, dsi->regs + DSI_HFP_WC(dsi->driver_data));
 
-	pr_info("bincai %s %d\n", __func__, __LINE__);
 }
 
 static void mtk_dsi_config_vdo_timing_per_line_lp(struct mtk_dsi *dsi)
@@ -1113,7 +1110,6 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 		return;
 
 	mtk_dsi_lane_ready(dsi);
-	pr_info("bincai %s %d\n", __func__, __LINE__);
 	mtk_dsi_set_mode(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 1);
 	mtk_dsi_start(dsi);
@@ -1160,27 +1156,11 @@ static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-	int k = 0;
 
 	if (dsi->refcount == 0)
 		return;
 
 	mtk_output_dsi_enable(dsi);
-pr_info("bincai %s %d\n", __func__, __LINE__);
-	for (k = 0; k < 0x200; k += 16) {
-			pr_info("bincai 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			readl(dsi->regs + k),
-			readl(dsi->regs + k + 0x4),
-			readl(dsi->regs + k + 0x8),
-			readl(dsi->regs + k + 0xc));
-		}
-	for (k = 0x400; k < 0x440; k += 16) {
-			pr_info("bincai 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			readl(dsi->regs + k),
-			readl(dsi->regs + k + 0x4),
-			readl(dsi->regs + k + 0x8),
-			readl(dsi->regs + k + 0xc));
-		}
 }
 
 static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -1188,11 +1168,10 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int ret;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0)
 		DRM_ERROR("failed to power on dsi\n");
-	pr_info("bincai %s %d\n", __func__, __LINE__);
 }
 
 static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
@@ -1336,11 +1315,11 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
-pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	return device_reset_optional(dev);
 }
 
@@ -1441,13 +1420,8 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 	u32 reg_val, cmdq_mask, i;
 	u32 reg_cmdq_off = dsi->driver_data->reg_cmdq_off;
 
-	for(i = 0; i < msg->tx_len; i++) {
-		pr_info("bincai tx_buf[%d] = %02x\n", i, tx_buf[i]);
-	}
-	pr_info("bincai msg->type = %d tx_len=%zu\n", msg->type, msg->tx_len);
 	if (MTK_DSI_HOST_IS_READ(type))
 	{
-		pr_info("bincai read msg->type = %d\n", msg->type);
 		config = BTA;
 	}
 	else
@@ -1471,9 +1445,7 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 						tx_buf[i] << (((i + cmdq_off) & 3U) * 8U));
 	mtk_dsi_mask(dsi, reg_cmdq_off, cmdq_mask, reg_val);
 	mtk_dsi_mask(dsi, DSI_CMDQ_SIZE(dsi->driver_data), CMDQ_SIZE, cmdq_size);
-	pr_info("binca_test %x\n", readl(dsi->regs + 0xd00));
 	//mtk_dsi_mask(dsi, reg_cmdq_off, BIT(3), BIT(3));
-	pr_info("binca_test %x\n", readl(dsi->regs + 0xd00));
 	if (dsi->driver_data->cmdq_long_packet_ctl) {
 		/* Disable setting cmdq_size automatically for long packets */
 		mtk_dsi_mask(dsi, DSI_CMDQ_SIZE(dsi->driver_data), CMDQ_SIZE_SEL, CMDQ_SIZE_SEL);
@@ -1519,11 +1491,6 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 		if (ret)
 			goto restore_dsi_mode;
 	}
-
-	//if (MTK_DSI_HOST_IS_READ(msg->type)){
-	//	msg->type = MIPI_DSI_SET_MAXIMUM_RETURN_PACKET_SIZE;
-	//	irq_flag |= LPRX_RD_RDY_INT_FLAG;
-	//}
 
 	mtk_dsi_lane_ready(dsi);
 
@@ -1603,7 +1570,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int irq_num;
 	int ret;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1633,7 +1600,7 @@ pr_info("bincai %s %d\n", __func__, __LINE__);
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy))
 		return dev_err_probe(dev, PTR_ERR(dsi->phy), "Failed to get MIPI-DPHY\n");
-	pr_info("bincai %s %d\n", __func__, __LINE__);
+
 	dsi->is_cphy = true;
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0)
@@ -1660,7 +1627,6 @@ pr_info("bincai %s %d\n", __func__, __LINE__);
 	dsi->bridge.of_node = dev->of_node;
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
-pr_info("bincai %s %d\n", __func__, __LINE__);
 	return 0;
 }
 

@@ -52,6 +52,24 @@
       "parentUuid": "400992e0_47d4348b",
       "revId": "b1be94f21002e27170d58502f171ef934132b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f424623e_4bd0d706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-29T05:25:12Z",
+      "side": 1,
+      "message": "Thanks for the explanation!\n\nI found that this patch got rejected on 5.15 actually...\n\nc.f. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5269003/comments/1964183d_71e8a75f and https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5269003/comments/1f400261_15bbebff \n\nUnfortunately, merging the out-of-tree patch is not improving the stability of the kernel overall and as the ChromeOS kernel stability team I\u0027m wondering why the CfM team can not maintain this change in the downstream (in the release branch) anymore. Depending on the situation, it may be appropriate to merge this into our tree but let me consult with our TL @tfiga@chromium.org for making decisions.",
+      "parentUuid": "a4e883c7_baf5e914",
+      "revId": "b1be94f21002e27170d58502f171ef934132b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

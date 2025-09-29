@@ -178,6 +178,24 @@
       "parentUuid": "2963885f_c398b44a",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d76d30_0791a9fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-09-29T13:45:08Z",
+      "side": 1,
+      "message": "Is there documentation regarding what the \"strict stability assessment\" entails?\n\nMy understanding was that my response in the comment I made on 2025-09-22 covered this:\n\n\"Risk is generally low.\n\nIf I understand correctly, this will only take effect when a connection is made at 80MHz width or 160MHz width (320MHz isn\u0027t supported by MT7922) and beamforming is enabled. It\u0027s possible that other parts of the stack (likely the firmware) don\u0027t correctly support beamforming in ways that may introduce interoperability issues with specific AP implementations, which will be viewed as regressions.\"",
+      "parentUuid": "a33c7ab4_ade1f884",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

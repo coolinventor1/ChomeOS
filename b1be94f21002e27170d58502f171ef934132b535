@@ -106,6 +106,24 @@
       "parentUuid": "7f8f0789_2350210d",
       "revId": "b1be94f21002e27170d58502f171ef934132b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f3119f_7200bb1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-29T15:21:53Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s possible! I\u0027ve replied in the chat too, but for visibility:\n\nPlease take a look at https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/eclass/cros-kernel.eclass;drc\u003d2016a7d84da9c35c6f6c01eec91ed3026a215972;l\u003d258 which describes config fragments.\n\nIt should be possible to add a USE flag (ma_usb?) and a corresponding config fragment to the eclass\nand then in your overlay, in profiles/base/packages.use you could enable that USE flag for sys-kernel/chromeos-kernel-6_6",
+      "parentUuid": "9fe1d88b_e9e9a302",
+      "revId": "b1be94f21002e27170d58502f171ef934132b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

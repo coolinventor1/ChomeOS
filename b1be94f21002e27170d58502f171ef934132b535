@@ -70,6 +70,24 @@
       "parentUuid": "a4e883c7_baf5e914",
       "revId": "b1be94f21002e27170d58502f171ef934132b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8f0789_2350210d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-09-29T06:45:38Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to land the driver itself, but we shouldn\u0027t enable it in the kernel config used by mainstream ChromeOS devices. Is it possible for the CfM kernel build to use a separate kernel config?",
+      "parentUuid": "f424623e_4bd0d706",
+      "revId": "b1be94f21002e27170d58502f171ef934132b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

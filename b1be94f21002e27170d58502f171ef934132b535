@@ -88,6 +88,24 @@
       "parentUuid": "f424623e_4bd0d706",
       "revId": "b1be94f21002e27170d58502f171ef934132b535",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe1d88b_e9e9a302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2025-09-29T12:17:34Z",
+      "side": 1,
+      "message": "We actually never ended up using 5.15 for this reason and stayed on 5.10 until today https://crrev.com/i/8616020 as it enables the touch displays in these rooms.\n\nLanding it would be great we can enable both that and CEC and would be open to creating a separate kernel config but is it possible to somehow inherit changes from `chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config` to ensure  we continue to stay in lockstep?",
+      "parentUuid": "7f8f0789_2350210d",
+      "revId": "b1be94f21002e27170d58502f171ef934132b535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

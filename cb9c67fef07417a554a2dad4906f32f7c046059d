@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fc6d03_3a4ad34c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2025-09-29T22:27:15Z",
+      "side": 1,
+      "message": "I still have the device on hand and was able to verify the screen still did not flicker",
+      "revId": "cb9c67fef07417a554a2dad4906f32f7c046059d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

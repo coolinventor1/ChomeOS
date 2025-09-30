@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a49dd5e_8170075d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-30T09:01:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"sequece\" is a possible misspelling of \"sequence\".\n\nTo bypass Spellchecker, add ...\n\n\"sequece\" is a possible misspelling of \"sequence\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b76a900_58e82486",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-30T09:01:31Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK",
+      "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfaeedbc_53a0480a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-09-30T09:01:31Z",
+      "side": 1,
+      "message": "Can you upstream this patch?",
+      "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

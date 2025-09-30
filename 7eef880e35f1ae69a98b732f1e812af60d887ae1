@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cbd1ab_9a7adc7a",
+        "filename": "drivers/platform/chrome/cros_ec_chardev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 3924342
+      },
+      "writtenOn": "2025-09-30T22:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543df7ad_4d483ffd",
+      "revId": "7eef880e35f1ae69a98b732f1e812af60d887ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d13c4a_024702c6",

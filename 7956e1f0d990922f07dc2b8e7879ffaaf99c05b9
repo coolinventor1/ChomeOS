@@ -16,6 +16,24 @@
       "message": "Yu-Ping: to be clear, I\u0027m not going to review details of the series, however, I\u0027m happy to CR+1 for the \"Code-Owner approval\" when the patches are ready.",
       "revId": "7956e1f0d990922f07dc2b8e7879ffaaf99c05b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6571d241_f287f562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-09-30T14:05:36Z",
+      "side": 1,
+      "message": "Sure. @wenst@chromium.org already had a detailed review for this patch.",
+      "parentUuid": "3266a30d_62f1bca6",
+      "revId": "7956e1f0d990922f07dc2b8e7879ffaaf99c05b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

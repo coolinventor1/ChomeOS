@@ -16,6 +16,24 @@
       "message": "Why does the mali kernel codes look different across different versions, and it also looks different from the mali-ddk repo?\nIt\u0027s better to organize the kernel changes during uprev and make them consistent on all repos to increase the maintenability; otherwise, it would be hard to track the KMD changes and/or apply patches in the future.",
       "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21bab1b_f85d0116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2025-09-30T00:10:02Z",
+      "side": 1,
+      "message": "What do you mean different? kbase uprev across all kernels is exactly the same code with the only difference being some platform code that I have left unchanged. Some if touches voltages and frequencies and it does indeed differ between kernels and vs mali-ddk. But I am unable to tell which one is the source of truth so I am not going to change them so I do not break anything. We should probably synchronize them later but I will attempt to do it as part of uprev because it is out of scope for uprev.",
+      "parentUuid": "fd0bb89f_974cac1f",
+      "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

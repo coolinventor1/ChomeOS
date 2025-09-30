@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160d14a8_137c9776",
+        "filename": "drivers/platform/chrome/cros_ec_chardev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-09-30T04:00:20Z",
+      "side": 1,
+      "message": "I would not go with such a narrow string, very brittle. Have you look at dmi data?",
+      "revId": "7eef880e35f1ae69a98b732f1e812af60d887ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543df7ad_4d483ffd",
+        "filename": "drivers/platform/chrome/cros_ec_chardev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-09-30T04:00:20Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tu32 regs[12];\n```",
+      "revId": "7eef880e35f1ae69a98b732f1e812af60d887ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d13c4a_024702c6",
+        "filename": "drivers/platform/chrome/cros_ec_chardev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-09-30T04:00:20Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tcpuid(0x80000002, \u0026regs[0], \u0026regs[1], \u0026regs[2], \u0026regs[3]);\n```\nAnd so on.",
+      "revId": "7eef880e35f1ae69a98b732f1e812af60d887ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a13637b5_95403f61",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-09-30T06:10:08Z",
+      "side": 1,
+      "message": "Please keep the most popular trackpad (used on most SKUs) in dtsi, but leave other trackpad to specific SKUs.",
+      "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f673d29_b6e5732b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-09-30T06:10:08Z",
+      "side": 1,
+      "message": "Same as trackpad.",
+      "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c53f26af_1491a7e9",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
         "patchSetId": 11

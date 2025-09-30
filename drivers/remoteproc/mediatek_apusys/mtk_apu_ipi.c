@@ -46,6 +46,8 @@ static void mtk_apu_power_dtime_handler(struct mtk_apu *apu, int dtime)
 	uint64_t ts = sched_clock();
 	uint64_t dtime_ts;
 	unsigned long power_dtime = 0;
+	struct device *power_dev = &(apu->power_pdev)->dev;
+	int ret;
 
 	dtime = (dtime > MAX_DTIME)? MAX_DTIME: dtime;
 	dtime = (dtime < MIN_DTIME)? MIN_DTIME: dtime;
@@ -58,8 +60,13 @@ static void mtk_apu_power_dtime_handler(struct mtk_apu *apu, int dtime)
 
 	if (timer_pending(&apu->power_off_timer)) {
 		mutex_lock(&apu->power_lock);
-		apu->ipi_pwr_ref_cnt[MTK_APU_IPI_MIDDLEWARE]--;
-		apu->local_pwr_ref_cnt--;
+		ret = pm_runtime_put_sync(power_dev);
+		if (ret == 0)
+			apu->ipi_pwr_ref_cnt[MTK_APU_IPI_MIDDLEWARE]--;
+		else
+			dev_err(apu->dev, "%s: power off fail ipi_pwr_ref_cnt[%d] == %d, ret=%d\n",
+				__func__, MTK_APU_IPI_MIDDLEWARE,
+				apu->ipi_pwr_ref_cnt[MTK_APU_IPI_MIDDLEWARE], ret);
 		mutex_unlock(&apu->power_lock);
 	}
 

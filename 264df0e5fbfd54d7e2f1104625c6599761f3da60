@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46971389_26d882a6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-09-30T20:53:33Z",
+      "side": 1,
+      "message": "This is the device name but not the compatible string. Did you test this change?",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "264df0e5fbfd54d7e2f1104625c6599761f3da60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

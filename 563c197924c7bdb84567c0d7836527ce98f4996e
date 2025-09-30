@@ -196,6 +196,24 @@
       "parentUuid": "a33c7ab4_ade1f884",
       "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560a9a5b_3bb32e22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-09-30T06:41:48Z",
+      "side": 1,
+      "message": "I mean, if we want to submit this CL outside of the merge window, we request more detailed evidence like test results comparison before and after the change, as described in go/cros-kernel-stability-review (although there is no strict format, we want some data to validate it). Anyways, this is not the case for this time as now the merge window opens, so let me hit CR+2. Thanks for your patience!",
+      "parentUuid": "e6d76d30_0791a9fa",
+      "revId": "563c197924c7bdb84567c0d7836527ce98f4996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -449,7 +449,8 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_i
 	if (mtk_dp_mst_drv_first_stream_enable(mtk_dp))
 		mtk_dp_mst_hal_reset_payload(mtk_dp);
 
-	if ((mst_state->payload_mask >> encoder_id) & 0x1) {
+	//if ((mst_state->payload_mask >> encoder_id) & 0x1) {
+	if (1) {
 		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 		if (con_id < 0)
 			return;
@@ -983,7 +984,8 @@ void mtk_dp_mst_drv_set_hdcp_setting(struct mtk_dp *mtk_dp)
 			continue;
 
 		encoder_id = mtk_dp->mtk_con[i]->encoder_id;
-		if ((mst_state->payload_mask >> encoder_id) & 0x1) {
+		//if ((mst_state->payload_mask >> encoder_id) & 0x1) {
+		if (1) {
 			payload = drm_atomic_get_mst_payload_state(mst_state,
 								   mtk_dp->mtk_con[i]->port);
 			if (IS_ERR_OR_NULL(payload)) {

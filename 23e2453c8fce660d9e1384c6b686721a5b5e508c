@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4883a712_98b56f5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-01T12:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a49dd5e_8170075d",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b76a900_58e82486",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af245428_64010738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-01T12:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b76a900_58e82486",
+      "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfaeedbc_53a0480a",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-09-30T09:01:31Z",
       "side": 1,
       "message": "Can you upstream this patch?",
+      "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e17dcd2_d30a91a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-01T12:45:17Z",
+      "side": 1,
+      "message": "Sure,\nShould we upstream first and backport this patch as FROMLIST?",
+      "parentUuid": "dfaeedbc_53a0480a",
       "revId": "23e2453c8fce660d9e1384c6b686721a5b5e508c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

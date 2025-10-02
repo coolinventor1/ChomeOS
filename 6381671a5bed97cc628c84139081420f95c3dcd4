@@ -34,6 +34,24 @@
       "parentUuid": "fd0bb89f_974cac1f",
       "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff86c5b6_c7cc83c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-10-02T21:36:00Z",
+      "side": 1,
+      "message": "I see. It should be okay at this moment if the platform codes are the only differences and they\u0027re untouched during this uprev.\nPlease create a tracking issue to cleanup the patches in each kernel branches and make them consistent in order to improve the maintainability in the future.\n\nBTW, it seems like `drivers/gpu/arm/mali/mali_kbase_refcount_defs.h` has been removed in `r54p1` but it\u0027s not deleted here.",
+      "parentUuid": "e21bab1b_f85d0116",
+      "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

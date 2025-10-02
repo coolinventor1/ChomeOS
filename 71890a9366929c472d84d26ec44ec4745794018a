@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59f94bd_9ecf9d5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-02T02:48:17Z",
+      "side": 1,
+      "message": "label should be sorted by alphabetic order i.e. move these right above usb_hub_dsp1_hs",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 2
+      },
+      "revId": "71890a9366929c472d84d26ec44ec4745794018a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

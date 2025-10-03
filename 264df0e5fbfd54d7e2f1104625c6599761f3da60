@@ -22,6 +22,30 @@
       },
       "revId": "264df0e5fbfd54d7e2f1104625c6599761f3da60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028da5dc_b2362829",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-03T01:57:14Z",
+      "side": 1,
+      "message": "Under check with vendor.",
+      "parentUuid": "46971389_26d882a6",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "264df0e5fbfd54d7e2f1104625c6599761f3da60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

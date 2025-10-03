@@ -56,6 +56,30 @@
       },
       "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ba201b_3c51f3e5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-03T01:57:14Z",
+      "side": 1,
+      "message": "Confirm with vendor, and they suggest us to use \"hid-over-i2c\".",
+      "parentUuid": "c53f26af_1491a7e9",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

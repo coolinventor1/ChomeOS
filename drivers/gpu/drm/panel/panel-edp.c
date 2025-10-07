@@ -1398,6 +1398,35 @@ static const struct panel_desc innolux_n125hce_gn1 = {
 	},
 };
 
+static const struct drm_display_mode innolux_n156hga_ea3_mode = {
+	.clock = 152840,
+	.hdisplay = 1920,
+	.hsync_start = 1920 + 80,
+	.hsync_end = 1920 + 80 + 60,
+	.htotal = 1920 + 80 + 60 + 190,
+	.vdisplay = 1080,
+	.vsync_start = 1080 + 6,
+	.vsync_end = 1080 + 6 + 8,
+	.vtotal = 1080 + 6 + 8 + 38,
+	.flags = DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC,
+};
+
+static const struct panel_desc innolux_n156hga_ea3 = {
+	.modes = &innolux_n156hga_ea3_mode,
+	.num_modes = 1,
+	.bpc = 6,
+	.size = {
+		.width = 344,
+		.height = 193,
+	},
+	.delay = {
+		.hpd_absent = 200,
+		.enable = 80,
+		.disable = 50,
+		.unprepare = 500,
+	},
+};
+
 static const struct drm_display_mode innolux_p120zdg_bf1_mode = {
 	.clock = 206016,
 	.hdisplay = 2160,
@@ -1816,6 +1845,9 @@ static const struct of_device_id platform_of_match[] = {
 		.compatible = "innolux,n125hce-gn1",
 		.data = &innolux_n125hce_gn1,
 	}, {
+		.compatible = "innolux,n156hga-ea3",
+		.data = &innolux_n156hga_ea3,
+	}, {
 		.compatible = "innolux,p120zdg-bf1",
 		.data = &innolux_p120zdg_bf1,
 	}, {
@@ -2161,6 +2193,7 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x14d6, &delay_200_500_e80_d50, "N140BGA-EA4"),
 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x14e5, &delay_200_500_e80_d50, "N140HGA-EA1"),
 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1565, &delay_200_500_e80, "N156HCA-EAB"),
+	EDP_PANEL_ENTRY('C', 'M', 'N', 0x15f5, &innolux_n156hga_ea3.delay, "N156HGA-EA3"),
 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x7402, &delay_200_500_e200_d50, "N116BCA-EAK"),
 
 	EDP_PANEL_ENTRY('C', 'S', 'O', 0x1200, &delay_200_500_e50_d50_p2e200, "MNC207QS1-1"),

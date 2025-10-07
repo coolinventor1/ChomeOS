@@ -16,6 +16,23 @@
       "message": "For other kernels, this has been merged already. Only 6.1 does not have this change.",
       "revId": "8539795e2b586c427dcf8b4cc5f80d9a16eaa85e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0267e793_a9bc26f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-10-07T08:55:25Z",
+      "side": 1,
+      "message": "LGTM. We are outside of the merge window and it does not seem to be a critical user-impacting issue so let\u0027s wait for the next window.",
+      "revId": "8539795e2b586c427dcf8b4cc5f80d9a16eaa85e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

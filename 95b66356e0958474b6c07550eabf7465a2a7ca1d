@@ -16,6 +16,23 @@
       "message": "The patch itself looks good to me. In case FROMLIST version cannot be submitted in merge window, I think we can land this for now if this block the schedule.",
       "revId": "95b66356e0958474b6c07550eabf7465a2a7ca1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ba660b_b2906c44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-07T07:01:32Z",
+      "side": 1,
+      "message": "Ping for kernel owners review",
+      "revId": "95b66356e0958474b6c07550eabf7465a2a7ca1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "e21bab1b_f85d0116",
       "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85ceacc_4ccca3c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-10-07T17:04:33Z",
+      "side": 1,
+      "message": "So... are we agreed to land this?\n\nAlso, nowadays we need the kernel owners to approve the kernel CLs, and the merge window only opens for a week (or two?) after a new milestone is branched out. We should move on before the ship is sailed.",
+      "parentUuid": "ff86c5b6_c7cc83c0",
+      "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

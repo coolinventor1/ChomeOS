@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5f003a_097428a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-08T18:53:18Z",
+      "side": 1,
+      "message": "Let\u0027s wait until the main branch patch lands before landing this.",
+      "revId": "60ee80671e6ef0c2126cfd7f363444d2812ca014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

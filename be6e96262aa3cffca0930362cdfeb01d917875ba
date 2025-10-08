@@ -16,6 +16,24 @@
       "message": "This patch itself LGTM. From the schematics, GPIO14 looks like an enable pin. I\u0027m not sure if this should be applied to all skywalker model. @treapking@chromium.org What do you think?",
       "revId": "be6e96262aa3cffca0930362cdfeb01d917875ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262b6859_af12ada1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-08T19:08:09Z",
+      "side": 1,
+      "message": "SGTM. Actually, I just realized that all the models are doing this right now. That is, all Skywalker models (except the reference board DTS) describe this pin as a regulator instead of `pinctrl`.\n\nI\u0027ll upload a patch to fix this on the reference board, and remove the `pins-touch-en` definition so people don\u0027t have to delete it everywhere.",
+      "parentUuid": "c574abb7_ca5ffa72",
+      "revId": "be6e96262aa3cffca0930362cdfeb01d917875ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

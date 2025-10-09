@@ -39,6 +39,24 @@
       "message": "This patch is really simple. Can we send this to the mailing list?\n\nAlso, given that this patch could affect other platforms, we might need to wait until the next merge window (starting Oct 27) before merging this. Is that okay? Or do we need to prioritize this patch?",
       "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7ef15b_3bb8cde6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-09T21:28:02Z",
+      "side": 1,
+      "message": "At second thought, blocking the panel functionality doesn\u0027t seem to be feasible to me, so let\u0027s try to land this now.\n\nStill, can we send this patch to the mailing list?",
+      "parentUuid": "b94d96d8_31b03cab",
+      "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

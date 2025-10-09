@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcc8e71_a37db8a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-09T21:19:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"limitaion\" is a possible misspelling of \"limitation\".\n\nTo bypass Spellchecker, ...\n\n\"limitaion\" is a possible misspelling of \"limitation\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94d96d8_31b03cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-09T21:19:23Z",
+      "side": 1,
+      "message": "This patch is really simple. Can we send this to the mailing list?\n\nAlso, given that this patch could affect other platforms, we might need to wait until the next merge window (starting Oct 27) before merging this. Is that okay? Or do we need to prioritize this patch?",
+      "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -77,6 +77,36 @@ static struct task_struct *fuse_watchdog_detach(struct fuse_conn *fc)
 	return watchdog;
 }
 
+/* NOTE: we use pr_cont(), results may vary */
+void fuse_print_conn_mounts(struct fuse_conn *fc, const char *event)
+{
+	struct fuse_mount *fm;
+	bool first = true;
+
+	down_read(&fc->killsb);
+	if (list_empty(&fc->mounts))
+		goto out;
+
+	pr_info("%s: %s, mounts:", current->comm, event);
+	list_for_each_entry(fm, &fc->mounts, fc_entry) {
+		int major = -1, minor = -1;
+
+		if (fm->sb && fm->sb->s_dev) {
+			major = MAJOR(fm->sb->s_dev);
+			minor = MINOR(fm->sb->s_dev);
+		}
+		pr_cont("%c%d:%d (%s%s%s)", first ? ' ' : ',',
+			major, minor,
+			fm->sb->s_type->name,
+			fm->sb->s_subtype ? "." : "",
+			fm->sb->s_subtype ? fm->sb->s_subtype : "");
+		first = false;
+	}
+	pr_cont("\n");
+out:
+	up_read(&fc->killsb);
+}
+
 static int fuse_watchdog_fn(void *conn)
 {
 	struct task_struct *watchdog;
@@ -2260,6 +2290,7 @@ void fuse_abort_conn(struct fuse_conn *fc)
 {
 	struct fuse_iqueue *fiq = &fc->iq;
 
+	fuse_print_conn_mounts(fc, "abort connection");
 	terminate_fuse_watchdog(fc);
 
 	spin_lock(&fc->lock);

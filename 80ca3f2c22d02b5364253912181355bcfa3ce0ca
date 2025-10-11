@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93343141_f9860b37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-11T08:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcc8e71_a37db8a3",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b94d96d8_31b03cab",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "At second thought, blocking the panel functionality doesn\u0027t seem to be feasible to me, so let\u0027s try to land this now.\n\nStill, can we send this patch to the mailing list?",
       "parentUuid": "b94d96d8_31b03cab",
+      "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e5295d_39d477f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-11T08:36:39Z",
+      "side": 1,
+      "message": "This part is adding from 8196, 8196 dsi code is still waiting for upstream.",
+      "parentUuid": "ac7ef15b_3bb8cde6",
       "revId": "80ca3f2c22d02b5364253912181355bcfa3ce0ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

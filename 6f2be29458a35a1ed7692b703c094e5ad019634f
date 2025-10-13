@@ -195,6 +195,24 @@
       "message": "To kernel owners:\nThis driver is shared by MT8189 and MT8196, but this is a clean revert to fix a regression introduced by the original patch. Can we land this out of the merge window?",
       "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa73c42_aedde9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-10-13T09:58:32Z",
+      "side": 1,
+      "message": "This makes sense to me to land the patch out of the window.",
+      "parentUuid": "b970b7c7_633ccca2",
+      "revId": "6f2be29458a35a1ed7692b703c094e5ad019634f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766bd619_68a7af6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2025-10-14T16:26:36Z",
+      "side": 1,
+      "message": "Hi Suleiman. Thanks for  reviewing the first commit. I am adding you to the rest of the chain.",
+      "revId": "82fdc11f371118c16b49e6e3707c23c202223391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

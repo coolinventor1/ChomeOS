@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c39c8f_cdf8b242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-14T05:36:12Z",
+      "side": 1,
+      "message": "1) rebase to CL:7017313\n2) add CL:7036893",
+      "revId": "ad3efa1378bbb362df045b58e39483cc6a91f700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

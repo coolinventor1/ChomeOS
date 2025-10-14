@@ -714,6 +714,29 @@ static int mtk_i2s_hd_en_event(struct snd_soc_dapm_widget *w,
 	return 0;
 }
 
+static int mtk_i2sout_status_event(struct snd_soc_dapm_widget *w,
+			  struct snd_kcontrol *kcontrol,
+			  int event)
+{
+	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
+
+	dev_dbg(cmpnt->dev, "%s(), name %s, event 0x%x\n",
+		__func__, w->name, event);
+
+	switch (event) {
+	case SND_SOC_DAPM_PRE_PMU:
+		printk("%s:SND_SOC_DAPM_PRE_PMU", __func__);
+		break;
+	case SND_SOC_DAPM_POST_PMD:
+		printk("%s:SND_SOC_DAPM_POST_PMD", __func__);
+		break;
+	default:
+		break;
+	}
+
+	return 0;
+}
+
 static int mtk_apll_event(struct snd_soc_dapm_widget *w,
 			  struct snd_kcontrol *kcontrol,
 			  int event)
@@ -827,7 +850,7 @@ static const struct snd_soc_dapm_widget mtk_dai_i2s_widgets[] = {
 			      NULL, 0),
 	SND_SOC_DAPM_SUPPLY_S("I2SOUT1_EN", SUPPLY_SEQ_I2S_EN,
 			      ETDM_OUT1_CON0, OUT_REG_ETDM_OUT_EN_SFT, 0,
-			      NULL, 0),
+			      mtk_i2sout_status_event, 0),
 	SND_SOC_DAPM_SUPPLY_S("I2SOUT4_EN", SUPPLY_SEQ_I2S_EN,
 			      ETDM_OUT4_CON0, OUT_REG_ETDM_OUT_EN_SFT, 0,
 			      NULL, 0),

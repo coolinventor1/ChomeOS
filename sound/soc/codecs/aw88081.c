@@ -451,11 +451,11 @@ static int aw88081_dev_start(struct aw88081 *aw88081)
 	/* enable tx feedback */
 	aw88081_dev_i2s_tx_enable(aw_dev, true);
 
-	/* close uls mute */
-	aw88081_dev_uls_hmute(aw_dev, false);
+	// /* close uls mute */
+	// aw88081_dev_uls_hmute(aw_dev, false);
 
-	/* close mute */
-	aw88081_dev_mute(aw_dev, false);
+	// /* close mute */
+	// aw88081_dev_mute(aw_dev, false);
 
 	/* clear inturrupt */
 	aw88081_dev_clear_int_status(aw_dev);
@@ -486,9 +486,9 @@ static int aw88081_dev_stop(struct aw_device *aw_dev)
 	/* clear inturrupt */
 	aw88081_dev_clear_int_status(aw_dev);
 
-	aw88081_dev_uls_hmute(aw_dev, true);
+	// aw88081_dev_uls_hmute(aw_dev, true);
 	/* set mute */
-	aw88081_dev_mute(aw_dev, true);
+	// aw88081_dev_mute(aw_dev, true);
 
 	/* close tx feedback */
 	aw88081_dev_i2s_tx_enable(aw_dev, false);
@@ -577,6 +577,32 @@ static void aw88081_start(struct aw88081 *aw88081, bool sync_start)
 			AW88081_START_WORK_DELAY_MS);
 }
 
+static int aw88081_mute(struct snd_soc_dai *dai, int mute, int direction)
+{
+	struct snd_soc_component *component = dai->component;
+	struct aw88081 *aw88081 = snd_soc_component_get_drvdata(component);
+	struct aw_device *aw_dev = aw88081->aw_pa;
+
+	pr_info("%s enter\n", __func__);
+	if (mute) {
+		pr_info("%s: mute", __func__);
+		aw88081_dev_uls_hmute(aw_dev, true);
+		/* mute */
+		aw88081_dev_mute(aw_dev, true);
+	} else {
+		pr_info("%s: umute", __func__);
+		aw88081_dev_uls_hmute(aw_dev, false);
+		/* close mute */
+		aw88081_dev_mute(aw_dev, false);
+	}
+
+	return 0;
+}
+
+static const struct snd_soc_dai_ops aw88081_dai_ops = {
+	.mute_stream = aw88081_mute,
+};
+
 static struct snd_soc_dai_driver aw88081_dai[] = {
 	{
 		.name = "aw88081-aif",
@@ -595,6 +621,7 @@ static struct snd_soc_dai_driver aw88081_dai[] = {
 			.rates = AW88081_RATES,
 			.formats = AW88081_FORMATS,
 		},
+		.ops = &aw88081_dai_ops,
 	},
 };
 
@@ -971,10 +998,17 @@ static int aw88081_playback_event(struct snd_soc_dapm_widget *w,
 	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
 	struct aw88081 *aw88081 = snd_soc_component_get_drvdata(component);
 
+	pr_info("%s enter\n", __func__);
 	mutex_lock(&aw88081->lock);
 	switch (event) {
+	case SND_SOC_DAPM_POST_PMU:
+		pr_info("wwd %s SND_SOC_DAPM_POST_PMU\n", __func__);
+		break;
 	case SND_SOC_DAPM_PRE_PMU:
 		aw88081_start(aw88081, AW88081_ASYNC_START);
+		break;
+	case SND_SOC_DAPM_PRE_PMD:
+		pr_info("wwd %s SND_SOC_DAPM_PRE_PMD\n", __func__);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		aw88081_dev_stop(aw88081->aw_pa);

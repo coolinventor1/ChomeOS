@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ba01a3_56e01890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-14T06:12:50Z",
+      "side": 1,
+      "message": "For the initial settings, we are ready to review. Please kindly help to review if no concern. Thanks.",
+      "revId": "5431935aeaa550a10b118a94af1a667f4c109ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

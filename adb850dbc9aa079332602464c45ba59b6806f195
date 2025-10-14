@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86c56cd_fcae5cb2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-14T06:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a13637b5_95403f61",
+      "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f673d29_b6e5732b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-30T06:10:08Z",
       "side": 1,
       "message": "Same as trackpad.",
+      "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2931add6_d8ccee7a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-14T06:12:50Z",
+      "side": 1,
+      "message": "Just keep touchpad for ELAN first and remove 2 others touchpad devices.",
+      "parentUuid": "3f673d29_b6e5732b",
       "revId": "adb850dbc9aa079332602464c45ba59b6806f195",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

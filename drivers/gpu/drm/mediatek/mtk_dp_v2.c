@@ -2321,6 +2321,14 @@ static void mtk_dp_audio_sdp_config_v2(struct mtk_dp *mtk_dp, const enum dp_enco
 
 	SDP_DB[0x0] = 0x10 | (ch - 1);
 
+	if (ch == 0 || fs == 0) {
+    dev_err(mtk_dp->dev, "[DPTX] skip sending AUI: invalid params ch=%d fs=%d\n", ch, fs);
+    /* schedule retry (reset counter when scheduling the first time) */
+    if (mtk_dp->audio_retry_count == 0)
+        schedule_delayed_work(&mtk_dp->audio_retry_work, msecs_to_jiffies(100));
+    return;
+	}
+
 	switch (fs) {
 	case 32000:
 		SDP_DB[0x1] = 0x1 << 2 ;
@@ -6355,6 +6363,21 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 	return 0;
 }
 
+static void mtk_dp_audio_retry_work(struct work_struct *work)
+{
+    struct delayed_work *dwork = to_delayed_work(work);
+    struct mtk_dp *mtk_dp = container_of(dwork, struct mtk_dp, audio_retry_work);
+
+    mtk_dp_audio_config_v2(mtk_dp, DP_SST_ENCODER_PORT);
+    mtk_dp_audio_update_plugged_status_v2(mtk_dp);
+
+    if (++mtk_dp->audio_retry_count < 5) {
+        schedule_delayed_work(&mtk_dp->audio_retry_work, msecs_to_jiffies(200));
+    } else {
+        mtk_dp->audio_retry_count = 0;
+    }
+}
+
 static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp;
@@ -6413,7 +6436,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 
 	ret = devm_request_threaded_irq(&pdev->dev, mtk_dp->irq, mtk_dp_hpd_event_v2,
 					mtk_dp_hpd_event_thread_v2,
-					IRQF_NO_AUTOEN | IRQF_ONESHOT, dev_name(&pdev->dev),
+					IRQF_NO_AUTOEN, dev_name(&pdev->dev),
 					mtk_dp);
 	if (ret) {
 		dev_err(mtk_dp->dev, "[DPTX] failed to request mediatek dp irq\n");
@@ -6433,6 +6456,9 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 		dev_err(mtk_dp->dev, "[DPTX] failed to create hdcp work queue");
 		return -ENOMEM;
 	}
+
+	INIT_DELAYED_WORK(&mtk_dp->audio_retry_work, mtk_dp_audio_retry_work);
+	mtk_dp->audio_retry_count = 0;
 
 	mtk_dp_enable_mac_power_v2(mtk_dp);
 

@@ -392,6 +392,10 @@ struct mtk_dp {
 	struct drm_bridge bridge;
 	const struct mtk_dp_data *data;
 	int id;
+
+	struct delayed_work audio_retry_work;
+	int audio_retry_count;
+
 	struct drm_dp_aux aux;
 	u8 rx_cap[DP_RECEIVER_CAP_SIZE];
 	struct drm_display_mode mode[DP_ENCODER_NUM];

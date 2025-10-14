@@ -16,6 +16,52 @@
       "message": "For the initial settings, we are ready to review. Please kindly help to review if no concern. Thanks.",
       "revId": "5431935aeaa550a10b118a94af1a667f4c109ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b735decf_d742fa6e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-14T06:45:38Z",
+      "side": 1,
+      "message": "Move to the last property.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "5431935aeaa550a10b118a94af1a667f4c109ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7ad4bb_ba7a0d9d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-14T06:45:38Z",
+      "side": 1,
+      "message": "Recently this part is added to `mt8189-skywalker.dtsi`. Please rebase your patch and remove these definitions.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 33
+      },
+      "revId": "5431935aeaa550a10b118a94af1a667f4c109ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

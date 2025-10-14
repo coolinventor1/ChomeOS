@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32f4915_8408e2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-10-14T06:56:57Z",
+      "side": 1,
+      "message": "We need to wait until the next branch date (Oct 27)",
+      "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -68,6 +68,30 @@
       },
       "revId": "3f9f63b4ffca804923a2ff250ec0a0f269382f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4466dade_fb085a59",
+        "filename": "chromeos/scripts/cros_fit_lib_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-10-14T10:35:08Z",
+      "side": 1,
+      "message": "Or at least give the different assertions different failure messages to tell them apart.",
+      "parentUuid": "6b9f2b87_e28a1eee",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "3f9f63b4ffca804923a2ff250ec0a0f269382f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

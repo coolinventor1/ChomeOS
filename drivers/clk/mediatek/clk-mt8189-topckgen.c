@@ -913,7 +913,8 @@ static int clk_mt8189_reg_mfg_mux_notifier(struct device *dev, struct clk *clk)
 	mfg_mux_nb->ops = &mtk_mux_clr_set_upd_ops;
 	mfg_mux_nb->bypass_index = 0; /* Bypass to CLK_TOP_MFG_REF_SEL */
 
-	return devm_mtk_clk_mux_notifier_register(dev, clk, mfg_mux_nb);
+	//return devm_mtk_clk_mux_notifier_register(dev, clk, mfg_mux_nb);
+	return 0;
 }
 
 static const struct mtk_clk_desc topck_desc = {

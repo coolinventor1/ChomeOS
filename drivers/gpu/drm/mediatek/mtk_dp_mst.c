@@ -1072,6 +1072,18 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 
 	mtk_dp_mst_drv_start(mtk_dp, mtk_dp->mtk_con[con_id]);
 
+	dev_err(mtk_dp->dev,
+		    "[DPTX] encoder[%d] MST dump timing info, clock:%d, "
+		    "hdisplay:%d, hsync_start:%d, hsync_end:%d, "
+		    "htotal:%d, hskew:%d, vdisplay:%d, "
+		    "vsync_start:%d, vsync_end:%d, vtotal:%d, "
+		    "vscan:%d, flags:%d\n",
+		    id, mtk_dp->mode[id].clock,
+		    mtk_dp->mode[id].hdisplay, mtk_dp->mode[id].hsync_start, mtk_dp->mode[id].hsync_end,
+		    mtk_dp->mode[id].htotal, mtk_dp->mode[id].hskew, mtk_dp->mode[id].vdisplay,
+		    mtk_dp->mode[id].vsync_start, mtk_dp->mode[id].vsync_end, mtk_dp->mode[id].vtotal,
+		    mtk_dp->mode[id].vscan, mtk_dp->mode[id].flags);
+
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST content type:%d, content protection:%d",

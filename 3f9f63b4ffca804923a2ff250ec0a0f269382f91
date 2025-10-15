@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "760dc531_ea2c6a89",
+        "filename": "chromeos/scripts/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-15T09:45:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63cd2a23_8ff3e7c6",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 5
+      },
+      "revId": "3f9f63b4ffca804923a2ff250ec0a0f269382f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b32e452_d169756e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-14T10:13:40Z",
       "side": 1,
       "message": "I think we could have a couple test cases:\n\n- process_dtb_config() without chromeos config file\n- matching number of SKUs in model_sku_configs \u0026 model_dtb_configs\n- number of skus in model_dtb_configs \u003e model_sku_configs, such that process_dtb_config() only outputs entries for SKUs given in chromeos config file",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "3f9f63b4ffca804923a2ff250ec0a0f269382f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b1e25d_a8f22e7f",
+        "filename": "chromeos/scripts/cros_fit_lib_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-15T09:45:14Z",
+      "side": 1,
+      "message": "* #1: Done\n* #2: Already covered in `test_process_dtb_config_match_sku`\n* #3: As SKU-based matching will be removed eventually, I instead added a test for testing filtering \"models\" from CrOS config file",
+      "parentUuid": "4b32e452_d169756e",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "Or at least give the different assertions different failure messages to tell them apart.",
       "parentUuid": "6b9f2b87_e28a1eee",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "3f9f63b4ffca804923a2ff250ec0a0f269382f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b26727_909e0927",
+        "filename": "chromeos/scripts/cros_fit_lib_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-15T09:45:14Z",
+      "side": 1,
+      "message": "Added custom messages.",
+      "parentUuid": "4466dade_fb085a59",
       "range": {
         "startLine": 139,
         "startChar": 0,

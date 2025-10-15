@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de923fc9_b372448f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-15T08:27:48Z",
+      "side": 1,
+      "message": "Do we need `regulator-boot-on`?",
+      "revId": "b184b98155a57a88cc9c76175248913a8dcdb06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

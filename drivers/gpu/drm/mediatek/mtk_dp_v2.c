@@ -910,6 +910,8 @@ static void mtk_dp_fec_disable_v2(struct mtk_dp *mtk_dp)
 static void mtk_dp_fec_ready_v2(struct mtk_dp *mtk_dp)
 {
 	u8 *fec_cap = &mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap;
+    
+    return;
 
 	if (drm_dp_dpcd_readb(&mtk_dp->aux, DP_FEC_CAPABILITY, fec_cap) < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
@@ -6524,7 +6526,7 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.efuse_fmt = mt8196_dp_efuse_fmt,
 	.audio_supported = true,
 	.audio_m_div2_bit = 0,
-	.dsc_support = true,
+	.dsc_support = false,
 	.mst_support = true,
 	.max_hdisplay = 3840,
 	.max_vdisplay = 2160,

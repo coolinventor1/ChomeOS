@@ -230,6 +230,8 @@
 &mt6359_vpa_buck_reg {
 	regulator-min-microvolt = <900000>;
 	regulator-max-microvolt = <900000>;
+	regulator-always-on;
+	regulator-boot-on;
 };
 
 /* Use PMIC VFE28 for WFC 2.8V AF power supply */

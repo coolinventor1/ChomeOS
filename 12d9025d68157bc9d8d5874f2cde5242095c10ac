@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bb23ad_65adfdcd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-15T01:11:37Z",
+      "side": 1,
+      "message": "```suggestion\n\toff-on-delay-us \u003d \u003c20000\u003e;\n```",
+      "range": {
+        "startLine": 492,
+        "startChar": 1,
+        "endLine": 492,
+        "endChar": 23
+      },
+      "revId": "12d9025d68157bc9d8d5874f2cde5242095c10ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

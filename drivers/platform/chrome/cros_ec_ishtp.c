@@ -486,14 +486,37 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 				struct cros_ec_command *msg)
 {
 	int rv;
-	struct ishtp_cl *cros_ish_cl = ec_dev->priv;
-	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
-	struct device *dev = cl_data_to_dev(client_data);
-	struct cros_ish_in_msg *in_msg = (struct cros_ish_in_msg *)ec_dev->din;
-	struct cros_ish_out_msg *out_msg =
-		(struct cros_ish_out_msg *)ec_dev->dout;
-	size_t in_size = sizeof(struct cros_ish_in_msg) + msg->insize;
-	size_t out_size = sizeof(struct cros_ish_out_msg) + msg->outsize;
+	struct ishtp_cl *cros_ish_cl;
+	struct ishtp_cl_data *client_data;
+	struct device *dev;
+	struct cros_ish_in_msg *in_msg;
+	struct cros_ish_out_msg *out_msg;
+	size_t in_size, out_size;
+
+	/* Proceed only if reset-init is not in progress */
+	if (!down_read_trylock(&init_lock)) {
+		pr_warn("%s: Host is not ready to send messages to ISH. Try again\n",
+			__func__);
+		return -EAGAIN;
+	}
+
+	if (!ec_dev || !ec_dev->priv || !ec_dev->din || !ec_dev->dout) {
+		pr_err("%s: ec_dev or its members are NULL", __func__);
+		return -ENODEV;
+	}
+
+	cros_ish_cl = ec_dev->priv;
+	client_data = ishtp_get_client_data(cros_ish_cl);
+	if (!client_data) {
+		pr_err("%s: ishtp_get_client_data return NULL", __func__);
+		return -ENODEV;
+	}
+
+	dev = cl_data_to_dev(client_data);
+	in_msg = (struct cros_ish_in_msg *)ec_dev->din;
+	out_msg = (struct cros_ish_out_msg *)ec_dev->dout;
+	in_size = sizeof(struct cros_ish_in_msg) + msg->insize;
+	out_size = sizeof(struct cros_ish_out_msg) + msg->outsize;
 
 	/* Sanity checks */
 	if (in_size > ec_dev->din_size) {
@@ -508,13 +531,6 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 			"Outgoing payload size %zu is too large for ec_dev->dout_size %d\n",
 			out_size, ec_dev->dout_size);
 		return -EMSGSIZE;
-	}
-
-	/* Proceed only if reset-init is not in progress */
-	if (!down_read_trylock(&init_lock)) {
-		dev_warn(dev,
-			 "Host is not ready to send messages to ISH. Try again\n");
-		return -EAGAIN;
 	}
 
 	/* Prepare the package to be sent over ISH TP */

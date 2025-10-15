@@ -134,6 +134,30 @@
       },
       "revId": "5431935aeaa550a10b118a94af1a667f4c109ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be9cf29_001145d3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-15T02:15:20Z",
+      "side": 1,
+      "message": "The CL:7023770 was merged already. I think we should review this CL. Thanks. \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7023770",
+      "parentUuid": "9aed3177_32763c54",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 33
+      },
+      "revId": "5431935aeaa550a10b118a94af1a667f4c109ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

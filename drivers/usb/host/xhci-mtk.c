@@ -320,6 +320,8 @@ static int xhci_mtk_host_disable(struct xhci_hcd_mtk *mtk)
 	else /* workaound for platforms using low level latch */
 		usleep_range(100, 200);
 
+	value = readl(&ippc->ip_pw_sts1);
+	dev_err(mtk->dev, "ippc->ip_pw_sts1: %08x\n", value);
 	return ret;
 }
 

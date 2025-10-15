@@ -683,8 +683,8 @@ static const struct mtk_mmc_compatible mt8189_compat = {
 	.pop_en_cnt = 2,
 	.enhance_rx = true,
 	.support_64g = true,
-	.support_new_tx = true,
-	.support_new_rx = true,
+	.support_new_tx = false,
+	.support_new_rx = false,
 	.support_spm_ack = true,
 };
 

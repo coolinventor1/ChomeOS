@@ -290,6 +290,7 @@
 #define EMMC50_CFG_CMD_RESP_SEL   BIT(9)   /* RW */
 
 /* EMMC50_CFG1 mask */
+#define EMMC50_CFG1_PSH_PS_SEL    BIT(27)  /* RW */
 #define EMMC50_CFG1_DS_CFG        BIT(28)  /* RW */
 
 #define EMMC50_CFG3_OUTS_WR       GENMASK(4, 0)  /* RW */
@@ -2669,18 +2670,12 @@ static void msdc_hs400_enhanced_strobe(struct mmc_host *mmc,
 		sdr_set_field(host->base + EMMC50_CFG0, EMMC50_CFG_PADCMD_LATCHCK, 1);
 		sdr_set_field(host->base + EMMC50_CFG0, EMMC50_CFG_CMD_RESP_SEL, 1);
 		sdr_set_field(host->base + EMMC50_CFG1, EMMC50_CFG1_DS_CFG, 1);
-
-		sdr_clr_bits(host->base + CQHCI_SETTING, CQHCI_RD_CMD_WND_SEL);
-		sdr_clr_bits(host->base + CQHCI_SETTING, CQHCI_WR_CMD_WND_SEL);
-		sdr_clr_bits(host->base + EMMC51_CFG0, CMDQ_RDAT_CNT);
+		sdr_set_field(host->base + EMMC50_CFG1, EMMC50_CFG1_PSH_PS_SEL, 1);
 	} else {
 		sdr_set_field(host->base + EMMC50_CFG0, EMMC50_CFG_PADCMD_LATCHCK, 0);
 		sdr_set_field(host->base + EMMC50_CFG0, EMMC50_CFG_CMD_RESP_SEL, 0);
 		sdr_set_field(host->base + EMMC50_CFG1, EMMC50_CFG1_DS_CFG, 0);
-
-		sdr_set_bits(host->base + CQHCI_SETTING, CQHCI_RD_CMD_WND_SEL);
-		sdr_set_bits(host->base + CQHCI_SETTING, CQHCI_WR_CMD_WND_SEL);
-		sdr_set_field(host->base + EMMC51_CFG0, CMDQ_RDAT_CNT, 0xb4);
+		sdr_set_field(host->base + EMMC50_CFG1, EMMC50_CFG1_PSH_PS_SEL, 0);
 	}
 }
 

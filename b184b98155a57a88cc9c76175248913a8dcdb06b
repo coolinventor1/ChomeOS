@@ -16,6 +16,24 @@
       "message": "Do we need `regulator-boot-on`?",
       "revId": "b184b98155a57a88cc9c76175248913a8dcdb06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88188439_02a041e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 4312313
+      },
+      "writtenOn": "2025-10-15T09:24:26Z",
+      "side": 1,
+      "message": "This is the power supply for the camera, to keep it always on, the power supply needs to be turned on during the boot phase.",
+      "parentUuid": "de923fc9_b372448f",
+      "revId": "b184b98155a57a88cc9c76175248913a8dcdb06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

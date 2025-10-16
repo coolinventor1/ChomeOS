@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2e2b35_aaee9c5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-16T06:53:32Z",
+      "side": 1,
+      "message": "You don\u0027t need this (just set to \"okay\") if there\u0027s only one touchscreen node.",
+      "revId": "ed82392478d6a573a9bd17bf59e9775d869cd92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

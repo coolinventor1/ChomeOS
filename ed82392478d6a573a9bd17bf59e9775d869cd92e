@@ -34,6 +34,24 @@
       "parentUuid": "6d2e2b35_aaee9c5d",
       "revId": "ed82392478d6a573a9bd17bf59e9775d869cd92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b140fc_3b7b5ed7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-16T07:21:52Z",
+      "side": 1,
+      "message": "I prefer using \"fail-needs-probe\" only when the 2nd touchscreen is added.",
+      "parentUuid": "1064b78b_d4fe1e99",
+      "revId": "ed82392478d6a573a9bd17bf59e9775d869cd92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

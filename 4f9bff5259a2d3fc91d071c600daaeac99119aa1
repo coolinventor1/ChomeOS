@@ -33,6 +33,24 @@
       "message": "We also need to delete the dai-link-6 node given it is for HDMI.",
       "revId": "4f9bff5259a2d3fc91d071c600daaeac99119aa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd9db21_93c72c08",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1517197
+      },
+      "writtenOn": "2025-10-16T09:12:52Z",
+      "side": 1,
+      "message": "We\u0027ll do this change at the main branch and then cherry pick it to the factory branch.",
+      "parentUuid": "e561bcd2_9883deea",
+      "revId": "4f9bff5259a2d3fc91d071c600daaeac99119aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -152,6 +152,14 @@ err_deassert_reset:
 	return ret;
 }
 
+static const struct elan_i2c_hid_chip_data elan_ekth5018n_chip_data = {
+	.post_power_delay_ms = 10,
+	.post_gpio_reset_on_delay_ms = 300,
+	.hid_descriptor_address = 0x0001,
+	.main_supply_name = "vcc33",
+	.power_after_backlight = true,
+};
+
 static const struct elan_i2c_hid_chip_data elan_ekth6915_chip_data = {
 	.post_power_delay_ms = 1,
 	.post_gpio_reset_on_delay_ms = 300,
@@ -196,6 +204,7 @@ static const struct elan_i2c_hid_chip_data parade_tc3408_chip_data = {
 };
 
 static const struct of_device_id elan_i2c_hid_of_match[] = {
+	{ .compatible = "elan,ekth5018n", .data = &elan_ekth5018n_chip_data },
 	{ .compatible = "elan,ekth6915", .data = &elan_ekth6915_chip_data },
 	{ .compatible = "elan,ekth6a12nay", .data = &elan_ekth6a12nay_chip_data },
 	{ .compatible = "ilitek,ili9882t", .data = &ilitek_ili9882t_chip_data },

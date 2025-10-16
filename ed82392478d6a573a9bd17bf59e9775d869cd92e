@@ -16,6 +16,24 @@
       "message": "You don\u0027t need this (just set to \"okay\") if there\u0027s only one touchscreen node.",
       "revId": "ed82392478d6a573a9bd17bf59e9775d869cd92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1064b78b_d4fe1e99",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-16T06:58:08Z",
+      "side": 1,
+      "message": "In the future, we\u0027ll still need 2 others touchscreen to design. Moreover, we\u0027ll use sku id to distinguish them.",
+      "parentUuid": "6d2e2b35_aaee9c5d",
+      "revId": "ed82392478d6a573a9bd17bf59e9775d869cd92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

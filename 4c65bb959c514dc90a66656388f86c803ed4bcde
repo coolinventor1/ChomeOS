@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69d1aed_37f8a2ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-16T06:36:50Z",
+      "side": 1,
+      "message": "Device tree change and driver change should be in different patch. Please split them. Also, send the driver patch to upstream if possible",
+      "revId": "4c65bb959c514dc90a66656388f86c803ed4bcde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

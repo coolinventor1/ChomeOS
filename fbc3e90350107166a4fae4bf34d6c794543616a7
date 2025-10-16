@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6036201a_8b153f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-16T05:53:24Z",
+      "side": 1,
+      "message": "1) rebase to CL:6998689\n2) update CL:7030786 CL:7033914",
+      "revId": "fbc3e90350107166a4fae4bf34d6c794543616a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

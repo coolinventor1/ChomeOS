@@ -50,6 +50,24 @@
       "message": "LGTM, but the ChromeOS kernel merge window is closed right now. It reopens immediately after the R143 release branch is made, forecast for Mon 27 Oct, and remains open for 7 days. (See https://chromiumdash.appspot.com/schedule). We can merge this CL as soon as it opens.\n\nI\u0027m marking this CL with CR-2 to prevent an accidental submission to the CQ.\n\nFYI, the kernel stability team is discussing future changes to our merge window policy that will reduce inconveniences caused by the short merge window.",
       "revId": "95b66356e0958474b6c07550eabf7465a2a7ca1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce35d933_236b7af1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-16T08:36:33Z",
+      "side": 1,
+      "message": "Thanks. Please keep our team posted if there\u0027s any update on the merge window policy.",
+      "parentUuid": "23e928da_ab565a22",
+      "revId": "95b66356e0958474b6c07550eabf7465a2a7ca1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

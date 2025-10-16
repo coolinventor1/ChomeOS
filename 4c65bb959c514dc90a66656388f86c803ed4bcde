@@ -16,6 +16,24 @@
       "message": "Device tree change and driver change should be in different patch. Please split them. Also, send the driver patch to upstream if possible",
       "revId": "4c65bb959c514dc90a66656388f86c803ed4bcde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e66a90e_c3656014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-10-16T06:49:05Z",
+      "side": 1,
+      "message": "Done. Please refer CL:7048358.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7048358",
+      "parentUuid": "a69d1aed_37f8a2ad",
+      "revId": "4c65bb959c514dc90a66656388f86c803ed4bcde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

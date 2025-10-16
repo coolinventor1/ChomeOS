@@ -1146,7 +1146,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 
 	if (mode->hdisplay > 3840)
 		return MODE_BAD_HVALUE;
-	if (mode->vdisplay > 2160)
+	if (mode->vdisplay > 2200)
 		return MODE_BAD_VVALUE;
 	dev_info(dsi->dev, "dsi->driver_data->max_linkrate_kbps %d, %s@%d\n", dsi->driver_data->max_linkrate_kbps, __func__, __LINE__);
 	dev_info(dsi->dev, "mode->clock %d, %s@%d\n", mode->clock, __func__, __LINE__);
@@ -1154,18 +1154,30 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 	dev_info(dsi->dev, "dsi->lanes %d, %s@%d\n", dsi->lanes, __func__, __LINE__);
 	dev_info(dsi->dev, "calculate clock %d, %s@%d\n", mode->clock * bpp / dsi->lanes, __func__, __LINE__);
 	dev_info(dsi->dev, "dsi->dsc_enable %d, %s@%d\n", dsi->dsc_enable, __func__, __LINE__);
-	dsi->dsc_enable = true;
 	if (dsi->dsc_enable) {
-		if (mode->clock * bpp / dsi->lanes / 3 > dsi->driver_data->max_linkrate_kbps) {
-			dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
-			return MODE_CLOCK_HIGH;
-		}	
-	} else {
-		if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps) {
-			dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
-			return MODE_CLOCK_HIGH;
+		if(dsi->slave_dsi) {
+			if (mode->clock / 2 * bpp / dsi->lanes / 3 > dsi->driver_data->max_linkrate_kbps) {
+				dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
+				return MODE_CLOCK_HIGH;
+			}
+		} else {
+			if (mode->clock * bpp / dsi->lanes / 3 > dsi->driver_data->max_linkrate_kbps) {
+				dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
+				return MODE_CLOCK_HIGH;
+			}
 		}
-			
+	} else {
+		if(dsi->slave_dsi) {
+			if (mode->clock / 2 * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps) {
+			dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
+			return MODE_CLOCK_HIGH;
+			}
+		} else {
+			if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps) {
+				dev_info(dsi->dev, "MODE_invalide %d, %s@%d\n", bpp, __func__, __LINE__);
+				return MODE_CLOCK_HIGH;
+			}
+		}
 	}
 	dev_info(dsi->dev, "MODE_OK %d, %s@%d\n", bpp, __func__, __LINE__);
 	return MODE_OK;
@@ -1542,11 +1554,18 @@ static void mtk_dsi_cmdq(struct mtk_dsi *dsi, const struct mipi_dsi_msg *msg)
 		reg_val = (type << 8) | config;
 	}
 
-	for (i = 0; i < msg->tx_len; i++)
+	for (i = 0; i < msg->tx_len; i++) {
 		mtk_dsi_mask(dsi, (reg_cmdq_off + cmdq_off + i) & (~0x3U),
 			     (0xffUL << (((i + cmdq_off) & 3U) * 8U)),
 			     tx_buf[i] << (((i + cmdq_off) & 3U) * 8U));
+	    dev_info(dsi->dev, "tx_buf[%d] = 0x%x %s@%d\n", i, tx_buf[i], __func__, __LINE__);
+	}
 
+	dev_info(dsi->dev, "cmdq[%d] = 0x%x %s@%d\n", 0, readl(dsi->regs + reg_cmdq_off + 0), __func__, __LINE__);
+	dev_info(dsi->dev, "cmdq[%d] = 0x%x %s@%d\n", 1, readl(dsi->regs + reg_cmdq_off + 4), __func__, __LINE__);
+	dev_info(dsi->dev, "cmdq[%d] = 0x%x %s@%d\n", 2, readl(dsi->regs + reg_cmdq_off + 8), __func__, __LINE__);
+	dev_info(dsi->dev, "cmdq[%d] = 0x%x %s@%d\n", 3, readl(dsi->regs + reg_cmdq_off + 12), __func__, __LINE__);
+	dev_info(dsi->dev, "cmdq[%d] = 0x%x %s@%d\n", 4, readl(dsi->regs + reg_cmdq_off + 16), __func__, __LINE__);
 	mtk_dsi_mask(dsi, reg_cmdq_off, cmdq_mask, reg_val);
 	mtk_dsi_mask(dsi, DSI_CMDQ_SIZE(dsi->driver_data), CMDQ_SIZE, cmdq_size);
 	if (dsi->driver_data->cmdq_long_packet_ctl) {
@@ -1634,28 +1653,47 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 				goto restore_dsi_mode;
 		}
 	}
-
-	if (MTK_DSI_HOST_IS_READ(msg->type))
-		irq_flag |= LPRX_RD_RDY_INT_FLAG;
+	dev_info(dsi->dev, "dsi_mode : %x, msg type : %x, %s@%d\n",dsi_mode, msg->type, __func__, __LINE__);
 
 	mtk_dsi_lane_ready(dsi);
 	if (dsi->slave_dsi) {
-		//dev_info(dsi->slave_dsi->dev, "%s@%d\n",  __func__, __LINE__);
+		dev_info(dsi->slave_dsi->dev, "%s@%d\n",  __func__, __LINE__);
 		mtk_dsi_lane_ready(dsi->slave_dsi);
 	}
-	
+
+	dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
+
+	if (MTK_DSI_HOST_IS_READ(msg->type)) {
+		struct mipi_dsi_msg set_rd_msg = {
+		.tx_buf = (u8 [1]) { msg->rx_len},
+		.tx_len = 0x1,
+		.type = MIPI_DSI_SET_MAXIMUM_RETURN_PACKET_SIZE,
+		};
+
+		if (mtk_dsi_host_send_cmd(dsi, &set_rd_msg, irq_flag) < 0)
+			goto restore_dsi_mode;
+
+		irq_flag |= LPRX_RD_RDY_INT_FLAG;
+	}
 
 #if 1
 	if (dsi->slave_dsi) {
 	//if (0) {
-		ret = mtk_dsi_host_send_cmd_dual_sync(dsi, msg, irq_flag);
+		if (MTK_DSI_HOST_IS_READ(msg->type)) {
+			ret = mtk_dsi_host_send_cmd(dsi, msg, irq_flag);
+		} else {
+			ret = mtk_dsi_host_send_cmd_dual_sync(dsi, msg, irq_flag);
+		}
+
 		//dev_info(dsi->dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	}
 	else
 #endif
 	{
 		//dev_info(dsi->dev, "dsi->is_slave %d, %s@%d\n", dsi->is_slave, __func__, __LINE__);
 		ret = mtk_dsi_host_send_cmd(dsi, msg, irq_flag);
+		dev_info(dsi->dev, "%s@%d\n",  __func__, __LINE__);
 	}
 
 		

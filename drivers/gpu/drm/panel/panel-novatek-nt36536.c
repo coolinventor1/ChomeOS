@@ -28,7 +28,7 @@
 #define mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, cmd, seq...)        \
 		do {                                                 \
 			mipi_dsi_dcs_write_seq(dsi0, cmd, seq);      \
-			mipi_dsi_dcs_write_seq(dsi1, cmd, seq);      \
+			dsi1 = dsi1;								\
 		} while (0)
 
 struct nt36536 {
@@ -72,19 +72,20 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 {
 	struct mipi_dsi_device *dsi0 = pinfo->dsi[0];
 	struct mipi_dsi_device *dsi1 = pinfo->dsi[1];
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	#if 1
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x20);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x01, 0x44);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x05, 0x81);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x05, 0x01);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x07, 0x41);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x08, 0x23);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0D, 0x43);
+	//mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0D, 0x43);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0D, 0x73);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0E, 0x10);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0F, 0x82);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x10, 0x46);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1F, 0x00);
+	//mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1F, 0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1F, 0x00,0x00,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x30, 0x10);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x32, 0x72);
@@ -187,7 +188,7 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x6B, 0x1A);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x6D, 0x1A);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x72, 0x04);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x75, 0x01,0x00);
+	//mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x75, 0x01,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x76, 0x07,0x02);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x77, 0x01,0x02);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x78, 0x01,0x02);
@@ -196,8 +197,8 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7C, 0x2D,0x32);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7E, 0x11,0x10);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x89, 0xA4);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBA, 0x00,0x00,0x23,0x70,0x00);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBB, 0x00,0x00,0x21,0x70,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBA, 0x00,0x00,0x21,0x70,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBB, 0x00,0x00,0x1F,0x70,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBC, 0xFF,0x00,0x01,0x27,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x24);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
@@ -220,13 +221,13 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x30, 0x01);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x31, 0x52);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x37, 0x22);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3B, 0x53);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3B, 0x59);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3D, 0x02);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3F, 0x0C);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x40, 0x04);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x41, 0x52);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x47, 0x24);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x4B, 0x4B);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x4B, 0x51);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x4C, 0x01);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x50, 0x87);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x55, 0x0B,0x03);
@@ -234,7 +235,7 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x58, 0x10);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x59, 0x10);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5A, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5B, 0x4F);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5B, 0x55);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5E, 0x00,0x0B);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x60, 0x81,0xB6);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x61, 0x8E);
@@ -243,7 +244,7 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x71, 0x04);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7E, 0x20);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7F, 0xE1);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x92, 0x56,0x00,0xF5,0x7B);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x92, 0x5C,0x00,0xF5,0x7B);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x93, 0x3C,0x00,0x42,0x00,0x2C,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x94, 0xBE,0x00,0x14,0x98);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x95, 0x09);
@@ -262,7 +263,7 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDB, 0x34);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDC, 0xA0);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDD, 0x33);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDE, 0x07);
+	//mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDE, 0x07);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDE, 0x07,0x00,0x00,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDF, 0x04);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE0, 0xA0);
@@ -294,45 +295,45 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x15, 0x01);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x16, 0xB7);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1F, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x20, 0x4F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x24, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x20, 0x55);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x24, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x26, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x27, 0x4F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2B, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x27, 0x55);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2B, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x31, 0x20);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x33, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x34, 0x4F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x38, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x34, 0x55);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x38, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x39, 0x08);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3A, 0x02);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3F, 0x20);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x40, 0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x42, 0x0B);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x45, 0x53);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x47, 0x4B);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x45, 0x59);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x47, 0x51);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x48, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x49, 0x4F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x4D, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x49, 0x55);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x4D, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x4E, 0x08);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x50, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x51, 0x4F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x55, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x51, 0x55);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x55, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x56, 0x08);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5B, 0xA0);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5E, 0x53);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x60, 0x4B);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5E, 0x59);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x60, 0x51);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x61, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x62, 0x4F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x66, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x62, 0x55);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x66, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x67, 0x08);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x68, 0x0B);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x6A, 0x02);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x6B, 0x44);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x6C, 0x0E);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x6E, 0x1A);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7B, 0x52);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7F, 0x52);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x83, 0x52);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7B, 0x58);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x7F, 0x58);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x83, 0x58);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBC, 0x02);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBD, 0x9E);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC6, 0x10);
@@ -349,36 +350,38 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x04, 0x68);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x06, 0x01,0x64,0x1E);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0A, 0x03);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0C, 0x08);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0C, 0x06);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0D, 0x06);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x0F, 0x00);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x13, 0xD0);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x14, 0xF4);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x19, 0x19,0x1E,0x1E,0x1E);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1A, 0x4A,0x6F,0x6F,0x6F);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1B, 0x17,0x1C,0x1C,0x1C);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1C, 0xDE,0xD7,0xD7,0xD7);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x12, 0x51);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x13, 0x3A);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x14, 0x32);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x16, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x19, 0x20,0x1F,0x20,0x20);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1A, 0xC4,0xD0,0xC4,0xC4);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1B, 0x1E,0x1D,0x1E,0x1E);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1C, 0xD6,0xEB,0xD6,0xD6);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1D, 0x00);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1E, 0x56);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1F, 0x56);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1E, 0x5C);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x1F, 0x5C);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x24, 0x02);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x25, 0x56);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x25, 0x5C);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x26, 0x26);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x27, 0x22);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x28, 0x22);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x29, 0x02);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2A, 0x18,0x1D,0x1D,0x1D);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2B, 0x4A,0x43,0x43,0x43);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2A, 0x1F,0x1E,0x1F,0x1F);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2B, 0x42,0x57,0x42,0x42);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x2F, 0x0B);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x30, 0x56);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x32, 0x56);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x30, 0x5C);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x32, 0x5C);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x33, 0x22);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x34, 0x92);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x35, 0x78);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x36, 0x96);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x37, 0x78);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x38, 0x16,0x11,0x01);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3A, 0x56);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3A, 0x5C);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3D, 0x00,0x00,0x2A,0x20,0x00,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x40, 0x57);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x40, 0x57,0x6E);
@@ -443,9 +446,10 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x9C, 0x7C,0x3D,0x7C,0x7C);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x9D, 0x0F,0x0E,0x0F,0x0F);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x9E, 0xE8,0xA9,0xE8,0xE8);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xA7, 0x01);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC9, 0x1E,0x00);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xCD, 0x21,0x97,0x00);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xCE, 0x1F,0x97,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xCD, 0x1F,0x97,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xCE, 0x1D,0x97,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xCF, 0xFF,0x00,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xD2, 0x2D);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xD3, 0x12);
@@ -471,7 +475,7 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x31, 0x2A,0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x58, 0x80);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x59, 0x00);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5B, 0xBA);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5B, 0xB8);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5E, 0x2A);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x5F, 0x00);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x61, 0x00,0x00);
@@ -578,7 +582,7 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xB9, 0xA0,0x06,0x40,0x04,0x5F,0x41,0x89,0xEC,0x89,0xEC,0x55,0x10,0x40,0x80,0x40,0x40);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBC, 0x77,0x07);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC4, 0x22);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC6, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC6, 0x12);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC7, 0x73);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xC8, 0x08);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xCA, 0x01);
@@ -604,11 +608,84 @@ static int boe_init_sequence(struct nt36536 *pinfo)
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x92, 0x10,0xF0);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xB2, 0x91,0x80);
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xB3, 0x40);
-	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x11);
+	#else
+	//Enable bist mode
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x25);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xEC, 0x01);
+	#endif
 
+	#if 1
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x11);
 	msleep(120);
 
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+
 	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x29);
+
+	u8 cmd_ff10[] = {0xFF, 0x10};
+	u8 value = 0;
+	int ret;
+	ret = mipi_dsi_dcs_write_buffer(dsi0, cmd_ff10, sizeof(cmd_ff10));
+	if (ret < 0) {
+		dev_err(&dsi0->dev, "Failed to write 0xFF 0x10: %d\n", ret);
+		return ret;
+	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	ret = mipi_dsi_dcs_read(dsi0, 0x0A, &value, 1);
+	if (ret < 0) {
+		dev_err(&dsi0->dev, "Failed to read 0x0A: %d\n", ret);
+		return ret;
+	}
+	dev_info(&dsi0->dev, "Panel REGR(0x0A) = 0x%02x\n", value);
+
+	#else
+	//BIST
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x23);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x89, 0xA4);
+
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x2A);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBC, 0x77,0x07);
+
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0xE0);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xBB, 0x00);
+
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0xF0);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE6, 0x02);
+
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x10);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x3B, 0x03,0xE0,0x1A,0x04,0x04,0x00,0x80,0x36,0xA1);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x60, 0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x90, 0x03,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x91, 0xAB,0xA8,0x00,0x1E,0xD2,0x00,0x00,0x00,0x03,0x68,0x00,0x0C,0x03,0x97,0x02,0x17);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x92, 0x10,0xF0);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xB2, 0x91,0x80);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xB3, 0x40);
+
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x20);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0x58, 0x60);
+
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFF, 0x25);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xFB, 0x01);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xDF, 0x54);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE0, 0x21);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE1, 0x03);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE2, 0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE3, 0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE4, 0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE5, 0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE6, 0x20);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE7, 0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE8, 0x03,0xFC);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xE9, 0x00,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xEA, 0x00,0x00);
+	mipi_dsi_dual_dcs_write_seq(dsi0, dsi1, 0xEC, 0x01);
+	#endif
 
 	return 0;
 }
@@ -759,7 +836,7 @@ static int nt36536_prepare(struct drm_panel *panel)
 	/* init sequence */
 	struct nt36536 *pinfo = to_nt36536(panel);
 	int ret;
-
+	#if 0
 	/* 1. Enable VDDI */
 	ret = regulator_enable(pinfo->vddi);
 	if (ret) {
@@ -797,6 +874,22 @@ static int nt36536_prepare(struct drm_panel *panel)
 	}
 
 	return 0;
+
+	#else
+	/* 3. Reset sequence */
+	gpiod_set_value(pinfo->reset_gpio, 0);
+	usleep_range(10000, 11000); /* tRW >= 10ms */
+	gpiod_set_value(pinfo->reset_gpio, 1);
+	msleep(65); /* tFW_Reload = 65ms */
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	ret = pinfo->desc->init_sequence(pinfo);
+	if (ret < 0) {
+		//regulator_disable(pinfo->vddi);
+		dev_err(panel->dev, "failed to initialize panel: %d\n", ret);
+		return ret;
+	}
+	return 0;
+	#endif
 }
 
 static int nt36536_disable(struct drm_panel *panel)
@@ -804,13 +897,15 @@ static int nt36536_disable(struct drm_panel *panel)
 	struct nt36536 *pinfo = to_nt36536(panel);
 	int i, ret;
 
-	for (i = 0; i < DSI_NUM_MIN + pinfo->desc->is_dual_dsi; i++) {
+	//for (i = 0; i < DSI_NUM_MIN + pinfo->desc->is_dual_dsi; i++) {
+	for (i = 0; i < 1; i++) {
 		ret = mipi_dsi_dcs_set_display_off(pinfo->dsi[i]);
 		if (ret < 0)
 			dev_err(&pinfo->dsi[i]->dev, "failed to set display off: %d\n", ret);
 	}
 
-	for (i = 0; i < DSI_NUM_MIN + pinfo->desc->is_dual_dsi; i++) {
+	//for (i = 0; i < DSI_NUM_MIN + pinfo->desc->is_dual_dsi; i++) {
+	for (i = 0; i < 1; i++) {
 		ret = mipi_dsi_dcs_enter_sleep_mode(pinfo->dsi[i]);
 		if (ret < 0)
 			dev_err(&pinfo->dsi[i]->dev, "failed to enter sleep mode: %d\n", ret);
@@ -836,7 +931,7 @@ static int nt36536_get_modes(struct drm_panel *panel,
 {
 	struct nt36536 *pinfo = to_nt36536(panel);
 	int i;
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	for (i = 0; i < pinfo->desc->num_modes; i++) {
 		const struct drm_display_mode *m = &pinfo->desc->modes[i];
 		struct drm_display_mode *mode;
@@ -847,7 +942,7 @@ static int nt36536_get_modes(struct drm_panel *panel,
 				m->hdisplay, m->vdisplay, drm_mode_vrefresh(m));
 			return -ENOMEM;
 		}
-
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 		mode->type = DRM_MODE_TYPE_DRIVER;
 		if (i == 0)
 			mode->type |= DRM_MODE_TYPE_PREFERRED;
@@ -855,7 +950,7 @@ static int nt36536_get_modes(struct drm_panel *panel,
 		drm_mode_set_name(mode);
 		drm_mode_probed_add(connector, mode);
 	}
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	connector->display_info.width_mm = pinfo->desc->width_mm;
 	connector->display_info.height_mm = pinfo->desc->height_mm;
 	connector->display_info.bpc = pinfo->desc->bpc;
@@ -933,13 +1028,14 @@ static struct backlight_device *nt36536_create_backlight(struct mipi_dsi_device 
 
 static int nt36536_panel_add(struct nt36536 *ctx)
 {
+	struct device *dev = &ctx->dsi[0]->dev; //qxk add_err
+	#if 0
 	int i;
 	// Initialize all DSI devices with their specific configurations
 	for (i = 0; i < DSI_NUM_MIN + ctx->desc->is_dual_dsi; i++) {
 
 		struct device *dev = &ctx->dsi[i]->dev; //qxk add_err
 			//int err;
-
 		ctx->avdd = devm_regulator_get(dev, "avdd");
 			if (IS_ERR(ctx->avdd))
 			return PTR_ERR(ctx->avdd);
@@ -956,7 +1052,11 @@ static int nt36536_panel_add(struct nt36536 *ctx)
 		if (IS_ERR(ctx->reset_gpio))
 		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "failed to get reset gpio\n");
 	}
-
+	#else
+	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+	if (IS_ERR(ctx->reset_gpio))
+	return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio), "failed to get reset gpio\n");
+	#endif
 	return 0; //qxk add
 }
 
@@ -968,51 +1068,57 @@ static int nt36536_probe(struct mipi_dsi_device *dsi)
 	struct nt36536 *pinfo;
 	const struct mipi_dsi_device_info *info;
 	int i, ret;
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	pinfo = devm_kzalloc(dev, sizeof(*pinfo), GFP_KERNEL);
 	if (!pinfo)
 		return -ENOMEM;
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	pinfo->desc = of_device_get_match_data(dev);
 	if (!pinfo->desc)
 		return -ENODEV;
-
-	ret = nt36536_panel_add(pinfo);
-	if (ret < 0)
-		return ret;
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+	
 	/* If the panel is dual dsi, register DSI1 */
 	if (pinfo->desc->is_dual_dsi) {
 		info = &pinfo->desc->dsi_info;
-
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 		dsi1 = of_graph_get_remote_node(dsi->dev.of_node, 1, -1);
 		if (!dsi1) {
 			dev_err(dev, "cannot get secondary DSI node.\n");
 			return -ENODEV;
 		}
-
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 		dsi1_host = of_find_mipi_dsi_host_by_node(dsi1);
 		of_node_put(dsi1);
 		if (!dsi1_host)
 			return dev_err_probe(dev, -EPROBE_DEFER, "cannot get secondary DSI host\n");
-
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 		pinfo->dsi[1] = mipi_dsi_device_register_full(dsi1_host, info);
 		if (IS_ERR(pinfo->dsi[1])) {
 			dev_err(dev, "cannot get secondary DSI device\n");
 			return PTR_ERR(pinfo->dsi[1]);
 		}
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 	}
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	pinfo->dsi[0] = dsi;
+	dsi->dsc = &pinfo->dsc;
 	mipi_dsi_set_drvdata(dsi, pinfo);
-	drm_panel_init(&pinfo->panel, dev, &nt36536_panel_funcs, DRM_MODE_CONNECTOR_DSI);
 
+	ret = nt36536_panel_add(pinfo);
+	if (ret < 0)
+		return ret;
+	pr_info("%s @%d +++\n", __func__, __LINE__);
+
+	drm_panel_init(&pinfo->panel, dev, &nt36536_panel_funcs, DRM_MODE_CONNECTOR_DSI);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	ret = of_drm_get_panel_orientation(dev->of_node, &pinfo->orientation);
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	if (ret < 0) {
 		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, ret);
 		return ret;
 	}
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	pinfo->panel.prepare_prev_first = true;
 
 	if (pinfo->desc->has_dcs_backlight) {
@@ -1020,24 +1126,15 @@ static int nt36536_probe(struct mipi_dsi_device *dsi)
 		if (IS_ERR(pinfo->panel.backlight))
 			return dev_err_probe(dev, PTR_ERR(pinfo->panel.backlight),
 					     "Failed to create backlight\n");
+		pr_info("%s @%d +++\n", __func__, __LINE__);
 	} else {
 		ret = drm_panel_of_backlight(&pinfo->panel);
 		if (ret)
 			return dev_err_probe(dev, ret, "Failed to get backlight\n");
 	}
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	drm_panel_add(&pinfo->panel);
-
-	for (i = 0; i < DSI_NUM_MIN + pinfo->desc->is_dual_dsi; i++) {
-		pinfo->dsi[i]->lanes = pinfo->desc->lanes;
-		pinfo->dsi[i]->format = pinfo->desc->format;
-		pinfo->dsi[i]->mode_flags = pinfo->desc->mode_flags;
-
-		ret = mipi_dsi_attach(pinfo->dsi[i]);
-		if (ret < 0)
-			return dev_err_probe(dev, ret, "cannot attach to DSI%d host.\n", i);
-	}
-
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 	pinfo->dsc.dsc_version_major = 0x12;		//pps0
 	pinfo->dsc.dsc_version_minor = 0x12;		//pps0
 
@@ -1136,6 +1233,21 @@ static int nt36536_probe(struct mipi_dsi_device *dsi)
 	pinfo->dsc.rc_range_params[12].range_bpg_offset = -12;
 	pinfo->dsc.rc_range_params[13].range_bpg_offset = -12;
 	pinfo->dsc.rc_range_params[14].range_bpg_offset = -12;
+
+	//for (i = 0; i < DSI_NUM_MIN + pinfo->desc->is_dual_dsi; i++) {
+	for (i = 0; i < 1; i++) {
+		if (pinfo->desc->is_dual_dsi)
+			pinfo->dsi[i]->lanes = pinfo->desc->lanes/2;
+		else
+			pinfo->dsi[i]->lanes = pinfo->desc->lanes;
+		pinfo->dsi[i]->format = pinfo->desc->format;
+		pinfo->dsi[i]->mode_flags = pinfo->desc->mode_flags;
+
+		ret = mipi_dsi_attach(pinfo->dsi[i]);
+		if (ret < 0)
+			return dev_err_probe(dev, ret, "cannot attach to DSI%d host.\n", i);
+	}
+	pr_info("%s @%d +++\n", __func__, __LINE__);
 
 	return 0;
 }

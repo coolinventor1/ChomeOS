@@ -229,7 +229,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	panel1@0 {
-		compatible = "boe,ts127qfmll1dkp0,120hz";
+		compatible = "boe,ns130070-m00";
 		reg = <0>;
 		pm-enable-gpios = <&pio 174 0>;
 		reset-gpios = <&pio 90 0>;

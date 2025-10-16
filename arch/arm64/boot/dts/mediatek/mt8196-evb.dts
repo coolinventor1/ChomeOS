@@ -942,7 +942,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	panel1@0 {
-		compatible = "boe,ts127qfmll1dkp0,120hz";
+		compatible = "boe,ns130070-m00";
 		reg = <0>;
 		pm-enable-gpios = <&pio 174 0>;
 		reset-gpios = <&pio 90 0>;
@@ -986,6 +986,22 @@
 		};
 	};
 };
+/* trackpad */
+&i2c0 {
+       clock-frequency = <400000>;
+       pinctrl-names = "default";
+       pinctrl-0 = <&i2c0_pins>;
+
+       status = "okay";
+
+       gate_icB: gate-icB@11 {
+               compatible = "mediatek,gate-ic-i2c";
+               gate-power-gpios = <&pio 174 0>;
+               reg = <0x11>;
+               id = <6>;
+               status = "okay";
+       };
+};
 
 &i2c6 {
 	clock-frequency = <400000>;
@@ -1024,6 +1040,15 @@
 			<PINMUX_GPIO33__FUNC_GPIO33>;
 			bias-pull-up;
 			output-high;
+		};
+	};
+
+		i2c0_pins: i2c0-pins {
+		pins-bus {
+			pinmux = <PINMUX_GPIO100__FUNC_SDA0>,
+				 <PINMUX_GPIO99__FUNC_SCL0>;
+			bias-pull-up;
+			drive-strength = <4>;
 		};
 	};
 

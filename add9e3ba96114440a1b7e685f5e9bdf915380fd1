@@ -33,6 +33,46 @@
       "message": "```suggestion\n\t\tvtotal \u003d dsi-\u003evm.vactive + dsi-\u003evm.vfront_porch + dsi-\u003evm.vback_porch + dsi-\u003evm.vsync_len;\n```",
       "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629ab4f2_711e54d0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:05:46Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me that whether this change is correct/equivalent. Please make sure this will not break other platforms.",
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b330d35d_50e2bb75",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:05:46Z",
+      "side": 1,
+      "message": "Please make sure this will not break other platforms.",
+      "range": {
+        "startLine": 1620,
+        "startChar": 1,
+        "endLine": 1622,
+        "endChar": 56
+      },
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

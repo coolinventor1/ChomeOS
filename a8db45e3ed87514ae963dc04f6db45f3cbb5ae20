@@ -22,6 +22,30 @@
       },
       "revId": "a8db45e3ed87514ae963dc04f6db45f3cbb5ae20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73dc50d_aa63b639",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda-sku0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2025-10-17T08:49:28Z",
+      "side": 1,
+      "message": "Correct typo in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7052344.",
+      "parentUuid": "f0af84a3_202a106a",
+      "range": {
+        "startLine": 12,
+        "startChar": 62,
+        "endLine": 12,
+        "endChar": 64
+      },
+      "revId": "a8db45e3ed87514ae963dc04f6db45f3cbb5ae20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

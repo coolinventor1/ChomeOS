@@ -148,18 +148,10 @@ static u32 mtk_dsc_read(struct mtk_dsc *dsc, u32 offset)
 void mtk_dsc_start(struct device *dev)
 {
 	struct mtk_dsc *dsc = dev_get_drvdata(dev);
-	int k;
 
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_EN, DSC_EN);
 
-	dev_info(dsc->dev, "DSC_CON:0x%x", mtk_dsc_read(dsc, DISP_REG_DSC_CON));
-	for(k = 0; k < 0x230; k += 16) {
-		pr_info("dsc_reg 0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k,
-			mtk_dsc_read(dsc, k),
-			mtk_dsc_read(dsc, k + 0x4),
-			mtk_dsc_read(dsc, k + 0x8),
-			mtk_dsc_read(dsc, k + 0xc));
-	}
+	dev_dbg(dsc->dev, "DSC_CON:0x%x", mtk_dsc_read(dsc, DISP_REG_DSC_CON));
 }
 
 void mtk_dsc_stop(struct device *dev)
@@ -178,7 +170,7 @@ void mtk_dsc_set_dsc_info(struct device *dev, const struct dsc_info *dsc_info)
 		memcpy(&mtk_dsc->dsc_cfg, &dsc_info->dsc_config, sizeof(struct drm_dsc_config));
 	}
 
-	dev_info(dev, "set dsc info, compression_enable:%d\n", mtk_dsc->compression_enable);
+	dev_dbg(dev, "set dsc info, compression_enable:%d\n", mtk_dsc->compression_enable);
 }
 
 void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
@@ -196,7 +188,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 
 	if (dsc->data->version == MTK_DSC_SOC_TYPE_MT8189)
 		dsc_cfg = 0x22;
-	dev_info(dsc->dev, "w:%d, h:%d, compression_enable:%d\n", w, h, dsc->compression_enable);
+	dev_dbg(dsc->dev, "w:%d, h:%d, compression_enable:%d\n", w, h, dsc->compression_enable);
 
 	if(dsc->data->dsc_bypass_enable) {
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_CON, DSC_BYPASS , DSC_BYPASS);
@@ -212,6 +204,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 		mtk_dsc_write_mask(dsc, DISP_REG_DSC_PIC_H, h, GENMASK(15, 0));
 		return;
 	}
+
 	bp_enable = dsc->dsc_cfg.block_pred_enable ? 1 : 0;
 	slice_mode = dsc->dsc_cfg.pic_width / dsc->dsc_cfg.slice_width - 1;
 	pic_group_width = (dsc->dsc_cfg.pic_width + 2) / 3;
@@ -269,7 +262,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_MODE, slice_mode, BIT(0));
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_MODE, rgb_swap << 2, BIT(2));
-	mtk_dsc_write_mask(dsc, DISP_REG_DSC_MODE, 0 << 8, GENMASK(11, 8));
+	mtk_dsc_write_mask(dsc, DISP_REG_DSC_MODE, init_delay_height << 8, GENMASK(11, 8));
 
 	mtk_dsc_write(dsc, DISP_REG_DSC_CFG, dsc_cfg);
 
@@ -420,7 +413,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	else if (dsc->dsc_cfg.dsc_version_minor == 2)
 		mtk_dsc_write(dsc, DISP_REG_DSC_SHADOW, 0x40);
 	else
-		dev_info(dev, "wrong version minor:%d", dsc->dsc_cfg.dsc_version_minor);
+		dev_dbg(dev, "wrong version minor:%d", dsc->dsc_cfg.dsc_version_minor);
 
 }
 
@@ -502,7 +495,7 @@ static int mtk_dsc_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsc->clk),
 				"Failed to get clock\n");
 
-	dev_info(dsc->dev, "done\n");
+	dev_dbg(dsc->dev, "done\n");
 
 	return ret;
 }

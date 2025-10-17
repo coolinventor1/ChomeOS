@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "967d059e_2282a772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-17T10:04:22Z",
+      "side": 1,
+      "message": "LGTM except the existing comment",
+      "revId": "303ed7f8413d2002dcb43f809a140c8920f3da85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f81b50a_789cb8cd",

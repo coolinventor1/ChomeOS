@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a404348e_064f83ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-10-17T03:46:57Z",
+      "side": 1,
+      "message": "This line seems redundant now, please remove",
+      "revId": "d3c48ebe08203f5e9c5aff5e02c4a5f4a7b1d5c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

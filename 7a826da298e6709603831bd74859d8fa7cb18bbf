@@ -16,6 +16,24 @@
       "message": "Please follow the bot\u0027s comment:\n```\nSigned-off-by: Zhangchao Zhang \u003cot_zhangchao.zhang@mediatek.corp-partner.google.com\u003e\n```",
       "revId": "7a826da298e6709603831bd74859d8fa7cb18bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c5552d_1c014ab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 3914660
+      },
+      "writtenOn": "2025-10-17T05:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3532853e_46f3b154",
+      "revId": "7a826da298e6709603831bd74859d8fa7cb18bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

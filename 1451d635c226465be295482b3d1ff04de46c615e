@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee21870_850b948b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-10-17T06:02:16Z",
+      "side": 1,
+      "message": "LGTM. We\u0027ll need to wait until M143 is branched (Oct 27)",
+      "revId": "1451d635c226465be295482b3d1ff04de46c615e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

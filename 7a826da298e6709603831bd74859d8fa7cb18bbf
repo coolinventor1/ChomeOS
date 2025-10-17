@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3532853e_46f3b154",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2025-10-17T03:45:32Z",
+      "side": 1,
+      "message": "Please follow the bot\u0027s comment:\n```\nSigned-off-by: Zhangchao Zhang \u003cot_zhangchao.zhang@mediatek.corp-partner.google.com\u003e\n```",
+      "revId": "7a826da298e6709603831bd74859d8fa7cb18bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

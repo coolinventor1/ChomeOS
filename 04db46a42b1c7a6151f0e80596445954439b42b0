@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a487281_09cc1af4",
+        "filename": "Documentation/devicetree/bindings/input/hid-over-spi.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-10-17T20:00:19Z",
+      "side": 1,
+      "message": "I think this will need to be hashed out upstream.",
+      "parentUuid": "f77892bd_842521a7",
+      "revId": "04db46a42b1c7a6151f0e80596445954439b42b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8498bec1_9c2e75f1",
         "filename": "Documentation/devicetree/bindings/input/hid-over-spi.yaml",
         "patchSetId": 1

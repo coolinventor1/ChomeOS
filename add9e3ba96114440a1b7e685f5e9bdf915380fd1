@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d162b86_95afcd6a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-17T09:04:00Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\thtotal \u003d dsi-\u003evm.hactive + dsi-\u003evm.hfront_porch + dsi-\u003evm.hback_porch + dsi-\u003evm.hsync_len;\n```\n```suggestion\n\t\thtotal \u003d dsi-\u003evm.hactive + dsi-\u003evm.hfront_porch + dsi-\u003evm.hback_porch + dsi-\u003evm.hsync_len;\n```",
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac9fcfd_af1fe530",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-17T09:04:00Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tvtotal \u003d dsi-\u003evm.vactive + dsi-\u003evm.vfront_porch + dsi-\u003evm.vback_porch + dsi-\u003evm.vsync_len;\n```",
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

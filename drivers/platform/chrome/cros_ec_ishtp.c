@@ -225,15 +225,6 @@ static void process_recv(struct ishtp_cl *cros_ish_cl,
 	struct cros_ish_in_msg *in_msg =
 		(struct cros_ish_in_msg *)rb_in_proc->buffer.data;
 
-	/* Proceed only if reset or init is not in progress */
-	if (!down_read_trylock(&init_lock)) {
-		/* Free the buffer */
-		ishtp_cl_io_rb_recycle(rb_in_proc);
-		dev_warn(dev,
-			 "Host is not ready to receive incoming messages\n");
-		return;
-	}
-
 	/*
 	 * All firmware messages contain a header. Check the buffer size
 	 * before accessing elements inside.
@@ -336,8 +327,6 @@ end_error:
 	/* Free the buffer if we already haven't */
 	if (rb_in_proc)
 		ishtp_cl_io_rb_recycle(rb_in_proc);
-
-	up_read(&init_lock);
 }
 
 /**
@@ -351,7 +340,7 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 {
 	struct ishtp_cl_rb *rb_in_proc;
 	struct ishtp_cl_data *client_data = ishtp_get_drvdata(cl_device);
-	struct ishtp_cl	*cros_ish_cl = client_data->cros_ish_cl;
+	struct ishtp_cl	*cros_ish_cl;
 	ktime_t timestamp;
 
 	/*
@@ -360,10 +349,21 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 	 */
 	timestamp = cros_ec_get_time_ns();
 
+	/* Proceed only if reset or init is not in progress */
+	if (!down_read_trylock(&init_lock)) {
+		dev_warn(ishtp_device(cl_device),
+			 "Host is not ready to receive incoming messages\n");
+		return;
+	}
+
+	cros_ish_cl = client_data->cros_ish_cl;
+
 	while ((rb_in_proc = ishtp_cl_rx_get_rb(cros_ish_cl)) != NULL) {
 		/* Decide what to do with received data */
 		process_recv(cros_ish_cl, rb_in_proc, timestamp);
 	}
+
+	up_read(&init_lock);
 }
 
 /**
@@ -487,9 +487,9 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 				struct cros_ec_command *msg)
 {
 	int rv;
-	struct ishtp_cl *cros_ish_cl = ec_dev->priv;
-	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
-	struct device *dev = cl_data_to_dev(client_data);
+	struct ishtp_cl *cros_ish_cl;
+	struct ishtp_cl_data *client_data;
+	struct device *dev = ec_dev->dev;
 	struct cros_ish_in_msg *in_msg = (struct cros_ish_in_msg *)ec_dev->din;
 	struct cros_ish_out_msg *out_msg =
 		(struct cros_ish_out_msg *)ec_dev->dout;
@@ -517,6 +517,9 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 			 "Host is not ready to send messages to ISH. Try again\n");
 		return -EAGAIN;
 	}
+
+	cros_ish_cl = ec_dev->priv;
+	client_data = ishtp_get_client_data(cros_ish_cl);
 
 	/* Prepare the package to be sent over ISH TP */
 	out_msg->hdr.channel = CROS_EC_COMMAND;

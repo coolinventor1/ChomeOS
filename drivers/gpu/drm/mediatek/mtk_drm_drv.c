@@ -311,14 +311,14 @@ static const struct mtk_drm_route mt8189_mtk_ddp_ext_routes[] = {
 	{1, DDP_COMPONENT_DSI0},
 };
 
-static enum mtk_ddp_comp_id mt8189_mtk_ddp_main1[] = {
+static enum mtk_ddp_comp_id mt8189_mtk_ddp_dsi_main[] = {
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COMP0_OUT_CB4,
 	DDP_COMPONENT_DSI0,
 };
 
-static const struct mtk_drm_route mt8189_mtk_ddp_ext_routes1[] = {
+static const struct mtk_drm_route mt8189_mtk_ddp_ext_dvo_routes[] = {
 	{1, DDP_COMPONENT_DVO1},
 	{1, DDP_COMPONENT_DVO0},
 };
@@ -399,15 +399,15 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
 static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.main_path = mt8189_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_main),
-	.main_path1 = mt8189_mtk_ddp_main1,
-	.main_len1 = ARRAY_SIZE(mt8189_mtk_ddp_main1),
+	.main_path1 = mt8189_mtk_ddp_dsi_main,
+	.main_len1 = ARRAY_SIZE(mt8189_mtk_ddp_dsi_main),
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
-	.conn_routes1 = mt8189_mtk_ddp_ext_routes1,
-	.num_conn_routes1 = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes1),
+	.conn_routes1 = mt8189_mtk_ddp_ext_dvo_routes,
+	.num_conn_routes1 = ARRAY_SIZE(mt8189_mtk_ddp_ext_dvo_routes),
 	.max_width = 8191,
 	.min_width = 1,
 	.min_height = 1,

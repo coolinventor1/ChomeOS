@@ -16,6 +16,24 @@
       "message": "Is this an improvement or fix?",
       "revId": "6a8978587d209a449851a7e70346548c7b00e233",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c46b0a1_2f782f5f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1623,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-20T06:13:36Z",
+      "side": 1,
+      "message": "It\u0027s an improvement to prevent sending dcs cmd faillure.",
+      "parentUuid": "18ba004e_d1bd5fc3",
+      "revId": "6a8978587d209a449851a7e70346548c7b00e233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

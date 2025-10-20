@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1961fc0b_f2522858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:41:26Z",
+      "side": 1,
+      "message": "Let\u0027s pick this to the factory branch as I expect both main branch and the factory branch will share the same DTS files.",
+      "revId": "d7920a4a407a10abc98dd35fc7b4e2f366167883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e659388c_57705449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352035
+      },
+      "writtenOn": "2025-10-20T14:27:43Z",
+      "side": 1,
+      "message": "Hey, Sean. I have submitted a new version, with the am link (which I had previously done as a Link: tag), but using a lore URL instead of a patchwork URL. I hope that is OK. Thanks.",
+      "revId": "b63afbe6aadd244ebb0adac46a258c4159fa20e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

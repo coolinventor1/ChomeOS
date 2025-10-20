@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ac4372_b520b908",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "Please check other commits in the same folder to see what tags you should use. Also, append a `CHROMIUM` tag at the beginning.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae8a71e_a260002f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:443671649\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d46918a_3e9d1842",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "Add an UPSTREAM-TASK.",
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41dc8bea_942b4516",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-obiwan.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "```suggestion\n\u0026pp3300_tchscr_x {\n```",
+      "range": {
+        "startLine": 491,
+        "startChar": 1,
+        "endLine": 491,
+        "endChar": 26
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cefbbe_482d54af",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "I think it\u0027s better to add the support in `of_regulator.c` like other regulator properties. You also need to update the devicetree bindings for the new properties.",
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9bab547_9d517767",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "Please split the driver change to a separate patch. DTS changes and driver changes should be separated.",
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2126a136_fce5784f",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "There are many format issues in this function. Please take a look at the documentation and other functions.",
+      "range": {
+        "startLine": 948,
+        "startChar": 11,
+        "endLine": 948,
+        "endChar": 29
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea45780_7b5b6db4",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "Many of the initialization here are not needed. Remove them unless you really need those default values.",
+      "range": {
+        "startLine": 954,
+        "startChar": 55,
+        "endLine": 954,
+        "endChar": 59
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4689504c_eea5baaf",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "You need a space after `if`. Same for the following lines.\n\n```suggestion\n\tif (dev \u003d\u003d NULL || mt6359_info \u003d\u003d NULL)\n\t\tdev_err(dev,\"%s invalid param.\",__func__);\n```",
+      "range": {
+        "startLine": 957,
+        "startChar": 1,
+        "endLine": 959,
+        "endChar": 2
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e982245b_4ae5cfe4",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "This line is not needed.",
+      "range": {
+        "startLine": 960,
+        "startChar": 1,
+        "endLine": 960,
+        "endChar": 20
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61a4b05_240afc3e",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "This variable is used only once. Remove it.",
+      "range": {
+        "startLine": 961,
+        "startChar": 1,
+        "endLine": 961,
+        "endChar": 8
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef2d6ea_f651b441",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "Change this to something like:\n```\nif (ret !\u003d 0 || off_on_delay \u003c\u003d 0)\n\tcontinue\n```\n\nAlso, I don\u0027t think it\u0027s necessary to check `off_on_delay \u003e 0`.",
+      "range": {
+        "startLine": 970,
+        "startChar": 2,
+        "endLine": 970,
+        "endChar": 36
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314fd37e_94458c01",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T05:25:42Z",
+      "side": 1,
+      "message": "`dev_dbg`",
+      "range": {
+        "startLine": 978,
+        "startChar": 5,
+        "endLine": 978,
+        "endChar": 13
+      },
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

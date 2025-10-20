@@ -46,6 +46,30 @@
       },
       "revId": "c532b80834e3b30511893f74575f198ee3be97eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0be533_11e4d2a8",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T09:52:03Z",
+      "side": 1,
+      "message": "This moved to CL:6993345 and we think this is unintended.",
+      "parentUuid": "b907c721_9af7da06",
+      "range": {
+        "startLine": 151,
+        "startChar": 64,
+        "endLine": 151,
+        "endChar": 81
+      },
+      "revId": "c532b80834e3b30511893f74575f198ee3be97eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

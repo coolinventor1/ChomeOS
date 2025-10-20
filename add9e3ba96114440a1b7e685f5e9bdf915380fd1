@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1822f8_c131f66e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-20T02:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d162b86_95afcd6a",
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac9fcfd_af1fe530",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-17T09:04:00Z",
       "side": 1,
       "message": "```suggestion\n\t\tvtotal \u003d dsi-\u003evm.vactive + dsi-\u003evm.vfront_porch + dsi-\u003evm.vback_porch + dsi-\u003evm.vsync_len;\n```",
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dcaf969_a36c383d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-20T02:35:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac9fcfd_af1fe530",
       "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd74b821_2cae6cce",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-20T02:35:44Z",
+      "side": 1,
+      "message": "It‘s okay for other platforms like mt8196 when enabling dsc.",
+      "parentUuid": "629ab4f2_711e54d0",
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b330d35d_50e2bb75",
@@ -65,6 +119,30 @@
       "writtenOn": "2025-10-17T10:05:46Z",
       "side": 1,
       "message": "Please make sure this will not break other platforms.",
+      "range": {
+        "startLine": 1620,
+        "startChar": 1,
+        "endLine": 1622,
+        "endChar": 56
+      },
+      "revId": "add9e3ba96114440a1b7e685f5e9bdf915380fd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84a427a_1e52d41e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-20T02:35:44Z",
+      "side": 1,
+      "message": "It‘s okay for other platforms like mt8196",
+      "parentUuid": "b330d35d_50e2bb75",
       "range": {
         "startLine": 1620,
         "startChar": 1,

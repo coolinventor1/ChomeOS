@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef6da54_188c02bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T07:17:34Z",
+      "side": 1,
+      "message": "LGTM. Is there any blocker for not sending this patch to the mailing list? You\u0027ll also need a corresponding bindings change for this.",
+      "revId": "87368dbd968229ed04dac1d2171230a03a1c27bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

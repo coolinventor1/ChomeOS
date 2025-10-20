@@ -16,6 +16,24 @@
       "message": "Since this seems to be generic code, is this change also valid for previous SoCs, like the MT8196 used by rauru?",
       "revId": "92a4cb62d96242d406257ba588d1a61779f801ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdd5cca_9141f1cf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T07:13:49Z",
+      "side": 1,
+      "message": "Per [this comment](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6993346/comment/0d336c4e_e49f5f01/), MTK confirmed that all devices support such resolution.",
+      "parentUuid": "7879cd5b_a1b0d1b4",
+      "revId": "92a4cb62d96242d406257ba588d1a61779f801ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

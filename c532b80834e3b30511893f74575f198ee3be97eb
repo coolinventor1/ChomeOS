@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c2a369_36cb8fb8",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-20T07:25:40Z",
+      "side": 1,
+      "message": "Add `mediatek,` prefix for vendor-specific properties:\n```suggestion\n\tmipi_tx-\u003epre_emphasis_en \u003d of_property_read_bool(dev-\u003eof_node, \"mediatek,pre-emphasis-en\");\n```",
+      "range": {
+        "startLine": 151,
+        "startChar": 64,
+        "endLine": 151,
+        "endChar": 81
+      },
+      "revId": "c532b80834e3b30511893f74575f198ee3be97eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

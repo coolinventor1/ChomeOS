@@ -1593,7 +1593,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	if (IS_ERR(dsi->phy))
 		return dev_err_probe(dev, PTR_ERR(dsi->phy), "Failed to get MIPI-DPHY\n");
 
-	dsi->is_cphy = of_property_read_bool(dev->of_node, "is-cphy");
+	dsi->is_cphy = of_property_read_bool(dev->of_node, "mediatek,is-cphy");
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0)
 		return irq_num;

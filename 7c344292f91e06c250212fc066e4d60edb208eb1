@@ -141,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03b36380_07744fc6",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-10-20T06:34:43Z",
+      "side": 1,
+      "message": "Agree. Please make this generic so that it applies to all regulators.",
+      "parentUuid": "d41ae4f9_f7449fb5",
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2126a136_fce5784f",
         "filename": "drivers/regulator/mt6359-regulator.c",
         "patchSetId": 9

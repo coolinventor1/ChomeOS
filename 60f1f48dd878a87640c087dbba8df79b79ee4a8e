@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25c5899_6c4b5be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-20T02:04:54Z",
+      "side": 1,
+      "message": "1) rebase to CL:6918093\n2) dts: update CL:7036433\n3) fix unresolved comments:\nCL:7030786, CL:7036893, CL:7033914",
+      "revId": "60f1f48dd878a87640c087dbba8df79b79ee4a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "alignment",
       "revId": "303ed7f8413d2002dcb43f809a140c8920f3da85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35f6b57_8142c766",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8183.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-20T02:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f81b50a_789cb8cd",
+      "revId": "303ed7f8413d2002dcb43f809a140c8920f3da85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

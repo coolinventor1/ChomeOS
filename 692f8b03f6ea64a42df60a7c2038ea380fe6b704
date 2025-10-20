@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ddbe4c_dfb26e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-10-20T07:59:50Z",
+      "side": 1,
+      "message": "1) rebase to CL:7053424\n2) update: CL:7036433, CL:6993346, CL:6993345, CL:7033914",
+      "revId": "692f8b03f6ea64a42df60a7c2038ea380fe6b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

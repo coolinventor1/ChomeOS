@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dc9b68_25d04524",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-21T04:01:56Z",
+      "side": 1,
+      "message": "```suggestion\n\t{ .compatible \u003d \"mediatek,mt8189-disp-dsc\",\n\t  .data \u003d (void *)MTK_DISP_DSC},\n```",
+      "range": {
+        "startLine": 1037,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 32
+      },
+      "revId": "31ebe8339cc7081f92b5254ffb32dec43914d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

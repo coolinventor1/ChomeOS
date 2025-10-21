@@ -227,6 +227,12 @@ properties:
     description: Maximum difference between current and target voltages
       that can be changed safely in a single step.
 
+  off-on-delay-us:
+    description: Minimum delay in microseconds between regulator being turned off and
+      then turned on again. This allows time for output capacitors to discharge and 
+      helps avoid voltage drop issues.
+    $ref: /schemas/types.yaml#/definitions/uint32
+
 patternProperties:
   ".*-supply$":
     description: Input supply phandle(s) for this node

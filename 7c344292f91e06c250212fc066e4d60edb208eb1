@@ -285,6 +285,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22ed73d1_4c654595",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "Just move this to `of_regulator.c` and upload a CHROMIUM patch is way better (or FROMLIST, which is even better). You don\u0027t need to wait for the community review for doing that.",
+      "parentUuid": "70ba65da_0efd98c4",
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2126a136_fce5784f",
         "filename": "drivers/regulator/mt6359-regulator.c",
         "patchSetId": 9

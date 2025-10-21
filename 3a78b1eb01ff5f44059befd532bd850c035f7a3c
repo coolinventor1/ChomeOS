@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef46881_a45895b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: regulator: parse off-on-delay-us for mt6359 regulator\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927f9269_a85e5969",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\nAdd function parse off-on-delay-us config for regulator, which can\nbe used to control regulator off to on state delay.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c277393d_c4651f52",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "The format issue is still not fixed. I didn\u0027t want to list them one by one, but I\u0027m updating all that for you anyway.\n\nI expect this should be covered by MTK\u0027s internal review though.",
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bad51ec_1aa851a7",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\nstatic int parse_dts_for_desc(struct device *dev,\n\t\t\t      struct mt6359_regulator_info *mt6359_info)\n```",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 44
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd055bfe_67e26899",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\tint ret \u003d -1, i \u003d 0;\n```",
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef625df2_d416561f",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\tstruct device_node *regulators_np \u003d NULL;\n\tstruct mt6359_regulator_info *info \u003d NULL;\n```",
+      "range": {
+        "startLine": 954,
+        "startChar": 0,
+        "endLine": 955,
+        "endChar": 44
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272b0e32_c694ddee",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (dev \u003d\u003d NULL || mt6359_info \u003d\u003d NULL)\n\t\tdev_err(dev,\"%s invalid param.\",__func__);\n```",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 959,
+        "endChar": 2
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2112bd0f_1da90604",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tif (ret !\u003d 0)\n\t\t\tcontinue;\n```",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 3
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf6e1e7_b14df39a",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tfor (i \u003d 0, info \u003d mt6359_info; i \u003c MT6359_MAX_REGULATOR; i++, info++) {\n```",
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1bbf8c_de9a4b43",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T09:09:05Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tif (info \u003d\u003d NULL || child-\u003ename \u003d\u003d NULL)\n\t\t\t\tbreak;\n```",
+      "range": {
+        "startLine": 974,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 4
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

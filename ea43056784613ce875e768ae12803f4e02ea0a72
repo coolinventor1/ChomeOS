@@ -16,6 +16,24 @@
       "message": "Add this line back.",
       "revId": "ea43056784613ce875e768ae12803f4e02ea0a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432674e6_7fca1517",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-21T08:46:43Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8a3d3f0c_38df5e4a",
+      "revId": "ea43056784613ce875e768ae12803f4e02ea0a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

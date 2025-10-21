@@ -46,6 +46,30 @@
       },
       "revId": "31ebe8339cc7081f92b5254ffb32dec43914d28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83322aee_7fbfa065",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-21T06:43:58Z",
+      "side": 1,
+      "message": "Line 1037 is unchanged.",
+      "parentUuid": "4a65cf0e_0671bfba",
+      "range": {
+        "startLine": 1037,
+        "startChar": 0,
+        "endLine": 1038,
+        "endChar": 32
+      },
+      "revId": "31ebe8339cc7081f92b5254ffb32dec43914d28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

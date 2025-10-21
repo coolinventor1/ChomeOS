@@ -68,6 +68,23 @@
       "parentUuid": "23e928da_ab565a22",
       "revId": "95b66356e0958474b6c07550eabf7465a2a7ca1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceca6039_9c10ec8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-10-21T05:03:17Z",
+      "side": 1,
+      "message": "Could you document how to test this patch in the commit message? Either point to a ChromeOS test, or manually describe the procedure.\n\nAlso, if this CL will be merged before our merge window opens, then please confirm that the CL does not cause PCIe or bootup/shutdown regressions on the other 6.6 MTK board, rauru.",
+      "revId": "95b66356e0958474b6c07550eabf7465a2a7ca1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

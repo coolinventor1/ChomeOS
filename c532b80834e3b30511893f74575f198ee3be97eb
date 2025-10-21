@@ -94,6 +94,30 @@
       },
       "revId": "c532b80834e3b30511893f74575f198ee3be97eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807cf860_47441e8a",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-21T04:36:03Z",
+      "side": 1,
+      "message": "Re-opening this comment because we should add this patch back instead of squashing this into CL:6993345",
+      "parentUuid": "3d9c04bb_3e01c64a",
+      "range": {
+        "startLine": 151,
+        "startChar": 64,
+        "endLine": 151,
+        "endChar": 81
+      },
+      "revId": "c532b80834e3b30511893f74575f198ee3be97eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

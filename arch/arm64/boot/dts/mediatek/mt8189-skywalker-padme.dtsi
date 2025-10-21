@@ -112,7 +112,7 @@
 };
 
 &dispsys_config {
-	mediatek,dsi-main = <1>;
+	compatible = "mediatek,mt8189-padme-mmsys", "syscon";
 };
 
 &i2c0 {

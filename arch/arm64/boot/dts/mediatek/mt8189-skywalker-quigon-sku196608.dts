@@ -11,9 +11,3 @@
 		     "google,obiwan-sku2147483647", "google,obiwan",
 		     "mediatek,mt8189";
 };
-
-&cros_ec {
-	keyboard-backlight {
-		compatible = "google,cros-kbd-led-backlight";
-	};
-};

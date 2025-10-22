@@ -752,11 +752,9 @@ static int cros_ec_ishtp_reset(struct ishtp_cl_device *cl_device)
  */
 static int __maybe_unused cros_ec_ishtp_suspend(struct device *device)
 {
-	struct ishtp_cl_device *cl_device = ishtp_dev_to_cl_device(device);
-	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
-	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	struct cros_ec_device *ec_dev = dev_get_drvdata(device);
 
-	return cros_ec_suspend(client_data->ec_dev);
+	return cros_ec_suspend(ec_dev);
 }
 
 /**
@@ -767,11 +765,9 @@ static int __maybe_unused cros_ec_ishtp_suspend(struct device *device)
  */
 static int __maybe_unused cros_ec_ishtp_resume(struct device *device)
 {
-	struct ishtp_cl_device *cl_device = ishtp_dev_to_cl_device(device);
-	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
-	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	struct cros_ec_device *ec_dev = dev_get_drvdata(device);
 
-	return cros_ec_resume(client_data->ec_dev);
+	return cros_ec_resume(ec_dev);
 }
 
 static SIMPLE_DEV_PM_OPS(cros_ec_ishtp_pm_ops, cros_ec_ishtp_suspend,

@@ -128,6 +128,11 @@
 	};
 };
 
+&pen_insert {
+	/delete-property/ wakeup-event-action;
+	/delete-property/ wakeup-source;
+};
+
 &mt6359_vpa_buck_reg {
 	regulator-min-microvolt = <1000000>;
 	regulator-max-microvolt = <1000000>;

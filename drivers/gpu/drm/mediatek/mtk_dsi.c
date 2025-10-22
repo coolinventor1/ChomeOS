@@ -1056,7 +1056,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 	if (bpp < 0)
 		return MODE_ERROR;
 
-	if (mode->hdisplay > 3840)
+	if (mode->hdisplay > 4097)
 		return MODE_BAD_HVALUE;
 	if (mode->vdisplay > 2160)
 		return MODE_BAD_VVALUE;

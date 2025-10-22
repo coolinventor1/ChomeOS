@@ -92,25 +92,72 @@ padme:
       sku: [0x322, 0x7FFFFF22]
 
 tarkin:
+  skus:
+    - sku: 0x1000
+      fw_config: 0x96002103
+    - sku: 0x1001
+      fw_config: 0x96001102
+    - sku: 0x1002
+      fw_config: 0x96001102
+    - sku: 0x1003
+      fw_config: 0x96001102
+    - sku: 0x1004
+      fw_config: 0x96001102
+    - sku: 0x1005
+      fw_config: 0x96002102
+    - sku: 0x1006
+      fw_config: 0x96001102
+    - sku: 0x1007
+      fw_config: 0x96002102
+    - sku: 0x1008
+      fw_config: 0x96002102
+    - sku: 0x2000
+      fw_config: 0x96004103
+    - sku: 0x2001
+      fw_config: 0x96004102
+    - sku: 0x2002
+      fw_config: 0x96003102
+    - sku: 0x3000
+      fw_config: 0x96006102
+    - sku: 0x3001
+      fw_config: 0x96006102
+    - sku: 0x3002
+      fw_config: 0x96005102
+    - sku: 0x3003
+      fw_config: 0x96005102
+    - sku: 0x7FFFFFFF
+      fw_config: 0x96006103
   dtb:
-    mt8189-skywalker-tarkin-sku4096.dtb:
-      sku: [0x1000]
-    mt8189-skywalker-tarkin-sku4097.dtb:
-      sku: [0x1001, 0x1002, 0x1003, 0x1004, 0x1006]
-    mt8189-skywalker-tarkin-sku4101.dtb:
-      sku: [0x1005, 0x1007, 0x1008]
-    mt8189-skywalker-tarkin-sku8192.dtb:
-      sku: [0x2000]
-    mt8189-skywalker-tarkin-sku8193.dtb:
-      sku: [0x2001]
-    mt8189-skywalker-tarkin-sku8194.dtb:
-      sku: [0x2002]
-    mt8189-skywalker-phasma-sku12288.dtb:
-      sku: [0x3000, 0x3001]
-    mt8189-skywalker-phasma-sku12290.dtb:
-      sku: [0x3002, 0x3003]
-    mt8189-skywalker-tarkin-sku2147483647.dtb:
-      sku: [0x7FFFFFFF]
+    mt8189-skywalker-tarkin.dtb: {}
+  dtbo:
+    mt8189-skywalker-tarkin-touchscreen.dtbo:
+      fw_config:
+        mask: 0x1
+        value: 0x1
+    mt8189-skywalker-tarkin-kb1.dtbo:
+      fw_config:
+        mask: 0x00007000
+        value: 0x1000
+    mt8189-skywalker-tarkin-kb1-backlight.dtbo:
+      fw_config:
+        mask: 0x00007000
+        value: 0x2000
+    mt8189-skywalker-tarkin-kb2.dtbo:
+      fw_config:
+        mask: 0x00007000
+        value: 0x3000
+    mt8189-skywalker-tarkin-kb2-backlight.dtbo:
+      fw_config:
+        mask: 0x00007000
+        value: 0x4000
+    mt8189-skywalker-phasma-kb.dtbo:
+      fw_config:
+        mask: 0x00007000
+        value: 0x5000
+    mt8189-skywalker-phasma-kb-backlight.dtbo:
+      fw_config:
+        mask: 0x00007000
+        value: 0x6000
 
 yoda:
   dtb:

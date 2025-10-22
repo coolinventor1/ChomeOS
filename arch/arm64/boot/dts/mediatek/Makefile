@@ -1,4 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0
+
+
+DTC_FLAGS_mt8189-skywalker-tarkin += -@
+
+
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
@@ -128,8 +133,8 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku290.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku546.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku802.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku1314.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-phasma-sku12288.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-phasma-sku12290.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-phasma-kb.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-phasma-kb-backlight.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196608.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196609.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196612.dtb
@@ -137,13 +142,12 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196614.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196617.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097153.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097154.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4096.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4097.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4101.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku8192.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku8193.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku8194.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku2147483647.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-touchscreen.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-kb1.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-kb1-backlight.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-kb2.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-kb2-backlight.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku4.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-sku16.dtb

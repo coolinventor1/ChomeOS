@@ -301,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9f6f66_ebb965df",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Upstream is expected to make the change in of_regulator.c, but due to scheduling pressure, we are making the modification in mt6359 for now.",
+      "parentUuid": "22ed73d1_4c654595",
+      "revId": "7c344292f91e06c250212fc066e4d60edb208eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2126a136_fce5784f",

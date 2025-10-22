@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd910cbc_e4e8603e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef46881_a45895b4",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "927f9269_a85e5969",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-21T09:09:05Z",
       "side": 1,
       "message": "```suggestion\nAdd function parse off-on-delay-us config for regulator, which can\nbe used to control regulator off to on state delay.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bcddbd_23cd9615",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "927f9269_a85e5969",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6d3b33_eb6d6fb8",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c277393d_c4651f52",
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bad51ec_1aa851a7",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-10-21T09:09:05Z",
       "side": 1,
       "message": "```suggestion\n\nstatic int parse_dts_for_desc(struct device *dev,\n\t\t\t      struct mt6359_regulator_info *mt6359_info)\n```",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 949,
+        "endChar": 44
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e348ae5b_72b80ad3",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bad51ec_1aa851a7",
       "range": {
         "startLine": 947,
         "startChar": 0,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc38a1d_be7077e9",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd055bfe_67e26899",
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef625df2_d416561f",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-10-21T09:09:05Z",
       "side": 1,
       "message": "```suggestion\n\tstruct device_node *regulators_np \u003d NULL;\n\tstruct mt6359_regulator_info *info \u003d NULL;\n```",
+      "range": {
+        "startLine": 954,
+        "startChar": 0,
+        "endLine": 955,
+        "endChar": 44
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ef03bc_92140455",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef625df2_d416561f",
       "range": {
         "startLine": 954,
         "startChar": 0,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d79f985_22c62141",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272b0e32_c694ddee",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 959,
+        "endChar": 2
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2112bd0f_1da90604",
@@ -163,6 +319,30 @@
       "writtenOn": "2025-10-21T09:09:05Z",
       "side": 1,
       "message": "```suggestion\n\t\tif (ret !\u003d 0)\n\t\t\tcontinue;\n```",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 3
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f49c635_8980c8e4",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2112bd0f_1da90604",
       "range": {
         "startLine": 970,
         "startChar": 0,
@@ -190,6 +370,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7635601f_1993eb7b",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf6e1e7_b14df39a",
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a1bbf8c_de9a4b43",
@@ -203,6 +401,30 @@
       "writtenOn": "2025-10-21T09:09:05Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tif (info \u003d\u003d NULL || child-\u003ename \u003d\u003d NULL)\n\t\t\t\tbreak;\n```",
+      "range": {
+        "startLine": 974,
+        "startChar": 0,
+        "endLine": 976,
+        "endChar": 4
+      },
+      "revId": "3a78b1eb01ff5f44059befd532bd850c035f7a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb546b20_6cd27f22",
+        "filename": "drivers/regulator/mt6359-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 4274772
+      },
+      "writtenOn": "2025-10-22T07:04:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1bbf8c_de9a4b43",
       "range": {
         "startLine": 974,
         "startChar": 0,

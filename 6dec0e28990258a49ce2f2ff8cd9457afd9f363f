@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18087a3_3dac7a4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-10-22T21:20:02Z",
+      "side": 1,
+      "message": "We need to check with the original designer. the ISHTP subsystem does add and remove client based on message coming from the ISH. I wonder if a reset could happen while probe is still in progress.",
+      "revId": "6dec0e28990258a49ce2f2ff8cd9457afd9f363f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

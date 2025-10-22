@@ -34,6 +34,24 @@
       "parentUuid": "3ef6da54_188c02bf",
       "revId": "87368dbd968229ed04dac1d2171230a03a1c27bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5f3885_b7403e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-22T07:25:43Z",
+      "side": 1,
+      "message": "DTS is not a blocker for upstreaming a new feature in driver. The maintainer might ask about this, but it is okay to say \"the device is still in development and its DTS will be upstreamed later\".",
+      "parentUuid": "2b93867f_d8c178c6",
+      "revId": "87368dbd968229ed04dac1d2171230a03a1c27bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

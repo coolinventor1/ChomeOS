@@ -288,6 +288,7 @@
 #define EMMC50_CFG_CRCSTS_EDGE    BIT(3)   /* RW */
 #define EMMC50_CFG_CFCSTS_SEL     BIT(4)   /* RW */
 #define EMMC50_CFG_CMD_RESP_SEL   BIT(9)   /* RW */
+#define EMMC50_CFG_READ_DAT_CNT   GENMASK(23, 21) /* RW */
 
 /* EMMC50_CFG1 mask */
 #define EMMC50_CFG1_DS_CFG        BIT(28)  /* RW */
@@ -676,11 +677,11 @@ static const struct mtk_mmc_compatible mt8189_compat = {
 	.hs400_tune = false,
 	.pad_tune_reg = MSDC_PAD_TUNE0,
 	.async_fifo = true,
-	.data_tune = false,
+	.data_tune = true,
 	.busy_check = true,
 	.stop_clk_fix = true,
-	.stop_dly_sel = 1,
-	.pop_en_cnt = 2,
+	.stop_dly_sel = 3,
+	.pop_en_cnt = 8,
 	.enhance_rx = true,
 	.support_64g = true,
 	.support_new_tx = false,
@@ -737,6 +738,48 @@ static void sdr_get_field(void __iomem *reg, u32 field, u32 *val)
 	unsigned int tv = readl(reg);
 
 	*val = ((tv & field) >> (ffs((unsigned int)field) - 1));
+}
+
+static void msdc_dump_register(struct msdc_host *host)
+{
+	int xx = 0;
+
+	while (xx <= 0x100) {
+		dev_err(host->dev, "[Reg MSDC 0x%x]: 0x%08x;\n",
+			 xx, readl(host->base + xx));
+		xx += 0x4;
+	}
+
+	for (xx = 0x188; xx <= 0x228; xx += 0x4) {
+		dev_err(host->dev, "[Reg MSDC 0x%x]: 0x%08x;\n",
+			 xx, readl(host->base + xx));
+	}
+
+	dev_err(host->dev, "[Reg MSDC 0x%x]: 0x%08x;\n", 0x7fc, readl(host->base + 0x7fc));
+
+	for (xx = 0x800; xx <= 0x858; xx += 0x4) {
+		dev_err(host->dev, "[Reg MSDC 0x%x]: 0x%08x;\n",
+			 xx, readl(host->base + xx));
+	}
+
+	if (host->top_base) {
+		dev_err(host->dev, "[Reg MSDC_TOP 0x0: 0x%08x;\n",
+			 readl(host->top_base + 0x0));
+		dev_err(host->dev, "[Reg MSDC_TOP 0x4: 0x%08x;\n",
+			 readl(host->top_base + 0x4));
+		dev_err(host->dev, "[Reg MSDC_TOP 0xc: 0x%08x;\n",
+			 readl(host->top_base + 0xc));
+		dev_err(host->dev, "[Reg MSDC_TOP 0x38: 0x%08x;\n",
+			 readl(host->top_base + 0x38));
+	}
+
+	for (xx = 0; xx < 0x46; xx++) {
+		writel(xx, host->base + 0xa0);
+		dev_err(host->dev, "[Reg MSDC_DBG 0x%x] = 0x%x;\n",
+			 xx, readl(host->base + 0xa4));
+	}
+
+	writel(0, host->base + 0xa0);
 }
 
 static void msdc_reset_hw(struct msdc_host *host)
@@ -1592,6 +1635,11 @@ static void msdc_data_xfer_done(struct msdc_host *host, u32 events,
 			data->bytes_xfered = data->blocks * data->blksz;
 		} else {
 			dev_dbg(host->dev, "interrupt events: %x\n", events);
+			if (!(host->hs400_tuning) &&
+			    (mrq->cmd->opcode != MMC_SEND_TUNING_BLOCK) &&
+			    (mrq->cmd->opcode != MMC_SEND_TUNING_BLOCK_HS200))
+				msdc_dump_register(host);
+
 			msdc_reset_hw(host);
 			host->error |= REQ_DAT_ERR;
 			data->bytes_xfered = 0;
@@ -1777,6 +1825,7 @@ static irqreturn_t msdc_cmdq_irq(struct msdc_host *host, u32 intsts)
 	if (cmd_err || dat_err) {
 		dev_err(host->dev, "cmd_err = %d, dat_err = %d, intsts = 0x%x",
 			cmd_err, dat_err, intsts);
+		msdc_dump_register(host);
 	}
 
 	return cqhci_irq(mmc, 0, cmd_err, dat_err);
@@ -1904,6 +1953,7 @@ static void msdc_init_hw(struct msdc_host *host)
 	sdr_set_field(host->base + MSDC_PATCH_BIT, MSDC_CKGEN_MSDC_DLY_SEL, 1);
 	writel(0xffff4089, host->base + MSDC_PATCH_BIT1);
 	sdr_set_bits(host->base + EMMC50_CFG0, EMMC50_CFG_CFCSTS_SEL);
+	sdr_set_field(host->base + EMMC50_CFG0, EMMC50_CFG_READ_DAT_CNT, 1);
 
 	if (host->dev_comp->stop_clk_fix) {
 		if (host->dev_comp->stop_dly_sel)
@@ -1983,6 +2033,10 @@ static void msdc_init_hw(struct msdc_host *host)
 			sdr_set_bits(host->base + tune_reg,
 				     MSDC_PAD_TUNE_RXDLYSEL);
 	}
+
+	if (host->top_base)
+		sdr_set_bits(host->top_base + EMMC_TOP_CONTROL,
+				PAD_RXDLY_SEL);
 
 	if (mmc->caps2 & MMC_CAP2_NO_SDIO) {
 		sdr_clr_bits(host->base + SDC_CFG, SDC_CFG_SDIO);
@@ -2911,6 +2965,8 @@ static int msdc_drv_probe(struct platform_device *pdev)
 	struct mmc_host *mmc;
 	struct msdc_host *host;
 	int ret;
+
+	printk("%s, add debug patch!\n", __func__);
 
 	if (!pdev->dev.of_node) {
 		dev_err(&pdev->dev, "No DT found\n");

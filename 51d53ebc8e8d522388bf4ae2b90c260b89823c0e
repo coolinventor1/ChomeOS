@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e41004_4eadcfe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-22T07:11:14Z",
+      "side": 1,
+      "message": "Per offline discussion, please mention that this should be modified to `of_regulator.c`, but we\u0027re doing it here to meet the tight schedule.",
+      "revId": "51d53ebc8e8d522388bf4ae2b90c260b89823c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

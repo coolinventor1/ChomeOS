@@ -76,12 +76,12 @@ struct cros_ish_in_msg {
 
 /*
  * The Read-Write Semaphore is used to prevent message TX or RX while
- * the ishtp client is being initialized or undergoing reset.
+ * the ishtp client is undergoing reset.
  *
  * The readers are the kernel function calls responsible for IA->ISH
  * and ISH->AP messaging.
  *
- * The writers are .reset() and .probe() function.
+ * The writer is .reset() function.
  */
 static DECLARE_RWSEM(init_lock);
 
@@ -348,7 +348,7 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 	 */
 	timestamp = cros_ec_get_time_ns();
 
-	/* Proceed only if reset or init is not in progress */
+	/* Proceed only if reset is not in progress */
 	if (!down_read_trylock(&init_lock)) {
 		dev_warn(ishtp_device(cl_device),
 			 "Host is not ready to receive incoming messages\n");
@@ -509,7 +509,7 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 		return -EMSGSIZE;
 	}
 
-	/* Proceed only if reset-init is not in progress */
+	/* Proceed only if reset is not in progress */
 	if (!down_read_trylock(&init_lock)) {
 		dev_warn(dev,
 			 "Host is not ready to send messages to ISH. Try again\n");
@@ -660,14 +660,9 @@ static int cros_ec_ishtp_probe(struct ishtp_cl_device *cl_device)
 	if (!client_data)
 		return -ENOMEM;
 
-	/* Lock for initialization to complete */
-	down_write(&init_lock);
-
 	cros_ish_cl = ishtp_cl_allocate(cl_device);
-	if (!cros_ish_cl) {
-		rv = -ENOMEM;
-		goto end_ishtp_cl_alloc_error;
-	}
+	if (!cros_ish_cl)
+		return -ENOMEM;
 
 	ishtp_set_drvdata(cl_device, cros_ish_cl);
 	ishtp_set_client_data(cros_ish_cl, client_data);
@@ -687,14 +682,10 @@ static int cros_ec_ishtp_probe(struct ishtp_cl_device *cl_device)
 
 	ishtp_get_device(cl_device);
 
-	up_write(&init_lock);
-
 	/* Register croc_ec_dev mfd */
 	rv = cros_ec_dev_init(client_data);
-	if (rv) {
-		down_write(&init_lock);
+	if (rv)
 		goto end_cros_ec_dev_init_error;
-	}
 
 	return 0;
 
@@ -706,8 +697,6 @@ end_cros_ec_dev_init_error:
 	ishtp_put_device(cl_device);
 end_ishtp_cl_init_error:
 	ishtp_cl_free(cros_ish_cl);
-end_ishtp_cl_alloc_error:
-	up_write(&init_lock);
 	return rv;
 }
 

@@ -34,6 +34,24 @@
       "parentUuid": "595d3fd5_628aa89a",
       "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a380454_6506e7d3",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-10-23T09:04:40Z",
+      "side": 1,
+      "message": "since the compatible is modified as \"mediatek,mt8189-padme-mmsys\", as CL:7036433,\nso I must modify it for padme.",
+      "parentUuid": "20b489d0_4d81f6bd",
+      "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

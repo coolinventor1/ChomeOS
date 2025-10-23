@@ -16,6 +16,24 @@
       "message": "Have you validated that this doesn\u0027t break anything on other boards, e.g. rauru?",
       "revId": "b73b9915ae7fede3b6338a92e311b3dab30a2488",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d8a305_e9477634",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-23T06:05:51Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7030786/comment/b330d35d_50e2bb75/ MTK stated that it\u0027s fine on other platforms though I didn\u0027t validated by myself.",
+      "parentUuid": "04616b51_11f2e6f5",
+      "revId": "b73b9915ae7fede3b6338a92e311b3dab30a2488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

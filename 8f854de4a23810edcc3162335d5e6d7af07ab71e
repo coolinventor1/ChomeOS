@@ -70,6 +70,24 @@
       "parentUuid": "7a380454_6506e7d3",
       "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21de784_0b688029",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-23T09:35:46Z",
+      "side": 1,
+      "message": "As Hsin-Te mentioend, this compatible change makes difference in CL:7036435.\n\nIn this series, we use this compatible string to use a different display topology for Padme. Recently there is a series[1] that allows us to use DT graph to describe the topology, but we haven\u0027t pulled it back to `chromeos-6.6` and tested it.\n\nWe talked to MTK\u0027s owner and they prefer to use a downstream version like this to unblock the development first. Do we need to update this given that this is supposed to be a temporary solution before we switch to the upstream solution?\n\n[1]: https://lore.kernel.org/all/20241014085148.71105-1-angelogioacchino.delregno@collabora.com/",
+      "parentUuid": "20b489d0_4d81f6bd",
+      "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

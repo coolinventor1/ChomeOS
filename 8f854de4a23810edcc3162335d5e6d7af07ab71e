@@ -52,6 +52,24 @@
       "parentUuid": "20b489d0_4d81f6bd",
       "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0271796e_c49d3162",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-10-23T09:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a380454_6506e7d3",
+      "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

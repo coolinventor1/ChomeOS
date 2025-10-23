@@ -16,6 +16,24 @@
       "message": "Why do we need this change? It seems to refer to the same driver data. Also, padme isn\u0027t a SoC variant, is it?\n\nIf there is some board-specific configuration needed that should instead be exposed as individual properties.",
       "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b489d0_4d81f6bd",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-23T06:16:19Z",
+      "side": 1,
+      "message": "I\u0027m not quite confident, but I think the compatible string is shared with the one in CL:7036435",
+      "parentUuid": "595d3fd5_628aa89a",
+      "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

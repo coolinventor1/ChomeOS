@@ -2826,11 +2826,20 @@ static int set_dsc_decompression_flag_v2(struct drm_dp_aux *aux, u8 flag, bool s
 	err = drm_dp_dpcd_readb(aux, DP_DSC_ENABLE, &val);
 	if (err < 0)
 		return err;
+    
+	if (set && !(val & flag))
+		val |= flag;
+	else if (!set && (val & flag))
+		val &= ~flag;
+	else
+		return 0;
 
+	/*
 	if (set)
 		val |= flag;
 	else
 		val &= ~flag;
+	*/
 
 	return drm_dp_dpcd_writeb(aux, DP_DSC_ENABLE, val);
 }
@@ -3698,8 +3707,9 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 {
 	struct dp_timing_parameter *dp_timing = &mtk_dp->info[encoder_id].dp_output_timing;
 	struct videomode vm = {0};
-	int con_id;
+	int con_id, enc_id;
 	u8 data;
+	bool mst_dsc = false;
 
 	if (!mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] %s, DP is not ready\n", __func__);
@@ -3777,6 +3787,18 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	}
 
 	if (mtk_dp->mst_enable) {
+		for (enc_id = 0; enc_id < DP_ENCODER_ID_MAX; enc_id++) {
+			con_id = encoder_id_to_con_id(mtk_dp, enc_id, DRM_DP_MST);
+			if ((con_id >= 0) &&
+			    (mtk_dp->mtk_con[con_id]->connector.status == connector_status_connected))
+				mst_dsc |= mtk_dp->dsc_enable[enc_id];
+		}
+        
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      mst_dsc);
+
 		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 		if (con_id < 0)
 			return;

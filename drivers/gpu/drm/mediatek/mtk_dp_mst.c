@@ -403,7 +403,7 @@ static void mtk_dp_mst_drv_stream_enable(struct mtk_dp *mtk_dp, int encoder_id)
 
 	mtk_dp_video_mute_v2(mtk_dp, encoder_id, true);
 	mtk_dp_video_enable_v2(mtk_dp, encoder_id);
-	mtk_dp_video_mute_v2(mtk_dp, encoder_id, false);
+	//mtk_dp_video_mute_v2(mtk_dp, encoder_id, false);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] [%d] ch:%d, fs:%d, len:%d\n", encoder_id, ch, fs, len);
 
@@ -654,6 +654,8 @@ static void mtk_dp_mst_drv_configure_stream(struct mtk_dp *mtk_dp, int encoder_i
 	mtk_dp_mst_drv_stream_enable(mtk_dp, encoder_id);
 
 	mtk_dp_mst_drv_update_vcp_table(mtk_dp, encoder_id);
+    
+	mtk_dp_video_mute_v2(mtk_dp, encoder_id, false);
 }
 
 static void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_dp_con *mtk_con)

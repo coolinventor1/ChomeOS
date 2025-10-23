@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04616b51_11f2e6f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-23T05:28:29Z",
+      "side": 1,
+      "message": "Have you validated that this doesn\u0027t break anything on other boards, e.g. rauru?",
+      "revId": "b73b9915ae7fede3b6338a92e311b3dab30a2488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Does this ensure that other boards (e.g. rauru) don\u0027t regress in any functionality?",
       "revId": "8f45f2febf1b8eefd43b9d21e7444b0238591dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb6a797_a328b9b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-23T05:40:15Z",
+      "side": 1,
+      "message": "All the changes except reading config from DTS are guarded by a new parameter pre_emphasis, so it won\u0027t affect old platforms",
+      "parentUuid": "cffe5e47_e5c838a7",
+      "revId": "8f45f2febf1b8eefd43b9d21e7444b0238591dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

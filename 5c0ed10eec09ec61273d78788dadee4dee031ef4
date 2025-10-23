@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bba6da_02a94dc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-23T04:50:37Z",
+      "side": 1,
+      "message": "There are some aspects about the code added by this CL that may not be discussed here, so let me mark this as CR-2 until this is discussed with the right audience.",
+      "revId": "5c0ed10eec09ec61273d78788dadee4dee031ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

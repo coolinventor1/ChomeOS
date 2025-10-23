@@ -16,6 +16,24 @@
       "message": "Could you please describe how it is ensured that this change won\u0027t break other boards (e.g. rauru)?",
       "revId": "561e6facfc04bd60774edc42dd159b738b993f13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b0619a_a84177ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-23T04:52:36Z",
+      "side": 1,
+      "message": "All the changes except reading config from DTS are guarded by a new parameter `pre_emphasis`, so it won\u0027t affect old platforms",
+      "parentUuid": "b1aa5653_997711ba",
+      "revId": "561e6facfc04bd60774edc42dd159b738b993f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

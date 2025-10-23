@@ -3274,6 +3274,9 @@
 						<&dvfsrc_freq_opp7>,
 						<&dvfsrc_freq_opp8>;
 			};
+			dvfsrc-debugfs {
+				compatible = "mediatek,mt8196-dvfsrc-debugfs";
+			};
 		};
 
 		vlp_cksys_clk: syscon@1c016000 {

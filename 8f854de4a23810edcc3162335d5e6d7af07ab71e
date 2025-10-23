@@ -88,6 +88,24 @@
       "parentUuid": "20b489d0_4d81f6bd",
       "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31ecdd4_4a8c118e",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-23T09:56:00Z",
+      "side": 1,
+      "message": "Fair enough, thanks. I\u0027d prefer if it didn\u0027t refer to a model name in the driver code, but rather the specific difference in the config, but if it\u0027s going to be replaced with a proper graph in DT soon, then it\u0027s okay.",
+      "parentUuid": "e21de784_0b688029",
+      "revId": "8f854de4a23810edcc3162335d5e6d7af07ab71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

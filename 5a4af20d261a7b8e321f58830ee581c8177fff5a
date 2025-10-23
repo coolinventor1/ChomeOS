@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96de6561_e438d600",
+        "filename": "drivers/soc/mediatek/mt8189-mmsys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-10-23T04:55:17Z",
+      "side": 1,
+      "message": "Does this change only affect the target board, or all?",
+      "revId": "5a4af20d261a7b8e321f58830ee581c8177fff5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

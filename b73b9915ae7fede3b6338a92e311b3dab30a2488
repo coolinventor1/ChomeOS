@@ -34,6 +34,24 @@
       "parentUuid": "04616b51_11f2e6f5",
       "revId": "b73b9915ae7fede3b6338a92e311b3dab30a2488",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe888bdb_f057e295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-10-23T08:59:47Z",
+      "side": 1,
+      "message": "Cherry-pick this commit and test it on mt8196,display path dsi-\u003ehdmi test okay, screen display normally on monitor.",
+      "parentUuid": "51d8a305_e9477634",
+      "revId": "b73b9915ae7fede3b6338a92e311b3dab30a2488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

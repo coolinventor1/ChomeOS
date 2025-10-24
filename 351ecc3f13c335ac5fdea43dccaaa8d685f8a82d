@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c42817_24beab67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-10-24T22:19:37Z",
+      "side": 1,
+      "message": "These files are not included in `src/third_party/kernel/v6.6/drivers/gpu/drm/amd/amdgpu/Makefile`, so they will not be built anyway and can be dropped from here to reduce the merge conflicts.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "351ecc3f13c335ac5fdea43dccaaa8d685f8a82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bccb5567_8e97f567",

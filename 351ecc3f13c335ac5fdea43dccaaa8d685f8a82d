@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75e6997_04e7d3b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535457
+      },
+      "writtenOn": "2025-10-24T22:39:29Z",
+      "side": 1,
+      "message": "Done and uploaded another patchset.",
+      "parentUuid": "05c42817_24beab67",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "351ecc3f13c335ac5fdea43dccaaa8d685f8a82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bccb5567_8e97f567",

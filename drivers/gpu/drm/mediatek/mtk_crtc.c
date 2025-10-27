@@ -2191,6 +2191,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 	if (crc->cmdq_event)
 		cmdq_pkt_wfe(&crc->cmdq_handle, crc->cmdq_event, true);
 
+	pr_err("%s %d: crc->pa=0x%llx, event=%d\n", __func__, __LINE__, crc->pa, crc->cmdq_event);
 	for (i = 0; i < crc->cnt; i++) {
 		crc_pa = crc->pa + i * sizeof(*crc->va);
 
@@ -2204,6 +2205,8 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 				CMDQ_ADDR_LOW(crc->cmdq_reg->offset + crc->ofs[i]),
 				CMDQ_THR_SPR_IDX1);
 
+		pr_err("%s %d: CRC reg=0x%llx\n", __func__, __LINE__, crc->cmdq_reg->pa_base + crc->cmdq_reg->offset + crc->ofs[i]);
+
 		/* copy spr1 register to physical address of the crc */
 		cmdq_pkt_assign(&crc->cmdq_handle, CMDQ_THR_SPR_IDX2,
 				CMDQ_ADDR_HIGH(crc_pa));
@@ -2212,13 +2215,12 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 				 CMDQ_THR_SPR_IDX1);
 	}
 
+	pr_err("%s %d: crc_cfg reg=0x%llx\n", __func__, __LINE__, crc->cmdq_reg->pa_base + crc->cmdq_reg->offset + crc->rst_ofs);
 	/* reset crc */
-	mtk_ddp_write_mask(&crc->cmdq_handle, ~0, crc->cmdq_reg, 0,
-			   crc->rst_ofs, crc->rst_msk);
+	mtk_ddp_write(&crc->cmdq_handle, 0x1010000, crc->cmdq_reg, NULL, crc->rst_ofs);
 
 	/* clear reset bit */
-	mtk_ddp_write_mask(&crc->cmdq_handle, 0, crc->cmdq_reg, 0,
-			   crc->rst_ofs, crc->rst_msk);
+	mtk_ddp_write(&crc->cmdq_handle, 0x110000, crc->cmdq_reg, NULL, crc->rst_ofs);
 
 	/* jump to head of the cmdq packet */
 	cmdq_pkt_jump_abs(&crc->cmdq_handle, crc->cmdq_handle.pa_base,

@@ -63,10 +63,6 @@ size_t mtk_disp_exdma_get_num_formats(struct device *dev);
 void mtk_disp_exdma_set_hrt_bw(struct device *dev, unsigned int bw);
 void mtk_disp_exdma_set_srt_bw(struct device *dev, unsigned int bw);
 
-void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
-			   unsigned int bpc, unsigned int cfg,
-			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt);
-
 void mtk_disp_outproc_start(struct device *dev);
 void mtk_disp_outproc_stop(struct device *dev);
 int mtk_disp_outproc_clk_enable(struct device *dev);
@@ -80,6 +76,22 @@ void mtk_disp_outproc_register_vblank_cb(struct device *dev,
 void mtk_disp_outproc_unregister_vblank_cb(struct device *dev);
 void mtk_disp_outproc_enable_vblank(struct device *dev);
 void mtk_disp_outproc_disable_vblank(struct device *dev);
+
+void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
+			   unsigned int bpc, unsigned int cfg,
+			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt);
+void mtk_dither_set(struct device *dev, unsigned int bpc,
+		    unsigned int cfg, struct cmdq_pkt *cmdq_pkt);
+int mtk_dither_clk_enable(struct device *dev);
+void mtk_dither_clk_disable(struct device *dev);
+void mtk_dither_config(struct device *dev, unsigned int w,
+		       unsigned int h, unsigned int vrefresh,
+		       unsigned int bpc, struct cmdq_pkt *cmdq_pkt);
+void mtk_dither_start(struct device *dev);
+void mtk_dither_stop(struct device *dev);
+size_t mtk_dither_crc_cnt(struct device *dev);
+u32 *mtk_dither_crc_entry(struct device *dev);
+void mtk_dither_crc_read(struct device *dev);
 
 void mtk_dpi_start(struct device *dev);
 void mtk_dpi_stop(struct device *dev);

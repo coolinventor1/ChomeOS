@@ -249,7 +249,7 @@ static int mtk_disp_outproc_probe(struct platform_device *pdev)
 		dev_dbg(dev, "No mediatek,gce-client-reg\n");
 
 	/* set crc source */
-	priv->crc.cnt = ARRAY_SIZE(outproc_crc_ofs);
+	//priv->crc.cnt = ARRAY_SIZE(outproc_crc_ofs);
 	if (priv->crc.cnt) {
 		priv->crc.ofs = outproc_crc_ofs;
 		priv->crc.rst_ofs = DISP_REG_OVL_OUTPROC_TRIG;

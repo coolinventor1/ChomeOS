@@ -736,12 +736,14 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 {
 	struct cmdq_cb_data *data = mssg;
 	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
-	struct mtk_crtc *mtk_crtc;
+	struct mtk_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 	struct mtk_crtc_state *state;
 	unsigned int i;
 	unsigned long flags;
 	bool is_secure = (data->pkt && data->pkt->sec_data);
+	u64 vblank = drm_crtc_vblank_count(&mtk_crtc->base);
 
+	pr_err("%s %d data->sta:%d, vblank:%llu\n", __func__, __LINE__, data->sta, vblank);
 	if (data->sta < 0) {
 		if (is_secure) {
 			mtk_drm_cmdq_pkt_destroy(data->pkt);
@@ -1323,6 +1325,7 @@ static void mtk_crtc_crc_work(struct kthread_work *base)
 	struct mtk_crtc *mtk_crtc = container_of(work, typeof(*mtk_crtc), crc_work);
 	struct mtk_ddp_comp *comp = mtk_crtc->crc_provider;
 	u64 vblank = drm_crtc_vblank_count(&mtk_crtc->base);
+	u32 *va;
 
 	spin_lock_irq(&mtk_crtc->base.crc.lock);
 	if (!mtk_crtc->base.crc.opened) {
@@ -1332,10 +1335,10 @@ static void mtk_crtc_crc_work(struct kthread_work *base)
 	spin_unlock_irq(&mtk_crtc->base.crc.lock);
 
 	comp->funcs->crc_read(comp->dev);
-
+	va = comp->funcs->crc_entry(comp->dev);
 	/* could take more than 50ms to finish */
-	drm_crtc_add_crc_entry(&mtk_crtc->base, true, vblank,
-				comp->funcs->crc_entry(comp->dev));
+	pr_err("crc=0x%x, vblank:%llu\n", *va, vblank);
+	drm_crtc_add_crc_entry(&mtk_crtc->base, true, vblank, va);
 
 	drm_vblank_work_schedule(&mtk_crtc->crc_work, vblank + 1, true);
 }
@@ -1354,11 +1357,16 @@ static int mtk_crtc_set_crc_source(struct drm_crtc *crtc, const char *src)
 	}
 
 	/*
-	 * skip the first crc because the first frame (vblank+1) is configured
-	 * by mtk_crtc_ddp_hw_init() when atomic enable
+	 * 1. Skip the first crc because the first frame (vblank + 1) is configured
+	 *    by mtk_crtc_ddp_hw_init() when atomic enable.
+	 * 2. CRC will be calculated at the next vblank,
+	      so we need to send CRC at the current vblank + 1.
+	 * 3. vblank event is sent earlier than DITHER CRC calculation,
+	 *    so we need to skip one more vblank.
+	 * Totally, we need to send CRC to user at the current vblank + 3.
 	 */
 	drm_vblank_work_schedule(&mtk_crtc->crc_work,
-				 drm_crtc_vblank_count(crtc) + 2, false);
+				 drm_crtc_vblank_count(crtc) + 3, false);
 	return 0;
 }
 
@@ -2124,6 +2132,20 @@ void mtk_crtc_destroy_crc_cmdq(struct mtk_crtc_crc *crc)
 	}
 }
 
+
+static void ddp_crc_cmdq_cb(struct mbox_client *cl, void *mssg)
+{
+	struct cmdq_cb_data *data = mssg;
+	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
+	struct mtk_crtc_crc *crc = container_of(cmdq_cl, struct mtk_crtc_crc, cmdq_client);
+
+	/* sync to see the most up-to-date copy of the DMA buffer */
+	dma_sync_single_for_cpu(crc->cmdq_client.chan->mbox->dev,
+				crc->pa, crc->cnt * sizeof(*crc->va),
+				DMA_FROM_DEVICE);
+	pr_err("%s %d: data->sta:%d, crc=0x%x\n", __func__, __LINE__, data->sta, *crc->va);
+}
+
 /**
  * mtk_crtc_create_crc_cmdq - Create a CMDQ thread for syncing the CRCs
  * @dev: Kernel device node of the CRC provider
@@ -2165,7 +2187,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 	crc->cmdq_client.client.dev = dev;
 	crc->cmdq_client.client.tx_block = false;
 	crc->cmdq_client.client.knows_txdone = true;
-	crc->cmdq_client.client.rx_callback = NULL;
+	crc->cmdq_client.client.rx_callback = ddp_crc_cmdq_cb;
 	crc->cmdq_client.chan = mbox_request_channel(&crc->cmdq_client.client, 0);
 	if (IS_ERR(crc->cmdq_client.chan)) {
 		dev_warn(dev, "%s: failed to create mailbox client\n", __func__);
@@ -2177,6 +2199,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 		dev_warn(dev, "%s: failed to create cmdq packet\n", __func__);
 		goto cleanup;
 	}
+	crc->cmdq_handle.loop = true;
 
 	/* map the entry to get a dma address for cmdq to store the crc */
 	crc->pa = dma_map_single(crc->cmdq_client.chan->mbox->dev,
@@ -2188,8 +2211,9 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 		goto cleanup;
 	}
 
-	if (crc->cmdq_event)
-		cmdq_pkt_wfe(&crc->cmdq_handle, crc->cmdq_event, true);
+	/*if (crc->cmdq_event)
+		cmdq_pkt_wfe(&crc->cmdq_handle, crc->cmdq_event, true);*/
+	cmdq_pkt_poll_addr(&crc->cmdq_handle, 0x32110144, BIT(16), BIT(16));
 
 	for (i = 0; i < crc->cnt; i++) {
 		crc_pa = crc->pa + i * sizeof(*crc->va);
@@ -2213,12 +2237,12 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 	}
 
 	/* reset crc */
-	mtk_ddp_write_mask(&crc->cmdq_handle, ~0, crc->cmdq_reg, 0,
-			   crc->rst_ofs, crc->rst_msk);
+	mtk_ddp_write(&crc->cmdq_handle, 0x1010000, crc->cmdq_reg, NULL, crc->rst_ofs);
 
 	/* clear reset bit */
-	mtk_ddp_write_mask(&crc->cmdq_handle, 0, crc->cmdq_reg, 0,
-			   crc->rst_ofs, crc->rst_msk);
+	mtk_ddp_write(&crc->cmdq_handle, 0x110000, crc->cmdq_reg, NULL, crc->rst_ofs);
+
+	cmdq_pkt_eoc(&crc->cmdq_handle);
 
 	/* jump to head of the cmdq packet */
 	cmdq_pkt_jump_abs(&crc->cmdq_handle, crc->cmdq_handle.pa_base,

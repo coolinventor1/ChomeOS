@@ -2391,7 +2391,7 @@ void mtk_dp_audio_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 
 	mtk_dp_audio_ch_status_set_v2(mtk_dp, encoder_id, ch, fs, len);
 
-	mtk_dp_audio_pg_enable_v2(mtk_dp, encoder_id, ch, fs, false);
+	mtk_dp_audio_pg_enable_v2(mtk_dp, encoder_id, ch, fs, true);
 
 	drm_dbg_kms(mtk_dp->drm_dev,
 		    "[DPTX] [%d] Set audio M div %s\n", encoder_id, table[DP_AUDIO_M_DIV_D2]);

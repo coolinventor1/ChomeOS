@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec2bea4_852aac9b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2813,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-28T08:17:08Z",
+      "side": 1,
+      "message": "Will this break other platform\u0027s edp? Also, this seems to be part of the thing that will be done in mtk_dp_bridge_atomic_enable. It\u0027s unclear to me why this is done here. Especially, BIAS_POWER_ON one.",
+      "range": {
+        "startLine": 2804,
+        "startChar": 1,
+        "endLine": 2813,
+        "endChar": 2
+      },
+      "revId": "b0ebe1afd5b19460db4fab08319079b38860993f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

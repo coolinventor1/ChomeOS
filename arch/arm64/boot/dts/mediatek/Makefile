@@ -1,4 +1,15 @@
 # SPDX-License-Identifier: GPL-2.0
+<<<<<<< HEAD   (b78db11bff6a21f1ec752115d86a6a67352129b6 CHROMIUM: arm64: dts: mt8189-skywalker-quigon: Add new sku f)
+||||||| BASE   (49065ec95a6ada36d2f22233a45910dad522a92a CHROMIUM: arm64: dts: mt8189-skywalker: Remove watchdog conf)
+
+DTC_FLAGS_mt8189-skywalker-obiwan += -@
+
+=======
+
+DTC_FLAGS_mt8189-skywalker-baze += -@
+DTC_FLAGS_mt8189-skywalker-obiwan += -@
+
+>>>>>>> CHANGE (94474fc764de894925eb1deca4b634301eb5fea5 CHROMIUM: arm64: dts: Convert baze/jye/shaak .dts to .dtso)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6779-evb.dtb
@@ -112,10 +123,13 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-anakin-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-anakin-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-anakin-sku3.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-anakin-sku266.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-baze-sku0.dtb
-dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-baze-sku2.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-baze.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-baze-kb-ca-fr.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-baze-kb.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-baze-touchscreen.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-grogu-sku1114112.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-grogu-sku1310720.dtb
+<<<<<<< HEAD   (b78db11bff6a21f1ec752115d86a6a67352129b6 CHROMIUM: arm64: dts: mt8189-skywalker-quigon: Add new sku f)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048576.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048578.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048580.dtb
@@ -123,6 +137,27 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048582.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku131072.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku131073.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-sku131078.dtb
+||||||| BASE   (49065ec95a6ada36d2f22233a45910dad522a92a CHROMIUM: arm64: dts: mt8189-skywalker: Remove watchdog conf)
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048576.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048578.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048580.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jye-sku1048582.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-kb-backlight.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-kb.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-panel-follower.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-rt5682i.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-rt5682s.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-touchscreen.dtbo
+=======
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-kb-backlight.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-kb.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-panel-follower.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-rt5682i.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-rt5682s.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-touchscreen.dtbo
+>>>>>>> CHANGE (94474fc764de894925eb1deca4b634301eb5fea5 CHROMIUM: arm64: dts: Convert baze/jye/shaak .dts to .dtso)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-rev1-sku290.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-rev1-sku546.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-rev1-sku802.dtb
@@ -132,6 +167,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku802.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-padme-sku1314.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-phasma-sku12288.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-phasma-sku12290.dtb
+<<<<<<< HEAD   (b78db11bff6a21f1ec752115d86a6a67352129b6 CHROMIUM: arm64: dts: mt8189-skywalker-quigon: Add new sku f)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196608.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196609.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196612.dtb
@@ -139,6 +175,11 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196614.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-quigon-sku196617.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097153.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097154.dtb
+||||||| BASE   (49065ec95a6ada36d2f22233a45910dad522a92a CHROMIUM: arm64: dts: mt8189-skywalker: Remove watchdog conf)
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097153.dtb
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-shaak-sku2097154.dtb
+=======
+>>>>>>> CHANGE (94474fc764de894925eb1deca4b634301eb5fea5 CHROMIUM: arm64: dts: Convert baze/jye/shaak .dts to .dtso)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4096.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4097.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin-sku4101.dtb

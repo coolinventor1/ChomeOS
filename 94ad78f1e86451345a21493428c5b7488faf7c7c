@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53893c77_18c5cc1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2025-10-28T23:49:18Z",
+      "side": 1,
+      "message": "Since this has been applied to mainline, please replace with UPSTREAM: here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15d4299_18e45f99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2025-10-28T23:49:18Z",
+      "side": 1,
+      "message": "Since this has been upstreamed, please replace with the reference to linus\u0027 tree here",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 64
+      },
+      "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e2b15c67_2b35618e",
@@ -48,6 +94,29 @@
       "writtenOn": "2025-09-11T11:12:25Z",
       "side": 1,
       "message": "It looks like it\u0027s failing to build:\n```\nchromeos-kernel-6_6-6.6.88-r1138: /mnt/host/source/src/third_party/kernel/v6.6/drivers/mmc/host/sdhci-pci-gli.c:1376:9: error: \nchromeos-kernel-6_6-6.6.88-r1138:       call to undeclared function \u0027sdhci_gli_mask_replay_timer_timeout\u0027; ISO C99\nchromeos-kernel-6_6-6.6.88-r1138:       and later do not support implicit function declarations\nchromeos-kernel-6_6-6.6.88-r1138:       [-Wimplicit-function-declaration]\nchromeos-kernel-6_6-6.6.88-r1138:  1376 |         sdhci_gli_mask_replay_timer_timeout(pdev);\n```",
+      "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1de3d7b_facc6ce5",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2025-10-28T23:49:18Z",
+      "side": 1,
+      "message": "Please use tabs instead of spaces.",
+      "range": {
+        "startLine": 1375,
+        "startChar": 0,
+        "endLine": 1375,
+        "endChar": 8
+      },
       "revId": "94ad78f1e86451345a21493428c5b7488faf7c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

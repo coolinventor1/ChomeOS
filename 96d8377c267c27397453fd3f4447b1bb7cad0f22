@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b370ac8_63e9bbc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2025-10-28T23:50:08Z",
+      "side": 1,
+      "message": "Needs to be rebased on top of CL:6865655",
+      "revId": "96d8377c267c27397453fd3f4447b1bb7cad0f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

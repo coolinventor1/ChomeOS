@@ -342,6 +342,7 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 	struct ishtp_cl_data *client_data = ishtp_get_drvdata(cl_device);
 	struct ishtp_cl	*cros_ish_cl;
 	ktime_t timestamp;
+	struct device *dev = ishtp_device(cl_device);
 
 	/*
 	 * Take timestamp as close to hardware interrupt as possible for sensor
@@ -351,12 +352,17 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 
 	/* Proceed only if reset or init is not in progress */
 	if (!down_read_trylock(&init_lock)) {
-		dev_warn(ishtp_device(cl_device),
+		dev_warn(dev,
 			 "Host is not ready to receive incoming messages\n");
 		return;
 	}
 
 	cros_ish_cl = client_data->cros_ish_cl;
+	if (!cros_ish_cl) {
+		dev_warn(dev,
+			 "Host is not ready to receive incoming messages\n");
+		return;
+	}
 
 	while ((rb_in_proc = ishtp_cl_rx_get_rb(cros_ish_cl)) != NULL) {
 		/* Decide what to do with received data */
@@ -519,6 +525,11 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 	}
 
 	cros_ish_cl = ec_dev->priv;
+	if (!cros_ish_cl) {
+		dev_warn(dev,
+			 "Host is not ready to send messages to ISH. Try again\n");
+		return -EAGAIN;
+	}
 	client_data = ishtp_get_client_data(cros_ish_cl);
 
 	/* Prepare the package to be sent over ISH TP */
@@ -609,6 +620,8 @@ static void reset_handler(struct work_struct *work)
 	down_write(&init_lock);
 
 	cros_ish_cl = client_data->cros_ish_cl;
+	if (!cros_ish_cl)
+		goto fail;
 	cl_device = client_data->cl_device;
 
 	/* Unlink, flush queues & start again */
@@ -617,10 +630,8 @@ static void reset_handler(struct work_struct *work)
 	ishtp_cl_free(cros_ish_cl);
 
 	cros_ish_cl = ishtp_cl_allocate(cl_device);
-	if (!cros_ish_cl) {
-		up_write(&init_lock);
-		return;
-	}
+	if (!cros_ish_cl)
+		goto fail;
 
 	ishtp_set_client_data(cros_ish_cl, client_data);
 	client_data->cros_ish_cl = cros_ish_cl;
@@ -629,8 +640,7 @@ static void reset_handler(struct work_struct *work)
 	if (rv) {
 		ishtp_cl_free(cros_ish_cl);
 		dev_err(cl_data_to_dev(client_data), "Reset Failed\n");
-		up_write(&init_lock);
-		return;
+		goto fail;
 	}
 
 	/* Refresh ec_dev device pointers */
@@ -640,6 +650,11 @@ static void reset_handler(struct work_struct *work)
 
 	dev_info(cl_data_to_dev(client_data), "Chrome EC ISH reset done\n");
 
+	goto success;
+fail:
+	client_data->cros_ish_cl = NULL;
+	client_data->ec_dev->priv = NULL;
+success:
 	up_write(&init_lock);
 }
 

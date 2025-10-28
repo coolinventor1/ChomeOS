@@ -350,7 +350,8 @@ end_error:
 static void ish_event_cb(struct ishtp_cl_device *cl_device)
 {
 	struct ishtp_cl_rb *rb_in_proc;
-	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
+	struct ishtp_cl_data *client_data = ishtp_get_drvdata(cl_device);
+	struct ishtp_cl	*cros_ish_cl = client_data->cros_ish_cl;
 	ktime_t timestamp;
 
 	/*
@@ -618,7 +619,6 @@ static void reset_handler(struct work_struct *work)
 		return;
 	}
 
-	ishtp_set_drvdata(cl_device, cros_ish_cl);
 	ishtp_set_client_data(cros_ish_cl, client_data);
 	client_data->cros_ish_cl = cros_ish_cl;
 
@@ -665,7 +665,7 @@ static int cros_ec_ishtp_probe(struct ishtp_cl_device *cl_device)
 		goto end_ishtp_cl_alloc_error;
 	}
 
-	ishtp_set_drvdata(cl_device, cros_ish_cl);
+	ishtp_set_drvdata(cl_device, client_data);
 	ishtp_set_client_data(cros_ish_cl, client_data);
 	client_data->cros_ish_cl = cros_ish_cl;
 	client_data->cl_device = cl_device;
@@ -715,8 +715,8 @@ end_ishtp_cl_alloc_error:
  */
 static void cros_ec_ishtp_remove(struct ishtp_cl_device *cl_device)
 {
-	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
-	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	struct ishtp_cl_data *client_data = ishtp_get_drvdata(cl_device);
+	struct ishtp_cl *cros_ish_cl = client_data->cros_ish_cl;
 
 	cancel_work_sync(&client_data->work_ishtp_reset);
 	cancel_work_sync(&client_data->work_ec_evt);
@@ -733,8 +733,7 @@ static void cros_ec_ishtp_remove(struct ishtp_cl_device *cl_device)
  */
 static int cros_ec_ishtp_reset(struct ishtp_cl_device *cl_device)
 {
-	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
-	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	struct ishtp_cl_data *client_data = ishtp_get_drvdata(cl_device);
 
 	schedule_work(&client_data->work_ishtp_reset);
 

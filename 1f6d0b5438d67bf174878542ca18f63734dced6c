@@ -50,6 +50,23 @@
       "message": "This change should be merged on the first week of the new branch M143 starting Mon, Oct 27, 2025",
       "revId": "1f6d0b5438d67bf174878542ca18f63734dced6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c114c5e3_2c724521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-10-28T16:52:25Z",
+      "side": 1,
+      "message": "Hi @mhiramat@google.com, the R144 branch has started, could you please review this change so we can merge it ASAP, thanks!",
+      "revId": "1f6d0b5438d67bf174878542ca18f63734dced6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

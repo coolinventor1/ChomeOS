@@ -598,6 +598,17 @@ static int btmtk_usb_hci_wmt_sync(struct hci_dev *hdev,
 	if (err < 0)
 		goto err_free_wc;
 
+/* Chris debug: print WMT cmd data */
+	{
+		int i;
+		char buf[256*3 + 1] = {0};
+		int len = hlen;
+		int n = 0;
+		for (i = 0; i < len && n < sizeof(buf) - 3; i++)
+			n += snprintf(buf + n, sizeof(buf) - n, "%02X", ((u8 *)wc)[i]);
+		bt_dev_info(hdev, "btmtk debug WMT cmd (%d bytes) %s", len, buf);
+}
+
 	err = __hci_cmd_send(hdev, 0xfc6f, hlen, wc);
 
 	if (err < 0) {
@@ -638,6 +649,16 @@ static int btmtk_usb_hci_wmt_sync(struct hci_dev *hdev,
 
 	/* Parse and handle the return WMT event */
 	wmt_evt = (struct btmtk_hci_wmt_evt *)data->evt_skb->data;
+/* Chris debug */
+{
+	int i;
+	char buf[256*3 + 1] = {0};
+	int len = data->evt_skb->len;
+	int n = 0;
+	for (i = 0; i < len && n < sizeof(buf) - 3; i++)
+		n +=snprintf(buf + n, sizeof(buf) - n, "%02X", ((u8 *)wmt_evt)[i]);
+	bt_dev_info(hdev, "btmtk debug WMT event (%d bytes) %s", len, buf);
+}
 	if (wmt_evt->whdr.op != hdr->op) {
 		bt_dev_err(hdev, "Wrong op received %d expected %d",
 			   wmt_evt->whdr.op, hdr->op);

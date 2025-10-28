@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ca170a_2601235a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-10-28T04:40:09Z",
+      "side": 1,
+      "message": "At first, I didn\u0027t understand why this CL defines two new functions which are immediately replaced in the next CL. But, after closely inspecting the original commit a6ad589c1d118f9d5b1bc4c6888d42919f830340, it all seems reasonable. lgtm",
+      "revId": "b146da3077221f72fcfdbb78941909b54ad5599b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

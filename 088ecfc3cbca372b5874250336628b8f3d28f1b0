@@ -16,6 +16,40 @@
       "message": "We need to wait until the next branch date (Oct 27)",
       "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdc7a97_2b12d994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-28T08:05:44Z",
+      "side": 1,
+      "message": "+1\u0027ed since this seems to have landed upstream already, but please check my comment and make sure there is no problem and/or it\u0027s fixed with a follow-up CL.",
+      "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fafe98_a4595841",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-28T08:05:44Z",
+      "side": 1,
+      "message": "Is it possible that the state of the BTMTKSDIO_FUNC_ENABLED bit changes between the previous check above?",
+      "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

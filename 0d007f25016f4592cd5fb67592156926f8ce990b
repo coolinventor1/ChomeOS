@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "172470fb_acd0b7df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-10-29T09:50:08Z",
+      "side": 1,
+      "message": "I think these characters are intended in the comment.\n\n- `KEY_102ND` is the `\\` key (near left shift) on keyboard\n- `KEY_BACKSLASH` is the `#` key (near enter key) on keyboard",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "0d007f25016f4592cd5fb67592156926f8ce990b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50062069_1046d291",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin-sku0.dts",
         "patchSetId": 1

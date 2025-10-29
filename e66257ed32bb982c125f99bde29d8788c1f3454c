@@ -16,6 +16,24 @@
       "message": "Why is this being deleted?",
       "revId": "e66257ed32bb982c125f99bde29d8788c1f3454c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8f330e_ba283d6c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-10-29T09:39:02Z",
+      "side": 0,
+      "message": "add back for legacy model",
+      "parentUuid": "ac9a5ecb_35a24835",
+      "revId": "e66257ed32bb982c125f99bde29d8788c1f3454c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

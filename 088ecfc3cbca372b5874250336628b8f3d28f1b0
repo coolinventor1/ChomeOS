@@ -50,6 +50,24 @@
       "message": "Is it possible that the state of the BTMTKSDIO_FUNC_ENABLED bit changes between the previous check above?",
       "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1ccdc8_10f84f02",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2025-10-29T07:26:08Z",
+      "side": 1,
+      "message": "Hi Tomasz,\nThere is sdio_claim_host and sdio_release_host before and after this segment.\n\nOnly btmtksdio_open/btmtksdio_close will change BTMTKSDIO_FUNC_ENABLED. Therefore, if btmtksdio_cmd_timeout is executed first and the host is already claimed, btmtksdio_open/btmtksdio_close will not be able to claim the host again before host released, and thus the state of BTMTKSDIO_FUNC_ENABLED will not change. I believe the risk is relatively small.",
+      "parentUuid": "31fafe98_a4595841",
+      "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

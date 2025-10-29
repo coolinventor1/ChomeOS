@@ -16,6 +16,24 @@
       "message": "lgtm. But Jameson and/or ptf@, please verify this CL chain with the test described in the TEST block, and then click Verified+1.",
       "revId": "8e218173ca7d8ff7cd83aea22529a27e29e45e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed4ea59_7fa8d9aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-10-29T03:39:39Z",
+      "side": 1,
+      "message": "Ping. This CL chain still needs a Verified+1 from a tester, likely jthies@ or ptf@.",
+      "parentUuid": "fb1c6b2c_286cb400",
+      "revId": "8e218173ca7d8ff7cd83aea22529a27e29e45e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

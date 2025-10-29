@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0a34bb_4942013a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-29T09:50:35Z",
+      "side": 1,
+      "message": "The format is wrong.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "9991d0deb86cc4fa488872c52d4f86745d4f36a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

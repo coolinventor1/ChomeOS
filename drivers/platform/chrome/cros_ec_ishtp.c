@@ -76,12 +76,12 @@ struct cros_ish_in_msg {
 
 /*
  * The Read-Write Semaphore is used to prevent message TX or RX while
- * the ishtp client is being initialized or undergoing reset.
+ * the ishtp client is initializing, resetting, or removing.
  *
  * The readers are the kernel function calls responsible for IA->ISH
  * and ISH->AP messaging.
  *
- * The writers are .reset() and .probe() function.
+ * The writers are .reset(), .probe(), and .remove() function.
  */
 static DECLARE_RWSEM(init_lock);
 
@@ -349,7 +349,6 @@ static void ish_event_cb(struct ishtp_cl_device *cl_device)
 	 */
 	timestamp = cros_ec_get_time_ns();
 
-	/* Proceed only if reset or init is not in progress */
 	if (!down_read_trylock(&init_lock)) {
 		dev_warn(ishtp_device(cl_device),
 			 "Host is not ready to receive incoming messages\n");
@@ -511,7 +510,6 @@ static int cros_ec_pkt_xfer_ish(struct cros_ec_device *ec_dev,
 		return -EMSGSIZE;
 	}
 
-	/* Proceed only if reset-init is not in progress */
 	if (!down_read_trylock(&init_lock)) {
 		dev_warn(dev,
 			 "Host is not ready to send messages to ISH. Try again\n");
@@ -719,12 +717,15 @@ end_ishtp_cl_alloc_error:
 static void cros_ec_ishtp_remove(struct ishtp_cl_device *cl_device)
 {
 	struct ishtp_cl_data *client_data = ishtp_get_drvdata(cl_device);
-	struct ishtp_cl *cros_ish_cl = client_data->cros_ish_cl;
 
 	cancel_work_sync(&client_data->work_ishtp_reset);
 	cancel_work_sync(&client_data->work_ec_evt);
 	cros_ec_unregister(client_data->ec_dev);
-	cros_ish_deinit(cros_ish_cl);
+
+	down_write(&init_lock);
+	cros_ish_deinit(client_data->cros_ish_cl);
+	up_write(&init_lock);
+
 	ishtp_put_device(cl_device);
 }
 

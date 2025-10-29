@@ -34,6 +34,24 @@
       "parentUuid": "fb1c6b2c_286cb400",
       "revId": "8e218173ca7d8ff7cd83aea22529a27e29e45e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6491318_0d4692e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-10-29T23:47:06Z",
+      "side": 1,
+      "message": "Hello, sorry for the delay here. I verified this CL chain on an NUC using this adapter running chromeOS flex. I\u0027ve added verified +1.",
+      "parentUuid": "7ed4ea59_7fa8d9aa",
+      "revId": "8e218173ca7d8ff7cd83aea22529a27e29e45e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

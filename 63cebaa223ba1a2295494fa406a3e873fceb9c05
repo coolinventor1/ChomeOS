@@ -120,6 +120,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "781a6d8b_83d1aefe",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-10-29T08:46:02Z",
+      "side": 1,
+      "message": "If you cannot guarantee that the anx driver will always probe after optee, you should use a probe defer here.\n```suggestion\n\tret \u003d anx7625_optee_init(platform);\n\tif (ret) {\n\t\tDRM_WARN(\"fail to init optee: %d\\n\", ret);\n\t\tpdata-\u003etee_en \u003d false;\n\t\tret \u003d -EPROBE_DEFER;\n\t\tgoto free_wq;\n\t}\n```",
+      "range": {
+        "startLine": 3424,
+        "startChar": 1,
+        "endLine": 3428,
+        "endChar": 2
+      },
+      "revId": "63cebaa223ba1a2295494fa406a3e873fceb9c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d82fcd06_826c1f0f",

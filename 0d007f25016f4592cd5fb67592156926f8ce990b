@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50062069_1046d291",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-29T09:07:50Z",
+      "side": 1,
+      "message": "Should this also be removed?\n```suggestion\n\t\tMATRIX_KEY(0x06, 0x0a, KEY_BACKSLASH)       /* 42 */\n```",
+      "revId": "0d007f25016f4592cd5fb67592156926f8ce990b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

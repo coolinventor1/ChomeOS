@@ -633,7 +633,7 @@ static int guc_submission_send_busy_loop(struct intel_guc *guc,
 		atomic_inc(&guc->outstanding_submission_g2h);
 
 	ret = intel_guc_send_busy_loop(guc, action, len, g2h_len_dw, loop);
-	if (ret && g2h_len_dw)
+	if (ret)
 		atomic_dec(&guc->outstanding_submission_g2h);
 
 	return ret;

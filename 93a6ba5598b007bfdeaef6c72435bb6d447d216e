@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8ddf74_f93bf494",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-30T02:48:15Z",
+      "side": 1,
+      "message": "Wrong bug",
+      "revId": "93a6ba5598b007bfdeaef6c72435bb6d447d216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fbaa8f_37b9ce5e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-10-30T02:48:15Z",
+      "side": 1,
+      "message": "Wondering if `mtk_edp_phyd_wait_aux_ldo_ready(mtk_dp, 100000)` is needed here as the similar pattern in `mtk_dp_set_lanes`",
+      "revId": "93a6ba5598b007bfdeaef6c72435bb6d447d216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

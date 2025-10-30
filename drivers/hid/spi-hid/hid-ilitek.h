@@ -77,6 +77,7 @@
 #include <linux/firmware.h>
 
 #include <linux/hid.h>
+#include <drm/drm_panel.h>
 
 #ifdef CONFIG_OF
 #include <linux/of_address.h>
@@ -950,6 +951,7 @@ struct ilitek_ts_hid_data {
 
 	struct mutex touch_mutex;
 	struct mutex bus_lock;
+	struct drm_panel_follower panel_follower;
 	spinlock_t irq_spin;
 	/* physical path to the input device in the system hierarchy */
 	const char *phys;
@@ -1067,6 +1069,7 @@ struct ilitek_ts_hid_data {
 	bool skip_sync_cmd;
 	bool change_ice_key;
 	bool fast_enter_ice_mode;
+	bool is_panel_follower;
 	u8 prox_face_mode;
 	u8 spi_ms_mode;
 	/* module info */

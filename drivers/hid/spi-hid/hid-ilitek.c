@@ -4569,6 +4569,35 @@ out:
 	spin_unlock_irqrestore(&ilits->irq_spin, flag);
 }
 
+static int ilitek_panel_prepared(struct drm_panel_follower *follower)
+{
+	return ili_sleep_handler(TP_RESUME);
+}
+
+static int ilitek_panel_unpreparing(struct drm_panel_follower *follower)
+{
+	return ili_sleep_handler(TP_SUSPEND);
+}
+
+/* Panel follower function table */
+static const struct drm_panel_follower_funcs ilitek_panel_follower_funcs = {
+	.panel_prepared = ilitek_panel_prepared,
+	.panel_unpreparing = ilitek_panel_unpreparing,
+};
+
+static int ilitek_register_panel_follower(void)
+{
+	ilits->is_panel_follower = true;
+	ilits->panel_follower.funcs = &ilitek_panel_follower_funcs;
+
+	if (device_can_wakeup(ilits->dev)) {
+		dev_warn(ilits->dev, "Can't wakeup if following panel");
+		device_set_wakeup_capable(ilits->dev, false);
+	}
+
+	return drm_panel_add_follower(ilits->dev, &ilits->panel_follower);
+}
+
 #ifdef CONFIG_AMLOGIC_LEGACY_EARLY_SUSPEND
 static void ilitek_early_suspend(struct early_suspend *h)
 {
@@ -4590,6 +4619,8 @@ int ilitek_notifier_register(void)
 	int ret = 0;
 
 	ILI_INFO("%s\n", __func__);
+
+	ilitek_register_panel_follower();
 
 #ifdef CONFIG_AMLOGIC_LEGACY_EARLY_SUSPEND
 	suspend_handler.level = EARLY_SUSPEND_LEVEL_BLANK_SCREEN - 19;

@@ -87,6 +87,24 @@
       "parentUuid": "d2c4888b_0a3dc954",
       "revId": "93a6ba5598b007bfdeaef6c72435bb6d447d216e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5a16d9_a45786a0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 2814,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-10-30T05:39:15Z",
+      "side": 1,
+      "message": "I also noticed it and fix\nThank you.",
+      "parentUuid": "2b833a5f_8bc757d0",
+      "revId": "93a6ba5598b007bfdeaef6c72435bb6d447d216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -54,49 +54,53 @@ static const char sys_info_avail[] __maybe_unused =
 	"all_bt,blocked_tasks";
 
 int sysctl_sys_info_handler(struct ctl_table *ro_table, int write,
-					  void *buffer, size_t *lenp,
-					  loff_t *ppos)
+			    		void *buffer, size_t *lenp,
+			    		loff_t *ppos)
 {
 	char names[sizeof(sys_info_avail)];
 	struct ctl_table table;
 	unsigned long *si_bits_global;
+	unsigned long si_bits;
 
 	si_bits_global = ro_table->data;
 
 	if (write) {
-	    	unsigned long si_bits;
-	    	int ret;
+		int ret;
 
-	    	table = *ro_table;
-	    	table.data = names;
-	    	table.maxlen = sizeof(names);
-	    	ret = proc_dostring(&table, write, buffer, lenp, ppos);
-	    	if (ret)
+		table = *ro_table;
+		table.data = names;
+		table.maxlen = sizeof(names);
+		ret = proc_dostring(&table, write, buffer, lenp, ppos);
+		if (ret)
 			return ret;
 
-	    	si_bits = sys_info_parse_param(names);
-	    	/* The access to the global value is not synchronized. */
-	    	WRITE_ONCE(*si_bits_global, si_bits);
-	    	return 0;
+		si_bits = sys_info_parse_param(names);
+		/* The access to the global value is not synchronized. */
+		WRITE_ONCE(*si_bits_global, si_bits);
+		return 0;
 	} else {
-            	/* for 'read' operation */
-	    	char *delim = "";
-	    	int i, len = 0;
+		/* for 'read' operation */
+		char *delim = "";
+		int i, len = 0;
+		unsigned long si_bits;
+
+		/* The access to the global value is not synchronized. */
+		si_bits = READ_ONCE(*si_bits_global);
 
 		names[0] = '\0';
-	    	for (i = 0; i < ARRAY_SIZE(si_names); i++) {
-			if (*si_bits_global & si_names[i].bit) {
-		    	len += scnprintf(names + len, sizeof(names) - len,
-				"%s%s", delim, si_names[i].name);
-		    	delim = ",";
+		for (i = 0; i < ARRAY_SIZE(si_names); i++) {
+			if (si_bits & si_names[i].bit) {
+				len += scnprintf(names + len, sizeof(names) - len,
+					"%s%s", delim, si_names[i].name);
+				delim = ",";
 			}
-	    }
+		}
 
-	   	table = *ro_table;
-	   	table.data = names;
-	   	table.maxlen = sizeof(names);
-	   	return proc_dostring(&table, write, buffer, lenp, ppos);
-        	}
+		table = *ro_table;
+		table.data = names;
+		table.maxlen = sizeof(names);
+		return proc_dostring(&table, write, buffer, lenp, ppos);
+	}
 }
 #endif
 

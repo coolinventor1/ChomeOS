@@ -68,6 +68,24 @@
       "parentUuid": "31fafe98_a4595841",
       "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5f6061_34e25e98",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-10-30T01:19:01Z",
+      "side": 1,
+      "message": "Ah, right. Thanks!",
+      "parentUuid": "bb1ccdc8_10f84f02",
+      "revId": "088ecfc3cbca372b5874250336628b8f3d28f1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

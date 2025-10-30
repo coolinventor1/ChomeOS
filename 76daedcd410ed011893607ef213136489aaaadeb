@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c38b57_8dbb563b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-30T06:28:54Z",
+      "side": 1,
+      "message": "The patch itself looks good, but please rebase it onto the top of `chromeos-6.6` so we can land this patch.",
+      "revId": "76daedcd410ed011893607ef213136489aaaadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

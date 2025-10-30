@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73672ae_94748de9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-10-30T04:57:09Z",
+      "side": 1,
+      "message": "Now I see the next CL documents the TEST. Nevermind my previous complaint.",
+      "parentUuid": "b90660ad_93a630aa",
+      "revId": "e17844aa0838801c9d42f4d44beedd467700bfb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65c86cbd_5cb5ed46",

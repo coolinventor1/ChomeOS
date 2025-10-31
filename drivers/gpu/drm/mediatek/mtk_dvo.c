@@ -270,6 +270,8 @@ static void mtk_dvo_trailing_blank_setting(struct mtk_dvo *dvo)
 	mtk_dvo_mask(dvo, DVO_TGEN_OUTPUT_DELAY_LINE, 0x20, EXT_TG_DLY_LINE_MASK);
 }
 
+extern int mtk_dramc_force_get_data_rate(void);
+extern int dvfsrc_force_req_bw_store(u32 val);
 static irqreturn_t mtk_dvo_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_dvo *dvo = dev_id;
@@ -283,8 +285,15 @@ static irqreturn_t mtk_dvo_irq_handler(int irq, void *dev_id)
 
 	if (val & EXT_VDE_END_STA)
 		DRM_DEV_DEBUG_DRIVER(dvo->dev, "frame complete!\n");
-	if (val & INT_UNDERFLOW_STA)
-		dev_err(dvo->dev, "frame underflow!\n");
+
+	if (val & INT_UNDERFLOW_STA) {
+		int ret;
+
+		dev_err(dvo->dev, "frame underflow! DRAM data rate:%d\n",
+			mtk_dramc_force_get_data_rate());
+		ret = dvfsrc_force_req_bw_store(65535);
+		dev_err(dvo->dev, "Try to set max data rate, ret:%d\n", ret);
+	}
 
 	return IRQ_HANDLED;
 }

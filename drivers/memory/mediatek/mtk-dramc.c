@@ -61,6 +61,9 @@ struct mtk_dramc_dev_t {
 	const struct mtk_dramc_pdata *pdata;
 };
 
+/* Just for debug */
+static struct mtk_dramc_dev_t *g_dramc = NULL;
+
 static int mtk_dramc_probe(struct platform_device *pdev)
 {
 	struct mtk_dramc_dev_t *dramc;
@@ -90,6 +93,7 @@ static int mtk_dramc_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, dramc);
+	g_dramc = dramc;
 	return 0;
 }
 
@@ -153,6 +157,27 @@ static unsigned int mtk_dramc_get_data_rate(struct device *dev)
 	dev_err(dev, "DRAMC platform data not found\n");
 	return -EINVAL;
 }
+
+int mtk_dramc_force_get_data_rate(void)
+{
+	struct mtk_dramc_dev_t *dramc_dev = g_dramc;
+
+	if (!dramc_dev) {
+		pr_err("DRAMC device data not found\n");
+		return -EINVAL;
+	}
+
+	if (dramc_dev->pdata) {
+		if (dramc_dev->pdata->fmeter_version == 1)
+			return mtk_fmeter_v1(dramc_dev);
+
+		pr_err("Unsupported fmeter version\n");
+		return -EINVAL;
+	}
+	pr_err("DRAMC platform data not found\n");
+	return -EINVAL;
+}
+EXPORT_SYMBOL(mtk_dramc_force_get_data_rate);
 
 static ssize_t dram_data_rate_show(struct device *dev,
 				   struct device_attribute *attr, char *buf)

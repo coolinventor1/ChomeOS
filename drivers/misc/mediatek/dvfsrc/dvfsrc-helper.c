@@ -66,6 +66,22 @@ static int mtk_dvfsrc_debug_setting(struct mtk_dvfsrc *dvfsrc)
 	return 0;
 }
 
+/* Just for debug */
+static struct mtk_dvfsrc *g_dvfsrc = NULL;
+
+int dvfsrc_force_req_bw_store(u32 val)
+{
+	struct mtk_dvfsrc *dvfsrc = g_dvfsrc;
+	int ret;
+
+	if (!dvfsrc || !dvfsrc->bw_path)
+		return -EINVAL;
+
+	ret = icc_set_bw(dvfsrc->bw_path, MBps_to_icc(val), 0);
+	return ret;
+}
+EXPORT_SYMBOL(dvfsrc_force_req_bw_store);
+
 static int mtk_dvfsrc_helper_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -84,6 +100,7 @@ static int mtk_dvfsrc_helper_probe(struct platform_device *pdev)
 		return ret;
 	}
 	platform_set_drvdata(pdev, dvfsrc);
+	g_dvfsrc = dvfsrc;
 	ret = dvfsrc_register_sysfs(dev);
 	if (ret) {
 		dev_err(dev, "dvfsrc register sysfs fail\n");

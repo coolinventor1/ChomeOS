@@ -113,6 +113,8 @@ void mtk_disp_outproc_disable_vblank(struct device *dev)
 	writel(0x0, priv->regs + DISP_REG_OVL_OUTPROC_INTEN);
 }
 
+extern int mtk_dramc_force_get_data_rate(void);
+extern int dvfsrc_force_req_bw_store(u32 val);
 static irqreturn_t mtk_disp_outproc_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_outproc *priv = dev_id;
@@ -129,8 +131,14 @@ static irqreturn_t mtk_disp_outproc_irq_handler(int irq, void *dev_id)
 
 	if (val & OVL_OUTPROC_FME_CPL_INTEN)
 		DRM_DEV_DEBUG_DRIVER(priv->dev, "frame complete!\n");
-	if (val & OVL_OUTPROC_FME_UND_INTEN)
-		dev_err(priv->dev, "frame underflow!\n");
+	if (val & OVL_OUTPROC_FME_UND_INTEN) {
+		int ret;
+
+		dev_err(priv->dev, "frame underflow! DRAM data rate:%d\n",
+			mtk_dramc_force_get_data_rate());
+		ret = dvfsrc_force_req_bw_store(65535);
+		dev_err(priv->dev, "Try to set max data rate, ret:%d\n", ret);
+	}
 
 	return IRQ_HANDLED;
 }

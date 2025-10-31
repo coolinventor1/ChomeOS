@@ -16,6 +16,24 @@
       "message": "Tested on Collis, and it fixes multiple suspend related issues.",
       "revId": "ac7d5787ed8602efa2ed1053be003b5911aec836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a8ac8a_2ad8c098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3490892
+      },
+      "writtenOn": "2025-10-31T15:08:27Z",
+      "side": 1,
+      "message": "Thanks Cascardo! Tested in both Elemi and Drobit - they behave the same with or w/o your patch, so since it fixes Collis, we should indeed get this merged. Voted +1 here.\n\nCheers!",
+      "parentUuid": "d985d7c9_625a8548",
+      "revId": "ac7d5787ed8602efa2ed1053be003b5911aec836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58079a1a_22e2bb02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-10-31T07:47:40Z",
+      "side": 1,
+      "message": "I\u0027m not going to pick this to M143 for now because this only happens on some specific panels and there\u0027s no known first wave models need this patch. Please let me know if you believe this should be included in M143.",
+      "revId": "5cff677380a156b45d8ff4a2400b3fe4dd42b01c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

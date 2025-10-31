@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1611288_5fb0a9c6",
+        "filename": "drivers/platform/chrome/cros_ec_ishtp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-10-31T07:40:06Z",
+      "side": 1,
+      "message": "Side note: not a huge fan of these helpers that take obscure bool arguments.",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 39
+      },
+      "revId": "f74455529f7f1a3b0ce2e59b33187ffb50a4e6a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

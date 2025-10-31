@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb04b565_8a318509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552017
+      },
+      "writtenOn": "2025-10-31T09:49:30Z",
+      "side": 1,
+      "message": "This CL should wait M143 merge approval",
+      "revId": "9691cbde75f3e4fb102aa2392e9e616c66c0b962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

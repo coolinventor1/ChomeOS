@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d985d7c9_625a8548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3352035
+      },
+      "writtenOn": "2025-10-31T13:38:14Z",
+      "side": 1,
+      "message": "Tested on Collis, and it fixes multiple suspend related issues.",
+      "revId": "ac7d5787ed8602efa2ed1053be003b5911aec836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

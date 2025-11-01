@@ -16,6 +16,24 @@
       "message": "I think we need M143 merge approval",
       "revId": "0cf2737ca70c7cf7ef9a63bce0f9b3fb2bfb615c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b910523_d154ba44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-01T16:31:23Z",
+      "side": 1,
+      "message": "Merge approved in b/445557837#comment43.",
+      "parentUuid": "99f67494_aa40342a",
+      "revId": "0cf2737ca70c7cf7ef9a63bce0f9b3fb2bfb615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

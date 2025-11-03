@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4dbaaa_95186908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552017
+      },
+      "writtenOn": "2025-11-03T06:51:58Z",
+      "side": 1,
+      "message": "Add cherry-pick issue number",
+      "revId": "cfa3a41a4877f1358b9770e9bed767f3722474af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

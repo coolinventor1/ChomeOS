@@ -16,6 +16,24 @@
       "message": "The \"merge window\" is closed.  Please wait until the next one (~Dec 1).",
       "revId": "cd4797c7313a48be7552b1ad95283aeb80870508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5fff3a_787f2bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-11-04T03:02:07Z",
+      "side": 1,
+      "message": "Checked again: it remains ~5 hours (Pacific time) before the window close.",
+      "parentUuid": "68275d7d_18054e49",
+      "revId": "cd4797c7313a48be7552b1ad95283aeb80870508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

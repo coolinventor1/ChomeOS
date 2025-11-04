@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c27caa20_7737e23f",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-11-04T07:57:18Z",
+      "side": 1,
+      "message": "Even though an error occurs here, it doesn’t affect video output. In this case, is it still recommended to use drm_err()?",
+      "parentUuid": "0f5f6eb7_700a4fd3",
+      "revId": "c4287cbe5b07d94d59f79f91b5460e3cf01f3063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aec02e71_b6f56281",
         "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-11-04T07:36:27Z",
       "side": 1,
       "message": "Should this be `drm_err`?",
+      "revId": "c4287cbe5b07d94d59f79f91b5460e3cf01f3063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641866a8_b98bbce1",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-11-04T07:57:18Z",
+      "side": 1,
+      "message": "Even though an error occurs here, it doesn’t affect video output. In this case, is it still recommended to use drm_err()?",
+      "parentUuid": "aec02e71_b6f56281",
       "revId": "c4287cbe5b07d94d59f79f91b5460e3cf01f3063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

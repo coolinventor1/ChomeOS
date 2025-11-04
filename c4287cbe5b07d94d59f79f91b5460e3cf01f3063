@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "495f6edf_26fce1e7",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-04T08:56:37Z",
+      "side": 1,
+      "message": "vendor",
+      "range": {
+        "startLine": 1950,
+        "startChar": 25,
+        "endLine": 1950,
+        "endChar": 31
+      },
+      "revId": "c4287cbe5b07d94d59f79f91b5460e3cf01f3063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f5f6eb7_700a4fd3",
         "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
         "patchSetId": 1
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "Even though an error occurs here, it doesn’t affect video output. In this case, is it still recommended to use drm_err()?",
       "parentUuid": "0f5f6eb7_700a4fd3",
+      "revId": "c4287cbe5b07d94d59f79f91b5460e3cf01f3063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4455f9f7_f55b47ab",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1967,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-04T08:56:37Z",
+      "side": 1,
+      "message": "Why do we need to do this if they don\u0027t affect video output? I personally prefer we can at least use `dev_warn` here.",
+      "parentUuid": "c27caa20_7737e23f",
       "revId": "c4287cbe5b07d94d59f79f91b5460e3cf01f3063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1064f23_f2d91a65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-04T09:05:12Z",
+      "side": 1,
+      "message": "The patch itself looks good, but could you also add a short summary of how you fixed the error? The current commit message seems to only explain what you want to fix. Same for other two patches.",
+      "revId": "5c482bc386f1f62419787f47deeceda6702ede0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635f1776_205b5b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-04T09:05:12Z",
+      "side": 1,
+      "message": "By the way, you need to rebase these 3 patches to the top of `chromeos-6.6` branch in order to submit them. We no longer need to rebase out patches on the \"kernel ToT\" now.",
+      "revId": "5c482bc386f1f62419787f47deeceda6702ede0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e218f40c_79947373",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-04T09:05:12Z",
+      "side": 1,
+      "message": "Wrong comment style\n```suggestion\n/*\n * The values are written to the hardware registers and must match the values\n```",
+      "range": {
+        "startLine": 428,
+        "startChar": 1,
+        "endLine": 428,
+        "endChar": 2
+      },
+      "revId": "5c482bc386f1f62419787f47deeceda6702ede0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

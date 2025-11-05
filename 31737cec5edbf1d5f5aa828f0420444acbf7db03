@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abd6f3b_98d65745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-11-05T07:38:03Z",
+      "side": 1,
+      "message": "OK, since \"ite,it61620\" is only for skywalker.",
+      "revId": "31737cec5edbf1d5f5aa828f0420444acbf7db03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -88,6 +88,24 @@
       "parentUuid": "a85ceacc_4ccca3c8",
       "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0272babe_9cdceeef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-11-05T14:33:44Z",
+      "side": 1,
+      "message": "It looks like `drivers/gpu/arm/mali/mali_kbase_refcount_defs.h` hasn\u0027t been removed yet?",
+      "parentUuid": "bfb7e99f_9224e65a",
+      "revId": "6381671a5bed97cc628c84139081420f95c3dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

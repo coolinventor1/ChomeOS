@@ -34,6 +34,24 @@
       "parentUuid": "f9cfb25a_0b3f2257",
       "revId": "ec25f661044d8a272a12141cf73eefaddbabb793",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a82ad51_ab75dddf",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T09:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8d8e98_04ebc0ee",
+      "revId": "ec25f661044d8a272a12141cf73eefaddbabb793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

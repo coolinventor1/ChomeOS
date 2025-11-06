@@ -16,6 +16,24 @@
       "message": "Just noticed that we don\u0027t have a `BUG\u003d` for this patch...",
       "revId": "002749c47ae3e91c3e05d245134c33762a0b782a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a126e49_17f01532",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T06:40:47Z",
+      "side": 1,
+      "message": "Maybe add BUG to the one in release branch. At lease we can track (one of) this patch on bug",
+      "parentUuid": "30f27f69_78bca070",
+      "revId": "002749c47ae3e91c3e05d245134c33762a0b782a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -49,6 +49,7 @@
 #define MEM_MODE_INPUT_SWAP				BIT(8)
 #define DISP_RDMA_MEM_SRC_PITCH			0x002c
 #define DISP_RDMA_MEM_GMC_SETTING_0		0x0030
+#define DISP_RDMA_MEM_GMC_SETTING_1		0x0034
 #define DISP_REG_RDMA_FIFO_CON			0x0040
 #define DISP_RDMA_DEBUG				0x0090
 #define DEBUG_OUT_SEL				0x0300
@@ -84,9 +85,14 @@ struct mtk_disp_rdma_data {
 	const u32 *formats;
 	size_t num_formats;
 	unsigned int threshold;
+<<<<<<< PATCH SET (d8055fae8679fdcf0db2ca07dbb67d2615573ff9 add pre_ultra and ultra for rdma to read memory)
+	unsigned int ultra_gap;
+||||||| BASE      (5aaed3c617fbc1c0b883d47d8086a893bc11d352 CHROMIUM: arm64: dts: Convert yoda .dts to .dtso)
+=======
 	bool to_mminfra_out;
 	unsigned int crc_cnt;
 	const u32 *ofs;
+>>>>>>> BASE      (25e533fef746c9d5c6381a9f9b7ad4d40c7a42ca BACKPORT: FROMGIT: Bluetooth: btusb: mediatek: Fix kernel cr)
 };
 
 /*
@@ -252,7 +258,22 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	unsigned int reg;
 	struct mtk_disp_rdma *rdma = dev_get_drvdata(dev);
 	u32 rdma_fifo_size;
+	unsigned int val;
+	unsigned int pre_ultra_high;
+	unsigned int pre_ultra_low;
+	unsigned int ultra_high;
+	unsigned int ultra_low;
 
+	/* RDMA golden setting calculation */
+	/* DISP_RDMA_MEM_GMC_SETTING_0 */
+	pre_ultra_low =
+		rdma->data->fifo_size * 6 /10;
+	pre_ultra_high =
+		pre_ultra_low + rdma->data->ultra_gap;
+	/* DISP_RDMA_MEM_GMC_SETTING_1 */
+	ultra_low =
+		rdma->data->fifo_size * 5 /10;
+	ultra_high = ultra_low + rdma->data->ultra_gap;
 	mtk_ddp_write_mask(cmdq_pkt, width, &rdma->cmdq_reg, rdma->regs,
 			   DISP_REG_RDMA_SIZE_CON_0, 0xfff);
 	mtk_ddp_write_mask(cmdq_pkt, height, &rdma->cmdq_reg, rdma->regs,
@@ -277,6 +298,11 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	      RDMA_FIFO_PSEUDO_SIZE(rdma_fifo_size) |
 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
 	mtk_ddp_write(cmdq_pkt, reg, &rdma->cmdq_reg, rdma->regs, DISP_REG_RDMA_FIFO_CON);
+
+	val = pre_ultra_low + (pre_ultra_high << 16);
+	mtk_ddp_write(cmdq_pkt, val, &rdma->cmdq_reg, rdma->regs, DISP_RDMA_MEM_GMC_SETTING_0);
+	val = ultra_low + (ultra_high << 16);
+	mtk_ddp_write(cmdq_pkt, val, &rdma->cmdq_reg, rdma->regs, DISP_RDMA_MEM_GMC_SETTING_1);
 }
 
 static unsigned int rdma_fmt_convert(struct mtk_disp_rdma *rdma,
@@ -548,9 +574,14 @@ static const struct mtk_disp_rdma_data mt8189_rdma_driver_data = {
 	.fifo_size = 2200,
 	.formats = mt8173_formats,
 	.num_formats = ARRAY_SIZE(mt8173_formats),
+<<<<<<< PATCH SET (d8055fae8679fdcf0db2ca07dbb67d2615573ff9 add pre_ultra and ultra for rdma to read memory)
+	.ultra_gap = 440,
+||||||| BASE      (5aaed3c617fbc1c0b883d47d8086a893bc11d352 CHROMIUM: arm64: dts: Convert yoda .dts to .dtso)
+=======
 	.to_mminfra_out = true,
 	.crc_cnt = ARRAY_SIZE(rdma_crc_ofs),
 	.ofs = rdma_crc_ofs,
+>>>>>>> BASE      (25e533fef746c9d5c6381a9f9b7ad4d40c7a42ca BACKPORT: FROMGIT: Bluetooth: btusb: mediatek: Fix kernel cr)
 };
 
 static const struct of_device_id mtk_disp_rdma_driver_dt_match[] = {

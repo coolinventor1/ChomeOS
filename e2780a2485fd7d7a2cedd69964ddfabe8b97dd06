@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0a7065_85243f93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-06T03:45:01Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"diffrent\" is a possible misspelling of \"different\".\n\nTo bypass Spellchecker, ad...\n\n\"diffrent\" is a possible misspelling of \"different\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a5986c_8c4823b4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-06T03:45:01Z",
+      "side": 1,
+      "message": "This file is shared by all MTK platforms. Won\u0027t this regress them?",
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f21724_86a8c1bd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-06T03:45:01Z",
+      "side": 1,
+      "message": "Do we really need this change? It does exactly the same thing as `mtk_ddp_clk_enable`.",
+      "range": {
+        "startLine": 295,
+        "startChar": 15,
+        "endLine": 295,
+        "endChar": 37
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fda1b7b_881a050c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-06T03:45:01Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

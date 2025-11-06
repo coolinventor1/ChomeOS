@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b808f7d6_072c6bee",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T10:05:45Z",
+      "side": 1,
+      "message": "I see this is passed as max_bits. Is this more like default max bpc?",
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98a5986c_8c4823b4",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.h",
         "patchSetId": 1
@@ -90,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0126f25_0ab917be",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T10:05:45Z",
+      "side": 1,
+      "message": "I still wonder if this will break other platforms",
+      "parentUuid": "78f0b5e9_841acc98",
+      "range": {
+        "startLine": 295,
+        "startChar": 15,
+        "endLine": 295,
+        "endChar": 37
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2e07f1c_2b6361cc",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_ccorr.c",
         "patchSetId": 1
@@ -129,6 +170,46 @@
         "startChar": 27,
         "endLine": 27,
         "endChar": 42
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34c06d0_e0e1ee3f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T10:05:45Z",
+      "side": 1,
+      "message": "Unused",
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cb036f_bde4f0e2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-06T10:05:45Z",
+      "side": 1,
+      "message": "Can we define MACROs for these magic numbers?",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 32
       },
       "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

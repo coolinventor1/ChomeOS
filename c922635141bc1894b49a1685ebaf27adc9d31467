@@ -16,6 +16,24 @@
       "message": "```suggestion\n\tmodel \u003d \"Google Grogu sku1310722 board\";\n```",
       "revId": "c922635141bc1894b49a1685ebaf27adc9d31467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de64d012_c82896f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-grogu-sku1310722.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-11-07T07:02:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f74e548_75ace817",
+      "revId": "c922635141bc1894b49a1685ebaf27adc9d31467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

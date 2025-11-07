@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2179563e_0c6758cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2025-11-07T04:08:22Z",
+      "side": 1,
+      "message": "Cherry-Pick brya factory branch kernel(5.15).",
+      "revId": "e86fdc9493686cbe5de74cac1d58a76436b74fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

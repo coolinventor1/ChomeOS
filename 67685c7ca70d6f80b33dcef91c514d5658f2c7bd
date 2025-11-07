@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f48200_aa4b8677",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-07T07:46:37Z",
+      "side": 1,
+      "message": "This summary is not very accurate.",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 89
+      },
+      "revId": "67685c7ca70d6f80b33dcef91c514d5658f2c7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

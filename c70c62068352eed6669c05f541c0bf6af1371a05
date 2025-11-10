@@ -34,6 +34,29 @@
       "parentUuid": "afa14d05_4c53ec19",
       "revId": "c70c62068352eed6669c05f541c0bf6af1371a05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741dd097_b4e09ccb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-10T06:41:58Z",
+      "side": 1,
+      "message": "Move this node below `mt6359_vfe28_ldo_reg` to keep label being sorted alphabetically.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "c70c62068352eed6669c05f541c0bf6af1371a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

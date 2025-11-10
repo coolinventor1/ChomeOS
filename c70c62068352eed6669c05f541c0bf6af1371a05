@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "542e4676_2db800d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2025-11-10T07:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0bb6c3_9cc84fda",
+      "revId": "c70c62068352eed6669c05f541c0bf6af1371a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741dd097_b4e09ccb",
@@ -67,6 +85,30 @@
       "writtenOn": "2025-11-10T06:41:58Z",
       "side": 1,
       "message": "Move this node below `mt6359_vfe28_ldo_reg` to keep label being sorted alphabetically.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 2
+      },
+      "revId": "c70c62068352eed6669c05f541c0bf6af1371a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4cd787_b05298b2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-anakin.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2025-11-10T07:23:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741dd097_b4e09ccb",
       "range": {
         "startLine": 138,
         "startChar": 0,

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f23b54_486f0e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-10T06:48:14Z",
+      "side": 1,
+      "message": "Okay, thanks for the confirmation. I\u0027m a bit worried that the team might have thought this is a requirement.\nThis patch itself looks good except Hsin-Te\u0027s comment.",
+      "parentUuid": "0d0bb6c3_9cc84fda",
+      "revId": "c70c62068352eed6669c05f541c0bf6af1371a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "741dd097_b4e09ccb",

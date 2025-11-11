@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98c88fd1_6a6a4c1f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-11T05:46:39Z",
+      "side": 1,
+      "message": "Okay, you added them in the next CL, but as a refactor, we should add these 2 lines in this CL.",
+      "parentUuid": "fb5accd8_7fdf362c",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15c465ac_921926e4",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
         "patchSetId": 5

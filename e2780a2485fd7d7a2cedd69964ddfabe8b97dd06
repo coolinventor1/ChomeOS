@@ -324,6 +324,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad770a6_8cfeb406",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34c06d0_e0e1ee3f",
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cb036f_bde4f0e2",
@@ -337,6 +355,30 @@
       "writtenOn": "2025-11-06T10:05:45Z",
       "side": 1,
       "message": "Can we define MACROs for these magic numbers?",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 32
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a473197_791193c9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cb036f_bde4f0e2",
       "range": {
         "startLine": 73,
         "startChar": 26,

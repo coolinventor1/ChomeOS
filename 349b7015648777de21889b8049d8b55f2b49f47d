@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dca6ca_546a2d18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T09:11:50Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "150a4e30_71f79562",
+      "revId": "349b7015648777de21889b8049d8b55f2b49f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48779ee1_f1d6001b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-11T08:29:15Z",
       "side": 1,
       "message": "```suggestion\nvoid mtk_dither_set(struct device *dev, unsigned int bpc,\n\t\t    unsigned int cfg, struct cmdq_pkt *cmdq_pkt)\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 50
+      },
+      "revId": "349b7015648777de21889b8049d8b55f2b49f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a58280_2121d6cd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T09:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48779ee1_f1d6001b",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e501b8a_5d06bf58",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T09:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d50a4f4_8a6b7ab0",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "349b7015648777de21889b8049d8b55f2b49f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a2efd1d_212282e9",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7b6b09_39fd2077",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T09:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a2efd1d_212282e9",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 17
+      },
+      "revId": "349b7015648777de21889b8049d8b55f2b49f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ff4517_4e562f3a",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-11-11T08:29:15Z",
       "side": 1,
       "message": "```suggestion\nvoid mtk_dither_config(struct device *dev, unsigned int w,\n\t\t       unsigned int h, unsigned int vrefresh,\n\t\t       unsigned int bpc, struct cmdq_pkt *cmdq_pkt);\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "349b7015648777de21889b8049d8b55f2b49f47d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60b0136_6d89e91c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_drv.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T09:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ff4517_4e562f3a",
       "range": {
         "startLine": 71,
         "startChar": 0,

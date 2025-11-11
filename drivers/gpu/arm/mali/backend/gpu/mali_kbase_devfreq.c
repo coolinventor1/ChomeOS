@@ -733,6 +733,7 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	int err;
 	unsigned int i;
 	bool free_devfreq_freq_table = true;
+	struct dev_pm_opp *opp;
 
 	if (kbdev->nr_clocks == 0) {
 		dev_err(kbdev->dev, "Clock not available for devfreq\n");
@@ -743,6 +744,10 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 		if (kbdev->clocks[i])
 			kbdev->current_freqs[i] = clk_get_rate(kbdev->clocks[i]);
 	}
+	opp = devfreq_recommended_opp(kbdev->dev, &kbdev->current_freqs[0], 0);
+	if (IS_ERR(opp))
+		return -EFAULT;
+	dev_pm_opp_put(opp);
 	kbdev->current_nominal_freq = kbdev->current_freqs[0];
 
 	dp = &kbdev->devfreq_profile;

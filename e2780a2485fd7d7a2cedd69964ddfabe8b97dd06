@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c20f5e_baf0b96b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "thanks, I push new patch with new commit message",
+      "parentUuid": "6c0a7065_85243f93",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b808f7d6_072c6bee",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0120aa_02d4de85",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "Yes, perhaps MTK_DEFAULT_MAX_BPC would be more appropriate?",
+      "parentUuid": "b808f7d6_072c6bee",
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98a5986c_8c4823b4",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-11-06T03:45:01Z",
       "side": 1,
       "message": "This file is shared by all MTK platforms. Won\u0027t this regress them?",
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecb0811_5241769e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "Even on older platforms, Dither supports a min BPC of 5.",
+      "parentUuid": "98a5986c_8c4823b4",
       "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -129,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2134525_bc70aeb4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "Currently, the K66 only supports the 8189 and 8196 platforms, and the current code will consider these two ICs.",
+      "parentUuid": "c0126f25_0ab917be",
+      "range": {
+        "startLine": 295,
+        "startChar": 15,
+        "endLine": 295,
+        "endChar": 37
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e07f1c_2b6361cc",
@@ -152,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18184a8b_1484a6c2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ccorr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "d2e07f1c_2b6361cc",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fda1b7b_881a050c",
@@ -165,6 +273,30 @@
       "writtenOn": "2025-11-06T03:45:01Z",
       "side": 1,
       "message": "Alignment",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9693581e_60c92063",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "0fda1b7b_881a050c",
       "range": {
         "startLine": 27,
         "startChar": 27,
@@ -228,6 +360,30 @@
       "writtenOn": "2025-11-06T05:47:21Z",
       "side": 1,
       "message": "This makes MT8196 use the new dither driver. Can we split this compatible to a separate patch, so we don\u0027t change the behavior for existing devices? We can update it later in M145.",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 46
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5480802_90bc7f76",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 1,
+      "message": "add 8196 compatible for boot up, otherwise mt8196 will crash when boot kernel.\nor we add anthoer patch for mt8196, and merge it with the mt8189 patch at the same time.",
+      "parentUuid": "67aea1eb_e6d54987",
       "range": {
         "startLine": 208,
         "startChar": 1,

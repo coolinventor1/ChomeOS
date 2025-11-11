@@ -16,6 +16,24 @@
       "message": "This part seems to be moving between files with no/minimal functional change.\n\nLet\u0027s split this one into at least two patches. The first one only consists of refactors with no functional change (i.e., only moving functions and introduce platform data structure), and the second one focus on adding the support for MT8189. This makes it easier to review.",
       "revId": "c4017183a5cda268979e4fbc17c880584bfd0cd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678a38f4_59983a5b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T02:46:20Z",
+      "side": 0,
+      "message": "Thank you for the suggestion., I\u0027ve currently split this patch into two parts.\npatch id: 7115800 just for refactor dither module\npatch id: 7139862 add max_bits for mt8189",
+      "parentUuid": "cd89e18e_c802a3e5",
+      "revId": "c4017183a5cda268979e4fbc17c880584bfd0cd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

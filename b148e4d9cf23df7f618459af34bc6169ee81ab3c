@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e20dba6_b1ca2f16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a772092_991afdf0",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dffd492_bf4666de",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-11T02:58:25Z",
       "side": 1,
       "message": "```suggestion\nMove dither setting and function to mtk_disp_dither.c for compatible\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35aac43b_08f967ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dffd492_bf4666de",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ade967_5dd249c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5978af_6e88b776",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f797c27_514bdffd",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5248cc77_f996e8c3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "no function difference with original mtk_dither_set.\nmtk_dither_set still call mtk_dither_set_common",
+      "parentUuid": "2f797c27_514bdffd",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 51
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6715895_a774ff4a",
@@ -100,6 +190,24 @@
       "writtenOn": "2025-11-11T02:58:25Z",
       "side": 1,
       "message": "This file shouldn\u0027t be executable. The file mode is now 0755. Change it to 0644.",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3edc70_61e761b3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6715895_a774ff4a",
       "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +247,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c1478a_9ad5ff79",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c88fd1_6a6a4c1f",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15c465ac_921926e4",
@@ -156,6 +282,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c25ec9_47fc9ffe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c465ac_921926e4",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6eae36_8bd69e4c",
@@ -169,6 +313,30 @@
       "writtenOn": "2025-11-11T02:58:25Z",
       "side": 1,
       "message": "```suggestion\nvoid mtk_dither_config(struct device *dev, unsigned int w,\n\t\t       unsigned int h, unsigned int vrefresh,\n\t\t       unsigned int bpc, struct cmdq_pkt *cmdq_pkt)\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad81de5_314bc7be",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-11-11T07:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6eae36_8bd69e4c",
       "range": {
         "startLine": 80,
         "startChar": 0,

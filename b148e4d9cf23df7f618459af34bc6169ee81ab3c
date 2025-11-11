@@ -106,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb5accd8_7fdf362c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-11T05:41:00Z",
+      "side": 1,
+      "message": "Do you need to write any thing to DISP_REG_DITHER(5) and DISP_REG_DITHER(7)?\nI don\u0027t find any equivalent code of the following.\n```\nmtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER_5);\nmtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER_7);\n```",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15c465ac_921926e4",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
         "patchSetId": 5

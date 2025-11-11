@@ -434,6 +434,30 @@
       },
       "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94acd050_ab2ed1a4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "Why did it crash on MT8196? Does this mean the change(s) could break things on older platforms that use the old dither approach?",
+      "parentUuid": "e5480802_90bc7f76",
+      "range": {
+        "startLine": 208,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 46
+      },
+      "revId": "e2780a2485fd7d7a2cedd69964ddfabe8b97dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a772092_991afdf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "Can you confirm if this patch should have no functional change? If so, please mention this in the commit message.",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dffd492_bf4666de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "```suggestion\nMove dither setting and function to mtk_disp_dither.c for compatible\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5978af_6e88b776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "```suggestion\nwith more different platforms\n\nBUG\u003db:440494584\nUPSTREAM-TASK\u003db:396344738\nTEST\u003dbuild pass \u0026 boot pass \u0026\n     panel show normal both with one and two panel\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f797c27_514bdffd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "Is there any functional difference between this and the original `mtk_dither_set()` call?\n```suggestion\n\tmtk_dither_set_common(priv-\u003eregs, \u0026priv-\u003ecmdq_reg, bpc,\n\t\t\t      DISP_REG_OD_CFG, OD_DITHERING, cmdq_pkt);\n```",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 51
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6715895_a774ff4a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "This file shouldn\u0027t be executable. The file mode is now 0755. Change it to 0644.",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c465ac_921926e4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "The alignment here is also wrong.",
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6eae36_8bd69e4c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-11T02:58:25Z",
+      "side": 1,
+      "message": "```suggestion\nvoid mtk_dither_config(struct device *dev, unsigned int w,\n\t\t       unsigned int h, unsigned int vrefresh,\n\t\t       unsigned int bpc, struct cmdq_pkt *cmdq_pkt)\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "b148e4d9cf23df7f618459af34bc6169ee81ab3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

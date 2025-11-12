@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5b3244_df2e3221",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-12T04:37:47Z",
+      "side": 1,
+      "message": "Please update the nodes by referencing the label (`\u0026aud_gpio_ap_dmic_off`).",
+      "revId": "7ac7df88a121c8e04d3f6634fa7fb0d730ed5ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

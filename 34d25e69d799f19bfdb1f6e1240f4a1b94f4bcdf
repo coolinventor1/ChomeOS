@@ -50,6 +50,23 @@
       "message": "Added @david_wu@quanta.corp-partner.google.com to make sure Quanta is okay with this. David, please reply here.",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00aa3306_abbeb152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-11-12T13:52:39Z",
+      "side": 1,
+      "message": "The test failure is at ML : https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8698418982275480689/+/u/run_ebuild_tests/chromeos-base_ml_log\n\nShould have nothing to do with this CL.",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

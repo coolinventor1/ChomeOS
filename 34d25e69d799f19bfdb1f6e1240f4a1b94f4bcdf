@@ -33,6 +33,23 @@
       "message": "Although local build was passed, let\u0027s wait for try - http://ci.chromium.org/b/8698420493682608241 result",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368b5e59_5fcb7e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-11-12T09:39:53Z",
+      "side": 1,
+      "message": "Added @david_wu@quanta.corp-partner.google.com to make sure Quanta is okay with this. David, please reply here.",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

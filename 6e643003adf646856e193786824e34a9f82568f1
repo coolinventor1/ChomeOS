@@ -16,6 +16,24 @@
       "message": "I\u0027m a tad of worrying about MTK piles a bunch of technical debt.  You should at least start to send to the mailing list.",
       "revId": "6e643003adf646856e193786824e34a9f82568f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7418c4_f8f21892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-12T03:57:11Z",
+      "side": 1,
+      "message": "These patch are needed for M143, so we want to merge them ASAP. We\u0027ve aligned with MTK that these patches will land as CHROMIUM first to maximize the testing time on the beta channel.",
+      "parentUuid": "eccfc405_0f7c2456",
+      "revId": "6e643003adf646856e193786824e34a9f82568f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -157,6 +157,23 @@
       "parentUuid": "62a1ead0_f4a71fc6",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d41addd_ce59eb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-11-13T06:16:43Z",
+      "side": 1,
+      "message": "https://chrome-internal-review.googlesource.com/c/chromeos/project/skywalker/baze/+/8762339 was landed as alternative given SKU definition in DTS should align with boxter config.",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

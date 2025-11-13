@@ -192,6 +192,24 @@
       "parentUuid": "28139e47_d882d27a",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb64693e_04246fec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2025-11-13T08:44:25Z",
+      "side": 1,
+      "message": "We have checked all (baze/jye/shaak) SKUs with CL:7144320, keyboard and touchscreen are working properly.",
+      "parentUuid": "0b296b5a_9aae6bba",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

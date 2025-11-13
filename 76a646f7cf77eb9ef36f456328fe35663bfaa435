@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6466d6_fc902e5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-13T10:02:04Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this happened. Can you elaborate more details?",
+      "revId": "76a646f7cf77eb9ef36f456328fe35663bfaa435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

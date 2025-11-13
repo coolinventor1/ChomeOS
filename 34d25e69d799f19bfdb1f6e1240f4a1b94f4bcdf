@@ -85,6 +85,24 @@
       "parentUuid": "368b5e59_5fcb7e40",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3f6091_e46f6551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-11-13T01:44:31Z",
+      "side": 1,
+      "message": "If we still get no response from Quanta, I think we should revert CL:\\*8743678, which caused the breakage. It doesn\u0027t make sense to add those SKUs to Boxster, if they are not supported in kernel .dts files.",
+      "parentUuid": "9f343604_974c5b50",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

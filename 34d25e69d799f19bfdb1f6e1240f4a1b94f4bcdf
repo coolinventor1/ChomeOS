@@ -121,6 +121,24 @@
       "parentUuid": "2b3f6091_e46f6551",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56009993_20fa174b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-11-13T02:46:27Z",
+      "side": 1,
+      "message": "AFAICT, those new adding SKUs are all reserved one, if we don\u0027t get final confirmation from ODM, I will go for reverting CL:*8743678 directly. It\u0027s re-landable, but we can not take the build break for such a long period.",
+      "parentUuid": "62a1ead0_f4a71fc6",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

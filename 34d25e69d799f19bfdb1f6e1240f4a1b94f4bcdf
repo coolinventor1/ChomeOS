@@ -139,6 +139,24 @@
       "parentUuid": "62a1ead0_f4a71fc6",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28139e47_d882d27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552017
+      },
+      "writtenOn": "2025-11-13T03:09:18Z",
+      "side": 1,
+      "message": "I using R16463.12 and deploy CL:*8743678, it seems dut can poweron",
+      "parentUuid": "62a1ead0_f4a71fc6",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -69,6 +69,24 @@
       "parentUuid": "02bd0cff_6902c94e",
       "revId": "f4ce953ce84d89d0423b287f4788feffa0e6b7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35934de_9ca35229",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-13T08:28:19Z",
+      "side": 1,
+      "message": "This is because you (accidentally?) changed the `Change-Id`, so the Gerrit UI doesn\u0027t detect that this is a cherry-pick.",
+      "parentUuid": "49118bb5_2f822709",
+      "revId": "f4ce953ce84d89d0423b287f4788feffa0e6b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

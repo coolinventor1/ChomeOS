@@ -67,6 +67,24 @@
       "message": "The test failure is at ML : https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8698418982275480689/+/u/run_ebuild_tests/chromeos-base_ml_log\n\nShould have nothing to do with this CL.",
       "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f343604_974c5b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-11-13T01:08:38Z",
+      "side": 1,
+      "message": "Ping for update, we need to address the build break ASAP.",
+      "parentUuid": "368b5e59_5fcb7e40",
+      "revId": "34d25e69d799f19bfdb1f6e1240f4a1b94f4bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

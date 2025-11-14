@@ -282,7 +282,7 @@ static irqreturn_t mtk_dvo_irq_handler(int irq, void *dev_id)
 	writel(0x0, dvo->regs + DVO_INTSTA);
 
 	if (val & EXT_VDE_END_STA)
-		DRM_DEV_DEBUG_DRIVER(dvo->dev, "frame complete!\n");
+		DRM_DEBUG_VBL("%s frame complete!\n", dev_name(dvo->dev));
 	if (val & INT_UNDERFLOW_STA)
 		dev_err(dvo->dev, "frame underflow!\n");
 

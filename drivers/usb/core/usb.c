@@ -45,6 +45,10 @@
 #include <linux/mm.h>
 #include <linux/dma-mapping.h>
 
+#include <linux/usb.h>
+#include <linux/of.h>
+#include <linux/of_device.h>
+
 #include "hub.h"
 
 const char *usbcore_name = "usbcore";
@@ -60,6 +64,107 @@ int usb_disabled(void)
 {
 	return nousb;
 }
+
+void usb_debug_dump(struct device *dev)
+{
+	struct usb_device *udev;
+	struct device_node *np, *parent_np;
+	const char *status;
+	int i;
+
+	if (!dev) {
+		dev_info(dev, "\n========== USB DEBUG DUMP device is null ==========\n");
+		return;
+	}
+	dev_info(dev, "\n========== USB DEBUG DUMP ==========\n");
+	dev_info(dev, "[DEBUG] bus type: %s\n",
+		 dev->bus ? dev->bus->name : "(none)");
+	if (dev->bus != &usb_bus_type) {
+		dev_info(dev, "\n========== Not usb type ==========\n");
+		return;
+	}
+
+	udev = to_usb_device(dev);
+
+	/* 基本信息 */
+	dev_info(dev, "USB device:        %s\n", dev_name(dev));
+
+	/* of_node 信息 */
+	np = dev->of_node;
+	if (!np) {
+		dev_info(dev, "of_node:           (none)\n");
+	} else {
+		dev_info(dev, "of_node:           %s\n", np->name);
+		status = of_get_property(np, "status", NULL);
+		dev_info(dev, "of_node status:    %s\n",
+			 status ? status : "(none)");
+	}
+
+	/* USB 驱动 */
+	if (dev->driver)
+		dev_info(dev, "driver:            %s\n", dev->driver->name);
+	else
+		dev_info(dev, "driver:            (none)\n");
+
+	/* 父节点信息 */
+	if (dev->parent) {
+		dev_info(dev, "parent device:     %s\n", dev_name(dev->parent));
+		parent_np = dev->parent->of_node;
+		if (parent_np)
+			dev_info(dev, "parent of_node:    %s\n", parent_np->name);
+		else
+			dev_info(dev, "parent of_node:    (none)\n");
+	} else {
+		dev_info(dev, "parent device:     (none)\n");
+	}
+
+	/* Interface 信息 */
+	dev_info(dev, "interfaces:        %u\n", udev->actconfig ?
+		 udev->actconfig->desc.bNumInterfaces : 0);
+
+	if (udev->actconfig) {
+		for (i = 0; i < udev->actconfig->desc.bNumInterfaces; i++) {
+			struct usb_interface *intf = udev->actconfig->interface[i];
+			struct device_node *intf_np = intf->dev.of_node;
+
+			dev_info(dev,
+				"  IF[%d]: interface=%d, alt=%d, driver=%s\n",
+				i,
+				intf->cur_altsetting->desc.bInterfaceNumber,
+				intf->cur_altsetting->desc.bAlternateSetting,
+				intf->dev.driver ? intf->dev.driver->name : "(none)");
+
+			if (intf_np) {
+				const char *ifstat =
+					of_get_property(intf_np, "status", NULL);
+
+				dev_info(dev,
+					"        of_node=%s status=%s\n",
+					intf_np->name,
+					ifstat ? ifstat : "(none)");
+			} else {
+				dev_info(dev, "        of_node=(none)\n");
+			}
+		}
+	}
+
+	dev_info(dev, "=====================================\n\n");
+}
+
+void debug_usb_dev_p(struct device *dev)
+{
+	/* 判断是否是 USB 总线的设备 */
+	if (dev->bus != &usb_bus_type)
+		return;
+
+	dev_info(dev,
+		"[USB_DEBUG debug_usb_dev_p] USB dev=%s dev->p=%p driver=%s parent=%s\n",
+		dev_name(dev),
+		dev->p,
+		dev->driver ? dev->driver->name : "(none)",
+		dev->parent ? dev_name(dev->parent) : "(none)");
+}
+
 EXPORT_SYMBOL_GPL(usb_disabled);
 
 #ifdef	CONFIG_PM

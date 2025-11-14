@@ -28,6 +28,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/pinctrl/devinfo.h>
 #include <linux/slab.h>
+#include <linux/usb.h>
 
 #include "base.h"
 #include "power/power.h"
@@ -1004,6 +1005,10 @@ static int __device_attach(struct device *dev, bool allow_async)
 	bool async = false;
 
 	device_lock(dev);
+
+	usb_debug_dump(dev);
+	debug_usb_dev_p(dev);
+
 	if (dev->p->dead) {
 		goto out_unlock;
 	} else if (dev->driver) {

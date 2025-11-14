@@ -25,7 +25,8 @@
 
 struct usb_device;
 struct usb_driver;
-
+extern void usb_debug_dump(struct device *dev);
+extern void debug_usb_dev_p(struct device *dev);
 /*-------------------------------------------------------------------------*/
 
 /*

@@ -10,7 +10,6 @@ struct usb_hub_descriptor;
 struct usb_dev_state;
 
 /* Functions local to drivers/usb/core/ */
-
 extern int usb_create_sysfs_dev_files(struct usb_device *dev);
 extern void usb_remove_sysfs_dev_files(struct usb_device *dev);
 extern void usb_create_sysfs_intf_files(struct usb_interface *intf);

@@ -25,6 +25,42 @@
 
 #include "usb.h"
 
+#include <linux/of.h>
+#include <linux/of_device.h>
+
+static void usb_print_of_info(struct usb_device *udev)
+{
+	struct device_node *np;
+	const char *status;
+
+	if (!udev)
+		return;
+
+	np = udev->dev.of_node;
+
+	dev_info(&udev->dev, "\n==== USB device configuration info ====\n");
+	dev_info(&udev->dev, "dev name: %s\n", dev_name(&udev->dev));
+
+	if (!np) {
+		dev_info(&udev->dev, "of_node: (none)\n");
+		return;
+	}
+
+	dev_info(&udev->dev, "of_node name: %s\n", np->name);
+
+	status = of_get_property(np, "status", NULL);
+	if (status)
+		dev_info(&udev->dev, "status: %s\n", status);
+	else
+		dev_info(&udev->dev, "status: (none)\n");
+
+	dev_info(&udev->dev, "of_device_is_available(): %d\n",
+	         of_device_is_available(np));
+
+	dev_info(&udev->dev, "========================================\n");
+}
+
+
 static void cancel_async_set_config(struct usb_device *udev);
 
 struct api_context {
@@ -2192,6 +2228,8 @@ free_interfaces:
 	for (i = 0; i < nintf; ++i) {
 		struct usb_interface *intf = cp->interface[i];
 
+		printk("xzq-%s-%d\n", __func__, __LINE__);
+		usb_print_of_info(dev);
 		if (intf->dev.of_node &&
 		    !of_device_is_available(intf->dev.of_node)) {
 			dev_info(&dev->dev, "skipping disabled interface %d\n",

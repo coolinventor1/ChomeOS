@@ -87,6 +87,24 @@
       "parentUuid": "49118bb5_2f822709",
       "revId": "f4ce953ce84d89d0423b287f4788feffa0e6b7a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30321e7e_1a73889e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2025-11-14T01:40:45Z",
+      "side": 1,
+      "message": "hi pin-yen\n\nWe committed directly from the R143 branch as a new patch, so the Change-id might not be associated with the tot branch.\n\nthanks",
+      "parentUuid": "f35934de_9ca35229",
+      "revId": "f4ce953ce84d89d0423b287f4788feffa0e6b7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

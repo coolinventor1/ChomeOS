@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64bda69_cba5c5c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4310963
+      },
+      "writtenOn": "2025-11-14T21:32:34Z",
+      "side": 1,
+      "message": "Verified on delbin by running tauto.cheets_CTS_T.internal.x86.all.CtsDeqp.shard_2_10",
+      "revId": "af5440b574d2de7fe43b82691461736d1e8013d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand how this happened. Can you elaborate more details?",
       "revId": "76a646f7cf77eb9ef36f456328fe35663bfaa435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f8711fc_9fc4fee8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-14T12:01:35Z",
+      "side": 1,
+      "message": "Per offline chat, there seems to be a bug inside the kernel so marking them as \"disabled\". Please add comments beside the `delete-node` that this is just a workaround.",
+      "parentUuid": "7c6466d6_fc902e5a",
+      "revId": "76a646f7cf77eb9ef36f456328fe35663bfaa435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -82,6 +82,8 @@ static int tianma_il79900a_init(struct il79900a *ili)
 {
 	struct mipi_dsi_multi_context ctx = { .dsi = ili->dsi };
 
+	dev_info(&ili->dsi->dev, "[IL79900A] %s: enter\n", __func__);
+
 	usleep_range(5000, 5100);
 
 	il79900a_switch_page(&ctx, 0x06);
@@ -145,16 +147,24 @@ static int tianma_il79900a_init(struct il79900a *ili)
 
 	il79900a_switch_page(&ctx, 0x00);
 	mipi_dsi_dcs_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
-	if (ctx.accum_err)
+	if (ctx.accum_err) {
+		dev_err(&ili->dsi->dev,
+		        "[IL79900A] %s: ERROR during exit sleep = %d\n",
+		        __func__, ctx.accum_err);
 		return ctx.accum_err;
-
+	}
 	msleep(120);
 
 	mipi_dsi_dcs_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
-	if (ctx.accum_err)
+	if (ctx.accum_err) {
+		dev_err(&ili->dsi->dev,
+		        "[IL79900A] %s: ERROR during display on = %d\n",
+		        __func__, ctx.accum_err);
 		return ctx.accum_err;
+	}
 
 	msleep(20);
+	dev_info(&ili->dsi->dev, "[IL79900A] %s: exit (OK)\n", __func__);
 
 	return 0;
 };
@@ -164,15 +174,25 @@ static int il79900a_enter_sleep_mode(struct il79900a *ili)
 	struct mipi_dsi_device *dsi = ili->dsi;
 	int ret;
 
+	dev_info(&dsi->dev, "[IL79900A] %s: enter\n", __func__);
+
 	dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
 
 	ret = mipi_dsi_dcs_set_display_off(dsi);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(&dsi->dev, "[IL79900A] %s: set_display_off failed = %d\n",
+				__func__, ret);
 		return ret;
+	}
 
 	ret = mipi_dsi_dcs_enter_sleep_mode(dsi);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(&dsi->dev, "[IL79900A] %s: enter_sleep_mode failed = %d\n",
+				__func__, ret);
 		return ret;
+	}
+
+	dev_info(&dsi->dev, "[IL79900A] %s: exit (OK)\n", __func__);
 
 	return 0;
 }
@@ -183,18 +203,24 @@ static int il79900a_disable(struct drm_panel *panel)
 	struct mipi_dsi_multi_context ctx = { .dsi = ili->dsi };
 	int ret;
 
+	dev_info(panel->dev, "[IL79900A] %s: enter\n", __func__);
 	il79900a_switch_page(&ctx, 0x00);
-	if (ctx.accum_err)
+	if (ctx.accum_err) {
+		dev_err(panel->dev, "[IL79900A] %s: switch_page failed = %d\n",
+				__func__, ctx.accum_err);
 		return ctx.accum_err;
+	}
 
 	ret = il79900a_enter_sleep_mode(ili);
 	if (ret < 0) {
-		dev_err(panel->dev, "failed to set panel off: %d\n", ret);
+		dev_err(panel->dev, "[IL79900A] %s: failed to set panel off = %d\n",
+				__func__, ret);
 		return ret;
 	}
 
 	msleep(150);
 
+	dev_info(panel->dev, "[IL79900A] %s: exit (OK)\n", __func__);
 	return 0;
 }
 
@@ -202,13 +228,16 @@ static int il79900a_unprepare(struct drm_panel *panel)
 {
 	struct il79900a *ili = to_il79900a(panel);
 
+	dev_info(panel->dev, "[IL79900A] %s: enter\n", __func__);
 	gpiod_set_value(ili->enable_gpio, 0);
 	usleep_range(1000, 2000);
+	dev_info(panel->dev, "[IL79900A] disable avee / avdd / pp1800\n");
 	regulator_disable(ili->avee);
 	regulator_disable(ili->avdd);
 	usleep_range(5000, 7000);
 	regulator_disable(ili->pp1800);
 
+	dev_info(panel->dev, "[IL79900A] %s: exit (OK)\n", __func__);
 	return 0;
 }
 
@@ -217,32 +246,44 @@ static int il79900a_prepare(struct drm_panel *panel)
 	struct il79900a *ili = to_il79900a(panel);
 	int ret;
 
+	dev_info(panel->dev, "[IL79900A] %s: enter\n", __func__);
 	gpiod_set_value(ili->enable_gpio, 0);
 	usleep_range(1000, 1500);
 
+	dev_info(panel->dev, "[IL79900A] enable regulators: pp1800  avdd  avee\n");
 	ret = regulator_enable(ili->pp1800);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(panel->dev, "[IL79900A] %s: enable pp1800 failed = %d\n",
+				__func__, ret);
 		return ret;
+	}
 
 	usleep_range(3000, 5000);
 
 	ret = regulator_enable(ili->avdd);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(panel->dev, "[IL79900A] %s: enable avdd failed = %d\n",
+		        __func__, ret);
 		goto poweroff1v8;
+	}
 	ret = regulator_enable(ili->avee);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(panel->dev, "[IL79900A] %s: enable avee failed = %d\n",
+		        __func__, ret);
 		goto poweroffavdd;
+	}
 
 	usleep_range(10000, 11000);
 
 	// MIPI needs to keep the LP11 state before the lcm_reset pin is pulled high
 	ret = mipi_dsi_dcs_nop(ili->dsi);
 	if (ret < 0) {
-		dev_err(&ili->dsi->dev, "Failed to send NOP: %d\n", ret);
+		dev_err(panel->dev, "[IL79900A] %s: send NOP failed = %d\n",
+				__func__, ret);
 		goto poweroff;
 	}
 	usleep_range(1000, 2000);
-
+	dev_info(panel->dev, "[IL79900A] toggle reset (enable_gpio)\n");
 	gpiod_set_value(ili->enable_gpio, 1);
 	usleep_range(1000, 2000);
 	gpiod_set_value(ili->enable_gpio, 0);
@@ -250,10 +291,15 @@ static int il79900a_prepare(struct drm_panel *panel)
 	gpiod_set_value(ili->enable_gpio, 1);
 	usleep_range(20000, 21000);
 
+	dev_info(panel->dev, "[IL79900A] sending init sequence\n");
 	ret = ili->desc->init(ili);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(panel->dev, "[IL79900A] %s: init seq failed = %d\n",
+				__func__, ret);
 		goto poweroff;
+	}
 
+	dev_info(panel->dev, "[IL79900A] %s: exit (OK)\n", __func__);
 	return 0;
 
 poweroff:
@@ -265,12 +311,15 @@ poweroff1v8:
 	usleep_range(5000, 7000);
 	regulator_disable(ili->pp1800);
 
+	dev_err(panel->dev, "[IL79900A] %s: exit (FAILED)\n", __func__);
 	return ret;
 }
 
 static int il79900a_enable(struct drm_panel *panel)
 {
+	dev_info(panel->dev, "[IL79900A] %s: enter\n", __func__);
 	msleep(130);
+	dev_info(panel->dev, "[IL79900A] %s: exit (OK)\n", __func__);
 	return 0;
 }
 
@@ -408,44 +457,74 @@ static int il79900a_add(struct il79900a *ili)
 	struct device *dev = &ili->dsi->dev;
 	int err;
 
+	dev_info(dev, "[IL79900A] %s: enter\n", __func__);
+
 	ili->avdd = devm_regulator_get(dev, "avdd");
-	if (IS_ERR(ili->avdd))
-		return PTR_ERR(ili->avdd);
+	if (IS_ERR(ili->avdd)) {
+		err = PTR_ERR(ili->avdd);
+		dev_err(dev, "[IL79900A] %s: failed to get regulator \"avdd\" = %d\n",
+				__func__, err);
+			return err;
+	}
+	dev_info(dev, "[IL79900A] %s: got regulator avdd\n", __func__);
 
 	ili->avee = devm_regulator_get(dev, "avee");
-	if (IS_ERR(ili->avee))
-		return PTR_ERR(ili->avee);
+	if (IS_ERR(ili->avee)) {
+		err = PTR_ERR(ili->avee);
+		dev_err(dev, "[IL79900A] %s: failed to get regulator \"avee\" = %d\n",
+				__func__, err);
+		return err;
+	}
+	dev_info(dev, "[IL79900A] %s: got regulator avee\n", __func__);
 
 	ili->pp1800 = devm_regulator_get(dev, "pp1800");
-	if (IS_ERR(ili->pp1800))
-		return PTR_ERR(ili->pp1800);
+	if (IS_ERR(ili->pp1800)) {
+		err = PTR_ERR(ili->pp1800);
+		dev_err(dev, "[IL79900A] %s: failed to get regulator \"pp1800\" = %d\n",
+				__func__, err);
+		return err;
+	}
+	dev_info(dev, "[IL79900A] %s: got regulator pp1800\n", __func__);
 
 	ili->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
 	if (IS_ERR(ili->enable_gpio)) {
-		dev_err(dev, "cannot get enable-gpios %ld\n",
-			PTR_ERR(ili->enable_gpio));
-		return PTR_ERR(ili->enable_gpio);
+		err = PTR_ERR(ili->enable_gpio);
+		dev_err(dev, "[IL79900A] %s: cannot get enable-gpios = %d\n",
+				__func__, err);
+		return err;
 	}
+	dev_info(dev, "[IL79900A] %s: got enable-gpio, set low\n", __func__);
 
 	gpiod_set_value(ili->enable_gpio, 0);
 
+	dev_info(dev, "[IL79900A] %s: initializing drm_panel\n", __func__);
 	drm_panel_init(&ili->base, dev, &il79900a_funcs,
-		       DRM_MODE_CONNECTOR_DSI);
+					DRM_MODE_CONNECTOR_DSI);
+
 	err = of_drm_get_panel_orientation(dev->of_node, &ili->orientation);
 	if (err < 0) {
-		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
+		dev_err(dev, "[IL79900A] %s: %pOF: failed to get orientation = %d\n",
+				__func__, dev->of_node, err);
 		return err;
 	}
+	dev_info(dev, "[IL79900A] %s: panel orientation = %d\n",
+			__func__, ili->orientation);
 
 	err = drm_panel_of_backlight(&ili->base);
-	if (err)
+	if (err < 0) {
+		dev_err(dev, "[IL79900A] %s: drm_panel_of_backlight failed = %d\n",
+				__func__, err);
 		return err;
+	}
+	dev_info(dev, "[IL79900A] %s: linked backlight\n", __func__);
 
 	ili->base.funcs = &il79900a_funcs;
 	ili->base.dev = &ili->dsi->dev;
 
 	drm_panel_add(&ili->base);
+	dev_info(dev, "[IL79900A] %s: drm_panel added successfully\n", __func__);
 
+	dev_info(dev, "[IL79900A] %s: exit (OK)\n", __func__);
 	return 0;
 }
 
@@ -455,11 +534,24 @@ static int il79900a_probe(struct mipi_dsi_device *dsi)
 	int ret;
 	const struct il79900a_panel_desc *desc;
 
+	dev_info(&dsi->dev, "[IL79900A] %s: enter\n", __func__);
+
 	ili = devm_kzalloc(&dsi->dev, sizeof(*ili), GFP_KERNEL);
-	if (!ili)
+	if (!ili) {
+		dev_err(&dsi->dev, "[IL79900A] %s: devm_kzalloc failed\n", __func__);
 		return -ENOMEM;
+	}
 
 	desc = of_device_get_match_data(&dsi->dev);
+	if (!desc) {
+		dev_err(&dsi->dev, "[IL79900A] %s: missing panel description\n", __func__);
+		return -EINVAL;
+	}
+
+	dev_info(&dsi->dev, "[IL79900A] %s: lanes=%d, format=0x%x, mode_flags=0x%lx\n",
+			__func__, desc->lanes, desc->format, desc->mode_flags);
+
+	/* Configure the DSI device based on panel descriptor */
 	dsi->lanes = desc->lanes;
 	dsi->format = desc->format;
 	dsi->mode_flags = desc->mode_flags;
@@ -468,17 +560,30 @@ static int il79900a_probe(struct mipi_dsi_device *dsi)
 	dsi->dsc = &ili->dsc;
 	ili->dsi = dsi;
 
+	dev_info(&dsi->dev, "[IL79900A] %s: calling il79900a_add()\n", __func__);
+
 	ret = il79900a_add(ili);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(&dsi->dev, "[IL79900A] %s: il79900a_add failed = %d\n",
+				__func__, ret);
 		return ret;
+	}
 
 	mipi_dsi_set_drvdata(dsi, ili);
 
-	ret = mipi_dsi_attach(dsi);
-	if (ret)
-		drm_panel_remove(&ili->base);
+	dev_info(&dsi->dev, "[IL79900A] %s: attaching DSI device\n", __func__);
 
-	return ret;
+	ret = mipi_dsi_attach(dsi);
+	if (ret) {
+		dev_err(&dsi->dev, "[IL79900A] %s: mipi_dsi_attach failed = %d\n",
+				__func__, ret);
+		drm_panel_remove(&ili->base);
+		return ret;
+	}
+
+	dev_info(&dsi->dev, "[IL79900A] %s: exit (OK)\n", __func__);
+
+	return 0;
 }
 
 static void il79900a_remove(struct mipi_dsi_device *dsi)
@@ -486,12 +591,24 @@ static void il79900a_remove(struct mipi_dsi_device *dsi)
 	struct il79900a *ili = mipi_dsi_get_drvdata(dsi);
 	int ret;
 
+	dev_info(&dsi->dev, "[IL79900A] %s: enter\n", __func__);
+
 	ret = mipi_dsi_detach(dsi);
 	if (ret < 0)
-		dev_err(&dsi->dev, "failed to detach from DSI host: %d\n", ret);
+		dev_err(&dsi->dev,
+			"[IL79900A] %s: failed to detach from DSI host = %d\n",
+			__func__, ret);
+	else
+		dev_info(&dsi->dev, "[IL79900A] %s: detached from DSI host\n",
+			__func__);
 
-	if (ili->base.dev)
+	if (ili && ili->base.dev) {
+		dev_info(&dsi->dev, "[IL79900A] %s: removing drm_panel\n",
+				__func__);
 		drm_panel_remove(&ili->base);
+	}
+
+	dev_info(&dsi->dev, "[IL79900A] %s: exit\n", __func__);
 }
 
 static const struct of_device_id il79900a_of_match[] = {

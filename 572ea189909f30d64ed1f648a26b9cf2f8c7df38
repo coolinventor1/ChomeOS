@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d55ebd_d4208372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2025-11-14T05:25:30Z",
+      "side": 1,
+      "message": "Hi kernel reviewers,\nWe\u0027d like to request an exception to merge this (and to cherry-pick to M143 later). Please let us know what concerns you might have and we will address it.",
+      "revId": "572ea189909f30d64ed1f648a26b9cf2f8c7df38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "Verified on delbin by running tauto.cheets_CTS_T.internal.x86.all.CtsDeqp.shard_2_10",
       "revId": "af5440b574d2de7fe43b82691461736d1e8013d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c9de88_592718b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3490892
+      },
+      "writtenOn": "2025-11-15T12:20:36Z",
+      "side": 1,
+      "message": "Tested on Elemi, it fixes the issue for me as well - nice finding, thanks!",
+      "revId": "af5440b574d2de7fe43b82691461736d1e8013d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8698256570161547585) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "a804995e510f27d14db3f5650f0a069cdeb30e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2b5728_3f769060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-11-17T05:30:13Z",
+      "side": 1,
+      "message": "Passing!\n\n`crosfleet run test -pool DUT_POOL_QUOTA -board brya -image brya-cq/R144-16482.0.0-114530-8698255899095944113 -timeout-mins 1440 -harness tauto cheets_CTS_T.internal.arm.CtsStatsd`\n https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8698249643775746993",
+      "parentUuid": "43f6eee9_f930b8c2",
+      "revId": "a804995e510f27d14db3f5650f0a069cdeb30e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

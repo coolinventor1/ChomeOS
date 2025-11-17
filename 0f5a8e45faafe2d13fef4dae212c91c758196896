@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9b744a_8514d33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-11-17T02:42:29Z",
+      "side": 1,
+      "message": "Hi Masami， please help to review the cl.",
+      "revId": "0f5a8e45faafe2d13fef4dae212c91c758196896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

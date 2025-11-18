@@ -627,6 +627,7 @@ static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
 	int i, crtc_id = drm_crtc_index(&mtk_crtc->base);
 
+	pr_err("%s %d: crtc-%d +++\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
@@ -657,6 +658,7 @@ static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 				  state->pending_hrt_bw);
 	mtk_crtc->qos_ctx->last_hrt_req = state->pending_hrt_bw;
 	state->pending_hrt_bw = NO_PENDING_HRT;
+	pr_err("%s %d: crtc-%d ---\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 }
 
 static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
@@ -725,11 +727,14 @@ static int ddp_cmdq_done_kthread(void *data)
 	while (!kthread_should_stop()) {
 		wait_event_interruptible(mtk_crtc->cb_blocking_queue,
 					 atomic_read(&mtk_crtc->cmdq_done));
-		atomic_set(&mtk_crtc->cmdq_done, 0);
-
+		pr_err("%s %d: crtc-%d mutex_lock+++\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 		mutex_lock(&mtk_crtc->hw_lock);
+		pr_err("%s %d: crtc-%d mutex_lock in, start using plane state\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 		mtk_crtc_post_update_hrt_state(mtk_crtc);
+		pr_err("%s %d: crtc-%d mutex_lock out, stop using plane state\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 		mutex_unlock(&mtk_crtc->hw_lock);
+		pr_err("%s %d: crtc-%d mutex_lock---\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
+		atomic_set(&mtk_crtc->cmdq_done, 0);
 	}
 	return 0;
 }
@@ -803,12 +808,8 @@ ddp_cmdq_cb_out:
 		kfree(data->pkt);
 	}
 
-	mtk_crtc->cmdq_vblank_cnt = 0;
-	wake_up(&mtk_crtc->cb_blocking_queue);
-
 	/*
-	 * 1.Make sure sec_cb_blocking queue is waked later than cb_blocking_queue.
-	 * 2.The new mtk_crtc_update_config() will do the pre update HRT earlier than
+	 * The new mtk_crtc_update_config() will do the pre update HRT earlier than
 	 * the ddp_cmdq_cb() called from mtk_crtc_disable_secure_state(), that may
 	 * cause the underflow issue if mtk_crtc_post_update_hrt_state() scales down
 	 * the HRT for the non-disabled layer in mtk_crtc_disable_secure_state().
@@ -817,12 +818,16 @@ ddp_cmdq_cb_out:
 	if (mtk_crtc->sec_cmdq_working) {
 		mtk_crtc->sec_cmdq_working = false;
 		wake_up(&mtk_crtc->sec_cb_blocking_queue);
+
+		mtk_crtc->cmdq_vblank_cnt = 0;
+		wake_up(&mtk_crtc->cb_blocking_queue);
 		return;
 	}
 
 	/* For post update HRT */
 	atomic_set(&mtk_crtc->cmdq_done, 1);
-	wake_up_interruptible(&mtk_crtc->cb_blocking_queue);
+	mtk_crtc->cmdq_vblank_cnt = 0;
+	wake_up(&mtk_crtc->cb_blocking_queue);
 }
 #endif
 
@@ -984,6 +989,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 	int i;
 	enum mtk_drm_mmsys mmsys;
 
+	pr_err("%s %d: crtc-%d +++\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i]);
 		if (i == 1)
@@ -1038,6 +1044,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 		crtc->state->event = NULL;
 		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 	}
+	pr_err("%s %d: crtc-%d ---\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 }
 
 static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
@@ -1125,8 +1132,9 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	int i;
 	unsigned long flags;
 
+	pr_err("%s %d: crtc-%d mutex_lock+++\n", __func__, __LINE__, drm_crtc_index(crtc));
 	mutex_lock(&mtk_crtc->hw_lock);
-
+	pr_err("%s %d: crtc-%d mutex_lock in\n", __func__, __LINE__, drm_crtc_index(crtc));
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = true;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
@@ -1238,7 +1246,9 @@ update_config_err:
 update_config_out:
 #endif
 
+	pr_err("%s %d: crtc-%d mutex_lock out\n", __func__, __LINE__, drm_crtc_index(crtc));
 	mutex_unlock(&mtk_crtc->hw_lock);
+	pr_err("%s %d: crtc-%d mutex_lock---\n", __func__, __LINE__, drm_crtc_index(crtc));
 }
 
 static void mtk_crtc_ddp_irq(void *data)
@@ -1550,6 +1560,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	if (!mtk_crtc->enabled)
 		return;
 
+	pr_err("%s %d: crtc-%d +++\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 	mtk_crtc_disable_secure_state(crtc);
 
 	for (i = 0; i < MAX_MMSYS; i++)
@@ -1572,7 +1583,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	/* Wait for planes to be disabled by cmdq */
 	if (mtk_crtc->cmdq_client.chan)
 		wait_event_timeout(mtk_crtc->cb_blocking_queue,
-				   mtk_crtc->cmdq_vblank_cnt == 0,
+				   mtk_crtc->cmdq_vblank_cnt == 0 && atomic_read(&mtk_crtc->cmdq_done) == 0,
 				   msecs_to_jiffies(500));
 #endif
 	/* Wait for planes to be disabled */
@@ -1607,6 +1618,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	}
 
 	mtk_crtc->enabled = false;
+	pr_err("%s %d: crtc-%d ---\n", __func__, __LINE__, drm_crtc_index(&mtk_crtc->base));
 }
 
 static void mtk_crtc_atomic_begin(struct drm_crtc *crtc,

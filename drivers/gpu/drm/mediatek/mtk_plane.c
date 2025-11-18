@@ -98,8 +98,18 @@ static bool mtk_plane_format_mod_supported(struct drm_plane *plane,
 static void mtk_plane_destroy_state(struct drm_plane *plane,
 				    struct drm_plane_state *state)
 {
+	struct drm_crtc *crtc = state->crtc;
+
+	if (crtc)
+		pr_err("%s %d: crtc-%d +++\n", __func__, __LINE__, drm_crtc_index(crtc));
+	else
+		pr_err("%s %d: +++\n", __func__, __LINE__);
 	__drm_atomic_helper_plane_destroy_state(state);
 	kfree(to_mtk_plane_state(state));
+	if (crtc)
+		pr_err("%s %d: crtc-%d ---\n", __func__, __LINE__, drm_crtc_index(crtc));
+	else
+		pr_err("%s %d: ---\n", __func__, __LINE__);
 }
 
 static int mtk_plane_atomic_async_check(struct drm_plane *plane,

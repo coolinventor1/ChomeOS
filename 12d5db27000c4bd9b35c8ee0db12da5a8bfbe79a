@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00dedad6_cd5ddc46",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-18T04:36:56Z",
+      "side": 1,
+      "message": "You probably have referenced `ucsi_init()`, but I personally prefer not to introduce a `ntfy` variable because it is only used once here. `ucsi_init()` at least has one usage that references the variable twice.",
+      "range": {
+        "startLine": 1689,
+        "startChar": 1,
+        "endLine": 1689,
+        "endChar": 5
+      },
+      "revId": "12d5db27000c4bd9b35c8ee0db12da5a8bfbe79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75067ec_50808a94",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-18T04:36:56Z",
+      "side": 1,
+      "message": "We don\u0027t need braces for one-line statements.",
+      "range": {
+        "startLine": 1692,
+        "startChar": 14,
+        "endLine": 1692,
+        "endChar": 15
+      },
+      "revId": "12d5db27000c4bd9b35c8ee0db12da5a8bfbe79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

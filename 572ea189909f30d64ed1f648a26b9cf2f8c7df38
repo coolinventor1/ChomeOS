@@ -16,6 +16,24 @@
       "message": "Hi kernel reviewers,\nWe\u0027d like to request an exception to merge this (and to cherry-pick to M143 later). Please let us know what concerns you might have and we will address it.",
       "revId": "572ea189909f30d64ed1f648a26b9cf2f8c7df38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3685f98f_290f912f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2025-11-18T05:20:15Z",
+      "side": 1,
+      "message": "I think it is relatively safe and valuable as it fixes the crashes so put CR+1.",
+      "parentUuid": "64d55ebd_d4208372",
+      "revId": "572ea189909f30d64ed1f648a26b9cf2f8c7df38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

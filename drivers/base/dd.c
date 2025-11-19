@@ -31,6 +31,7 @@
 
 #include "base.h"
 #include "power/power.h"
+#include <linux/of.h>
 
 /*
  * Deferred Probe infrastructure.
@@ -1004,7 +1005,13 @@ static int __device_attach(struct device *dev, bool allow_async)
 	bool async = false;
 
 	device_lock(dev);
-	if (dev->p->dead) {
+
+	if (dev->bus && !strcmp(dev->bus->name, "usb")) {
+		pr_info("[USB-ATTACH] dev=%s dev->p=%px, of_node=%s\n",
+			dev_name(dev), dev->p, dev->of_node? dev->of_node->name: "(none)");
+    	}
+
+	if (dev->p && dev->p->dead) {
 		goto out_unlock;
 	} else if (dev->driver) {
 		if (device_is_bound(dev)) {

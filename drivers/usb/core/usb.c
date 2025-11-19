@@ -668,6 +668,11 @@ struct usb_device *usb_alloc_dev(struct usb_device *parent,
 	dev->dev.type = &usb_device_type;
 	dev->dev.groups = usb_device_groups;
 	set_dev_node(&dev->dev, dev_to_node(bus->sysdev));
+	if(dev->dev.of_node)
+		printk("xzq: dev->name:%s of_node->name=%s", dev->dev.kobj.name, dev->dev.of_node->name);
+	else
+		printk("xzq: dev->name:%s of_node is NUll", dev->dev.kobj.name);
+
 	dev->state = USB_STATE_ATTACHED;
 	dev->lpm_disable_count = 1;
 	atomic_set(&dev->urbnum, 0);

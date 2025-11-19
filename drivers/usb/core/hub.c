@@ -2631,6 +2631,12 @@ int usb_new_device(struct usb_device *udev)
 	 * for configuring the device and invoking the add-device
 	 * notifier chain (used by usbfs and possibly others).
 	 */
+
+	if(udev->dev.of_node)
+		printk("xzq1: dev->name:%s of_node->name=%s", udev->dev.kobj.name, udev->dev.of_node->name);
+	else
+		printk("xzq1: dev->name:%s of_node is NUll", udev->dev.kobj.name);
+
 	err = device_add(&udev->dev);
 	if (err) {
 		dev_err(&udev->dev, "can't device_add, error %d\n", err);

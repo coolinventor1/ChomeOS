@@ -25,6 +25,43 @@
 
 #include "usb.h"
 
+#include <linux/usb.h>
+#include <linux/of.h>
+#include <linux/printk.h>
+
+static void dump_usb_intf_info(struct usb_interface *intf)
+{
+	struct device *d;
+	struct device *p;
+	const struct device_node *dn;
+	const struct device_node *pdn;
+
+	if (!intf) {
+		pr_info("[USB] intf NULL\n");
+	}
+
+	d = &intf->dev;
+	p = d->parent;
+	dn = d->of_node;
+	pdn = p ? p->of_node : NULL;
+
+	pr_info(
+		"===== USB Interface Dump =====\n"
+		"dev name:        %s\n"
+		"dev of_node:     %s\n"
+		"dev->p:          %p (%s)\n"
+		"parent name:     %s\n"
+		"parent of_node:  %s\n"
+		"==============================\n",
+		/* 替换占位符 */
+		d ? d->kobj.name : "(null)",
+		dn ? dn->name : "(none)",
+		d->p, d->p ? "NOT NULL" : "NULL",
+		p ? p->kobj.name : "(none)",
+		pdn ? pdn->name : "(none)"
+	);
+}
+
 static void cancel_async_set_config(struct usb_device *udev);
 
 struct api_context {
@@ -2123,12 +2160,23 @@ free_interfaces:
 		intf->cur_altsetting = alt;
 		usb_enable_interface(dev, intf, true);
 		intf->dev.parent = &dev->dev;
+		if(intf->dev.of_node)
+			printk("xzq2: dev->name:%s of_node->name=%s", intf->dev.kobj.name, intf->dev.of_node->name);
+		else
+			printk("xzq2: dev->name:%s of_node is NUll", intf->dev.kobj.name);
+
 		if (usb_of_has_combined_node(dev)) {
+			printk("xzq4\n");
 			device_set_of_node_from_dev(&intf->dev, &dev->dev);
 		} else {
+			printk("xzq5\n");
 			intf->dev.of_node = usb_of_get_interface_node(dev,
 					configuration, ifnum);
 		}
+		if(intf->dev.of_node)
+			printk("xzq3: dev->name:%s of_node->name=%s", intf->dev.kobj.name, intf->dev.of_node->name);
+		else
+			printk("xzq3: dev->name:%s of_node is NUll", intf->dev.kobj.name);
 		ACPI_COMPANION_SET(&intf->dev, ACPI_COMPANION(&dev->dev));
 		intf->dev.driver = NULL;
 		intf->dev.bus = &usb_bus_type;
@@ -2192,6 +2240,8 @@ free_interfaces:
 	for (i = 0; i < nintf; ++i) {
 		struct usb_interface *intf = cp->interface[i];
 
+		dump_usb_intf_info(intf);
+
 		if (intf->dev.of_node &&
 		    !of_device_is_available(intf->dev.of_node)) {
 			dev_info(&dev->dev, "skipping disabled interface %d\n",
@@ -2199,7 +2249,7 @@ free_interfaces:
 			continue;
 		}
 
-		dev_dbg(&dev->dev,
+		dev_info(&dev->dev,
 			"adding %s (config #%d, interface %d)\n",
 			dev_name(&intf->dev), configuration,
 			intf->cur_altsetting->desc.bInterfaceNumber);

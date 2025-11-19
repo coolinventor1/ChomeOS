@@ -62,11 +62,14 @@ bool usb_of_has_combined_node(struct usb_device *udev)
 	if (!udev->dev.of_node)
 		return false;
 
+	printk("xzq6 ddesc->bDeviceClass=%d  ddesc->bNumConfigurations=%d\n", ddesc->bDeviceClass, ddesc->bNumConfigurations);
+
 	switch (ddesc->bDeviceClass) {
 	case USB_CLASS_PER_INTERFACE:
 	case USB_CLASS_HUB:
 		if (ddesc->bNumConfigurations == 1) {
 			cdesc = &udev->config->desc;
+			printk("xzq7 cdesc->bNumInterfaces=%d\n", cdesc->bNumInterfaces);
 			if (cdesc->bNumInterfaces == 1)
 				return true;
 		}

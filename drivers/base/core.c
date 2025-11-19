@@ -35,6 +35,7 @@
 #include "base.h"
 #include "physical_location.h"
 #include "power/power.h"
+#include <linux/usb.h>
 
 /* Device links support. */
 static LIST_HEAD(deferred_sync);
@@ -5167,7 +5168,31 @@ EXPORT_SYMBOL_GPL(device_set_of_node_from_dev);
 void device_set_node(struct device *dev, struct fwnode_handle *fwnode)
 {
 	dev->fwnode = fwnode;
+
+    	/* 仅对 USB 设备打印信息 */
+
+	const char *node_name = dev->of_node ? dev->of_node->name : "(none)";
+	const char *dev_name_str = dev_name(dev);
+	const char *parent_name = dev->parent ? dev_name(dev->parent) : "(none)";
+	const char *parent_node = (dev->parent && dev->parent->of_node)
+				? dev->parent->of_node->name : "(none)";
+
+	pr_info("[USB-DEBUG] dev=%s of_node=%s parent=%s parent_of_node=%s\n",
+		dev_name_str, node_name, parent_name, parent_node);
+
+
 	dev->of_node = to_of_node(fwnode);
+
+    	/* 仅对 USB 设备打印信息 */
+	node_name = dev->of_node ? dev->of_node->name : "(none)";
+	dev_name_str = dev_name(dev);
+	parent_name = dev->parent ? dev_name(dev->parent) : "(none)";
+	parent_node = (dev->parent && dev->parent->of_node)
+				? dev->parent->of_node->name : "(none)";
+
+	pr_info("[USB-DEBUG] dev=%s of_node=%s parent=%s parent_of_node=%s\n",
+		dev_name_str, node_name, parent_name, parent_node);
+
 }
 EXPORT_SYMBOL_GPL(device_set_node);
 

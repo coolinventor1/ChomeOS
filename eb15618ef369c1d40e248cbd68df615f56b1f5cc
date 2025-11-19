@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af1ebdd2_1bbd57c4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:58:49Z",
+      "side": 1,
+      "message": "In 8189 the value of pre_ultra_low/ultra is some percentages of the rdma FIFO_SZIE, with the fifo size for 8189 in rdma being 2200.",
+      "parentUuid": "f7d520c9_8b0a1433",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "907cc0fb_b5cdac5e",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 13

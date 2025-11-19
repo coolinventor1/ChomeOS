@@ -22,6 +22,29 @@
       },
       "revId": "934532d426892a62d42465abac4299192e292177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4e62f2_df15f776",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-19T05:32:19Z",
+      "side": 1,
+      "message": "nit: Use lower case in the hex representation. Same for `INT_SOF_DLY`\n```suggestion\n#define INT_SOF_DLY_MASK\t\t(0x000f \u003c\u003c 20)\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "934532d426892a62d42465abac4299192e292177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

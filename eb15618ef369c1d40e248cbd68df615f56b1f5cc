@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d68d5f_9a5c5f40",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-19T04:05:42Z",
+      "side": 1,
+      "message": "Is this u32?",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907cc0fb_b5cdac5e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-19T04:05:42Z",
+      "side": 1,
+      "message": "are these u16?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 24
+      },
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0a98bc_17f8dbdb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-19T04:05:42Z",
+      "side": 1,
+      "message": "If both `pre_ultra_low` and `pre_ultra_high` are u16, I prefer to use bit operation instead of  plus.\n```suggestion\n\t\tval \u003d pre_ultra_low | (pre_ultra_high \u003c\u003c 16);\n```",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb73ee1_86e9adb9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-19T04:05:42Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

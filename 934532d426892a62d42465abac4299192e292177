@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b59d86_5e4a6b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-11-19T06:34:50Z",
+      "side": 1,
+      "message": "The RDMA SoF is delay 1T for DVO SoF. Hence we need to adjust DVO SoF to make sure RDMA SoF is earlier than DVO SoF.",
+      "parentUuid": "faf971f4_43830857",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "934532d426892a62d42465abac4299192e292177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4e62f2_df15f776",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-11-19T05:32:19Z",
       "side": 1,
       "message": "nit: Use lower case in the hex representation. Same for `INT_SOF_DLY`\n```suggestion\n#define INT_SOF_DLY_MASK\t\t(0x000f \u003c\u003c 20)\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 33,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "934532d426892a62d42465abac4299192e292177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1e0180_9eeb4417",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-11-19T06:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4e62f2_df15f776",
       "range": {
         "startLine": 138,
         "startChar": 33,

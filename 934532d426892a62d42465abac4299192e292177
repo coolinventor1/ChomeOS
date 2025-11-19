@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29184389_1a5fff01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-11-19T10:24:57Z",
+      "side": 1,
+      "message": "1T is clock tick. And this setting will not affect MT8196 devices.",
+      "parentUuid": "515e4ece_f3c41cf6",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "934532d426892a62d42465abac4299192e292177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4e62f2_df15f776",

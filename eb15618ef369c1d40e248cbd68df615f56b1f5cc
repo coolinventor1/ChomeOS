@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7d520c9_8b0a1433",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-19T06:50:11Z",
+      "side": 1,
+      "message": "Then `val \u003d pre_ultra_low | (pre_ultra_high \u003c\u003c 16)` looks weird to me. I thought the lower 16 bits represent pre_ultra_low and the upper 16 bits represent pre_ultra_high. However, if ultra_low can get over 65535, then won\u0027t it affect pre_ultra_high field?",
+      "parentUuid": "b6059239_d279881c",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "907cc0fb_b5cdac5e",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 13

@@ -16,6 +16,24 @@
       "message": "```suggestion\nCHROMIUM: drm/mediatek: set RDMA pre-ultra and ultra thresholds\n```",
       "revId": "d7fc624ff929fd13d9e17c0662636542c82532c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d260c1a5_e26ff442",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T02:25:35Z",
+      "side": 1,
+      "message": "ok. I will correct it.",
+      "parentUuid": "22b9afcd_f829a497",
+      "revId": "d7fc624ff929fd13d9e17c0662636542c82532c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

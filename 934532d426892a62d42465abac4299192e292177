@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "515e4ece_f3c41cf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-19T08:56:52Z",
+      "side": 1,
+      "message": "What do you mean by \"delay 1T\"? Also, can you confirm that this shouldn\u0027t affect MT8196 devices?",
+      "parentUuid": "d3b59d86_5e4a6b6f",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 63
+      },
+      "revId": "934532d426892a62d42465abac4299192e292177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f4e62f2_df15f776",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
         "patchSetId": 4

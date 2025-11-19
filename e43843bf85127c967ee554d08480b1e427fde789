@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3acb5a5_18496e21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-19T08:57:59Z",
+      "side": 1,
+      "message": "To kernel owners:\nThe added logic is guarded by the `need_ultra` flag, which is only enabled for mt8189. So we believe this is safe to merge now.",
+      "revId": "e43843bf85127c967ee554d08480b1e427fde789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

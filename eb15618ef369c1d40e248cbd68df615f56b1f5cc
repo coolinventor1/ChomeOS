@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6059239_d279881c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:42:50Z",
+      "side": 1,
+      "message": "sorry, I correct the previous comment:\nthe parameters of below should be u32\n```\n\tu32 pre_ultra_high;\n\tu32 pre_ultra_low;\n\tu32 ultra_high;\n\tu32 ultra_low;\n```",
+      "parentUuid": "045d42ee_3a289ccb",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "907cc0fb_b5cdac5e",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 13

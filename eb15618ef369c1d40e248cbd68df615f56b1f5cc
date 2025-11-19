@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "045d42ee_3a289ccb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:34:27Z",
+      "side": 1,
+      "message": "val is 32 bit",
+      "parentUuid": "f35769d0_daa2d75c",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "907cc0fb_b5cdac5e",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 13

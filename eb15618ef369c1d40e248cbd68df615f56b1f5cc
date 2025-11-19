@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86cf78bd_c7cbf8d4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:17:56Z",
+      "side": 1,
+      "message": "I think it should be u16.",
+      "parentUuid": "e9d68d5f_9a5c5f40",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "907cc0fb_b5cdac5e",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 13
@@ -31,6 +49,30 @@
       "writtenOn": "2025-11-19T04:05:42Z",
       "side": 1,
       "message": "are these u16?",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 24
+      },
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1947c06e_33356054",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:17:56Z",
+      "side": 1,
+      "message": "I think it is u16",
+      "parentUuid": "907cc0fb_b5cdac5e",
       "range": {
         "startLine": 259,
         "startChar": 0,
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93e4d4eb_d4aa608d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:17:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "ee0a98bc_17f8dbdb",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb73ee1_86e9adb9",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
         "patchSetId": 13
@@ -71,6 +131,24 @@
       "writtenOn": "2025-11-19T04:05:42Z",
       "side": 1,
       "message": "ditto",
+      "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf19f70_96c3a780",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_rdma.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-19T06:17:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "6eb73ee1_86e9adb9",
       "revId": "eb15618ef369c1d40e248cbd68df615f56b1f5cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

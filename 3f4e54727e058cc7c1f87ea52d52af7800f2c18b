@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d07140c_62e2c9f6",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-11-20T08:32:06Z",
+      "side": 1,
+      "message": "A nit: I\u0027d prefer for these to no break the 80-cols limit that linux kernel still imposes (less strictly, but still).",
+      "range": {
+        "startLine": 1689,
+        "startChar": 0,
+        "endLine": 1694,
+        "endChar": 14
+      },
+      "revId": "3f4e54727e058cc7c1f87ea52d52af7800f2c18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

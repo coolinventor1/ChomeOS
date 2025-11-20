@@ -16,6 +16,23 @@
       "message": "Kindly ping to review. Thanks.",
       "revId": "9591559935691ab55756c8c7e50c347543c3636d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b484cff4_fae404eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-11-20T01:26:27Z",
+      "side": 1,
+      "message": "Daniel, let\u0027s pick this to the factory branch in parallel to speed up the whole process-.",
+      "revId": "9591559935691ab55756c8c7e50c347543c3636d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

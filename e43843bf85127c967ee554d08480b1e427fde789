@@ -16,6 +16,23 @@
       "message": "To kernel owners:\nThe added logic is guarded by the `need_ultra` flag, which is only enabled for mt8189. So we believe this is safe to merge now.",
       "revId": "e43843bf85127c967ee554d08480b1e427fde789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4eff6b2_e9161ae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-11-21T04:11:12Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8697630501246067377) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "e43843bf85127c967ee554d08480b1e427fde789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

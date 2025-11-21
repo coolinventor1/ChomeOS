@@ -34,6 +34,24 @@
       "parentUuid": "5bf55de9_8c225246",
       "revId": "785eb81ec6790c20aadc2075ea2f9edc180431ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf43636_1b5dafcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-11-21T08:20:30Z",
+      "side": 1,
+      "message": "But this patch will affect all mt8189 devices and both mmc blocks of each devices even they are not using Phison eMMC.",
+      "parentUuid": "a63cd622_5a1d531a",
+      "revId": "785eb81ec6790c20aadc2075ea2f9edc180431ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,24 @@
       "message": "Do all skywalker devices need this patch or only Anakin?",
       "revId": "6a1cb9594d9d84af8dddf39abc63ad12c19d8523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebac7dff_32a7774b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-21T04:21:42Z",
+      "side": 1,
+      "message": "The issue title now includes anakin, tarkin, and padme. I\u0027d assume this is needed for all eMMC models.",
+      "parentUuid": "8e442db5_73c14aec",
+      "revId": "6a1cb9594d9d84af8dddf39abc63ad12c19d8523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

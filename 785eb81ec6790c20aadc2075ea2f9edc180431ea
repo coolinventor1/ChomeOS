@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf55de9_8c225246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-21T04:19:39Z",
+      "side": 1,
+      "message": "This seems to a fix for an eMMC issue, but the settings here are shared by both mmc blocks of MT8189. Would this affect the SD card reader functionality?",
+      "revId": "785eb81ec6790c20aadc2075ea2f9edc180431ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

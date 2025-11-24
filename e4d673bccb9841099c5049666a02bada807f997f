@@ -16,6 +16,24 @@
       "message": "I\u0027m confused here. Does MT8189 use this driver? The compatible string only lists `\"mediatek,mt8196-outproc\"`.\n\nOr is this just a refactor to save some memories when CRC is not available?",
       "revId": "e4d673bccb9841099c5049666a02bada807f997f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9459f46b_7708c20c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T08:13:25Z",
+      "side": 1,
+      "message": "I have modify the some api for CRC,such as :\n```\n\tvoid (*crc_reset)(struct device *dev, struct cmdq_pkt *cmdq_pkt);\n\tvoid (*crc_attach)(struct device *dev, void *data);\n\tvoid (*crc_detach)(struct device *dev);\n```\n\n```\nvoid mtk_ovlsys_adaptor_crc_reset(struct device *dev, struct cmdq_pkt *cmdq_pkt);\nvoid mtk_ovlsys_adaptor_crc_attach(struct device *dev, void *data);\nvoid mtk_ovlsys_adaptor_crc_detach(struct device *dev);\n```\nMT8189 does not use the file, but MT8196 will use it, So I should modify the flow in this file.\n\nAnd the patch is sync from:\nhttps://partner-android-review.googlesource.com/c/kernel/common/+/3567896",
+      "parentUuid": "4c540df3_b429c20c",
+      "revId": "e4d673bccb9841099c5049666a02bada807f997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

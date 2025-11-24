@@ -16,6 +16,24 @@
       "message": "Are these modifications compatible with MT8196?",
       "revId": "f3c5c85ecec0ae2e05791d8c2988789bd2421312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd3fb00_8dd56f4c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T08:13:25Z",
+      "side": 0,
+      "message": "Yes, I sync the patch from mt8196 in kernel-6.12.\nAnd mt8189 use this PQ module too.\nSo I can sync the CRC path to kernel-6.6.",
+      "parentUuid": "3c656f02_f44b5917",
+      "revId": "f3c5c85ecec0ae2e05791d8c2988789bd2421312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

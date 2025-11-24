@@ -142,6 +142,24 @@
       "parentUuid": "b08219d1_c199349e",
       "revId": "67775a36fef5fbf5b04e6fe5bec5b7cdf8cbaca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8882ae2a_b6dcbc67",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T12:53:06Z",
+      "side": 1,
+      "message": "Done. I have modified the code.",
+      "parentUuid": "fb14cf3b_f0fcda66",
+      "revId": "67775a36fef5fbf5b04e6fe5bec5b7cdf8cbaca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c540df3_b429c20c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_outproc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-24T08:01:22Z",
+      "side": 1,
+      "message": "I\u0027m confused here. Does MT8189 use this driver? The compatible string only lists `\"mediatek,mt8196-outproc\"`.\n\nOr is this just a refactor to save some memories when CRC is not available?",
+      "revId": "e4d673bccb9841099c5049666a02bada807f997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

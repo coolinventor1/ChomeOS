@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c656f02_f44b5917",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-24T08:01:22Z",
+      "side": 0,
+      "message": "Are these modifications compatible with MT8196?",
+      "revId": "f3c5c85ecec0ae2e05791d8c2988789bd2421312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

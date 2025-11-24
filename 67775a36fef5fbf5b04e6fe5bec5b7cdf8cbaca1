@@ -16,6 +16,24 @@
       "message": "Wonder why not `struct mtk_crtc crtc` passed instead of `void *data`?",
       "revId": "67775a36fef5fbf5b04e6fe5bec5b7cdf8cbaca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cff5049_5e918140",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T09:26:39Z",
+      "side": 1,
+      "message": "In the upstream code, the mtk_crtc structure is defined within the mtk_crtc.c file rather than mtk_crtc.h. Therefore, it is necessary to utilize void * and perform type casting within the function.",
+      "parentUuid": "b9074f66_1f2ed47c",
+      "revId": "67775a36fef5fbf5b04e6fe5bec5b7cdf8cbaca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

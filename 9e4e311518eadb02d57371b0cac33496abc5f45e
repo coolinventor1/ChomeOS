@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a97325f_c0d4310c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-24T07:25:28Z",
+      "side": 1,
+      "message": "MTK has confirmed that this fix shouldn\u0027t affect MT8196",
+      "revId": "9e4e311518eadb02d57371b0cac33496abc5f45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

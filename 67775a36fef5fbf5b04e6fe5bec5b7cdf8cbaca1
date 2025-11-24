@@ -88,6 +88,24 @@
       "parentUuid": "9759a061_25db4351",
       "revId": "67775a36fef5fbf5b04e6fe5bec5b7cdf8cbaca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92933be_94757603",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T11:22:25Z",
+      "side": 1,
+      "message": "There are a lot of build error.:\n```\n/mnt/host/source/src/third_party/kernel/v6.6/drivers/gpu/drm/mediatek/mtk_ddp_comp.h:115:48: error: declaration of \u0027struct mtk_crtc\u0027 will not be visible outside of this function [-Werror,-Wvisibility]\n  115 |         void (*crc_attach)(struct device *dev, struct mtk_crtc *data);\n```",
+      "parentUuid": "8fd1df08_1d4b80be",
+      "revId": "67775a36fef5fbf5b04e6fe5bec5b7cdf8cbaca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

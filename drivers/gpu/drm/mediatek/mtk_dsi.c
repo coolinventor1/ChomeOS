@@ -1208,16 +1208,31 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 	if (bpp < 0)
 		return MODE_ERROR;
 
-	if (mode->hdisplay > 3840)
+	pr_info("payne %s %d\n", __func__, __LINE__);
+	pr_info("mode H display %d,payne %s %d\n", mode->hdisplay, __func__, __LINE__);
+	pr_info("mode V display %d,payne %s %d\n", mode->vdisplay, __func__, __LINE__);
+	pr_info("max linkrate %d payne %s %d\n", max_linkrate_kbps, __func__, __LINE__);
+	pr_info("cureent mode-clock %d payne %s %d\n",mode->clock, __func__, __LINE__);
+	pr_info("cureent bpp %d payne %s %d\n",bpp, __func__, __LINE__);
+	pr_info("cureent dsi->lanes %d payne %s %d\n", mdsi->lanes, __func__, __LINE__);
+	pr_info("cureent linkrate %d payne %s %d\n", mode->clock * bpp / dsi->lanes, __func__, __LINE__);
+
+	if (mode->hdisplay > 3840) {
+		pr_info("hdisplay invalid payne %s %d\n", __func__, __LINE__);
 		return MODE_BAD_HVALUE;
-	if (mode->vdisplay > 2560)
+	}
+	if (mode->vdisplay > 2560) {
+		pr_info("vdisplay invalid payne %s %d\n", __func__, __LINE__);
 		return MODE_BAD_VVALUE;
+	}
 	if (dsi->dsc_config && dsi->dsc_config->dsc_version_major == 1)
 		max_linkrate_kbps = dsi->driver_data->max_linkrate_kbps * 3;
 	else
 		max_linkrate_kbps = dsi->driver_data->max_linkrate_kbps;
-	if (mode->clock * bpp / dsi->lanes > max_linkrate_kbps)
+	if (mode->clock * bpp / dsi->lanes > max_linkrate_kbps) {
+		pr_info("linkrate invalid payne %s %d\n", __func__, __LINE__);
 		return MODE_CLOCK_HIGH;
+	}
 
 	return MODE_OK;
 }

@@ -52,6 +52,24 @@
       "parentUuid": "a63cd622_5a1d531a",
       "revId": "785eb81ec6790c20aadc2075ea2f9edc180431ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2712ec_08ee110f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-11-24T07:14:54Z",
+      "side": 1,
+      "message": "This patch is common issue. As far as I knew.",
+      "parentUuid": "5cf43636_1b5dafcb",
+      "revId": "785eb81ec6790c20aadc2075ea2f9edc180431ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "The previous vote was dropped after rebase. Adding Tzung-Bi to reviewer because the Tokyo team is on vacation.",
       "revId": "6c6b72c30339b02080def33fc0b99c4925ac876b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7fd542_fd0a6b69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T07:29:42Z",
+      "side": 1,
+      "message": "the patch that is reverted should be merged first.\n```\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7191664\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7191665\n```",
+      "parentUuid": "4c6ef62d_146cc030",
+      "revId": "6c6b72c30339b02080def33fc0b99c4925ac876b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8692ffa_a9e2d69a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T09:06:33Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "671f06f6_04aae046",
+      "range": {
+        "startLine": 2192,
+        "startChar": 0,
+        "endLine": 2193,
+        "endChar": 35
+      },
+      "revId": "e4d673bccb9841099c5049666a02bada807f997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed36b2eb_eff0668d",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
         "patchSetId": 5
@@ -37,6 +61,24 @@
       "writtenOn": "2025-11-24T08:54:57Z",
       "side": 1,
       "message": "Use `DISP_REG_DITHER(0)` instead.",
+      "revId": "e4d673bccb9841099c5049666a02bada807f997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba41c75_b0e83d32",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T09:06:33Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "ed36b2eb_eff0668d",
       "revId": "e4d673bccb9841099c5049666a02bada807f997f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a20bff2a_8d124f1b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T09:06:33Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "046565a4_516d217e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "e4d673bccb9841099c5049666a02bada807f997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b167b067_3c92cf45",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
         "patchSetId": 5
@@ -77,6 +143,24 @@
       "writtenOn": "2025-11-24T08:54:57Z",
       "side": 1,
       "message": "Use `DISP_REG_DITHER(17)` instead.",
+      "revId": "e4d673bccb9841099c5049666a02bada807f997f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c73aa23_ba5df060",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_dither.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1523643
+      },
+      "writtenOn": "2025-11-24T09:06:33Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "b167b067_3c92cf45",
       "revId": "e4d673bccb9841099c5049666a02bada807f997f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

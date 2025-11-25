@@ -671,6 +671,20 @@ static void hidinput_set_battery_sn_64bit(struct hid_device *dev)
 	dev->battery_sn_64bit = true;
 }
 
+static bool hidinput_update_battery_charge_status(struct hid_device *dev,
+						  unsigned int usage, int value)
+{
+	switch (usage) {
+	case HID_BAT_CHARGING:
+		dev->battery_charge_status = value ?
+					     POWER_SUPPLY_STATUS_CHARGING :
+					     POWER_SUPPLY_STATUS_DISCHARGING;
+		return true;
+	}
+
+	return false;
+}
+
 static void hidinput_update_battery_capacity(struct hid_device *dev,
 					     __s32 value)
 {
@@ -749,20 +763,6 @@ static void hidinput_flush_battery(struct hid_device *dev)
 	dev->battery_reported = false;
 	dev->battery_new_serial_number = 0;
 }
-
-static bool hidinput_set_battery_charge_status(struct hid_device *dev,
-					       unsigned int usage, int value)
-{
-	switch (usage) {
-	case HID_BAT_CHARGING:
-		dev->battery_charge_status = value ?
-					     POWER_SUPPLY_STATUS_CHARGING :
-					     POWER_SUPPLY_STATUS_DISCHARGING;
-		return true;
-	}
-
-	return false;
-}
 #else  /* !CONFIG_HID_BATTERY_STRENGTH */
 static int hidinput_setup_battery(struct hid_device *dev, unsigned report_type,
 				  struct hid_field *field, bool is_percentage)
@@ -792,8 +792,8 @@ static void hidinput_flush_battery(struct hid_device *dev)
 {
 }
 
-static bool hidinput_set_battery_charge_status(struct hid_device *dev,
-					       unsigned int usage, int value)
+static bool hidinput_update_battery_charge_status(struct hid_device *dev,
+						  unsigned int usage, int value)
 {
 	return false;
 }
@@ -1664,10 +1664,15 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 		return;
 
 	if (usage->type == EV_PWR) {
-		bool handled = hidinput_set_battery_charge_status(hid, usage->hid, value);
+		if (!hid->battery)
+			return;
 
-		if (!handled)
+		if (hidinput_update_battery_charge_status(hid, usage->hid, value)) {
+			power_supply_changed(hid->battery);
+		} else {
 			hidinput_update_battery_capacity(hid, value);
+			hidinput_flush_battery(hid);
+		}
 
 		return;
 	}

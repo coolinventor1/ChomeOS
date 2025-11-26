@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbdb5b0_06d758be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-11-26T06:30:37Z",
+      "side": 1,
+      "message": "Chump approved by sheriff.",
+      "revId": "ca7e56f6ba6f9d38ab4b7d43ec8ed8a5d2f8c35b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

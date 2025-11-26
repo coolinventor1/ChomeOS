@@ -4008,7 +4008,6 @@ static void mtk_dp_init_variable_v2(struct mtk_dp *mtk_dp)
 	mtk_dp->training_info.tps3_support = true;
 	mtk_dp->training_info.tps4_support = true;
 	mtk_dp->training_info.phy_status = HPD_INITIAL_STATE;
-	mtk_dp->training_info.cable_plug_in = false;
 	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_8BIT;
 		memset(&mtk_dp->info[encoder_id].dp_output_timing, 0,
@@ -4018,7 +4017,6 @@ static void mtk_dp_init_variable_v2(struct mtk_dp *mtk_dp)
 		mtk_dp->dsc_enable[encoder_id] = false;
 	}
 	mtk_dp->dp_ready = false;
-	mtk_dp->need_debounce = false;
 	mtk_dp->audio_enable = false;
 }
 
@@ -4130,6 +4128,7 @@ static void mtk_dp_init_port_v2(struct mtk_dp *mtk_dp)
 
 	mtk_dp_phy_set_idle_pattern_v2(mtk_dp, true);
 	mtk_dp_init_variable_v2(mtk_dp);
+	mtk_dp->training_info.cable_plug_in = false;
 
 	mtk_dp_fec_disable_v2(mtk_dp);
 	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
@@ -4924,6 +4923,7 @@ static void mtk_dp_resouce_free(struct mtk_dp *mtk_dp)
 	disable_irq(mtk_dp->irq);
 
 	mtk_dp_disconnect_release_v2(mtk_dp);
+	mtk_dp->training_info.cable_plug_in = false;
 
 	if (mtk_dp->data->mst_support)
 		mtk_dp_mst_drv_deinit(mtk_dp);
@@ -6284,6 +6284,7 @@ static int mtk_dp_suspend_v2(struct device *dev)
 	mtk_dp_hpd_interrupt_enable_v2(mtk_dp, false);
 
 	mtk_dp_disconnect_release_v2(mtk_dp);
+	mtk_dp->training_info.cable_plug_in = false;
 
 	mtk_dp_disable_mac_power_v2(mtk_dp);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9942f27_215d3bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2025-11-27T00:42:14Z",
+      "side": 1,
+      "message": "The community has put forward revision suggestions, and the new version will be pushed later",
+      "revId": "75175333a45334c38f5802ceca408febd128bb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

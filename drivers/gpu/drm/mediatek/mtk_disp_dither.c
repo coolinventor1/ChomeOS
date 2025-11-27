@@ -87,30 +87,17 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 
 	if (bpc >= MTK_MIN_BPC) {
 		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(5));
-		mtk_ddp_write(cmdq_pkt, DITHER_SUB_PIXEL_AADEND |
-			      DITHER_FRAME_PHASE_ENABLE |
-			      DITHER_ORDERED_ENABLE,
-			      cmdq_reg, regs, DISP_REG_DITHER(6));
 		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(7));
-		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(8));
-		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(9));
-		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(10));
-		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(11));
-		mtk_ddp_write(cmdq_pkt, DITHER_LSB_OFF |
-			      DITHER_TABLE_ENABLE,
-			      cmdq_reg, regs, DISP_REG_DITHER(12));
-		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(13));
-		mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(14));
 		mtk_ddp_write(cmdq_pkt,
-			      DITHER_LSB_ERR_SHIFT_R(max_bits - bpc) |
-			      DITHER_ADD_LSHIFT_R(max_bits - bpc) |
+			      DITHER_LSB_ERR_SHIFT_R(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_R(MTK_DEFAULT_MAX_BPC - bpc) |
 			      DITHER_NEW_BIT_MODE,
 			      cmdq_reg, regs, DISP_REG_DITHER(15));
 		mtk_ddp_write(cmdq_pkt,
-			      DITHER_LSB_ERR_SHIFT_B(max_bits - bpc) |
-			      DITHER_ADD_LSHIFT_B(max_bits - bpc) |
-			      DITHER_LSB_ERR_SHIFT_G(max_bits - bpc) |
-			      DITHER_ADD_LSHIFT_G(max_bits - bpc),
+			      DITHER_LSB_ERR_SHIFT_B(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_B(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_LSB_ERR_SHIFT_G(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_G(MTK_DEFAULT_MAX_BPC - bpc),
 			      cmdq_reg, regs, DISP_REG_DITHER(16));
 		mtk_ddp_write(cmdq_pkt, dither_en, cmdq_reg, regs, cfg);
 	}

@@ -127,10 +127,10 @@ void mtk_dither_config(struct device *dev, unsigned int w,
 		max_bits = dither->data->max_bits;
 
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &dither->cmdq_reg, dither->regs, DISP_REG_DITHER_SIZE);
-	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &dither->cmdq_reg, dither->regs,
-		      DISP_REG_DITHER_CFG);
 	mtk_dither_set_common(dither->regs, &dither->cmdq_reg, max_bits, bpc, DISP_REG_DITHER_CFG,
 			      DITHER_ENGINE_EN, cmdq_pkt);
+	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &dither->cmdq_reg, dither->regs,
+		      DISP_REG_DITHER_CFG);
 }
 
 void mtk_dither_start(struct device *dev)

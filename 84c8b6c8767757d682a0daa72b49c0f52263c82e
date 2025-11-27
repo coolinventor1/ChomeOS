@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785f7c9e_4d04114b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2025-11-27T11:20:10Z",
+      "side": 1,
+      "message": "Since the v2 version has already been submitted to the kernel community, we will abandon v1.",
+      "revId": "84c8b6c8767757d682a0daa72b49c0f52263c82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

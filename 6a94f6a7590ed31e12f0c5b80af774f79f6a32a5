@@ -16,6 +16,24 @@
       "message": "The CQ found build errors that need fixing.",
       "revId": "6a94f6a7590ed31e12f0c5b80af774f79f6a32a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2adbbec_240ce888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-11-28T09:14:12Z",
+      "side": 1,
+      "message": "I cannot reproduce the build failure locally. Maybe the CQ is confused. Let\u0027s try the dry run again.",
+      "parentUuid": "3b88d274_325031e7",
+      "revId": "6a94f6a7590ed31e12f0c5b80af774f79f6a32a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

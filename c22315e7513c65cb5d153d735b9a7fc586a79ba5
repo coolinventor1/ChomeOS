@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acd9bff_7799e116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-12-01T07:18:22Z",
+      "side": 1,
+      "message": "This backport is missing a dependency, which causes the build to break. I need to decide to cherry-pick its remaining dependencies, or drop from this CL chain the fixes that target AMD gpu cyan skillfish.",
+      "revId": "c22315e7513c65cb5d153d735b9a7fc586a79ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

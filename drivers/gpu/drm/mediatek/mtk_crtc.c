@@ -1288,6 +1288,9 @@ static int mtk_crtc_set_crc_source(struct drm_crtc *crtc, const char *src)
 		return -EINVAL;
 	}
 
+	if (comp->funcs->crc_opened)
+		comp->funcs->crc_opened(comp->dev, mtk_crtc->base.crc.opened);
+
 	/*
 	 * skip the first crc because the first frame (vblank+1) is configured
 	 * by mtk_crtc_ddp_hw_init() when atomic enable

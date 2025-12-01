@@ -33,6 +33,24 @@
       "message": "Should use the specific rt5682s\u0027s codec dai name.",
       "revId": "3508ccce6b9dc65018d6e565b71fe67815d95a13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6a068f_aa5ccd1f",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-mt6359-rt1015-rt5682.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2025-12-01T06:31:11Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "220065f2_6ee0d750",
+      "revId": "3508ccce6b9dc65018d6e565b71fe67815d95a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

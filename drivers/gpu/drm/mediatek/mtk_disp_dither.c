@@ -78,10 +78,11 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 			   unsigned int bpc, unsigned int cfg,
 			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt)
 {
-
 	/* Dithering function is not enabled
 	 * when bpc is 0 or bpc is greater than or equal to max_bits
 	 */
+	// return;
+	dump_stack();
 	if (bpc == 0 || max_bits <= bpc)
 		return;
 
@@ -104,6 +105,7 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 		mtk_ddp_write(cmdq_pkt,
 			      DITHER_LSB_ERR_SHIFT_R(max_bits - bpc) |
 			      DITHER_ADD_LSHIFT_R(max_bits - bpc) |
+<<<<<<< PATCH SET (4a178b1c93cd5cb8ce0a09719547d4554274fb5f CHROMIUM: drm/mediatek: Enhance CRC functionality in display)
 			      DITHER_NEW_BIT_MODE,
 			      cmdq_reg, regs, DISP_REG_DITHER(15));
 		mtk_ddp_write(cmdq_pkt,
@@ -114,6 +116,62 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 			      cmdq_reg, regs, DISP_REG_DITHER(16));
 		mtk_ddp_write(cmdq_pkt, dither_en, cmdq_reg, regs, cfg);
 	}
+}
+
+
+void mtk_dither_set_default(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
+			   unsigned int max_bits,
+			   unsigned int bpc, unsigned int cfg,
+			   unsigned int dither_en, struct cmdq_pkt *cmdq_pkt)
+{
+	dump_stack();
+	/* If bpc equal to 0, the dithering function didn't be enabled */
+
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(5));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(6));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(7));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(12));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(13));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(14));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(15));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(16));
+	mtk_ddp_write(cmdq_pkt, 0x2, cmdq_reg, regs, DISP_REG_DITHER_CFG);
+
+	/* If bpc equal to 0, the dithering function didn't be enabled */
+/*
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(5));
+	mtk_ddp_write(cmdq_pkt, 0, cmdq_reg, regs, DISP_REG_DITHER(7));
+	mtk_ddp_write(cmdq_pkt,
+			      DITHER_LSB_ERR_SHIFT_R(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_R(MTK_DEFAULT_MAX_BPC - bpc) |
+||||||| BASE      (8f3d7eec09aae0104ddf218d72aa10d2d271f822 CHROMIUM: gpu: mediatek: Update color format and blending lo)
+=======
+>>>>>>> BASE      (f500aadd19a1da40139437b3ee59b7df3e816058 CHROMIUM: drm/mediatek: Update color format and blending log)
+			      DITHER_NEW_BIT_MODE,
+			      cmdq_reg, regs, DISP_REG_DITHER(15));
+<<<<<<< PATCH SET (4a178b1c93cd5cb8ce0a09719547d4554274fb5f CHROMIUM: drm/mediatek: Enhance CRC functionality in display)
+	mtk_ddp_write(cmdq_pkt,
+			      DITHER_LSB_ERR_SHIFT_B(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_B(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_LSB_ERR_SHIFT_G(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_G(MTK_DEFAULT_MAX_BPC - bpc),
+||||||| BASE      (8f3d7eec09aae0104ddf218d72aa10d2d271f822 CHROMIUM: gpu: mediatek: Update color format and blending lo)
+		mtk_ddp_write(cmdq_pkt,
+			      DITHER_LSB_ERR_SHIFT_B(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_B(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_LSB_ERR_SHIFT_G(MTK_DEFAULT_MAX_BPC - bpc) |
+			      DITHER_ADD_LSHIFT_G(MTK_DEFAULT_MAX_BPC - bpc),
+=======
+		mtk_ddp_write(cmdq_pkt,
+			      DITHER_LSB_ERR_SHIFT_B(max_bits - bpc) |
+			      DITHER_ADD_LSHIFT_B(max_bits - bpc) |
+			      DITHER_LSB_ERR_SHIFT_G(max_bits - bpc) |
+			      DITHER_ADD_LSHIFT_G(max_bits - bpc),
+>>>>>>> BASE      (f500aadd19a1da40139437b3ee59b7df3e816058 CHROMIUM: drm/mediatek: Update color format and blending log)
+			      cmdq_reg, regs, DISP_REG_DITHER(16));
+	mtk_ddp_write(cmdq_pkt, dither_en, cmdq_reg, regs, cfg);
+*/
+
 }
 
 void mtk_dither_config(struct device *dev, unsigned int w,
@@ -129,7 +187,9 @@ void mtk_dither_config(struct device *dev, unsigned int w,
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &dither->cmdq_reg, dither->regs, DISP_REG_DITHER_SIZE);
 	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &dither->cmdq_reg, dither->regs,
 		      DISP_REG_DITHER_CFG);
-	mtk_dither_set_common(dither->regs, &dither->cmdq_reg, max_bits, bpc, DISP_REG_DITHER_CFG,
+	pr_err("before mtk_crtc_crc_opended %s %d %d",__func__,__LINE__,dither->crc.crc_opened);
+	mtk_dither_set_common(dither->regs, &dither->cmdq_reg, max_bits,
+			      bpc, DISP_REG_DITHER_CFG,
 			      DITHER_ENGINE_EN, cmdq_pkt);
 }
 
@@ -205,6 +265,19 @@ void mtk_dither_crc_detach(struct device *dev)
 	struct mtk_disp_dither *priv = dev_get_drvdata(dev);
 
 	mtk_crtc_destroy_crc_cmdq(&priv->crc);
+}
+
+void mtk_dither_is_crc_opened(struct device *dev, bool opened)
+{
+	struct mtk_disp_dither *dither = dev_get_drvdata(dev);
+
+	if (dither->crc.cnt) {
+		mtk_dither_set_default(dither->regs, &dither->cmdq_reg, 10,
+			      10, DISP_REG_DITHER_CFG,
+			      DITHER_ENGINE_EN, NULL);
+	}
+
+	dither->crc.crc_opened = opened;
 }
 
 void mtk_dither_set(struct device *dev, unsigned int bpc,

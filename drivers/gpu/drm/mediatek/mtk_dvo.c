@@ -568,6 +568,10 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dvo->conf->cal_factor(mode->clock);
 	drm_display_mode_to_videomode(mode, &vm);
+	if (vm.hactive == 0) {
+		dev_err(dvo->dev, "Invalid hactive value\n");
+		return -EINVAL;
+	}
 	if (vm.hactive % 4 != 0) {
 		vm.pixelclock = (vm.hsync_len + vm.hback_porch +
 			vm.hfront_porch + round_up(vm.hactive, 4)) *
@@ -961,6 +965,7 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 				     "Failed to ioremap mem resource\n");
 
 	dvo->engine_clk = devm_clk_get(dev, "engine");
+
 	if (IS_ERR(dvo->engine_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->engine_clk),
 				     "Failed to get engine clock\n");

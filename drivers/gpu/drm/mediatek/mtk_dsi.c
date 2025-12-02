@@ -889,8 +889,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 		tmp = output_valid_us * data_rate_per_buf;
 
 	/* check output valid threshold exceed FIFO size if FIFO size is pre-defined */
-	if (buf_con)
-		tmp = min(tmp, buf_con - 1);
+	tmp = min(tmp, buf_con - 1);
 
 	rw_times = mtk_dsi_calculate_rw_times(dsi, dsi->vm.vactive, dsi->vm.hactive);
 	mtk_dsi_mask(dsi, DSI_BUF_CON1,  GENMASK(14, 0), tmp);
@@ -901,10 +900,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 	/* 1TNP */
 	fill_rate = mmsys_clk_rate * dli_relay_1tnp * dsi_buf_bpp / buffer_unit;
 
-	if (buf_con)
-		tmp = buf_con * sram_unit / buffer_unit;
-	else
-		tmp = (readl(dsi->regs + DSI_BUF_CON1) >> 16) * sram_unit / buffer_unit;
+	tmp = buf_con * sram_unit / buffer_unit;
 
 	sodi_hi = tmp - (12 * (fill_rate - data_rate_per_buf) / 10);
 	/*dsi->driver_data*/
@@ -1310,7 +1306,7 @@ void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 	int htotal, vtotal, vrefresh;
-	struct drm_display_mode mode;
+	struct drm_display_mode mode = {0};
 
 	drm_display_mode_from_videomode(&dsi->vm, &mode);
 	htotal = mode.htotal;
@@ -1583,28 +1579,28 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->driver_data = of_device_get_match_data(dev);
 
 	dsi->engine_clk = devm_clk_get(dev, "engine");
+	dsi->digital_clk = devm_clk_get(dev, "digital");
+	dsi->hs_clk = devm_clk_get(dev, "hs");
+	dsi->phy = devm_phy_get(dev, "dphy");
+
 	if (IS_ERR(dsi->engine_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
 
-
-	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->digital_clk),
 				     "Failed to get digital clock\n");
 
-	dsi->hs_clk = devm_clk_get(dev, "hs");
 	if (IS_ERR(dsi->hs_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->hs_clk), "Failed to get hs clock\n");
+
+	if (IS_ERR(dsi->phy))
+		return dev_err_probe(dev, PTR_ERR(dsi->phy), "Failed to get MIPI-DPHY\n");
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dsi->regs = devm_ioremap_resource(dev, regs);
 	if (IS_ERR(dsi->regs))
 		return dev_err_probe(dev, PTR_ERR(dsi->regs), "Failed to ioremap memory\n");
-
-	dsi->phy = devm_phy_get(dev, "dphy");
-	if (IS_ERR(dsi->phy))
-		return dev_err_probe(dev, PTR_ERR(dsi->phy), "Failed to get MIPI-DPHY\n");
 
 	dsi->is_cphy = of_property_read_bool(dev->of_node, "mediatek,is-cphy");
 	irq_num = platform_get_irq(pdev, 0);

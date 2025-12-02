@@ -711,6 +711,13 @@ static int mtk_dvo_bridge_atomic_check(struct drm_bridge *bridge,
 {
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
 	unsigned int out_bus_format;
+	struct videomode vm = { 0 };
+
+	drm_display_mode_to_videomode(&crtc_state->adjusted_mode, &vm);
+	if (vm.hactive == 0) {
+		dev_err(dvo->dev, "Invalid hactive value\n");
+		return -EINVAL;
+	}
 
 	out_bus_format = bridge_state->output_bus_cfg.format;
 

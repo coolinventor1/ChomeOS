@@ -67,7 +67,7 @@ static const struct phy_ops mtk_mipi_tx_ops = {
 static void mtk_mipi_tx_get_calibration_datal(struct mtk_mipi_tx *mipi_tx)
 {
 	struct nvmem_cell *cell;
-	size_t len;
+	size_t len = 0;
 	u32 *buf;
 
 	cell = nvmem_cell_get(mipi_tx->dev, "calibration-data");
@@ -161,16 +161,17 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 
 	mipi_tx->pll_hw.init = &clk_init;
 	ret = devm_clk_hw_register(dev, &mipi_tx->pll_hw);
+	phy = devm_phy_create(dev, NULL, &mtk_mipi_tx_ops);
+	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to register PLL\n");
 
-	phy = devm_phy_create(dev, NULL, &mtk_mipi_tx_ops);
 	if (IS_ERR(phy))
 		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create MIPI D-PHY\n");
 
 	phy_set_drvdata(phy, mipi_tx);
 
-	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
 	if (IS_ERR(phy_provider))
 		return PTR_ERR(phy_provider);
 

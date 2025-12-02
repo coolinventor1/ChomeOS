@@ -209,6 +209,7 @@
 #define MM_RST_SEL			BIT(10)
 #define DSI_RESERVED			0x3F8
 #define DSI_VDE_BLOCK_ULTRA 		BIT(29)
+#define DSI_BUF_CON_NUMBER		1554
 
 #define MMSYS_CLK_RATE_DEFAULT 208
 
@@ -853,7 +854,6 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 	u32 dsi_buf_bpp;
 	/* line counter mode for vdo mode */
 	int dli_relay_1tnp = 2;
-	u32 buf_con = 1554;
 	u32 data_rate_per_buf;
 
 	dsi_buf_bpp = mtk_get_dsi_buffer_bpp(dsi->format);
@@ -889,8 +889,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 		tmp = output_valid_us * data_rate_per_buf;
 
 	/* check output valid threshold exceed FIFO size if FIFO size is pre-defined */
-	if (buf_con)
-		tmp = min(tmp, buf_con - 1);
+	tmp = min(tmp, DSI_BUF_CON_NUMBER - 1);
 
 	rw_times = mtk_dsi_calculate_rw_times(dsi, dsi->vm.vactive, dsi->vm.hactive);
 	mtk_dsi_mask(dsi, DSI_BUF_CON1,  GENMASK(14, 0), tmp);
@@ -901,10 +900,7 @@ static void mtk_dsi_tx_buf_rw(struct mtk_dsi *dsi)
 	/* 1TNP */
 	fill_rate = mmsys_clk_rate * dli_relay_1tnp * dsi_buf_bpp / buffer_unit;
 
-	if (buf_con)
-		tmp = buf_con * sram_unit / buffer_unit;
-	else
-		tmp = (readl(dsi->regs + DSI_BUF_CON1) >> 16) * sram_unit / buffer_unit;
+	tmp = DSI_BUF_CON_NUMBER * sram_unit / buffer_unit;
 
 	sodi_hi = tmp - (12 * (fill_rate - data_rate_per_buf) / 10);
 	/*dsi->driver_data*/
@@ -1310,7 +1306,7 @@ void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 	int htotal, vtotal, vrefresh;
-	struct drm_display_mode mode;
+	struct drm_display_mode mode = {0};
 
 	drm_display_mode_from_videomode(&dsi->vm, &mode);
 	htotal = mode.htotal;
@@ -1583,10 +1579,10 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->driver_data = of_device_get_match_data(dev);
 
 	dsi->engine_clk = devm_clk_get(dev, "engine");
+
 	if (IS_ERR(dsi->engine_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
-
 
 	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))

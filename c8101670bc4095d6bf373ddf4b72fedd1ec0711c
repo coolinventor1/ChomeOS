@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b89721_a5c54b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-02T04:02:16Z",
+      "side": 1,
+      "message": "While I\u0027d like to ask the WiFi team to review this, I\u0027m requesting owner\u0027s review first to speed up the review process. R144 should have already branched out so merge window is opened, though we might want to cherry-pick this back to M143 and M144.",
+      "revId": "c8101670bc4095d6bf373ddf4b72fedd1ec0711c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

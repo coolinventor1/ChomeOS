@@ -565,6 +565,10 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	unsigned long pll_rate;
 	unsigned int factor;
 
+	if (vm.hactive == 0) {
+		dev_err(dvo->dev, "Invalid hactive value\n");
+		return -EINVAL;
+	}
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dvo->conf->cal_factor(mode->clock);
 	drm_display_mode_to_videomode(mode, &vm);
@@ -961,21 +965,22 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 				     "Failed to ioremap mem resource\n");
 
 	dvo->engine_clk = devm_clk_get(dev, "engine");
+	dvo->pixel_clk = devm_clk_get(dev, "pixel");
+	dvo->tvd_clk = devm_clk_get(dev, "pll");
+	dvo->hf_fdvo_clk = devm_clk_get(dev, "hf_fdvo_clk");
+
 	if (IS_ERR(dvo->engine_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->engine_clk),
 				     "Failed to get engine clock\n");
 
-	dvo->pixel_clk = devm_clk_get(dev, "pixel");
 	if (IS_ERR(dvo->pixel_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->pixel_clk),
 				     "Failed to get pixel clock\n");
 
-	dvo->tvd_clk = devm_clk_get(dev, "pll");
 	if (IS_ERR(dvo->tvd_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->tvd_clk),
 				     "Failed to get tvdpll clock\n");
 
-	dvo->hf_fdvo_clk = devm_clk_get(dev, "hf_fdvo_clk");
 	if (IS_ERR(dvo->hf_fdvo_clk))
 		return dev_err_probe(dev, PTR_ERR(dvo->hf_fdvo_clk),
 				     "Failed to get hf_fdvo_clk clock\n");

@@ -666,6 +666,7 @@ static void hidinput_cleanup_battery(struct hid_device *dev)
 	dev->battery = NULL;
 }
 
+<<<<<<< HEAD   (6a94f6a7590ed31e12f0c5b80af774f79f6a32a5 CHROMIUM: Merge tag 'v6.12.44' into chromeos-6.12)
 static void hidinput_set_battery_sn_64bit(struct hid_device *dev)
 {
 	dev->battery_sn_64bit = true;
@@ -673,11 +674,36 @@ static void hidinput_set_battery_sn_64bit(struct hid_device *dev)
 
 static void hidinput_update_battery_capacity(struct hid_device *dev,
 					     __s32 value)
+||||||| BASE   (11a24528d080a6ac23f07d6031da9e271728d62d Linux 6.12.44)
+static void hidinput_update_battery(struct hid_device *dev, int value)
+=======
+static bool hidinput_update_battery_charge_status(struct hid_device *dev,
+						  unsigned int usage, int value)
+{
+	switch (usage) {
+	case HID_BAT_CHARGING:
+		dev->battery_charge_status = value ?
+					     POWER_SUPPLY_STATUS_CHARGING :
+					     POWER_SUPPLY_STATUS_DISCHARGING;
+		return true;
+	}
+
+	return false;
+}
+
+static void hidinput_update_battery(struct hid_device *dev, unsigned int usage,
+				    int value)
+>>>>>>> BRANCH (b0c51e95f54e5f4e13a7ada6629125b0bc427a96 Linux 6.12.45)
 {
 	int capacity;
 
 	if (!dev->battery)
 		return;
+
+	if (hidinput_update_battery_charge_status(dev, usage, value)) {
+		power_supply_changed(dev->battery);
+		return;
+	}
 
 	if (value == 0 || value < dev->battery_min || value > dev->battery_max)
 		return;
@@ -749,20 +775,6 @@ static void hidinput_flush_battery(struct hid_device *dev)
 	dev->battery_reported = false;
 	dev->battery_new_serial_number = 0;
 }
-
-static bool hidinput_set_battery_charge_status(struct hid_device *dev,
-					       unsigned int usage, int value)
-{
-	switch (usage) {
-	case HID_BAT_CHARGING:
-		dev->battery_charge_status = value ?
-					     POWER_SUPPLY_STATUS_CHARGING :
-					     POWER_SUPPLY_STATUS_DISCHARGING;
-		return true;
-	}
-
-	return false;
-}
 #else  /* !CONFIG_HID_BATTERY_STRENGTH */
 static int hidinput_setup_battery(struct hid_device *dev, unsigned report_type,
 				  struct hid_field *field, bool is_percentage)
@@ -774,6 +786,7 @@ static void hidinput_cleanup_battery(struct hid_device *dev)
 {
 }
 
+<<<<<<< HEAD   (6a94f6a7590ed31e12f0c5b80af774f79f6a32a5 CHROMIUM: Merge tag 'v6.12.44' into chromeos-6.12)
 static void hidinput_set_battery_sn_64bit(struct hid_device *dev)
 {
 }
@@ -789,13 +802,13 @@ static void hidinput_update_battery_serial(struct hid_device *dev,
 }
 
 static void hidinput_flush_battery(struct hid_device *dev)
+||||||| BASE   (11a24528d080a6ac23f07d6031da9e271728d62d Linux 6.12.44)
+static void hidinput_update_battery(struct hid_device *dev, int value)
+=======
+static void hidinput_update_battery(struct hid_device *dev, unsigned int usage,
+				    int value)
+>>>>>>> BRANCH (b0c51e95f54e5f4e13a7ada6629125b0bc427a96 Linux 6.12.45)
 {
-}
-
-static bool hidinput_set_battery_charge_status(struct hid_device *dev,
-					       unsigned int usage, int value)
-{
-	return false;
 }
 #endif	/* CONFIG_HID_BATTERY_STRENGTH */
 
@@ -1664,11 +1677,21 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 		return;
 
 	if (usage->type == EV_PWR) {
+<<<<<<< HEAD   (6a94f6a7590ed31e12f0c5b80af774f79f6a32a5 CHROMIUM: Merge tag 'v6.12.44' into chromeos-6.12)
 		bool handled = hidinput_set_battery_charge_status(hid, usage->hid, value);
 
 		if (!handled)
 			hidinput_update_battery_capacity(hid, value);
 
+||||||| BASE   (11a24528d080a6ac23f07d6031da9e271728d62d Linux 6.12.44)
+		bool handled = hidinput_set_battery_charge_status(hid, usage->hid, value);
+
+		if (!handled)
+			hidinput_update_battery(hid, value);
+
+=======
+		hidinput_update_battery(hid, usage->hid, value);
+>>>>>>> BRANCH (b0c51e95f54e5f4e13a7ada6629125b0bc427a96 Linux 6.12.45)
 		return;
 	}
 	if (usage->type == EV_MSC && usage->hid == (HID_UP_DIGITIZER | 0x006e)) { /* TransducerSerialNumberSecond32Bits */

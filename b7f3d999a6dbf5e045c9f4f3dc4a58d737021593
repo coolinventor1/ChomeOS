@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15ad785_3f8c3b00",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T09:45:06Z",
+      "side": 1,
+      "message": "Are you sure that you want to call `mtk_dsi_set_cmd_mode` regardless of the return value of mtk_dsi_wait_for_idle?",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 40
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

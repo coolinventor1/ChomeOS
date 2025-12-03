@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f70743c_c09d721e",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T10:08:43Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 217,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7817183_92f5222a",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T10:08:43Z",
+      "side": 1,
+      "message": "Why you need to move the position of this line?",
+      "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7ceaf2_23ea129d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T10:13:20Z",
+      "side": 1,
+      "message": "Isn\u0027t this always true since you just initialize `vm` at the beginning of this function?",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 2
+      },
+      "revId": "bc221cb353de4eb3d4bede5ec6b4fc973fa94827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccd8e36_b3ea1275",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-03T10:13:20Z",
+      "side": 1,
+      "message": "I don\u0027t see why you need to move these lines",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 970,
+        "endChar": 53
+      },
+      "revId": "bc221cb353de4eb3d4bede5ec6b4fc973fa94827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

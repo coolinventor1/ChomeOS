@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aef84762_24e7a798",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-03T11:38:31Z",
+      "side": 1,
+      "message": "Do you need to unprepare the clocks here?",
+      "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7817183_92f5222a",
         "filename": "drivers/pwm/pwm-mtk-disp.c",
         "patchSetId": 2

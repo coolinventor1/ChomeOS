@@ -3,19 +3,10 @@
  * Copyright (C) 2025 Google Inc.
  */
 /dts-v1/;
-#include "mt8189-skywalker-tarkin.dtsi"
+/plugin/;
 
-/ {
-	model = "Google Tarkin sku4096 design";
-	compatible = "google,tarkin-sku4096", "google,tarkin",
-		     "mediatek,mt8189";
-};
-
-&cros_ec {
-	keyboard-backlight {
-		compatible = "google,cros-kbd-led-backlight";
-	};
-};
+#include <dt-bindings/input/cros-ec-keyboard.h>
+#include <dt-bindings/input/input.h>
 
 &keyboard_controller {
 	keypad,num-columns = <18>;
@@ -47,8 +38,8 @@
 		MATRIX_KEY(0x04, 0x04, KEY_SYSRQ)		/* T5 */
 		MATRIX_KEY(0x02, 0x04, KEY_BRIGHTNESSDOWN)	/* T6 */
 		MATRIX_KEY(0x01, 0x04, KEY_BRIGHTNESSUP)	/* T7 */
-		MATRIX_KEY(0x02, 0x0b, KEY_KBDILLUMTOGGLE)	/* T8 */
-		MATRIX_KEY(0x01, 0x09, KEY_DICTATE)		/* T9 */
+		MATRIX_KEY(0x02, 0x0b, KEY_DICTATE)		/* T8 */
+		MATRIX_KEY(0x01, 0x09, KEY_ACCESSIBILITY)	/* T9 */
 		MATRIX_KEY(0x00, 0x04, KEY_PLAYPAUSE)		/* T10 */
 		MATRIX_KEY(0x00, 0x01, KEY_MICMUTE)		/* T11 */
 		MATRIX_KEY(0x01, 0x05, KEY_MUTE)		/* T12 */
@@ -60,3 +51,4 @@
 		MATRIX_KEY(0x02, 0x0a, KEY_YEN)			/* 14 */
 	>;
 };
+

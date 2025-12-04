@@ -3,13 +3,10 @@
  * Copyright (C) 2025 Google Inc.
  */
 /dts-v1/;
-#include "mt8189-skywalker-tarkin.dtsi"
+/plugin/;
 
-/ {
-	model = "Google Tarkin unprovisioned design";
-	compatible = "google,tarkin-sku2147483647", "google,tarkin",
-		     "mediatek,mt8189";
-};
+#include <dt-bindings/input/cros-ec-keyboard.h>
+#include <dt-bindings/input/input.h>
 
 &cros_ec {
 	keyboard-backlight {
@@ -78,3 +75,4 @@
 		MATRIX_KEY(0x07, 0x11, KEY_KPENTER)             /* 108 */
 	>;
 };
+

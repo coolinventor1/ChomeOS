@@ -5,8 +5,11 @@
 /dts-v1/;
 #include "mt8189-skywalker.dtsi"
 
-
 / {
+	model = "Google Grogu board";
+	compatible = "google,grogu", "mediatek,mt8189";
+	chassis-type = "laptop";
+
 	connector-hdmi {
 		status = "disabled";
 	};

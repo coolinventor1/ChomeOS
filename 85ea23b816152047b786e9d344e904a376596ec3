@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55f50c3_6f3533a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367914
+      },
+      "writtenOn": "2025-12-04T14:04:23Z",
+      "side": 1,
+      "message": "We have compile failures that seem to be caused by this CL in https://ci.chromium.org/ui/p/chromeos/builders/cq/arm64-generic-kernel-v6_1-cq/b8696421776811049569/overview",
+      "revId": "85ea23b816152047b786e9d344e904a376596ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

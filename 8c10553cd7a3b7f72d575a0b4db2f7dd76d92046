@@ -16,6 +16,24 @@
       "message": "Why are you re-declaring the whole thermal zones?\nIf you only want to adjust the trip point, you should only overwrite the specific trip point temperature under `target`.",
       "revId": "8c10553cd7a3b7f72d575a0b4db2f7dd76d92046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46356b13_0a3de172",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1583127
+      },
+      "writtenOn": "2025-12-05T11:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4d3cc0_c103a079",
+      "revId": "8c10553cd7a3b7f72d575a0b4db2f7dd76d92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

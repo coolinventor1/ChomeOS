@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a1d6da_5b96e5ac",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-12-05T05:44:43Z",
+      "side": 0,
+      "message": "Should we go with upstream version instead to avoid future conflicts?",
+      "revId": "adea279e4a7114adc6f43c2c41d9bf41bffe09dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

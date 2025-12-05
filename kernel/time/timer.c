@@ -1560,7 +1560,12 @@ static int __timer_delete_sync(struct timer_list *timer, bool shutdown)
 	 * don't use it in hardirq context, because it
 	 * could lead to deadlock.
 	 */
+<<<<<<< HEAD   (771ff31e7d949cd3aee4d3b1ee6565e439496772 CHROMIUM: Merge tag 'v6.1.157' into chromeos-6.1)
 	WARN_ON(in_hardirq() && !(timer->flags & TIMER_IRQSAFE));
+||||||| BASE   (8e6e2188d949ddc4d8f613fd115ac7177f7e3b2b Linux 6.1.157)
+=======
+	WARN_ON(in_irq() && !(timer->flags & TIMER_IRQSAFE));
+>>>>>>> BRANCH (f6e38ae624cf7eb96fb444a8ca2d07caa8d9c8fe Linux 6.1.158)
 
 	/*
 	 * Must be able to sleep on PREEMPT_RT because of the slowpath in

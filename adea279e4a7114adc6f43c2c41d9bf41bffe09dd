@@ -34,6 +34,24 @@
       "parentUuid": "b7a1d6da_5b96e5ac",
       "revId": "adea279e4a7114adc6f43c2c41d9bf41bffe09dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce9c51c_970dbfc8",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2025-12-05T06:58:44Z",
+      "side": 0,
+      "message": "We need the downstream version, that uses amdgpu_ip_version(), because it fixes b/302342251.\n\nEven though we are carrying a amdgpu forklist in our 6.1 tree, the details are irrelevant here. It\u0027s a red herring. I was mistaken to bring it up. (And I should correct myself. The forklist point is actually a few months older than the incoming backported commit).",
+      "parentUuid": "cb463a77_acb1ca52",
+      "revId": "adea279e4a7114adc6f43c2c41d9bf41bffe09dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

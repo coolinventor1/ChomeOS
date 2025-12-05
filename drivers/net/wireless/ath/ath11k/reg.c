@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 /*
  * Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
- * Copyright (c) 2021-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2021-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 #include <linux/rtnetlink.h>
 
@@ -207,6 +207,7 @@ int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
 	}
 
 	if (wait) {
+<<<<<<< HEAD   (ad265fc444c638bce915c8c572c44c429df7396e CHROMIUM: Merge tag 'v6.12.45' into chromeos-6.12)
 		spin_lock_bh(&ar->channel_update_lock);
 		list_add_tail(&params->list, &ar->channel_update_queue);
 		spin_unlock_bh(&ar->channel_update_lock);
@@ -215,6 +216,21 @@ int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
 		ret = ath11k_wmi_send_scan_chan_list_cmd(ar, params);
 		kfree(params);
 	}
+||||||| BASE   (b0c51e95f54e5f4e13a7ada6629125b0bc427a96 Linux 6.12.45)
+	kfree(params);
+=======
+		spin_lock_bh(&ar->data_lock);
+		list_add_tail(&params->list, &ar->channel_update_queue);
+		spin_unlock_bh(&ar->data_lock);
+
+		queue_work(ar->ab->workqueue, &ar->channel_update_work);
+
+		return 0;
+	}
+
+	ret = ath11k_wmi_send_scan_chan_list_cmd(ar, params);
+	kfree(params);
+>>>>>>> BRANCH (d497f0738df9504721852225eb5b162d7c8d4a46 Linux 6.12.46)
 
 	return ret;
 }
@@ -803,6 +819,7 @@ void ath11k_regd_update_chan_list_work(struct work_struct *work)
 
 	INIT_LIST_HEAD(&local_update_list);
 
+<<<<<<< HEAD   (ad265fc444c638bce915c8c572c44c429df7396e CHROMIUM: Merge tag 'v6.12.45' into chromeos-6.12)
 	spin_lock_bh(&ar->channel_update_lock);
 	while ((params = list_first_entry_or_null(&ar->channel_update_queue,
 						  struct scan_chan_list_params,
@@ -823,6 +840,25 @@ void ath11k_regd_update_chan_list_work(struct work_struct *work)
 					   "failed to receive 11d scan complete: timed out\n");
 				ar->state_11d = ATH11K_11D_IDLE;
 			}
+||||||| BASE   (b0c51e95f54e5f4e13a7ada6629125b0bc427a96 Linux 6.12.45)
+=======
+	spin_lock_bh(&ar->data_lock);
+	list_splice_tail_init(&ar->channel_update_queue, &local_update_list);
+	spin_unlock_bh(&ar->data_lock);
+
+	while ((params = list_first_entry_or_null(&local_update_list,
+						  struct scan_chan_list_params,
+						  list))) {
+		if (ar->state_11d != ATH11K_11D_IDLE) {
+			left = wait_for_completion_timeout(&ar->completed_11d_scan,
+							   ATH11K_SCAN_TIMEOUT_HZ);
+			if (!left) {
+				ath11k_dbg(ar->ab, ATH11K_DBG_REG,
+					   "failed to receive 11d scan complete: timed out\n");
+				ar->state_11d = ATH11K_11D_IDLE;
+			}
+
+>>>>>>> BRANCH (d497f0738df9504721852225eb5b162d7c8d4a46 Linux 6.12.46)
 			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
 				   "reg 11d scan wait left time %d\n", left);
 		}

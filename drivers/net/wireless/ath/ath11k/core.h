@@ -409,6 +409,8 @@ struct ath11k_vif {
 	bool do_not_send_tmpl;
 	struct ath11k_arp_ns_offload arp_ns_offload;
 	struct ath11k_rekey_data rekey_data;
+	u32 num_stations;
+	bool reinstall_group_keys;
 
 	struct ath11k_reg_tpc_power_info reg_tpc_info;
 
@@ -689,7 +691,7 @@ struct ath11k {
 	struct mutex conf_mutex;
 	/* protects the radio specific data like debug stats, ppdu_stats_info stats,
 	 * vdev_stop_status info, scan data, ath11k_sta info, ath11k_vif info,
-	 * channel context data, survey info, test mode data.
+	 * channel context data, survey info, test mode data, channel_update_queue.
 	 */
 	spinlock_t data_lock;
 
@@ -748,9 +750,15 @@ struct ath11k {
 
 	struct work_struct regd_update_work;
 	struct work_struct channel_update_work;
+<<<<<<< HEAD   (ad265fc444c638bce915c8c572c44c429df7396e CHROMIUM: Merge tag 'v6.12.45' into chromeos-6.12)
 	struct list_head channel_update_queue;
 	/* protects channel_update_queue data */
 	spinlock_t channel_update_lock;
+||||||| BASE   (b0c51e95f54e5f4e13a7ada6629125b0bc427a96 Linux 6.12.45)
+=======
+	/* protected with data_lock */
+	struct list_head channel_update_queue;
+>>>>>>> BRANCH (d497f0738df9504721852225eb5b162d7c8d4a46 Linux 6.12.46)
 
 	struct work_struct wmi_mgmt_tx_work;
 	struct sk_buff_head wmi_mgmt_tx_queue;

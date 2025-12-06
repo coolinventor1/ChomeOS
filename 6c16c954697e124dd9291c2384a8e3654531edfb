@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc5a183_dd294420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3732628
+      },
+      "writtenOn": "2025-12-06T01:13:34Z",
+      "side": 1,
+      "message": "Merge approved for M143\nb/461673178",
+      "revId": "6c16c954697e124dd9291c2384a8e3654531edfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

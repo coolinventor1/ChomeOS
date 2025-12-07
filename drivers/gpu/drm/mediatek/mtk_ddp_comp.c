@@ -42,6 +42,7 @@
 #define DISP_TDSHP_CTRL_EN			BIT(0)
 #define DISP_TDSHP_PWR_SCL_EN			BIT(2)
 #define DISP_REG_TDSHP_CFG			0x0110
+#define TDSHP_RELAY_MODE			BIT(0)
 #define DISP_REG_TDSHP_INPUT_SIZE		0x0120
 #define DISP_REG_TDSHP_OUTPUT_OFFSET		0x0124
 #define DISP_REG_TDSHP_OUTPUT_SIZE		0x0128
@@ -212,15 +213,16 @@ static void mtk_disp_tdshp_config(struct device *dev, unsigned int w,
 				  unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
+	u32 en = 0;
 
 	if (bpc == 8)
-		mtk_ddp_write_mask(cmdq_pkt, DISP_TDSHP_PWR_SCL_EN | DISP_TDSHP_CTRL_EN,
-				   &priv->cmdq_reg, priv->regs, DISP_REG_TDSHP_CTRL, ~0);
+		en = DISP_TDSHP_PWR_SCL_EN | DISP_TDSHP_CTRL_EN;
 	else if (bpc == 10)
-		mtk_ddp_write_mask(cmdq_pkt, DISP_TDSHP_CTRL_EN, &priv->cmdq_reg, priv->regs,
-				   DISP_REG_TDSHP_CTRL, ~0);
+		en = DISP_TDSHP_CTRL_EN;
 	else
 		DRM_INFO("Invalid bpc %u\n", bpc);
+
+	mtk_ddp_write(cmdq_pkt, en, &priv->cmdq_reg, priv->regs, DISP_REG_TDSHP_CTRL);
 
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_TDSHP_INPUT_SIZE);
@@ -229,25 +231,22 @@ static void mtk_disp_tdshp_config(struct device *dev, unsigned int w,
 	mtk_ddp_write(cmdq_pkt, 0x0, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_TDSHP_OUTPUT_OFFSET);
 
-	mtk_ddp_write(cmdq_pkt, 0x1, &priv->cmdq_reg,
+	mtk_ddp_write(cmdq_pkt, TDSHP_RELAY_MODE, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_TDSHP_CFG);
-
-	mtk_ddp_write_mask(cmdq_pkt, DISP_TDSHP_TDS_EN, &priv->cmdq_reg, priv->regs,
-			   DISP_REG_TDSHP_EN, DISP_TDSHP_TDS_EN);
 }
 
 static void mtk_disp_tdshp_start(struct device *dev)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
 
-	writel(DISP_TDSHP_CTRL_EN, priv->regs + DISP_REG_TDSHP_CTRL);
+	writel(DISP_TDSHP_TDS_EN, priv->regs + DISP_REG_TDSHP_EN);
 }
 
 static void mtk_disp_tdshp_stop(struct device *dev)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
 
-	writel(0x0, priv->regs + DISP_REG_TDSHP_CTRL);
+	writel(0x0, priv->regs + DISP_REG_TDSHP_EN);
 }
 
 static void mtk_ufoe_start(struct device *dev)

@@ -34,6 +34,24 @@
       "parentUuid": "a06461bc_d6eeb247",
       "revId": "ee906b6cfa65954830f53c1f8082c3fb5a66463d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb15a9bc_707f9c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-08T14:37:50Z",
+      "side": 1,
+      "message": "Ugh, I see. Can you explain it in the commit message so it\u0027s clearer without having to look very closely at the changes?",
+      "parentUuid": "46e6e660_a6d42ba0",
+      "revId": "ee906b6cfa65954830f53c1f8082c3fb5a66463d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

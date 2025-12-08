@@ -1624,9 +1624,51 @@ static void ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
 	mutex_unlock(&ab->core_lock);
 
 	ath11k_dp_free(ab);
+<<<<<<< HEAD   (b12d7a5a4ad6aa2b742f846f543325f5192d1795 CHROMIUM: Merge tag 'v6.1.156' into chromeos-6.1)
 	ath11k_reg_free(ab);
+||||||| BASE   (c2fda4b3f577bee65038b08478a7d894299c5d28 Linux 6.1.156)
+	ath11k_hal_srng_deinit(ab);
+=======
+	ath11k_hal_srng_clear(ab);
+>>>>>>> BRANCH (8e6e2188d949ddc4d8f613fd115ac7177f7e3b2b Linux 6.1.157)
 
 	ab->free_vdev_map = (1LL << (ab->num_radios * TARGET_NUM_VDEVS(ab))) - 1;
+<<<<<<< HEAD   (b12d7a5a4ad6aa2b742f846f543325f5192d1795 CHROMIUM: Merge tag 'v6.1.156' into chromeos-6.1)
+||||||| BASE   (c2fda4b3f577bee65038b08478a7d894299c5d28 Linux 6.1.156)
+
+	ret = ath11k_hal_srng_init(ab);
+	if (ret)
+		return ret;
+
+	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+
+	ret = ath11k_core_qmi_firmware_ready(ab);
+	if (ret)
+		goto err_hal_srng_deinit;
+
+	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+
+	return 0;
+
+err_hal_srng_deinit:
+	ath11k_hal_srng_deinit(ab);
+	return ret;
+=======
+
+	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+
+	ret = ath11k_core_qmi_firmware_ready(ab);
+	if (ret)
+		goto err_hal_srng_deinit;
+
+	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+
+	return 0;
+
+err_hal_srng_deinit:
+	ath11k_hal_srng_deinit(ab);
+	return ret;
+>>>>>>> BRANCH (8e6e2188d949ddc4d8f613fd115ac7177f7e3b2b Linux 6.1.157)
 }
 
 void ath11k_core_halt(struct ath11k *ar)

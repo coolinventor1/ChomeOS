@@ -38,6 +38,75 @@ baze:
         mask: 0x4
         value: 0x4
 
+dooku:
+  dtb:
+    mt8189-skywalker-dooku-sku0.dtb:
+      sku: [0x0]
+    mt8189-skywalker-dooku-sku1.dtb:
+      sku: [0x1]
+    mt8189-skywalker-dooku-sku2.dtb:
+      sku: [0x2]
+    mt8189-skywalker-dooku-sku3.dtb:
+      sku: [0x3]
+    mt8189-skywalker-dooku-sku4.dtb:
+      sku: [0x4]
+    mt8189-skywalker-dooku-sku5.dtb:
+      sku: [0x5]
+    mt8189-skywalker-dooku-sku6.dtb:
+      sku: [0x6]
+    mt8189-skywalker-dooku-sku7.dtb:
+      sku: [0x7]
+    mt8189-skywalker-dooku-sku8.dtb:
+      sku: [0x8]
+    mt8189-skywalker-dooku-sku9.dtb:
+      sku: [0x9]
+    mt8189-skywalker-dooku-sku10.dtb:
+      sku: [0xa]
+    mt8189-skywalker-dooku-sku11.dtb:
+      sku: [0xb]
+    mt8189-skywalker-dooku-sku12.dtb:
+      sku: [0xc]
+    mt8189-skywalker-dooku-sku13.dtb:
+      sku: [0xd]
+    mt8189-skywalker-dooku-sku14.dtb:
+      sku: [0xe]
+    mt8189-skywalker-dooku-sku15.dtb:
+      sku: [0xf]
+    mt8189-skywalker-dooku-sku16.dtb:
+      sku: [0x10]
+    mt8189-skywalker-dooku-sku17.dtb:
+      sku: [0x11]
+    mt8189-skywalker-dooku-sku18.dtb:
+      sku: [0x12]
+    mt8189-skywalker-dooku-sku19.dtb:
+      sku: [0x13]
+    mt8189-skywalker-dooku-sku20.dtb:
+      sku: [0x14]
+    mt8189-skywalker-dooku-sku21.dtb:
+      sku: [0x15]
+    mt8189-skywalker-dooku-sku22.dtb:
+      sku: [0x16]
+    mt8189-skywalker-dooku-sku23.dtb:
+      sku: [0x17]
+    mt8189-skywalker-dooku-sku24.dtb:
+      sku: [0x18]
+    mt8189-skywalker-dooku-sku25.dtb:
+      sku: [0x19]
+    mt8189-skywalker-dooku-sku26.dtb:
+      sku: [0x1a]
+    mt8189-skywalker-dooku-sku27.dtb:
+      sku: [0x1b]
+    mt8189-skywalker-dooku-sku28.dtb:
+      sku: [0x1c]
+    mt8189-skywalker-dooku-sku29.dtb:
+      sku: [0x1d]
+    mt8189-skywalker-dooku-sku30.dtb:
+      sku: [0x1e]
+    mt8189-skywalker-dooku-sku31.dtb:
+      sku: [0x1f]
+    mt8189-skywalker-dooku-sku2147483647.dtb:
+      sku: [0x7FFFFFFF]
+
 grogu:
   dtb:
     mt8189-skywalker-grogu.dtb: {}

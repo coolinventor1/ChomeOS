@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e58939_f1888bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-12-08T01:19:52Z",
+      "side": 1,
+      "message": "Merge request to R144 had been approved in https://partnerissuetracker.corp.google.com/issues/463543105#comment8",
+      "revId": "90770c1c33b39444a59eb68f65043643420755df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47ffa96_3829731a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-12-09T07:02:25Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8695989104725809617) is being automatically retried for the following reasons:\n- Some tests are now retryable:strongbad-cq.hw.cq-minimal, trogdor-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "c3b82aa7d74f7782e7f3fd90008f24b7f1da9180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

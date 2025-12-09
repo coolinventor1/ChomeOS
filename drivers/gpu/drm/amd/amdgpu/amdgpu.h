@@ -1304,12 +1304,18 @@ int emu_soc_asic_init(struct amdgpu_device *adev);
 
 #define amdgpu_inc_vram_lost(adev) atomic_inc(&((adev)->vram_lost_counter));
 
+<<<<<<< HEAD   (fbb67948ee596bd9e4f5f0fab710ac6f0663469b CHROMIUM: Merge tag 'v6.1.154' into chromeos-6.1)
 #define BIT_MASK_UPPER(i) ((i) >= BITS_PER_LONG ? 0 : ~0UL << (i))
 #define for_each_inst(i, inst_mask)        \
 	for (i = ffs(inst_mask); i-- != 0; \
 	     i = ffs(inst_mask & BIT_MASK_UPPER(i + 1)))
 
+||||||| BASE   (7b34dc04e4ff0f37ba4ad8414f42abae9f8f68e4 Linux 6.1.154)
+=======
+#ifndef MIN
+>>>>>>> BRANCH (882efbdd9d34ebaf03da2dd0246f07f251b0aed2 Linux 6.1.155)
 #define MIN(X, Y) ((X) < (Y) ? (X) : (Y))
+#endif
 
 /* Common functions */
 bool amdgpu_device_has_job_running(struct amdgpu_device *adev);

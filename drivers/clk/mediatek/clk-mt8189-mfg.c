@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs mfg_cg_regs = {
 	.set_ofs = 0x4,
@@ -27,7 +27,7 @@ static const struct mtk_gate_regs mfg_cg_regs = {
 		.regs = &mfg_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
+		.flags = CLK_IGNORE_UNUSED,		\
 	}
 
 static const struct mtk_gate mfg_clks[] = {
@@ -36,7 +36,7 @@ static const struct mtk_gate mfg_clks[] = {
 
 static const struct mtk_clk_desc mfg_mcd = {
 	.clks = mfg_clks,
-	.num_clks = CLK_MFG_NR_CLK,
+	.num_clks = ARRAY_SIZE(mfg_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_mfg[] = {

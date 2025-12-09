@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs mm0_cg_regs = {
 	.set_ofs = 0x04,
@@ -33,7 +33,6 @@ static const struct mtk_gate_regs mm1_cg_regs = {
 		.regs = &mm0_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_MM1(_id, _name, _parent, _shift) {	\
@@ -43,7 +42,6 @@ static const struct mtk_gate_regs mm1_cg_regs = {
 		.regs = &mm1_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate mm_clks[] = {
@@ -92,7 +90,7 @@ static const struct mtk_gate mm_clks[] = {
 
 static const struct mtk_clk_desc mm_mcd = {
 	.clks = mm_clks,
-	.num_clks = CLK_MM_NR_CLK,
+	.num_clks = ARRAY_SIZE(mm_clks),
 };
 
 static const struct mtk_gate_regs gce_d_cg_regs = {
@@ -108,7 +106,6 @@ static const struct mtk_gate_regs gce_d_cg_regs = {
 		.regs = &gce_d_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate gce_d_clks[] = {
@@ -117,7 +114,7 @@ static const struct mtk_gate gce_d_clks[] = {
 
 static const struct mtk_clk_desc gce_d_mcd = {
 	.clks = gce_d_clks,
-	.num_clks = CLK_GCE_D_NR_CLK,
+	.num_clks = ARRAY_SIZE(gce_d_clks),
 };
 
 static const struct mtk_gate_regs gce_m_cg_regs = {
@@ -133,7 +130,6 @@ static const struct mtk_gate_regs gce_m_cg_regs = {
 		.regs = &gce_m_cg_regs,			\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_no_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 static const struct mtk_gate gce_m_clks[] = {
@@ -142,7 +138,7 @@ static const struct mtk_gate gce_m_clks[] = {
 
 static const struct mtk_clk_desc gce_m_mcd = {
 	.clks = gce_m_clks,
-	.num_clks = CLK_GCE_M_NR_CLK,
+	.num_clks = ARRAY_SIZE(gce_m_clks),
 };
 
 static const struct mtk_gate_regs mminfra_config0_cg_regs = {
@@ -158,23 +154,21 @@ static const struct mtk_gate_regs mminfra_config1_cg_regs = {
 };
 
 #define GATE_MMINFRA_CONFIG0(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &mminfra_config0_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
+		.id = _id,					\
+		.name = _name,					\
+		.parent_name = _parent,				\
+		.regs = &mminfra_config0_cg_regs,		\
+		.shift = _shift,				\
+		.ops = &mtk_clk_gate_ops_setclr,		\
 	}
 
 #define GATE_MMINFRA_CONFIG1(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &mminfra_config1_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
+		.id = _id,					\
+		.name = _name,					\
+		.parent_name = _parent,				\
+		.regs = &mminfra_config1_cg_regs,		\
+		.shift = _shift,				\
+		.ops = &mtk_clk_gate_ops_setclr,		\
 	}
 
 static const struct mtk_gate mminfra_config_clks[] = {
@@ -188,10 +182,10 @@ static const struct mtk_gate mminfra_config_clks[] = {
 
 static const struct mtk_clk_desc mminfra_config_mcd = {
 	.clks = mminfra_config_clks,
-	.num_clks = CLK_MMINFRA_CONFIG_NR_CLK,
+	.num_clks = ARRAY_SIZE(mminfra_config_clks),
 };
 
-static const struct of_device_id of_match_clk_mt8189_mmsys[] = {
+static const struct of_device_id of_match_clk_mt8189_dispsys[] = {
 	{ .compatible = "mediatek,mt8189-dispsys", .data = &mm_mcd },
 	{ .compatible = "mediatek,mt8189-gce-d", .data = &gce_d_mcd },
 	{ .compatible = "mediatek,mt8189-gce-m", .data = &gce_m_mcd },
@@ -199,13 +193,13 @@ static const struct of_device_id of_match_clk_mt8189_mmsys[] = {
 	{ /* sentinel */ }
 };
 
-static struct platform_driver clk_mt8189_mmsys_drv = {
+static struct platform_driver clk_mt8189_dispsys_drv = {
 	.probe = mtk_clk_simple_probe,
 	.driver = {
-		.name = "clk-mt8189-mmsys",
-		.of_match_table = of_match_clk_mt8189_mmsys,
+		.name = "clk-mt8189-dispsys",
+		.of_match_table = of_match_clk_mt8189_dispsys,
 	},
 };
 
-module_platform_driver(clk_mt8189_mmsys_drv);
+module_platform_driver(clk_mt8189_dispsys_drv);
 MODULE_LICENSE("GPL");

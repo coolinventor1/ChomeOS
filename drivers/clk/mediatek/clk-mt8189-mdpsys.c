@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,39 +12,27 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs mdp0_cg_regs = {
-	.set_ofs = 0x104,
-	.clr_ofs = 0x108,
-	.sta_ofs = 0x100,
+	.set_ofs = 0x04,
+	.clr_ofs = 0x08,
+	.sta_ofs = 0x00,
 };
 
 static const struct mtk_gate_regs mdp1_cg_regs = {
-	.set_ofs = 0x114,
-	.clr_ofs = 0x118,
-	.sta_ofs = 0x110,
+	.set_ofs = 0x14,
+	.clr_ofs = 0x18,
+	.sta_ofs = 0x10,
 };
 
-#define GATE_MDP0(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &mdp0_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_MDP0(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &mdp0_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
-#define GATE_MDP1(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &mdp1_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_MDP1(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &mdp1_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate mdp_clks[] = {
 	/* MDP0 */
@@ -80,13 +68,14 @@ static const struct mtk_gate mdp_clks[] = {
 
 static const struct mtk_clk_desc mdp_mcd = {
 	.clks = mdp_clks,
-	.num_clks = CLK_MDP_NR_CLK,
+	.num_clks = ARRAY_SIZE(mdp_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_mdpsys[] = {
 	{ .compatible = "mediatek,mt8189-mdpsys", .data = &mdp_mcd },
 	{ /* sentinel */ }
 };
+MODULE_DEVICE_TABLE(of, of_match_clk_mt8189_mdpsys);
 
 static struct platform_driver clk_mt8189_mdpsys_drv = {
 	.probe = mtk_clk_simple_probe,
@@ -97,4 +86,5 @@ static struct platform_driver clk_mt8189_mdpsys_drv = {
 };
 
 module_platform_driver(clk_mt8189_mdpsys_drv);
+MODULE_DESCRIPTION("MediaTek MT8189 mdpsys clocks driver");
 MODULE_LICENSE("GPL");

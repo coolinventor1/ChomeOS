@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,23 +12,17 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs impe_cg_regs = {
-	.set_ofs = 0xE08,
-	.clr_ofs = 0xE04,
-	.sta_ofs = 0xE00,
+	.set_ofs = 0x8,
+	.clr_ofs = 0x4,
+	.sta_ofs = 0x0,
 };
 
-#define GATE_IMPE(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &impe_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IMPE(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &impe_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 
 static const struct mtk_gate impe_clks[] = {
 	GATE_IMPE(CLK_IMPE_I2C0, "impe_i2c0", "i2c_sel", 0),
@@ -37,24 +31,18 @@ static const struct mtk_gate impe_clks[] = {
 
 static const struct mtk_clk_desc impe_mcd = {
 	.clks = impe_clks,
-	.num_clks = CLK_IMPE_NR_CLK,
+	.num_clks = ARRAY_SIZE(impe_clks),
 };
 
 static const struct mtk_gate_regs impen_cg_regs = {
-	.set_ofs = 0xE08,
-	.clr_ofs = 0xE04,
-	.sta_ofs = 0xE00,
+	.set_ofs = 0x8,
+	.clr_ofs = 0x4,
+	.sta_ofs = 0x0,
 };
 
-#define GATE_IMPEN(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &impen_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IMPEN(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &impen_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 
 static const struct mtk_gate impen_clks[] = {
 	GATE_IMPEN(CLK_IMPEN_I2C7, "impen_i2c7", "i2c_sel", 0),
@@ -63,24 +51,18 @@ static const struct mtk_gate impen_clks[] = {
 
 static const struct mtk_clk_desc impen_mcd = {
 	.clks = impen_clks,
-	.num_clks = CLK_IMPEN_NR_CLK,
+	.num_clks = ARRAY_SIZE(impen_clks),
 };
 
 static const struct mtk_gate_regs imps_cg_regs = {
-	.set_ofs = 0xE08,
-	.clr_ofs = 0xE04,
-	.sta_ofs = 0xE00,
+	.set_ofs = 0x8,
+	.clr_ofs = 0x4,
+	.sta_ofs = 0x0,
 };
 
-#define GATE_IMPS(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &imps_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IMPS(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &imps_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 
 static const struct mtk_gate imps_clks[] = {
 	GATE_IMPS(CLK_IMPS_I2C3, "imps_i2c3", "i2c_sel", 0),
@@ -91,33 +73,26 @@ static const struct mtk_gate imps_clks[] = {
 
 static const struct mtk_clk_desc imps_mcd = {
 	.clks = imps_clks,
-	.num_clks = CLK_IMPS_NR_CLK,
+	.num_clks = ARRAY_SIZE(imps_clks),
 };
 
 static const struct mtk_gate_regs impws_cg_regs = {
-	.set_ofs = 0xE08,
-	.clr_ofs = 0xE04,
-	.sta_ofs = 0xE00,
+	.set_ofs = 0x8,
+	.clr_ofs = 0x4,
+	.sta_ofs = 0x0,
 };
 
-#define GATE_IMPWS(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &impws_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IMPWS(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &impws_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 
 static const struct mtk_gate impws_clks[] = {
-	GATE_IMPWS(CLK_IMPWS_I2C2, "impws_i2c2",
-			"i2c_sel", 0),
+	GATE_IMPWS(CLK_IMPWS_I2C2, "impws_i2c2", "i2c_sel", 0),
 };
 
 static const struct mtk_clk_desc impws_mcd = {
 	.clks = impws_clks,
-	.num_clks = CLK_IMPWS_NR_CLK,
+	.num_clks = ARRAY_SIZE(impws_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_iic[] = {
@@ -127,6 +102,7 @@ static const struct of_device_id of_match_clk_mt8189_iic[] = {
 	{ .compatible = "mediatek,mt8189-iic-wrap-ws", .data = &impws_mcd },
 	{ /* sentinel */ }
 };
+MODULE_DEVICE_TABLE(of, of_match_clk_mt8189_iic);
 
 static struct platform_driver clk_mt8189_iic_drv = {
 	.probe = mtk_clk_simple_probe,
@@ -137,4 +113,5 @@ static struct platform_driver clk_mt8189_iic_drv = {
 };
 
 module_platform_driver(clk_mt8189_iic_drv);
+MODULE_DESCRIPTION("MediaTek MT8189 iic clocks driver");
 MODULE_LICENSE("GPL");

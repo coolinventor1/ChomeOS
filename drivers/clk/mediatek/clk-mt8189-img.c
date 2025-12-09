@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs imgsys1_cg_regs = {
 	.set_ofs = 0x4,
@@ -24,7 +24,7 @@ static const struct mtk_gate_regs imgsys1_cg_regs = {
 		.id = _id,				\
 		.name = _name,				\
 		.parent_name = _parent,			\
-		.regs = &imgsys1_cg_regs,			\
+		.regs = &imgsys1_cg_regs,		\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
 		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
@@ -39,7 +39,7 @@ static const struct mtk_gate imgsys1_clks[] = {
 
 static const struct mtk_clk_desc imgsys1_mcd = {
 	.clks = imgsys1_clks,
-	.num_clks = CLK_IMGSYS1_NR_CLK,
+	.num_clks = ARRAY_SIZE(imgsys1_clks),
 };
 
 static const struct mtk_gate_regs imgsys2_cg_regs = {
@@ -52,7 +52,7 @@ static const struct mtk_gate_regs imgsys2_cg_regs = {
 		.id = _id,				\
 		.name = _name,				\
 		.parent_name = _parent,			\
-		.regs = &imgsys2_cg_regs,			\
+		.regs = &imgsys2_cg_regs,		\
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_setclr,	\
 		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
@@ -69,7 +69,7 @@ static const struct mtk_gate imgsys2_clks[] = {
 
 static const struct mtk_clk_desc imgsys2_mcd = {
 	.clks = imgsys2_clks,
-	.num_clks = CLK_IMGSYS2_NR_CLK,
+	.num_clks = ARRAY_SIZE(imgsys2_clks),
 };
 
 static const struct mtk_gate_regs ipe_cg_regs = {
@@ -100,7 +100,7 @@ static const struct mtk_gate ipe_clks[] = {
 
 static const struct mtk_clk_desc ipe_mcd = {
 	.clks = ipe_clks,
-	.num_clks = CLK_IPE_NR_CLK,
+	.num_clks = ARRAY_SIZE(ipe_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_img[] = {

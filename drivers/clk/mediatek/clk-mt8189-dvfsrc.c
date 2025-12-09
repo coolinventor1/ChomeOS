@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs dvfsrc_top_cg_regs = {
 	.set_ofs = 0x0,
@@ -20,15 +20,9 @@ static const struct mtk_gate_regs dvfsrc_top_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_DVFSRC_TOP_FLAGS(_id, _name, _parent, _shift, _flags) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &dvfsrc_top_cg_regs,			\
-		.shift = _shift,			\
-		.flags = _flags,			\
-		.ops = &mtk_clk_gate_ops_no_setclr_inv,	\
-	}
+#define GATE_DVFSRC_TOP_FLAGS(_id, _name, _parent, _shift, _flags)		\
+	GATE_MTK_FLAGS(_id, _name, _parent, &dvfsrc_top_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_no_setclr_inv, _flags)
 
 static const struct mtk_gate dvfsrc_top_clks[] = {
 	GATE_DVFSRC_TOP_FLAGS(CLK_DVFSRC_TOP_DVFSRC_EN, "dvfsrc_dvfsrc_en",
@@ -37,7 +31,7 @@ static const struct mtk_gate dvfsrc_top_clks[] = {
 
 static const struct mtk_clk_desc dvfsrc_top_mcd = {
 	.clks = dvfsrc_top_clks,
-	.num_clks = CLK_DVFSRC_TOP_NR_CLK,
+	.num_clks = ARRAY_SIZE(dvfsrc_top_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_dvfsrc[] = {

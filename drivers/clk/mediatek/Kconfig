@@ -770,7 +770,7 @@ config COMMON_CLK_MT8188_WPESYS
 	  This driver supports MediaTek MT8188 Warp Engine clocks.
 
 config COMMON_CLK_MT8189
-	bool "Clock driver for MediaTek MT8189"
+	tristate "Clock driver for MediaTek MT8189"
 	depends on ARM64 || COMPILE_TEST
 	select COMMON_CLK_MEDIATEK
 	select COMMON_CLK_MEDIATEK_FHCTL

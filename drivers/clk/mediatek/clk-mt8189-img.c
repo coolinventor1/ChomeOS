@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs imgsys1_cg_regs = {
 	.set_ofs = 0x4,
@@ -20,15 +20,9 @@ static const struct mtk_gate_regs imgsys1_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_IMGSYS1(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &imgsys1_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_IMGSYS1(_id, _name, _parent, _shift)			\
+	GATE_MTK_FLAGS(_id, _name, _parent, &imgsys1_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate imgsys1_clks[] = {
 	GATE_IMGSYS1(CLK_IMGSYS1_LARB9, "imgsys1_larb9", "img1_sel", 0),
@@ -39,7 +33,7 @@ static const struct mtk_gate imgsys1_clks[] = {
 
 static const struct mtk_clk_desc imgsys1_mcd = {
 	.clks = imgsys1_clks,
-	.num_clks = CLK_IMGSYS1_NR_CLK,
+	.num_clks = ARRAY_SIZE(imgsys1_clks),
 };
 
 static const struct mtk_gate_regs imgsys2_cg_regs = {
@@ -48,15 +42,9 @@ static const struct mtk_gate_regs imgsys2_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_IMGSYS2(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &imgsys2_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_IMGSYS2(_id, _name, _parent, _shift)			\
+	GATE_MTK_FLAGS(_id, _name, _parent, &imgsys2_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate imgsys2_clks[] = {
 	GATE_IMGSYS2(CLK_IMGSYS2_LARB9, "imgsys2_larb9", "img1_sel", 0),
@@ -69,7 +57,7 @@ static const struct mtk_gate imgsys2_clks[] = {
 
 static const struct mtk_clk_desc imgsys2_mcd = {
 	.clks = imgsys2_clks,
-	.num_clks = CLK_IMGSYS2_NR_CLK,
+	.num_clks = ARRAY_SIZE(imgsys2_clks),
 };
 
 static const struct mtk_gate_regs ipe_cg_regs = {
@@ -78,15 +66,9 @@ static const struct mtk_gate_regs ipe_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_IPE(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &ipe_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_IPE(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &ipe_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate ipe_clks[] = {
 	GATE_IPE(CLK_IPE_LARB19, "ipe_larb19", "ipe_sel", 0),
@@ -100,7 +82,7 @@ static const struct mtk_gate ipe_clks[] = {
 
 static const struct mtk_clk_desc ipe_mcd = {
 	.clks = ipe_clks,
-	.num_clks = CLK_IPE_NR_CLK,
+	.num_clks = ARRAY_SIZE(ipe_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_img[] = {

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -18,7 +18,7 @@
 #include "clk-mux.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static DEFINE_SPINLOCK(mt8189_vlpclk_lock);
 
@@ -29,7 +29,7 @@ static const char * const vlp_26m_oscd10_parents[] = {
 
 static const char * const vlp_vadsp_vowpll_parents[] = {
 	"clk26m",
-	"vowpll_ck"
+	"vowpll"
 };
 
 static const char * const vlp_sspm_ulposc_parents[] = {
@@ -40,8 +40,8 @@ static const char * const vlp_sspm_ulposc_parents[] = {
 
 static const char * const vlp_aud_adc_parents[] = {
 	"clk26m",
-	"vowpll_ck",
-	"aud_adc_ext_ck",
+	"vowpll",
+	"aud_adc_ext",
 	"osc_d10"
 };
 
@@ -146,72 +146,99 @@ static const char * const vlp_camtg_parents[] = {
 static const struct mtk_mux vlp_ck_muxes[] = {
 	/* VLP_CLK_CFG_0 */
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_SCP_SEL, "vlp_scp_sel",
-			     vlp_scp_parents, 0x008, 0x00C, 0x010, 0, 4, 7, 0x04, 0),
+			     vlp_scp_parents, 0x008, 0x00c, 0x010,
+			     0, 4, 7, 0x04, 0),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_PWRAP_ULPOSC_SEL, "vlp_pwrap_osc_sel",
-			vlp_pwrap_ulposc_parents, 0x008, 0x00C, 0x010, 8, 3, 0x04, 1),
+			vlp_pwrap_ulposc_parents, 0x008, 0x00c, 0x010,
+			8, 3, 0x04, 1),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SPMI_P_MST_SEL, "vlp_spmi_p_sel",
-			vlp_spmi_p_parents, 0x008, 0x00C, 0x010, 16, 4, 0x04, 2),
+			vlp_spmi_p_parents, 0x008, 0x00c, 0x010,
+			16, 4, 0x04, 2),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_DVFSRC_SEL, "vlp_dvfsrc_sel",
-			vlp_26m_oscd10_parents, 0x008, 0x00C, 0x010, 24, 1, 0x04, 3),
+			vlp_26m_oscd10_parents, 0x008, 0x00c, 0x010,
+			24, 1, 0x04, 3),
 	/* VLP_CLK_CFG_1 */
 	MUX_CLR_SET_UPD(CLK_VLP_CK_PWM_VLP_SEL, "vlp_pwm_vlp_sel",
-			vlp_pwm_vlp_parents, 0x014, 0x018, 0x01C, 0, 3, 0x04, 4),
+			vlp_pwm_vlp_parents, 0x014, 0x018, 0x01c,
+			0, 3, 0x04, 4),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_AXI_VLP_SEL, "vlp_axi_vlp_sel",
-			vlp_axi_kp_parents, 0x014, 0x018, 0x01C, 8, 3, 0x04, 5),
+			vlp_axi_kp_parents, 0x014, 0x018, 0x01c,
+			8, 3, 0x04, 5),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SYSTIMER_26M_SEL, "vlp_timer_26m_sel",
-			vlp_26m_oscd10_parents, 0x014, 0x018, 0x01C, 16, 1, 0x04, 6),
+			vlp_26m_oscd10_parents, 0x014, 0x018, 0x01c,
+			16, 1, 0x04, 6),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SSPM_SEL, "vlp_sspm_sel",
-			vlp_sspm_parents, 0x014, 0x018, 0x01C, 24, 3, 0x04, 7),
+			vlp_sspm_parents, 0x014, 0x018, 0x01c,
+			24, 3, 0x04, 7),
 	/* VLP_CLK_CFG_2 */
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SSPM_F26M_SEL, "vlp_sspm_f26m_sel",
-			vlp_26m_oscd10_parents, 0x020, 0x024, 0x028, 0, 1, 0x04, 8),
+			vlp_26m_oscd10_parents, 0x020, 0x024, 0x028,
+			0, 1, 0x04, 8),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SRCK_SEL, "vlp_srck_sel",
-			vlp_26m_oscd10_parents, 0x020, 0x024, 0x028, 8, 1, 0x04, 9),
+			vlp_26m_oscd10_parents, 0x020, 0x024, 0x028,
+			8, 1, 0x04, 9),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_SPI_SEL, "vlp_scp_spi_sel",
-			vlp_scp_iic_spi_parents, 0x020, 0x024, 0x028, 16, 2, 0x04, 10),
+			vlp_scp_iic_spi_parents, 0x020, 0x024, 0x028,
+			16, 2, 0x04, 10),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_IIC_SEL, "vlp_scp_iic_sel",
-			vlp_scp_iic_spi_parents, 0x020, 0x024, 0x028, 24, 2, 0x04, 11),
+			vlp_scp_iic_spi_parents, 0x020, 0x024, 0x028,
+			24, 2, 0x04, 11),
 	/* VLP_CLK_CFG_3 */
-	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_SPI_HIGH_SPD_SEL, "vlp_scp_spi_hs_sel",
-			vlp_scp_iic_spi_parents, 0x02C, 0x030, 0x034, 0, 2, 0x04, 12),
-	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_IIC_HIGH_SPD_SEL, "vlp_scp_iic_hs_sel",
-			vlp_scp_iic_spi_parents, 0x02C, 0x030, 0x034, 8, 2, 0x04, 13),
+	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_SPI_HIGH_SPD_SEL,
+			"vlp_scp_spi_hs_sel",
+			vlp_scp_iic_spi_parents, 0x02c, 0x030, 0x034,
+			0, 2, 0x04, 12),
+	MUX_CLR_SET_UPD(CLK_VLP_CK_SCP_IIC_HIGH_SPD_SEL,
+			"vlp_scp_iic_hs_sel",
+			vlp_scp_iic_spi_parents, 0x02c, 0x030, 0x034,
+			8, 2, 0x04, 13),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_SSPM_ULPOSC_SEL, "vlp_sspm_ulposc_sel",
-			vlp_sspm_ulposc_parents, 0x02C, 0x030, 0x034, 16, 2, 0x04, 14),
+			vlp_sspm_ulposc_parents, 0x02c, 0x030, 0x034,
+			16, 2, 0x04, 14),
 	MUX_CLR_SET_UPD(CLK_VLP_CK_APXGPT_26M_SEL, "vlp_apxgpt_26m_sel",
-			vlp_26m_oscd10_parents, 0x02C, 0x030, 0x034, 24, 1, 0x04, 15),
+			vlp_26m_oscd10_parents, 0x02c, 0x030, 0x034,
+			24, 1, 0x04, 15),
 	/* VLP_CLK_CFG_4 */
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_VADSP_SEL, "vlp_vadsp_sel",
-			     vlp_vadsp_parents, 0x038, 0x03C, 0x040, 0, 3, 7, 0x04, 16),
-	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_VADSP_VOWPLL_SEL, "vlp_vadsp_vowpll_sel",
-			     vlp_vadsp_vowpll_parents, 0x038, 0x03C, 0x040, 8, 1, 15, 0x04, 17),
-	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_VADSP_UARTHUB_BCLK_SEL, "vlp_vadsp_uarthub_b_sel",
-			     vlp_vadsp_uarthub_b_parents, 0x038, 0x03C, 0x040,
-			     16, 2, 23, 0x04, 18),
+			     vlp_vadsp_parents, 0x038, 0x03c, 0x040,
+			     0, 3, 7, 0x04, 16),
+	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_VADSP_VOWPLL_SEL,
+			     "vlp_vadsp_vowpll_sel",
+			     vlp_vadsp_vowpll_parents, 0x038, 0x03c, 0x040,
+			     8, 1, 15, 0x04, 17),
+	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_VADSP_UARTHUB_BCLK_SEL,
+			     "vlp_vadsp_uarthub_b_sel",
+			     vlp_vadsp_uarthub_b_parents,
+			     0x038, 0x03c, 0x040, 16, 2, 23, 0x04, 18),
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_CAMTG0_SEL, "vlp_camtg0_sel",
-			     vlp_camtg_parents, 0x038, 0x03C, 0x040, 24, 4, 31, 0x04, 19),
+			     vlp_camtg_parents, 0x038, 0x03c, 0x040,
+			     24, 4, 31, 0x04, 19),
 	/* VLP_CLK_CFG_5 */
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_CAMTG1_SEL, "vlp_camtg1_sel",
-			     vlp_camtg_parents, 0x044, 0x048, 0x04C, 0, 4, 7, 0x04, 20),
+			     vlp_camtg_parents, 0x044, 0x048, 0x04c,
+			     0, 4, 7, 0x04, 20),
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_CAMTG2_SEL, "vlp_camtg2_sel",
-			     vlp_camtg_parents, 0x044, 0x048, 0x04C, 8, 4, 15, 0x04, 21),
+			     vlp_camtg_parents, 0x044, 0x048, 0x04c,
+			     8, 4, 15, 0x04, 21),
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_AUD_ADC_SEL, "vlp_aud_adc_sel",
-			     vlp_aud_adc_parents, 0x044, 0x048, 0x04C, 16, 2, 23, 0x04, 22),
+			     vlp_aud_adc_parents, 0x044, 0x048, 0x04c,
+			     16, 2, 23, 0x04, 22),
 	MUX_GATE_CLR_SET_UPD(CLK_VLP_CK_KP_IRQ_GEN_SEL, "vlp_kp_irq_sel",
-			     vlp_axi_kp_parents, 0x044, 0x048, 0x04C, 24, 3, 31, 0x04, 23),
+			     vlp_axi_kp_parents, 0x044, 0x048, 0x04c,
+			     24, 3, 31, 0x04, 23),
 };
 
 static const struct mtk_gate_regs vlp_ck_cg_regs = {
-	.set_ofs = 0x1F4,
-	.clr_ofs = 0x1F8,
-	.sta_ofs = 0x1F0,
+	.set_ofs = 0x1f4,
+	.clr_ofs = 0x1f8,
+	.sta_ofs = 0x1f0,
 };
 
 #define GATE_VLP_CK_FLAGS(_id, _name, _parent, _shift, _flag) {	\
 		.id = _id,				\
 		.name = _name,				\
 		.parent_name = _parent,			\
-		.regs = &vlp_ck_cg_regs,			\
+		.regs = &vlp_ck_cg_regs,		\
 		.shift = _shift,			\
 		.flags = _flag,				\
 		.ops = &mtk_clk_gate_ops_setclr_inv,	\
@@ -235,7 +262,7 @@ static const struct mtk_clk_desc vlpck_desc = {
 };
 
 static const struct of_device_id of_match_clk_mt8189_vlpck[] = {
-	{ .compatible = "mediatek,mt8189-vlp-ckgen", .data = &vlpck_desc },
+	{ .compatible = "mediatek,mt8189-vlpckgen", .data = &vlpck_desc },
 	{ /* sentinel */ }
 };
 

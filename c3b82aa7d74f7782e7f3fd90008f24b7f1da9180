@@ -33,6 +33,24 @@
       "message": "CQ failure should have nothing to do with this CL",
       "revId": "c3b82aa7d74f7782e7f3fd90008f24b7f1da9180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c16e41_d0cc3a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-12-09T07:49:13Z",
+      "side": 1,
+      "message": "Seem related to b/467180971",
+      "parentUuid": "7b87e88f_25d24fa3",
+      "revId": "c3b82aa7d74f7782e7f3fd90008f24b7f1da9180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01a1b1b_fc26ccbf",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-10T17:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f70743c_c09d721e",
+      "range": {
+        "startLine": 217,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 5
+      },
+      "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef84762_24e7a798",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36beba3_13ec6dd0",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-10T17:25:35Z",
+      "side": 1,
+      "message": "Yes, thank you for advice. Done for adding",
+      "parentUuid": "aef84762_24e7a798",
+      "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7817183_92f5222a",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-12-03T10:08:43Z",
       "side": 1,
       "message": "Why you need to move the position of this line?",
+      "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f07057d_d73ad6f5",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-10T17:25:35Z",
+      "side": 1,
+      "message": "After checking, the flow cause double unlock is coverity false alarm.\nSo remove the original modification.",
+      "parentUuid": "e7817183_92f5222a",
       "revId": "3c1b3801f3f9741179629eb424dc05e13b626c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e16e918_3918c51b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-10T10:12:08Z",
+      "side": 1,
+      "message": "Currently this config file is only used by Skywalker on v6.6 kernel. Rauru is using another config file. So it should be safe to land now.",
+      "revId": "0f4bfb931d4174115f13fc7ce69c87daa16b2751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9607035_db140d44",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-10T09:30:44Z",
+      "side": 1,
+      "message": "Do you test with normal boot? This property means that this regulator will be enabled when jumping to kernel, which I don\u0027t think it\u0027s guaranteed.",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afebd98_44c492f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-10T09:30:44Z",
+      "side": 1,
+      "message": "Why is this 5.9V instead of 5.8V?",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

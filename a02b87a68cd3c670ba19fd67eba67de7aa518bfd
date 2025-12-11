@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9097ce1_5a45fea3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-11T07:39:41Z",
+      "side": 1,
+      "message": "I mean remove the regulator-boot-on.",
+      "parentUuid": "6cf7faca_c32d5a32",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4afebd98_44c492f5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
         "patchSetId": 2

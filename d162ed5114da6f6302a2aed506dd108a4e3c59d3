@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973e6b29_4830f1a9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-11T15:09:54Z",
+      "side": 1,
+      "message": "@treapking@chromium.org Should we do this check in atomic_check callback?",
+      "range": {
+        "startLine": 571,
+        "startChar": 1,
+        "endLine": 574,
+        "endChar": 2
+      },
+      "revId": "d162ed5114da6f6302a2aed506dd108a4e3c59d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

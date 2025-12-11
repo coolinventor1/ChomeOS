@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cb0c95_ef95376d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-11T10:04:06Z",
+      "side": 1,
+      "message": "Can we upstream this patch?",
+      "revId": "49cec694288004ef7ce3eeb2ccb13c797f5df9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c789205_b27045ba",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-11T10:04:06Z",
+      "side": 1,
+      "message": "I think it\u0027s better to use `goto` to do the error handling here. You can also update the previous error handlings.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 2
+      },
+      "revId": "49cec694288004ef7ce3eeb2ccb13c797f5df9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

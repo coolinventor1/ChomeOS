@@ -85,6 +85,23 @@
       "message": "crrev.com/1556803 landed, retry to see if we are lucky to get this CL landed.",
       "revId": "c3b82aa7d74f7782e7f3fd90008f24b7f1da9180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d1a592_66434dee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-12-11T01:42:07Z",
+      "side": 1,
+      "message": "After syncing with sheriff - morg@google.com, we agree to chump this CL, but track CQ failure via b/467180971",
+      "revId": "c3b82aa7d74f7782e7f3fd90008f24b7f1da9180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

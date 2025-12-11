@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cf7faca_c32d5a32",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-12-11T07:35:19Z",
+      "side": 1,
+      "message": "Do you mean removing \"enable-gpios \u003d \u003c\u0026pio 14 GPIO_ACTIVE_HIGH\u003e;\"?",
+      "parentUuid": "8b55f4bc_f7587010",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4afebd98_44c492f5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
         "patchSetId": 2
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "Then please change the commit message.",
       "parentUuid": "99e215fc_45c6a425",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f97065_cfa31155",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-12-11T07:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166be4ad_afd5d99f",
       "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

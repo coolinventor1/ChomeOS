@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b55f4bc_f7587010",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-11T05:33:49Z",
+      "side": 1,
+      "message": "I guess this depends on the default value of pin14 set by AP firmware. I don\u0027t think we need this. Kernel should power on this regulator by itself.",
+      "parentUuid": "238d91ed_d1c7f912",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4afebd98_44c492f5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "9d7e3ca0_20a7917d",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166be4ad_afd5d99f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-11T05:33:49Z",
+      "side": 1,
+      "message": "Then please change the commit message.",
+      "parentUuid": "99e215fc_45c6a425",
       "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

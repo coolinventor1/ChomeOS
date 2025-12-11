@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52d84fd_c8a1405b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-11T07:07:30Z",
+      "side": 1,
+      "message": "Unnecessary blank line.",
+      "revId": "3c342fa29e06e471147b453e533bceb911820232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

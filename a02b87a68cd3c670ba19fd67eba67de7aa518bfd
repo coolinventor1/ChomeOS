@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "238d91ed_d1c7f912",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-12-11T01:33:20Z",
+      "side": 1,
+      "message": "I tested with normal mode, it is normal to boot and voltage is 5.9v",
+      "parentUuid": "f9607035_db140d44",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4afebd98_44c492f5",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-12-10T09:30:44Z",
       "side": 1,
       "message": "Why is this 5.9V instead of 5.8V?",
+      "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7e3ca0_20a7917d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-12-11T01:33:20Z",
+      "side": 1,
+      "message": "https://partnerissuetracker.corp.google.com/issues/432353024#comment20\n\nchanged to 5.9v",
+      "parentUuid": "4afebd98_44c492f5",
       "revId": "a02b87a68cd3c670ba19fd67eba67de7aa518bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

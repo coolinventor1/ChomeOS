@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2080b48a_e4708d9f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "need to return when dsi is not idle timeout.",
+      "parentUuid": "d15ad785_3f8c3b00",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 40
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c0bbec_5357ca39",
@@ -60,6 +84,30 @@
       "writtenOn": "2025-12-03T11:30:33Z",
       "side": 1,
       "message": "This initialization is not needed.",
+      "range": {
+        "startLine": 1060,
+        "startChar": 13,
+        "endLine": 1060,
+        "endChar": 16
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ab5fcd_dcbb7204",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c0bbec_5357ca39",
       "range": {
         "startLine": 1060,
         "startChar": 13,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d507a0bb_77d6f031",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921312f9_3172dbf9",
+      "range": {
+        "startLine": 1079,
+        "startChar": 2,
+        "endLine": 1079,
+        "endChar": 10
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "025e0c72_2afaca37",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-12-03T11:30:33Z",
       "side": 1,
       "message": "Is it safe to lower the timeout here? `mtk_dsi_host_send_cmd()` calls this function and doesn\u0027t check the return value.",
+      "range": {
+        "startLine": 1409,
+        "startChar": 0,
+        "endLine": 1409,
+        "endChar": 15
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c029557a_231f171e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "After checking internal, should rollback to the value.",
+      "parentUuid": "025e0c72_2afaca37",
       "range": {
         "startLine": 1409,
         "startChar": 0,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01eb8e62_f7913c47",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d7df56_48f8e731",
+      "range": {
+        "startLine": 1503,
+        "startChar": 13,
+        "endLine": 1503,
+        "endChar": 17
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eccce457_e8dec82d",
@@ -152,6 +272,30 @@
       "writtenOn": "2025-12-03T11:30:33Z",
       "side": 1,
       "message": "```suggestion\n\tu32 dsi_mode;\n```",
+      "range": {
+        "startLine": 1584,
+        "startChar": 13,
+        "endLine": 1584,
+        "endChar": 17
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547353de_13e1900d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccce457_e8dec82d",
       "range": {
         "startLine": 1584,
         "startChar": 13,
@@ -185,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec5e3b3_a777e7cf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "should add check log.",
+      "parentUuid": "2d2a773a_4669139f",
+      "range": {
+        "startLine": 1647,
+        "startChar": 2,
+        "endLine": 1647,
+        "endChar": 28
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f78a7a_556a5d4c",
@@ -198,6 +366,30 @@
       "writtenOn": "2025-12-03T11:30:33Z",
       "side": 1,
       "message": "dev_dbg",
+      "range": {
+        "startLine": 1648,
+        "startChar": 2,
+        "endLine": 1648,
+        "endChar": 10
+      },
+      "revId": "b7f3d999a6dbf5e045c9f4f3dc4a58d737021593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2ae51a_fdf88419",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2025-12-11T17:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f78a7a_556a5d4c",
       "range": {
         "startLine": 1648,
         "startChar": 2,

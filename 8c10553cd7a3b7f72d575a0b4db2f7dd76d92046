@@ -34,6 +34,24 @@
       "parentUuid": "ee4d3cc0_c103a079",
       "revId": "8c10553cd7a3b7f72d575a0b4db2f7dd76d92046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c176ef27_c7a7471c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 4007277
+      },
+      "writtenOn": "2025-12-11T04:25:24Z",
+      "side": 1,
+      "message": "Confirmed with Thermal RD, the only intended change was the target trip point temperature (85000 -\u003e 90000). I will simplify the DTS by removing all redundant thermal zone re-declarations as suggested in the next revision. Thanks!\"",
+      "parentUuid": "ee4d3cc0_c103a079",
+      "revId": "8c10553cd7a3b7f72d575a0b4db2f7dd76d92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

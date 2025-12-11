@@ -63,6 +63,7 @@ static void btmtk_coredump(struct hci_dev *hdev)
 {
 	int err;
 
+ bt_dev_err(hdev, "btmtk trigger coredump");
 	err = __hci_cmd_send(hdev, 0xfd5b, 0, NULL);
 	if (err < 0)
 		bt_dev_err(hdev, "Coredump failed (%d)", err);
@@ -606,6 +607,17 @@ static int btmtk_usb_hci_wmt_sync(struct hci_dev *hdev,
 		goto err_free_wc;
 	}
 
+/* Chris debug: print WMT cmd data */
+{
+	int i;
+	char buf[256*3 + 1] = {0};
+	int len = hlen;
+	int n = 0;
+	for (i = 0; i < len && n < sizeof(buf) - 3; i++)
+		n += snprintf(buf + n, sizeof(buf) - n, "%02X", ((u8 *)wc)[i]);
+	bt_dev_info(hdev, "btmtk debug WMT cmd (%d bytes) %s", len, buf);
+}
+
 	/* Submit control IN URB on demand to process the WMT event */
 	err = btmtk_usb_submit_wmt_recv_urb(hdev);
 
@@ -638,6 +650,16 @@ static int btmtk_usb_hci_wmt_sync(struct hci_dev *hdev,
 
 	/* Parse and handle the return WMT event */
 	wmt_evt = (struct btmtk_hci_wmt_evt *)data->evt_skb->data;
+/* Chris debug */
+{
+	int i;
+	char buf[256*3 + 1] = {0};
+	int len = data->evt_skb->len;
+	int n = 0;
+	for (i = 0; i < len && n < sizeof(buf) - 3; i++)
+		n +=snprintf(buf + n, sizeof(buf) - n, "%02X", ((u8 *)wmt_evt)[i]);
+	bt_dev_info(hdev, "btmtk debug WMT event (%d bytes) %s", len, buf);
+}
 	if (wmt_evt->whdr.op != hdr->op) {
 		bt_dev_err(hdev, "Wrong op received %d expected %d",
 			   wmt_evt->whdr.op, hdr->op);
@@ -786,6 +808,31 @@ err_free_buf:
 	return err;
 }
 EXPORT_SYMBOL_GPL(btmtk_usb_reg_read);
+
+int btmtk_usb_reg_write(struct hci_dev *hdev, u32 reg, u32 val, u32 mask)
+{
+        struct btmtk_hci_wmt_params wmt_params;
+        const struct reg_write_cmd reg_write = {
+                .type = 1,
+                .num = 1,
+                .addr = cpu_to_le32(reg),
+                .data = cpu_to_le32(val),
+                .mask = cpu_to_le32(mask),
+        };
+        int err, status;
+
+        wmt_params.op = BTMTK_WMT_REGISTER;
+        wmt_params.flag = BTMTK_WMT_REG_WRITE;
+        wmt_params.dlen = sizeof(reg_write);
+        wmt_params.data = &reg_write;
+        wmt_params.status = &status;
+
+        err = btmtk_usb_hci_wmt_sync(hdev, &wmt_params);
+        if (err < 0)
+                bt_dev_err(hdev, "Failed to write reg (%d)", err);
+
+        return err;
+}
 
 int btmtk_usb_id_get(struct hci_dev *hdev, u32 reg, u32 *id)
 {
@@ -1214,14 +1261,20 @@ int btmtk_usb_setup(struct hci_dev *hdev)
 		if (err < 0) {
 			bt_dev_err(hdev, "Failed to set up firmware (%d)", err);
 			clear_bit(BTMTK_FIRMWARE_LOADED, &btmtk_data->flags);
+			btmtk_coredump(hdev);
 			return err;
 		}
+
+		/* Chris Change pinmux */
+		btmtk_usb_reg_write(hdev, 0x70005050, 0x00010000, ~0);
 
 		/* It's Device EndPoint Reset Option Register */
 		err = btmtk_usb_uhw_reg_write(hdev, MTK_EP_RST_OPT,
 					      MTK_EP_RST_IN_OUT_OPT);
-		if (err < 0)
+		if (err < 0) {
+			btmtk_coredump(hdev);
 			return err;
+		}
 
 		/* Enable Bluetooth protocol */
 		param = 1;
@@ -1234,6 +1287,7 @@ int btmtk_usb_setup(struct hci_dev *hdev)
 		err = btmtk_usb_hci_wmt_sync(hdev, &wmt_params);
 		if (err < 0) {
 			bt_dev_err(hdev, "Failed to send wmt func ctrl (%d)", err);
+			btmtk_coredump(hdev);
 			return err;
 		}
 

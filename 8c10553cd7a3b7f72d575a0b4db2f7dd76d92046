@@ -52,6 +52,24 @@
       "parentUuid": "ee4d3cc0_c103a079",
       "revId": "8c10553cd7a3b7f72d575a0b4db2f7dd76d92046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2472351_3701a46c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-yoda.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-12T03:38:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c176ef27_c7a7471c",
+      "revId": "8c10553cd7a3b7f72d575a0b4db2f7dd76d92046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

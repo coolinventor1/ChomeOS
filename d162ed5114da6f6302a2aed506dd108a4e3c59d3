@@ -22,6 +22,30 @@
       },
       "revId": "d162ed5114da6f6302a2aed506dd108a4e3c59d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd8b78b_dd95a2b8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-12T03:49:24Z",
+      "side": 1,
+      "message": "I guess so. Also, the caller of this function doesn\u0027t check its return value, so returning an error doesn\u0027t help. And `.atomic_enable()` can\u0027t fail, so we shouldn\u0027t try to return an error here.\n\nI believe it makes more sense to move this to `.atomic-check()`.",
+      "parentUuid": "973e6b29_4830f1a9",
+      "range": {
+        "startLine": 571,
+        "startChar": 1,
+        "endLine": 574,
+        "endChar": 2
+      },
+      "revId": "d162ed5114da6f6302a2aed506dd108a4e3c59d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

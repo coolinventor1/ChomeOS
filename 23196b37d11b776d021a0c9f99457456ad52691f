@@ -16,6 +16,24 @@
       "message": "We need a `BUG\u003d` field. What does this patch fix? If there\u0027s not tracking bug, you can either create one or add `BUG\u003dNone`.",
       "revId": "23196b37d11b776d021a0c9f99457456ad52691f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45816fe_07efde56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3660090
+      },
+      "writtenOn": "2025-12-12T01:47:56Z",
+      "side": 1,
+      "message": "add BUG\u003dNone",
+      "parentUuid": "835ddffb_df82262f",
+      "revId": "23196b37d11b776d021a0c9f99457456ad52691f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

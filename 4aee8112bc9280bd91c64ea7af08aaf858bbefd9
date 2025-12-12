@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2b2b22_560008db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-12T03:58:46Z",
+      "side": 1,
+      "message": "Let\u0027s put `BUG\u003d` along with other `CAPITAL_LETTERS\u003d` fields.\n\n```suggestion\nBUG\u003dNone\nTEST\u003demerge-skywalker chromeos-kernel-6_6\nUPSTREAM-TASK\u003db:439531909\n\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "4aee8112bc9280bd91c64ea7af08aaf858bbefd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

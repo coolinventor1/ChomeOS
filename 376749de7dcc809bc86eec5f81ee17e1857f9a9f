@@ -33,6 +33,24 @@
       "message": "strongbad-cq.hw.cq-minimal failure: b/467269963",
       "revId": "376749de7dcc809bc86eec5f81ee17e1857f9a9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5da0e60_0dbdcf1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-12T02:00:41Z",
+      "side": 1,
+      "message": "Added `Disallow-Recycled-Builds: strongbad-cq, trogdor-cq`",
+      "parentUuid": "a7793ce1_8bc7d540",
+      "revId": "376749de7dcc809bc86eec5f81ee17e1857f9a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

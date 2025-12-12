@@ -34,6 +34,24 @@
       "parentUuid": "b5509902_bf5791bd",
       "revId": "d50681d5da761aecc6e7675f5699cfe73ba29f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4191951f_d761bfd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-12-12T08:34:29Z",
+      "side": 1,
+      "message": "Please ping on the CL on the next merge window.",
+      "parentUuid": "009bb5d5_be9508e1",
+      "revId": "d50681d5da761aecc6e7675f5699cfe73ba29f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

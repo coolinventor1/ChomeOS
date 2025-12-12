@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d8051b1_bcf81d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-12T03:50:47Z",
+      "side": 1,
+      "message": "Yes. The driver is already upstreamed, so we should be able to send the patch to the mailing list now.",
+      "parentUuid": "2904305f_6af36f0d",
+      "revId": "49cec694288004ef7ce3eeb2ccb13c797f5df9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c789205_b27045ba",
         "filename": "drivers/pwm/pwm-mtk-disp.c",
         "patchSetId": 3

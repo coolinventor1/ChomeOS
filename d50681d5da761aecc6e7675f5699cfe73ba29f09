@@ -16,6 +16,24 @@
       "message": "What is the context for the CL to be landed out of merge window?",
       "revId": "d50681d5da761aecc6e7675f5699cfe73ba29f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009bb5d5_be9508e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-12T07:30:00Z",
+      "side": 1,
+      "message": "It seems that this is only fix the 0.5s boot time regression. After discussing with treapking@, we think it\u0027s not severe. Let\u0027s wait for the next merge window.",
+      "parentUuid": "b5509902_bf5791bd",
+      "revId": "d50681d5da761aecc6e7675f5699cfe73ba29f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

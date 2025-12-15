@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f6d579_57a968d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-15T08:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ebc40fa_a0a0b99e",
+      "revId": "bf59289c05478c2c49376826ad054631d738570b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb2941f_a544af6b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-12-15T07:50:59Z",
       "side": 1,
       "message": "Can we only add this node on the skus that actually have a keyboard backlight? like mt8189-skywalker-obiwan-kb-backlight.dtso.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "bf59289c05478c2c49376826ad054631d738570b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a01bfb8_80ec5767",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-dooku-kb-no-backlight.dtso",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-15T08:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb2941f_a544af6b",
       "range": {
         "startLine": 11,
         "startChar": 0,

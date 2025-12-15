@@ -16,6 +16,24 @@
       "message": "Wondering if we also need to change `value`",
       "revId": "70df166474c342073e58e2be297fe47d996a1dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41cf7c1_e85d7308",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-15T09:47:52Z",
+      "side": 1,
+      "message": "Change to 0x0.",
+      "parentUuid": "e191fcd3_af2ff533",
+      "revId": "70df166474c342073e58e2be297fe47d996a1dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

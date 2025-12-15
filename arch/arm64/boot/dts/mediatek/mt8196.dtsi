@@ -593,6 +593,12 @@
 			no-map;
 		};
 
+		scp_mem_reserved: scp@90900000 {
+			compatible = "shared-dma-pool";
+			reg = <0 0x90900000 0 0x2900000>;
+			no-map;
+		};
+
 		apu_reserve_memory: apu-reserve-memory@95000000 {
 			compatible = "mediatek,apu-resv-mem";
 			reg = <0 0x95000000 0 0x1400000>;
@@ -3361,6 +3367,18 @@
 			reg = <0 0x1c400000 0 0x1000>;
 			interrupts = <GIC_SPI 813 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk13m>;
+		};
+
+		scp: scp@1c800000 {
+			compatible = "mediatek,mt8196-scp";
+			reg = <0 0x1c800000 0 0x360000>,
+			      <0 0x1cf20000 0 0xe0000>;
+			reg-names = "sram", "cfg";
+			interrupts = <GIC_SPI 424 IRQ_TYPE_LEVEL_HIGH 0>;
+			memory-region = <&scp_mem_reserved>;
+			clocks = <&vlp_cksys_clk CLK_VLP_CK_SCP_SEL>;
+			clock-names = "scp_sel";
+			status = "disabled";
 		};
 
 		smi_disp_common: smi-comm@30020000 {

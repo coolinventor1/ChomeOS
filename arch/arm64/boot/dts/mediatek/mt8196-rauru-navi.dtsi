@@ -234,6 +234,11 @@
 	status = "okay";
 };
 
+&scp {
+	firmware-name = "mediatek/mt8196/scp.img";
+	status = "okay";
+};
+
 &sound {
 	compatible = "mediatek,mt8196-rt5682s-sound";
 	model = "mt8196_tas2563_5682";

@@ -184,6 +184,16 @@ static void mt8192_scp_reset_deassert(struct mtk_scp *scp)
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_CLR);
 }
 
+static void mt8196_scp_reset_assert(struct mtk_scp *scp)
+{
+	writel(1, scp->reg_base + MT8196_SMP_SW_RSTN_SET);
+}
+
+static void mt8196_scp_reset_deassert(struct mtk_scp *scp)
+{
+	writel(1, scp->reg_base + MT8196_SMP_SW_RSTN_CLR);
+}
+
 static void mt8183_scp_irq_handler(struct mtk_scp *scp)
 {
 	u32 scp_to_host;
@@ -349,6 +359,20 @@ static int mt8195_scp_clk_get(struct mtk_scp *scp)
 	return 0;
 }
 
+static int mt8196_scp_clk_get(struct mtk_scp *scp)
+{
+	struct device *dev = scp->dev;
+	int ret = 0;
+
+	scp->clk = devm_clk_get(dev, "scp_sel");
+	if (IS_ERR(scp->clk)) {
+		dev_err(dev, "Failed to get clock\n");
+		ret = PTR_ERR(scp->clk);
+	}
+
+	return ret;
+}
+
 static int mt8183_scp_before_load(struct mtk_scp *scp)
 {
 	/* Clear SCP to host interrupt */
@@ -464,6 +488,38 @@ static int mt8195_scp_before_load(struct mtk_scp *scp)
 	scp_sram_power_on(scp->reg_base + MT8192_L1TCM_SRAM_PDN,
 			  MT8195_L1TCM_SRAM_PDN_RESERVED_RSI_BITS);
 	scp_sram_power_on(scp->reg_base + MT8192_CPU0_SRAM_PD, 0);
+
+	/* enable MPU for all memory regions */
+	writel(0xff, scp->reg_base + MT8192_CORE0_MEM_ATT_PREDEF);
+
+	return 0;
+}
+
+static int mt8196_scp_before_load(struct mtk_scp *scp)
+{
+	/* clear SPM interrupt, SCP2SPM_IPC_CLR */
+	writel(0xff, scp->reg_base + MT8189_SCP2SPM_IPC_CLR);
+
+	writel(1, scp->reg_base + MT8196_SMP_SW_RSTN_SET);
+
+	/* enable SRAM clock */
+	scp_sram_power_on(scp->reg_base + MT8192_L2TCM_SRAM_PD_0, 0);
+	scp_sram_power_on(scp->reg_base + MT8192_L2TCM_SRAM_PD_1, 0);
+	scp_sram_power_on(scp->reg_base + MT8192_L2TCM_SRAM_PD_2, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_L2TCM_SRAM_PD_3, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_L2TCM_SRAM_PD_4, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_L2TCM_SRAM_PD_5, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_L2TCM_SRAM_PD_6, 0);
+
+	/* enable L1 cache SRAM clock */
+	scp_sram_power_on(scp->reg_base + MT8192_CPU0_SRAM_PD, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_CPU1_SRAM_PD, 0);
+
+	/* enable L2 cache SRAM clock */
+	scp_sram_power_on(scp->reg_base + MT8196_CPU0_L2_SRAM_PD_0, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_CPU0_L2_SRAM_PD_1, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_CPU1_L2_SRAM_PD_0, 0);
+	scp_sram_power_on(scp->reg_base + MT8196_CPU1_L2_SRAM_PD_1, 0);
 
 	/* enable MPU for all memory regions */
 	writel(0xff, scp->reg_base + MT8192_CORE0_MEM_ATT_PREDEF);
@@ -638,6 +694,31 @@ static void mt8195_scp_stop(struct mtk_scp *scp)
 	scp_sram_power_off(scp->reg_base + MT8192_L1TCM_SRAM_PDN,
 			   MT8195_L1TCM_SRAM_PDN_RESERVED_RSI_BITS);
 	scp_sram_power_off(scp->reg_base + MT8192_CPU0_SRAM_PD, 0);
+
+	/* Disable SCP watchdog */
+	writel(0, scp->reg_base + MT8192_CORE0_WDT_CFG);
+}
+
+static void mt8196_scp_stop(struct mtk_scp *scp)
+{
+	/* Disable SRAM clock */
+	scp_sram_power_off(scp->reg_base + MT8192_L2TCM_SRAM_PD_0, 0);
+	scp_sram_power_off(scp->reg_base + MT8192_L2TCM_SRAM_PD_1, 0);
+	scp_sram_power_off(scp->reg_base + MT8192_L2TCM_SRAM_PD_2, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_L2TCM_SRAM_PD_3, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_L2TCM_SRAM_PD_4, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_L2TCM_SRAM_PD_5, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_L2TCM_SRAM_PD_6, 0);
+	
+	/* disable L1 cache SRAM clock */
+	scp_sram_power_off(scp->reg_base + MT8192_CPU0_SRAM_PD, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_CPU1_SRAM_PD, 0);
+
+	/* disable L2 cache SRAM clock */
+	scp_sram_power_off(scp->reg_base + MT8196_CPU0_L2_SRAM_PD_0, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_CPU0_L2_SRAM_PD_1, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_CPU1_L2_SRAM_PD_0, 0);
+	scp_sram_power_off(scp->reg_base + MT8196_CPU1_L2_SRAM_PD_1, 0);
 
 	/* Disable SCP watchdog */
 	writel(0, scp->reg_base + MT8192_CORE0_WDT_CFG);
@@ -1036,6 +1117,24 @@ static const struct mtk_scp_of_data mt8195_of_data = {
 	.scp_to_host_ipc_int_bit = MT8192_SCP_IPC_INT_BIT,
 };
 
+static const struct mtk_scp_of_data mt8196_of_data = {
+	.scp_clk_get = mt8196_scp_clk_get,
+	.scp_before_load = mt8196_scp_before_load,
+	.scp_irq_handler = mt8192_scp_irq_handler,
+	.scp_reset_assert = mt8196_scp_reset_assert,
+	.scp_reset_deassert = mt8196_scp_reset_deassert,
+	.scp_stop = mt8196_scp_stop,
+	.scp_da_to_va = mt8192_scp_da_to_va,
+	.host_to_scp_reg = MT8192_GIPC_IN_SET,
+	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
+	.scp_to_host_ipc_set_reg = MT8189_SCP2APMCU_IPC_SET,
+	.scp_to_host_ipc_clr_reg = MT8189_SCP2APMCU_IPC_CLR,
+	.scp_to_host_ipc_int_bit = MT8189_SCP_IPC_INT_BIT,
+	.scp_to_spm_ipc_clr_reg = MT8189_SCP2SPM_IPC_CLR,
+	.scp_secure_domain_reg = MT8189_SCP_SECURE_DOMAIN,
+	.scp_domain_value = MT8189_SCP_DOMAIN_VAL,
+};
+
 static const struct of_device_id mtk_scp_of_match[] = {
 	{ .compatible = "mediatek,mt8183-scp", .data = &mt8183_of_data },
 	{ .compatible = "mediatek,mt8186-scp", .data = &mt8186_of_data },
@@ -1043,6 +1142,7 @@ static const struct of_device_id mtk_scp_of_match[] = {
 	{ .compatible = "mediatek,mt8189-scp", .data = &mt8189_of_data },
 	{ .compatible = "mediatek,mt8192-scp", .data = &mt8192_of_data },
 	{ .compatible = "mediatek,mt8195-scp", .data = &mt8195_of_data },
+	{ .compatible = "mediatek,mt8196-scp", .data = &mt8196_of_data },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_scp_of_match);

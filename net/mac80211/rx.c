@@ -3198,6 +3198,25 @@ ieee80211_rx_h_mgmt_check(struct ieee80211_rx_data *rx)
 	if (!ieee80211_is_mgmt(mgmt->frame_control))
 		return RX_DROP_MONITOR;
 
+<<<<<<< HEAD   (5fe84eea5d25d3c17d377b12827659484eaa2e1b CHROMIUM: iwl7000: mac80211: Discard Beacon frames to non-br)
+||||||| BASE   (fcb0f50210d5ee522ddea39a8cf5bc71aab93b41 CHROMIUM: config: Fix DPM watchdog clashing with hardware wa)
+	/* drop too small action frames */
+	if (ieee80211_is_action(mgmt->frame_control) &&
+	    rx->skb->len < IEEE80211_MIN_ACTION_SIZE)
+		return RX_DROP_U_RUNT_ACTION;
+
+=======
+	/* drop too small action frames */
+	if (ieee80211_is_action(mgmt->frame_control) &&
+	    rx->skb->len < IEEE80211_MIN_ACTION_SIZE)
+		return RX_DROP_U_RUNT_ACTION;
+
+	/* Drop non-broadcast Beacon frames */
+	if (ieee80211_is_beacon(mgmt->frame_control) &&
+	    !is_broadcast_ether_addr(mgmt->da))
+		return RX_DROP_MONITOR;
+
+>>>>>>> CHANGE (a14f4ce354f972d762d5a10fc184c1eb24d622e8 BACKPORT: wifi: mac80211: Discard Beacon frames to non-broad)
 	if (rx->sdata->vif.type == NL80211_IFTYPE_AP &&
 	    ieee80211_is_beacon(mgmt->frame_control) &&
 	    !(rx->flags & IEEE80211_RX_BEACON_REPORTED)) {

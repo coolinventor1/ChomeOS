@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce41f5e_7cf0a305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-16T07:24:43Z",
+      "side": 1,
+      "message": "Please help send Commit-Queue. ODM is not a committer in factory.B. Thanks",
+      "revId": "d7a01d19aa79272b8f7cf6cdbc5b679ecb4ef18b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

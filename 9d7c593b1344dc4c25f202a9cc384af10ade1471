@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d180b636_876e7116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-12-16T06:14:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f936320_507d4ac3",
+      "revId": "9d7c593b1344dc4c25f202a9cc384af10ade1471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac41d86d_e683208d",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78827cd_a8bee612",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ccorr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-12-16T06:14:38Z",
+      "side": 1,
+      "message": "in this function, cmdq_pkt is NULL , mtk_ddp_write will still call writel.",
+      "parentUuid": "ac41d86d_e683208d",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 7
+      },
+      "revId": "9d7c593b1344dc4c25f202a9cc384af10ade1471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b510c6_ba1b1100",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-12-16T03:21:49Z",
       "side": 1,
       "message": "This change is not mentioned in the commit message. Why is this needed? Should we split it into another patch, or at least document it in the commit message?",
+      "range": {
+        "startLine": 329,
+        "startChar": 12,
+        "endLine": 329,
+        "endChar": 18
+      },
+      "revId": "9d7c593b1344dc4c25f202a9cc384af10ade1471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e3791b_6c1689f2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2025-12-16T06:14:38Z",
+      "side": 1,
+      "message": "ok I will split it into another patch",
+      "parentUuid": "83b510c6_ba1b1100",
       "range": {
         "startLine": 329,
         "startChar": 12,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bad83f_716d7e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4310963
+      },
+      "writtenOn": "2025-12-16T20:58:49Z",
+      "side": 1,
+      "message": "Verified on lindar-rev3 with tast.graphics.GFXBench.vm.",
+      "revId": "78c3e2d627c47f569b9d35e0ed080c94c31cba16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

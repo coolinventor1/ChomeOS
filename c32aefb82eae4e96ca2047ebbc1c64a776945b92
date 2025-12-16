@@ -16,6 +16,23 @@
       "message": "Merge approved at b/414703854#comment28",
       "revId": "c32aefb82eae4e96ca2047ebbc1c64a776945b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b742b9d_540fd41c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-16T06:49:36Z",
+      "side": 1,
+      "message": "Add Tzung-bi because Masami is already on vacation.",
+      "revId": "c32aefb82eae4e96ca2047ebbc1c64a776945b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

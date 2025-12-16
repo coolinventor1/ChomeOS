@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb7701e_7b7adba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-16T00:03:09Z",
+      "side": 1,
+      "message": "Hi Code owner,\nPLease help give approve. Thanks",
+      "revId": "bebd67586e21824093a38a5be3dbafde233cc67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

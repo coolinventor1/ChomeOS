@@ -285,6 +285,7 @@ void mtk_ovl_stop(struct device *dev)
 static void mtk_ovl_set_afbc(struct mtk_disp_ovl *ovl, struct cmdq_pkt *cmdq_pkt,
 			     int idx, bool enabled)
 {
+	pr_info("--> AFBC support flow %s %d\n",__func__, __LINE__);
 	mtk_ddp_write_mask(cmdq_pkt, enabled ? OVL_LAYER_AFBC_EN(idx) : 0,
 			   &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_DATAPATH_CON, OVL_LAYER_AFBC_EN(idx));
@@ -479,6 +480,7 @@ static void mtk_ovl_afbc_layer_config(struct mtk_disp_ovl *ovl,
 	unsigned int hdr_addr = pending->hdr_addr;
 
 	if (pending->modifier != DRM_FORMAT_MOD_LINEAR) {
+		pr_info("--> AFBC support flow %s %d modifier %d\n",__func__, __LINE__, pending->modifier);
 		mtk_ddp_write_relaxed(cmdq_pkt, hdr_addr, &ovl->cmdq_reg, ovl->regs,
 				      DISP_REG_OVL_HDR_ADDR(ovl, idx));
 		mtk_ddp_write_relaxed(cmdq_pkt,

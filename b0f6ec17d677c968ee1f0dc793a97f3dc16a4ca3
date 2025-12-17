@@ -16,6 +16,24 @@
       "message": "In patchset 1, there are some modifications at mtk_disp_gamma.c that relays the gamma module when `gamma_lut` is 0. This is removed in a later patchset. Is this expected?\nI guess it\u0027s removed along with changing the driver data for mt8189.",
       "revId": "b0f6ec17d677c968ee1f0dc793a97f3dc16a4ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09ed536_0717f6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-17T04:21:27Z",
+      "side": 1,
+      "message": "Okay, I just saw CL:7263205.\n\nI think you want to move the `writel(GAMMA_RELAY_MODE, gamma-\u003eregs + DISP_GAMMA_CFG);` part back to this CL, and only change the driver data in CL:7263205.",
+      "parentUuid": "c286cebb_a2c738ad",
+      "revId": "b0f6ec17d677c968ee1f0dc793a97f3dc16a4ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

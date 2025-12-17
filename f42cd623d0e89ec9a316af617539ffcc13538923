@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd134132_661f78ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2025-12-17T06:32:48Z",
+      "side": 1,
+      "message": "Missed the CL to the factory-skywalker-16393.B-chromeos-6.6 branch. And fixed the conflict when cherry-picked. Please help to confirm if any. Thanks.",
+      "revId": "f42cd623d0e89ec9a316af617539ffcc13538923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

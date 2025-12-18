@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74525390_e9321af9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-12-18T00:09:10Z",
+      "side": 1,
+      "message": "@kangyang@qti-qualcomm.corp-partner.google.com, let make sure the commit message has all the info from the upstream version.",
+      "parentUuid": "4d0f0dfb_53fbad86",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8fd6a77_0cd57667",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-06T02:16:14Z",
       "side": 1,
       "message": "Conventionally, ChromeOS kernel branches only uses \"BACKPORT: \" prefix if the commit is conflicted and from upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb5b1b4_ed84f155",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-12-18T00:09:10Z",
+      "side": 1,
+      "message": "@kangyang@qti-qualcomm.corp-partner.google.com, let\u0027s remove the `UPSTREAM:` tag here and keep only the `BACKPORT:`",
+      "parentUuid": "b8fd6a77_0cd57667",
       "range": {
         "startLine": 7,
         "startChar": 10,
@@ -77,6 +119,24 @@
       "writtenOn": "2025-08-06T02:16:14Z",
       "side": 1,
       "message": "The original commit c256a94d1b1b doesn\u0027t have the change.",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445c9e64_5d32b954",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-12-18T00:09:10Z",
+      "side": 1,
+      "message": "@kangyang@qti-qualcomm.corp-partner.google.com, let\u0027s remove this, thanks!",
+      "parentUuid": "7f8358b8_bf76858d",
       "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

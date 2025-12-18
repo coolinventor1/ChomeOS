@@ -13,7 +13,7 @@
 		status = "disabled";
 	};
 
-	/delete-node/ rt9123;
+	/delete-node/ rt9123p;
 
 	rt1019p: audio-codec {
 		compatible = "realtek,rt1019p";

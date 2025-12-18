@@ -178,7 +178,7 @@
 		};
 	};
 
-	rt9123: audio-codec {
+	rt9123p: audio-codec {
 		compatible = "richtek,rt9123p";
 		pinctrl-names = "default";
 		pinctrl-0 = <&audio_spk_en_pins>;
@@ -1709,7 +1709,7 @@ ap_i2c_tchpad: &i2c7 {
 
 &sound {
 	compatible = "mediatek,mt8189-nau8825-sound";
-	model = "mt8189_rt9123_8825";
+	model = "mt8189_rt9123p_8825";
 	status = "okay";
 
 	pinctrl-names = "aud-gpio-i2sin0-off",
@@ -1760,7 +1760,7 @@ ap_i2c_tchpad: &i2c7 {
 		mediatek,clk-provider = "cpu";
 
 		codec {
-			sound-dai = <&rt9123>;
+			sound-dai = <&rt9123p>;
 		};
 	};
 

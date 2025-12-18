@@ -348,7 +348,7 @@
 	/delete-node/ mt6359codec;
 };
 
-&rt9123 {
+&rt9123p {
 	status = "disabled";
 };
 

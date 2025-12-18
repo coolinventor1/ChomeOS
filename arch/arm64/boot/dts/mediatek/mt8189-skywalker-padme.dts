@@ -539,7 +539,7 @@
 	status = "disabled";
 };
 
-&rt9123 {
+&rt9123p {
 	status = "disabled";
 };
 

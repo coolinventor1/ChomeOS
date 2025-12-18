@@ -352,7 +352,7 @@
 };
 
 /* Disable due to mt8189-skywlaker.dtsi */
-&rt9123 {
+&rt9123p {
 	status = "disabled";
 };
 

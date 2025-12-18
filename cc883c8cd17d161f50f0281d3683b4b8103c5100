@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d376b97_b6757b97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2025-12-18T08:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74525390_e9321af9",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8fd6a77_0cd57667",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "@kangyang@qti-qualcomm.corp-partner.google.com, let\u0027s remove the `UPSTREAM:` tag here and keep only the `BACKPORT:`",
       "parentUuid": "b8fd6a77_0cd57667",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cbbcd8_132ea926",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2025-12-18T08:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb5b1b4_ed84f155",
       "range": {
         "startLine": 7,
         "startChar": 10,
@@ -136,6 +178,24 @@
       "writtenOn": "2025-12-18T00:09:10Z",
       "side": 1,
       "message": "@kangyang@qti-qualcomm.corp-partner.google.com, let\u0027s remove this, thanks!",
+      "parentUuid": "7f8358b8_bf76858d",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff9260b_c45ef24a",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2025-12-18T08:58:22Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/project/linux-wireless/patch/20250623022731.509-1-kang.yang@oss.qualcomm.com/",
       "parentUuid": "7f8358b8_bf76858d",
       "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

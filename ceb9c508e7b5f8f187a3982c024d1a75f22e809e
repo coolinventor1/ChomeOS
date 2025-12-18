@@ -33,6 +33,24 @@
       "message": "we are considering to remove \"regulator-always-on\".",
       "revId": "ceb9c508e7b5f8f187a3982c024d1a75f22e809e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4365b0_034232fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-12-18T14:15:19Z",
+      "side": 1,
+      "message": "Hi, in order to meet spec, I remove \"regulator-always-on\".",
+      "parentUuid": "5c48a68d_1013c10b",
+      "revId": "ceb9c508e7b5f8f187a3982c024d1a75f22e809e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

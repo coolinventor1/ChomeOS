@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50e0a44_acc360ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3732628
+      },
+      "writtenOn": "2025-12-18T00:58:12Z",
+      "side": 1,
+      "message": "This is approved for m144\n\nb/459677366#comment63",
+      "revId": "316849dbdb0ccda6986e243da21bab0503e12e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

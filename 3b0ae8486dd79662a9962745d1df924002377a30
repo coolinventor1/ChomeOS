@@ -16,6 +16,24 @@
       "message": "Does this patch only affects IGT tests? If so, can we wait until the next merge window (1/13) to merge this?",
       "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbce12cb_bd77f999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-18T08:34:06Z",
+      "side": 1,
+      "message": "Mark as unresolved.",
+      "parentUuid": "6ff7f770_4c338a91",
+      "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

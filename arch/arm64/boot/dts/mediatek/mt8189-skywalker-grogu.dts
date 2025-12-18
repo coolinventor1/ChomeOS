@@ -401,3 +401,8 @@
 &ufshci {
 	status = "disabled";
 };
+
+/* Disable USC C1 on MB side. */
+&usb_c1 {
+	status = "disabled";
+};

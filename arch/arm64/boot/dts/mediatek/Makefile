@@ -131,6 +131,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-dooku-usbhub-bypass.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-dooku-emmc.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-grogu.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-grogu-touchscreen.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-grogu-usb-c1.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-kb-backlight.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-obiwan-kb.dtbo

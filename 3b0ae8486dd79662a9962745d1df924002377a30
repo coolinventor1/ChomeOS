@@ -70,6 +70,41 @@
       "parentUuid": "dcb55ae1_3b560e4c",
       "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ed3913_2af1d8e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-18T16:39:21Z",
+      "side": 1,
+      "message": "To kernel owners,\nI\u0027m requesting an out-of-window merge for this patch. This is needed to fix the night light color effect. Without this patch, night light mode still works but the color will be a bit different from what we expected. We want to merge this fix to M145 and M144.",
+      "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529b3603_1afbb48c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-18T16:39:21Z",
+      "side": 1,
+      "message": "Okay, thanks for reminding me.",
+      "parentUuid": "c040191f_a8585431",
+      "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

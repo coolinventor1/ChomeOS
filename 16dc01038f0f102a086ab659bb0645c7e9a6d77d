@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6f712e_cb62d45d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-19T12:34:36Z",
+      "side": 1,
+      "message": "OK I think this is the correct change. If you mark the USB hub node as disabled, then you are telling the USB core to not enable this device. This is different from having no sub-node, which the USB core treats as \"an enumerated USB device that does not have a corresponding device node\".",
+      "parentUuid": "581d66af_93969f2e",
+      "revId": "16dc01038f0f102a086ab659bb0645c7e9a6d77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee5d345c_7ec4b47e",

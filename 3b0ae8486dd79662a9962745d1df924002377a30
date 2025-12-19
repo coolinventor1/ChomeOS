@@ -123,6 +123,24 @@
       "parentUuid": "e1ed3913_2af1d8e9",
       "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425f7e69_f27f8afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-19T07:22:40Z",
+      "side": 1,
+      "message": "Just tested on Rauru and the color looks fine to me. Other platforms are not using v6.6 kernel right now.",
+      "parentUuid": "2b73482e_b0ca00b7",
+      "revId": "3b0ae8486dd79662a9962745d1df924002377a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

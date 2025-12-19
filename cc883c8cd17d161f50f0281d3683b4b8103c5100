@@ -199,6 +199,24 @@
       "parentUuid": "7f8358b8_bf76858d",
       "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6cb143_39e94a07",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-12-19T02:50:00Z",
+      "side": 1,
+      "message": "I may misunderstand, but c256a94d1b1b15109740306f7f2a7c2173e12072 doesn\u0027t have the change.",
+      "parentUuid": "cff9260b_c45ef24a",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

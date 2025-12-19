@@ -16,6 +16,23 @@
       "message": "Hi, please help review again",
       "revId": "40b24119fed060a96e9a22979b75364f1c0ae63b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f93838_4f481384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-12-19T05:54:58Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8695089340759038593) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "40b24119fed060a96e9a22979b75364f1c0ae63b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

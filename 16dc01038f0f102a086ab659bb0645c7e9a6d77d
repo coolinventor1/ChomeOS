@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56c67173_118a6037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-19T16:19:58Z",
+      "side": 1,
+      "message": "Could you elaborate? Is that problem introduced by this patch?",
+      "parentUuid": "a04c9e82_34d66c19",
+      "revId": "16dc01038f0f102a086ab659bb0645c7e9a6d77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "966a1acc_6b1259d8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rt5682s.dtso",
         "patchSetId": 1

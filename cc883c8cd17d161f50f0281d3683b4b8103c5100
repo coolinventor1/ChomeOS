@@ -148,6 +148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00846218_b5d242a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2025-12-22T09:02:26Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "616f2cff_059d00de",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 67
+      },
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f8358b8_bf76858d",
@@ -215,6 +239,24 @@
       "side": 1,
       "message": "I may misunderstand, but c256a94d1b1b15109740306f7f2a7c2173e12072 doesn\u0027t have the change.",
       "parentUuid": "cff9260b_c45ef24a",
+      "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "573f0571_0839c744",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2025-12-22T09:02:26Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "1a6cb143_39e94a07",
       "revId": "cc883c8cd17d161f50f0281d3683b4b8103c5100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

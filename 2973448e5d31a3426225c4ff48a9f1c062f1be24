@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a524b5_1fda990b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-22T09:35:10Z",
+      "side": 1,
+      "message": "Just some style fixes left. Otherwise it looks ready to go.",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76d7f3b_779e9c96",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-22T09:35:10Z",
+      "side": 1,
+      "message": "There should be an empty line between properties of the upper level and the child nodes (and also between child nodes).",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4171d4_e6b9ac84",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-22T09:35:10Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90133f23_89944ec7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-22T09:35:10Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05664ec1_95f1c82d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-22T09:35:10Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

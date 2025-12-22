@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f78e0b_98471a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-22T13:47:39Z",
+      "side": 1,
+      "message": "Waiting for HQ to verify mt8189-skywalker-padme-rev1.dtso.",
+      "revId": "4821148221bf8c4dda0a07ff5ac5b78c6b3619ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

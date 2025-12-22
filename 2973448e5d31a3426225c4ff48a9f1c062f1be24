@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd183e0_6c3b7d70",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-22T13:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76d7f3b_779e9c96",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4171d4_e6b9ac84",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-22T09:35:10Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed93a41_d7cd9e41",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-22T13:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba4171d4_e6b9ac84",
       "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45062628_b6471252",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-22T13:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90133f23_89944ec7",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05664ec1_95f1c82d",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-12-22T09:35:10Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728658b1_88fb2951",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rev1.dtso",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-22T13:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05664ec1_95f1c82d",
       "revId": "2973448e5d31a3426225c4ff48a9f1c062f1be24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

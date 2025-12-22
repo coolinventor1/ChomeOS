@@ -46,6 +46,7 @@
 		MATRIX_KEY(0x06, 0x0d, KEY_BACKSLASH)      /* KEY_BACKSLASH*/
 		MATRIX_KEY(0x03, 0x0e, KEY_RIGHTCTRL)      /* Right Control*/
 		MATRIX_KEY(0x06, 0x0a, KEY_LEFTALT)        /* KEY_LEFTALT*/
+		MATRIX_KEY(0x04, 0x00, KEY_102ND)          /* KEY_102ND */
 	>;
 };
 

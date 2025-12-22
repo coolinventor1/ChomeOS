@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4813a05d_2a0d1c46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-12-22T03:13:46Z",
+      "side": 1,
+      "message": "I think it exists in the current padme dts files.\n\nIf you look at the dts files for the other models, you will see that the OF graphs for the USB ports are either connected or the connectors are disabled.\n\nFrom `mt8189-skywalker.dts`:\n```\n\u0026usb_a1 {\n\tstatus \u003d \"disabled\";\n};\n\n/* USB hub port 1 */\n\u0026usb_hub_dsp1_hs {\n\tremote-endpoint \u003d \u003c\u0026usb_c0_hs\u003e;\n};\n\n\u0026usb_c0_hs {\n\tremote-endpoint \u003d \u003c\u0026usb_hub_dsp1_hs\u003e;\n};\n\n\u0026usb_hub_dsp1_ss {\n\tremote-endpoint \u003d \u003c\u0026usb_c0_ss\u003e;\n};\n\n\u0026usb_c0_ss {\n\tremote-endpoint \u003d \u003c\u0026usb_hub_dsp1_ss\u003e;\n};\n\n/* USB hub port 2 */\n\u0026usb_hub_dsp2_hs {\n\tremote-endpoint \u003d \u003c\u0026usb_c1_hs\u003e;\n};\n\n\u0026usb_c1_hs {\n\tremote-endpoint \u003d \u003c\u0026usb_hub_dsp2_hs\u003e;\n};\n\n\u0026usb_hub_dsp2_ss {\n\tremote-endpoint \u003d \u003c\u0026usb_c1_ss\u003e;\n};\n\n\u0026usb_c1_ss {\n\tremote-endpoint \u003d \u003c\u0026usb_hub_dsp2_ss\u003e;\n};\n\n/* USB hub port 3 */\n\u0026usb_hub_dsp3_hs {\n\tremote-endpoint \u003d \u003c\u0026usb_a0_hs\u003e;\n};\n\n\u0026usb_a0_hs {\n\tremote-endpoint \u003d \u003c\u0026usb_hub_dsp3_hs\u003e;\n};\n\n\u0026usb_hub_dsp3_ss {\n\tremote-endpoint \u003d \u003c\u0026usb_a0_ss\u003e;\n};\n\n\u0026usb_a0_ss {\n\tremote-endpoint \u003d \u003c\u0026usb_hub_dsp3_ss\u003e;\n};\n\n/* USB hub port 4 is for on-board WWAN card */\n```",
+      "parentUuid": "56c67173_118a6037",
+      "revId": "16dc01038f0f102a086ab659bb0645c7e9a6d77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "966a1acc_6b1259d8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme-rt5682s.dtso",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757150bf_206e7c4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-12-23T04:15:31Z",
+      "side": 1,
+      "message": "Resolved conflicts in PS4 for CL:7274196 and CL:7279281.",
+      "revId": "5a15228a3235605a56151bc2664b5f88c06e55ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

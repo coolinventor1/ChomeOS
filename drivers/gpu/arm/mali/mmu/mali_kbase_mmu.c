@@ -453,14 +453,13 @@ static void mmu_flush_invalidate_as(struct kbase_device *kbdev, struct kbase_as 
 	unsigned long flags;
 
 	/* AS transaction begin */
-	mutex_lock(&kbdev->mmu_hw_mutex);
+	lockdep_assert_held(&kbdev->mmu_hw_mutex);
 	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 
 	if (kbdev->pm.backend.gpu_ready && kbase_mmu_hw_do_flush(kbdev, as, op_param))
 		dev_err(kbdev->dev, "Flush for GPU page table update did not complete");
 
 	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
-	mutex_unlock(&kbdev->mmu_hw_mutex);
 	/* AS transaction end */
 }
 
@@ -486,7 +485,7 @@ static void mmu_flush_invalidate_as(struct kbase_device *kbdev, struct kbase_as 
 static void mmu_flush_invalidate(struct kbase_device *kbdev, struct kbase_context *kctx, int as_nr,
 				 const struct kbase_mmu_hw_op_param *op_param)
 {
-	bool ctx_is_in_runpool;
+	unsigned long flags;
 
 	/* Early out if there is nothing to do */
 	if (op_param->nr == 0)
@@ -499,21 +498,28 @@ static void mmu_flush_invalidate(struct kbase_device *kbdev, struct kbase_contex
 	if (!kctx) {
 		mmu_flush_invalidate_as(kbdev, &kbdev->as[as_nr], op_param);
 	} else {
-#if !MALI_USE_CSF
-		mutex_lock(&kbdev->js_data.queue_mutex);
-		ctx_is_in_runpool = kbase_ctx_sched_inc_refcount(kctx);
-		mutex_unlock(&kbdev->js_data.queue_mutex);
-#else
-		ctx_is_in_runpool = kbase_ctx_sched_inc_refcount_if_as_valid(kctx);
-#endif /* !MALI_USE_CSF */
+		/*
+		 * We need to hold mmu_hw_mutex to prevent the context from
+		 * being evicted from the hardware while we are flushing it.
+		 * The scheduler requires mmu_hw_mutex to disable the address
+		 * space, so holding it here effectively pins the context to
+		 * the hardware slot.
+		 */
+		mutex_lock(&kbdev->mmu_hw_mutex);
+		/* We use hwaccess_lock to safely read the current AS number. */
+		spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 
-		if (ctx_is_in_runpool) {
-			KBASE_DEBUG_ASSERT(kctx->as_nr != KBASEP_AS_NR_INVALID);
+		if (kctx->as_nr != KBASEP_AS_NR_INVALID) {
+			int kctx_as_nr = kctx->as_nr;
 
-			mmu_flush_invalidate_as(kbdev, &kbdev->as[kctx->as_nr], op_param);
-
-			release_ctx(kbdev, kctx);
+			spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+			mmu_flush_invalidate_as(kbdev, &kbdev->as[kctx_as_nr],
+						op_param);
+		} else {
+			spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 		}
+
+		mutex_unlock(&kbdev->mmu_hw_mutex);
 	}
 }
 

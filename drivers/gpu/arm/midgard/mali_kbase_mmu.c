@@ -1439,7 +1439,7 @@ static void kbase_mmu_flush_invalidate_as(struct kbase_device *kbdev,
 	}
 
 	/* AS transaction begin */
-	mutex_lock(&kbdev->mmu_hw_mutex);
+	lockdep_assert_held(&kbdev->mmu_hw_mutex);
 
 	if (sync)
 		op = AS_COMMAND_FLUSH_MEM;
@@ -1461,7 +1461,6 @@ static void kbase_mmu_flush_invalidate_as(struct kbase_device *kbdev,
 	}
 #endif /* KBASE_GPU_RESET_EN */
 
-	mutex_unlock(&kbdev->mmu_hw_mutex);
 	/* AS transaction end */
 
 #ifndef CONFIG_MALI_NO_MALI
@@ -1496,8 +1495,8 @@ static void kbase_mmu_flush_invalidate(struct kbase_context *kctx,
 		u64 vpfn, size_t nr, bool sync)
 {
 	struct kbase_device *kbdev;
-	bool ctx_is_in_runpool;
 	bool drain_pending = false;
+	unsigned long flags;
 
 #ifndef CONFIG_MALI_NO_MALI
 	if (atomic_xchg(&kctx->drain_pending, 0))
@@ -1509,18 +1508,27 @@ static void kbase_mmu_flush_invalidate(struct kbase_context *kctx,
 		return;
 
 	kbdev = kctx->kbdev;
-	mutex_lock(&kbdev->js_data.queue_mutex);
-	ctx_is_in_runpool = kbasep_js_runpool_retain_ctx(kbdev, kctx);
-	mutex_unlock(&kbdev->js_data.queue_mutex);
+	/*
+	 * We need to hold mmu_hw_mutex to prevent the context from being
+	 * evicted from the hardware while we are flushing it.  The scheduler
+	 * requires mmu_hw_mutex to disable the address space, so holding it
+	 * here effectively pins the context to the hardware slot.
+	 */
+	mutex_lock(&kbdev->mmu_hw_mutex);
+	/* We use hwaccess_lock to safely read the current AS number. */
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 
-	if (ctx_is_in_runpool) {
-		KBASE_DEBUG_ASSERT(kctx->as_nr != KBASEP_AS_NR_INVALID);
+	if (kctx->as_nr != KBASEP_AS_NR_INVALID) {
+		int kctx_as_nr = kctx->as_nr;
 
-		kbase_mmu_flush_invalidate_as(kbdev, &kbdev->as[kctx->as_nr],
+		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		kbase_mmu_flush_invalidate_as(kbdev, &kbdev->as[kctx_as_nr],
 				vpfn, nr, sync, drain_pending);
-
-		kbasep_js_runpool_release_ctx(kbdev, kctx);
+	} else {
+		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 	}
+
+	mutex_unlock(&kbdev->mmu_hw_mutex);
 }
 
 void kbase_mmu_update(struct kbase_device *kbdev,

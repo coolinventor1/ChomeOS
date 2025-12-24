@@ -28,6 +28,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&audio_spk_en_pins>;
 		sdb-gpios = <&pio 5 GPIO_ACTIVE_HIGH>;
+		status = "disabled";
 	};
 };
 
@@ -338,15 +339,7 @@
 };
 
 &sound {
-	dai-link-0 {
-		link-name = "I2SOUT1_BE";
-		mediatek,clk-provider = "cpu";
-
-		codec {
-			sound-dai = <&rt1019p>;
-		};
-	};
-
+	/delete-node/ dai-link-0;
 	/delete-node/ dai-link-1;
 	/delete-node/ dai-link-2;
 

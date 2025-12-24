@@ -179,6 +179,8 @@
 	};
 
 	rt9123p: audio-codec {
+		/* HW control mode need use rt9123p driver */
+		/* i2c control mode use rt9123 driver */
 		compatible = "richtek,rt9123p";
 		pinctrl-names = "default";
 		pinctrl-0 = <&audio_spk_en_pins>;

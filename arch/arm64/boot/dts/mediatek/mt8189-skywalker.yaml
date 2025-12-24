@@ -105,6 +105,10 @@ obiwan:
       fw_config:
         mask: 0x1C00000
         value: 0x0400000
+    mt8189-skywalker-obiwan-rt5682s-rt9123.dtbo:
+      fw_config:
+        mask: 0xE000000
+        value: 0x08000000
 
 padme:
   dtb:

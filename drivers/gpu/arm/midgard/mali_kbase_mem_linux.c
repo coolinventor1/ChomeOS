@@ -343,7 +343,9 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx,
 		cookie_nr = __ffs(kctx->cookies);
 		kctx->cookies &= ~(1UL << cookie_nr);
 		BUG_ON(kctx->pending_regions[cookie_nr]);
+		spin_lock(&kctx->pending_regions_lock);
 		kctx->pending_regions[cookie_nr] = reg;
+		spin_unlock(&kctx->pending_regions_lock);
 
 		kbase_gpu_vm_unlock(kctx);
 
@@ -1349,7 +1351,9 @@ u64 kbase_mem_alias(struct kbase_context *kctx, u64 *flags, u64 stride,
 		gpu_va = __ffs(kctx->cookies);
 		kctx->cookies &= ~(1UL << gpu_va);
 		BUG_ON(kctx->pending_regions[gpu_va]);
+		spin_lock(&kctx->pending_regions_lock);
 		kctx->pending_regions[gpu_va] = reg;
+		spin_unlock(&kctx->pending_regions_lock);
 
 		/* relocate to correct base */
 		gpu_va += PFN_DOWN(BASE_MEM_COOKIE_BASE);
@@ -1491,7 +1495,9 @@ int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
 		*gpu_va = __ffs(kctx->cookies);
 		kctx->cookies &= ~(1UL << *gpu_va);
 		BUG_ON(kctx->pending_regions[*gpu_va]);
+		spin_lock(&kctx->pending_regions_lock);
 		kctx->pending_regions[*gpu_va] = reg;
+		spin_unlock(&kctx->pending_regions_lock);
 
 		/* relocate to correct base */
 		*gpu_va += PFN_DOWN(BASE_MEM_COOKIE_BASE);
@@ -2008,7 +2014,9 @@ static int kbasep_reg_mmap(struct kbase_context *kctx,
 	dev_dbg(kctx->kbdev->dev, "in kbasep_reg_mmap\n");
 
 	/* SAME_VA stuff, fetch the right region */
+	spin_lock(&kctx->pending_regions_lock);
 	reg = kctx->pending_regions[cookie];
+	spin_unlock(&kctx->pending_regions_lock);
 	if (!reg) {
 		err = -ENOMEM;
 		goto out;
@@ -2044,7 +2052,9 @@ static int kbasep_reg_mmap(struct kbase_context *kctx,
 		goto out;
 	}
 	/* no need for the cookie anymore */
+	spin_lock(&kctx->pending_regions_lock);
 	kctx->pending_regions[cookie] = NULL;
+	spin_unlock(&kctx->pending_regions_lock);
 	kctx->cookies |= (1UL << cookie);
 
 	/*

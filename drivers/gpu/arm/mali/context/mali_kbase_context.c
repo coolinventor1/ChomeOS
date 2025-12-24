@@ -177,6 +177,7 @@ int kbase_context_common_init(struct kbase_context *kctx)
 	}
 
 	mutex_init(&kctx->reg_lock);
+	spin_lock_init(&kctx->pending_regions_lock);
 
 	spin_lock_init(&kctx->mem_partials_lock);
 	INIT_LIST_HEAD(&kctx->mem_partials);
@@ -348,13 +349,19 @@ void kbase_context_sticky_resource_term(struct kbase_context *kctx)
 	while (pending_regions_to_clean) {
 		unsigned int cookie = find_first_bit(&pending_regions_to_clean, BITS_PER_LONG);
 
+		spin_lock(&kctx->pending_regions_lock);
 		if (!WARN_ON(!kctx->pending_regions[cookie])) {
-			dev_dbg(kctx->kbdev->dev, "Freeing pending unmapped region\n");
-			kbase_mem_phy_alloc_put(kctx->pending_regions[cookie]->cpu_alloc);
-			kbase_mem_phy_alloc_put(kctx->pending_regions[cookie]->gpu_alloc);
-			kfree(kctx->pending_regions[cookie]);
+			struct kbase_va_region *reg = kctx->pending_regions[cookie];
 
+			dev_dbg(kctx->kbdev->dev, "Freeing pending unmapped region\n");
 			kctx->pending_regions[cookie] = NULL;
+			spin_unlock(&kctx->pending_regions_lock);
+
+			kbase_mem_phy_alloc_put(reg->cpu_alloc);
+			kbase_mem_phy_alloc_put(reg->gpu_alloc);
+			kfree(reg);
+		} else {
+			spin_unlock(&kctx->pending_regions_lock);
 		}
 
 		bitmap_clear(&pending_regions_to_clean, cookie, 1);

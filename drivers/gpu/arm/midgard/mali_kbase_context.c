@@ -107,6 +107,7 @@ kbase_create_context(struct kbase_device *kbdev, bool is_compat)
 	atomic_set(&kctx->drain_pending, 0);
 
 	mutex_init(&kctx->reg_lock);
+	spin_lock_init(&kctx->pending_regions_lock);
 
 	spin_lock_init(&kctx->mem_partials_lock);
 	INIT_LIST_HEAD(&kctx->mem_partials);
@@ -250,12 +251,15 @@ void kbase_destroy_context(struct kbase_context *kctx)
 	pending_regions_to_clean = (~kctx->cookies) & KBASE_COOKIE_MASK;
 	while (pending_regions_to_clean) {
 		unsigned int cookie = __ffs(pending_regions_to_clean);
+		struct kbase_va_region *reg;
 
+		spin_lock(&kctx->pending_regions_lock);
 		BUG_ON(!kctx->pending_regions[cookie]);
-
-		kbase_reg_pending_dtor(kbdev, kctx->pending_regions[cookie]);
-
+		reg = kctx->pending_regions[cookie];
 		kctx->pending_regions[cookie] = NULL;
+		spin_unlock(&kctx->pending_regions_lock);
+
+		kbase_reg_pending_dtor(kbdev, reg);
 		pending_regions_to_clean &= ~(1UL << cookie);
 	}
 

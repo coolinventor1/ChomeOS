@@ -507,8 +507,15 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
 	unsigned int con;
+	//unsigned int align_width = 0;
 
-	if (!pending->enable || !pending->height || !pending->width) {
+	/* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
+	//align_width = ALIGN_DOWN(pending->width, 2);
+	pr_info("%s %d x %d y %d\n",__func__, __LINE__, pending->x,pending->x);
+	if (!pending->enable || !pending->height || !pending->width
+		|| pending->x > 4096
+		|| pending->y > 4096) {
+		//pending->enable = false;
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}

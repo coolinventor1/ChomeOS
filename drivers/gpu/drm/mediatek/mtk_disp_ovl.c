@@ -152,6 +152,7 @@ struct mtk_disp_ovl_data {
 	const u32 *formats;
 	size_t num_formats;
 	bool supports_clrfmt_ext;
+	unsigned int max_size;
 };
 
 /*
@@ -508,7 +509,9 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int ignore_pixel_alpha = 0;
 	unsigned int con;
 
-	if (!pending->enable || !pending->height || !pending->width) {
+	if (!pending->enable || !pending->height || !pending->width
+		|| pending->x > ovl->data->max_size
+		|| pending->y > ovl->data->max_size) {
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
@@ -724,6 +727,7 @@ static const struct mtk_disp_ovl_data mt8189_ovl_driver_data = {
 	.formats = mt8195_formats,
 	.num_formats = ARRAY_SIZE(mt8195_formats),
 	.supports_clrfmt_ext = true,
+	.max_size = 4096,
 };
 
 static const struct mtk_disp_ovl_data mt8192_ovl_driver_data = {

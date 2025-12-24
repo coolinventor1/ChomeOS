@@ -476,10 +476,10 @@ unsigned long kbase_context_get_unmapped_area(struct kbase_context *const kctx,
 		struct kbase_va_region *reg;
 
 		/* Need to hold gpu vm lock when using reg */
-		kbase_gpu_vm_lock(kctx);
+		spin_lock(&kctx->pending_regions_lock);
 		reg = kctx->pending_regions[cookie];
 		if (!reg) {
-			kbase_gpu_vm_unlock(kctx);
+			spin_unlock(&kctx->pending_regions_lock);
 			return -EINVAL;
 		}
 		if (!(reg->flags & KBASE_REG_GPU_NX)) {
@@ -506,7 +506,7 @@ unsigned long kbase_context_get_unmapped_area(struct kbase_context *const kctx,
 		} else if (reg->flags & KBASE_REG_GPU_VA_SAME_4GB_PAGE) {
 			is_same_4gb_page = true;
 		}
-		kbase_gpu_vm_unlock(kctx);
+		spin_unlock(&kctx->pending_regions_lock);
 	} else if (!IS_ENABLED(CONFIG_64BIT)) {
 		return kbase_mm_get_unmapped_area_helper(mm, kctx->filp, addr, len, pgoff, flags);
 	}

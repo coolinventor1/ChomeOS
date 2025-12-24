@@ -285,6 +285,12 @@ void mtk_ovl_stop(struct device *dev)
 static void mtk_ovl_set_afbc(struct mtk_disp_ovl *ovl, struct cmdq_pkt *cmdq_pkt,
 			     int idx, bool enabled)
 {
+<<<<<<< PATCH SET (e9e6d3a2625f63ed2cfc763a2ffc3dbcd9d5f9f6 debug for ovl cursor_crc and disable ovl for bg)
+	pr_info("--> AFBC support flow %s %d enabled %d\n",__func__, __LINE__, enabled);
+||||||| BASE      (18d9a6baad138a73464ce63cf437fd756c3fceaf add afbc log flow)
+	pr_info("--> AFBC support flow %s %d\n",__func__, __LINE__);
+=======
+>>>>>>> BASE      (f5347e5f3f17ebd7da81c79c47972d9df04b5ddc CHROMIUM: arm64: dts: mt8189-skywalker-dooku: Enable ufs and)
 	mtk_ddp_write_mask(cmdq_pkt, enabled ? OVL_LAYER_AFBC_EN(idx) : 0,
 			   &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_DATAPATH_CON, OVL_LAYER_AFBC_EN(idx));
@@ -479,6 +485,12 @@ static void mtk_ovl_afbc_layer_config(struct mtk_disp_ovl *ovl,
 	unsigned int hdr_addr = pending->hdr_addr;
 
 	if (pending->modifier != DRM_FORMAT_MOD_LINEAR) {
+<<<<<<< PATCH SET (e9e6d3a2625f63ed2cfc763a2ffc3dbcd9d5f9f6 debug for ovl cursor_crc and disable ovl for bg)
+		pr_info("--> AFBC support flow %s %d modifier %llu\n",__func__, __LINE__, pending->modifier);
+||||||| BASE      (18d9a6baad138a73464ce63cf437fd756c3fceaf add afbc log flow)
+		pr_info("--> AFBC support flow %s %d modifier %d\n",__func__, __LINE__, pending->modifier);
+=======
+>>>>>>> BASE      (f5347e5f3f17ebd7da81c79c47972d9df04b5ddc CHROMIUM: arm64: dts: mt8189-skywalker-dooku: Enable ufs and)
 		mtk_ddp_write_relaxed(cmdq_pkt, hdr_addr, &ovl->cmdq_reg, ovl->regs,
 				      DISP_REG_OVL_HDR_ADDR(ovl, idx));
 		mtk_ddp_write_relaxed(cmdq_pkt,
@@ -507,8 +519,15 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
 	unsigned int con;
+	//unsigned int align_width = 0;
 
-	if (!pending->enable || !pending->height || !pending->width) {
+	/* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
+	//align_width = ALIGN_DOWN(pending->width, 2);
+	pr_info("%s %d x %d y %d\n",__func__, __LINE__, pending->x,pending->x);
+	if (!pending->enable || !pending->height || !pending->width
+		|| pending->x > 4096
+		|| pending->y > 4096) {
+		//pending->enable = false;
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}

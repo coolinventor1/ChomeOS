@@ -420,7 +420,7 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
-	.max_width = 8191,
+	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,
 	.default_sec_mode = true,/* The default register status is secure mode*/
@@ -434,7 +434,7 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_dsi_data = {
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_dvo_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_dvo_routes),
-	.max_width = 8191,
+	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,
 	.default_sec_mode = true,/* The default register status is secure mode*/
@@ -756,8 +756,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	if (ret)
 		return ret;
 
-	drm->mode_config.min_width = 64;
-	drm->mode_config.min_height = 64;
+	drm->mode_config.min_width = 1;
+	drm->mode_config.min_height = 1;
 
 	/*
 	 * set max width and height as default value(4096x4096).

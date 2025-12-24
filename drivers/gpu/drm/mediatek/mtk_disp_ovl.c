@@ -285,7 +285,7 @@ void mtk_ovl_stop(struct device *dev)
 static void mtk_ovl_set_afbc(struct mtk_disp_ovl *ovl, struct cmdq_pkt *cmdq_pkt,
 			     int idx, bool enabled)
 {
-	pr_info("--> AFBC support flow %s %d\n",__func__, __LINE__);
+	pr_info("--> AFBC support flow %s %d enabled %d\n",__func__, __LINE__, enabled);
 	mtk_ddp_write_mask(cmdq_pkt, enabled ? OVL_LAYER_AFBC_EN(idx) : 0,
 			   &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_DATAPATH_CON, OVL_LAYER_AFBC_EN(idx));
@@ -327,7 +327,7 @@ void mtk_ovl_config(struct device *dev, unsigned int w,
 	 * The background color must be opaque black (ARGB),
 	 * otherwise the alpha blending will have no effect
 	 */
-	mtk_ddp_write_relaxed(cmdq_pkt, OVL_COLOR_ALPHA, &ovl->cmdq_reg,
+	mtk_ddp_write_relaxed(cmdq_pkt, 0xff00ffff, &ovl->cmdq_reg,
 			      ovl->regs, DISP_REG_OVL_ROI_BGCLR);
 
 	mtk_ddp_write(cmdq_pkt, 0x1, &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_RST);
@@ -389,7 +389,7 @@ void mtk_ovl_layer_on(struct device *dev, unsigned int idx,
 			    gmc_thrshd_h << 16 | gmc_thrshd_h << 24;
 	mtk_ddp_write(cmdq_pkt, gmc_value,
 		      &ovl->cmdq_reg, ovl->regs, DISP_REG_OVL_RDMA_GMC(idx));
-	mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &ovl->cmdq_reg, ovl->regs,
+	mtk_ddp_write_mask(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_SRC_CON, BIT(idx));
 }
 
@@ -480,7 +480,7 @@ static void mtk_ovl_afbc_layer_config(struct mtk_disp_ovl *ovl,
 	unsigned int hdr_addr = pending->hdr_addr;
 
 	if (pending->modifier != DRM_FORMAT_MOD_LINEAR) {
-		pr_info("--> AFBC support flow %s %d modifier %d\n",__func__, __LINE__, pending->modifier);
+		pr_info("--> AFBC support flow %s %d modifier %llu\n",__func__, __LINE__, pending->modifier);
 		mtk_ddp_write_relaxed(cmdq_pkt, hdr_addr, &ovl->cmdq_reg, ovl->regs,
 				      DISP_REG_OVL_HDR_ADDR(ovl, idx));
 		mtk_ddp_write_relaxed(cmdq_pkt,
@@ -509,8 +509,15 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
 	unsigned int con;
+	//unsigned int align_width = 0;
 
-	if (!pending->enable || !pending->height || !pending->width) {
+	/* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
+	//align_width = ALIGN_DOWN(pending->width, 2);
+
+	if (!pending->enable || !pending->height || !pending->width
+		|| pending->x > 8191
+		|| pending->y > 8191) {
+		//pending->enable = false;
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}

@@ -16,6 +16,24 @@
       "message": "If unnecessary, don\u0027t change the original format.\n\nif you really want to change. use a new patch.",
       "revId": "b36d432d4539a4f0fe749951d7f9c43192b5936d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7298e519_543e1197",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-12-24T10:19:18Z",
+      "side": 1,
+      "message": "This is the opinion raised by Sirius.Wang on the upstream patch. I wanted to keep it consistent, so I fixed it in one patch.",
+      "parentUuid": "35bc8a0a_913a6813",
+      "revId": "b36d432d4539a4f0fe749951d7f9c43192b5936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1958,6 +1958,7 @@ struct kbase_context {
 
 	DECLARE_BITMAP(cookies, BITS_PER_LONG);
 	struct kbase_va_region *pending_regions[BITS_PER_LONG];
+	spinlock_t pending_regions_lock;
 
 	pid_t tgid;
 	pid_t pid;

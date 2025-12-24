@@ -452,7 +452,9 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 		cookie_nr = find_first_bit(kctx->cookies, BITS_PER_LONG);
 		bitmap_clear(kctx->cookies, cookie_nr, 1);
 		BUG_ON(kctx->pending_regions[cookie_nr]);
+		spin_lock(&kctx->pending_regions_lock);
 		kctx->pending_regions[cookie_nr] = reg;
+		spin_unlock(&kctx->pending_regions_lock);
 
 		/* relocate to correct base */
 		cookie = cookie_nr + PFN_DOWN(BASE_MEM_COOKIE_BASE);
@@ -1907,7 +1909,9 @@ u64 kbase_mem_alias(struct kbase_context *kctx, u64 *flags, u64 stride, u64 nent
 		gpu_va = find_first_bit(kctx->cookies, BITS_PER_LONG);
 		bitmap_clear(kctx->cookies, gpu_va, 1);
 		BUG_ON(kctx->pending_regions[gpu_va]);
+		spin_lock(&kctx->pending_regions_lock);
 		kctx->pending_regions[gpu_va] = reg;
+		spin_unlock(&kctx->pending_regions_lock);
 
 		/* relocate to correct base */
 		gpu_va += PFN_DOWN(BASE_MEM_COOKIE_BASE);
@@ -2048,7 +2052,9 @@ int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
 		*gpu_va = find_first_bit(kctx->cookies, BITS_PER_LONG);
 		bitmap_clear(kctx->cookies, *gpu_va, 1);
 		BUG_ON(kctx->pending_regions[*gpu_va]);
+		spin_lock(&kctx->pending_regions_lock);
 		kctx->pending_regions[*gpu_va] = reg;
+		spin_unlock(&kctx->pending_regions_lock);
 
 		/* relocate to correct base */
 		*gpu_va += PFN_DOWN(BASE_MEM_COOKIE_BASE);
@@ -2691,7 +2697,9 @@ static int kbasep_reg_mmap(struct kbase_context *kctx, struct vm_area_struct *vm
 	dev_dbg(kctx->kbdev->dev, "%s\n", __func__);
 
 	/* SAME_VA stuff, fetch the right region */
+	spin_lock(&kctx->pending_regions_lock);
 	reg = kctx->pending_regions[cookie];
+	spin_unlock(&kctx->pending_regions_lock);
 	if (!reg) {
 		err = -ENOMEM;
 		goto out;
@@ -2725,7 +2733,9 @@ static int kbasep_reg_mmap(struct kbase_context *kctx, struct vm_area_struct *vm
 		goto out;
 	}
 	/* no need for the cookie anymore */
+	spin_lock(&kctx->pending_regions_lock);
 	kctx->pending_regions[cookie] = NULL;
+	spin_unlock(&kctx->pending_regions_lock);
 	bitmap_set(kctx->cookies, cookie, 1);
 
 #if MALI_USE_CSF

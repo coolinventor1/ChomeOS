@@ -1055,8 +1055,10 @@ int kbase_mem_free(struct kbase_context *kctx, u64 gpu_addr)
 	if (gpu_addr >= BASE_MEM_COOKIE_BASE && gpu_addr < BASE_MEM_FIRST_FREE_ADDRESS) {
 		unsigned int cookie = PFN_DOWN(gpu_addr - BASE_MEM_COOKIE_BASE);
 
+		spin_lock(&kctx->pending_regions_lock);
 		reg = kctx->pending_regions[cookie];
 		if (!reg) {
+			spin_unlock(&kctx->pending_regions_lock);
 			err = -EINVAL;
 			goto out_unlock;
 		}
@@ -1064,6 +1066,7 @@ int kbase_mem_free(struct kbase_context *kctx, u64 gpu_addr)
 		/* ask to unlink the cookie as we'll free it */
 
 		kctx->pending_regions[cookie] = NULL;
+		spin_unlock(&kctx->pending_regions_lock);
 		bitmap_set(kctx->cookies, cookie, 1);
 
 		kbase_free_alloced_region(reg);

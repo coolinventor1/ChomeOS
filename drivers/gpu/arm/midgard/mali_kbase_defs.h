@@ -2026,6 +2026,7 @@ struct kbase_context {
 
 	unsigned long    cookies;
 	struct kbase_va_region *pending_regions[BITS_PER_LONG];
+	spinlock_t pending_regions_lock;
 
 	wait_queue_head_t event_queue;
 	pid_t tgid;

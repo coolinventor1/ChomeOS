@@ -1633,7 +1633,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
 
+	u32 tmp;
+	tmp = readl(dsi->regs + DSI_START);
+	DRM_INFO("before dsi status (%d) \n", tmp);
 	mtk_dsi_stop(dsi);
+	tmp = readl(dsi->regs + DSI_START);
+	DRM_INFO("after dsi status (%d) \n", tmp);
 
 	mtk_dsi_switch_to_cmd_mode(dsi, VM_DONE_INT_FLAG, 500);
 	return 0;

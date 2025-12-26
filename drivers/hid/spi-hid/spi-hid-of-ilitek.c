@@ -323,14 +323,17 @@ int ili_ice_mode_ctrl_by_mode_spi(bool enable, bool mcu, int mode)
 
 	if (ilits->cascade_info_block.nNum != 0) {
 		if (mode == BOTH && enable == ENABLE) {
+			ILI_INFO("PASS, FLOW 1.\n");
 			ret = ili_set_bypass_mode(mcu);
 		} else {
+			ILI_INFO("ERROR, FLOW 2.\n");
 			ret = ili_ice_mode_ctrl(enable, mcu);
 			if (ret < 0) {
 				ILI_ERR("Failed to write ice mode\n");
 			}
 		}
 	} else {
+		ILI_INFO("ERROR, FLOW 3.\n");
 		ret = ili_ice_mode_ctrl(enable, mcu);
 		if (ret < 0) {
 			ILI_ERR("Failed to write ice mode\n");
@@ -1968,6 +1971,7 @@ static int ilitek_tddi_fw_iram_upgrade(u8 *pfw, bool mcu)
 	bool dma_crc_err = false;
 	bool dma_crc_err_client = false;
 	struct ilitek_dma_config dma1;
+	u32 debug_data = 0;
 
 	if (!ilits->ddi_rest_done) {
 		if (ilits->actual_tp_mode != P5_X_FW_GESTURE_MODE) {
@@ -1986,6 +1990,8 @@ static int ilitek_tddi_fw_iram_upgrade(u8 *pfw, bool mcu)
 		/* Restore it if the wq of load_fw_ddi has been called. */
 		ilits->ddi_rest_done = false;
 	}
+	ili_ice_mode_read_by_mode(MSPI_REG, &debug_data, sizeof(debug_data), MASTER);
+	ILI_INFO("62084[MASTER]_1 : 0x%08x\n", debug_data);
 
 	/* Point to pfw with different addresses for getting its block data. */
 	fw_ptr = pfw;
@@ -2040,6 +2046,8 @@ static int ilitek_tddi_fw_iram_upgrade(u8 *pfw, bool mcu)
 			}
 
 			if (dma_crc_err || dma_crc_err_client || iram_crc_err) {
+					ili_ice_mode_read_by_mode(MSPI_REG, &debug_data, sizeof(debug_data), MASTER);
+					ILI_INFO("62084[MASTER]_2 : 0x%08x\n", debug_data);
 					ILI_ERR("CRC Error! print iram data with first 16 bytes\n");
 					ili_fw_dump_iram_data(0x0, 0xF, OFF);
 					return -EFW_CRC;
@@ -2050,6 +2058,8 @@ static int ilitek_tddi_fw_iram_upgrade(u8 *pfw, bool mcu)
 	/* recovery dma1 parameter */
 	ILI_INFO("recovery DMA 1 parameters\n");
 	ili_set_dma1_config(&dma1);
+	ili_ice_mode_read_by_mode(MSPI_REG, &debug_data, sizeof(debug_data), MASTER);
+	ILI_INFO("62084[MASTER]_3 : 0x%08x\n", debug_data);
 
 	if (ilits->actual_tp_mode != P5_X_FW_GESTURE_MODE) {
 		if (ilits->cascade_info_block.nNum != 0) {

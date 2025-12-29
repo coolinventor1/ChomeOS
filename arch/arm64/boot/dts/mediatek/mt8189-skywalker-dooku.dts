@@ -116,6 +116,10 @@
 	status = "disabled";
 };
 
+&ufshci {
+	status = "disabled";
+};
+
 &mt6359_vufs_ldo_reg {
 	regulator-always-on;
 };

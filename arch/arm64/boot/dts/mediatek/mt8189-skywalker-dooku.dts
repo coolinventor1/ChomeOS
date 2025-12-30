@@ -112,6 +112,13 @@
 	};
 };
 
+&mmc0 {
+	vmmc-supply = <&mt6359_vemc_1_ldo_reg>;
+	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
+
+	status = "okay";
+};
+
 &mmc1 {
 	status = "disabled";
 };

@@ -34,6 +34,24 @@
       "parentUuid": "c9ebd42e_62a78729",
       "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae2c03d_f2104223",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-31T06:22:14Z",
+      "side": 1,
+      "message": "I didn\u0027t consider unprovision sku when reviewing crrev.com/c/7249848. I apologize for that. I think **disable** both ufs and emmc  and **enable** each of them on demand is more in the spirit of device tree overlays. In fact, mt8189-skywalker-dooku-emmc.dtso is the only one who disable something among these dtso file.",
+      "parentUuid": "45d9be39_bc691e45",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

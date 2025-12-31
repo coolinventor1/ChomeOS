@@ -124,6 +124,24 @@
       "parentUuid": "a886cc98_998f0c9f",
       "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241e2135_25246e83",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-31T07:42:25Z",
+      "side": 1,
+      "message": "Hi Yuan,\nI got your point. I will try it. Thanks",
+      "parentUuid": "abde6f38_fed0c0fe",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

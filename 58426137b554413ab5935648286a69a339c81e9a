@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0937fb_b1771c98",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-12-31T06:33:01Z",
+      "side": 1,
+      "message": "Also revert this part.",
+      "revId": "58426137b554413ab5935648286a69a339c81e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

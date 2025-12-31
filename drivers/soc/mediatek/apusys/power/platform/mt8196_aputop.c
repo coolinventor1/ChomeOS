@@ -337,6 +337,12 @@ static int mt8196_apu_top_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, apupw);
 
+	ret = apusys_pwr_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_OFF, 0);
+	if (!ret)
+		dev_info(dev, "%s: APU power off success\n", __func__);
+	else
+		dev_err(dev, "%s: APU power off fail(%d)\n", __func__, ret);
+
 	return ret;
 }
 

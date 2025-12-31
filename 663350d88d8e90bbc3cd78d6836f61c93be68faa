@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ebd42e_62a78729",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-12-31T04:26:18Z",
+      "side": 1,
+      "message": "Disable emmc in some file named *-ufs?\nThis is confusing. Can you disable emmc by default and enable it on demand?",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "45d9be39_bc691e45",
       "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b25c39_97792897",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-31T06:57:33Z",
+      "side": 1,
+      "message": "Hi Yuan,\nYes, if we want to enabled it by demand means the DUT need to process sku_id/fw_config first. \n\nHowever, the DUT in factory booting is in 0x7fffffff unprovisioned, if we disable storage in the device tree by the time these DUT in factory will not able to find storage to install ChromeOS because they are not assign sku-id to enable correspond *-emmc or ufs .dts.\n\nThis is the reason we enable first and disable un-used on later.",
+      "parentUuid": "aae2c03d_f2104223",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Disable emmc in some file named *-ufs?\nThis is confusing. Can you disable emmc by default and enable it on demand?",
       "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d9be39_bc691e45",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-31T05:58:05Z",
+      "side": 1,
+      "message": "Hi Yuan,\nWe have enable both ufs and eMMC in dooku.dts when device in in unprovision sku 0x7fffffff.\nThis is to make factory start D/L image to the DUT. After that the factory process will assign sku-id to these DUTs.\n\nFor the device use ufs storage, will disable mmc0 in *-ufs.\nFor the device use eMMC storage will disable ufs in *-emmc.\n\n*-emmc was already land.\n(https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-6.6/arch/arm64/boot/dts/mediatek/mt8189-skywalker-dooku-emmc.dtso)",
+      "parentUuid": "c9ebd42e_62a78729",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

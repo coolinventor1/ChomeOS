@@ -16,6 +16,24 @@
       "message": "Also revert this part.",
       "revId": "58426137b554413ab5935648286a69a339c81e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cde3f7e_56967da9",
+        "filename": "drivers/misc/mediatek/mminfra/mtk_mminfra.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-12-31T06:51:33Z",
+      "side": 1,
+      "message": "done.\nfix coding style patch: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7366308",
+      "parentUuid": "1d0937fb_b1771c98",
+      "revId": "58426137b554413ab5935648286a69a339c81e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

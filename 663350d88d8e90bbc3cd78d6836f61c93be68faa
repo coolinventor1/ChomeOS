@@ -106,6 +106,24 @@
       "parentUuid": "15687a1d_a9b46174",
       "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abde6f38_fed0c0fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2025-12-31T07:38:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure how to do it?\nI check the unprovisioned sku 0x7fffffff default set to ufs. I can\u0027t assign ufs and emmc into 0x7fffffff together.\nMay you referred to config.star? I\u0027ve looped you.\nThanks",
+      "parentUuid": "a886cc98_998f0c9f",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

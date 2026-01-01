@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c502623_6e59afcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3490892
+      },
+      "writtenOn": "2026-01-01T15:34:22Z",
+      "side": 1,
+      "message": "Hi Heitor, thanks for the finding! I have tested it on Volteer, by running tast.graphics.GFXBench.vm. Without this patchset, test runs for 90min and fails with a timeout. With the patches, test finished successfully in 26 minutes - impressive.",
+      "revId": "1a0dd429ab9e3a905d2412549c63ad99ef0b121f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

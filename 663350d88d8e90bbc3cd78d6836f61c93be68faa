@@ -178,6 +178,24 @@
       "parentUuid": "1d81430a_e98bc0e6",
       "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcd474f_48f7a549",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2026-01-02T00:52:34Z",
+      "side": 1,
+      "message": "\u003e Can\u0027t we disable by default and let unprovision sku apply both emmc and ufs dtbo?\nHi Yuan,\nUpdate to apply both emmc and ufs in storage-unprovision.dtbo.",
+      "parentUuid": "ae7f4646_7be7a7c3",
+      "revId": "663350d88d8e90bbc3cd78d6836f61c93be68faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

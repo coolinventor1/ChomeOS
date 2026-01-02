@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3531b715_85903954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2026-01-02T07:27:48Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi,\nPlease help give Code-Review +1 for Code-Owner approve. Thanks",
+      "revId": "e4efc7f60f6fafbb2021d18ab56af2218353b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

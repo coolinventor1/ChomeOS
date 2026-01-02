@@ -39,6 +39,30 @@
       },
       "revId": "28d6875f511470301dc4eefdeb202dfa7bd1cb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc3ef61_16142d95",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-dooku.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2026-01-02T06:49:24Z",
+      "side": 1,
+      "message": "Got it. Correct to follow alpabetical. Thanks",
+      "parentUuid": "2cd2b47f_f0afb9d3",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 2
+      },
+      "revId": "28d6875f511470301dc4eefdeb202dfa7bd1cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

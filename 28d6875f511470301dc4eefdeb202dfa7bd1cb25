@@ -16,6 +16,29 @@
       "message": "Hi googler,\nPlease help review. Thanks",
       "revId": "28d6875f511470301dc4eefdeb202dfa7bd1cb25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd2b47f_f0afb9d3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-dooku.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-01-02T06:08:17Z",
+      "side": 1,
+      "message": "label should be sorted by alpabetical order. Please move this right above usb_a1",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 2
+      },
+      "revId": "28d6875f511470301dc4eefdeb202dfa7bd1cb25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

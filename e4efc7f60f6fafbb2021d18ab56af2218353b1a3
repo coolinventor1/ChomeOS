@@ -16,6 +16,23 @@
       "message": "Hi Tzung-Bi,\nPlease help give Code-Review +1 for Code-Owner approve. Thanks",
       "revId": "e4efc7f60f6fafbb2021d18ab56af2218353b1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f947ec_d0a30062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185684
+      },
+      "writtenOn": "2026-01-04T23:50:46Z",
+      "side": 1,
+      "message": "Please help Code-Review +1 for code owner approve. Thanks",
+      "revId": "e4efc7f60f6fafbb2021d18ab56af2218353b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

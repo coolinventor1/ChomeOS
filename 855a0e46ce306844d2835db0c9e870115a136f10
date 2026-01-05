@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38863ae8_65fa5059",
+        "filename": "include/linux/virtio_vsock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-05T04:31:26Z",
+      "side": 0,
+      "message": "Don\u0027t we need to also cherry pick https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit?h\u003dv6.17.13\u0026id\u003dfac6b82e0f3eaca33c8c67ec401681b21143ae17 to be able to safely remove this check?\n\nIn general, my recommendation would be to avoid picking upstream series partially like this one, because I don\u0027t think anyone has tested it like this.\n\nFor everyone\u0027s convenience that would be the following 9 patches (in git log order; including 1 later fixup):\n\n| Age | Commit message ([Expand](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/?qt\u003dgrep\u0026q\u003dvsock/virtio:+Allocate+nonlinear+SKBs+for+handling+large+transmit\u0026showmsg\u003d1)) | Author | Files | Lines |\n| :---- | :---- | :---- | :---- | :---- |\n| 2025-08-21 | [vsock/virtio: Fix message iterator handling on transmit path](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id\u003d7fb1291257ea1e27dbc3f34c6a37b4d640aafdd7) | Will Deacon | 1 | \\-3/\\+5 |\n| 2025-08-01 | [vsock/virtio: Rename virtio\\_vsock\\_skb\\_rx\\_put()](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003d8ca76151d2c8219edea82f1925a2a25907ff6a9d) | Will Deacon | 3 | \\-3/\\+3 |\n| 2025-08-01 | [vhost/vsock: Allocate nonlinear SKBs for handling large receive buffers](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003dab9aa2f3afc2713c14f6c4c6b90c9a0933b837f1) | Will Deacon | 2 | \\-8/\\+32 |\n| 2025-08-01 | [vsock/virtio: Move SKB allocation lower-bound check to callers](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003dfac6b82e0f3eaca33c8c67ec401681b21143ae17) | Will Deacon | 2 | \\-4/\\+2 |\n| 2025-08-01 | [vsock/virtio: Rename virtio\\_vsock\\_alloc\\_skb()](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003d2304c64a2866c58534560c63dc6e79d09b8f8d8d) | Will Deacon | 4 | \\-4/\\+5 |\n| 2025-08-01 | [vsock/virtio: Resize receive buffers so that each SKB fits in a 4K page](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003d03a92f036a04fed2b00d69f5f46f1a486e70dc5c) | Will Deacon | 2 | \\-2/\\+7 |\n| 2025-08-01 | [vsock/virtio: Move length check to callers of virtio\\_vsock\\_skb\\_rx\\_put()](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003d87dbae5e36613a6020f3d64a2eaeac0a1e0e6dc6) | Will Deacon | 3 | \\-9/\\+6 |\n| 2025-08-01 | [vsock/virtio: Validate length in packet header before skb\\_put()](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003d0dab92484474587b82e8e0455839eaf5ac7bf894) | Will Deacon | 1 | \\-2/\\+10 |\n| 2025-08-01 | [vhost/vsock: Avoid allocating arbitrarily-sized SKBs](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h\u003dv6.17.13\u0026id\u003d10a886aaed293c4db3417951f396827216299e3d) | Will Deacon | 1 | \\-2/\\+4 |",
+      "revId": "855a0e46ce306844d2835db0c9e870115a136f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

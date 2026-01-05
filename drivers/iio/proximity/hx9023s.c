@@ -1094,7 +1094,7 @@ static int hx9023s_probe(struct i2c_client *client)
 	if (ret)
 		return dev_err_probe(dev, ret,
 				"iio triggered buffer setup failed\n");
-		
+
 	return devm_iio_device_register(dev, indio_dev);
 }
 
@@ -1136,9 +1136,18 @@ static const struct i2c_device_id hx9023s_id[] = {
 };
 MODULE_DEVICE_TABLE(i2c, hx9023s_id);
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id hx9023s_acpi_match[] = {
+	{ "HX9023S" },
+	{ },
+};
+MODULE_DEVICE_TABLE(acpi, hx9023s_acpi_match);
+#endif
+
 static struct i2c_driver hx9023s_driver = {
 	.driver = {
 		.name = "hx9023s",
+		.acpi_match_table = hx9023s_acpi_match,
 		.of_match_table = hx9023s_of_match,
 		.pm = &hx9023s_pm_ops,
 

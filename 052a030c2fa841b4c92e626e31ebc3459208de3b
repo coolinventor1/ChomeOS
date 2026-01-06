@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46bcb9b0_0d851e05",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-06T08:14:16Z",
+      "side": 1,
+      "message": "Is it possible that there are two threads running ath10k_core_needs_recovery() concurrently and both of them read 0 here?",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256b515a_b44e9f64",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 7976,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-06T08:14:16Z",
+      "side": 1,
+      "message": "Looking at ath10k_core_needs_recovery(), it seems to assume concurrency. Can we have multiple threads running ath10k_core_needs_recovery() at the same time? If so, we need to use complete_all() here.",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d10567_e497522a",
         "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
         "patchSetId": 13

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594b5eae_da56c7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-06T07:41:08Z",
+      "side": 1,
+      "message": "Copying arowa@\u0027s V+1 from patchset 8, as the only \"code\" change is in a comment.",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

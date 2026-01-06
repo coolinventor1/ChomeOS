@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9a5e5b_2a25421c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-vader-trackpad-11.dtso",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-01-06T03:53:28Z",
+      "side": 1,
+      "message": "Do we need this? I don\u0027t see this in dt-binding",
+      "revId": "f486d136fb37cd112336977eb61fb4c8088b586d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

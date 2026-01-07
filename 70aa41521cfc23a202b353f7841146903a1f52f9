@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea52de6a_8bf4a368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2026-01-07T06:24:03Z",
+      "side": 1,
+      "message": "Let\u0027s wait until the next merge window (i.e., next Tuesday) to land these two patches.",
+      "revId": "70aa41521cfc23a202b353f7841146903a1f52f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

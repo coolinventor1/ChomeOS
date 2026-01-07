@@ -34,6 +34,24 @@
       "parentUuid": "8f12eb4f_0b4edd03",
       "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d593859_f252ca12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2026-01-07T16:16:48Z",
+      "side": 1,
+      "message": "I would start the development from the upstream driver, which you can tag `UPSTREAM:`, and - for development only - add CLs required to make the sensor work on the DUT. This way, you easily know the scope of the changes needed.",
+      "parentUuid": "5e4a47cf_8d6bec10",
+      "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

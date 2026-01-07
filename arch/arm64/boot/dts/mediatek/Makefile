@@ -9,6 +9,7 @@ DTC_FLAGS_mt8189-skywalker-padme += -@
 DTC_FLAGS_mt8189-skywalker-tarkin += -@
 DTC_FLAGS_mt8189-skywalker-vader += -@
 DTC_FLAGS_mt8189-skywalker-yoda += -@
+DTC_FLAGS_mt8189-skywalker-mace += -@
 
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt2712-evb.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt6755-evb.dtb
@@ -167,6 +168,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-rt5682i.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-rt5682s.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-yoda-wwan.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-mace.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-hayato-r1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-spherion-r0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb

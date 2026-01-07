@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f12eb4f_0b4edd03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2026-01-07T03:44:40Z",
+      "side": 1,
+      "message": "Instead of using a patch from FROMLIST, use the driver from the 6.12 tree: see commit 60df548277b7281171f51b87b214ab6717fc6101 and children.",
+      "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

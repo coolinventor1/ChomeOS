@@ -16,6 +16,24 @@
       "message": "Instead of using a patch from FROMLIST, use the driver from the 6.12 tree: see commit 60df548277b7281171f51b87b214ab6717fc6101 and children.",
       "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4a47cf_8d6bec10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1466678
+      },
+      "writtenOn": "2026-01-07T07:19:54Z",
+      "side": 1,
+      "message": "this is just for test on v6.6\n\n- Patchset5 is from latest upstream driver including https://lore.kernel.org/all/20241216-hx9023s-firmware-20241209-v2-1-ce1b0a1121d0@gmail.com/, to test vendor binary as b/472397815#comment14\n\n- Patchset3 is from chromeos-v5.15, quite similar to v6.12 from commit message, local build works with vendor WA :b/472397815#comment9, let\u0027s test on it first, besides， seems some function name changed in 6.12, like `iio_for_each_active_channel` in 6.12 was `for_each_set_bit` in 5.15",
+      "parentUuid": "8f12eb4f_0b4edd03",
+      "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

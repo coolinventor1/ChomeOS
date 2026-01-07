@@ -236,6 +236,15 @@ static const struct hw_prober_entry hw_prober_platforms[] = {
 		.compatible = "google,grogu",
 		.prober = chromeos_i2c_component_prober,
 		.data = &chromeos_i2c_probe_dumb_trackpad,
+	}, {
+		.compatible = "google,mace",
+		.prober = chromeos_i2c_component_prober,
+		/*
+		 * Since power sources of mace's touchpads are
+		 * now controlled by HW and always on (no power-on delay).
+		 * We therefore reuse chromeos_i2c_probe_hana_trackpad.
+		*/
+		.data = &chromeos_i2c_probe_hana_trackpad,
 	}
 };
 

@@ -100,6 +100,10 @@ grogu:
         mask: 0x3
         value: 0x0
 
+yoda:
+  dtb:
+    mt8189-skywalker-yoda.dtb: {}
+
 obiwan:
   dtb:
     mt8189-skywalker-obiwan.dtb: {}

@@ -16,6 +16,24 @@
       "message": "Should we also have a BUG to track reland of the functionality?",
       "revId": "0e4672e5c640875cc6f6ce03ba5d3b8e44696d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b2c050_45b44d78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-01-08T06:12:55Z",
+      "side": 1,
+      "message": "In latest push, I added `b:465878235` to the BUG list.",
+      "parentUuid": "77bf50e7_938422e3",
+      "revId": "0e4672e5c640875cc6f6ce03ba5d3b8e44696d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

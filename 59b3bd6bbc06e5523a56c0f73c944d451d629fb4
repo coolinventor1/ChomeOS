@@ -52,6 +52,24 @@
       "parentUuid": "5e4a47cf_8d6bec10",
       "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1ebf9a_4a6ef2db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1466678
+      },
+      "writtenOn": "2026-01-08T07:17:51Z",
+      "side": 1,
+      "message": "ok，I\u0027ll update commit message, and summary required CLs as well, mark it WIP first",
+      "parentUuid": "7d593859_f252ca12",
+      "revId": "59b3bd6bbc06e5523a56c0f73c944d451d629fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -96,6 +96,7 @@
 #define HX9023S_RAW_BL_CH0_0                   0xE8
 #define HX9023S_LP_DIFF_CH0_0                  0xF4
 #define HX9023S_LP_DIFF_CH3_2                  0xFF
+#define HX9023S_DAC_SWAP_CFG                   0x25
 
 #define HX9023S_DATA_LOCK_MASK BIT(4)
 #define HX9023S_INTERRUPT_MASK GENMASK(9, 0)
@@ -213,6 +214,7 @@ static const struct reg_sequence hx9023s_reg_init_list[] = {
 
 	/* disable the data lock */
 	REG_SEQ0(HX9023S_DSP_CONFIG_CTRL1, 0x00),
+	REG_SEQ0(HX9023S_DAC_SWAP_CFG, 0x01),
 };
 
 static const struct iio_event_spec hx9023s_events[] = {
@@ -720,7 +722,14 @@ static int hx9023s_set_samp_freq(struct hx9023s_data *data, int val, int val2)
 	struct device *dev = regmap_get_device(data->regmap);
 	unsigned int i, period_ms;
 
-	period_ms = div_u64(NANO, (val * MEGA + val2));
+	if (val == 0 && val2 == 0)
+		period_ms = 200;
+	else
+		period_ms = div_u64(NANO, (val * MEGA + val2));
+
+	dev_err(dev,
+		"Leo debug: val=%d val2=%d, period_ms= %u\n",
+		val, val2, period_ms);
 
 	for (i = 0; i < ARRAY_SIZE(hx9023s_samp_freq_table); i++) {
 		if (period_ms == hx9023s_samp_freq_table[i])

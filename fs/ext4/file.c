@@ -379,6 +379,26 @@ truncate:
 		if (inode->i_nlink)
 			ext4_orphan_del(NULL, inode);
 	}
+<<<<<<< HEAD   (5d8a8033b88537f429268daf1e4cd428eda07044 CHROMIUM: Merge tag 'v6.1.155' into chromeos-6.1)
+||||||| BASE   (882efbdd9d34ebaf03da2dd0246f07f251b0aed2 Linux 6.1.155)
+	/*
+	 * If i_disksize got extended either due to writeback of delalloc
+	 * blocks or extending truncate while the DIO was running we could fail
+	 * to cleanup the orphan list in ext4_handle_inode_extension(). Do it
+	 * now.
+	 */
+	if (!list_empty(&EXT4_I(inode)->i_orphan) && inode->i_nlink) {
+		handle_t *handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+=======
+	/*
+	 * If i_disksize got extended either due to writeback of delalloc
+	 * blocks or extending truncate while the DIO was running we could fail
+	 * to cleanup the orphan list in ext4_handle_inode_extension(). Do it
+	 * now.
+	 */
+	if (ext4_inode_orphan_tracked(inode) && inode->i_nlink) {
+		handle_t *handle = ext4_journal_start(inode, EXT4_HT_INODE, 2);
+>>>>>>> BRANCH (c2fda4b3f577bee65038b08478a7d894299c5d28 Linux 6.1.156)
 
 	return written;
 }

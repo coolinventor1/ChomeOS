@@ -34,6 +34,24 @@
       "parentUuid": "524a06e3_e1375989",
       "revId": "52dd74b57dba3e3183be49187581f86c933c5394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc51c208_9d64262c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340727
+      },
+      "writtenOn": "2026-01-09T09:58:49Z",
+      "side": 1,
+      "message": "crrev.com/c/7414500 merged.",
+      "parentUuid": "bccffaa1_16c49f09",
+      "revId": "52dd74b57dba3e3183be49187581f86c933c5394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

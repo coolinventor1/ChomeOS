@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa876c4_fdfee34c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-01-09T08:39:46Z",
+      "side": 1,
+      "message": "+2\u0027ed but AFAIK this isn\u0027t strictly needed.",
+      "revId": "02aa94ccda3c6502100062e7aabdb291230563e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

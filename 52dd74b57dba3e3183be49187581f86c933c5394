@@ -16,6 +16,24 @@
       "message": "As I mentioned in b/474227995#comment16, the `sku` key needs to be removed from https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/factory-skywalker-16393.B-chromeos-6.6/arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml first.",
       "revId": "52dd74b57dba3e3183be49187581f86c933c5394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccffaa1_16c49f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340727
+      },
+      "writtenOn": "2026-01-09T06:04:01Z",
+      "side": 1,
+      "message": "Rebase to crrev.com/c/7414500",
+      "parentUuid": "524a06e3_e1375989",
+      "revId": "52dd74b57dba3e3183be49187581f86c933c5394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

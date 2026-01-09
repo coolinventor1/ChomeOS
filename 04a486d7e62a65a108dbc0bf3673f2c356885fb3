@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce8f70b_e96c1e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2026-01-09T10:49:49Z",
+      "side": 1,
+      "message": "Have we enabled DTO for Padme? If not, I\u0027d recommend enabling it to make future cherry-picks easier.",
+      "revId": "04a486d7e62a65a108dbc0bf3673f2c356885fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

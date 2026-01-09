@@ -609,6 +609,33 @@ static int hx9023s_property_get(struct hx9023s_data *data)
 		data->ch_data[i].channel_negative = HX9023S_NOT_CONNECTED;
 	}
 
+	#ifdef CONFIG_ACPI
+		ret = device_property_read_u32(dev, "tyhx,reg", &reg);
+		if (ret || reg >= HX9023S_CH_NUM)
+			return dev_err_probe(dev, ret < 0 ? ret : -EINVAL,
+					     "Failed to read reg\n");
+		__set_bit(reg, &data->chan_in_use);
+
+		ret = device_property_read_u32(dev, "tyhx,single-channel ", &temp);
+		printk("ret = %d, single-channel = %d", ret, temp);
+		if (ret == 0) {
+			data->ch_data[reg].channel_positive = temp;
+			data->ch_data[reg].channel_negative = HX9023S_NOT_CONNECTED;
+		} else {
+			ret = device_property_read_u32_array(dev, "tyhx,diff-channels",
+							     array, ARRAY_SIZE(array));
+			if (ret == 0) {
+				data->ch_data[reg].channel_positive = array[0];
+				data->ch_data[reg].channel_negative = array[1];
+			} else {
+				return dev_err_probe(dev, ret,
+						     "Property read failed: %d\n",
+						     reg);
+			}
+		}
+		printk("Leo: hx9023s_property_get: reg= :%d,  temp= %d\n",  reg, temp);
+	#endif
+
 	device_for_each_child_node_scoped(dev, child) {
 		ret = fwnode_property_read_u32(child, "reg", &reg);
 		if (ret || reg >= HX9023S_CH_NUM)

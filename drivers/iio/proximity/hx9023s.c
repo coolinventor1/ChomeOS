@@ -1069,7 +1069,7 @@ static int hx9023s_bin_load(struct hx9023s_data *data, struct hx9023s_bin *bin)
 		if (ret < 0)
 			return ret;
 	}
-
+	printk("Leo: hx9023s_bin_load:loading fw binary");
 	return 0;
 }
 
@@ -1135,6 +1135,7 @@ static int hx9023s_probe(struct i2c_client *client)
 	struct iio_dev *indio_dev;
 	struct hx9023s_data *data;
 	int ret;
+	const char *fw_name;
 
 	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
 	if (!indio_dev)
@@ -1171,7 +1172,18 @@ static int hx9023s_probe(struct i2c_client *client)
 	if (ret)
 		return dev_err_probe(dev, ret, "channel config failed\n");
 
-	ret = request_firmware_nowait(THIS_MODULE, true, "hx9023s.bin", dev,
+	ret = device_property_read_string(dev, "fw-name", &fw_name);
+
+	#ifdef CONFIG_ACPI
+		ret = device_property_read_string(dev, "tyhx,fw-name", &fw_name);
+	#endif
+
+	if (ret)
+		return dev_err_probe(dev, ret, "didn't find fw-name in ACPI/DTS\n");
+
+	printk("Debug:load fw: %s", fw_name);
+
+	ret = request_firmware_nowait(THIS_MODULE, true, fw_name, dev,
 				      GFP_KERNEL, data, hx9023s_cfg_update);
 	if (ret)
 		return dev_err_probe(dev, ret, "reg config failed\n");

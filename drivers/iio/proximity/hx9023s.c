@@ -616,7 +616,7 @@ static int hx9023s_property_get(struct hx9023s_data *data)
 					     "Failed to read reg\n");
 		__set_bit(reg, &data->chan_in_use);
 
-		ret = device_property_read_u32(dev, "tyhx,single-channel ", &temp);
+		ret = device_property_read_u32(dev, "tyhx,single-channel", &temp);
 		printk("ret = %d, single-channel = %d", ret, temp);
 		if (ret == 0) {
 			data->ch_data[reg].channel_positive = temp;
@@ -1087,6 +1087,7 @@ static int hx9023s_send_cfg(const struct firmware *fw, struct hx9023s_data *data
 
 	bin->fw_ver = bin->data[FW_VER_OFFSET];
 	bin->reg_count = get_unaligned_le16(bin->data + FW_REG_CNT_OFFSET);
+	printk("Leo: hx9023s_send_cfg:  fw size: %zu", fw->size);
 
 	release_firmware(fw);
 
@@ -1181,7 +1182,7 @@ static int hx9023s_probe(struct i2c_client *client)
 	if (ret)
 		return dev_err_probe(dev, ret, "didn't find fw-name in ACPI/DTS\n");
 
-	printk("Debug:load fw: %s", fw_name);
+	printk("Leo: Debug:load fw: %s", fw_name);
 
 	ret = request_firmware_nowait(THIS_MODULE, true, fw_name, dev,
 				      GFP_KERNEL, data, hx9023s_cfg_update);

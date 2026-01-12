@@ -108,16 +108,13 @@ static int mt8196_cold_boot_power_on(struct mtk_apu *apu)
 		return -EINVAL;
 	}
 
-	mutex_lock(&apu->power_lock);
 	ret = pm_runtime_get_sync(power_dev);
 	if (ret < 0) {
 		dev_err(dev, "Failed to power on APU, ret=%d\n", ret);
 	} else {
-		apu->ipi_pwr_ref_cnt[MTK_APU_IPI_INIT]++;
-		ret = 0;
 		dev_info(dev, "Successfully to power on APU, ret=%d\n", ret);
+		ret = 0;
 	}
-	mutex_unlock(&apu->power_lock);
 
 	return ret;
 }
@@ -128,41 +125,20 @@ static int mt8196_power_on_off_locked(struct mtk_apu *apu, u32 id, u32 on, u32 o
 	struct device *dev = apu->dev;
 	struct device *power_dev = &(apu->power_pdev)->dev;
 
-	lockdep_assert_held(&apu->power_lock);
-
 	if (on == 1 && off == 0) {
 		if (apu->is_under_lp_scp_recovery_flow)
 			return -EBUSY;
 
-		if (apu->ipi_pwr_ref_cnt[id] < U32_MAX) {
-			ret = pm_runtime_get_sync(power_dev);
-			if (ret < 0)
-				dev_err(dev, "%s: after power on fail ipi_pwr_ref_cnt[%u] == %d, ret=%d\n",
-					__func__, id, apu->ipi_pwr_ref_cnt[id], ret);
-			else
-				apu->ipi_pwr_ref_cnt[id]++;
-
-			dev_dbg(dev, "%s: after power on ipi_pwr_ref_cnt[%u] == %d\n",
-				 __func__, id, apu->ipi_pwr_ref_cnt[id]);
-		} else {
-			dev_err(dev, "%s: ipi_pwr_ref_cnt[%u] == U32_MAX\n", __func__, id);
-			ret = -EINVAL;
-		}
+		ret = pm_runtime_get_sync(power_dev);
+		if (ret < 0)
+			dev_err(dev, "%s: after power on fail id=%u, ret=%d\n", __func__, id, ret);
+		dev_dbg(dev, "%s: after power on id=%u, ret=%d\n", __func__, id, ret);
 	} else if (on == 0 && off == 1) {
-		if (apu->ipi_pwr_ref_cnt[id] != 0) {
-			ret = pm_runtime_put_sync(power_dev);
-			if (ret == 0)
-				apu->ipi_pwr_ref_cnt[id]--;
-			else
-				dev_err(dev, "%s: after power off fail ipi_pwr_ref_cnt[%u] == %d, ret=%d\n",
-					__func__, id, apu->ipi_pwr_ref_cnt[id], ret);
+		ret = pm_runtime_put_sync(power_dev);
+		if (ret != 0)
+			dev_err(dev, "%s: after power off fail id=%u, ret=%d\n", __func__, id, ret);
 
-			dev_dbg(dev, "%s: after power off ipi_pwr_ref_cnt[%u] == %d\n",
-				 __func__, id, apu->ipi_pwr_ref_cnt[id]);
-		} else {
-			dev_err(dev, "%s: ipi_pwr_ref_cnt[%u] == 0\n", __func__, id);
-			ret = -EINVAL;
-		}
+		dev_dbg(dev, "%s: after power off id=%u, ret=%d\n", __func__, id, ret);
 	} else {
 		dev_err(dev, "%s: invalid operation: id(%d), on(%d), off(%d)\n",
 			__func__, id, on, off);
@@ -179,11 +155,7 @@ static int mt8196_power_on_off(struct mtk_apu *apu, u32 id, u32 on, u32 off)
 	uint32_t retry_cnt = 500, i = 0;
 
 	for (i = 0; i < retry_cnt; i++) {
-		mutex_lock(&apu->power_lock);
-
 		ret = mt8196_power_on_off_locked(apu, id, on, off);
-
-		mutex_unlock(&apu->power_lock);
 
 		if (ret == -EBUSY) {
 			/*

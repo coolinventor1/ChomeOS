@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcc08f32_62c6e17d",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-13T06:19:48Z",
+      "side": 1,
+      "message": "Yes, that\u0027s true for the restart_work, but this function isn\u0027t called from the work - it\u0027s called from ath10k_core_start_recovery(), which in turn is called from several places in the driver.",
+      "parentUuid": "7a6f4b8b_5b1049ac",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "256b515a_b44e9f64",
         "filename": "drivers/net/wireless/ath/ath10k/mac.c",
         "patchSetId": 13
@@ -90,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3ff6498_0fee61a6",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 7976,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-13T06:19:48Z",
+      "side": 1,
+      "message": "As with my other comment, ath10k_core_needs_recovery() is not called from the restart_work, but directly from ath10k_core_start_recovery(), that can be called from various places in the driver.",
+      "parentUuid": "6f2682d5_e3501d14",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d10567_e497522a",
         "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
         "patchSetId": 13
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Yes, it seems that you are right. But will have the log warning here.",
       "parentUuid": "e4d10567_e497522a",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba79c7af_28e41775",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-13T06:19:48Z",
+      "side": 1,
+      "message": "Marked as unresolved.\n\nWell, it\u0027s a _dbg() message, so it wouldn\u0027t be visible normally and then it would cause ath10k_wmi_tx_beacons_nowait() and ath10k_wmi_cmd_send_nowait() to be called despite the hardware being wedged. Would those two functions handle that fine without any undefined behavior?\n\nPlease fix this as this is at least error prone, and could introduce further crashes. Since this is already upstream, I\u0027m okay for it to be a separate follow-up CL, though.",
+      "parentUuid": "8fcbe58d_a05704c2",
       "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661d0fce_d6212aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2026-01-13T19:15:34Z",
+      "side": 1,
+      "message": "Kernel stability reviewers, this backport is important to fix a roaming issue. After it and corresponding firmware lands, it enable more seamless roaming experience for WiFi. Please help review it with high priority. Thanks!",
+      "revId": "93b9ac9a60818dcd0c21396f2b63f2713a5995f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

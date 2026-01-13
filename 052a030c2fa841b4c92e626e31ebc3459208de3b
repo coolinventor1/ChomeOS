@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6f4b8b_5b1049ac",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2026-01-13T06:01:57Z",
+      "side": 1,
+      "message": "We can only execute one recovery operation(restart_work) at the same time. Even if there are 1000 recovery requirements at the same time, we will only execute the first one. And the remain requirements will be cleared after the recovery is done.",
+      "parentUuid": "46bcb9b0_0d851e05",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "256b515a_b44e9f64",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2682d5_e3501d14",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 7976,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2026-01-13T06:01:57Z",
+      "side": 1,
+      "message": "Only one restart_work will be executed at the same time.",
+      "parentUuid": "256b515a_b44e9f64",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d10567_e497522a",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-01-06T08:01:57Z",
       "side": 1,
       "message": "Shouldn\u0027t we return here or something? With the current code, line 1952 will just overwrite the value of `ret`.",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcbe58d_a05704c2",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2026-01-13T06:01:57Z",
+      "side": 1,
+      "message": "Yes, it seems that you are right. But will have the log warning here.",
+      "parentUuid": "e4d10567_e497522a",
       "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

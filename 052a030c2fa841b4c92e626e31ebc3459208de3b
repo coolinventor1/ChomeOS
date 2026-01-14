@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e547a0_917afca6",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-14T07:15:38Z",
+      "side": 1,
+      "message": "Okay, I see that would somewhat work indeed, although it would make the counter off by one. Not a critical problem, though, I guess.\n\n(Overall I feel like the entire recovery flow could be grealy simplified by removing this entire `if (atomic_read(\u0026ar-\u003epending_recovery))` block and then having an additional delayed work kick in to handle a recovery timeout, but we can take that discussion upstream.)",
+      "parentUuid": "e665996b_49df99bb",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "256b515a_b44e9f64",
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "I know this point, in later fix patch. this is considered.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/7267904",
       "parentUuid": "d3ff6498_0fee61a6",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c674225_d37eaafb",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 7976,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-14T07:15:38Z",
+      "side": 1,
+      "message": "Ah, okay, that is very similar to what I just suggested in my other comment. Let me look at that CL too.",
+      "parentUuid": "da39ad4f_6e463446",
       "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

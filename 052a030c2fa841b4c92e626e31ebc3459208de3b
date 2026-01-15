@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e165bed0_75536f94",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2026-01-15T05:56:52Z",
+      "side": 1,
+      "message": "Yes, if Google\u0027s person has some better simplified method, you can let them raise a patch to do this change. Opensource community welcomes anyone to contribute.\n\nAnd what should we do now? Do you have any suggestions?",
+      "parentUuid": "57e547a0_917afca6",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "256b515a_b44e9f64",

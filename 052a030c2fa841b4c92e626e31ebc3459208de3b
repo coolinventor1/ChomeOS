@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba49403_02172dad",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-15T10:31:34Z",
+      "side": 1,
+      "message": "We need the patch to fix the error handling bug in ath10k_wmi_cmd_send, so we can land the two together. Reopened that comment to make it easier to track.",
+      "parentUuid": "e165bed0_75536f94",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "256b515a_b44e9f64",
@@ -281,6 +299,24 @@
       "side": 1,
       "message": "OK ，will raise a patch for this",
       "parentUuid": "ba79c7af_28e41775",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551c097b_2a3a750a",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-15T10:31:34Z",
+      "side": 1,
+      "message": "We need the patch to fix this before landing this one.",
+      "parentUuid": "737e01d0_39e34eb8",
       "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

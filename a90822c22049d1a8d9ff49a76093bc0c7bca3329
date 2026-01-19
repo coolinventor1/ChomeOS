@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd94732_3bd97a76",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-19T09:16:22Z",
+      "side": 1,
+      "message": "Could we print an error so that we know that something went wrong? I guess we could use dev_err() with \u0026larb_pdev-\u003edev, so that we know which larb is bad.",
+      "revId": "a90822c22049d1a8d9ff49a76093bc0c7bca3329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

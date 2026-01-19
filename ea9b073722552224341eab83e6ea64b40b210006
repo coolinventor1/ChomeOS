@@ -16,6 +16,24 @@
       "message": "I\u0027m approving this CL as this is FROMLIST but next time (and when you send next version of this CL to LKML), please rewrite this as `if (phy-\u003edev-\u003epm.suspended)`. In that way, we can avoid creating two more local variables. Also, it looks like the existing code follows this style. (If there is a specific reason to write in this way, it would be very helpful if there is a comment in the code or the commit message to explain why). Thank you!",
       "revId": "ea9b073722552224341eab83e6ea64b40b210006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2d6561_24ebb8f0",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2026-01-19T14:37:44Z",
+      "side": 1,
+      "message": "Marked as resolved for now to unblock CQ.",
+      "parentUuid": "588fa7ce_a61c34ab",
+      "revId": "ea9b073722552224341eab83e6ea64b40b210006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

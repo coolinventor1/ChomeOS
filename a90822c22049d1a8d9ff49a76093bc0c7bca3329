@@ -34,6 +34,24 @@
       "parentUuid": "4dd94732_3bd97a76",
       "revId": "a90822c22049d1a8d9ff49a76093bc0c7bca3329",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f77818_e00fde54",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-19T09:24:43Z",
+      "side": 1,
+      "message": "Correct, it\u0027s not important for the specific bug being fixed, but if we\u0027re adding this check, we should do it in a way that wouldn\u0027t introduce further surprises in the future.",
+      "parentUuid": "4a32140e_1e4875b7",
+      "revId": "a90822c22049d1a8d9ff49a76093bc0c7bca3329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

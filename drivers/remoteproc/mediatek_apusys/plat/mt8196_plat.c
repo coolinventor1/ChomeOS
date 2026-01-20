@@ -155,10 +155,10 @@ static int mt8196_cold_boot_power_on(struct mtk_apu *apu)
 		return -EINVAL;
 	}
 
-	mutex_lock(&apu->power_lock);
+	spin_lock(&apu->power_lock);
 	apu->ipi_pwr_ref_cnt[MTK_APU_IPI_INIT]++;
 	apu->local_pwr_ref_cnt++;
-	mutex_unlock(&apu->power_lock);
+	spin_unlock(&apu->power_lock);
 
 	ret = mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_COLD_BOOT_CLR_MBOX_DUMMY, 0);
 	if (ret) {
@@ -253,11 +253,11 @@ static int mt8196_power_on_off(struct mtk_apu *apu, u32 id, u32 on, u32 off)
 	uint32_t retry_cnt = 500, i = 0;
 
 	for (i = 0; i < retry_cnt; i++) {
-		mutex_lock(&apu->power_lock);
+		spin_lock(&apu->power_lock);
 
 		ret = mt8196_power_on_off_locked(apu, id, on, off);
 
-		mutex_unlock(&apu->power_lock);
+		spin_unlock(&apu->power_lock);
 
 		if (ret == -EBUSY) {
 			/*

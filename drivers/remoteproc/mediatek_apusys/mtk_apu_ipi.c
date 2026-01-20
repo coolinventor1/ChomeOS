@@ -57,10 +57,10 @@ static void mtk_apu_power_dtime_handler(struct mtk_apu *apu, int dtime)
 		return;
 
 	if (timer_pending(&apu->power_off_timer)) {
-		mutex_lock(&apu->power_lock);
+		spin_lock(&apu->power_lock);
 		apu->ipi_pwr_ref_cnt[MTK_APU_IPI_MIDDLEWARE]--;
 		apu->local_pwr_ref_cnt--;
-		mutex_unlock(&apu->power_lock);
+		spin_unlock(&apu->power_lock);
 	}
 
 	power_dtime = msecs_to_jiffies(apu->cur_dtime_ts - ts);
@@ -523,7 +523,7 @@ int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	apu->rx_serial_no = 0;
 
 	mutex_init(&apu->send_lock);
-	mutex_init(&apu->power_lock);
+	spin_lock_init(&apu->power_lock);
 	mutex_init(&apu->forbid_ipi_lock);
 	spin_lock_init(&apu->usage_cnt_lock);
 

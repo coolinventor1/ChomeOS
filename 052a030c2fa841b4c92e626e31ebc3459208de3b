@@ -319,6 +319,24 @@
       "parentUuid": "737e01d0_39e34eb8",
       "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff15aed_7b097cc3",
+        "filename": "drivers/net/wireless/ath/ath10k/wmi.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 3545022
+      },
+      "writtenOn": "2026-01-20T05:37:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "551c097b_2a3a750a",
+      "revId": "052a030c2fa841b4c92e626e31ebc3459208de3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

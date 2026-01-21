@@ -76,6 +76,27 @@
 	};
 };
 
+&ap_sar_sensor{
+		status = "disabled";
+	};
+
+&i2c5 {
+    sar_sensor_hx9023s: proximity@28 {
+        compatible = "tyhx,hx9023s";
+        reg = <0x28>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&ap_sar_sensor_int>;
+        interrupts-extended = <&pio 9 IRQ_TYPE_EDGE_FALLING>;
+        status = "okay";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        channel@1 {
+            reg = <1>;
+            single-channel = <1>;
+        };
+    };
+};
+
 &ap_i2c_tchscr {
 	status = "disabled";
 

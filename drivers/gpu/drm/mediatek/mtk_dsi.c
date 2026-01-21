@@ -191,9 +191,9 @@
 #define DATA_0				GENMASK(23, 16)
 #define DATA_1				GENMASK(31, 24)
 
-#define DSI_BUF_CON0			0x300
+#define DSI_BUF_CON0			0x400
 #define BUF_BUF_EN			BIT(0)
-#define DSI_BUF_CON1			0x304
+#define DSI_BUF_CON1			0x404
 #define DSI_TX_BUF_RW_TIMES		(DSI_BUF_CON0 + 0x10)
 #define DSI_BUF_SODI_HIGH		(DSI_BUF_CON0 + 0x14)
 #define DSI_BUF_SODI_LOW		(DSI_BUF_CON0 + 0x18)
@@ -205,9 +205,9 @@
 #define DSI_BUF_URGENT_LOW		(DSI_BUF_CON0 + 0x38)
 #define DSI_BUF_PREURGENT_HIGH		(DSI_BUF_CON0 + 0x3c)
 #define DSI_BUF_MASK			GENMASK(14, 0)
-#define DSI_DEBUG_SEL			0x274
+#define DSI_DEBUG_SEL			0x170
 #define MM_RST_SEL			BIT(10)
-#define DSI_RESERVED			0x3F8
+#define DSI_RESERVED			0xF0
 #define DSI_VDE_BLOCK_ULTRA 		BIT(29)
 
 #define MMSYS_CLK_RATE_DEFAULT 208
@@ -1718,6 +1718,12 @@ static const struct mtk_dsi_driver_data mt8189_dsi_driver_data = {
 	.support_per_frame_lp = true,
 	.dsi_vm_cmd_con = 0x200,
 	.max_linkrate_kbps = 2500000,
+	.buffer_unit = 32,
+	.sram_unit = 32,
+	.urgent_lo_fifo_us = 11,
+	.urgent_hi_fifo_us = 12,
+	.output_valid_fifo_us = 35,
+	.support_dsi_buffer = true,
 };
 
 static const struct mtk_dsi_driver_data mt8196_dsi_driver_data = {

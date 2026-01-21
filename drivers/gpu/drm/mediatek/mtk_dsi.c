@@ -214,6 +214,14 @@
 
 #define NS_TO_CYCLE(n, c)    ((n) / (c) + (((n) % (c)) ? 1 : 0))
 
+/*
+ * MIPI PHY signal control submodes for phy_set_mode_ext()
+ * These values must match the implementation in phy-mtk-mipi-dsi-mt8183.c
+ */
+#define MIPI_TX_PHY_LANE_SW_MODE_DISABLE	0	/* Hardware control (default) */
+#define MIPI_TX_PHY_LANE_SW_MODE_LP00		1	/* Low Power 00 state */
+#define MIPI_TX_PHY_LANE_SW_MODE_LP11		2	/* Low Power 11 state */
+
 #define MTK_DSI_HOST_IS_READ(type) \
 	((type == MIPI_DSI_GENERIC_READ_REQUEST_0_PARAM) || \
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_1_PARAM) || \
@@ -1106,6 +1114,7 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
 {
 	if (!dsi->lanes_ready) {
 		dsi->lanes_ready = true;
+		phy_set_mode_ext(dsi->phy, PHY_MODE_MIPI_DPHY, MIPI_TX_PHY_LANE_SW_MODE_DISABLE);
 		mtk_dsi_rxtx_control(dsi);
 		usleep_range(30, 100);
 		mtk_dsi_reset_dphy(dsi);
@@ -1135,7 +1144,7 @@ static void mtk_output_dsi_disable(struct mtk_dsi *dsi)
 {
 	if (!dsi->enabled)
 		return;
-
+	phy_set_mode_ext(dsi->phy, PHY_MODE_MIPI_DPHY, MIPI_TX_PHY_LANE_SW_MODE_LP00);
 	dsi->enabled = false;
 }
 

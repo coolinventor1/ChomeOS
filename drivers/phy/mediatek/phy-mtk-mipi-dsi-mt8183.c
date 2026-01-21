@@ -125,6 +125,97 @@ static const struct clk_ops mtk_mipi_tx_pll_ops = {
 	.recalc_rate = mtk_mipi_tx_pll_recalc_rate,
 };
 
+/*
+ * mtk_mipi_tx_set_lane_mode - Set signal mode for a single MIPI lane
+ * @base: Base address of MIPI TX registers
+ * @ctl_en_offset: Offset of the SW_CTL_EN register for this lane
+ * @submode: Signal mode to set (DISABLE/LP00/LP11)
+ *
+ * This function controls the signal output state of a single MIPI lane
+ * through software mode registers.
+ */
+static void mtk_mipi_tx_set_lane_mode(void __iomem *base, u32 ctl_en_offset,
+				      int submode)
+{
+	u32 pre_oe_offset = ctl_en_offset + 0x04;
+	u32 oe_offset = ctl_en_offset + 0x08;
+	u32 dp_offset = ctl_en_offset + 0x0c;
+	u32 dn_offset = ctl_en_offset + 0x10;
+	u32 c_pre_oe_offset = ctl_en_offset + 0x24;
+	u32 c_oe_offset = ctl_en_offset + 0x28;
+
+	switch (submode) {
+	case MTK_MIPI_TX_SUBMODE_SW_MODE_DISABLE:
+		/* Restore hardware control */
+		mtk_phy_clear_bits(base + ctl_en_offset, DSI_SW_CTL_EN);
+		break;
+
+	case MTK_MIPI_TX_SUBMODE_SW_MODE_LP00:
+		/* LP00: DP=0, DN=0, OE=1, CTL_EN=1 */
+		writel(0, base + dp_offset);
+		writel(0, base + dn_offset);
+		writel(1, base + pre_oe_offset);
+		writel(1, base + oe_offset);
+		writel(1, base + c_pre_oe_offset);
+		writel(1, base + c_oe_offset);
+		mtk_phy_set_bits(base + ctl_en_offset, DSI_SW_CTL_EN);
+		break;
+
+	case MTK_MIPI_TX_SUBMODE_SW_MODE_LP11:
+		/* LP11: DP=1, DN=1, OE=1, CTL_EN=1 */
+		writel(1, base + dp_offset);
+		writel(1, base + dn_offset);
+		writel(1, base + pre_oe_offset);
+		writel(1, base + oe_offset);
+		writel(1, base + c_pre_oe_offset);
+		writel(1, base + c_oe_offset);
+		mtk_phy_set_bits(base + ctl_en_offset, DSI_SW_CTL_EN);
+		break;
+	}
+}
+
+/*
+ * mtk_mipi_tx_mt8183_set_mode - Set signal mode for MT8183 MIPI PHY
+ * @phy: PHY instance
+ * @mode: PHY mode (not validated - works for both D-PHY and C-PHY)
+ * @submode: Signal control submode (DISABLE/LP00/LP11)
+ *
+ * Controls all 5 MIPI lanes (D0, D1, D2, D3, CK) signal output state.
+ * This function works for both D-PHY and C-PHY as they use the same
+ * signal control registers.
+ *
+ * Note: The mode parameter is not validated because:
+ * - Linux kernel has no separate PHY_MODE for C-PHY
+ * - C-PHY devices register as PHY_MODE_MIPI_DPHY
+ * - Signal control registers (SW_CTL_EN, SW_LPTX_DP/DN/OE) are
+ *   identical for both D-PHY and C-PHY hardware
+ *
+ * Return: 0 on success, -EINVAL if submode is invalid
+ */
+static int mtk_mipi_tx_mt8183_set_mode(struct phy *phy, enum phy_mode mode,
+				       int submode)
+{
+	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
+	void __iomem *base = mipi_tx->regs;
+
+	/* Validate submode */
+	if (submode < MTK_MIPI_TX_SUBMODE_SW_MODE_DISABLE ||
+	    submode > MTK_MIPI_TX_SUBMODE_SW_MODE_LP11)
+		return -EINVAL;
+
+	dev_dbg(mipi_tx->dev, "set_mode: mode=%d, submode=%d, is_cphy=%d\n",
+		mode, submode, mipi_tx->is_cphy);
+
+	/* Configure all 5 lanes with the same submode */
+	mtk_mipi_tx_set_lane_mode(base, MIPITX_D0_SW_CTL_EN, submode);
+	mtk_mipi_tx_set_lane_mode(base, MIPITX_D1_SW_CTL_EN, submode);
+	mtk_mipi_tx_set_lane_mode(base, MIPITX_D2_SW_CTL_EN, submode);
+	mtk_mipi_tx_set_lane_mode(base, MIPITX_D3_SW_CTL_EN, submode);
+	mtk_mipi_tx_set_lane_mode(base, MIPITX_CK_SW_CTL_EN, submode);
+
+	return 0;
+}
+
 static void mtk_mipi_tx_config_calibration_data(struct mtk_mipi_tx *mipi_tx)
 {
 	int i, j;
@@ -156,12 +247,8 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 		mtk_phy_set_bits(base + MIPITX_LANE_CON, RG_DSI_PRE_EMPHASIS_EN);
 	if (mipi_tx->is_cphy)
 		mtk_phy_set_bits(base + MIPITX_LANE_CON, RG_DSI_CPHY_EN);
-	/* Switch OFF each Lane */
-	mtk_phy_clear_bits(base + MIPITX_D0_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_clear_bits(base + MIPITX_D1_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_clear_bits(base + MIPITX_D2_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_clear_bits(base + MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_clear_bits(base + MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
+	/* Keep output signal LP00 for each Lane to match power on seqeunce stage*/
+	mtk_mipi_tx_mt8183_set_mode(phy, PHY_MODE_MIPI_DPHY, MTK_MIPI_TX_SUBMODE_SW_MODE_LP00);
 
 	mtk_phy_update_field(base + MIPITX_VOLTAGE_SEL, RG_DSI_HSTX_LDO_REF_SEL,
 			     (mipi_tx->mipitx_drive - 3000) / 200);
@@ -178,12 +265,8 @@ static void mtk_mipi_tx_power_off_signal(struct phy *phy)
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	void __iomem *base = mipi_tx->regs;
 
-	/* Switch ON each Lane */
-	mtk_phy_set_bits(base + MIPITX_D0_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_set_bits(base + MIPITX_D1_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_set_bits(base + MIPITX_D2_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_set_bits(base + MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
-	mtk_phy_set_bits(base + MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
+	/* Keep output signal LP00 for each Lane to match power off seqeunce stage*/
+	mtk_mipi_tx_mt8183_set_mode(phy, PHY_MODE_MIPI_DPHY, MTK_MIPI_TX_SUBMODE_SW_MODE_LP00);
 
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN, base + MIPITX_LANE_CON);
 	writel(RG_DSI_PAD_TIEL_SEL, base + MIPITX_LANE_CON);
@@ -193,4 +276,5 @@ const struct mtk_mipitx_data mt8183_mipitx_data = {
 	.mipi_tx_clk_ops = &mtk_mipi_tx_pll_ops,
 	.mipi_tx_enable_signal = mtk_mipi_tx_power_on_signal,
 	.mipi_tx_disable_signal = mtk_mipi_tx_power_off_signal,
+	.mipi_tx_set_mode = mtk_mipi_tx_mt8183_set_mode,
 };

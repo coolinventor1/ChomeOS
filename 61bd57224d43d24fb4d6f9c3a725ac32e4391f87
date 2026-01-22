@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4920fd_54ac87b3",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/init.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-01-22T02:40:16Z",
+      "side": 0,
+      "message": "interesting...",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "61bd57224d43d24fb4d6f9c3a725ac32e4391f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

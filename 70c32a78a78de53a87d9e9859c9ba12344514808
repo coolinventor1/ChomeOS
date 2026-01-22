@@ -16,6 +16,40 @@
       "message": "verified at least on a device with GL9763E. I\u0027ll check if there is another eMMC chips that are causing the same crash pattern.",
       "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce83af9_89abf153",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-22T07:16:59Z",
+      "side": 1,
+      "message": "According to the implementation of dmi_check_system (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.12/drivers/firmware/dmi_scan.c;drc\u003d5f60d5f6bbc12e782fac78110b0ee62698f3b576;l\u003d906 I think we need another terminating entry that is all zeroes.\n```suggestion\n\t\t},\n\t\t{}\n```",
+      "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8e26ca_fca90e9d",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-22T07:16:59Z",
+      "side": 1,
+      "message": "Hmm, should we end the line with \u0027\\n\u0027?\n```suggestion\n\t\tpr_notice(\"HACK: disabling d3cold for gl9763e due to b/390038076.\\n\");\n```",
+      "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

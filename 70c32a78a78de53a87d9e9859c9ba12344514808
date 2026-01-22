@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6fe6fb7_725b6ca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-01-22T06:31:04Z",
+      "side": 1,
+      "message": "verified at least on a device with GL9763E. I\u0027ll check if there is another eMMC chips that are causing the same crash pattern.",
+      "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

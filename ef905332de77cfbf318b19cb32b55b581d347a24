@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46188e89_7232907e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-01-22T04:57:32Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: arm64: dts: mt8189-skywalker-padme: Disable RDMA underflow\n```",
+      "revId": "ef905332de77cfbf318b19cb32b55b581d347a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f723c9d7_74c738ca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-01-22T04:57:32Z",
+      "side": 1,
+      "message": "Move these node right below `disp_dvo0`",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 659,
+        "endChar": 2
+      },
+      "revId": "ef905332de77cfbf318b19cb32b55b581d347a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

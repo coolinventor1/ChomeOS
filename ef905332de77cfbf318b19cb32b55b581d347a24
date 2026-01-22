@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7efd572f_e9b7f9a9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-01-22T05:02:09Z",
+      "side": 1,
+      "message": "No need for these. They have already defined in mt8189.dtsi",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 64
+      },
+      "revId": "ef905332de77cfbf318b19cb32b55b581d347a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f723c9d7_74c738ca",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-padme.dts",
         "patchSetId": 2

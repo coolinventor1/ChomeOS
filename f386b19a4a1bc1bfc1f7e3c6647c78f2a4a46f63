@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "739f6fe6_be21b576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2026-01-26T12:30:03Z",
+      "side": 1,
+      "message": "Hi Sergey,\nThank you for raising the concern. I have updated the commit message.\n\nOnce you confirm that the format is correct, I will update the 3 pending reviews in the UM repo as well.\n\nThanks in advance.",
+      "parentUuid": "eb249757_4b6c92cb",
+      "revId": "f386b19a4a1bc1bfc1f7e3c6647c78f2a4a46f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e917768_162a9f95",
         "filename": "drivers/gpu/drm/img-rogue/1.17/pvr_bridge_k.c",
         "patchSetId": 1

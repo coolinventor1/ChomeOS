@@ -50,6 +50,24 @@
       "message": "A side note: this driver literally breaks every single Linux Kernel coding-styles requirement!",
       "revId": "f386b19a4a1bc1bfc1f7e3c6647c78f2a4a46f63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a9dbab_268f80f8",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/pvr_bridge_k.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2026-01-26T06:25:11Z",
+      "side": 1,
+      "message": "Yeah I\u0027m aware of this :(. This is a downstream driver maintained by IMG, and the whole driver uses such coding style. From a previous discussion with IMG, we decided to keep it as it is, instead of trying to covert the style for all files or only using linux coding style for newly-added code.",
+      "parentUuid": "958120f4_eb346745",
+      "revId": "f386b19a4a1bc1bfc1f7e3c6647c78f2a4a46f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

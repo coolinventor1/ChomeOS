@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7294f307_ec11da94",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-01-27T01:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce83af9_89abf153",
+      "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8e26ca_fca90e9d",
@@ -48,6 +66,24 @@
       "writtenOn": "2026-01-22T07:16:59Z",
       "side": 1,
       "message": "Hmm, should we end the line with \u0027\\n\u0027?\n```suggestion\n\t\tpr_notice(\"HACK: disabling d3cold for gl9763e due to b/390038076.\\n\");\n```",
+      "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5a3c11_73663a11",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1511,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-01-27T01:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8e26ca_fca90e9d",
       "revId": "70c32a78a78de53a87d9e9859c9ba12344514808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

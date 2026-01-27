@@ -16,6 +16,24 @@
       "message": "We should use the upstream patch, fb1e493426d4da77a1d192fffa4dc55fc4ad5741.",
       "revId": "d64d761762fcd02d32e4142eb0807466a2742bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bffeaa3_7a93be44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-01-27T15:58:03Z",
+      "side": 1,
+      "message": "Should this be reverted and re-applied the above patch?",
+      "parentUuid": "c2097dfb_e33a517c",
+      "revId": "d64d761762fcd02d32e4142eb0807466a2742bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

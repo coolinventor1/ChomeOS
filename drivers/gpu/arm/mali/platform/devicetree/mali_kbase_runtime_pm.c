@@ -45,7 +45,7 @@ static void enable_gpu_power_control(struct kbase_device *kbdev)
 	for (i = 0; i < kbdev->nr_clocks; i++) {
 		if (WARN_ON(kbdev->clocks[i] == NULL))
 			;
-		else if (!__clk_is_enabled(kbdev->clocks[i]))
+		else
 			WARN_ON(clk_prepare_enable(kbdev->clocks[i]));
 	}
 }
@@ -57,10 +57,8 @@ static void disable_gpu_power_control(struct kbase_device *kbdev)
 	for (i = 0; i < kbdev->nr_clocks; i++) {
 		if (WARN_ON(kbdev->clocks[i] == NULL))
 			;
-		else if (__clk_is_enabled(kbdev->clocks[i])) {
+		else
 			clk_disable_unprepare(kbdev->clocks[i]);
-			WARN_ON(__clk_is_enabled(kbdev->clocks[i]));
-		}
 	}
 
 #if defined(CONFIG_REGULATOR)

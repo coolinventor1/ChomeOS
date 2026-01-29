@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c37fcf3_7d640561",
+        "filename": "drivers/hid/hid-himax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-29T08:35:33Z",
+      "side": 1,
+      "message": "Could we add WARN_ON_ONCE() or something here so that we know whether this case happens? (and that there is a bug somewhere)",
+      "revId": "9875bd604ebb1f2d8516e29c48ae06aad5d05639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

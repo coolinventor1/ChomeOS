@@ -92,6 +92,7 @@ struct spihid_ops {
 	int (*assert_reset)(struct spihid_ops *ops);
 	int (*deassert_reset)(struct spihid_ops *ops);
 	void (*sleep_minimal_reset_delay)(struct spihid_ops *ops);
+	int (*ops_init)(struct spihid_ops *ops);
 
 	u32 response_timeout_ms;	/* Output report response timeout in ms. */
 };
@@ -143,6 +144,8 @@ struct spi_hid {
 	 */
 	bool reset_pending;
 
+	u32 timeout_last;
+
 	bool irq_enabled;
 
 	struct work_struct reset_response_work;
@@ -174,6 +177,7 @@ struct spi_hid {
 int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 		       struct spi_hid_conf *conf);
 void spi_hid_core_remove(struct spi_device *spi);
+int spi_hid_core_bringup(struct spi_hid *shid);
 
 extern const struct dev_pm_ops spi_hid_core_pm;
 

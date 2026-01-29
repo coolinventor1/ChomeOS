@@ -50,6 +50,7 @@
 
 /* quirks to control the device */
 #define SPI_HID_QUIRK_MODE_SWITCH	BIT(0)
+#define SPI_HID_QUIRK_READ_DELAY	BIT(1)
 
 /* Protocol constants */
 #define SPI_HID_READ_APPROVAL_CONSTANT		0xff
@@ -68,7 +69,7 @@ static const struct spi_hid_quirks {
 	__u32 quirks;
 } spi_hid_quirks[] = {
 	{ USB_VENDOR_ID_ILITEK, HID_ANY_ID,
-		SPI_HID_QUIRK_MODE_SWITCH },
+		SPI_HID_QUIRK_MODE_SWITCH | SPI_HID_QUIRK_READ_DELAY },
 	{ 0, 0 }
 };
 
@@ -339,7 +340,10 @@ static void spi_hid_panel_follower_work(struct work_struct *work)
 					    panel_follower_work);
 	int ret;
 
-	ret = spi_hid_resume(shid);
+	if (!shid->desc.hid_version)
+		ret = spi_hid_core_bringup(shid);
+	else
+		ret = spi_hid_resume(shid);
 	if (!ret)
 		WRITE_ONCE(shid->panel_follower_work_finished, true);
 
@@ -1009,8 +1013,10 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 
 		if (timeout > SPI_HID_RESPONSE_TIMEOUT_MS)
 			shid->reset_pending = true;
-		else
+		else if (shid->timeout_last > SPI_HID_RESPONSE_TIMEOUT_MS)
 			shid->reset_pending = false;
+
+		shid->timeout_last = timeout;
 	}
 
 	trace_spi_hid_input_header_complete(shid,
@@ -1044,6 +1050,9 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 		}
 		goto out;
 	}
+
+	if (shid->quirks & SPI_HID_QUIRK_READ_DELAY)
+		mdelay(2);
 
 	ret = spi_hid_input_sync(shid, shid->input->body, header.report_length,
 				 false);
@@ -1367,12 +1376,52 @@ static struct attribute *spi_hid_attrs[] = {
 };
 ATTRIBUTE_GROUPS(spi_hid);
 
+int spi_hid_core_bringup(struct spi_hid *shid)
+{
+	struct spi_device *spi = shid->spi;
+	struct device *dev = &spi->dev;
+	unsigned long irqflags;
+	int error;
+
+	shid->ops->ops_init(shid->ops);
+
+	shid->ops->assert_reset(shid->ops);
+
+	shid->ops->sleep_minimal_reset_delay(shid->ops);
+
+	irqflags = irq_get_trigger_type(spi->irq) | IRQF_ONESHOT;
+	error = devm_request_threaded_irq(dev, spi->irq, NULL, spi_hid_dev_irq,
+			irqflags, dev_name(&spi->dev), shid);
+	if (error) {
+		dev_err(dev, "%s: unable to request threaded IRQ.", __func__);
+		goto err;
+	}
+	shid->irq_enabled = true;
+
+	error = shid->ops->power_up(shid->ops);
+	if (error) {
+		dev_err(dev, "%s: could not power up.", __func__);
+		shid->regulator_error_count++;
+		shid->regulator_last_error = error;
+		goto err;
+	}
+
+	shid->ops->deassert_reset(shid->ops);
+
+	dev_dbg(dev, "%s: d3 -> %s.", __func__,
+		spi_hid_power_mode_string(shid->power_state));
+
+	return 0;
+
+err:
+	return error;
+}
+
 int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 		       struct spi_hid_conf *conf)
 {
 	struct device *dev = &spi->dev;
 	struct spi_hid *shid;
-	unsigned long irqflags;
 	int error;
 
 	if (spi->irq <= 0) {
@@ -1437,28 +1486,6 @@ int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 	 * After this we expect an IRQ with a reset response.
 	 */
 
-	shid->ops->assert_reset(shid->ops);
-
-	shid->ops->sleep_minimal_reset_delay(shid->ops);
-
-	irqflags = irq_get_trigger_type(spi->irq) | IRQF_ONESHOT;
-	error = devm_request_threaded_irq(dev, spi->irq, NULL, spi_hid_dev_irq,
-			irqflags, dev_name(&spi->dev), shid);
-	if (error) {
-		dev_err(dev, "%s: unable to request threaded IRQ.", __func__);
-		goto err_free_buffers;
-	}
-	shid->irq_enabled = true;
-
-	error = shid->ops->power_up(shid->ops);
-	if (error) {
-		dev_err(dev, "%s: could not power up.", __func__);
-		shid->regulator_error_count++;
-		shid->regulator_last_error = error;
-		goto err_free_buffers;
-	}
-
-	shid->ops->deassert_reset(shid->ops);
 
 	if (shid->is_panel_follower) {
 		error = spi_hid_register_panel_follower(shid);
@@ -1466,10 +1493,13 @@ int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 			dev_err(dev, "%s: could not add panel follower.", __func__);
 			goto err_free_buffers;
 		}
+	} else {
+		error = spi_hid_core_bringup(shid);
+		if (error) {
+			goto err_free_buffers;
+		}
 	}
 
-	dev_dbg(dev, "%s: d3 -> %s.", __func__,
-		spi_hid_power_mode_string(shid->power_state));
 
 	return 0;
 

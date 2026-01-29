@@ -59,6 +59,7 @@
 #define OVL_CON_RGB_SWAP	BIT(25)
 #define OVL_EN			BIT(0)
 #define OVL_OP_8BIT_MODE	BIT(4)
+#define OVL_OP_10BIT_MODE	BIT(5)
 
 #define OVL_CON_CLRFMT_RGB	(1 << 12)
 #define OVL_CON_CLRFMT_ARGB8888	(2 << 12)
@@ -294,20 +295,29 @@ static void mtk_ovl_set_bit_depth(struct device *dev, int idx, u32 format,
 				  struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
-	unsigned int reg;
+	unsigned int reg, ovl_en_reg;
 	unsigned int bit_depth = OVL_CON_CLRFMT_8_BIT;
 
 	if (!ovl->data->supports_clrfmt_ext)
 		return;
 
 	reg = readl(ovl->regs + DISP_REG_OVL_CLRFMT_EXT);
+	ovl_en_reg = readl(ovl->regs + DISP_REG_OVL_EN);
 	reg &= ~OVL_CON_CLRFMT_BIT_DEPTH_MASK(idx);
 
-	if (is_10bit_rgb(format))
+	if (is_10bit_rgb(format)) {
 		bit_depth = OVL_CON_CLRFMT_10_BIT;
 
+		ovl_en_reg &= ~OVL_OP_8BIT_MODE;
+		ovl_en_reg |= OVL_OP_10BIT_MODE;
+	} else {
+		ovl_en_reg |= OVL_OP_8BIT_MODE;
+		ovl_en_reg &= ~OVL_OP_10BIT_MODE;
+	}
 	reg |= OVL_CON_CLRFMT_BIT_DEPTH(bit_depth, idx);
 
+	mtk_ddp_write(cmdq_pkt, ovl_en_reg, &ovl->cmdq_reg,
+		      ovl->regs, DISP_REG_OVL_EN);
 	mtk_ddp_write(cmdq_pkt, reg, &ovl->cmdq_reg,
 		      ovl->regs, DISP_REG_OVL_CLRFMT_EXT);
 }

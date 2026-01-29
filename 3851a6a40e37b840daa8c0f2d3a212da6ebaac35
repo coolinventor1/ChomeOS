@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac113c3_eae884e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-01-29T09:01:23Z",
+      "side": 1,
+      "message": "Approving outside of the merge window as a fix for a top crash on geralt.",
+      "revId": "3851a6a40e37b840daa8c0f2d3a212da6ebaac35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

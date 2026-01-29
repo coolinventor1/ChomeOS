@@ -34,6 +34,24 @@
       "parentUuid": "2c37fcf3_7d640561",
       "revId": "9875bd604ebb1f2d8516e29c48ae06aad5d05639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c448fe_6b368a8f",
+        "filename": "drivers/hid/hid-himax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3810,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-01-29T08:57:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f62045b_8fcf4a4a",
+      "revId": "9875bd604ebb1f2d8516e29c48ae06aad5d05639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

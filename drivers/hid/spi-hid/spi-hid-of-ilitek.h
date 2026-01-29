@@ -407,6 +407,7 @@ struct spi_hid_of_ilitek_config {
 	struct gpio_desc *reset_gpio;
 	struct regulator *supply;
 	bool supply_enabled;
+	struct spi_device *spi;
 };
 
 /* Firmware upgrade */
@@ -761,6 +762,7 @@ int ilitek_plat_gpio_register(void);
 void ili_dump_data(void *data, int type, int len, int row_len,
 			      const char *name);
 u8 ili_calc_packet_checksum(u8 *packet, int len);
+int device_reset_request(struct spihid_ops *ops);
 
 static inline void ipio_kfree(void **mem)
 {

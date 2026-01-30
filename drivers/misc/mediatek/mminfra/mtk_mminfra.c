@@ -77,14 +77,13 @@ static int mtk_do_mminfra_bkrs(bool is_restore, struct mtk_mminfra_data *data)
 {
 	int err;
 
+retry:
 	err = scmi_tinysys_common_set(data->tinfo->ph, data->feature_id,
 				      MMINFRA_SCMI_MTCMOS_CB,
 				      (is_restore) ? 0 : 1, 0, 0, 0);
 	if (err) {
-		dev_err(data->dev, "%s: call scmi(%d) err=%d\n",
-			__func__, is_restore, err);
 		if (err == -ETIMEDOUT) {
-			dev_err(data->dev, "%s: call scmi(%d) timeout\n",
+			dev_info(data->dev, "%s: call scmi(%d) timeout\n",
 				__func__, is_restore);
 			/* sspm is sometimes slow in processing scmi cmd, and
 			 * the Linux kernel may continue running before sspm
@@ -96,6 +95,14 @@ static int mtk_do_mminfra_bkrs(bool is_restore, struct mtk_mminfra_data *data)
 			 * to complete the mminfra cmd.
 			 */
 			mdelay(MMINFRA_SCMI_TIMEOUT_DELAY_MS);
+
+			/* If a timeout occurs, we consider it an exception
+			 * but within expectations, and retry.
+			 */
+			goto retry;
+		} else {
+			dev_err(data->dev, "%s: call scmi(%d) err=%d\n",
+				__func__, is_restore, err);
 		}
 	}
 

@@ -16,6 +16,23 @@
       "message": "R145 TPM merge approval: b/458635720#comment20",
       "revId": "9525f7d1805478bfd23ede7295db9e91106c275a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35817171_e41108b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-01-30T03:56:11Z",
+      "side": 1,
+      "message": "Can this wait until the merge window (Feb 9th)?\nhttps://developers.google.com/chromeos/software/kernel-branch-merge-control",
+      "revId": "9525f7d1805478bfd23ede7295db9e91106c275a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -69,6 +69,23 @@
       "parentUuid": "efe8920e_2ea5668c",
       "revId": "9525f7d1805478bfd23ede7295db9e91106c275a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15deca0e_fc00b59f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2026-01-30T06:46:03Z",
+      "side": 1,
+      "message": "Approved for M145, https://partnerissuetracker.corp.google.com/issues/458635720#comment20",
+      "revId": "9525f7d1805478bfd23ede7295db9e91106c275a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

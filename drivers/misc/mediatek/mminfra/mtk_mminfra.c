@@ -96,6 +96,11 @@ static int mtk_do_mminfra_bkrs(bool is_restore, struct mtk_mminfra_data *data)
 			 * to complete the mminfra cmd.
 			 */
 			mdelay(MMINFRA_SCMI_TIMEOUT_DELAY_MS);
+
+			/* If a timeout occurs, we consider it an exception
+			 * but within expectations, and return 0 directly.
+			 */
+			return 0;
 		}
 	}
 

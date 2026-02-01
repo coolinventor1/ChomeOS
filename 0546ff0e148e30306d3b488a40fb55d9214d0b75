@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b1f90f_398ab6a6",
+        "filename": "drivers/iio/proximity/hx9023s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2026-02-01T22:20:51Z",
+      "side": 1,
+      "message": "you can remove the #ifdef and call line 1778 if line 1175 fails.",
+      "revId": "0546ff0e148e30306d3b488a40fb55d9214d0b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1db9482_6c3270c0",
+        "filename": "drivers/iio/proximity/hx9023s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2026-02-01T22:20:51Z",
+      "side": 1,
+      "message": "I know the code is upstream already, but we are registering the driver while the firmware is still loading. There is a chance of race condition if user space tries to access the sensor early. Shouldn\u0027t we use request_firmware() as most drivers do?",
+      "revId": "0546ff0e148e30306d3b488a40fb55d9214d0b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

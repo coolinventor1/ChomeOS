@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c480bc8e_6b995d42",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2026-02-02T08:29:27Z",
+      "side": 1,
+      "message": "```suggestion\n\tovl_en_reg \u003d readl(ovl-\u003eregs + DISP_REG_OVL_EN);\n\treg \u0026\u003d ~OVL_CON_CLRFMT_BIT_DEPTH_MASK(idx);\n\n\tif (is_10bit_rgb(format)) {\n\t\tbit_depth \u003d OVL_CON_CLRFMT_10_BIT;\n\n\t\tovl_en_reg \u0026\u003d ~OVL_OP_8BIT_MODE;\n\t\tovl_en_reg |\u003d OVL_OP_10BIT_MODE;\n\t} else {\n\t\tovl_en_reg |\u003d OVL_OP_8BIT_MODE;\n\t\tovl_en_reg \u0026\u003d ~OVL_OP_10BIT_MODE;\n\t}\n\treg |\u003d OVL_CON_CLRFMT_BIT_DEPTH(bit_depth, idx);\n\n\tmtk_ddp_write(cmdq_pkt, ovl_en_reg, \u0026ovl-\u003ecmdq_reg,\n\t\t      ovl-\u003eregs, DISP_REG_OVL_EN);\n\tmtk_ddp_write(cmdq_pkt, reg, \u0026ovl-\u003ecmdq_reg,\n\t\t      ovl-\u003eregs, DISP_REG_OVL_CLRFMT_EXT);\n```",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 44
+      },
+      "revId": "898a643e01686a51186d1ca4c3de4b2850b79888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

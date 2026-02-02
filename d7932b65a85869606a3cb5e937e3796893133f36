@@ -16,6 +16,24 @@
       "message": "Update commit message to FROMGIT or even upstream.",
       "revId": "d7932b65a85869606a3cb5e937e3796893133f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a720479b_84c8c524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-02-02T02:55:35Z",
+      "side": 1,
+      "message": "Ah, sorry I didn\u0027t make it clear.  I didn\u0027t plan to submit the patch to ChromeOS as this isn\u0027t directly related to b/450090746 and also I assume no one really would unbind the driver in ChromeOS.",
+      "parentUuid": "5c3da212_a8c850b5",
+      "revId": "d7932b65a85869606a3cb5e937e3796893133f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

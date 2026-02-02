@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0955ca9c_e9520d09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2026-02-02T07:01:13Z",
+      "side": 1,
+      "message": "It seems to me your patch is `099799fa9b76c5c02b49e07005a85117a25b01ea`. Also it\u0027s already in the mainline so you should use `UPSTREAM` instead of `FROMGIT`, and remove the bluetooth-next.git URL below.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/drivers/bluetooth/btmtk.c?id\u003d099799fa9b76c5c02b49e07005a85117a25b01ea",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "5860a0b2f5494c9884d8e2f01b6da3742251c500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

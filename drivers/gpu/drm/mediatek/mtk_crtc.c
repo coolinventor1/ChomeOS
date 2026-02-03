@@ -9,6 +9,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
+#include <linux/delay.h>
 #include <linux/soc/mediatek/mtk-dpc.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
@@ -1484,7 +1485,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 {
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
-	int i, ret;
+	int i, j, ret;
 	int mmsys_cnt = 0;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
@@ -1534,13 +1535,25 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 #endif
 
 	if (mmsys_cnt == 1) {
-		ret = pm_runtime_put(comp->dev);
+		for (i = 0; i < 3; i++) {
+			ret = pm_runtime_put(comp->dev);
+			if (ret != -EBUSY)
+				break;
+			pm_runtime_get_noresume(comp->dev);
+			usleep_range(2000, 3000);
+		}
 		if (ret < 0)
 			DRM_DEV_ERROR(comp->dev, "Failed to disable power domain: %d\n", ret);
 	} else {
 		for (i = 0; i < MAX_MMSYS; i++) {
 			if (mtk_crtc->exist[i]) {
-				ret = pm_runtime_put(mtk_crtc->mmsys_dev[i]);
+				for (j = 0; j < 3; j++) {
+					ret = pm_runtime_put(mtk_crtc->mmsys_dev[i]);
+					if (ret != -EBUSY)
+						break;
+					pm_runtime_get_noresume(mtk_crtc->mmsys_dev[i]);
+					usleep_range(2000, 3000);
+				}
 				if (ret < 0)
 					DRM_DEV_ERROR(mtk_crtc->mmsys_dev[i],
 						      "Failed to disable power domain: %d\n", ret);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407f890a_353542df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-02-03T11:13:56Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: drm/panel: il79900a: Fine tune TL121BVMS07-00 panel HFP\n```",
+      "revId": "4879145913291f0b8bdc99072b166ac408932574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

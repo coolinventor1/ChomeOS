@@ -19,6 +19,13 @@
 #include "mtk_ddp_comp.h"
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
+#include "mtk_drm_debug.h"
+#include <linux/debugfs.h>
+#include <linux/of_address.h>
+#include <linux/of_device.h>
+#include <linux/uaccess.h>
+#include <drm/drm_modeset_helper.h>
+#include <linux/dma-buf.h>
 
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
@@ -507,6 +514,9 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
 	unsigned int con;
+	struct iosys_map map = {0};
+	u32 ret = 0;
+        u32 ovl_id;
 
 	if (!pending->enable || !pending->height || !pending->width) {
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
@@ -538,17 +548,22 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	 * Treat rotate 180 as flip x + flip y, and XOR the original rotation value
 	 * to flip x + flip y to support both in the same time.
 	 */
-	if (rotation & DRM_MODE_ROTATE_180)
+pr_info("%s %d rotation %x\n", __func__, __LINE__, rotation);
+	if (rotation & DRM_MODE_ROTATE_180) {
 		rotation ^= DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y;
+pr_info("%s %d rotation_180 %x\n", __func__, __LINE__, rotation);
+        }
 
 	if (rotation & DRM_MODE_REFLECT_Y) {
 		con |= OVL_CON_VIRT_FLIP;
 		addr += (pending->height - 1) * pending->pitch;
+pr_info("%s %d DRM_MODE_REFLECT_Y %x\n", __func__, __LINE__, rotation);
 	}
 
 	if (rotation & DRM_MODE_REFLECT_X) {
 		con |= OVL_CON_HORZ_FLIP;
 		addr += pending->pitch - 1;
+pr_info("%s %d DRM_MODE_REFLECT_X %x\n", __func__, __LINE__, rotation);
 	}
 
 	if (ovl->data->supports_afbc)
@@ -576,6 +591,26 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 
 	mtk_ovl_set_bit_depth(dev, idx, fmt, cmdq_pkt);
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
+
+	//dump frame for debug
+	if (state->pending.enable) {
+		if (state->dma_buf){
+			get_dma_buf(state->dma_buf);
+			ret = dma_buf_vmap(state->dma_buf, &map);
+			if (ret) {
+				dev_err(dev,"dma_buf vmap failed: %d\n", ret);
+			}
+
+		mtk_drm_dbg_record_buf_info(map.vaddr, addr, state->dma_buf->size);
+                if (ovl->cmdq_reg.pa_base == 0x14002000)
+                    ovl_id = 0;
+                else
+                    ovl_id = 1;
+
+                if (ovl_id ==0)
+        		mtk_drm_dbg_dump_frame(addr,ovl_id, pending->width, pending->height);
+		}
+	}
 }
 
 void mtk_ovl_bgclr_in_on(struct device *dev)

@@ -3785,7 +3785,8 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 		if (con_id < 0)
 			return;
 
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd) &&
+		    mtk_dp->mtk_con[con_id]->dsc_aux)
 			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
 						      DP_DECOMPRESSION_EN,
 						      mtk_dp->dsc_enable[encoder_id]);

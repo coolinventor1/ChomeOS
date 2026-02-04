@@ -713,10 +713,12 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 		goto end;
 	}
 
-	mtk_dp_mst_hal_trigger_act(mtk_dp);
-	ret = drm_dp_check_act_status(&mtk_dp->mgr);
-	if (ret != 0)
-		dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
+	if (mtk_dp->training_info.cable_plug_in) {
+		mtk_dp_mst_hal_trigger_act(mtk_dp);
+		ret = drm_dp_check_act_status(&mtk_dp->mgr);
+		if (ret != 0)
+			dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
+	}
 
 	drm_dp_remove_payload_part2(&mtk_dp->mgr, new_mst_state, old_payload, new_payload);
 
@@ -931,13 +933,23 @@ static bool mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(const struct mtk_dp
 static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_dp_con *connector)
 {
 	u8 dpcd_caps[DP_RECEIVER_CAP_SIZE];
+	int i;
+
 	memset(dpcd_caps, 0, sizeof(dpcd_caps));
 
 	if (!connector->dsc_aux)
 		return;
 
-	if (drm_dp_read_dpcd_caps(connector->dsc_aux, dpcd_caps) < 0)
+	for (i = 0; i < 3; i++) {
+		if (drm_dp_read_dpcd_caps(connector->dsc_aux, dpcd_caps) == 0)
+			break;
+		usleep_range(2000, 5000);
+	}
+
+	if (i == 3) {
+		dev_err(mtk_dp->dev, "[DPTX] %s: fail to read dpcd caps\n", __func__);
 		return;
+	}
 
 	if (dpcd_caps[DP_DPCD_REV] < DP_DPCD_REV_14)
 		return;
@@ -945,8 +957,14 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 	memset(connector->dsc_dpcd, 0, sizeof(connector->dsc_dpcd));
 	connector->fec_cap = 0;
 
-	if (drm_dp_dpcd_read(connector->dsc_aux, DP_DSC_SUPPORT, connector->dsc_dpcd,
-		DP_DSC_RECEIVER_CAP_SIZE) < 0) {
+	for (i = 0; i < 3; i++) {
+		if (drm_dp_dpcd_read(connector->dsc_aux, DP_DSC_SUPPORT,
+				     connector->dsc_dpcd, DP_DSC_RECEIVER_CAP_SIZE) >= 0)
+			break;
+		usleep_range(2000, 5000);
+	}
+
+	if (i == 3) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to read DSC DPCD 0x%x\n",
 			DP_DSC_SUPPORT);
 		return;
@@ -954,11 +972,16 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC DPCD: %*ph\n",
 		    DP_DSC_RECEIVER_CAP_SIZE, connector->dsc_dpcd);
 
-	if (drm_dp_dpcd_readb(connector->dsc_aux, DP_FEC_CAPABILITY,
-		&connector->fec_cap) < 0) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD\n");
-		return;
+	for (i = 0; i < 3; i++) {
+		if (drm_dp_dpcd_readb(connector->dsc_aux, DP_FEC_CAPABILITY,
+				      &connector->fec_cap) >= 0)
+			break;
+		usleep_range(2000, 5000);
 	}
+
+	if (i == 3)
+		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC DPCD 0x%x\n",
+			DP_FEC_CAPABILITY);
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] FEC cap:0x%x\n", connector->fec_cap);
 }
 

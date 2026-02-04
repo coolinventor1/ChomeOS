@@ -18,7 +18,7 @@
 #include "mtk_disp_drv.h"
 
 #define BUF_SIZE 4096
-#define MAX_BUF 50
+#define MAX_BUF 500
 #define MTK_LUT_SIZE 512
 
 u32 force_gamma_en;
@@ -657,6 +657,18 @@ struct mtk_drm_dbg_data mt8189_dbg_data = {
 	.size = ARRAY_SIZE(mt8189_dbg_table),
 };
 
+
+struct mtk_drm_debug_info {
+	unsigned int dump_en;
+	unsigned int dump_loop;
+	/* 0: vdo 1: osd 2: vdo+osd */
+	unsigned int dump_layer;
+	unsigned int dump_num;
+	unsigned int frame_id;
+};
+
+struct mtk_drm_debug_info mtk_db_info = {0};
+
 struct mtk_drm_dbg_data *dbg_data;
 
 static void mtk_drm_dbg_dump_info(void)
@@ -1266,6 +1278,9 @@ void mtk_drm_dbg_record_buf_info(void *kvaddr, dma_addr_t dma_addr, size_t size)
 	u32 idx;
 	struct mtk_drm_dbg_buf_info *buf_info;
 
+	if (!drm_dbg_dump_frame_enable)
+		return;
+
 	for (idx = 0; idx <= MAX_BUF; idx++) {
 		buf_info = &drm_dbg_buf[idx];
 
@@ -1313,7 +1328,7 @@ void mtk_drm_dbg_remove_buf_info(void *kvaddr, dma_addr_t dma_addr)
 		mtk_drm_dbg("record overflow %d\n", idx);
 }
 
-void mtk_drm_dbg_dump_frame(dma_addr_t cur_addr)
+void mtk_drm_dbg_dump_frame(dma_addr_t cur_addr, u32 ovl_id, u32 width, u32 height)
 {
 	struct mtk_drm_dbg_buf_info *buf_info;
 
@@ -1326,8 +1341,8 @@ void mtk_drm_dbg_dump_frame(dma_addr_t cur_addr)
 		u32 frame_idx = drm_dbg_dump_frame_idx++;
 		ssize_t frame_size;
 
-		snprintf(file_name, 100, "%s/frame_%08d.bin",
-			 drm_dbg_dump_folder_name, frame_idx);
+		snprintf(file_name, 100, "%s/frame_ovl_%d_%d_%d_%08d.bin",
+			 drm_dbg_dump_folder_name, ovl_id, width, height, frame_idx);
 
 		frame_size = mtk_drm_dbg_write_file(file_name, buf_info->kvaddr, buf_info->size);
 

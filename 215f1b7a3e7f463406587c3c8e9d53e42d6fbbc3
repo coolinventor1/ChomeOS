@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f96fdd32_1dd66e34",
+        "filename": "drivers/hid/spi-hid/spi-hid-acpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-02-04T01:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a576e3_69f9d791",
+      "revId": "215f1b7a3e7f463406587c3c8e9d53e42d6fbbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa74f61a_7a69ba70",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-17T19:54:52Z",
       "side": 1,
       "message": "s/dspecification/specification/",
+      "revId": "215f1b7a3e7f463406587c3c8e9d53e42d6fbbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209dd2a6_c518e8c5",
+        "filename": "drivers/hid/spi-hid/spi-hid-acpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-02-04T01:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa74f61a_7a69ba70",
       "revId": "215f1b7a3e7f463406587c3c8e9d53e42d6fbbc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

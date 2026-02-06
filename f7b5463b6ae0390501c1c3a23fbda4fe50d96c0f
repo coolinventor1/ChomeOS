@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22641f7_e6348d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2026-02-06T21:15:31Z",
+      "side": 1,
+      "message": "Fixes identified by seanbot are part of the relation chain.",
+      "revId": "f7b5463b6ae0390501c1c3a23fbda4fe50d96c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

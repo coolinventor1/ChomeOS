@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "406fcabf_3e6307a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2026-02-06T21:09:48Z",
+      "side": 1,
+      "message": "Both patches identified by seanbot are part of this stack.",
+      "revId": "20715a5d776806a6eff44df12eadf704c2908598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

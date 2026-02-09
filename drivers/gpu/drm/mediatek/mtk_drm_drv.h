@@ -35,6 +35,13 @@ enum mtk_drm_mmsys {
 	MAX_MMSYS,
 };
 
+enum mtk_drm_crtc_path {
+	CRTC_MAIN,
+	CRTC_EXT,
+	CRTC_THIRD,
+	MAX_CRTC,
+};
+
 struct device;
 struct device_node;
 struct drm_crtc;

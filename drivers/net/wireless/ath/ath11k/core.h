@@ -405,8 +405,12 @@ struct ath11k_vif {
 	struct ath11k_rekey_data rekey_data;
 	u32 num_stations;
 	bool reinstall_group_keys;
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 
 	struct ath11k_reg_tpc_power_info reg_tpc_info;
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+=======
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 
 #ifdef CONFIG_ATH11K_DEBUGFS
 	struct dentry *debugfs_twt;

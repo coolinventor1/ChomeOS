@@ -641,7 +641,12 @@ static int mtk_drm_match(struct device *dev, void *data)
 static bool mtk_drm_get_all_drm_priv(struct device *dev)
 {
 	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 	struct mtk_drm_private *all_drm_priv[MAX_MMSYS] = {NULL};
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+=======
+	struct mtk_drm_private *all_drm_priv[MAX_CRTC];
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 	struct mtk_drm_private *temp_drm_priv;
 	struct device_node *phandle = dev->parent->of_node;
 	const struct of_device_id *of_id;
@@ -655,29 +660,62 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
 
 		of_id = of_match_node(mtk_drm_of_ids, node);
 		if (!of_id)
-			continue;
+			goto next_put_node;
 
 		pdev = of_find_device_by_node(node);
 		if (!pdev)
-			continue;
+			goto next_put_node;
 
 		drm_dev = device_find_child(&pdev->dev, NULL, mtk_drm_match);
 		if (!drm_dev)
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 			continue;
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+			continue;
+=======
+			goto next_put_device_pdev_dev;
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 
 		temp_drm_priv = dev_get_drvdata(drm_dev);
 		if (!temp_drm_priv)
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 			continue;
 
 		all_drm_priv[temp_drm_priv->data->mmsys_id] = temp_drm_priv;
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+=======
+			goto next_put_device_drm_dev;
+
+		if (temp_drm_priv->data->main_len)
+			all_drm_priv[CRTC_MAIN] = temp_drm_priv;
+		else if (temp_drm_priv->data->ext_len)
+			all_drm_priv[CRTC_EXT] = temp_drm_priv;
+		else if (temp_drm_priv->data->third_len)
+			all_drm_priv[CRTC_THIRD] = temp_drm_priv;
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 
 		if (temp_drm_priv->mtk_drm_bound)
 			cnt++;
 
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 		if (cnt == temp_drm_priv->data->mmsys_dev_num) {
 			of_node_put(node);
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+		if (cnt == MAX_CRTC) {
+			of_node_put(node);
+=======
+next_put_device_drm_dev:
+		put_device(drm_dev);
+
+next_put_device_pdev_dev:
+		put_device(&pdev->dev);
+
+next_put_node:
+		of_node_put(node);
+
+		if (cnt == MAX_CRTC)
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 			break;
-		}
 	}
 
 	if (drm_priv->data->mmsys_dev_num == cnt) {
@@ -804,6 +842,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 			if (!priv_n)
 				continue;
 
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 			if (priv_n->data->max_width)
 				drm->mode_config.max_width = priv_n->data->max_width;
 
@@ -815,18 +854,51 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 			if (i == CRTC_MAIN && priv_n->data->main_len) {
 				ret = mtk_crtc_create(drm, CRTC_MAIN);
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+			if (i == 0 && priv_n->data->main_len) {
+				ret = mtk_drm_crtc_create(drm, priv_n->data->main_path,
+							  priv_n->data->main_len, j);
+=======
+			if (i == CRTC_MAIN && priv_n->data->main_len) {
+				ret = mtk_drm_crtc_create(drm, priv_n->data->main_path,
+							  priv_n->data->main_len, j);
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 				if (ret)
 					goto err_component_unbind;
 
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 				break;
 			} else if (i == CRTC_EXT && priv_n->data->ext_len) {
 				ret = mtk_crtc_create(drm, CRTC_EXT);
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+				continue;
+			} else if (i == 1 && priv_n->data->ext_len) {
+				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
+							  priv_n->data->ext_len, j);
+=======
+				continue;
+			} else if (i == CRTC_EXT && priv_n->data->ext_len) {
+				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
+							  priv_n->data->ext_len, j);
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 				if (ret)
 					goto err_component_unbind;
 
+<<<<<<< HEAD   (244dd756b6b7adba9870a782c10dc7c8cdef7285 FROMGIT: wifi: ath11k: fix group data packet drops during re)
 				break;
 			} else if (i == CRTC_THIRD && priv_n->data->third_len) {
 				ret = mtk_crtc_create(drm, CRTC_THIRD);
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+				continue;
+			} else if (i == 2 && priv_n->data->third_len) {
+				ret = mtk_drm_crtc_create(drm, priv_n->data->third_path,
+							  priv_n->data->third_len, j);
+=======
+				continue;
+			} else if (i == CRTC_THIRD && priv_n->data->third_len) {
+				ret = mtk_drm_crtc_create(drm, priv_n->data->third_path,
+							  priv_n->data->third_len, j);
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 				if (ret)
 					goto err_component_unbind;
 

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "467a39ab_248673ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-02-09T16:25:02Z",
+      "side": 1,
+      "message": "Yes, for now, we just need an upstreaming bug to track this technical debt.\n\nBut why not upstream this? If it turns out to fix the issue, then it should be upstreamed as it affects multiple boards, likely also on future kernels too.",
+      "parentUuid": "afa5709e_a3ea4add",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d68d3860_d4af400e",
         "filename": "drivers/usb/host/xhci-mtk.c",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I am not pretty sure about it. The goal is to tell the PM \"we are ok here, please call resume() later\" even if the xhci_mtk_host_disable() fails. \"return 0\" is enough for this. In my view,\n1. if the Host is not sleeping, we should keep all these lines. This will ensure a balance between the driver and the Host.\n2. If the sleep error is a false alarm and the Host simply needs more time to go to sleep, we should remove all the lines above.\n\nGiven the increased timeout, option (1) seems more likely. What do you think?\nI tested both versions and didn\u0027t notice any difference.",
       "parentUuid": "d68d3860_d4af400e",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f70b4bb_9ee219f5",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-02-09T16:25:02Z",
+      "side": 1,
+      "message": "I\u0027m confused. If we keep the current CL as is, wouldn\u0027t we get\n - an unbalanced call to `clk_bulk_prepare_enable()` (because we skipped the corresponding `clk_bulk_disable_unprepare()` here,\n - the polling timer running despite the system continuing with the suspend transition (because we restart it with `usb_hcd_poll_rh_status()`)? \n\nAlso, it isn\u0027t true that in the bespoke condition the host wouldn\u0027t be sleeping - xhci_mtk_host_disable() sets the power down registers for ports and host and doesn\u0027t restore to original state on error.\n\nI think the approach with returning 0 here is that we realize that the host stopped responding and so we consider it non-functional anymore and just continue the suspend as if it was sleeping. Then hopefully at resume the re-initialization code would bring it back to life.",
+      "parentUuid": "b6233049_b99db701",
       "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

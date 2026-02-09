@@ -95,7 +95,12 @@ struct dbc_ep {
 #define DBC_WRITE_BUF_SIZE		8192
 #define DBC_POLL_INTERVAL_DEFAULT	64	/* milliseconds */
 #define DBC_POLL_INTERVAL_MAX		5000	/* milliseconds */
+<<<<<<< HEAD   (f5146ac82af571d836ee465805e1cf6ed0dc5602 CHROMIUM: Merge tag 'v6.6.115' into chromeos-6.6)
 
+||||||| BASE   (e5bbb12db2c7554cc11144a52323151e77597382 Linux 6.6.115)
+=======
+#define DBC_XFER_INACTIVITY_TIMEOUT	10	/* milliseconds */
+>>>>>>> BRANCH (0a805b6ea8cda0caa268b396a2e5117f3772d849 Linux 6.6.116)
 /*
  * Private structure for DbC hardware state:
  */
@@ -142,6 +147,11 @@ struct xhci_dbc {
 	enum dbc_state			state;
 	struct delayed_work		event_work;
 	unsigned int			poll_interval;	/* ms */
+<<<<<<< HEAD   (f5146ac82af571d836ee465805e1cf6ed0dc5602 CHROMIUM: Merge tag 'v6.6.115' into chromeos-6.6)
+||||||| BASE   (e5bbb12db2c7554cc11144a52323151e77597382 Linux 6.6.115)
+=======
+	unsigned long			xfer_timestamp;
+>>>>>>> BRANCH (0a805b6ea8cda0caa268b396a2e5117f3772d849 Linux 6.6.116)
 	unsigned			resume_required:1;
 	struct dbc_ep			eps[2];
 
@@ -187,6 +197,7 @@ struct dbc_request {
 enum evtreturn {
 	EVT_ERR	= -1,
 	EVT_DONE,
+	EVT_XFER_DONE,
 	EVT_GSER,
 	EVT_DISC,
 };

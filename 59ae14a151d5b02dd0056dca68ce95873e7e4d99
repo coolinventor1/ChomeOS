@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afa5709e_a3ea4add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2026-02-09T14:52:25Z",
+      "side": 1,
+      "message": "We are not going to upsteam this. Just create a bug and add \"UPSTREAM-TASK\u003d\" label here, correct?",
+      "parentUuid": "793793d7_2f7cec4d",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d68d3860_d4af400e",
         "filename": "drivers/usb/host/xhci-mtk.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2026-02-09T13:57:28Z",
       "side": 1,
       "message": "Since we now claim the port is suspended, I think we need to remove all the code above in the restart_poll_rh label? (Which would be equivalent to just ignoring the error code from xhci_mtk_host_disable().) Otherwise the operations would be unbalanced.",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6233049_b99db701",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2026-02-09T14:52:25Z",
+      "side": 1,
+      "message": "I am not pretty sure about it. The goal is to tell the PM \"we are ok here, please call resume() later\" even if the xhci_mtk_host_disable() fails. \"return 0\" is enough for this. In my view,\n1. if the Host is not sleeping, we should keep all these lines. This will ensure a balance between the driver and the Host.\n2. If the sleep error is a false alarm and the Host simply needs more time to go to sleep, we should remove all the lines above.\n\nGiven the increased timeout, option (1) seems more likely. What do you think?\nI tested both versions and didn\u0027t notice any difference.",
+      "parentUuid": "d68d3860_d4af400e",
       "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

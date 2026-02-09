@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793793d7_2f7cec4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-02-09T13:57:28Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Technical debt: This patch is not fully upstream. Please open a tracking bug here: go/cros-kerne...\n\nThis patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68d3860_d4af400e",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-02-09T13:57:28Z",
+      "side": 1,
+      "message": "Since we now claim the port is suspended, I think we need to remove all the code above in the restart_poll_rh label? (Which would be equivalent to just ignoring the error code from xhci_mtk_host_disable().) Otherwise the operations would be unbalanced.",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

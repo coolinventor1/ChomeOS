@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69359a64_240b4bd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2026-02-10T08:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467a39ab_248673ff",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d68d3860_d4af400e",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I\u0027m confused. If we keep the current CL as is, wouldn\u0027t we get\n - an unbalanced call to `clk_bulk_prepare_enable()` (because we skipped the corresponding `clk_bulk_disable_unprepare()` here,\n - the polling timer running despite the system continuing with the suspend transition (because we restart it with `usb_hcd_poll_rh_status()`)? \n\nAlso, it isn\u0027t true that in the bespoke condition the host wouldn\u0027t be sleeping - xhci_mtk_host_disable() sets the power down registers for ports and host and doesn\u0027t restore to original state on error.\n\nI think the approach with returning 0 here is that we realize that the host stopped responding and so we consider it non-functional anymore and just continue the suspend as if it was sleeping. Then hopefully at resume the re-initialization code would bring it back to life.",
       "parentUuid": "b6233049_b99db701",
+      "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cb1489_270ca560",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 3639895
+      },
+      "writtenOn": "2026-02-10T08:46:15Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "3f70b4bb_9ee219f5",
       "revId": "59ae14a151d5b02dd0056dca68ce95873e7e4d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

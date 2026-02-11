@@ -16,6 +16,23 @@
       "message": "Merge approval in b/478758818#comment6.",
       "revId": "74a64b4be7168fc4eafca010f507b3121e85127c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4eb2438_74190a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-02-11T03:59:35Z",
+      "side": 1,
+      "message": "Combining dts and driver changes isn\u0027t a good idea though",
+      "revId": "74a64b4be7168fc4eafca010f507b3121e85127c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

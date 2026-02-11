@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28b771e_eb4f57b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550722
+      },
+      "writtenOn": "2026-02-11T22:34:57Z",
+      "side": 1,
+      "message": "R145 TPM merge approval can be found in b/473658861#comment12",
+      "revId": "c3ee288f996e46e6b808f8f37fad97160a9cbe3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

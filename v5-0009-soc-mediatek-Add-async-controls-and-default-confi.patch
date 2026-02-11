@@ -1,0 +1,143 @@
+From 85279f6f4a05395703c7545c709423887d8ac58d Mon Sep 17 00:00:00 2001
+From: Paul-pl Chen <paul-pl.chen@mediatek.com>
+Date: Wed, 17 Dec 2025 11:34:53 +0800
+Subject: [PATCH v5 09/28] soc: mediatek: Add async controls and default
+ configuration for MMSYS
+
+Add async controls and default configuration for MMSYS:
+- Add async_clk field to mtk_mmsys structure
+- Add async_info and def_config structures to mtk_mmsys_driver_data
+- Add mtk_mmsys_async_config function to configure async settings
+- Add mtk_mmsys_default_config function to apply default configuration
+- Add platform device population for child devices
+
+Change-Id: Ib164952298cf4d9c6796f24c15a057f62b7387f3
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/soc/mediatek/mtk-mmsys.c       | 43 ++++++++++++++++++++++++++
+ drivers/soc/mediatek/mtk-mmsys.h       | 17 ++++++++++
+ include/linux/soc/mediatek/mtk-mmsys.h |  4 +++
+ 3 files changed, 64 insertions(+)
+
+diff --git a/drivers/soc/mediatek/mtk-mmsys.c b/drivers/soc/mediatek/mtk-mmsys.c
+index 7c91ab3a6f1a..5b8ad5ead823 100644
+--- a/drivers/soc/mediatek/mtk-mmsys.c
++++ b/drivers/soc/mediatek/mtk-mmsys.c
+@@ -4,6 +4,7 @@
+  * Author: James Liao <jamesjj.liao@mediatek.com>
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/device.h>
+@@ -210,6 +211,8 @@ struct mtk_mmsys {
+ 	spinlock_t lock; /* protects mmsys_sw_rst_b reg */
+ 	struct reset_controller_dev rcdev;
+ 	struct cmdq_client_reg cmdq_base;
++	struct clk **async_clk;
++	int num_async_clk;
+ 	struct clk **top_clk;
+ };
+ 
+@@ -267,6 +270,46 @@ void mtk_mmsys_top_clk_disable(struct device *dev)
+ 		clk_disable_unprepare(mmsys->top_clk[i]);
+ }
+ EXPORT_SYMBOL_GPL(mtk_mmsys_top_clk_disable);
++
++void mtk_mmsys_async_config(struct device *dev, enum mtk_ddp_comp_id comp_id,
++			    int width, int height, struct cmdq_pkt *cmdq_pkt)
++{
++	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
++	const struct mtk_mmsys_async_info *async = mmsys->data->async_info;
++	int i;
++	u32 val;
++
++	if (!mmsys->data->num_async_info)
++		return;
++
++	for (i = 0; i < mmsys->data->num_async_info; i++)
++		if (comp_id == async[i].comp_id)
++			break;
++
++	if (i == mmsys->data->num_async_info)
++		return;
++
++	val = FIELD_PREP(GENMASK(31, 16), height);
++	val |= FIELD_PREP(GENMASK(15, 0), width);
++	mtk_mmsys_update_bits(mmsys, async[i].offset, async[i].mask, val, cmdq_pkt);
++}
++EXPORT_SYMBOL_GPL(mtk_mmsys_async_config);
++
++void mtk_mmsys_default_config(struct device *dev)
++{
++	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
++	const struct mtk_mmsys_default *def_config = mmsys->data->def_config;
++	int i;
++
++	if (!mmsys->data->num_def_config)
++		return;
++
++	for (i = 0; i < mmsys->data->num_def_config; i++)
++		mtk_mmsys_update_bits(mmsys, def_config[i].offset, def_config[i].mask,
++				      def_config[i].val, NULL);
++}
++EXPORT_SYMBOL_GPL(mtk_mmsys_default_config);
++
+ void mtk_mmsys_ddp_connect(struct device *dev,
+ 			   enum mtk_ddp_comp_id cur,
+ 			   enum mtk_ddp_comp_id next)
+diff --git a/drivers/soc/mediatek/mtk-mmsys.h b/drivers/soc/mediatek/mtk-mmsys.h
+index bc8fbd75eeb2..bbc03ef5b025 100644
+--- a/drivers/soc/mediatek/mtk-mmsys.h
++++ b/drivers/soc/mediatek/mtk-mmsys.h
+@@ -102,6 +102,19 @@ struct mtk_mmsys_routes {
+ 	u32 val;
+ };
+ 
++struct mtk_mmsys_async_info {
++	u32 comp_id;
++	u32 index;
++	u32 offset;
++	u32 mask;
++};
++
++struct mtk_mmsys_default {
++	u32 offset;
++	u32 val;
++	u32 mask;
++};
++
+ /**
+  * struct mtk_mmsys_driver_data - Settings of the mmsys
+  * @clk_driver: Clock driver name that the mmsys is using
+@@ -139,6 +152,10 @@ struct mtk_mmsys_driver_data {
+ 	const u32 num_resets;
+ 	const bool is_vppsys;
+ 	const u8 vsync_len;
++	const struct mtk_mmsys_async_info *async_info;
++	const unsigned int num_async_info;
++	const struct mtk_mmsys_default *def_config;
++	const unsigned int num_def_config;
+ 	const unsigned int num_top_clk;
+ };
+ 
+diff --git a/include/linux/soc/mediatek/mtk-mmsys.h b/include/linux/soc/mediatek/mtk-mmsys.h
+index e2a2c54b2095..c9535fd09f12 100644
+--- a/include/linux/soc/mediatek/mtk-mmsys.h
++++ b/include/linux/soc/mediatek/mtk-mmsys.h
+@@ -138,6 +138,10 @@ enum mtk_ddp_comp_id {
+ 
+ int mtk_mmsys_top_clk_enable(struct device *dev);
+ void mtk_mmsys_top_clk_disable(struct device *dev);
++void mtk_mmsys_async_config(struct device *dev, enum mtk_ddp_comp_id comp_id,
++			    int width, int height, struct cmdq_pkt *cmdq_pkt);
++void mtk_mmsys_default_config(struct device *dev);
++
+ void mtk_mmsys_ddp_connect(struct device *dev,
+ 			   enum mtk_ddp_comp_id cur,
+ 			   enum mtk_ddp_comp_id next);
+-- 
+2.45.2
+

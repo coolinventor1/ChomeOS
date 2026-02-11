@@ -1,0 +1,120 @@
+From 43af7f2d5f542e0948d2b1021e288edc3c8e3a61 Mon Sep 17 00:00:00 2001
+From: Paul-pl Chen <paul-pl.chen@mediatek.com>
+Date: Thu, 28 Aug 2025 16:07:04 +0800
+Subject: [PATCH v5 11/28] soc: mediatek: mutex: Refactor SOF handling for
+ output components
+
+Extract SOF (Start of Frame) configuration logic for output components
+(DSI, DPI, DP_INTF) into a separate helper function.MT8196 needs to set
+SOF source for multiple mmsys in one crtc. That's the main reason why
+we need to open a API just for SOF settings.
+
+The original code mixed SOF configuration with component-to-mutex
+mapping logic, making it difficult to customize SOF sources per
+output type. MT8196 introduces multiple display paths with different
+SOF requirements that would make the existing inline approach
+increasingly complex.
+
+Change-Id: I617713e416675cb5ca6202e81cfd9c3667dc721a
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/soc/mediatek/mtk-mutex.c       | 47 ++++++++++++++++++++++----
+ include/linux/soc/mediatek/mtk-mutex.h |  4 +++
+ 2 files changed, 45 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/soc/mediatek/mtk-mutex.c b/drivers/soc/mediatek/mtk-mutex.c
+index 20fe48f07e20..93defb1d384f 100644
+--- a/drivers/soc/mediatek/mtk-mutex.c
++++ b/drivers/soc/mediatek/mtk-mutex.c
+@@ -913,13 +913,50 @@ static int mtk_mutex_get_output_comp_sof(enum mtk_ddp_comp_id id)
+ 	return -EINVAL;
+ }
+ 
++void mtk_mutex_add_comp_sof(struct mtk_mutex *mutex, enum mtk_ddp_comp_id id)
++{
++	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
++						 mutex[mutex->id]);
++	int sof_id = mtk_mutex_get_output_comp_sof(id);
++	unsigned int offset;
++
++	if (sof_id < 0 || sof_id >= DDP_MUTEX_SOF_MAX)
++		return;
++
++	WARN_ON(&mtx->mutex[mutex->id] != mutex);
++
++	offset = DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id);
++
++	writel_relaxed(mtx->data->mutex_sof[sof_id], mtx->regs + offset);
++}
++EXPORT_SYMBOL_GPL(mtk_mutex_add_comp_sof);
++
++void mtk_mutex_remove_comp_sof(struct mtk_mutex *mutex, enum mtk_ddp_comp_id id)
++{
++	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
++						 mutex[mutex->id]);
++	unsigned int reg;
++	int sof_id = mtk_mutex_get_output_comp_sof(id);
++	unsigned int offset;
++
++	if (sof_id < 0 || sof_id >= DDP_MUTEX_SOF_MAX)
++		return;
++
++	WARN_ON(&mtx->mutex[mutex->id] != mutex);
++
++	offset = DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id);
++	reg = readl_relaxed(mtx->regs + offset);
++	reg &= ~mtx->data->mutex_sof[sof_id];
++	writel_relaxed(reg, mtx->regs + offset);
++}
++EXPORT_SYMBOL_GPL(mtk_mutex_remove_comp_sof);
++
+ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
+ 			enum mtk_ddp_comp_id id)
+ {
+ 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
+ 						 mutex[mutex->id]);
+ 	unsigned int reg;
+-	unsigned int sof_id;
+ 	unsigned int offset;
+ 	bool is_output_comp = (mtk_mutex_get_output_comp_sof(id) > 0);
+ 
+@@ -941,8 +978,8 @@ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
+ 		return;
+ 	}
+ 
+-	writel_relaxed(mtx->data->mutex_sof[sof_id], mtx->regs +
+-		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id));
++	mtk_mutex_add_comp_sof(mutex, id);
++
+ }
+ EXPORT_SYMBOL_GPL(mtk_mutex_add_comp);
+ 
+@@ -972,9 +1009,7 @@ void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
+ 		return;
+ 	}
+ 
+-	writel_relaxed(MUTEX_SOF_SINGLE_MODE,
+-		       mtx->regs + DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg,
+-		       mutex->id));
++	mtk_mutex_remove_comp_sof(mutex, id);
+ }
+ EXPORT_SYMBOL_GPL(mtk_mutex_remove_comp);
+ 
+diff --git a/include/linux/soc/mediatek/mtk-mutex.h b/include/linux/soc/mediatek/mtk-mutex.h
+index 635218e3ac68..515e2d8bfc90 100644
+--- a/include/linux/soc/mediatek/mtk-mutex.h
++++ b/include/linux/soc/mediatek/mtk-mutex.h
+@@ -69,6 +69,10 @@ enum mtk_mutex_sof_index {
+ 
+ struct mtk_mutex *mtk_mutex_get(struct device *dev);
+ int mtk_mutex_prepare(struct mtk_mutex *mutex);
++void mtk_mutex_add_comp_sof(struct mtk_mutex *mutex,
++			    enum mtk_ddp_comp_id id);
++void mtk_mutex_remove_comp_sof(struct mtk_mutex *mutex,
++			       enum mtk_ddp_comp_id id);
+ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
+ 			enum mtk_ddp_comp_id id);
+ void mtk_mutex_enable(struct mtk_mutex *mutex);
+-- 
+2.45.2
+

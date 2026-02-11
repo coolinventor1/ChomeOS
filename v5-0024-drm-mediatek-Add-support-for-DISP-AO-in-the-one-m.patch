@@ -1,0 +1,133 @@
+From b3b2a0341b09dbfee407dc23d848712fa1e6bdfc Mon Sep 17 00:00:00 2001
+From: Paul-PL Chen <paul-pl.chen@mediatek.com>
+Date: Tue, 30 Sep 2025 14:43:30 +0800
+Subject: [PATCH v5 24/28] drm/mediatek: Add support for DISP AO in the one
+ mediatek-drm driver
+
+To support DISP AO device  instances in the one mediatek-drm instance,
+providing improved flexibility and scalability by the following changes:
+
+2. Added new component types MTK_DISP_AO to support the
+  routing to virtual display components.
+
+Change-Id: I9b4c544798b4716b3a0391d66cc53d563bfc1985
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-PL Chen <paul-pl.chen@mediatek.com>
+(cherry picked from commit d030ea781e0d7b11beaaf9b4238935a3795a3f55)
+(cherry picked from commit 298777c306996c15bf03a91ffe7545661ff970f4)
+(cherry picked from commit 4a40fe64fb84588cc158a64994899c74c4050b7a)
+---
+ drivers/gpu/drm/mediatek/mtk_crtc.c     |  4 ++++
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.h |  1 +
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c  | 19 +++++++++++++++++++
+ drivers/gpu/drm/mediatek/mtk_drm_drv.h  |  2 ++
+ 4 files changed, 26 insertions(+)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index 0d263cf16008..b071d83d9ef2 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -61,6 +61,7 @@ struct mtk_crtc {
+ 
+ 	struct device			*mmsys_dev;
+ 	struct device			*dma_dev;
++	struct device			*vdisp_ao_dev;
+ 	struct mtk_mutex		*mutex;
+ 	unsigned int			ddp_comp_nr;
+ 	struct mtk_ddp_comp		**ddp_comp;
+@@ -389,6 +390,8 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 		goto err_mutex_unprepare;
+ 	}
+ 
++	if (mtk_crtc->vdisp_ao_dev)
++		mtk_mmsys_default_config(mtk_crtc->vdisp_ao_dev);
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
+ 		if (!mtk_ddp_comp_connect(mtk_crtc->ddp_comp[i], mtk_crtc->mmsys_dev,
+ 					  mtk_crtc->ddp_comp[i + 1]->id))
+@@ -1116,6 +1119,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 	 */
+ 	mtk_crtc->dma_dev = mtk_ddp_comp_dma_dev_get(&priv->ddp_comp[path[0]]);
+ 
++	mtk_crtc->vdisp_ao_dev = priv->vdisp_ao_dev;
+ 	ret = mtk_crtc_init(drm_dev, mtk_crtc, crtc_i);
+ 	if (ret < 0)
+ 		return ret;
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+index 89bb7344f673..38c5ae204976 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+@@ -77,6 +77,7 @@ enum mtk_ddp_comp_type {
+ 	MTK_OVL_BLENDER,
+ 	MTK_OVL_EXDMA,
+ 	MTK_OVL_OUTPROC,
++	MTK_VDISP_AO,
+ 	MTK_DDP_COMP_TYPE_MAX,
+ };
+ 
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index 370509f10249..9af65e4e6fc8 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -658,6 +658,16 @@ static int mtk_drm_bind(struct device *dev)
+ 	}
+ 
+ 	private->mutex_dev = &pdev->dev;
++	if (private->vdisp_ao_node) {
++		pdev = of_find_device_by_node(private->vdisp_ao_node);
++		if (!pdev) {
++			dev_err(dev, "Waiting for vdisp_ao device %pOF\n",
++				private->vdisp_ao_node);
++			of_node_put(private->vdisp_ao_node);
++			return -EPROBE_DEFER;
++		}
++		private->vdisp_ao_dev = &pdev->dev;
++	}
+ 	private->mtk_drm_bound = true;
+ 	private->dev = dev;
+ 
+@@ -845,6 +855,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
+ 	  .data = (void *)MTK_DSI },
+ 	{ .compatible = "mediatek,mt8188-dsi",
+ 	  .data = (void *)MTK_DSI },
++	{ .compatible = "mediatek,mt8196-vdisp-ao",
++	  .data = (void *)MTK_VDISP_AO },
+ 	{ }
+ };
+ 
+@@ -1250,6 +1262,12 @@ static int mtk_drm_probe(struct platform_device *pdev)
+ 			continue;
+ 		}
+ 
++		if (comp_type == MTK_VDISP_AO) {
++			private->vdisp_ao_node = of_node_get(node);
++			dev_dbg(dev, "get vdisp_ao node");
++			continue;
++		}
++
+ 		comp_id = mtk_ddp_comp_get_id(node, comp_type);
+ 		if (comp_id < 0) {
+ 			dev_warn(dev, "Skipping unknown component %pOF\n",
+@@ -1325,6 +1343,7 @@ static void mtk_drm_remove(struct platform_device *pdev)
+ 	component_master_del(&pdev->dev, &mtk_drm_ops);
+ 	pm_runtime_disable(&pdev->dev);
+ 	of_node_put(private->mutex_node);
++	of_node_put(private->vdisp_ao_node);
+ 	for (i = 0; i < DDP_COMPONENT_DRM_ID_MAX; i++)
+ 		of_node_put(private->comp_node[i]);
+ }
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.h b/drivers/gpu/drm/mediatek/mtk_drm_drv.h
+index 7b2ac77033fe..3abe329bb94e 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.h
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.h
+@@ -128,6 +128,8 @@ struct mtk_drm_private {
+ 	struct device_node *mutex_node;
+ 	struct device *mutex_dev;
+ 	struct device *mmsys_dev;
++	struct device_node *vdisp_ao_node;
++	struct device *vdisp_ao_dev;
+ 	struct device_node *comp_node[DDP_COMPONENT_DRM_ID_MAX];
+ 	struct mtk_ddp_comp ddp_comp[DDP_COMPONENT_DRM_ID_MAX];
+ 	struct mtk_mmsys_driver_data *data;
+-- 
+2.45.2
+

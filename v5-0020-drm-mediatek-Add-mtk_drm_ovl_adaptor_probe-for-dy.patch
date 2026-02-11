@@ -1,0 +1,85 @@
+From 77a6e9e2a9293f2c585857f09d6aa85a347bf5cc Mon Sep 17 00:00:00 2001
+From: Paul-pl Chen <paul-pl.chen@mediatek.com>
+Date: Wed, 14 Jan 2026 17:49:16 +0800
+Subject: [PATCH v5 20/28] drm/mediatek: Add mtk_drm_ovl_adaptor_probe() for
+ dynamic adaptor registration
+
+Add mtk_drm_ovl_adaptor_probe() to dynamically register either the
+OVL adaptor or OVLSYS adaptor as a platform device based on the
+component ID. This function:
+
+- Determines the adaptor type (ovl-adaptor vs ovlsys-adaptor)
+- Retrieves the CRTC path using mtk_drm_find_mmsys_comp()
+- Populates the appropriate platform data with path information
+- Registers the adaptor device and adds it to the component match
+
+This consolidates the adaptor probing logic and enables support for
+different display overlay systems in the MediaTek DRM driver.
+
+Change-Id: Ic8bc1498dd9e96c3ba04bff7b7b4def2b3fb0b3b
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c | 46 ++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index 6f3ab04ddaec..b72d5131c11a 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -1070,6 +1070,52 @@ static int mtk_drm_of_ddp_path_build(struct device *dev, struct device_node *nod
+ 	return 0;
+ }
+ 
++static void mtk_drm_ovl_adaptor_probe(struct device *dev, struct mtk_drm_private *private,
++				      struct component_match **match, enum mtk_ddp_comp_id id)
++{
++	struct platform_device *ovl_adaptor;
++	struct mtk_ovlsys_platform_data ovlsys_priv;
++	bool is_ovlsys = (id != DDP_COMPONENT_DRM_OVL_ADAPTOR);
++	char *dev_name = is_ovlsys ? "mediatek-disp-ovlsys-adaptor" : "mediatek-disp-ovl-adaptor";
++	void *drv_data = is_ovlsys ? (void *)&ovlsys_priv : (void *)private->mmsys_dev;
++	size_t data_size = is_ovlsys ? sizeof(ovlsys_priv) : sizeof(*private->mmsys_dev);
++
++	if (mtk_drm_find_mmsys_comp(private, id, &ovlsys_priv.use_path)) {
++		ovlsys_priv.mmsys_dev = private->mmsys_dev;
++		if (ovlsys_priv.use_path == CRTC_MAIN) {
++			if (is_ovlsys) {
++				memcpy(&ovlsys_priv.ovlsys_path, &private->ovlsys_path[CRTC_MAIN],
++				       sizeof(private->ovlsys_path[CRTC_MAIN]));
++				ovlsys_priv.ovlsys_path_size = private->ovlsys_path_size[CRTC_MAIN];
++			}
++		} else if (ovlsys_priv.use_path == CRTC_EXT) {
++			if (is_ovlsys) {
++				memcpy(&ovlsys_priv.ovlsys_path, &private->ovlsys_path[CRTC_EXT],
++				       sizeof(private->ovlsys_path[CRTC_MAIN]));
++				ovlsys_priv.ovlsys_path_size = private->ovlsys_path_size[CRTC_EXT];
++			}
++		} else if (ovlsys_priv.use_path == CRTC_THIRD) {
++			if (is_ovlsys) {
++				memcpy(&ovlsys_priv.ovlsys_path, &private->ovlsys_path[CRTC_THIRD],
++				       sizeof(private->ovlsys_path[CRTC_MAIN]));
++				ovlsys_priv.ovlsys_path_size =
++						private->ovlsys_path_size[CRTC_THIRD];
++			}
++		} else {
++			dev_dbg(dev, "Invalid ovlsys path\n");
++		}
++		ovl_adaptor = platform_device_register_data(dev, dev_name,
++							    PLATFORM_DEVID_AUTO,
++							    drv_data,
++							    data_size);
++		private->ddp_comp[id].dev = &ovl_adaptor->dev;
++		mtk_ddp_comp_init(dev, NULL, &private->ddp_comp[id], id);
++		component_match_add(dev, match, compare_dev, &ovl_adaptor->dev);
++	} else {
++		dev_dbg(dev, "comp_id:%d Not Found\n", id);
++	}
++}
++
+ static int mtk_drm_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+-- 
+2.45.2
+

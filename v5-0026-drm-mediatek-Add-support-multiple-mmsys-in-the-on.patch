@@ -1,0 +1,801 @@
+From 53fcd0b6ac7fc39f4cf5dabc39e8d8dfc7e904b2 Mon Sep 17 00:00:00 2001
+From: Paul-PL Chen <paul-pl.chen@mediatek.com>
+Date: Tue, 30 Sep 2025 15:36:20 +0800
+Subject: [PATCH v5 26/28] drm/mediatek: Add support multiple mmsys in the one
+ mediatek-drm driver
+
+Add logic to support connecting a single CRTC to multiple MMSYS
+instances.
+Refactor CRTC creation by consolidating parameters
+into a single path struct.
+
+Change-Id: I1794a1635b943aeab7b5145796c187fb379a4734
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-PL Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/gpu/drm/mediatek/mtk_crtc.c     | 231 ++++++++++++++++++------
+ drivers/gpu/drm/mediatek/mtk_crtc.h     |   6 +-
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.c |  80 ++++----
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.h |   9 +
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c  |  61 +++----
+ drivers/gpu/drm/mediatek/mtk_drm_drv.h  |  11 ++
+ 6 files changed, 278 insertions(+), 120 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index b071d83d9ef2..a663b630b517 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -59,14 +59,17 @@ struct mtk_crtc {
+ 	wait_queue_head_t		cb_blocking_queue;
+ #endif
+ 
+-	struct device			*mmsys_dev;
++	struct device			*mmsys_dev[MAX_MMSYS];
+ 	struct device			*dma_dev;
+ 	struct device			*vdisp_ao_dev;
+-	struct mtk_mutex		*mutex;
++	struct mtk_mutex		*mutex[MAX_MMSYS];
+ 	unsigned int			ddp_comp_nr;
+ 	struct mtk_ddp_comp		**ddp_comp;
++	enum mtk_drm_mmsys		*ddp_comp_sys;
++	bool				exist[MAX_MMSYS];
+ 	unsigned int			num_conn_routes;
+ 	const struct mtk_drm_route	*conn_routes;
++	enum mtk_drm_mmsys		conn_routes_sys;
+ 
+ 	/* lock for display hardware access */
+ 	struct mutex			hw_lock;
+@@ -84,6 +87,11 @@ struct mtk_crtc_state {
+ 	unsigned int			pending_vrefresh;
+ };
+ 
++struct mtk_crtc_comp_info {
++	enum mtk_drm_mmsys sys;
++	unsigned int comp_id;
++};
++
+ static inline struct mtk_crtc *to_mtk_crtc(struct drm_crtc *c)
+ {
+ 	return container_of(c, struct mtk_crtc, base);
+@@ -132,7 +140,9 @@ static void mtk_crtc_destroy(struct drm_crtc *crtc)
+ 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+ 	int i;
+ 
+-	mtk_mutex_put(mtk_crtc->mutex);
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->mutex[i])
++			mtk_mutex_put(mtk_crtc->mutex[i]);
+ #if IS_REACHABLE(CONFIG_MTK_CMDQ)
+ 	if (mtk_crtc->cmdq_client.chan) {
+ 		cmdq_pkt_destroy(&mtk_crtc->cmdq_client, &mtk_crtc->cmdq_handle);
+@@ -348,7 +358,8 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 	struct drm_device *dev = mtk_crtc->base.dev;
+ 	unsigned int width, height, vrefresh, bpc = MTK_MAX_BPC;
+ 	int ret;
+-	int i;
++	int i, j;
++	enum mtk_drm_mmsys mmsys;
+ 
+ 	if (WARN_ON(!crtc->state))
+ 		return -EINVAL;
+@@ -380,8 +391,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 
+ 	ret = mtk_mutex_prepare(mtk_crtc->mutex);
+ 	if (ret < 0) {
+-		drm_err(dev, "Failed to enable mutex clock: %d\n", ret);
+-		goto err_pm_runtime_put;
++		DRM_ERROR("Failed to enable mutex clock: %d\n", ret);
+ 	}
+ 
+ 	ret = mtk_crtc_ddp_clk_enable(mtk_crtc);
+@@ -392,19 +402,31 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 
+ 	if (mtk_crtc->vdisp_ao_dev)
+ 		mtk_mmsys_default_config(mtk_crtc->vdisp_ao_dev);
++
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i])
++			mtk_mmsys_default_config(mtk_crtc->mmsys_dev[i]);
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
+-		if (!mtk_ddp_comp_connect(mtk_crtc->ddp_comp[i], mtk_crtc->mmsys_dev,
++		mmsys = mtk_crtc->ddp_comp_sys[i];
++		if (!mtk_ddp_comp_connect(mtk_crtc->ddp_comp[i], mtk_crtc->mmsys_dev[mmsys],
+ 					  mtk_crtc->ddp_comp[i + 1]->id))
+-			mtk_mmsys_ddp_connect(mtk_crtc->mmsys_dev,
++			mtk_mmsys_ddp_connect(mtk_crtc->mmsys_dev[mmsys],
+ 					      mtk_crtc->ddp_comp[i]->id,
+ 					      mtk_crtc->ddp_comp[i + 1]->id);
+-		if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex))
+-			mtk_mutex_add_comp(mtk_crtc->mutex,
++		if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
++			mtk_mutex_add_comp(mtk_crtc->mutex[mmsys],
+ 					   mtk_crtc->ddp_comp[i]->id);
+ 	}
+-	if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex))
+-		mtk_mutex_add_comp(mtk_crtc->mutex, mtk_crtc->ddp_comp[i]->id);
+-	mtk_mutex_enable(mtk_crtc->mutex);
++	mmsys = mtk_crtc->ddp_comp_sys[i];
++	if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
++		mtk_mutex_add_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
++	/* Need to set sof source for all mmsys mutexes in this crtc */
++	for (j = 0; j < MAX_MMSYS; j++)
++		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
++			mtk_mutex_add_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
++			mtk_mutex_enable(mtk_crtc->mutex[i]);
+ 
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+ 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
+@@ -436,7 +458,9 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 	return 0;
+ 
+ err_mutex_unprepare:
+-	mtk_mutex_unprepare(mtk_crtc->mutex);
++	while (--i >= 0)
++		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
++			mtk_mutex_unprepare(mtk_crtc->mutex[i]);
+ err_pm_runtime_put:
+ 	pm_runtime_put(crtc->dev->dev);
+ 	return ret;
+@@ -447,7 +471,8 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
+ 	struct drm_device *drm = mtk_crtc->base.dev;
+ 	struct drm_crtc *crtc = &mtk_crtc->base;
+ 	unsigned long flags;
+-	int i;
++	int i, j;
++	enum mtk_drm_mmsys mmsys;
+ 
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+ 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i]);
+@@ -455,28 +480,42 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
+ 			mtk_ddp_comp_bgclr_in_off(mtk_crtc->ddp_comp[i]);
+ 	}
+ 
+-	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
+-		if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex))
+-			mtk_mutex_remove_comp(mtk_crtc->mutex,
++	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
++		mmsys = mtk_crtc->ddp_comp_sys[i];
++		if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
++			mtk_mutex_remove_comp(mtk_crtc->mutex[mtk_crtc->ddp_comp_sys[i]],
+ 					      mtk_crtc->ddp_comp[i]->id);
+-	mtk_mutex_disable(mtk_crtc->mutex);
++	}
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
+-		if (!mtk_ddp_comp_disconnect(mtk_crtc->ddp_comp[i], mtk_crtc->mmsys_dev,
+-					     mtk_crtc->ddp_comp[i + 1]->id))
+-			mtk_mmsys_ddp_disconnect(mtk_crtc->mmsys_dev,
+-						 mtk_crtc->ddp_comp[i]->id,
+-						 mtk_crtc->ddp_comp[i + 1]->id);
+-		if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex))
+-			mtk_mutex_remove_comp(mtk_crtc->mutex,
++		struct mtk_ddp_comp *comp;
++		unsigned int curr, next;
++
++		comp = mtk_crtc->ddp_comp[i];
++		curr = mtk_crtc->ddp_comp[i]->id;
++		next = mtk_crtc->ddp_comp[i + 1]->id;
++		mmsys = mtk_crtc->ddp_comp_sys[i];
++		if (!mtk_ddp_comp_disconnect(comp, mtk_crtc->mmsys_dev[mmsys], next))
++			mtk_mmsys_ddp_disconnect(mtk_crtc->mmsys_dev[mmsys], curr, next);
++		if (!mtk_ddp_comp_remove(comp, mtk_crtc->mutex[mmsys]))
++			mtk_mutex_remove_comp(mtk_crtc->mutex[mtk_crtc->ddp_comp_sys[i]],
+ 					      mtk_crtc->ddp_comp[i]->id);
+ 	}
+-	if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex))
+-		mtk_mutex_remove_comp(mtk_crtc->mutex, mtk_crtc->ddp_comp[i]->id);
+-	mtk_crtc_ddp_clk_disable(mtk_crtc);
+-	mtk_mutex_unprepare(mtk_crtc->mutex);
++	mmsys = mtk_crtc->ddp_comp_sys[i];
++	if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
++		mtk_mutex_remove_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
+ 
++	/* Need to remove sof source for all mmsys mutexes in this crtc */
++	for (j = 0; j < MAX_MMSYS; j++)
++		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
++			mtk_mutex_remove_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
++
++	mtk_crtc_ddp_clk_disable(mtk_crtc);
+ 	pm_runtime_put(drm->dev);
+ 
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
++			mtk_mutex_unprepare(mtk_crtc->mutex[i]);
++
+ 	if (crtc->state->event && !crtc->state->active) {
+ 		spin_lock_irqsave(&crtc->dev->event_lock, flags);
+ 		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+@@ -599,9 +638,15 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
+ 		mtk_crtc->pending_async_planes = true;
+ 
+ 	if (priv->data->shadow_register) {
+-		mtk_mutex_acquire(mtk_crtc->mutex);
++		for (i = 0; i < MAX_MMSYS; i++)
++			if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
++				mtk_mutex_acquire(mtk_crtc->mutex[i]);
++
+ 		mtk_crtc_ddp_config(crtc, NULL);
+-		mtk_mutex_release(mtk_crtc->mutex);
++
++		for (i = 0; i < MAX_MMSYS; i++)
++			if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
++				mtk_mutex_release(mtk_crtc->mutex[i]);
+ 	}
+ #if IS_REACHABLE(CONFIG_MTK_CMDQ)
+ 	if (mtk_crtc->cmdq_client.chan) {
+@@ -689,6 +734,7 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
+ {
+ 	int crtc_index = drm_crtc_index(crtc);
+ 	int i;
++	unsigned int mmsys;
+ 	struct device *dev;
+ 	struct drm_crtc_state *crtc_state = state->crtcs[crtc_index].new_state;
+ 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+@@ -701,7 +747,8 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
+ 	if (!mtk_crtc->num_conn_routes)
+ 		return;
+ 
+-	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[crtc_index];
++	mmsys = mtk_crtc->conn_routes_sys;
++	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[mmsys];
+ 	dev = priv->dev;
+ 
+ 	dev_dbg(dev, "connector change:%d, encoder mask:0x%x for crtc:%d\n",
+@@ -714,6 +761,8 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
+ 		if (comp->encoder_index >= 0 &&
+ 		    (encoder_mask & BIT(comp->encoder_index))) {
+ 			mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1] = comp;
++			mtk_crtc->ddp_comp_sys[mtk_crtc->ddp_comp_nr - 1] = mmsys;
++			mtk_crtc->exist[mmsys] = true;
+ 			dev_dbg(dev, "Add comp_id: %d at path index %d\n",
+ 				comp->id, mtk_crtc->ddp_comp_nr - 1);
+ 			break;
+@@ -1004,35 +1053,84 @@ struct device *mtk_crtc_dma_dev_get(struct drm_crtc *crtc)
+ 	return mtk_crtc->dma_dev;
+ }
+ 
+-int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+-		    unsigned int path_len, int priv_data_index,
+-		    const struct mtk_drm_route *conn_routes,
+-		    unsigned int num_conn_routes)
++int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
+ {
+ 	struct mtk_drm_private *priv = drm_dev->dev_private;
+ 	struct device *dev = drm_dev->dev;
+ 	struct mtk_crtc *mtk_crtc;
+ 	unsigned int num_comp_planes = 0;
+ 	int ret;
+-	int i;
++	int i, j, k;
+ 	bool has_ctm = false;
+ 	uint gamma_lut_size = 0;
+ 	struct drm_crtc *tmp;
+ 	int crtc_i = 0;
+-
+-	if (!path)
+-		return 0;
+-
+-	priv = priv->all_drm_private[priv_data_index];
++	struct mtk_drm_private *subsys_priv;
++	struct mtk_crtc_comp_info path[DDP_COMPONENT_ID_MAX];
++	unsigned int path_len = 0;
++	const struct mtk_drm_route *conn_routes = NULL;
++	unsigned int num_conn_routes = 0;
++	enum mtk_drm_mmsys conn_mmsys;
+ 
+ 	drm_for_each_crtc(tmp, drm_dev)
+ 		crtc_i++;
+ 
++	for (j = 0; j < priv->data->mmsys_dev_num; j++) {
++		for (k = 0; k < MAX_MMSYS; k++) {
++			const unsigned int *subsys_path;
++			unsigned int subsys_path_len = 0;
++			unsigned int order = 0;
++
++			subsys_priv = priv->all_drm_private[k];
++			if (!subsys_priv)
++				continue;
++			if (path_sel == CRTC_MAIN) {
++				subsys_path = subsys_priv->data->main_path;
++				subsys_path_len = subsys_priv->data->main_len;
++				order = subsys_priv->data->main_order;
++			} else if (path_sel == CRTC_EXT) {
++				subsys_path = subsys_priv->data->ext_path;
++				subsys_path_len = subsys_priv->data->ext_len;
++				order = subsys_priv->data->ext_order;
++			} else if (path_sel == CRTC_THIRD) {
++				subsys_path = subsys_priv->data->third_path;
++				subsys_path_len = subsys_priv->data->third_len;
++				order = subsys_priv->data->third_order;
++			}
++			if (subsys_priv->data->num_conn_routes) {
++				conn_routes = subsys_priv->data->conn_routes;
++				num_conn_routes = subsys_priv->data->num_conn_routes;
++				conn_mmsys = subsys_priv->data->mmsys_id;
++			}
++			if (j != order)
++				continue;
++			if (!subsys_path_len)
++				continue;
++			for (i = 0; i < subsys_path_len; i++) {
++				path[path_len].sys = subsys_priv->data->mmsys_id;
++				path[path_len].comp_id = subsys_path[i];
++				path_len++;
++			}
++		}
++	}
++	if (!path_len)
++		return 0;
++	if (num_conn_routes) {
++		for (i = 0; i < num_conn_routes; i++)
++			if (conn_routes->crtc_id == crtc_i)
++				break;
++		if (i == num_conn_routes) {
++			num_conn_routes = 0;
++			conn_routes = NULL;
++		}
++	}
++
+ 	for (i = 0; i < path_len; i++) {
+-		enum mtk_ddp_comp_id comp_id = path[i];
++		enum mtk_ddp_comp_id comp_id = path[i].comp_id;
+ 		struct device_node *node;
+ 		struct mtk_ddp_comp *comp;
+ 
++		priv = priv->all_drm_private[path[i].sys];
+ 		node = priv->comp_node[comp_id];
+ 		comp = &priv->ddp_comp[comp_id];
+ 
+@@ -1042,14 +1140,15 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 		if (!node && comp_id != DDP_COMPONENT_DRM_OVL_ADAPTOR &&
+ 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 &&
+ 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 &&
+-		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2) {
++		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 &&
++		    mtk_ddp_comp_get_type(comp_id) != MTK_DISP_VIRTUAL) {
+ 			dev_info(dev,
+ 				"Not creating crtc %d because component %d is disabled or missing\n",
+ 				crtc_i, comp_id);
+ 			return 0;
+ 		}
+ 
+-		if (!comp->dev) {
++		if (!comp->dev && mtk_ddp_comp_get_type(comp_id) != MTK_DISP_VIRTUAL) {
+ 			dev_err(dev, "Component %pOF not initialized\n", node);
+ 			return -ENODEV;
+ 		}
+@@ -1059,7 +1158,9 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 	if (!mtk_crtc)
+ 		return -ENOMEM;
+ 
+-	mtk_crtc->mmsys_dev = priv->mmsys_dev;
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (priv->all_drm_private[i])
++			mtk_crtc->mmsys_dev[i] = priv->all_drm_private[i]->mmsys_dev;
+ 	mtk_crtc->ddp_comp_nr = path_len;
+ 	mtk_crtc->ddp_comp = devm_kcalloc(dev,
+ 					  mtk_crtc->ddp_comp_nr + (conn_routes ? 1 : 0),
+@@ -1068,19 +1169,36 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 	if (!mtk_crtc->ddp_comp)
+ 		return -ENOMEM;
+ 
+-	mtk_crtc->mutex = mtk_mutex_get(priv->mutex_dev);
+-	if (IS_ERR(mtk_crtc->mutex)) {
+-		ret = PTR_ERR(mtk_crtc->mutex);
++	mtk_crtc->ddp_comp_sys = devm_kmalloc_array(dev, mtk_crtc->ddp_comp_nr +
++						    (conn_routes ? 1 : 0),
++						    sizeof(*mtk_crtc->ddp_comp_sys), GFP_KERNEL);
++	if (!mtk_crtc->ddp_comp_sys)
++		return -ENOMEM;
++
++	for (i = 0; i < MAX_MMSYS; i++) {
++		if (!priv->all_drm_private[i])
++			continue;
++
++		priv = priv->all_drm_private[i];
++		mtk_crtc->mutex[i] = mtk_mutex_get(priv->mutex_dev);
++		if (IS_ERR(mtk_crtc->mutex[i])) {
++			ret = PTR_ERR(mtk_crtc->mutex[i]);
+ 		dev_err(dev, "Failed to get mutex: %d\n", ret);
+ 		return ret;
++		}
+ 	}
+ 
+ 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+-		unsigned int comp_id = path[i];
++		unsigned int comp_id = path[i].comp_id;
+ 		struct mtk_ddp_comp *comp;
+ 
++		priv = priv->all_drm_private[path[i].sys];
+ 		comp = &priv->ddp_comp[comp_id];
++		if (mtk_ddp_comp_get_type(comp_id) == MTK_DISP_VIRTUAL)
++			comp->id = comp_id;
+ 		mtk_crtc->ddp_comp[i] = comp;
++		mtk_crtc->ddp_comp_sys[i] = path[i].sys;
++		mtk_crtc->exist[path[i].sys] = true;
+ 
+ 		if (comp->funcs) {
+ 			if (comp->funcs->gamma_set && comp->funcs->gamma_get_lut_size) {
+@@ -1117,7 +1235,8 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 	 * In the case of ovl_adaptor sub driver, it needs to use the
+ 	 * dma_dev_get function to get representative dma dev.
+ 	 */
+-	mtk_crtc->dma_dev = mtk_ddp_comp_dma_dev_get(&priv->ddp_comp[path[0]]);
++	priv = priv->all_drm_private[path[0].sys];
++	mtk_crtc->dma_dev = mtk_ddp_comp_dma_dev_get(&priv->ddp_comp[path[0].comp_id]);
+ 
+ 	mtk_crtc->vdisp_ao_dev = priv->vdisp_ao_dev;
+ 	ret = mtk_crtc_init(drm_dev, mtk_crtc, crtc_i);
+@@ -1132,7 +1251,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 
+ #if IS_REACHABLE(CONFIG_MTK_CMDQ)
+ 	i = priv->mbox_index++;
+-	mtk_crtc->cmdq_client.client.dev = mtk_crtc->mmsys_dev;
++	mtk_crtc->cmdq_client.client.dev = mtk_crtc->mmsys_dev[priv->data->mmsys_id];
+ 	mtk_crtc->cmdq_client.client.tx_block = false;
+ 	mtk_crtc->cmdq_client.client.knows_txdone = true;
+ 	mtk_crtc->cmdq_client.client.rx_callback = ddp_cmdq_cb;
+@@ -1172,6 +1291,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ #endif
+ 
+ 	if (conn_routes) {
++		priv = priv->all_drm_private[conn_mmsys];
+ 		for (i = 0; i < num_conn_routes; i++) {
+ 			unsigned int comp_id = conn_routes[i].route_ddp;
+ 			struct device_node *node = priv->comp_node[comp_id];
+@@ -1188,6 +1308,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 			mtk_ddp_comp_encoder_index_set(&priv->ddp_comp[comp_id]);
+ 		}
+ 
++		mtk_crtc->conn_routes_sys = conn_mmsys;
+ 		mtk_crtc->num_conn_routes = num_conn_routes;
+ 		mtk_crtc->conn_routes = conn_routes;
+ 
+@@ -1195,5 +1316,9 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 		mtk_crtc->ddp_comp_nr++;
+ 	}
+ 
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i])
++			device_link_add(mtk_crtc->base.dev->dev,
++					priv->all_drm_private[i]->mutex_dev, 0);
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.h b/drivers/gpu/drm/mediatek/mtk_crtc.h
+index 828f109b83e7..a0ade3d6534b 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.h
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.h
+@@ -15,10 +15,8 @@
+ #define MTK_MIN_BPC	3
+ 
+ void mtk_crtc_commit(struct drm_crtc *crtc);
+-int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+-		    unsigned int path_len, int priv_data_index,
+-		    const struct mtk_drm_route *conn_routes,
+-		    unsigned int num_conn_routes);
++int mtk_crtc_create(struct drm_device *drm_dev,
++		    enum mtk_crtc_path path_sel);
+ int mtk_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
+ 			 struct mtk_plane_state *state);
+ void mtk_crtc_plane_disable(struct drm_crtc *crtc, struct drm_plane *plane);
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+index 1c5518e8c3e4..c9042c2e26fd 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+@@ -635,21 +635,24 @@ static int mtk_ddp_comp_find_in_route(struct device *dev,
+ 	return -ENODEV;
+ }
+ 
++enum mtk_ddp_comp_type mtk_ddp_comp_get_type(unsigned int comp_id)
++{
++	return mtk_ddp_matches[comp_id].type;
++}
++
+ static bool mtk_ddp_path_available(const unsigned int *path,
+ 				   unsigned int path_len,
+ 				   struct device_node **comp_node)
+ {
+ 	unsigned int i;
+ 
+-	if (!path || !path_len)
+-		return false;
+-
+ 	for (i = 0U; i < path_len; i++) {
+ 		/* OVL_ADAPTOR doesn't have a device node */
+ 		if (path[i] == DDP_COMPONENT_DRM_OVL_ADAPTOR ||
+ 		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 ||
+ 		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 ||
+-		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2)
++		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 ||
++		    IS_MTK_DDP_COMP_ASYNC(mtk_ddp_comp_get_type(path[i])))
+ 			continue;
+ 
+ 		if (!comp_node[path[i]])
+@@ -679,39 +682,52 @@ int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
+ 	struct mtk_drm_private *private = drm->dev_private;
+ 	const struct mtk_mmsys_driver_data *data;
+ 	struct mtk_drm_private *priv_n;
+-	int i = 0, j;
+-	int ret;
+-
+-	for (j = 0; j < private->data->mmsys_dev_num; j++) {
+-		priv_n = private->all_drm_private[j];
+-		data = priv_n->data;
+-
+-		if (mtk_ddp_path_available(data->main_path, data->main_len,
+-					   priv_n->comp_node)) {
+-			if (mtk_ddp_comp_find(dev, data->main_path,
+-					      data->main_len,
+-					      priv_n->ddp_comp))
+-				return BIT(i);
+-			i++;
++	int i, j, count = 0, ret;
++
++	/* search each path in private data */
++	for (i = 0; i < MAX_CRTC; i++) {
++		bool found = false;
++		int avail_mmsys_num = 0;
++
++		for (j = 0; j < private->data->mmsys_dev_num; j++) {
++			const unsigned int *path = NULL;
++			unsigned int path_len = 0;
++
++			priv_n = private->all_drm_private[j];
++			data = priv_n->data;
++
++			if (i == CRTC_MAIN) {
++				path = data->main_path;
++				path_len = data->main_len;
++			} else if (i == CRTC_EXT) {
++				path = data->ext_path;
++				path_len = data->ext_len;
++			} else if (i == CRTC_THIRD) {
++				path = data->third_path;
++				path_len = data->third_len;
+ 		}
+ 
+-		if (mtk_ddp_path_available(data->ext_path, data->ext_len,
+-					   priv_n->comp_node)) {
+-			if (mtk_ddp_comp_find(dev, data->ext_path,
+-					      data->ext_len,
+-					      priv_n->ddp_comp))
+-				return BIT(i);
+-			i++;
++			/* skip if no path data in current mmsys */
++			if (path_len == 0 || !path) {
++				avail_mmsys_num++;
++				continue;
+ 		}
+ 
+-		if (mtk_ddp_path_available(data->third_path, data->third_len,
+-					   priv_n->comp_node)) {
+-			if (mtk_ddp_comp_find(dev, data->third_path,
+-					      data->third_len,
+-					      priv_n->ddp_comp))
+-				return BIT(i);
+-			i++;
++			if (mtk_ddp_path_available(path, path_len, priv_n->comp_node))
++				avail_mmsys_num++;
++
++			if (mtk_ddp_comp_find(dev, path, path_len, priv_n->ddp_comp))
++				found = true;
+ 		}
++
++		/* skip invalid path */
++		if (avail_mmsys_num != private->data->mmsys_dev_num)
++			continue;
++
++		if (found)
++			return BIT(count);
++
++		count++;
+ 	}
+ 
+ 	ret = mtk_ddp_comp_find_in_route(dev,
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+index d1ea4862d929..73ffc4134fd9 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+@@ -51,6 +51,15 @@ struct drm_crtc_state;
+ 	__comp_id; \
+ })
+ 
++#define IS_MTK_DDP_COMP_ASYNC(comp_type) \
++	({ \
++		typeof(comp_type) __comp = (comp_type); \
++		(__comp == MTK_DISP_OVL0_DLO_ASYNC || \
++		__comp == MTK_DISP_OVL1_DLO_ASYNC || \
++		__comp == MTK_DISP_DLI_ASYNC || \
++		__comp == MTK_DISP_DLO_ASYNC); \
++	})
++
+ enum mtk_ddp_comp_type {
+ 	MTK_DISP_AAL,
+ 	MTK_DISP_DLI_ASYNC,
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index 9af65e4e6fc8..2a6fa9c59665 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -373,7 +373,7 @@ static int mtk_drm_match(struct device *dev, const void *data)
+ static bool mtk_drm_get_all_drm_priv(struct device *dev)
+ {
+ 	struct mtk_drm_private *drm_priv = dev_get_drvdata(dev);
+-	struct mtk_drm_private *all_drm_priv[MAX_CRTC];
++	struct mtk_drm_private *all_drm_priv[MAX_MMSYS] = {NULL};
+ 	struct mtk_drm_private *temp_drm_priv;
+ 	struct device_node *phandle = dev->parent->of_node;
+ 	const struct of_device_id *of_id;
+@@ -403,26 +403,22 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
+ 		if (!temp_drm_priv)
+ 			continue;
+ 
+-		if (temp_drm_priv->data->main_len)
+-			all_drm_priv[CRTC_MAIN] = temp_drm_priv;
+-		else if (temp_drm_priv->data->ext_len)
+-			all_drm_priv[CRTC_EXT] = temp_drm_priv;
+-		else if (temp_drm_priv->data->third_len)
+-			all_drm_priv[CRTC_THIRD] = temp_drm_priv;
++		all_drm_priv[temp_drm_priv->data->mmsys_id] = temp_drm_priv;
+ 
+ 		if (temp_drm_priv->mtk_drm_bound)
+ 			cnt++;
+ 
+-		if (cnt == MAX_CRTC) {
++		if (cnt == temp_drm_priv->data->mmsys_dev_num) {
+ 			of_node_put(node);
+ 			break;
+ 		}
+ 	}
+ 
+ 	if (drm_priv->data->mmsys_dev_num == cnt) {
+-		for (i = 0; i < cnt; i++)
+-			for (j = 0; j < cnt; j++)
+-				all_drm_priv[j]->all_drm_private[i] = all_drm_priv[i];
++		for (i = 0; i < MAX_MMSYS; i++)
++			for (j = 0; j < MAX_MMSYS; j++)
++				if (all_drm_priv[j])
++					all_drm_priv[j]->all_drm_private[i] = all_drm_priv[i];
+ 
+ 		return true;
+ 	}
+@@ -495,7 +491,10 @@ static int mtk_drm_kms_init(struct drm_device *drm)
+ 	drm->mode_config.funcs = &mtk_drm_mode_config_funcs;
+ 	drm->mode_config.helper_private = &mtk_drm_mode_config_helpers;
+ 
+-	for (i = 0; i < private->data->mmsys_dev_num; i++) {
++	for (i = 0; i < MAX_MMSYS; i++) {
++		if (!private->all_drm_private[i])
++			continue;
++
+ 		drm->dev_private = private->all_drm_private[i];
+ 		ret = component_bind_all(private->all_drm_private[i]->dev, drm);
+ 		if (ret) {
+@@ -521,8 +520,10 @@ static int mtk_drm_kms_init(struct drm_device *drm)
+ 	 *    third path.
+ 	 */
+ 	for (i = 0; i < MAX_CRTC; i++) {
+-		for (j = 0; j < private->data->mmsys_dev_num; j++) {
++		for (j = 0; j < MAX_MMSYS; j++) {
+ 			priv_n = private->all_drm_private[j];
++			if (!priv_n)
++				continue;
+ 
+ 			if (priv_n->data->max_width)
+ 				drm->mode_config.max_width = priv_n->data->max_width;
+@@ -534,28 +535,23 @@ static int mtk_drm_kms_init(struct drm_device *drm)
+ 				drm->mode_config.min_height = priv_n->data->min_height;
+ 
+ 			if (i == CRTC_MAIN && priv_n->data->main_len) {
+-				ret = mtk_crtc_create(drm, priv_n->data->main_path,
+-						      priv_n->data->main_len, j,
+-						      priv_n->data->conn_routes,
+-						      priv_n->data->num_conn_routes);
++				ret = mtk_crtc_create(drm, CRTC_MAIN);
+ 				if (ret)
+ 					goto err_component_unbind;
+ 
+-				continue;
++				break;
+ 			} else if (i == CRTC_EXT && priv_n->data->ext_len) {
+-				ret = mtk_crtc_create(drm, priv_n->data->ext_path,
+-						      priv_n->data->ext_len, j, NULL, 0);
++				ret = mtk_crtc_create(drm, CRTC_EXT);
+ 				if (ret)
+ 					goto err_component_unbind;
+ 
+-				continue;
++				break;
+ 			} else if (i == CRTC_THIRD && priv_n->data->third_len) {
+-				ret = mtk_crtc_create(drm, priv_n->data->third_path,
+-						      priv_n->data->third_len, j, NULL, 0);
++				ret = mtk_crtc_create(drm, CRTC_THIRD);
+ 				if (ret)
+ 					goto err_component_unbind;
+ 
+-				continue;
++				break;
+ 			}
+ 		}
+ 	}
+@@ -574,8 +570,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
+ 		goto err_component_unbind;
+ 	}
+ 
+-	for (i = 0; i < private->data->mmsys_dev_num; i++)
+-		private->all_drm_private[i]->dma_dev = dma_dev;
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (private->all_drm_private[i])
++			private->all_drm_private[i]->dma_dev = dma_dev;
+ 
+ 	/*
+ 	 * Configure the DMA segment size to make sure we get contiguous IOVA
+@@ -593,8 +590,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
+ 	return 0;
+ 
+ err_component_unbind:
+-	for (i = 0; i < private->data->mmsys_dev_num; i++)
+-		component_unbind_all(private->all_drm_private[i]->dev, drm);
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (private->all_drm_private[i])
++			component_unbind_all(private->all_drm_private[i]->dev, drm);
+ 
+ 	return ret;
+ }
+@@ -682,8 +680,9 @@ static int mtk_drm_bind(struct device *dev)
+ 
+ 	private->drm_master = true;
+ 	drm->dev_private = private;
+-	for (i = 0; i < private->data->mmsys_dev_num; i++)
+-		private->all_drm_private[i]->drm = drm;
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (private->all_drm_private[i])
++			private->all_drm_private[i]->drm = drm;
+ 
+ 	ret = mtk_drm_kms_init(drm);
+ 	if (ret < 0)
+@@ -1226,7 +1225,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
+ 		private->data = mtk_drm_data;
+ 	}
+ 
+-	private->all_drm_private = devm_kmalloc_array(dev, private->data->mmsys_dev_num,
++	private->all_drm_private = devm_kmalloc_array(dev, MAX_MMSYS,
+ 						      sizeof(*private->all_drm_private),
+ 						      GFP_KERNEL);
+ 	if (!private->all_drm_private)
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.h b/drivers/gpu/drm/mediatek/mtk_drm_drv.h
+index 3abe329bb94e..440e63bb376c 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.h
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.h
+@@ -87,6 +87,14 @@ enum mtk_crtc_path {
+ 	MAX_CRTC,
+ };
+ 
++enum mtk_drm_mmsys {
++	DISPSYS0,
++	DISPSYS1,
++	OVLSYS0,
++	OVLSYS1,
++	MAX_MMSYS,
++};
++
+ struct device;
+ struct device_node;
+ struct drm_crtc;
+@@ -103,10 +111,13 @@ struct mtk_drm_route {
+ struct mtk_mmsys_driver_data {
+ 	const unsigned int *main_path;
+ 	unsigned int main_len;
++	unsigned int main_order;
+ 	const unsigned int *ext_path;
+ 	unsigned int ext_len;
++	unsigned int ext_order;
+ 	const unsigned int *third_path;
+ 	unsigned int third_len;
++	unsigned int third_order;
+ 	const struct mtk_drm_route *conn_routes;
+ 	unsigned int num_conn_routes;
+ 
+-- 
+2.45.2
+

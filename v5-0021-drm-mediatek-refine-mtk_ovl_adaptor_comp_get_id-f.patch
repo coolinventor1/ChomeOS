@@ -1,0 +1,81 @@
+From c985f35e89dede38d5c23bf1c5cd99ffbe1e31e7 Mon Sep 17 00:00:00 2001
+From: Paul-pl Chen <paul-pl.chen@mediatek.com>
+Date: Fri, 23 Jan 2026 00:34:54 +0800
+Subject: [PATCH v5 21/28] drm/mediatek: refine mtk_ovl_adaptor_comp_get_id for
+ ovlsys_adaptor
+
+Add code to refine to prepare for the kernel upstream
+
+Change-Id: I625e64aaf600612e27313d85dbc07a461aa8cf39
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.h       | 30 +++++++++++++++++++
+ .../gpu/drm/mediatek/mtk_disp_ovl_adaptor.c   | 11 +------
+ 2 files changed, 31 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+index 5fb2c5a17f71..e6f88bff3178 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+@@ -21,6 +21,36 @@ struct drm_device;
+ struct mtk_plane_state;
+ struct drm_crtc_state;
+ 
++
++/*
++ * MTK_DDP_COMP_GET_ID - Get component ID from device node
++ * @dev: device pointer for error logging
++ * @node: device tree node
++ * @stem: array of component name stems
++ * @match: array of component match structures
++ * @type: component type
++ *
++ * Returns the component ID on success, or negative error code on failure.
++ */
++#define MTK_DDP_COMP_GET_ID(dev, node, stem, match, type) \
++({ \
++	int __alias_id = of_alias_get_id((node), (stem)[(type)]); \
++	int __i; \
++	int __comp_id = -EINVAL; \
++	\
++	for (__i = 0; __i < ARRAY_SIZE(match); __i++) { \
++		if ((match)[__i].type == (type) && \
++		    (match)[__i].alias_id == __alias_id) { \
++			__comp_id = __i; \
++			break; \
++		} \
++	} \
++	if (__comp_id < 0) \
++		dev_warn((dev), "Failed to get id. type: %d, alias: %d\n", \
++			 (type), __alias_id); \
++	__comp_id; \
++})
++
+ enum mtk_ddp_comp_type {
+ 	MTK_DISP_AAL,
+ 	MTK_DISP_BLS,
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c b/drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c
+index c0af3e3b51d5..838ce4c5d3f8 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c
+@@ -472,16 +472,7 @@ void mtk_ovl_adaptor_disconnect(struct device *dev, struct device *mmsys_dev, un
+ static int ovl_adaptor_comp_get_id(struct device *dev, struct device_node *node,
+ 				   enum mtk_ovl_adaptor_comp_type type)
+ {
+-	int alias_id = of_alias_get_id(node, private_comp_stem[type]);
+-	int i;
+-
+-	for (i = 0; i < ARRAY_SIZE(comp_matches); i++)
+-		if (comp_matches[i].type == type &&
+-		    comp_matches[i].alias_id == alias_id)
+-			return i;
+-
+-	dev_warn(dev, "Failed to get id. type: %d, alias: %d\n", type, alias_id);
+-	return -EINVAL;
++	return MTK_DDP_COMP_GET_ID(dev, node, private_comp_stem, comp_matches, type);
+ }
+ 
+ static const struct of_device_id mtk_ovl_adaptor_comp_dt_ids[] = {
+-- 
+2.45.2
+

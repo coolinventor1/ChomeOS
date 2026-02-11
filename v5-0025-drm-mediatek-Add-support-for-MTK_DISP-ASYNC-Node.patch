@@ -1,0 +1,148 @@
+From 624990c581c333246ec3bd1ca2d36ce414e279f4 Mon Sep 17 00:00:00 2001
+From: Paul-pl Chen <paul-pl.chen@mediatek.com>
+Date: Mon, 15 Dec 2025 23:23:22 +0800
+Subject: [PATCH v5 25/28] drm/mediatek: Add support for MTK_DISP ASYNC Node
+
+To support MTK_DISP ASYNC  in the one mediatek-drm instance,I
+providing improved flexibility and scalability by the following changes:
+
+Added new component types of DDP COMPONENT to support the
+  routing to MTK async display components.
+Added the mtk_async config to support MTK display async config.
+
+Change-Id: Id14ed4c3aa954acd0b8610f99ebdf6e55231a122
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+(cherry picked from commit 13280abe6da429ee81db87257750f340fa50a592)
+(cherry picked from commit fd2cef2523ee69eaedbe708488fa6160882e3563)
+---
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.c | 69 +++++++++++++++++++++++++
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.h |  4 ++
+ 2 files changed, 73 insertions(+)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+index 39547fc3b8ef..1c5518e8c3e4 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+@@ -111,6 +111,53 @@ void mtk_ddp_write_mask(struct cmdq_pkt *cmdq_pkt, unsigned int value,
+ #endif
+ }
+ 
++static void mtk_async_config(struct device *dev, unsigned int w,
++			     unsigned int h, unsigned int vrefresh,
++			     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
++{
++	struct device_node *parent_np;
++	struct platform_device *mmsys_pdev;
++	struct mtk_ddp_comp *comp;
++	int comp_id;
++	//struct device_node *phandle = dev->parent->of_node;
++	/*
++	 * The 'dev' passed in is the device of a sub-component, e.g., disp-async-dli.
++	 * We need to get the driver data from its parent, which is the mmsys device.
++	 * We achieve this by traversing the Device Tree.
++	 */
++	if (!dev || !dev->of_node) {
++		pr_err("%s: Component device or of_node is NULL\n", __func__);
++		return;
++	}
++
++	comp = dev_get_drvdata(dev);
++	if (!comp) {
++		dev_err(dev, "Failed to get component driver data\n");
++		return;
++	}
++
++	comp_id = comp->id;
++	/* 1. Get the parent node from the Device Tree. */
++	parent_np = of_get_parent(dev->of_node);
++	if (!parent_np) {
++		dev_err(dev, "Failed to get parent device node\n");
++		return;
++	}
++	/*
++	 * 2. Find the platform_device associated with the parent node.
++	 *    of_find_device_by_node() returns a struct platform_device*.
++	 */
++	mmsys_pdev = of_find_device_by_node(parent_np);
++	of_node_put(parent_np);
++
++	if (!mmsys_pdev) {
++		dev_err(dev, "Failed to find mmsys platform device from parent node\n");
++		return;
++	}
++
++	mtk_mmsys_async_config(&mmsys_pdev->dev, comp_id, w, h, cmdq_pkt);
++}
++
+ static int mtk_ddp_clk_enable(struct device *dev)
+ {
+ 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
+@@ -278,6 +325,12 @@ static const struct mtk_ddp_comp_funcs ddp_aal = {
+ 	.stop = mtk_aal_stop,
+ };
+ 
++static const struct mtk_ddp_comp_funcs ddp_async = {
++	.clk_enable = mtk_ddp_clk_enable,
++	.clk_disable = mtk_ddp_clk_disable,
++	.config = mtk_async_config,
++};
++
+ static const struct mtk_ddp_comp_funcs ddp_ccorr = {
+ 	.clk_enable = mtk_ccorr_clk_enable,
+ 	.clk_disable = mtk_ccorr_clk_disable,
+@@ -451,6 +504,10 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
+ 
+ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
+ 	[MTK_DISP_AAL] = "aal",
++	[MTK_DISP_DLI_ASYNC] = "async-dli",
++	[MTK_DISP_DLO_ASYNC] = "async-dlo",
++	[MTK_DISP_OVL0_DLO_ASYNC] = "ovl0-async-dlo",
++	[MTK_DISP_OVL1_DLO_ASYNC] = "ovl1-async-dlo",
+ 	[MTK_DISP_BLS] = "bls",
+ 	[MTK_DISP_CCORR] = "ccorr",
+ 	[MTK_DISP_COLOR] = "color",
+@@ -491,6 +548,15 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_DRM_ID_MAX]
+ 	[DDP_COMPONENT_COLOR0]		= { MTK_DISP_COLOR,		0, &ddp_color },
+ 	[DDP_COMPONENT_COLOR1]		= { MTK_DISP_COLOR,		1, &ddp_color },
+ 	[DDP_COMPONENT_DITHER0]		= { MTK_DISP_DITHER,		0, &ddp_dither },
++	[DDP_COMPONENT_DLI_ASYNC0]      = { MTK_DISP_DLI_ASYNC,         0, &ddp_async },
++	[DDP_COMPONENT_DLI_ASYNC1]      = { MTK_DISP_DLI_ASYNC,         1, &ddp_async },
++	[DDP_COMPONENT_DLI_ASYNC8]      = { MTK_DISP_DLI_ASYNC,         8, &ddp_async },
++	[DDP_COMPONENT_DLI_ASYNC21]     = { MTK_DISP_DLI_ASYNC,        21, &ddp_async },
++	[DDP_COMPONENT_DLI_ASYNC22]     = { MTK_DISP_DLI_ASYNC,        22, &ddp_async },
++	[DDP_COMPONENT_DLI_ASYNC23]     = { MTK_DISP_DLI_ASYNC,        23, &ddp_async },
++	[DDP_COMPONENT_DLO_ASYNC1]      = { MTK_DISP_DLO_ASYNC,          1, &ddp_async },
++	[DDP_COMPONENT_DLO_ASYNC2]      = { MTK_DISP_DLO_ASYNC,          2, &ddp_async },
++	[DDP_COMPONENT_DLO_ASYNC3]      = { MTK_DISP_DLO_ASYNC,          3, &ddp_async },
+ 	[DDP_COMPONENT_DP_INTF0]	= { MTK_DP_INTF,		0, &ddp_dpi },
+ 	[DDP_COMPONENT_DP_INTF1]	= { MTK_DP_INTF,		1, &ddp_dpi },
+ 	[DDP_COMPONENT_DPI0]		= { MTK_DPI,			0, &ddp_dpi },
+@@ -515,7 +581,10 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_DRM_ID_MAX]
+ 	[DDP_COMPONENT_OD0]		= { MTK_DISP_OD,		0, &ddp_od },
+ 	[DDP_COMPONENT_OD1]		= { MTK_DISP_OD,		1, &ddp_od },
+ 	[DDP_COMPONENT_OVL0]		= { MTK_DISP_OVL,		0, &ddp_ovl },
++	[DDP_COMPONENT_OVL0_DLO_ASYNC5] = { MTK_DISP_OVL0_DLO_ASYNC,    5, &ddp_async },
++	[DDP_COMPONENT_OVL0_DLO_ASYNC6] = { MTK_DISP_OVL0_DLO_ASYNC,    6, &ddp_async },
+ 	[DDP_COMPONENT_OVL1]		= { MTK_DISP_OVL,		1, &ddp_ovl },
++	[DDP_COMPONENT_OVL1_DLO_ASYNC5] = { MTK_DISP_OVL1_DLO_ASYNC,    5, &ddp_async },
+ 	[DDP_COMPONENT_OVL_2L0]		= { MTK_DISP_OVL_2L,		0, &ddp_ovl },
+ 	[DDP_COMPONENT_OVL_2L1]		= { MTK_DISP_OVL_2L,		1, &ddp_ovl },
+ 	[DDP_COMPONENT_OVL_2L2]		= { MTK_DISP_OVL_2L,		2, &ddp_ovl },
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+index 38c5ae204976..d1ea4862d929 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.h
+@@ -53,6 +53,10 @@ struct drm_crtc_state;
+ 
+ enum mtk_ddp_comp_type {
+ 	MTK_DISP_AAL,
++	MTK_DISP_DLI_ASYNC,
++	MTK_DISP_DLO_ASYNC,
++	MTK_DISP_OVL0_DLO_ASYNC,
++	MTK_DISP_OVL1_DLO_ASYNC,
+ 	MTK_DISP_BLS,
+ 	MTK_DISP_CCORR,
+ 	MTK_DISP_COLOR,
+-- 
+2.45.2
+

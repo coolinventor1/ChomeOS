@@ -1,0 +1,66 @@
+From efd3c9c086595feaa29c6360e95cd74d7fc12ca7 Mon Sep 17 00:00:00 2001
+From: Paul-PL Chen <paul-pl.chen@mediatek.com>
+Date: Tue, 30 Sep 2025 14:24:02 +0800
+Subject: [PATCH v5 23/28] drm/mediatek: Add DDP_COMPONENT_DRM_OVLSYS_ADAPTOR
+ to probe and support
+
+To support multiple mmsys instances in the one mediatek-drm instance,
+providing improved flexibility and scalability by the following changes:
+
+1. Add DDP_COMPONENT_DRM_OVLSYS_ADAPTOR* to probe the
+  ovlsys_adaptor drivers and support different mmsys composition.
+
+Change-Id: I163893b8d0ca72212b8af4d0e693448c8bd80d49
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-PL Chen <paul-pl.chen@mediatek.com>
+(cherry picked from commit f45ca5598312f470c548dc0647d4f703bb278ede)
+(cherry picked from commit d5b1d9ff2928eff5aa44648f54c7ca6f19f2f727)
+(cherry picked from commit 10e14e6cf7bb048c1f08e9de3a0db55c7a7a1df0)
+---
+ drivers/gpu/drm/mediatek/mtk_crtc.c     | 5 ++++-
+ drivers/gpu/drm/mediatek/mtk_ddp_comp.c | 6 +++++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index 6ad712c0339a..0d263cf16008 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -1036,7 +1036,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
+ 		/* Not all drm components have a DTS device node, such as ovl_adaptor,
+ 		 * which is the drm bring up sub driver
+ 		 */
+-		if (!node && comp_id != DDP_COMPONENT_DRM_OVL_ADAPTOR) {
++		if (!node && comp_id != DDP_COMPONENT_DRM_OVL_ADAPTOR &&
++		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 &&
++		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 &&
++		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2) {
+ 			dev_info(dev,
+ 				"Not creating crtc %d because component %d is disabled or missing\n",
+ 				crtc_i, comp_id);
+diff --git a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+index 9de54c95a3f5..39547fc3b8ef 100644
+--- a/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
++++ b/drivers/gpu/drm/mediatek/mtk_ddp_comp.c
+@@ -498,6 +498,7 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_DRM_ID_MAX]
+ 	[DDP_COMPONENT_DRM_OVL_ADAPTOR]	= { MTK_DISP_OVL_ADAPTOR,	0, &ddp_ovl_adaptor },
+ 	[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0] = { MTK_DISP_OVLSYS_ADAPTOR, 0, &ddp_ovlsys_adaptor},
+ 	[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1] = { MTK_DISP_OVLSYS_ADAPTOR, 1, &ddp_ovlsys_adaptor},
++	[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2] = { MTK_DISP_OVLSYS_ADAPTOR, 2, &ddp_ovlsys_adaptor},
+ 	[DDP_COMPONENT_DSC0]		= { MTK_DISP_DSC,		0, &ddp_dsc },
+ 	[DDP_COMPONENT_DSC1]		= { MTK_DISP_DSC,		1, &ddp_dsc },
+ 	[DDP_COMPONENT_DSI0]		= { MTK_DSI,			0, &ddp_dsi },
+@@ -576,7 +577,10 @@ static bool mtk_ddp_path_available(const unsigned int *path,
+ 
+ 	for (i = 0U; i < path_len; i++) {
+ 		/* OVL_ADAPTOR doesn't have a device node */
+-		if (path[i] == DDP_COMPONENT_DRM_OVL_ADAPTOR)
++		if (path[i] == DDP_COMPONENT_DRM_OVL_ADAPTOR ||
++		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 ||
++		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 ||
++		    path[i] == DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2)
+ 			continue;
+ 
+ 		if (!comp_node[path[i]])
+-- 
+2.45.2
+

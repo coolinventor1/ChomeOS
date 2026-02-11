@@ -1,0 +1,79 @@
+From 20fbe0e9c56bd76c7cf8622cc62e815ee4564253 Mon Sep 17 00:00:00 2001
+From: Paul-pl Chen <paul-pl.chen@mediatek.com>
+Date: Wed, 14 Jan 2026 17:43:38 +0800
+Subject: [PATCH v5 19/28] drm/mediatek: Extend mtk_drm_find_mmsys_comp() to
+ return CRTC path
+
+Extend mtk_drm_find_mmsys_comp() with an additional output parameter
+to return which CRTC path (MAIN/EXT/THIRD) a component belongs to.
+This information is needed for proper component initialization in
+subsequent patches that support multiple display pipelines.
+
+The function is refactored to use a unified exit path with a goto
+label, making it cleaner to set the output parameter before returning.
+
+Change-Id: Idebd9fcd1dc095033dfc4f556b6dfe0804fba6b4
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c | 29 +++++++++++++++++---------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index bd87d51d7d2b..6f3ab04ddaec 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -430,32 +430,41 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
+ 	return false;
+ }
+ 
+-static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id)
++static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id, int *use_path)
+ {
+ 	const struct mtk_mmsys_driver_data *drv_data = private->data;
+-	int i;
++	int i, path = MAX_CRTC;
+ 
+ 	if (drv_data->main_path)
+ 		for (i = 0; i < drv_data->main_len; i++)
+-			if (drv_data->main_path[i] == comp_id)
+-				return true;
++			if (drv_data->main_path[i] == comp_id) {
++				path = CRTC_MAIN;
++				goto found;
++			}
+ 
+ 	if (drv_data->ext_path)
+ 		for (i = 0; i < drv_data->ext_len; i++)
+-			if (drv_data->ext_path[i] == comp_id)
+-				return true;
+-
++			if (drv_data->ext_path[i] == comp_id) {
++				path = CRTC_EXT;
++				goto found;
++			}
+ 	if (drv_data->third_path)
+ 		for (i = 0; i < drv_data->third_len; i++)
+-			if (drv_data->third_path[i] == comp_id)
+-				return true;
++			if (drv_data->third_path[i] == comp_id) {
++				path = CRTC_THIRD;
++				goto found;
++			}
+ 
+ 	if (drv_data->num_conn_routes)
+ 		for (i = 0; i < drv_data->num_conn_routes; i++)
+ 			if (drv_data->conn_routes[i].route_ddp == comp_id)
+-				return true;
++				goto found;
+ 
+ 	return false;
++found:
++	if (use_path)
++		*use_path = path;
++	return true;
+ }
+ 
+ static int mtk_drm_kms_init(struct drm_device *drm)
+-- 
+2.45.2
+

@@ -1,0 +1,39 @@
+From 48df190aad1c3bcb1b78108976865904b06229e8 Mon Sep 17 00:00:00 2001
+From: Nancy Lin <nancy.lin@mediatek.com>
+Date: Thu, 28 Aug 2025 16:06:57 +0800
+Subject: [PATCH v5 02/28] dt-bindings: soc: mediatek: add mutex yaml for
+ MT8196
+
+Add compatible string to support mutex for MT8196.
+
+Change-Id: I903d6b133a4c68fcdaca96f9022a392a58641da2
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ .../devicetree/bindings/soc/mediatek/mediatek,mutex.yaml        | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mutex.yaml b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mutex.yaml
+index 5267cfe92572..bcdc10586fc0 100644
+--- a/Documentation/devicetree/bindings/soc/mediatek/mediatek,mutex.yaml
++++ b/Documentation/devicetree/bindings/soc/mediatek/mediatek,mutex.yaml
+@@ -36,6 +36,7 @@ properties:
+       - mediatek,mt8188-vpp-mutex
+       - mediatek,mt8192-disp-mutex
+       - mediatek,mt8195-disp-mutex
++      - mediatek,mt8196-disp-mutex
+       - mediatek,mt8195-vpp-mutex
+       - mediatek,mt8365-disp-mutex
+ 
+@@ -87,6 +88,7 @@ allOf:
+               - mediatek,mt8186-mdp3-mutex
+               - mediatek,mt8192-disp-mutex
+               - mediatek,mt8195-disp-mutex
++              - mediatek,mt8196-disp-mutex
+     then:
+       required:
+         - clocks
+-- 
+2.45.2
+

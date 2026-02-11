@@ -1,0 +1,55 @@
+From 1a0bb6883c24a033dc2d8c3e4f5a91276fec1b26 Mon Sep 17 00:00:00 2001
+From: Paul-PL Chen <paul-pl.chen@mediatek.com>
+Date: Wed, 17 Dec 2025 11:01:21 +0800
+Subject: [PATCH v5 07/28] soc: mediatek: Add PM runtime control for MMSYS
+
+Add PM runtime control for MMSYS if power-domains property
+is present in device tree.
+
+In MT8196, multiple MMSYS subsystems (dispsys0, dispsys1,
+ovlsys0, ovlsys1) each have their own power domains.
+Enable runtime PM toautomatically manage power domain
+on/off when accessing these subsystems.
+
+Change-Id: I01a00e91a4a55d8166b82dd6ba6f29cdb597189c
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/soc/mediatek/mtk-mmsys.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/soc/mediatek/mtk-mmsys.c b/drivers/soc/mediatek/mtk-mmsys.c
+index 297035fb9514..9e49078f3b0a 100644
+--- a/drivers/soc/mediatek/mtk-mmsys.c
++++ b/drivers/soc/mediatek/mtk-mmsys.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
+ #include <linux/reset-controller.h>
+ #include <linux/soc/mediatek/mtk-mmsys.h>
+ 
+@@ -492,6 +493,9 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
+ 	}
+ 	mmsys->drm_pdev = drm;
+ 
++	if (of_property_present(dev->of_node, "power-domains"))
++		pm_runtime_enable(dev);
++
+ out_probe_done:
+ 	return 0;
+ }
+@@ -502,6 +506,9 @@ static void mtk_mmsys_remove(struct platform_device *pdev)
+ 
+ 	platform_device_unregister(mmsys->drm_pdev);
+ 	platform_device_unregister(mmsys->clks_pdev);
++
++	if (of_property_present(pdev->dev.of_node, "power-domains"))
++		pm_runtime_disable(&pdev->dev);
+ }
+ 
+ static const struct of_device_id of_match_mtk_mmsys[] = {
+-- 
+2.45.2
+

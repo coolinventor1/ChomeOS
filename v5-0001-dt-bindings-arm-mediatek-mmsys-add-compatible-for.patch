@@ -1,0 +1,157 @@
+From 2394c1a64d242214262e913ce99e67d87556a5ee Mon Sep 17 00:00:00 2001
+From: Nancy Lin <nancy.lin@mediatek.com>
+Date: Thu, 28 Aug 2025 16:06:56 +0800
+Subject: [PATCH v5 01/28] dt-bindings: arm: mediatek: mmsys: add compatible
+ for MT8196
+
+In previous SoCs, a single HW pipeline was an independent mmsys,
+which included the OVL module, PQ module, and display interface
+module.
+
+In MT8196, to increase the flexibility of pipeline connection
+and control, the OVL module on a single HW pipeline was separated
+into two mmsys, namely ovlsys0 and ovlsys1. The PQ module was also
+separated into a dispsys0, and the display interface module was
+separated into a dispsys1.
+
+Additionally, display power-related settings are controlled
+through vdosys-ao, which is defined in the clock binding.
+
+For example:
+The primary path and external path of the display both use
+ovlsys0 -> dispsys0 -> dispsys1, forming a pipeline.
+
+The third path of the display uses ovlsys1 -> dispsys0 -> dispsys1,
+forming another pipeline.
+
+Add 4 compatible strings to support mmsys for MT8196:
+- mediatek,mt8196-dispsys0
+- mediatek,mt8196-dispsys1
+- mediatek,mt8196-ovlsys0
+- mediatek,mt8196-ovlsys1
+
+Also add documentation for "top" and "async" child nodes. The "top"
+node contains clocks that must be enabled before accessing MMSYS
+registers. The "async" node contains clocks for asynchronous data
+transfer between display pipeline components.
+
+Change-Id: Ie7adb7ba0b99444bb8235b822573228c7391481b
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
+Signed-off-by: Paul-pl Chen <paul-pl.chen@mediatek.com>
+---
+ .../bindings/arm/mediatek/mediatek,mmsys.yaml | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/arm/mediatek/mediatek,mmsys.yaml b/Documentation/devicetree/bindings/arm/mediatek/mediatek,mmsys.yaml
+index 3f4262e93c78..319485f1654d 100644
+--- a/Documentation/devicetree/bindings/arm/mediatek/mediatek,mmsys.yaml
++++ b/Documentation/devicetree/bindings/arm/mediatek/mediatek,mmsys.yaml
+@@ -39,6 +39,10 @@ properties:
+               - mediatek,mt8195-vdosys1
+               - mediatek,mt8195-vppsys0
+               - mediatek,mt8195-vppsys1
++              - mediatek,mt8196-dispsys0
++              - mediatek,mt8196-dispsys1
++              - mediatek,mt8196-ovlsys0
++              - mediatek,mt8196-ovlsys1
+               - mediatek,mt8365-mmsys
+           - const: syscon
+ 
+@@ -67,6 +71,7 @@ properties:
+       A phandle and PM domain specifier as defined by bindings
+       of the power controller specified by phandle. See
+       Documentation/devicetree/bindings/power/power-domain.yaml for details.
++    maxItems: 1
+ 
+   mboxes:
+     description:
+@@ -93,6 +98,37 @@ properties:
+   '#reset-cells':
+     const: 1
+ 
++  top:
++    type: object
++    description:
++      Top-level clocks required by MMSYS. This node contains clocks that
++      need to be enabled before accessing MMSYS registers or configuring
++      the display pipeline. Used on MT8196 and later SoCs with multiple
++      MMSYS subsystems.
++    properties:
++      clocks:
++        description:
++          List of top-level clock phandles that must be enabled for
++          MMSYS operation.
++        minItems: 1
++        maxItems: 32
++    additionalProperties: false
++
++  async:
++    type: object
++    description:
++      Async clocks for MMSYS async components. These clocks are used for
++      asynchronous data transfer between display pipeline components.
++      Used on MT8196 and later SoCs.
++    properties:
++      clocks:
++        description:
++          List of async clock phandles for asynchronous data transfer
++          components.
++        minItems: 1
++        maxItems: 32
++    additionalProperties: false
++
+   port:
+     $ref: /schemas/graph.yaml#/properties/port
+     description:
+@@ -142,4 +178,47 @@ examples:
+         mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST>,
+                  <&gce 1 CMDQ_THR_PRIO_HIGHEST>;
+         mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
++
++        port {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            mmsys_out: endpoint@0 {
++                reg = <0>;
++                remote-endpoint = <&ovl0_in>;
++            };
++        };
++    };
++
++  - |
++    #include <dt-bindings/clock/mediatek,mt8196-clk.h>
++    #include <dt-bindings/power/mediatek,mt8196-power.h>
++
++    syscon@1c01d000 {
++        compatible = "mediatek,mt8196-ovlsys0", "syscon";
++        reg = <0x1c01d000 0x1000>;
++        #clock-cells = <1>;
++        #reset-cells = <1>;
++        power-domains = <&spm MT8196_POWER_DOMAIN_DISP>;
++
++        top {
++            clocks = <&topckgen CLK_TOP_DISP0>,
++                     <&topckgen CLK_TOP_DISP1>;
++        };
++
++        async {
++            clocks = <&ovlsys0 CLK_OVL_ASYNC0>,
++                     <&ovlsys0 CLK_OVL_ASYNC1>,
++                     <&ovlsys0 CLK_OVL_ASYNC2>;
++        };
++
++        port {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            ovlsys_out: endpoint@0 {
++                reg = <0>;
++                remote-endpoint = <&exdma0_in>;
++            };
++        };
+     };
+-- 
+2.45.2
+

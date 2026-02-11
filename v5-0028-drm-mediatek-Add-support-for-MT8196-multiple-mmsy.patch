@@ -1,0 +1,166 @@
+From cb137390d0f098f1db4ec3d6ae875681a8a59a8d Mon Sep 17 00:00:00 2001
+From: Nancy Lin <nancy.lin@mediatek.com>
+Date: Thu, 28 Aug 2025 16:07:14 +0800
+Subject: [PATCH v5 28/28] drm/mediatek: Add support for MT8196 multiple mmsys
+
+Add code to support MT8196 SOC Multi MMSYS Driver
+
+Change-Id: I7dc80ab3818f7e8590b74ecd5cc8a171e896abef
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-PL Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c | 117 +++++++++++++++++++++++++
+ 1 file changed, 117 insertions(+)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+index 2a6fa9c59665..84c47e351f7f 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -192,6 +192,10 @@ static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
+ 	{0, DDP_COMPONENT_DSI0},
+ };
+ 
++static const struct mtk_drm_route mt8196_mtk_ddp_routes[] = {
++	{2, DDP_COMPONENT_DSI0},
++};
++
+ static const unsigned int mt8192_mtk_ddp_main[] = {
+ 	DDP_COMPONENT_OVL0,
+ 	DDP_COMPONENT_OVL_2L0,
+@@ -230,6 +234,50 @@ static const unsigned int mt8195_mtk_ddp_ext[] = {
+ 	DDP_COMPONENT_DP_INTF1,
+ };
+ 
++static const unsigned int mt8196_mtk_ddp_ovl0_main[] = {
++	DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0,
++	DDP_COMPONENT_OVL0_DLO_ASYNC5,
++};
++
++static const unsigned int mt8196_mtk_ddp_disp0_main[] = {
++	DDP_COMPONENT_DLI_ASYNC0,
++	DDP_COMPONENT_DLO_ASYNC1,
++};
++
++static const unsigned int mt8196_mtk_ddp_disp1_main[] = {
++	DDP_COMPONENT_DLI_ASYNC21,
++	DDP_COMPONENT_DVO0,
++};
++
++static const unsigned int mt8196_mtk_ddp_ovl0_ext[] = {
++	DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1,
++	DDP_COMPONENT_OVL0_DLO_ASYNC6,
++};
++
++static const unsigned int mt8196_mtk_ddp_disp0_ext[] = {
++	DDP_COMPONENT_DLI_ASYNC1,
++	DDP_COMPONENT_DLO_ASYNC2,
++};
++
++static const unsigned int mt8196_mtk_ddp_disp1_ext[] = {
++	DDP_COMPONENT_DLI_ASYNC22,
++	DDP_COMPONENT_DP_INTF0,
++};
++
++static const unsigned int mt8196_mtk_ddp_ovl1_third[] = {
++	DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2,
++	DDP_COMPONENT_OVL1_DLO_ASYNC5,
++};
++
++static const unsigned int mt8196_mtk_ddp_disp0_third[] = {
++	DDP_COMPONENT_DLI_ASYNC8,
++	DDP_COMPONENT_DLO_ASYNC3,
++};
++
++static const unsigned int mt8196_mtk_ddp_disp1_third[] = {
++	DDP_COMPONENT_DLI_ASYNC23,
++};
++
+ static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
+ 	.main_path = mt2701_mtk_ddp_main,
+ 	.main_len = ARRAY_SIZE(mt2701_mtk_ddp_main),
+@@ -330,6 +378,67 @@ static const struct mtk_mmsys_driver_data mt8365_mmsys_driver_data = {
+ 	.mmsys_dev_num = 1,
+ };
+ 
++static const struct mtk_mmsys_driver_data mt8196_dispsys0_driver_data = {
++	.main_path = mt8196_mtk_ddp_disp0_main,
++	.main_len = ARRAY_SIZE(mt8196_mtk_ddp_disp0_main),
++	.main_order = 1,
++	.ext_path = mt8196_mtk_ddp_disp0_ext,
++	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_disp0_ext),
++	.ext_order = 1,
++	.third_path = mt8196_mtk_ddp_disp0_third,
++	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_disp0_third),
++	.third_order = 1,
++	.mmsys_id = DISPSYS0,
++	.mmsys_dev_num = 4,
++	.max_width = 8191,
++	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
++	.min_height = 1,
++};
++
++static const struct mtk_mmsys_driver_data mt8196_dispsys1_driver_data = {
++	.main_path = mt8196_mtk_ddp_disp1_main,
++	.main_len = ARRAY_SIZE(mt8196_mtk_ddp_disp1_main),
++	.main_order = 2,
++	.ext_path = mt8196_mtk_ddp_disp1_ext,
++	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_disp1_ext),
++	.ext_order = 2,
++	.third_path = mt8196_mtk_ddp_disp1_third,
++	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_disp1_third),
++	.conn_routes = mt8196_mtk_ddp_routes,
++	.num_conn_routes = ARRAY_SIZE(mt8196_mtk_ddp_routes),
++	.third_order = 2,
++	.mmsys_id = DISPSYS1,
++	.mmsys_dev_num = 4,
++	.max_width = 8191,
++	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
++	.min_height = 1,
++};
++
++static const struct mtk_mmsys_driver_data mt8196_ovlsys0_driver_data = {
++	.main_path = mt8196_mtk_ddp_ovl0_main,
++	.main_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl0_main),
++	.main_order = 0,
++	.ext_path = mt8196_mtk_ddp_ovl0_ext,
++	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl0_ext),
++	.ext_order = 0,
++	.mmsys_id = OVLSYS0,
++	.mmsys_dev_num = 4,
++	.max_width = 8191,
++	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
++	.min_height = 1,
++};
++
++static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
++	.third_path = mt8196_mtk_ddp_ovl1_third,
++	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl1_third),
++	.third_order = 0,
++	.mmsys_id = OVLSYS1,
++	.mmsys_dev_num = 4,
++	.max_width = 8191,
++	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
++	.min_height = 1,
++};
++
+ static const struct of_device_id mtk_drm_of_ids[] = {
+ 	{ .compatible = "mediatek,mt2701-mmsys",
+ 	  .data = &mt2701_mmsys_driver_data},
+@@ -359,6 +468,14 @@ static const struct of_device_id mtk_drm_of_ids[] = {
+ 	  .data = &mt8195_vdosys1_driver_data},
+ 	{ .compatible = "mediatek,mt8365-mmsys",
+ 	  .data = &mt8365_mmsys_driver_data},
++	{ .compatible = "mediatek,mt8196-dispsys0",
++	  .data = &mt8196_dispsys0_driver_data},
++	{ .compatible = "mediatek,mt8196-dispsys1",
++	  .data = &mt8196_dispsys1_driver_data},
++	{ .compatible = "mediatek,mt8196-ovlsys0",
++	  .data = &mt8196_ovlsys0_driver_data},
++	{ .compatible = "mediatek,mt8196-ovlsys1",
++	  .data = &mt8196_ovlsys1_driver_data},
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
+-- 
+2.45.2
+

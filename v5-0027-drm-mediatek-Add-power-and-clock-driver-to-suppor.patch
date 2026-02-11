@@ -1,0 +1,180 @@
+From ac03de9f37f6621739070ff977f59f9d0722d71e Mon Sep 17 00:00:00 2001
+From: Paul-PL Chen <paul-pl.chen@mediatek.com>
+Date: Thu, 2 Oct 2025 17:37:08 +0800
+Subject: [PATCH v5 27/28] drm/mediatek: Add power and clock driver to support
+ multiple mmsys
+
+Addd power and clock deriver to support multiple mmsys.
+
+Change-Id: Id5d8ac5190fcbcbb2b4bfb6a4ac80ff190320626
+Signed-off-by: Nancy Lin <nancy.lin@mediatek.com>
+Signed-off-by: Paul-PL Chen <paul-pl.chen@mediatek.com>
+---
+ drivers/gpu/drm/mediatek/mtk_crtc.c | 77 ++++++++++++++++++++++++-----
+ 1 file changed, 65 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index a663b630b517..cc21225be888 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -250,8 +250,9 @@ static int mtk_crtc_ddp_clk_enable(struct mtk_crtc *mtk_crtc)
+ 
+ 	return 0;
+ err:
+-	while (--i >= 0)
++	while (--i >= 0) {
+ 		mtk_ddp_comp_clk_disable(mtk_crtc->ddp_comp[i]);
++	}
+ 	return ret;
+ }
+ 
+@@ -259,8 +260,9 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_crtc *mtk_crtc)
+ {
+ 	int i;
+ 
+-	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
++	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+ 		mtk_ddp_comp_clk_disable(mtk_crtc->ddp_comp[i]);
++	}
+ }
+ 
+ static
+@@ -389,9 +391,18 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+ 		return ret;
+ 	}
+ 
+-	ret = mtk_mutex_prepare(mtk_crtc->mutex);
+-	if (ret < 0) {
+-		DRM_ERROR("Failed to enable mutex clock: %d\n", ret);
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i])
++			mtk_mmsys_top_clk_enable(mtk_crtc->mmsys_dev[i]);
++
++	for (i = 0; i < MAX_MMSYS; i++) {
++		if (!mtk_crtc->mutex[i] || !mtk_crtc->exist[i])
++			continue;
++		ret = mtk_mutex_prepare(mtk_crtc->mutex[i]);
++		if (ret < 0) {
++			DRM_ERROR("Failed to enable mmsys%d mutex clock: %d\n", i, ret);
++			goto err_pm_runtime_put;
++		}
+ 	}
+ 
+ 	ret = mtk_crtc_ddp_clk_enable(mtk_crtc);
+@@ -510,12 +521,16 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
+ 			mtk_mutex_remove_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
+ 
+ 	mtk_crtc_ddp_clk_disable(mtk_crtc);
+-	pm_runtime_put(drm->dev);
+ 
+ 	for (i = 0; i < MAX_MMSYS; i++)
+ 		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
+ 			mtk_mutex_unprepare(mtk_crtc->mutex[i]);
+ 
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i])
++			mtk_mmsys_top_clk_disable(mtk_crtc->mmsys_dev[i]);
++	pm_runtime_put_sync(drm->dev);
++
+ 	if (crtc->state->event && !crtc->state->active) {
+ 		spin_lock_irqsave(&crtc->dev->event_lock, flags);
+ 		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+@@ -833,9 +848,30 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
+ 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+ 	struct drm_device *dev = mtk_crtc->base.dev;
+ 	int ret;
++	int i, j;
++	int mmsys_cnt = 0;
+ 
+ 	drm_dbg_driver(dev, "%s %d\n", __func__, crtc->base.id);
+ 
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i])
++			mmsys_cnt++;
++	if (mmsys_cnt > 1) {
++		for (i = 0; i < MAX_MMSYS; i++) {
++			if (!mtk_crtc->exist[i])
++				continue;
++			ret = pm_runtime_resume_and_get(mtk_crtc->mmsys_dev[i]);
++			if (ret < 0) {
++				DRM_DEV_ERROR(mtk_crtc->mmsys_dev[i],
++					      "Failed to enable power domain: %d\n", ret);
++				for (j = i - 1; j >= 0; j--)
++					if (mtk_crtc->exist[i])
++						pm_runtime_put(mtk_crtc->mmsys_dev[j]);
++				return;
++			}
++		}
++	}
++
+ 	ret = mtk_ddp_comp_power_on(comp);
+ 	if (ret < 0) {
+ 		DRM_DEV_ERROR(comp->dev, "Failed to enable power domain: %d\n", ret);
+@@ -859,10 +895,10 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
+ {
+ 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+ 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+-	struct drm_device *dev = mtk_crtc->base.dev;
+-	int i;
++	int i, ret;
++	int mmsys_cnt = 0;
+ 
+-	drm_dbg_driver(dev, "%s %d\n", __func__, crtc->base.id);
++	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+ 	if (!mtk_crtc->enabled)
+ 		return;
+ 
+@@ -892,6 +928,21 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	mtk_crtc_ddp_hw_fini(mtk_crtc);
+ 	mtk_ddp_comp_power_off(comp);
+ 
++	for (i = 0; i < MAX_MMSYS; i++)
++		if (mtk_crtc->exist[i])
++			mmsys_cnt++;
++	if (mmsys_cnt > 1) {
++		for (i = 0; i < MAX_MMSYS; i++) {
++			if (mtk_crtc->exist[i]) {
++				ret = pm_runtime_put(mtk_crtc->mmsys_dev[i]);
++				if (ret < 0)
++					DRM_DEV_ERROR(mtk_crtc->mmsys_dev[i],
++						      "Failed to disable power domain: %d\n",
++						      ret);
++			}
++		}
++	}
++
+ 	mtk_crtc->enabled = false;
+ }
+ 
+@@ -1141,14 +1192,14 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
+ 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 &&
+ 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 &&
+ 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 &&
+-		    mtk_ddp_comp_get_type(comp_id) != MTK_DISP_VIRTUAL) {
++		    !IS_MTK_DDP_COMP_ASYNC(mtk_ddp_comp_get_type(comp_id))) {
+ 			dev_info(dev,
+ 				"Not creating crtc %d because component %d is disabled or missing\n",
+ 				crtc_i, comp_id);
+ 			return 0;
+ 		}
+ 
+-		if (!comp->dev && mtk_ddp_comp_get_type(comp_id) != MTK_DISP_VIRTUAL) {
++		if (!comp->dev && !IS_MTK_DDP_COMP_ASYNC(mtk_ddp_comp_get_type(comp_id))) {
+ 			dev_err(dev, "Component %pOF not initialized\n", node);
+ 			return -ENODEV;
+ 		}
+@@ -1194,8 +1245,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
+ 
+ 		priv = priv->all_drm_private[path[i].sys];
+ 		comp = &priv->ddp_comp[comp_id];
+-		if (mtk_ddp_comp_get_type(comp_id) == MTK_DISP_VIRTUAL)
++
++		if (IS_MTK_DDP_COMP_ASYNC(mtk_ddp_comp_get_type(comp_id)))
+ 			comp->id = comp_id;
++
+ 		mtk_crtc->ddp_comp[i] = comp;
+ 		mtk_crtc->ddp_comp_sys[i] = path[i].sys;
+ 		mtk_crtc->exist[path[i].sys] = true;
+-- 
+2.45.2
+

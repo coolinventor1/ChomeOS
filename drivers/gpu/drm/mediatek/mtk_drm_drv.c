@@ -680,7 +680,7 @@ next_put_device_drm_dev:
 next_put_device_pdev_dev:
 		put_device(&pdev->dev);
 
-		if (cnt == temp_drm_priv->data->mmsys_dev_num) {
+		if (cnt == MAX_CRTC) {
 			of_node_put(node);
 			break;
 		}

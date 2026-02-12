@@ -157,7 +157,7 @@
     //================================================
 
 	eeprom@58 {
-		compatible = "atmel,24c64";
+		compatible = "mediatek,camera-eeprom";
 		reg = <0x58>;
 		pagesize = <32>;
 		vcc-supply = <&mt6359_vibr_ldo_reg>;

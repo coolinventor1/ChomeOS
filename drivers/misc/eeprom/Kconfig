@@ -131,4 +131,19 @@ config EEPROM_EE1004
 	  This driver can also be built as a module.  If so, the module
 	  will be called ee1004.
 
+config EEPROM_MTK
+	tristate "MediaTek Camera EEPROM support"
+	depends on I2C && NVMEM
+	select REGMAP_I2C
+	help
+	  Enable support for MediaTek camera calibration EEPROM with
+	  runtime power management. This driver controls EEPROM power
+	  rails dynamically, keeping the device powered off when idle
+	  for improved power efficiency.
+
+	  If you have a MediaTek platform with camera EEPROM, say Y or M here.
+
+	  This driver can also be built as a module. If so, the module
+	  will be called mtk-eeprom.
+
 endmenu

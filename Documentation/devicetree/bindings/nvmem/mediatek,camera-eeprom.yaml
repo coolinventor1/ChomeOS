@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/nvmem/mediatek,camera-eeprom.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: MediaTek Camera Calibration EEPROM
+
+maintainers:
+  - Adlavinitha Reddy <adlavinitha.reddy@mediatek.com>
+
+description:
+  I2C-based EEPROM containing camera calibration data (AWB, AF, LSC)
+  for MediaTek camera modules. This driver provides runtime power
+  management to keep the EEPROM powered off when idle.
+
+allOf:
+  - $ref: /schemas/nvmem/nvmem.yaml#
+
+properties:
+  compatible:
+    const: mediatek,camera-eeprom
+
+  reg:
+    maxItems: 1
+
+  vcc-supply:
+    description:
+      Core power supply (typically 2.8V)
+
+  dovdd-supply:
+    description:
+      Digital I/O power supply (typically 1.8V)
+
+  mediatek,preload-eeprom:
+    type: boolean
+    description:
+      If present, the driver will read and cache the entire EEPROM
+      content during probe for faster camera initialization.
+
+  pagesize:
+    deprecated: true
+    description:
+      Legacy property, not used by driver. Kept for backward compatibility.
+
+  device-id:
+    deprecated: true
+    description:
+      Legacy property, not used by driver. Kept for backward compatibility.
+
+required:
+  - compatible
+  - reg
+  - vcc-supply
+
+unevaluatedProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    i2c {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        eeprom@58 {
+            compatible = "mediatek,camera-eeprom";
+            reg = <0x58>;
+            vcc-supply = <&camera_avdd>;
+            dovdd-supply = <&camera_dovdd>;
+            mediatek,preload-eeprom;
+        };
+    };

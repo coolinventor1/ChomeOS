@@ -1991,7 +1991,12 @@ static int hdmi_add_cvt(struct hda_codec *codec, hda_nid_t cvt_nid)
 static const struct snd_pci_quirk force_connect_list[] = {
 	SND_PCI_QUIRK(0x103c, 0x83e2, "HP EliteDesk 800 G4", 1),
 	SND_PCI_QUIRK(0x103c, 0x83ef, "HP MP9 G4 Retail System AMS", 1),
+<<<<<<< HEAD   (e324941f4392605bafcd4fea6c21fb7096cbaaee FROMGIT: wifi: ath11k: fix group data packet drops during re)
 	SND_PCI_QUIRK(0x103c, 0x83f3, "HP ProDesk 400", 1),
+||||||| BASE   (355bd0b51d2fc0a2c9d0789c77269e4476637428 Linux 6.6.104)
+=======
+	SND_PCI_QUIRK(0x103c, 0x845a, "HP EliteDesk 800 G4 DM 65W", 1),
+>>>>>>> BRANCH (fe9731e100041bb2cc186717bde3e05ca175623b Linux 6.6.105)
 	SND_PCI_QUIRK(0x103c, 0x870f, "HP", 1),
 	SND_PCI_QUIRK(0x103c, 0x871a, "HP", 1),
 	SND_PCI_QUIRK(0x103c, 0x8711, "HP", 1),

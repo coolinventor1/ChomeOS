@@ -1840,12 +1840,28 @@ static int sta_link_apply_parameters(struct ieee80211_local *local,
 	}
 
 	if (params->supported_rates &&
+<<<<<<< HEAD   (537fa97192132b49b4eb575c2fe038c7bf30b287 CHROMIUM: Merge tag 'v6.6.102' into chromeos-6.6)
 	    params->supported_rates_len) {
 		ieee80211_parse_bitrates(link->conf->chanreq.oper.width,
 					 sband, params->supported_rates,
 					 params->supported_rates_len,
 					 &link_sta->pub->supp_rates[sband->band]);
 	}
+||||||| BASE   (bb9c90ab9c5a1a933a0dfd302a3fde73642b2b06 Linux 6.6.102)
+	    params->supported_rates_len) {
+		ieee80211_parse_bitrates(link->conf->chandef.width,
+					 sband, params->supported_rates,
+					 params->supported_rates_len,
+					 &link_sta->pub->supp_rates[sband->band]);
+	}
+=======
+	    params->supported_rates_len &&
+	    !ieee80211_parse_bitrates(link->conf->chandef.width,
+				      sband, params->supported_rates,
+				      params->supported_rates_len,
+				      &link_sta->pub->supp_rates[sband->band]))
+		return -EINVAL;
+>>>>>>> BRANCH (cc1a1c5b404a5e6ad751d0831b1991a90c3de4c5 Linux 6.6.103)
 
 	if (params->ht_capa)
 		ieee80211_ht_cap_ie_to_sta_ht_cap(sdata, sband,

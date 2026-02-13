@@ -132,6 +132,7 @@ struct mtk_base_afe {
 	int memif_32bit_supported;
 	struct mtk_base_afe_irq *irqs;
 	int irqs_size;
+<<<<<<< HEAD   (fc72d8ef73c6894a45c5c2cf8b21c3be50d2c82d CHROMIUM: Merge tag 'v6.6.101' into chromeos-6.6)
 
 	/* using scp semaphore to protect reg access */
 	int is_scp_sema_support;
@@ -140,6 +141,12 @@ struct mtk_base_afe {
 	 * to control memif enable bit.
 	 */
 	int is_memif_bit_banding;
+||||||| BASE   (3a8ababb8b6a0ced2be230b60b6e3ddbd8d67014 Linux 6.6.101)
+	int memif_32bit_supported;
+=======
+	int memif_32bit_supported;
+	bool preallocate_buffers;
+>>>>>>> BRANCH (bb9c90ab9c5a1a933a0dfd302a3fde73642b2b06 Linux 6.6.102)
 
 	struct list_head sub_dais;
 	struct snd_soc_dai_driver *dai_drivers;

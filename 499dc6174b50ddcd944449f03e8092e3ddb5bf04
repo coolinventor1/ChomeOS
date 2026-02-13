@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ba19c7_ffa33447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-02-13T06:28:25Z",
+      "side": 1,
+      "message": "This needs a config normalization:\n\nERROR - checkconfig failed for config chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n*** a/chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\n--- b/chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\n***************\n*** 77,82 ****\n--- 77,83 ----\n  CONFIG_GPIO_CROS_EC\u003dy\n  CONFIG_HID_GOOGLE_HAMMER\u003dm\n  CONFIG_HID_HIMAX\u003dy\n+ CONFIG_HX9023S\u003dm\n  CONFIG_I2C_HID_OF\u003dy\n  CONFIG_I2C_HID_OF_ELAN\u003dy\n  CONFIG_I2C_HID_OF_GOODIX\u003dy\n***************\n*** 216,222 ****\n  CONFIG_SPMI_MTK_PMIF\u003dy\n  CONFIG_STAGING_MEDIA\u003dy\n  CONFIG_SWP_EMULATION\u003dy\n- CONFIG_HX9023S\u003dm\n  CONFIG_SX9324\u003dm\n  CONFIG_TCG_TIS_I2C_CR50\u003dy\n  CONFIG_TCG_TIS_I2C_INFINEON\u003dy\n--- 217,222 ----",
+      "revId": "499dc6174b50ddcd944449f03e8092e3ddb5bf04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

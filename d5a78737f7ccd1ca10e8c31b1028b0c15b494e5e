@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f89e5af_03a63063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-02-25T03:29:54Z",
+      "side": 1,
+      "message": "Approving a trivial pre-requisite comment change outside of the merge window.",
+      "revId": "d5a78737f7ccd1ca10e8c31b1028b0c15b494e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

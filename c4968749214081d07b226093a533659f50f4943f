@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cc1fa9_449102d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-02-27T04:40:55Z",
+      "side": 1,
+      "message": "Is this compatible with old platforms?",
+      "revId": "c4968749214081d07b226093a533659f50f4943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

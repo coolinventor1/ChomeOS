@@ -16,6 +16,23 @@
       "message": "I created this CL by cherry-picking to chromeos-6.6 the CL that Kenneth uploaded for 6.12 (crrev.com/c/7538516).",
       "revId": "840780a8a80db284f5f672e192913f82f8868d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b7e4d5_397c40af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2026-03-03T09:05:31Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8688372158745638609) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "840780a8a80db284f5f672e192913f82f8868d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

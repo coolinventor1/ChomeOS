@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee11c4f0_25007a07",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3178,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-03-03T08:09:50Z",
+      "side": 1,
+      "message": "please use unaligned function.",
+      "revId": "e7572bce697d246334ece82ad8ff13bc7c2c7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53b2465_ed7f79e6",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3216,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-03-03T08:09:50Z",
+      "side": 1,
+      "message": "We don\u0027t want to flood the logs in production. Please remove the print or set it as debug level.",
+      "revId": "e7572bce697d246334ece82ad8ff13bc7c2c7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a7f7b4_50476fa3",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-03-03T08:09:50Z",
+      "side": 1,
+      "message": "Instead of allocating and freeing the buffer, can we allocate once and reuse/reallocate it when needed?",
+      "revId": "e7572bce697d246334ece82ad8ff13bc7c2c7c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

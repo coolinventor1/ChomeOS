@@ -1359,7 +1359,19 @@ static void tasdevice_fw_ready(const struct firmware *fmw,
 		tasdevice_config_info_remove(tas_priv);
 		goto out;
 	}
+
+	/*
+	 * Release codec_lock before adding ALSA controls to avoid ABBA
+	 * deadlock: the ALSA core acquires controls_rwsem (read) before
+	 * calling kcontrol .get/.put callbacks which then take codec_lock,
+	 * establishing the lock order controls_rwsem -> codec_lock.
+	 * Calling snd_ctl_add() (via snd_soc_add_component_controls())
+	 * under codec_lock would acquire controls_rwsem (write) under
+	 * codec_lock, inverting the lock order.
+	 */
+	mutex_unlock(&tas_priv->codec_lock);
 	tasdevice_create_control(tas_priv);
+	mutex_lock(&tas_priv->codec_lock);
 
 	tasdevice_dsp_remove(tas_priv);
 	tasdevice_calbin_remove(tas_priv);
@@ -1384,14 +1396,19 @@ static void tasdevice_fw_ready(const struct firmware *fmw,
 
 	/*
 	 * If no dsp-related kcontrol created, the dsp resource will be freed.
+	 * Release codec_lock before adding controls (see comment above).
 	 */
+	mutex_unlock(&tas_priv->codec_lock);
 	ret = tasdevice_dsp_create_ctrls(tas_priv);
+	mutex_lock(&tas_priv->codec_lock);
 	if (ret) {
 		dev_err(tas_priv->dev, "dsp controls error\n");
 		goto out;
 	}
 
+	mutex_unlock(&tas_priv->codec_lock);
 	ret = tasdevice_create_cali_ctrls(tas_priv);
+	mutex_lock(&tas_priv->codec_lock);
 	if (ret) {
 		dev_err(tas_priv->dev, "cali controls error\n");
 		goto out;

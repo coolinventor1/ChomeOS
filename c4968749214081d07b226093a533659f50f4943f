@@ -16,6 +16,24 @@
       "message": "Is this compatible with old platforms?",
       "revId": "c4968749214081d07b226093a533659f50f4943f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2394d12b_577b8b39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3432823
+      },
+      "writtenOn": "2026-03-04T07:34:30Z",
+      "side": 1,
+      "message": "yes ,I\u0027ve confirmed that these modifications are compatible with older ICs.",
+      "parentUuid": "72cc1fa9_449102d1",
+      "revId": "c4968749214081d07b226093a533659f50f4943f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

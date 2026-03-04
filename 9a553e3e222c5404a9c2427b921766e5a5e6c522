@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a60d0d7_6bed9d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t have the patch email in my inbox, so posting some comments here.",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d363d0ac_44203745",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "Please document the quirks.",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9d29f9_6b342408",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "Since spi_hid_quirks[] is just a static array, we can use `n \u003c ARRAY_SIZE(spi_hid_quirks)` here.",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c04b121_063c2671",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "Should we just return here right away to avoid useless iterations after a match is already found? Or we want to allow multiple matches, e.g. a less specific one first and then a more specific one later in the array? (If the latter, I\u0027d recommend documenting that.)",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ce5317_9df61c1b",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "nit: Define as a constant",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c529bfb9_e4757ecb",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "Is the op mandatory? Given that it\u0027s being added here, I\u0027d assume that devices supported until now wouldn\u0027t have the op set and this would trigger a NULL pointer dereference.",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b588c2d_eb6d400d",
+        "filename": "drivers/hid/spi-hid/spi-hid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-04T05:24:51Z",
+      "side": 1,
+      "message": "This change doesn\u0027t belong to this CL.",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

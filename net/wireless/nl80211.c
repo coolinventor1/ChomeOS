@@ -472,6 +472,11 @@ static struct netlink_range_validation q_range = {
 	.max = INT_MAX,
 };
 
+static struct netlink_range_validation nl80211_punct_bitmap_range = {
+	.min = 0,
+	.max = 0xffff,
+};
+
 static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
 	[0] = { .strict_start_type = NL80211_ATTR_HE_OBSS_PD },
 	[NL80211_ATTR_WIPHY] = { .type = NLA_U32 },
@@ -821,7 +826,11 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
 	[NL80211_ATTR_MAX_HW_TIMESTAMP_PEERS] = { .type = NLA_U16 },
 	[NL80211_ATTR_HW_TIMESTAMP_ENABLED] = { .type = NLA_FLAG },
 	[NL80211_ATTR_EMA_RNR_ELEMS] = { .type = NLA_NESTED },
+<<<<<<< HEAD   (9f090cd8e6f91bd22e03fca380115641500b1465 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	[NL80211_ATTR_MLO_LINK_DISABLED] = { .type = NLA_FLAG },
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 };
 
 /* policy for the key attributes */

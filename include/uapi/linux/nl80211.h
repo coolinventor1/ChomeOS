@@ -2805,9 +2805,13 @@ enum nl80211_commands {
  *	index. If the userspace includes more RNR elements than number of
  *	MBSSID elements then these will be added in every EMA beacon.
  *
+<<<<<<< HEAD   (9f090cd8e6f91bd22e03fca380115641500b1465 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
  * @NL80211_ATTR_MLO_LINK_DISABLED: Flag attribute indicating that the link is
  *	disabled.
  *
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
  * @NUM_NL80211_ATTR: total number of nl80211_attrs available
  * @NL80211_ATTR_MAX: highest attribute number currently defined
  * @__NL80211_ATTR_AFTER_LAST: internal use
@@ -3343,8 +3347,12 @@ enum nl80211_attrs {
 	NL80211_ATTR_HW_TIMESTAMP_ENABLED,
 
 	NL80211_ATTR_EMA_RNR_ELEMS,
+<<<<<<< HEAD   (9f090cd8e6f91bd22e03fca380115641500b1465 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 
 	NL80211_ATTR_MLO_LINK_DISABLED,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 
 	/* add attributes here, update the policy in nl80211.c */
 
@@ -6363,9 +6371,13 @@ enum nl80211_feature_flags {
  *
  * @NL80211_EXT_FEATURE_PUNCT: Driver supports preamble puncturing in AP mode.
  *
+<<<<<<< HEAD   (9f090cd8e6f91bd22e03fca380115641500b1465 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
  * @NL80211_EXT_FEATURE_SECURE_NAN: Device supports NAN Pairing which enables
  *	authentication, data encryption and message integrity.
  *
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
  * @NUM_NL80211_EXT_FEATURES: number of extended features.
  * @MAX_NL80211_EXT_FEATURES: highest extended feature index.
  */
@@ -6435,7 +6447,11 @@ enum nl80211_ext_feature_index {
 	NL80211_EXT_FEATURE_RADAR_BACKGROUND,
 	NL80211_EXT_FEATURE_POWERED_ADDR_CHANGE,
 	NL80211_EXT_FEATURE_PUNCT,
+<<<<<<< HEAD   (9f090cd8e6f91bd22e03fca380115641500b1465 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	NL80211_EXT_FEATURE_SECURE_NAN,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 
 	/* add new features before the definition below */
 	NUM_NL80211_EXT_FEATURES,

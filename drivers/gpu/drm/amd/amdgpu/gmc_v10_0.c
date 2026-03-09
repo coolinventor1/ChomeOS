@@ -377,7 +377,12 @@ static void gmc_v10_0_flush_gpu_tlb(struct amdgpu_device *adev, uint32_t vmid,
 	 * translation. Avoid this by doing the invalidation from the SDMA
 	 * itself.
 	 */
+<<<<<<< HEAD   (9f090cd8e6f91bd22e03fca380115641500b1465 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	r = amdgpu_job_alloc_with_ib(ring->adev, &adev->mman.high_pr,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+	r = amdgpu_job_alloc_with_ib(ring->adev, &adev->mman.entity,
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 				     AMDGPU_FENCE_OWNER_UNDEFINED,
 				     16 * 4, AMDGPU_IB_POOL_IMMEDIATE,
 				     &job);

@@ -114,9 +114,18 @@ int tegra_drm_ioctl_channel_open(struct drm_device *drm, void *data, struct drm_
 		if (err)
 			goto put_channel;
 
-		if (supported)
+		if (supported) {
+			struct pid *pid = get_task_pid(current, PIDTYPE_TGID);
 			context->memory_context = host1x_memory_context_alloc(
+<<<<<<< HEAD   (9ecf92ce46b77ab4da4a210767fbb86064eaba94 CHROMIUM: Merge tag 'v6.1.158' into chromeos-6.1)
 				host, client->base.dev, get_task_pid(current, PIDTYPE_TGID));
+||||||| BASE   (f6e38ae624cf7eb96fb444a8ca2d07caa8d9c8fe Linux 6.1.158)
+				host, get_task_pid(current, PIDTYPE_TGID));
+=======
+				host, client->base.dev, pid);
+			put_pid(pid);
+		}
+>>>>>>> BRANCH (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
 
 		if (IS_ERR(context->memory_context)) {
 			if (PTR_ERR(context->memory_context) != -EOPNOTSUPP) {

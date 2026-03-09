@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs cam_m_cg_regs = {
 	.set_ofs = 0x4,
@@ -20,15 +20,9 @@ static const struct mtk_gate_regs cam_m_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_CAM_M(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &cam_m_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_CAM_M(_id, _name, _parent, _shift)				\
+	GATE_MTK_FLAGS(_id, _name, _parent, &cam_m_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate cam_m_clks[] = {
 	GATE_CAM_M(CLK_CAM_M_LARB13, "cam_m_larb13", "cam_sel", 0),
@@ -47,7 +41,7 @@ static const struct mtk_gate cam_m_clks[] = {
 
 static const struct mtk_clk_desc cam_m_mcd = {
 	.clks = cam_m_clks,
-	.num_clks = CLK_CAM_M_NR_CLK,
+	.num_clks = ARRAY_SIZE(cam_m_clks),
 };
 
 static const struct mtk_gate_regs cam_ra_cg_regs = {
@@ -56,15 +50,9 @@ static const struct mtk_gate_regs cam_ra_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_CAM_RA(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &cam_ra_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_CAM_RA(_id, _name, _parent, _shift)			\
+	GATE_MTK_FLAGS(_id, _name, _parent, &cam_ra_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate cam_ra_clks[] = {
 	GATE_CAM_RA(CLK_CAM_RA_CAMSYS_RAWA_LARBX, "cam_ra_camsys_rawa_larbx", "cam_sel", 0),
@@ -74,7 +62,7 @@ static const struct mtk_gate cam_ra_clks[] = {
 
 static const struct mtk_clk_desc cam_ra_mcd = {
 	.clks = cam_ra_clks,
-	.num_clks = CLK_CAM_RA_NR_CLK,
+	.num_clks = ARRAY_SIZE(cam_ra_clks),
 };
 
 static const struct mtk_gate_regs cam_rb_cg_regs = {
@@ -83,15 +71,9 @@ static const struct mtk_gate_regs cam_rb_cg_regs = {
 	.sta_ofs = 0x0,
 };
 
-#define GATE_CAM_RB(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &cam_rb_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_CAM_RB(_id, _name, _parent, _shift)			\
+	GATE_MTK_FLAGS(_id, _name, _parent, &cam_rb_cg_regs, _shift,	\
+		       &mtk_clk_gate_ops_setclr, CLK_IGNORE_UNUSED)
 
 static const struct mtk_gate cam_rb_clks[] = {
 	GATE_CAM_RB(CLK_CAM_RB_CAMSYS_RAWB_LARBX, "cam_rb_camsys_rawb_larbx", "cam_sel", 0),
@@ -101,7 +83,7 @@ static const struct mtk_gate cam_rb_clks[] = {
 
 static const struct mtk_clk_desc cam_rb_mcd = {
 	.clks = cam_rb_clks,
-	.num_clks = CLK_CAM_RB_NR_CLK,
+	.num_clks = ARRAY_SIZE(cam_rb_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_cam[] = {
@@ -110,6 +92,7 @@ static const struct of_device_id of_match_clk_mt8189_cam[] = {
 	{ .compatible = "mediatek,mt8189-camsys-rawb", .data = &cam_rb_mcd },
 	{ /* sentinel */ }
 };
+MODULE_DEVICE_TABLE(of, of_match_clk_mt8189_cam);
 
 static struct platform_driver clk_mt8189_cam_drv = {
 	.probe = mtk_clk_simple_probe,
@@ -120,4 +103,5 @@ static struct platform_driver clk_mt8189_cam_drv = {
 };
 
 module_platform_driver(clk_mt8189_cam_drv);
+MODULE_DESCRIPTION("MediaTek MT8189 cam clocks driver");
 MODULE_LICENSE("GPL");

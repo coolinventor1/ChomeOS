@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Qiqi Wang <qiqi.wang@mediatek.com>
  */
 
@@ -12,7 +12,7 @@
 #include "clk-mtk.h"
 #include "clk-gate.h"
 
-#include <dt-bindings/clock/mt8189-clk.h>
+#include <dt-bindings/clock/mediatek,mt8189-clk.h>
 
 static const struct mtk_gate_regs ifrao0_cg_regs = {
 	.set_ofs = 0x80,
@@ -22,45 +22,24 @@ static const struct mtk_gate_regs ifrao0_cg_regs = {
 
 static const struct mtk_gate_regs ifrao1_cg_regs = {
 	.set_ofs = 0x88,
-	.clr_ofs = 0x8C,
+	.clr_ofs = 0x8c,
 	.sta_ofs = 0x94,
 };
 
 static const struct mtk_gate_regs ifrao2_cg_regs = {
-	.set_ofs = 0xA4,
-	.clr_ofs = 0xA8,
-	.sta_ofs = 0xAC,
+	.set_ofs = 0xa4,
+	.clr_ofs = 0xa8,
+	.sta_ofs = 0xac,
 };
 
-#define GATE_IFRAO0(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &ifrao0_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IFRAO0(_id, _name, _parent, _shift)	\
+	GATE_MTK(_id, _name, _parent, &ifrao0_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
-#define GATE_IFRAO1(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &ifrao1_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IFRAO1(_id, _name, _parent, _shift)	\
+	GATE_MTK(_id, _name, _parent, &ifrao1_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
-#define GATE_IFRAO2(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &ifrao2_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_IFRAO2(_id, _name, _parent, _shift)	\
+	GATE_MTK(_id, _name, _parent, &ifrao2_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
 static const struct mtk_gate ifrao_clks[] = {
 	/* IFRAO0 */
@@ -74,7 +53,7 @@ static const struct mtk_gate ifrao_clks[] = {
 
 static const struct mtk_clk_desc ifrao_mcd = {
 	.clks = ifrao_clks,
-	.num_clks = CLK_IFRAO_NR_CLK,
+	.num_clks = ARRAY_SIZE(ifrao_clks),
 };
 
 static const struct mtk_gate_regs perao0_cg_regs = {
@@ -84,7 +63,7 @@ static const struct mtk_gate_regs perao0_cg_regs = {
 };
 
 static const struct mtk_gate_regs perao1_cg_regs = {
-	.set_ofs = 0x2C,
+	.set_ofs = 0x2c,
 	.clr_ofs = 0x30,
 	.sta_ofs = 0x14,
 };
@@ -95,35 +74,14 @@ static const struct mtk_gate_regs perao2_cg_regs = {
 	.sta_ofs = 0x18,
 };
 
-#define GATE_PERAO0(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &perao0_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_PERAO0(_id, _name, _parent, _shift)	\
+	GATE_MTK(_id, _name, _parent, &perao0_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
-#define GATE_PERAO1(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &perao1_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE,		\
-	}
+#define GATE_PERAO1(_id, _name, _parent, _shift)	\
+	GATE_MTK(_id, _name, _parent, &perao1_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
-#define GATE_PERAO2(_id, _name, _parent, _shift) {	\
-		.id = _id,				\
-		.name = _name,				\
-		.parent_name = _parent,			\
-		.regs = &perao2_cg_regs,			\
-		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_OPS_PARENT_ENABLE | CLK_IGNORE_UNUSED,	\
-	}
+#define GATE_PERAO2(_id, _name, _parent, _shift)	\
+	GATE_MTK(_id, _name, _parent, &perao2_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
 
 static const struct mtk_gate perao_clks[] = {
 	/* PERAO0 */
@@ -214,7 +172,7 @@ static const struct mtk_gate perao_clks[] = {
 
 static const struct mtk_clk_desc perao_mcd = {
 	.clks = perao_clks,
-	.num_clks = CLK_PERAO_NR_CLK,
+	.num_clks = ARRAY_SIZE(perao_clks),
 };
 
 static const struct of_device_id of_match_clk_mt8189_bus[] = {
@@ -222,6 +180,7 @@ static const struct of_device_id of_match_clk_mt8189_bus[] = {
 	{ .compatible = "mediatek,mt8189-peri-ao", .data = &perao_mcd },
 	{ /* sentinel */ }
 };
+MODULE_DEVICE_TABLE(of, of_match_clk_mt8189_bus);
 
 static struct platform_driver clk_mt8189_bus_drv = {
 	.probe = mtk_clk_simple_probe,
@@ -232,4 +191,5 @@ static struct platform_driver clk_mt8189_bus_drv = {
 };
 
 module_platform_driver(clk_mt8189_bus_drv);
+MODULE_DESCRIPTION("MediaTek MT8189 bus/peripheral clocks driver");
 MODULE_LICENSE("GPL");

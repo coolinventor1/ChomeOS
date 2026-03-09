@@ -182,50 +182,47 @@
 #define CLK_TOP_ETHPLL_D8				171
 #define CLK_TOP_ETHPLL_D10				172
 #define CLK_TOP_MSDCPLL_D2				173
-#define CLK_TOP_VOWPLL                                  174
-#define CLK_TOP_UFSPLL_D2				175
-#define CLK_TOP_F26M_CK_D2				176
-#define CLK_TOP_OSC_D2					177
-#define CLK_TOP_OSC_D4					178
-#define CLK_TOP_OSC_D8					179
-#define CLK_TOP_OSC_D16					180
-#define CLK_TOP_OSC_D3					181
-#define CLK_TOP_OSC_D7					182
-#define CLK_TOP_OSC_D10					183
-#define CLK_TOP_OSC_D20					184
-#define CLK_TOP_FMCNT_P0_EN				185
-#define CLK_TOP_FMCNT_P1_EN				186
-#define CLK_TOP_FMCNT_P2_EN				187
-#define CLK_TOP_FMCNT_P3_EN				188
-#define CLK_TOP_FMCNT_P4_EN				189
-#define CLK_TOP_USB_F26M_CK_EN				190
-#define CLK_TOP_SSPXTP_F26M_CK_EN			191
-#define CLK_TOP_USB2_PHY_RF_P0_EN			192
-#define CLK_TOP_USB2_PHY_RF_P1_EN			193
-#define CLK_TOP_USB2_PHY_RF_P2_EN			194
-#define CLK_TOP_USB2_PHY_RF_P3_EN			195
-#define CLK_TOP_USB2_PHY_RF_P4_EN			196
-#define CLK_TOP_USB2_26M_CK_P0_EN			197
-#define CLK_TOP_USB2_26M_CK_P1_EN			198
-#define CLK_TOP_USB2_26M_CK_P2_EN			199
-#define CLK_TOP_USB2_26M_CK_P3_EN			200
-#define CLK_TOP_USB2_26M_CK_P4_EN			201
-#define CLK_TOP_F26M_CK_EN				202
-#define CLK_TOP_AP2CON_EN				203
-#define CLK_TOP_EINT_N_EN				204
-#define CLK_TOP_TOPCKGEN_FMIPI_CSI_UP26M_CK_EN		205
-#define CLK_TOP_DRAMULP_CK_EN				206
-#define CLK_TOP_EINT_E_EN				207
-#define CLK_TOP_EINT_W_EN				208
-#define CLK_TOP_EINT_S_EN				209
-#define CLK_TOP_NR_CLK					210
+#define CLK_TOP_UFSPLL_D2				174
+#define CLK_TOP_F26M_CK_D2				175
+#define CLK_TOP_OSC_D2					176
+#define CLK_TOP_OSC_D4					177
+#define CLK_TOP_OSC_D8					178
+#define CLK_TOP_OSC_D16					179
+#define CLK_TOP_OSC_D3					180
+#define CLK_TOP_OSC_D7					181
+#define CLK_TOP_OSC_D10					182
+#define CLK_TOP_OSC_D20					183
+#define CLK_TOP_FMCNT_P0_EN				184
+#define CLK_TOP_FMCNT_P1_EN				185
+#define CLK_TOP_FMCNT_P2_EN				186
+#define CLK_TOP_FMCNT_P3_EN				187
+#define CLK_TOP_FMCNT_P4_EN				188
+#define CLK_TOP_USB_F26M_CK_EN				189
+#define CLK_TOP_SSPXTP_F26M_CK_EN			190
+#define CLK_TOP_USB2_PHY_RF_P0_EN			191
+#define CLK_TOP_USB2_PHY_RF_P1_EN			192
+#define CLK_TOP_USB2_PHY_RF_P2_EN			193
+#define CLK_TOP_USB2_PHY_RF_P3_EN			194
+#define CLK_TOP_USB2_PHY_RF_P4_EN			195
+#define CLK_TOP_USB2_26M_CK_P0_EN			196
+#define CLK_TOP_USB2_26M_CK_P1_EN			197
+#define CLK_TOP_USB2_26M_CK_P2_EN			198
+#define CLK_TOP_USB2_26M_CK_P3_EN			199
+#define CLK_TOP_USB2_26M_CK_P4_EN			200
+#define CLK_TOP_F26M_CK_EN				201
+#define CLK_TOP_AP2CON_EN				202
+#define CLK_TOP_EINT_N_EN				203
+#define CLK_TOP_TOPCKGEN_FMIPI_CSI_UP26M_CK_EN		204
+#define CLK_TOP_DRAMULP_CK_EN				205
+#define CLK_TOP_EINT_E_EN				206
+#define CLK_TOP_EINT_W_EN				207
+#define CLK_TOP_EINT_S_EN				208
 
 /* INFRACFG_AO */
 #define CLK_IFRAO_CQ_DMA_FPC				0
 #define CLK_IFRAO_DEBUGSYS				1
 #define CLK_IFRAO_DBG_TRACE				2
 #define CLK_IFRAO_CQ_DMA				3
-#define CLK_IFRAO_NR_CLK				4
 
 /* APMIXEDSYS */
 #define CLK_APMIXED_ARMPLL_LL				0
@@ -245,7 +242,6 @@
 #define CLK_APMIXED_ETHPLL				14
 #define CLK_APMIXED_MSDCPLL				15
 #define CLK_APMIXED_UFSPLL				16
-#define CLK_APMIXED_NR_CLK				17
 
 /* PERICFG_AO */
 #define CLK_PERAO_UART0					0
@@ -329,7 +325,6 @@
 #define CLK_PERAO_AUDIO1				78
 #define CLK_PERAO_AUDIO2				79
 #define CLK_PERAO_AUXADC_26M				80
-#define CLK_PERAO_NR_CLK				81
 
 /* UFSCFG_AO_REG */
 #define CLK_UFSCFG_AO_REG_UNIPRO_TX_SYM			0
@@ -338,39 +333,32 @@
 #define CLK_UFSCFG_AO_REG_UNIPRO_SYS			3
 #define CLK_UFSCFG_AO_REG_U_SAP_CFG			4
 #define CLK_UFSCFG_AO_REG_U_PHY_TOP_AHB_S_BUS		5
-#define CLK_UFSCFG_AO_REG_NR_CLK			6
 
 /* UFSCFG_PDN_REG */
 #define CLK_UFSCFG_REG_UFSHCI_UFS			0
 #define CLK_UFSCFG_REG_UFSHCI_AES			1
 #define CLK_UFSCFG_REG_UFSHCI_U_AHB			2
 #define CLK_UFSCFG_REG_UFSHCI_U_AXI			3
-#define CLK_UFSCFG_PDN_REG_NR_CLK			4
 
 /* IMP_IIC_WRAP_WS */
 #define CLK_IMPWS_I2C2					0
-#define CLK_IMPWS_NR_CLK				1
 
 /* IMP_IIC_WRAP_E */
 #define CLK_IMPE_I2C0					0
 #define CLK_IMPE_I2C1					1
-#define CLK_IMPE_NR_CLK					2
 
 /* IMP_IIC_WRAP_S */
 #define CLK_IMPS_I2C3					0
 #define CLK_IMPS_I2C4					1
 #define CLK_IMPS_I2C5					2
 #define CLK_IMPS_I2C6					3
-#define CLK_IMPS_NR_CLK					4
 
 /* IMP_IIC_WRAP_EN */
 #define CLK_IMPEN_I2C7					0
 #define CLK_IMPEN_I2C8					1
-#define CLK_IMPEN_NR_CLK				2
 
 /* MFG */
 #define CLK_MFG_BG3D					0
-#define CLK_MFG_NR_CLK					1
 
 /* DISPSYS_CONFIG */
 #define CLK_MM_DISP_OVL0_4L				0
@@ -412,14 +400,12 @@
 #define CLK_MM_DP_INTF					36
 #define CLK_MMSYS_1_LVDS_ENCODER_CTS			37
 #define CLK_MMSYS_1_DISP_DVO_AVT			38
-#define CLK_MM_NR_CLK					39
 
 /* IMGSYS1 */
 #define CLK_IMGSYS1_LARB9				0
 #define CLK_IMGSYS1_LARB11				1
 #define CLK_IMGSYS1_DIP					2
 #define CLK_IMGSYS1_GALS				3
-#define CLK_IMGSYS1_NR_CLK				4
 
 /* IMGSYS2 */
 #define CLK_IMGSYS2_LARB9				0
@@ -428,13 +414,11 @@
 #define CLK_IMGSYS2_WPE					3
 #define CLK_IMGSYS2_MSS					4
 #define CLK_IMGSYS2_GALS				5
-#define CLK_IMGSYS2_NR_CLK				6
 
 /* VDEC_CORE */
 #define CLK_VDEC_CORE_LARB_CKEN				0
 #define CLK_VDEC_CORE_VDEC_CKEN				1
 #define CLK_VDEC_CORE_VDEC_ACTIVE			2
-#define CLK_VDEC_CORE_NR_CLK				3
 
 /* VENC_GCON */
 #define CLK_VEN1_CKE0_LARB				0
@@ -444,7 +428,6 @@
 #define CLK_VEN1_CKE4_JPGDEC_C1				4
 #define CLK_VEN1_CKE5_GALS				5
 #define CLK_VEN1_CKE6_GALS_SRAM				6
-#define CLK_VEN1_NR_CLK					7
 
 /* VLPCFG_REG */
 #define CLK_VLPCFG_REG_SCP				0
@@ -466,7 +449,6 @@
 #define CLK_VLPCFG_REG_SSPM_ULPOSC			16
 #define CLK_VLPCFG_REG_VLP_32K_COM			17
 #define CLK_VLPCFG_REG_VLP_26M_COM			18
-#define CLK_VLPCFG_REG_NR_CLK				19
 
 /* VLP_CKSYS */
 #define CLK_VLP_CK_SCP_SEL				0
@@ -494,20 +476,15 @@
 #define CLK_VLP_CK_AUD_ADC_SEL				22
 #define CLK_VLP_CK_KP_IRQ_GEN_SEL			23
 #define CLK_VLP_CK_VADSYS_VLP_26M_EN			24
-#define CLK_VLP_CK_SEJ_13M_EN				25
-#define CLK_VLP_CK_SEJ_26M_EN				26
-#define CLK_VLP_CK_FMIPI_CSI_UP26M_CK_EN		27
-#define CLK_VLP_CK_NR_CLK				28
+#define CLK_VLP_CK_FMIPI_CSI_UP26M_CK_EN		25
 
 /* SCP_IIC */
 #define CLK_SCP_IIC_I2C0_W1S				0
 #define CLK_SCP_IIC_I2C1_W1S				1
-#define CLK_SCP_IIC_NR_CLK				2
 
 /* SCP */
 #define CLK_SCP_SET_SPI0				0
 #define CLK_SCP_SET_SPI1				1
-#define CLK_SCP_NR_CLK					2
 
 /* CAMSYS_MAIN */
 #define CLK_CAM_M_LARB13				0
@@ -522,19 +499,16 @@
 #define CLK_CAM_M_CAM2MM_GALS				9
 #define CLK_CAM_M_CAMSV4				10
 #define CLK_CAM_M_PDA					11
-#define CLK_CAM_M_NR_CLK				12
 
 /* CAMSYS_RAWA */
 #define CLK_CAM_RA_CAMSYS_RAWA_LARBX			0
 #define CLK_CAM_RA_CAMSYS_RAWA_CAM			1
 #define CLK_CAM_RA_CAMSYS_RAWA_CAMTG			2
-#define CLK_CAM_RA_NR_CLK				3
 
 /* CAMSYS_RAWB */
 #define CLK_CAM_RB_CAMSYS_RAWB_LARBX			0
 #define CLK_CAM_RB_CAMSYS_RAWB_CAM			1
 #define CLK_CAM_RB_CAMSYS_RAWB_CAMTG			2
-#define CLK_CAM_RB_NR_CLK				3
 
 /* IPESYS */
 #define CLK_IPE_LARB19					0
@@ -544,30 +518,24 @@
 #define CLK_IPE_FE					4
 #define CLK_IPE_RSC					5
 #define CLK_IPESYS_GALS					6
-#define CLK_IPE_NR_CLK					7
 
 /* VLPCFG_AO_REG */
-#define EN						0
-#define CLK_VLPCFG_AO_REG_NR_CLK			1
+#define CLK_VLPCFG_AO_APEINT_RX				0
 
 /* DVFSRC_TOP */
 #define CLK_DVFSRC_TOP_DVFSRC_EN			0
-#define CLK_DVFSRC_TOP_NR_CLK				1
 
 /* MMINFRA_CONFIG */
 #define CLK_MMINFRA_GCE_D				0
 #define CLK_MMINFRA_GCE_M				1
 #define CLK_MMINFRA_SMI					2
 #define CLK_MMINFRA_GCE_26M				3
-#define CLK_MMINFRA_CONFIG_NR_CLK			4
 
 /* GCE_D */
 #define CLK_GCE_D_TOP					0
-#define CLK_GCE_D_NR_CLK				1
 
 /* GCE_M */
 #define CLK_GCE_M_TOP					0
-#define CLK_GCE_M_NR_CLK				1
 
 /* MDPSYS_CONFIG */
 #define CLK_MDP_MUTEX0					0
@@ -597,16 +565,13 @@
 #define CLK_MDP_WROT3					24
 #define CLK_MDP_BIRSZ0					25
 #define CLK_MDP_BIRSZ1					26
-#define CLK_MDP_NR_CLK					27
 
 /* DBGAO */
 #define CLK_DBGAO_ATB_EN				0
-#define CLK_DBGAO_NR_CLK				1
 
 /* DEM */
 #define CLK_DEM_ATB_EN					0
 #define CLK_DEM_BUSCLK_EN				1
 #define CLK_DEM_SYSCLK_EN				2
-#define CLK_DEM_NR_CLK					3
 
 #endif /* _DT_BINDINGS_CLK_MT8189_H */

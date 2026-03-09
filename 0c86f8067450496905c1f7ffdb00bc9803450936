@@ -16,6 +16,24 @@
       "message": "Hmm, does it mean that the merge caused this driver to be removed, or is it enabled (\u003dm) by default now?",
       "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7dd3106_7657e276",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-03-09T10:25:33Z",
+      "side": 0,
+      "message": "I dug and discovered a surprise. It removes the rtl8712 driver from the tree.\n\n`150ceda252d7f113 staging: rtl8712: Remove driver using deprecated API wext`\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id\u003d150ceda252d7f113ac67011e7117cf0720f83344",
+      "parentUuid": "680788be_0454e9c2",
+      "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

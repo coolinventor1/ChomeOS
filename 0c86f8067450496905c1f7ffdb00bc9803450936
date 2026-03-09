@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680788be_0454e9c2",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-09T10:00:25Z",
+      "side": 0,
+      "message": "Hmm, does it mean that the merge caused this driver to be removed, or is it enabled (\u003dm) by default now?",
+      "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

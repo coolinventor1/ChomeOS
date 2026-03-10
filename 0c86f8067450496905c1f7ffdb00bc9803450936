@@ -34,6 +34,24 @@
       "parentUuid": "680788be_0454e9c2",
       "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a8e114_f68b2e24",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-03-10T05:43:33Z",
+      "side": 0,
+      "message": "FWIW, the same change was in the latest 6.6 stable merge. It\u0027s also in linux-5.15.y and linux-6.12.y.",
+      "parentUuid": "f7dd3106_7657e276",
+      "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

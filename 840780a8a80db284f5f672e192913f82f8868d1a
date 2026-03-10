@@ -86,6 +86,23 @@
       "parentUuid": "d1b38959_783a8406",
       "revId": "840780a8a80db284f5f672e192913f82f8868d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4045274c_27ed1fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-03-10T07:48:09Z",
+      "side": 1,
+      "message": "Resubmit to CQ. Failure in arm-generic-kernel-v6_6-buildtest-cq was unrelated to the CL. It was a failure to build package tast-remote-tests-cros-0.0.2-r26856.",
+      "revId": "840780a8a80db284f5f672e192913f82f8868d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

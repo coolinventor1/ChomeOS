@@ -50,6 +50,24 @@
       "message": "Kenneth, could you verify this patch for 6.6, similar to how verified the one for 6.1?",
       "revId": "840780a8a80db284f5f672e192913f82f8868d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b38959_783a8406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2026-03-10T01:13:26Z",
+      "side": 1,
+      "message": "I have verified it on ToT ChromeOS on Brya/Redrix. The expected functionality is present, and the patch is identical to 6.12. LGTM!",
+      "parentUuid": "0a0334e2_8ff1a293",
+      "revId": "840780a8a80db284f5f672e192913f82f8868d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

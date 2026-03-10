@@ -87,7 +87,14 @@ static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
 				  struct dma_resv *resv,
 				  enum amdgpu_sync_mode sync_mode)
 {
+<<<<<<< HEAD   (448d2112a3863a856ffd7f41dd83cd371b77b1b8 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	struct amdgpu_sync sync;
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+	enum amdgpu_ib_pool_type pool = p->immediate ? AMDGPU_IB_POOL_IMMEDIATE
+		: AMDGPU_IB_POOL_DELAYED;
+	unsigned int ndw = AMDGPU_VM_SDMA_MIN_NUM_DW;
+=======
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 	int r;
 
 	r = amdgpu_vm_sdma_alloc_job(p, 0);

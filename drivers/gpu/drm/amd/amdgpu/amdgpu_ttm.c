@@ -230,7 +230,12 @@ static int amdgpu_ttm_map_buffer(struct ttm_buffer_object *bo,
 	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw, 8);
 	num_bytes = num_pages * 8 * AMDGPU_GPU_PAGES_IN_CPU_PAGE;
 
+<<<<<<< HEAD   (448d2112a3863a856ffd7f41dd83cd371b77b1b8 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.high_pr,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.entity,
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 				     AMDGPU_FENCE_OWNER_UNDEFINED,
 				     num_dw * 4 + num_bytes,
 				     AMDGPU_IB_POOL_DELAYED, &job);
@@ -1490,13 +1495,19 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
 		memcpy(adev->mman.sdma_access_ptr, buf, len);
 
 	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw, 8);
+<<<<<<< HEAD   (448d2112a3863a856ffd7f41dd83cd371b77b1b8 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.high_pr,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.entity,
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 				     AMDGPU_FENCE_OWNER_UNDEFINED,
 				     num_dw * 4, AMDGPU_IB_POOL_DELAYED,
 				     &job);
 	if (r)
 		goto out;
 
+	mutex_lock(&adev->mman.gtt_window_lock);
 	amdgpu_res_first(abo->tbo.resource, offset, len, &src_mm);
 	src_addr = amdgpu_ttm_domain_start(adev, bo->resource->mem_type) +
 		src_mm.start;
@@ -1511,6 +1522,15 @@ static int amdgpu_ttm_access_memory_sdma(struct ttm_buffer_object *bo,
 	WARN_ON(job->ibs[0].length_dw > num_dw);
 
 	fence = amdgpu_job_submit(job);
+<<<<<<< HEAD   (448d2112a3863a856ffd7f41dd83cd371b77b1b8 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+	if (r) {
+		amdgpu_job_free(job);
+		goto out;
+	}
+=======
+	mutex_unlock(&adev->mman.gtt_window_lock);
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 
 	if (!dma_fence_wait_timeout(fence, false, adev->sdma_timeout))
 		r = -ETIMEDOUT;
@@ -2132,9 +2152,15 @@ static int amdgpu_ttm_prepare_job(struct amdgpu_device *adev,
 		AMDGPU_IB_POOL_DIRECT :
 		AMDGPU_IB_POOL_DELAYED;
 	int r;
+<<<<<<< HEAD   (448d2112a3863a856ffd7f41dd83cd371b77b1b8 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	struct drm_sched_entity *entity = delayed ? &adev->mman.low_pr :
 						    &adev->mman.high_pr;
 	r = amdgpu_job_alloc_with_ib(adev, entity,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+
+	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.entity,
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 				     AMDGPU_FENCE_OWNER_UNDEFINED,
 				     num_dw * 4, pool, job);
 	if (r)

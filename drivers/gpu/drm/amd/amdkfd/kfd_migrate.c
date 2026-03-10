@@ -64,7 +64,12 @@ svm_migrate_gart_map(struct amdgpu_ring *ring, uint64_t npages,
 	num_dw = ALIGN(adev->mman.buffer_funcs->copy_num_dw, 8);
 	num_bytes = npages * 8;
 
+<<<<<<< HEAD   (448d2112a3863a856ffd7f41dd83cd371b77b1b8 CHROMIUM: Merge tag 'v6.1.159' into chromeos-6.1)
 	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.high_pr,
+||||||| BASE   (50cbba13faa294918f0e1a9cb2b0aba19f4e6fba Linux 6.1.159)
+=======
+	r = amdgpu_job_alloc_with_ib(adev, &adev->mman.entity,
+>>>>>>> BRANCH (bec0e10ee67efbd0ad36281745a3edea4fcd8dc2 Linux 6.1.160)
 				     AMDGPU_FENCE_OWNER_UNDEFINED,
 				     num_dw * 4 + num_bytes,
 				     AMDGPU_IB_POOL_DELAYED,

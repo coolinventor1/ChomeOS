@@ -52,6 +52,24 @@
       "parentUuid": "f7dd3106_7657e276",
       "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce3e01d_d2facad6",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-10T11:03:30Z",
+      "side": 0,
+      "message": "Ah, okay, it\u0027s a staging driver that probably was long dead. Thanks for double checking it!",
+      "parentUuid": "55a8e114_f68b2e24",
+      "revId": "0c86f8067450496905c1f7ffdb00bc9803450936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

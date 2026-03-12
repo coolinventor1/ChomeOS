@@ -120,10 +120,15 @@
 #define ISOLATED_BITS	5
 #define MAGIC_VAL_BITS	8
 
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 #define MAX(a, b) ((a) >= (b) ? (a) : (b))
 
 #define ZS_MAX_PAGES_PER_ZSPAGE	(_AC(CONFIG_ZSMALLOC_CHAIN_SIZE, UL))
 
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+#define MAX(a, b) ((a) >= (b) ? (a) : (b))
+=======
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 /* ZS_MIN_ALLOC_SIZE must be multiple of ZS_ALIGN */
 #define ZS_MIN_ALLOC_SIZE \
 	MAX(32, (ZS_MAX_PAGES_PER_ZSPAGE << PAGE_SHIFT >> OBJ_INDEX_BITS))

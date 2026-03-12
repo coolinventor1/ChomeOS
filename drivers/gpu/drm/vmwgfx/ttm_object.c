@@ -71,7 +71,13 @@ struct ttm_object_file {
 	struct ttm_object_device *tdev;
 	spinlock_t lock;
 	struct list_head ref_list;
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	struct vmwgfx_open_hash ref_hash;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct drm_open_hash ref_hash[TTM_REF_NUM];
+=======
+	struct vmwgfx_open_hash ref_hash[TTM_REF_NUM];
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	struct kref refcount;
 };
 
@@ -240,7 +246,13 @@ struct ttm_base_object *
 ttm_base_object_noref_lookup(struct ttm_object_file *tfile, uint32_t key)
 {
 	struct vmwgfx_hash_item *hash;
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	struct vmwgfx_open_hash *ht = &tfile->ref_hash;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct drm_open_hash *ht = &tfile->ref_hash[TTM_REF_USAGE];
+=======
+	struct vmwgfx_open_hash *ht = &tfile->ref_hash[TTM_REF_USAGE];
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	int ret;
 
 	rcu_read_lock();
@@ -260,7 +272,13 @@ struct ttm_base_object *ttm_base_object_lookup(struct ttm_object_file *tfile,
 {
 	struct ttm_base_object *base = NULL;
 	struct vmwgfx_hash_item *hash;
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	struct vmwgfx_open_hash *ht = &tfile->ref_hash;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct drm_open_hash *ht = &tfile->ref_hash[TTM_REF_USAGE];
+=======
+	struct vmwgfx_open_hash *ht = &tfile->ref_hash[TTM_REF_USAGE];
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	int ret;
 
 	rcu_read_lock();
@@ -291,14 +309,128 @@ ttm_base_object_lookup_for_ref(struct ttm_object_device *tdev, uint32_t key)
 	return base;
 }
 
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+/**
+ * ttm_ref_object_exists - Check whether a caller has a valid ref object
+ * (has opened) a base object.
+ *
+ * @tfile: Pointer to a struct ttm_object_file identifying the caller.
+ * @base: Pointer to a struct base object.
+ *
+ * Checks wether the caller identified by @tfile has put a valid USAGE
+ * reference object on the base object identified by @base.
+ */
+bool ttm_ref_object_exists(struct ttm_object_file *tfile,
+			   struct ttm_base_object *base)
+{
+	struct drm_open_hash *ht = &tfile->ref_hash[TTM_REF_USAGE];
+	struct drm_hash_item *hash;
+	struct ttm_ref_object *ref;
+
+	rcu_read_lock();
+	if (unlikely(drm_ht_find_item_rcu(ht, base->handle, &hash) != 0))
+		goto out_false;
+
+	/*
+	 * Verify that the ref object is really pointing to our base object.
+	 * Our base object could actually be dead, and the ref object pointing
+	 * to another base object with the same handle.
+	 */
+	ref = drm_hash_entry(hash, struct ttm_ref_object, hash);
+	if (unlikely(base != ref->obj))
+		goto out_false;
+
+	/*
+	 * Verify that the ref->obj pointer was actually valid!
+	 */
+	rmb();
+	if (unlikely(kref_read(&ref->kref) == 0))
+		goto out_false;
+
+	rcu_read_unlock();
+	return true;
+
+ out_false:
+	rcu_read_unlock();
+	return false;
+}
+
+=======
+/**
+ * ttm_ref_object_exists - Check whether a caller has a valid ref object
+ * (has opened) a base object.
+ *
+ * @tfile: Pointer to a struct ttm_object_file identifying the caller.
+ * @base: Pointer to a struct base object.
+ *
+ * Checks wether the caller identified by @tfile has put a valid USAGE
+ * reference object on the base object identified by @base.
+ */
+bool ttm_ref_object_exists(struct ttm_object_file *tfile,
+			   struct ttm_base_object *base)
+{
+	struct vmwgfx_open_hash *ht = &tfile->ref_hash[TTM_REF_USAGE];
+	struct vmwgfx_hash_item *hash;
+	struct ttm_ref_object *ref;
+
+	rcu_read_lock();
+	if (unlikely(vmwgfx_ht_find_item_rcu(ht, base->handle, &hash) != 0))
+		goto out_false;
+
+	/*
+	 * Verify that the ref object is really pointing to our base object.
+	 * Our base object could actually be dead, and the ref object pointing
+	 * to another base object with the same handle.
+	 */
+	ref = drm_hash_entry(hash, struct ttm_ref_object, hash);
+	if (unlikely(base != ref->obj))
+		goto out_false;
+
+	/*
+	 * Verify that the ref->obj pointer was actually valid!
+	 */
+	rmb();
+	if (unlikely(kref_read(&ref->kref) == 0))
+		goto out_false;
+
+	rcu_read_unlock();
+	return true;
+
+ out_false:
+	rcu_read_unlock();
+	return false;
+}
+
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 int ttm_ref_object_add(struct ttm_object_file *tfile,
 		       struct ttm_base_object *base,
 		       bool *existed,
 		       bool require_existed)
 {
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	struct vmwgfx_open_hash *ht = &tfile->ref_hash;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct drm_open_hash *ht = &tfile->ref_hash[ref_type];
+=======
+	struct vmwgfx_open_hash *ht = &tfile->ref_hash[ref_type];
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	struct ttm_ref_object *ref;
 	struct vmwgfx_hash_item *hash;
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct ttm_mem_global *mem_glob = tfile->tdev->mem_glob;
+	struct ttm_operation_ctx ctx = {
+		.interruptible = false,
+		.no_wait_gpu = false
+	};
+=======
+	struct ttm_mem_global *mem_glob = tfile->tdev->mem_glob;
+	struct ttm_operation_ctx ctx = {
+		.interruptible = false,
+		.no_wait_gpu = false
+	};
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	int ret = -EINVAL;
 
 	if (base->tfile != tfile && !base->shareable)
@@ -361,8 +493,20 @@ ttm_ref_object_release(struct kref *kref)
 	    container_of(kref, struct ttm_ref_object, kref);
 	struct ttm_object_file *tfile = ref->tfile;
 	struct vmwgfx_open_hash *ht;
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct ttm_mem_global *mem_glob = tfile->tdev->mem_glob;
+=======
+	struct ttm_mem_global *mem_glob = tfile->tdev->mem_glob;
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	ht = &tfile->ref_hash;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	ht = &tfile->ref_hash[ref->ref_type];
+=======
+	ht = &tfile->ref_hash[ref->ref_type];
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	(void)vmwgfx_ht_remove_item_rcu(ht, &ref->hash);
 	list_del(&ref->head);
 	spin_unlock(&tfile->lock);
@@ -375,7 +519,13 @@ ttm_ref_object_release(struct kref *kref)
 int ttm_ref_object_base_unref(struct ttm_object_file *tfile,
 			      unsigned long key)
 {
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	struct vmwgfx_open_hash *ht = &tfile->ref_hash;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	struct drm_open_hash *ht = &tfile->ref_hash[ref_type];
+=======
+	struct vmwgfx_open_hash *ht = &tfile->ref_hash[ref_type];
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 	struct ttm_ref_object *ref;
 	struct vmwgfx_hash_item *hash;
 	int ret;
@@ -413,7 +563,15 @@ void ttm_object_file_release(struct ttm_object_file **p_tfile)
 	}
 
 	spin_unlock(&tfile->lock);
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	vmwgfx_ht_remove(&tfile->ref_hash);
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	for (i = 0; i < TTM_REF_NUM; ++i)
+		drm_ht_remove(&tfile->ref_hash[i]);
+=======
+	for (i = 0; i < TTM_REF_NUM; ++i)
+		vmwgfx_ht_remove(&tfile->ref_hash[i]);
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 
 	ttm_object_file_unref(&tfile);
 }
@@ -432,13 +590,39 @@ struct ttm_object_file *ttm_object_file_init(struct ttm_object_device *tdev,
 	kref_init(&tfile->refcount);
 	INIT_LIST_HEAD(&tfile->ref_list);
 
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	ret = vmwgfx_ht_create(&tfile->ref_hash, hash_order);
 	if (ret)
 		goto out_err;
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	for (i = 0; i < TTM_REF_NUM; ++i) {
+		ret = drm_ht_create(&tfile->ref_hash[i], hash_order);
+		if (ret) {
+			j = i;
+			goto out_err;
+		}
+	}
+=======
+	for (i = 0; i < TTM_REF_NUM; ++i) {
+		ret = vmwgfx_ht_create(&tfile->ref_hash[i], hash_order);
+		if (ret) {
+			j = i;
+			goto out_err;
+		}
+	}
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 
 	return tfile;
 out_err:
+<<<<<<< HEAD   (e320acbfd40067f4a95f49ace0ecb244b984be1c CHROMIUM: Merge tag 'v5.15.194' into chromeos-5.15)
 	vmwgfx_ht_remove(&tfile->ref_hash);
+||||||| BASE   (29e53a5b1c4f144301ee36a907e8b03d7733f0b0 Linux 5.15.194)
+	for (i = 0; i < j; ++i)
+		drm_ht_remove(&tfile->ref_hash[i]);
+=======
+	for (i = 0; i < j; ++i)
+		vmwgfx_ht_remove(&tfile->ref_hash[i]);
+>>>>>>> BRANCH (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
 
 	kfree(tfile);
 

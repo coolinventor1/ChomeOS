@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df2097c_e6846a21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-03-12T12:15:04Z",
+      "side": 1,
+      "message": "typo: `hfi_isr_thread`",
+      "revId": "99e6d7af25325b49ecf03e5a4774d665c3a448af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -128,10 +128,16 @@ static void udl_usb_disconnect(struct usb_interface *interface)
 {
 	struct drm_device *dev = usb_get_intfdata(interface);
 
+	drm_dev_unplug(dev);
 	drm_kms_helper_poll_fini(dev);
 	udl_drop_usb(dev);
+<<<<<<< HEAD   (32cc3b0df3a0ced963ddd3f76ee0ade9196c1952 BACKPORT: FROMGIT: arm64: tlb: Optimize ARM64_WORKAROUND_REP)
 	drm_dev_unplug(dev);
 	drm_atomic_helper_shutdown(dev);
+||||||| BASE   (3dea0e7f549ee8ce3ce9d058d6d5c494d9ad02dc Linux 5.15.186)
+	drm_dev_unplug(dev);
+=======
+>>>>>>> BRANCH (2f693b60754599cbe248b385e7bf939c72f3e30e Linux 5.15.187)
 }
 
 /*

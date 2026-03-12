@@ -286,6 +286,9 @@ static int gdsc_enable(struct generic_pm_domain *domain)
 	 */
 	udelay(1);
 
+	if (sc->flags & RETAIN_FF_ENABLE)
+		gdsc_retain_ff_on(sc);
+
 	/* Turn on HW trigger mode if supported */
 	if (sc->flags & HW_CTRL) {
 		ret = gdsc_hwctrl(sc, true);
@@ -301,9 +304,6 @@ static int gdsc_enable(struct generic_pm_domain *domain)
 		 */
 		udelay(1);
 	}
-
-	if (sc->flags & RETAIN_FF_ENABLE)
-		gdsc_retain_ff_on(sc);
 
 	return 0;
 }
@@ -414,6 +414,7 @@ static int gdsc_init(struct gdsc *sc)
 				goto err_disable_supply;
 		}
 
+<<<<<<< HEAD   (c5f9a064864a49f7f0fc634c3e95adc57b3e6a72 CHROMIUM: Merge tag 'v5.15.191' into chromeos-5.15)
 		/* Turn on HW trigger mode if supported */
 		if (sc->flags & HW_CTRL) {
 			ret = gdsc_hwctrl(sc, true);
@@ -421,6 +422,16 @@ static int gdsc_init(struct gdsc *sc)
 				goto err_disable_supply;
 		}
 
+||||||| BASE   (7a6c2d093c4599727874a7e5e9b27fb313d2bd9c Linux 5.15.191)
+		/* Turn on HW trigger mode if supported */
+		if (sc->flags & HW_CTRL) {
+			ret = gdsc_hwctrl(sc, true);
+			if (ret < 0)
+				return ret;
+		}
+
+=======
+>>>>>>> BRANCH (de9476bb4f1bf28eba6d8ca55f934f94a39e31f8 Linux 5.15.192)
 		/*
 		 * Make sure the retain bit is set if the GDSC is already on,
 		 * otherwise we end up turning off the GDSC and destroying all
@@ -428,6 +439,14 @@ static int gdsc_init(struct gdsc *sc)
 		 */
 		if (sc->flags & RETAIN_FF_ENABLE)
 			gdsc_retain_ff_on(sc);
+
+		/* Turn on HW trigger mode if supported */
+		if (sc->flags & HW_CTRL) {
+			ret = gdsc_hwctrl(sc, true);
+			if (ret < 0)
+				return ret;
+		}
+
 	} else if (sc->flags & ALWAYS_ON) {
 		/* If ALWAYS_ON GDSCs are not ON, turn them ON */
 		gdsc_enable(&sc->pd);

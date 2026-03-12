@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14677e5f_1639aea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-03-12T02:31:03Z",
+      "side": 1,
+      "message": "Abort the current dry run with CQ\u003d0. I found a rebase mistake in a later CL and need to repush.",
+      "revId": "8839a8e5babf4d538311cd5ee1f57818d2e35025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

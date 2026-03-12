@@ -16,6 +16,24 @@
       "message": "Bad brace here was inserted by a rebase. I will fix and repush.",
       "revId": "e8912d5c055168e14627ccd655b635991f6f2f9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ba313e_7c146d0b",
+        "filename": "drivers/dma-buf/dma-resv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-03-12T03:25:13Z",
+      "side": 1,
+      "message": "Now fixed.",
+      "parentUuid": "3cf7bd54_89b34fed",
+      "revId": "e8912d5c055168e14627ccd655b635991f6f2f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

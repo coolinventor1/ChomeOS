@@ -307,9 +307,28 @@ void dma_resv_add_fence(struct dma_resv *obj, struct dma_fence *fence,
 	BUG_ON(fobj->num_fences >= fobj->max_fences);
 	count++;
 
+<<<<<<< HEAD   (dce597dde9bfa9fd3acffaf8e198b6ec863d281e CHROMIUM: Merge tag 'v5.15.191' into chromeos-5.15)
 	dma_resv_list_set(fobj, i, fence, usage);
 	/* pointer update must be visible before we extend the num_fences */
 	smp_store_mb(fobj->num_fences, count);
+||||||| BASE   (7a6c2d093c4599727874a7e5e9b27fb313d2bd9c Linux 5.15.191)
+replace:
+	RCU_INIT_POINTER(fobj->shared[i], fence);
+	/* pointer update must be visible before we extend the shared_count */
+	smp_store_mb(fobj->shared_count, count);
+
+	write_seqcount_end(&obj->seq);
+	dma_fence_put(old);
+=======
+replace:
+	RCU_INIT_POINTER(fobj->shared[i], fence);
+	/* fence update must be visible before we extend the shared_count */
+	smp_wmb();
+	fobj->shared_count = count;
+
+	write_seqcount_end(&obj->seq);
+	dma_fence_put(old);
+>>>>>>> BRANCH (de9476bb4f1bf28eba6d8ca55f934f94a39e31f8 Linux 5.15.192)
 }
 EXPORT_SYMBOL(dma_resv_add_fence);
 

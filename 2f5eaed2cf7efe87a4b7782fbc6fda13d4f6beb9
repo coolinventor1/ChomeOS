@@ -34,6 +34,23 @@
       "parentUuid": "9116c22b_2220e74b",
       "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b71aa0_51252c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-13T07:03:06Z",
+      "side": 1,
+      "message": "@senozhatsky@chromium.org what\u0027s your plan for this CL?",
+      "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I see that incoming commit 6e31585286b9 (upstream 07df4f23ef3f) (\"media: mtk-vcodec: venc: avoid -Wenum-compare-conditional warning\") changed this implementation to get rid of a compiler warning. I\u0027m wondering: why does it appear in the merge commit at all? Is it because of the different file path upstream and downstream? If that\u0027s the case, then a short comment in the commit message would be helpful.",
       "revId": "1fb5901911bd69ddb4eb3f844e8c94aab8cc9310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b67cc6_809995b1",
+        "filename": "drivers/media/platform/mediatek/vcodec/venc/venc_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-03-13T03:52:34Z",
+      "side": 1,
+      "message": "My assumption would be\n\nstable fixes\n- drivers/media/platform/mtk-vcodec/venc/venc_h264_if.c\n\nwhile we have it at\n- drivers/media/platform/mediatek/vcodec/venc/venc_h264_if.c",
+      "parentUuid": "28127393_d994dcc3",
+      "revId": "1fb5901911bd69ddb4eb3f844e8c94aab8cc9310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

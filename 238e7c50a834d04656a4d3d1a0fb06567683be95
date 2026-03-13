@@ -67,6 +67,24 @@
       "message": "What are the next steps here? Is this CL still needed?",
       "revId": "238e7c50a834d04656a4d3d1a0fb06567683be95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78548043_8b9ee95a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2026-03-13T07:33:06Z",
+      "side": 1,
+      "message": "Hi Tomasz, it is better to have this patch. It will help to pass HDCP 1.4/2.3 compliance test. Thanks!",
+      "parentUuid": "f071dbcc_eb0dccf5",
+      "revId": "238e7c50a834d04656a4d3d1a0fb06567683be95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8753afca_85dccbb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-13T06:59:44Z",
+      "side": 1,
+      "message": "Please test. If the issue itself is not easily reproducible, then please at least run some basic smoke test.",
+      "revId": "ab44521688da00112c904df758ffab37f136478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b619e931_eb718b70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-03-13T06:59:44Z",
+      "side": 1,
+      "message": "@akuchynski@google.com Gentle ping on this.",
+      "revId": "ab44521688da00112c904df758ffab37f136478b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

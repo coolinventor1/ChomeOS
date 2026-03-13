@@ -34,6 +34,24 @@
       "parentUuid": "28127393_d994dcc3",
       "revId": "1fb5901911bd69ddb4eb3f844e8c94aab8cc9310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431e2d85_1f9a2b75",
+        "filename": "drivers/media/platform/mediatek/vcodec/venc/venc_h264_if.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-03-13T05:47:11Z",
+      "side": 1,
+      "message": "Yes. If a merge modifies a file that has been renamed downstream, often git will automatically do the right thing and apply the incoming changes to the new location without conflict. `git diff` and `git show`, with default params, doesn\u0027t even show the change. But Gerrit sometimes shows the file in the diff.\n\nIt happened in the 5.15.191 CL too.\n\nI\u0027ll add a note to the commit message here, and for 5.15.191 too.",
+      "parentUuid": "92b67cc6_809995b1",
+      "revId": "1fb5901911bd69ddb4eb3f844e8c94aab8cc9310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

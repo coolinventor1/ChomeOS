@@ -47,6 +47,11 @@
 	status = "disabled";
 };
 
+&mipi_tx_config0 {
+	mediatek,ssc-enable;
+	mediatek,ssc-range = <5>;
+};
+
 &keyboard_controller {
 	keypad,num-columns = <18>;
 

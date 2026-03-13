@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f341716b_eac765fe",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-13T07:33:36Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_dbg(dev, \"%s: APU power off success\\n\", __func__);\n```",
+      "revId": "1152c48180604366b64baa66344abf22ea4826af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1bdaaa_11a67f81",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-13T07:33:36Z",
+      "side": 1,
+      "message": "Why you need to power off APU here?",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 62
+      },
+      "revId": "1152c48180604366b64baa66344abf22ea4826af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

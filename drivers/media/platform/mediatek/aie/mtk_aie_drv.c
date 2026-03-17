@@ -401,13 +401,13 @@ static inline u16 dif_y(const struct aie_enq_info *aie_cfg)
 
 static inline void set_cmb_cfg(u32 *tbl, u16 index, u16 stride)
 {
-	if (!tbl)
+	if (tbl)
 		tbl[index] = aie_cmb_u16(tbl[index], stride);
 }
 
 static inline void set_cmbst_cfg(u32 *tbl, u16 index, u16 stride)
 {
-	if (!tbl)
+	if (tbl)
 		tbl[index] = aie_cmb_stride(tbl[index], stride);
 }
 
@@ -2521,7 +2521,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 						    out_ysize_plus_1
 					);
 				set_cmbst_cfg(fd_cur_set,
-					      FD_OUT_STRIDE0_BUS_SIZE0 + 2 * j,
+					      FD_OUT_STRIDE0_BUS_SIZE0,
 					      pstv->inf_elm[i].out_stride
 				);
 			} else if (out_stride_size[i][j] == 2) {
@@ -2537,7 +2537,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 		}
 
 		if (i == RPN0_LOOP_NUM || i == RPN1_LOOP_NUM || i == RPN2_LOOP_NUM)
-			set_cmb_cfg(fd_cur_cfg, FD_RPN_SET + 2 * j, fd->base_para->rpn_anchor_thrd);
+			set_cmb_cfg(fd_cur_cfg, FD_RPN_SET, fd->base_para->rpn_anchor_thrd);
 
 		if (i == RPN0_LOOP_NUM) {
 			cal_x = ((sr_crp_w << 10) * 100 /
@@ -3192,16 +3192,12 @@ void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 			/*cv score*/
 			writel(0x00000001, fd->fd_base + FLD_BS_BIAS);
-			writel(0x0000b835,
-			       fd->fd_base + FLD_CV_FM_RANGE_0); // 8E8
-			writel(0xffff5cba,
-			       fd->fd_base + FLD_CV_FM_RANGE_1); // 8EC
-			writel(0x00005ed5,
-			       fd->fd_base + FLD_CV_PM_RANGE_0); // 8F0
-			writel(0xffff910d,
-			       fd->fd_base + FLD_CV_PM_RANGE_1); // 8F4
-			writel(0x0000031e, fd->fd_base + FLD_BS_RANGE_0); // 8F8
-			writel(0xfffffcae, fd->fd_base + FLD_BS_RANGE_1); // 8FC
+			writel(0x0000b835, fd->fd_base + FLD_CV_FM_RANGE_0);
+			writel(0xffff5cba, fd->fd_base + FLD_CV_FM_RANGE_1);
+			writel(0x00005ed5, fd->fd_base + FLD_CV_PM_RANGE_0);
+			writel(0xffff910d, fd->fd_base + FLD_CV_PM_RANGE_1);
+			writel(0x0000031e, fd->fd_base + FLD_BS_RANGE_0);
+			writel(0xfffffcae, fd->fd_base + FLD_BS_RANGE_1);
 
 			/* 6 steps */
 			writel(fd->fld_para->fld_step_pa[FLD_STEP_BLINK][14],
@@ -3574,7 +3570,7 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	}
 	return;
 nothing_out:
-	// Ensure that user mode does not receive an inappropriate result structure
+	/* Ensure that user mode does not receive an inappropriate result structure */
 	memset(&aie_cfg->fd_out, 0, sizeof(struct fd_result));
 }
 

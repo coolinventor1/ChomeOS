@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-//
-// Copyright (c) 2018 MediaTek Inc.
+/*
+ * Copyright (c) 2018 MediaTek Inc.
+ */
 
 #ifndef __MTK_AIE_H__
 #define __MTK_AIE_H__
@@ -16,13 +17,13 @@
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 
-// AIE 3.X
+/* AIE 3.X specific features */
 
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 #include "mtk-interconnect.h"
 #endif
 
-// AIE 3.X
+/* AIE 3.X DVFS and clock management */
 #define MTK_AIE_OPP_SET 1
 #define MTK_AIE_CLK_LEVEL_CNT 4
 
@@ -83,7 +84,7 @@
 #define RS_OUT_STRIDE1 19
 #define RS_OUT_X_Y_SIZE2 20
 #define RS_OUT_STRIDE2 21
-// AIE 3.X
+/* AIE 3.X RS configuration for MSB addresses */
 #define RS_CON_IN_BA_MSB 28
 #define RS_CON_OUT_BA_MSB 29
 
@@ -136,7 +137,7 @@
 #define FD_SRZ_VERT_STEP 50 /* AIE3.0 new */
 #define FD_SRZ_HORI_SUB_INT_OFST 51 /* AIE3.0 new */
 #define FD_SRZ_VERT_SUB_INT_OFST 52 /* AIE3.0 new */
-// AIE 3.X
+/* AIE 3.X FD configuration for MSB addresses */
 #define FD_CON_IN_BA_MSB 53
 #define FD_CON_OUT_BA_MSB 54
 #define FD_CON_KERNEL_BA_MSB 55
@@ -530,7 +531,7 @@
 #define MAGE_RST_NUM 2
 #define MINDIAN_RST_NUM 2
 
-// AIE 3.X
+/* AIE 3.X FLD configuration */
 #define FLD_FOREST 14
 #define FLD_POINT 500
 
@@ -584,8 +585,12 @@ struct aie_static_info {
 
 enum aie_state { STATE_NA = 0x0, STATE_INIT = 0x1, STATE_OPEN = 0x2 };
 
-// AIE 3.1
-enum aie_mode { FDMODE = 0, ATTRIBUTEMODE = 1, FLDMODE = 2};
+/* AIE 3.1 operation modes */
+enum aie_mode {
+	FDMODE = 0,		/* Face Detection */
+	ATTRIBUTEMODE = 1,	/* Attribute Detection (gender, race, etc.) */
+	FLDMODE = 2		/* Facial Landmark Detection */
+};
 
 enum aie_format {
 	FMT_NA = 0,
@@ -596,7 +601,7 @@ enum aie_format {
 	FMT_UYVY = 5,
 	FMT_VYUY = 6,
 	FMT_MONO = 7,
-	// AIE 3.X
+	/* AIE 3.X additional formats */
 	FMT_YUV420_2P = 8,
 	FMT_YUV420_1P = 9
 };
@@ -641,27 +646,27 @@ struct fd_result {
 };
 
 struct RACERESULT {
-	signed short RESULT[4][64]; // RESULT[Channel][Feature]
+	signed short RESULT[4][64]; /* RESULT[Channel][Feature] */
 };
 
 struct GENDERRESULT {
-	signed short RESULT[2][64]; // RESULT[Channel][Feature]
+	signed short RESULT[2][64]; /* RESULT[Channel][Feature] */
 };
 
 struct MERGED_RACERESULT {
-	signed short RESULT[4]; // RESULT[Feature]
+	signed short RESULT[4]; /* RESULT[Feature] */
 };
 
 struct MERGED_GENDERRESULT {
-	signed short RESULT[2]; // RESULT[Feature]
+	signed short RESULT[2]; /* RESULT[Feature] */
 };
 
 struct MERGED_AGERESULT {
-	signed short RESULT[2]; // RESULT[Feature]
+	signed short RESULT[2]; /* RESULT[Feature] */
 };
 
 struct MERGED_IS_INDIANRESULT {
-	signed short RESULT[2]; // RESULT[Feature]
+	signed short RESULT[2]; /* RESULT[Feature] */
 };
 
 struct attr_result {
@@ -673,7 +678,7 @@ struct attr_result {
 	struct MERGED_RACERESULT MERGED_RACE_RESULT;
 };
 
-// AIE 3.X
+/* AIE 3.X Facial Landmark Detection structures */
 struct FLD_LANDMARK {
 	u16 x;
 	u16 y;
@@ -701,14 +706,14 @@ struct aie_padding {
 	u32 up;
 };
 
-// AIE 3.X
+/* AIE 3.X FLD input parameters */
 struct fld_crop_rip_rop {
 	unsigned int fld_in_crop_x1;
 	unsigned int fld_in_crop_y1;
 	unsigned int fld_in_crop_x2;
 	unsigned int fld_in_crop_y2;
-	unsigned int fld_in_rip;
-	unsigned int fld_in_rop;
+	unsigned int fld_in_rip;	/* Rotation-invariant pose */
+	unsigned int fld_in_rop;	/* Rotation out-of-plane */
 } __packed;
 
 /* align v4l2 user space interface */
@@ -727,7 +732,7 @@ struct aie_enq_info {
 	int en_padding;
 	struct aie_padding src_padding;
 	unsigned int freq_level;
-	// AIE 3.X
+	/* AIE 3.X FLD parameters */
 	unsigned int fld_face_num;
 	struct fld_crop_rip_rop fld_input[FLD_MAX_FRAME];
 	u32 src_img_addr;
@@ -737,7 +742,7 @@ struct aie_enq_info {
 	u32 pose_version;
 	struct fd_result fd_out;
 	struct attr_result attr_out;
-// AIE 3.X
+	/* AIE 3.X FLD results */
 	struct fld_result fld_out[FLD_MAX_FRAME];
 	u32 irq_status;
 };
@@ -827,7 +832,7 @@ struct aie_fd_dma_para {
 	dma_addr_t race_out_hw_pa[MAX_ENQUE_FRAME_NUM];
 };
 
-// AIE 3.X
+/* AIE 3.X FLD DMA buffer parameters */
 struct aie_fd_fld_para {
 	void *fld_step_va[FLD_STEP_NUM][FLD_MAX_FRAME];
 	void *fld_output_va[FLD_MAX_FRAME];
@@ -869,7 +874,7 @@ struct user_param {
 	int en_padding;
 	struct aie_padding src_padding;
 	unsigned int freq_level;
-	// AIE 3.X
+	/* AIE 3.X FLD configuration */
 	unsigned int fld_face_num;
 	struct fld_crop_rip_rop fld_input[FLD_MAX_FRAME];
 } __packed;
@@ -880,7 +885,7 @@ struct fd_enq_param {
 	struct user_param user_param;
 } __packed;
 
-// AIE 3.X
+/* AIE 3.X DVFS and QoS support */
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 struct mtk_aie_dvfs {
 	struct device *dev;
@@ -945,7 +950,7 @@ struct mtk_aie_dev {
 	struct aie_attr_para *attr_para;
 	struct aie_fd_dma_para *dma_para;
 
-	// AIE 3.X
+	/* AIE 3.X FLD parameters */
 	struct aie_fd_fld_para *fld_para;
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 	struct mtk_aie_dvfs *dvfs_info;
@@ -971,8 +976,7 @@ struct mtk_aie_dev {
 
 	struct aie_reg_cfg reg_cfg;
 
-	// AIE 3.X
-	/* fld fw buffer */
+	/* AIE 3.X FLD firmware buffer */
 	struct media_device mdev;
 	struct video_device vfd;
 	struct aie_clocks aie_clk;
@@ -1005,8 +1009,7 @@ struct mtk_aie_dev {
 	unsigned int fd_attr_kernel_size;
 	unsigned int fd_attr_dma_max_size;
 	unsigned int fd_attr_dma_rst_max_size;
-	// AIE 3.X
-	/* fld size */
+	/* AIE 3.X FLD buffer sizes */
 	unsigned int fld_step_size;
 	unsigned int fld_out_size;
 

@@ -35,10 +35,10 @@
 static const struct mtk_aie_variant *mtk_aie_get_variant(struct device *dev);
 
 static struct clk_bulk_data aie_clks[] = {
-	{ .id = "IMG_IPE" },
-	{ .id = "IPE_FDVT" },
-	{ .id = "IPE_TOP" },
-	{ .id = "IPE_SMI_LARB12" },
+	{ .id = "img-ipe" },
+	{ .id = "ipe-fdvt" },
+	{ .id = "ipe-top" },
+	{ .id = "ipe-smi-larb12" },
 };
 
 #ifdef CONFIG_DEBUG_FS
@@ -198,15 +198,16 @@ static int mtk_aie_mmdvfs_init(struct mtk_aie_dev *fd)
 
 static void mtk_aie_mmdvfs_uninit(struct mtk_aie_dev *fd)
 {
-	int volt = 0;
+	if (!fd->dvfs_info)
+		return;
 
-	if (fd->dvfs_info) {
-		fd->dvfs_info->cur_volt = volt;
+	fd->dvfs_info->cur_volt = 0;
+	if (fd->dvfs_info->reg)
+		regulator_set_voltage(fd->dvfs_info->reg, 0, INT_MAX);
 
-		regulator_set_voltage(fd->dvfs_info->reg, volt, INT_MAX);
-
-		kfree(fd->dvfs_info);
-	}
+	dev_pm_opp_of_remove_table(fd->dvfs_info->dev);
+	kfree(fd->dvfs_info);
+	fd->dvfs_info = NULL;
 }
 
 static void mtk_aie_mmdvfs_set(struct mtk_aie_dev *fd, bool is_set,
@@ -264,30 +265,21 @@ static int mtk_aie_mmqos_init(struct mtk_aie_dev *fd)
 
 static void mtk_aie_mmqos_uninit(struct mtk_aie_dev *fd)
 {
-	int idx = 0;
+	int idx;
 
-	if (fd->qos_info) {
-		for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-			if (!fd->qos_info->qos_path[idx].path) {
-				dev_dbg(fd->qos_info->dev,
-					"[%s] path of idx(%d) is NULL\n",
-					__func__,
-					idx
-				);
-				continue;
-			}
-			dev_dbg(fd->qos_info->dev,
-				"[%s] idx=%d, path=%p, bw=%llu\n",
-				__func__,
-				idx,
-				fd->qos_info->qos_path[idx].path,
-				fd->qos_info->qos_path[idx].bw
-			);
-			fd->qos_info->qos_path[idx].bw = 0;
-			mtk_icc_set_bw(fd->qos_info->qos_path[idx].path, 0, 0);
-		}
-		kfree(fd->qos_info);
+	if (!fd->qos_info)
+		return;
+
+	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
+		if (!fd->qos_info->qos_path[idx].path)
+			continue;
+
+		fd->qos_info->qos_path[idx].bw = 0;
+		mtk_icc_set_bw(fd->qos_info->qos_path[idx].path, 0, 0);
 	}
+
+	kfree(fd->qos_info);
+	fd->qos_info = NULL;
 }
 
 static void mtk_aie_mmqos_set(struct mtk_aie_dev *fd, bool is_set)
@@ -1527,48 +1519,27 @@ static struct dentry *aie_debugfs_dump, *aie_debugfs_trigger,
 static int mtk_aie_debugfs_init(struct mtk_aie_dev *fd)
 {
 	aie_debugfs_root = debugfs_create_dir("mtk_aie", NULL);
-	if (!aie_debugfs_root)
-		return -ENOMEM;
 
-	aie_debugfs_dump = debugfs_create_file("dumpinfo",
-					       0444,
-					       aie_debugfs_root,
-					       fd,
-					       &aie_debug_dump_fops
-				);
-	if (!aie_debugfs_dump)
-		return -ENOMEM;
+	/* No need to check return value - debugfs is designed to gracefully handle errors */
+	aie_debugfs_dump = debugfs_create_file("dumpinfo", 0444,
+					       aie_debugfs_root, fd,
+					       &aie_debug_dump_fops);
 
-	aie_debugfs_trigger = debugfs_create_file("trigger_dump",
-						  0444,
-						  aie_debugfs_root,
-						  fd,
-						  &aie_debug_trigger_fops
-				);
-	if (!aie_debugfs_trigger)
-		return -ENOMEM;
+	aie_debugfs_trigger = debugfs_create_file("trigger_dump", 0444,
+						  aie_debugfs_root, fd,
+						  &aie_debug_trigger_fops);
 
 	srcdata.data = (void *)srcrawdata;
 	srcdata.size = AIE_DEBUG_RAW_DATA_SIZE;
 
-	aie_debugfs_srcdata = debugfs_create_blob("srcdata.raw",
-						  0444,
-						  aie_debugfs_root,
-						  &srcdata
-				);
-	if (!aie_debugfs_srcdata)
-		return -ENOMEM;
+	aie_debugfs_srcdata = debugfs_create_blob("srcdata.raw", 0444,
+						  aie_debugfs_root, &srcdata);
 
 	dstdata.data = (void *)dstrawdata;
 	dstdata.size = AIE_DEBUG_RAW_DATA_SIZE;
 
-	aie_debugfs_dstdata = debugfs_create_blob("dstdata.raw",
-						  0444,
-						  aie_debugfs_root,
-						  &dstdata
-				);
-	if (!aie_debugfs_dstdata)
-		return -ENOMEM;
+	aie_debugfs_dstdata = debugfs_create_blob("dstdata.raw", 0444,
+						  aie_debugfs_root, &dstdata);
 
 	fd->tr_info.dump_size = AIE_DUMP_BUFFER_SIZE;
 	fd->tr_info.dump_buffer =
@@ -1635,13 +1606,28 @@ static int mtk_aie_resource_init(struct mtk_aie_dev *fd)
 
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 	ret = mtk_aie_mmdvfs_init(fd);
-	if (ret)
-		return ret;
+	if (ret) {
+		dev_err(fd->dev, "failed to init mmdvfs: %d\n", ret);
+		goto err_destroy_wq;
+	}
 	ret = mtk_aie_mmqos_init(fd);
-	if (ret)
-		return ret;
+	if (ret) {
+		dev_err(fd->dev, "failed to init mmqos: %d\n", ret);
+		goto err_uninit_mmdvfs;
 	}
 #endif
+	return 0;
+
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
+err_uninit_mmdvfs:
+	mtk_aie_mmdvfs_uninit(fd);
+err_destroy_wq:
+#endif
+	destroy_workqueue(fd->frame_done_wq);
+	fd->frame_done_wq = NULL;
+	mutex_destroy(&fd->vfd_lock);
+	mutex_destroy(&fd->dev_lock);
+	mutex_destroy(&fd->fd_lock);
 	return ret;
 }
 
@@ -1732,22 +1718,27 @@ static int mtk_aie_probe(struct platform_device *pdev)
 
 	ret = mtk_aie_debugfs_init(fd);
 	if (ret)
-		goto err_free;
+		return ret;
 
 	ret = mtk_aie_resource_init(fd);
 	if (ret)
-		goto err_free;
+		goto err_debugfs_free;
+
 	pm_runtime_enable(dev);
+
 	ret = mtk_aie_dev_v4l2_init(fd);
 	if (ret)
-		goto err_free;
+		goto err_pm_disable;
+
 	dev_info(dev, "AIE : Success to %s\n", __func__);
 
 	return 0;
 
-err_free:
+err_pm_disable:
 	pm_runtime_disable(&pdev->dev);
 	mtk_aie_resource_free(pdev);
+err_debugfs_free:
+	mtk_aie_debugfs_free(pdev);
 
 	return ret;
 }
@@ -1760,10 +1751,6 @@ static int mtk_aie_remove(struct platform_device *pdev)
 	pm_runtime_disable(&pdev->dev);
 	mtk_aie_debugfs_free(pdev);
 	mtk_aie_resource_free(pdev);
-
-#ifdef CONFIG_DEBUG_FS
-	kfree(fd->tr_info.dump_buffer);
-#endif
 
 	return 0;
 }

@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3a994e_452d6a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-03-18T06:03:48Z",
+      "side": 1,
+      "message": "Right. I suppose if we will stop getting reports from 6.6 that can indicate that the fix is working",
+      "parentUuid": "ae864d3d_c267163f",
+      "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255bbffd_35861368",
@@ -102,6 +120,24 @@
       "writtenOn": "2026-03-18T05:57:12Z",
       "side": 1,
       "message": "Maybe add a warning here, so that we actually receive a report? I\u0027d vote on a regular WARN_ON(), because with WARN_ON_ONCE() we could possibly miss backtraces from some callers.",
+      "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3494d8bd_0445add3",
+        "filename": "fs/notify/fanotify/fanotify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-03-18T06:03:48Z",
+      "side": 1,
+      "message": "Yeah I was thinking about adding a pr_err(fanotify-dog: timeout) just to make it traceable",
+      "parentUuid": "255bbffd_35861368",
       "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

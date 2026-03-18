@@ -140,6 +140,24 @@
       "parentUuid": "255bbffd_35861368",
       "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "365e3617_c73c6c88",
+        "filename": "fs/notify/fanotify/fanotify.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-03-18T06:16:09Z",
+      "side": 1,
+      "message": "Hmm, so this has changed to `wait_event_state()` to fix suspend (freezable wait-event), and there is no `wait_event_state_timeout()`  somehow.",
+      "parentUuid": "3494d8bd_0445add3",
+      "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

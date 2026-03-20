@@ -8,6 +8,7 @@
  * (at your option) any later version.
  */
 #include <asm/unaligned.h>
+#include <linux/crc32.h>
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/firmware.h>
@@ -28,7 +29,13 @@
 
 #define DRIVER_VERSION			"3.0.11.0.260317"
 
+/* --------------------------------------------------------------------------
+ * Firmware
+ * --------------------------------------------------------------------------
+ */
 #define DEF_FW_REQUEST_PATH		"ilitek_fff1.bin"
+#define FW_BLOCK_INFO_NUM		17
+#define DEFINED_MODE_NUM		3
 
 /* --------------------------------------------------------------------------
  * Buffer / size / timeout
@@ -127,6 +134,58 @@ enum TP_FW_OPEN_METHOD {
 	REQUEST_FIRMWARE = 0,
 };
 
+enum TP_FW_BLOCK_NUM {
+	AP = 1,
+	DATA_BLOCK = 2,
+	TUNING = 3,
+	GESTURE = 4,
+	MP = 5,
+	DDI = 6,
+	TAG = 7,
+	PARA_BACKUP = 8,
+	RESERVE_BLOCK3 = 9,
+	PEN = 10,
+	RESERVE_BLOCK5 = 11,
+	RESERVE_BLOCK6 = 12,
+	RESERVE_BLOCK7 = 13,
+	RESERVE_BLOCK8 = 14,
+	RESERVE_BLOCK9 = 15,
+	RESERVE_BLOCK10 = 16,
+};
+
+enum TP_FW_BLOCK_MODES_NEED_UPGRADE {
+	NEED_UPGRADE_AP = 0,
+	NEED_UPGRADE_MP = 1,
+	NEED_UPGRADE_GESTURE = 2,
+};
+
+enum TP_FW_BLOCK_TAG {
+	BLOCK_TAG_AF = 0xAF,
+	BLOCK_TAG_B0 = 0xB0,
+	BLOCK_TAG_B2 = 0xB2,
+	BLOCK_TAG_SIGN = 0xEE,
+};
+
+struct flash_block_info {
+	char *name;
+	u32 start;
+	u32 end;
+	u32 len;
+	u32 mem_start;
+	u32 fix_mem_start;
+	u32 fix_mem_start_multi_buf[DEFINED_MODE_NUM];
+	u8 mode;
+};
+
+struct touch_fw_data {
+	u8 block_number;
+	u32 start_addr;
+	u32 end_addr;
+	u32 new_fw_cb;
+	int hex_tag;
+	int mapping_tag;
+};
+
 struct ilitek_ic_info {
 	u8 type;
 	u8 ver;
@@ -148,6 +207,8 @@ struct ilitek_ts_data {
 	struct device *dev;
 	struct ilitek_ic_info chip;
 	struct firmware tp_fw;
+	struct flash_block_info fbi[FW_BLOCK_INFO_NUM];
+	struct touch_fw_data tfd;
 
 	/* transfer buffer */
 	u8 *spi_tx;
@@ -175,6 +236,7 @@ struct ilitek_ts_data {
 	bool eng_flow;
 	bool fast_enter_ice_mode;
 	bool boot;
+	bool gesture_load_code;
 
 	char *md_fw_rq_path;
 
@@ -1019,6 +1081,226 @@ static int ili_cascade_reset_ctrl(struct ilitek_ts_data *ilits, int reset_mode, 
 	return ret;
 }
 
+static u32 HexToDec(char *phex, s32 len)
+{
+	u32 ret = 0, temp = 0, i;
+	s32 shift = (len - 1) * 4;
+
+	for (i = 0; i < len; shift -= 4, i++) {
+		if ((phex[i] >= '0') && (phex[i] <= '9'))
+			temp = phex[i] - '0';
+		else if ((phex[i] >= 'a') && (phex[i] <= 'f'))
+			temp = (phex[i] - 'a') + 10;
+		else if ((phex[i] >= 'A') && (phex[i] <= 'F'))
+			temp = (phex[i] - 'A') + 10;
+
+		ret |= (temp << shift);
+	}
+	return ret;
+}
+
+static int ilitek_fw_calc_file_crc(struct ilitek_ts_data *ilits, u8 *pfw)
+{
+	int i, block_num = 0;
+	u32 ex_addr, data_crc, file_crc;
+
+	for (i = 0; i < ARRAY_SIZE(ilits->fbi); i++) {
+		if (ilits->fbi[i].len >= MAX_HEX_FILE_SIZE) {
+			ILI_ERR("Content of fw file is invalid. (ilits->fbi[%d].len=0x%x)\n",
+				i, ilits->fbi[i].len);
+			return -1;
+		}
+
+		if (ilits->fbi[i].end <= 4)
+			continue;
+		block_num++;
+		ex_addr = ilits->fbi[i].end;
+		data_crc = crc32_be(0xFFFFFFFF, pfw + ilits->fbi[i].start, ilits->fbi[i].len - 4);
+		file_crc = get_unaligned_be32(&pfw[ex_addr - 3]);
+		ILI_DBG("data crc = %x, file crc = %x\n", data_crc, file_crc);
+		if (data_crc != file_crc) {
+			ILI_ERR("Content of fw file is broken. (%d, %x, %x)\n",
+				i, data_crc, file_crc);
+			return -1;
+		}
+	}
+
+	if (ilits->fbi[MP].end <= 1 * SZ_1K || ilits->fbi[AP].end <= 1 * SZ_1K ||
+			(block_num == 0)) {
+		ILI_ERR("fw broken. fbi[AP].end = 0x%x, fbi[MP].end = 0x%x, blk_num = %d\n",
+			ilits->fbi[AP].end, ilits->fbi[MP].end, block_num);
+		return -1;
+	}
+
+	ILI_INFO("Content of fw file is correct\n");
+	return 0;
+}
+
+static int ilitek_tddi_upgrade_mode_return(int hex_mode)
+{
+	int mode_need_upgrade = 0;
+
+	if (hex_mode != 0 && hex_mode <= DEFINED_MODE_NUM) {
+		mode_need_upgrade = hex_mode - 1;
+	} else {
+		if (hex_mode == 0) {
+			mode_need_upgrade = -2;
+			ILI_DBG("Number of B2 tag hex_mode is equal to 0!\n");
+		} else {
+			mode_need_upgrade = -1;
+			ILI_DBG("Number of B2 tag hex_mode is equal to %x!\n",
+				hex_mode);
+		}
+	}
+	return mode_need_upgrade;
+}
+
+static int ilitek_tddi_fw_hex_convert(struct ilitek_ts_data *ilits, u8 *phex, int size, u8 *pfw)
+{
+	/*
+	 * Variables:
+	 * block - parsed firmware block count
+	 * i/j/k - HEX parsing and data copy indices
+	 * m/n   - block info initialization indices
+	 * num   - block index from HEX tag
+	 * len   - HEX record data length
+	 * addr  - record address
+	 * type  - HEX record type
+	 * ex_addr - extended address
+	 * start_addr/end_addr - firmware address range
+	 * offset - line ending offset
+	 * b2_hex_mode - mode from B2 tag
+	 * mode_need_upgrade - upgrade mode index
+	 */
+	int block = 0;
+	u32 i = 0, j = 0, k = 0, m = 0, n = 0, num = 0;
+	u32 len = 0, addr = 0, type = 0;
+	u32 start_addr = 0x0, end_addr = 0x0, ex_addr = 0;
+	u32 offset;
+	int b2_hex_mode = 0;
+	int mode_need_upgrade = 0;
+
+	ilits->tfd.mapping_tag = -1;
+
+	memset(ilits->fbi, 0x0, sizeof(ilits->fbi));
+
+	for (m = 0; m < FW_BLOCK_INFO_NUM; m++) {
+		for (n = 0; n < DEFINED_MODE_NUM; n++)
+			ilits->fbi[m].fix_mem_start_multi_buf[n] = INT_MAX;
+	}
+
+	/* Parsing HEX file */
+	for (i = 0; i < size;) {
+		len = HexToDec(&phex[i + 1], 2);
+		addr = HexToDec(&phex[i + 3], 4);
+		type = HexToDec(&phex[i + 7], 2);
+
+		if (type == 0x04) {
+			ex_addr = HexToDec(&phex[i + 9], 4);
+		} else if (type == 0x02) {
+			ex_addr = HexToDec(&phex[i + 9], 4);
+			ex_addr = ex_addr >> 12;
+		} else if (type == BLOCK_TAG_AF) {
+			/* insert block info extracted from hex */
+			ilits->tfd.hex_tag = type;
+			if (ilits->tfd.hex_tag == BLOCK_TAG_AF)
+				num = HexToDec(&phex[i + 9 + 6 + 6], 2);
+			else
+				num = 0xFF;
+
+			if (num > (FW_BLOCK_INFO_NUM - 1)) {
+				ILI_ERR("ERROR! block num is larger than its define (%d, %d)\n",
+						num, FW_BLOCK_INFO_NUM - 1);
+				return -EINVAL;
+			}
+
+			ilits->fbi[num].start = HexToDec(&phex[i + 9], 6);
+			ilits->fbi[num].end = HexToDec(&phex[i + 9 + 6], 6);
+			ilits->fbi[num].fix_mem_start = INT_MAX;
+			ilits->fbi[num].len = ilits->fbi[num].end - ilits->fbi[num].start + 1;
+			ILI_DBG("Block[%d]: start_addr = %x, end = %x",
+				num, ilits->fbi[num].start, ilits->fbi[num].end);
+
+			if (num == GESTURE)
+				ilits->gesture_load_code = true;
+
+			block++;
+		} else if (type == BLOCK_TAG_B0 && ilits->tfd.hex_tag == BLOCK_TAG_AF) {
+			if (ilits->tfd.mapping_tag != type)
+				ilits->tfd.mapping_tag = type;
+
+			num = HexToDec(&phex[i + 9 + 6], 2);
+
+			if (num > (FW_BLOCK_INFO_NUM - 1)) {
+				ILI_ERR("ERROR! block num is larger than its define (%d, %d)\n",
+						num, FW_BLOCK_INFO_NUM - 1);
+				return -EINVAL;
+			}
+
+			ilits->fbi[num].fix_mem_start = HexToDec(&phex[i + 9], 6);
+			ILI_DBG("Tag 0xB0: change Block[%d] to addr = 0x%x\n",
+				num,
+				ilits->fbi[num].fix_mem_start);
+		} else if (type == BLOCK_TAG_B2 && ilits->tfd.hex_tag == BLOCK_TAG_AF) {
+			if (ilits->tfd.mapping_tag != type)
+				ilits->tfd.mapping_tag = type;
+
+			b2_hex_mode = HexToDec(&phex[i + 9 + 6], 2);
+			num = HexToDec(&phex[i + 9 + 6 + 2], 2);
+			if (num > (FW_BLOCK_INFO_NUM - 1)) {
+				ILI_ERR("[b2] block num is larger than its define (%d, %d)\n",
+						num, FW_BLOCK_INFO_NUM - 1);
+				return -EINVAL;
+			}
+			mode_need_upgrade = ilitek_tddi_upgrade_mode_return(b2_hex_mode);
+			if (mode_need_upgrade == -2) {
+				ILI_DBG("mode_need_upgrade is equal to -2, end!\n");
+				break;
+			} else if (mode_need_upgrade == -1) {
+				ILI_ERR("Number of B2 Tag block is invalid, abort!\n");
+				return -EINVAL;
+			}
+			ilits->fbi[num].mode |= 0x01 << mode_need_upgrade;
+			ilits->fbi[num].fix_mem_start_multi_buf[mode_need_upgrade] =
+				HexToDec(&phex[i + 9], 6);
+			ILI_DBG("Tag 0xB2: change Block[%d] to addr = 0x%x , mode = %d\n",
+				num,
+				ilits->fbi[num].fix_mem_start_multi_buf[mode_need_upgrade],
+				b2_hex_mode);
+		}
+
+		addr = addr + (ex_addr << 16);
+
+		if (phex[i + 1 + 2 + 4 + 2 + (len * 2) + 2] == 0x0D)
+			offset = 2;
+		else
+			offset = 1;
+
+		if (addr >= MAX_HEX_FILE_SIZE) {
+			ILI_ERR("Invalid hex format %d\n", addr);
+			return -1;
+		}
+
+		if (type == 0x00) {
+			end_addr = addr + len;
+			if (addr < start_addr)
+				start_addr = addr;
+			/* fill data */
+			for (j = 0, k = 0; j < (len * 2); j += 2, k++)
+				pfw[addr + k] = HexToDec(&phex[i + 9 + j], 2);
+		}
+		i += 1 + 2 + 4 + 2 + (len * 2) + 2 + offset;
+	}
+
+	if (ilitek_fw_calc_file_crc(ilits, pfw) < 0)
+		return -1;
+
+	ilits->tfd.start_addr = start_addr;
+	ilits->tfd.end_addr = end_addr;
+	ilits->tfd.block_number = block;
+	return 0;
+}
+
 static int ilitek_tdd_fw_hex_open(struct ilitek_ts_data *ilits, u8 op, u8 *pfw)
 {
 	int ret = 0, fsize = 0;
@@ -1075,10 +1357,171 @@ static int ilitek_tdd_fw_hex_open(struct ilitek_ts_data *ilits, u8 op, u8 *pfw)
 		goto out;
 	}
 
+	/* Convert hex and copy data from tp_fw.data to pfw */
+	if (ilitek_tddi_fw_hex_convert(ilits,
+			(u8 *)ilits->tp_fw.data, ilits->tp_fw.size, pfw) < 0) {
+		ILI_ERR("Convert hex file failed\n");
+		ret = -EINVAL;
+	}
+
 out:
 	vfree(ilits->tp_fw.data);
 	ilits->tp_fw.data = NULL;
 	return ret;
+}
+
+static int ilitek_tddi_fw_update_block_info(struct ilitek_ts_data *ilits, u8 *pfw)
+{
+	u32 ges_area_section = 0, ges_info_addr = 0;
+	u32 ges_fw_start = 0, ges_fw_end = 0, ges_mem_start_recalculate = 0;
+	u32 ap_end = 0, ap_len = 0;
+	u32 blk_iram_addr_default = 0;
+	int i = 0, j = 0;
+
+	if (ilits->tfd.hex_tag != BLOCK_TAG_AF) {
+		ILI_ERR("HEX TAG is invalid (0x%X)\n", ilits->tfd.hex_tag);
+		return -EINVAL;
+	}
+
+	/* Parsing gesture info form AP code */
+	ges_info_addr = (ilits->fbi[AP].end + 1 - 60);
+	ges_area_section = get_unaligned_le32(&pfw[ges_info_addr]);
+	ges_mem_start_recalculate = get_unaligned_le32(&pfw[ges_info_addr + 4]);
+	ap_end = get_unaligned_le32(&pfw[ges_info_addr + 8]);
+
+	if (ap_end != ges_mem_start_recalculate)
+		ap_len = ap_end - ges_mem_start_recalculate + 1;
+
+	ges_fw_start = get_unaligned_le32(&pfw[ges_info_addr + 12]);
+	ges_fw_end   = get_unaligned_le32(&pfw[ges_info_addr + 16]);
+
+	if (ges_fw_end != ges_fw_start)
+		ilits->fbi[GESTURE].len = ges_fw_end - ges_fw_start;
+
+	/* update gesture address */
+	ilits->fbi[GESTURE].start = ges_fw_start;
+
+	ILI_INFO("==== gesture loader info ====\n");
+	ILI_INFO("to ap_addr, start = 0x%x, ap_end = 0x%x, ap_len = 0x%x\n",
+		ges_mem_start_recalculate,
+		ap_end, ap_len);
+	ILI_INFO("hex_addr, start = 0x%x, ges_end = 0x%x, ges_len = 0x%x, ges_area = 0x%x\n",
+		ges_fw_start,
+		ges_fw_end,
+		ilits->fbi[GESTURE].len, ges_area_section);
+	ILI_INFO("=============================\n");
+
+	if (ilits->tfd.mapping_tag == BLOCK_TAG_B0) {
+
+		ilits->fbi[AP].mem_start =
+				(ilits->fbi[AP].fix_mem_start != INT_MAX) ?
+				ilits->fbi[AP].fix_mem_start : 0;
+		ilits->fbi[DATA_BLOCK].mem_start =
+			(ilits->fbi[DATA_BLOCK].fix_mem_start != INT_MAX) ?
+			ilits->fbi[DATA_BLOCK].fix_mem_start :
+			DLM_START_ADDRESS;
+		ilits->fbi[TUNING].mem_start =
+			(ilits->fbi[TUNING].fix_mem_start != INT_MAX) ?
+			ilits->fbi[TUNING].fix_mem_start :
+			ilits->fbi[DATA_BLOCK].mem_start + ilits->fbi[DATA_BLOCK].len;
+		ilits->fbi[MP].mem_start =
+			(ilits->fbi[MP].fix_mem_start != INT_MAX) ?
+			ilits->fbi[MP].fix_mem_start :
+			0;
+		ilits->fbi[GESTURE].mem_start = ges_mem_start_recalculate;
+		ilits->fbi[TAG].mem_start =
+			(ilits->fbi[TAG].fix_mem_start != INT_MAX) ?
+			ilits->fbi[TAG].fix_mem_start :
+			0;
+		ilits->fbi[PARA_BACKUP].mem_start =
+			(ilits->fbi[PARA_BACKUP].fix_mem_start != INT_MAX) ?
+			ilits->fbi[PARA_BACKUP].fix_mem_start :
+			0;
+		ilits->fbi[DDI].mem_start =
+			(ilits->fbi[DDI].fix_mem_start != INT_MAX) ?
+			ilits->fbi[DDI].fix_mem_start :
+			0;
+		ilits->fbi[PEN].mem_start =
+			(ilits->fbi[PEN].fix_mem_start != INT_MAX) ?
+			ilits->fbi[PEN].fix_mem_start :
+			0;
+
+		/* upgrade mode define */
+		ilits->fbi[DATA_BLOCK].mode =
+			ilits->fbi[AP].mode =
+			ilits->fbi[TUNING].mode =
+			ilits->fbi[PEN].mode =
+			0x01 << NEED_UPGRADE_AP;
+		ilits->fbi[MP].mode = 0x01 << NEED_UPGRADE_MP;
+		ilits->fbi[GESTURE].mode = 0x01 << NEED_UPGRADE_GESTURE;
+
+		for (i = 0; i < FW_BLOCK_INFO_NUM; i++) {
+			ilits->fbi[i].name = "UNDEFINED";
+			for (j = 0; j < DEFINED_MODE_NUM; j++) {
+				if (ilits->fbi[i].mode & (0x01 << j) && (ilits->fbi[i].len != 0))
+					ilits->fbi[i].fix_mem_start_multi_buf[j] =
+						ilits->fbi[i].mem_start;
+			}
+		}
+	} else if (ilits->tfd.mapping_tag == BLOCK_TAG_B2) {
+		for (i = 0; i < FW_BLOCK_INFO_NUM; i++) {
+			ilits->fbi[i].name = "UNDEFINED";
+			for (j = 0; j < DEFINED_MODE_NUM; j++) {
+				if (ilits->fbi[i].mode & (0x01 << j)) {
+					switch (i) {
+					case DATA_BLOCK:
+						blk_iram_addr_default = DLM_START_ADDRESS;
+						break;
+					case TUNING:
+						blk_iram_addr_default =
+							ilits->fbi[DATA_BLOCK].fix_mem_start_multi_buf[j] +
+							ilits->fbi[DATA_BLOCK].len;
+						break;
+					case GESTURE:
+						blk_iram_addr_default = 0;
+						ilits->fbi[i].fix_mem_start_multi_buf[j] =
+							ges_mem_start_recalculate;
+						break;
+					default:
+						blk_iram_addr_default = 0;
+						break;
+					}
+					ilits->fbi[i].fix_mem_start_multi_buf[j] =
+						(ilits->fbi[i].fix_mem_start_multi_buf[j] !=
+						INT_MAX) ?
+						ilits->fbi[i].fix_mem_start_multi_buf[j] :
+						blk_iram_addr_default;
+				}
+			}
+		}
+	}
+
+	ILI_INFO("=======================update block mem_start over=======================");
+	for (i = 0; i < FW_BLOCK_INFO_NUM; i++) {
+		ILI_INFO("block[%d]: ap=0x%x, mp=0x%x, gest=0x%x\n",
+			i,
+			ilits->fbi[i].fix_mem_start_multi_buf[NEED_UPGRADE_AP],
+			ilits->fbi[i].fix_mem_start_multi_buf[NEED_UPGRADE_MP],
+			ilits->fbi[i].fix_mem_start_multi_buf[NEED_UPGRADE_GESTURE]);
+	}
+	ILI_INFO("===========================================================");
+
+	ilits->fbi[AP].name = "AP";
+	ilits->fbi[DATA_BLOCK].name = "DATA_BLOCK";
+	ilits->fbi[TUNING].name = "TUNING";
+	ilits->fbi[MP].name = "MP";
+	ilits->fbi[GESTURE].name = "GESTURE";
+	ilits->fbi[TAG].name = "TAG";
+	ilits->fbi[PARA_BACKUP].name = "PARA_BACKUP";
+	ilits->fbi[DDI].name = "DDI";
+	ilits->fbi[PEN].name = "PEN";
+
+	/* calculate update address */
+	ILI_INFO("new firmware ap version = 0x%x\n", ilits->tfd.new_fw_cb);
+	ILI_INFO("start_addr = 0x%06x, end_addr = 0x%06x, block num = %d\n",
+		ilits->tfd.start_addr, ilits->tfd.end_addr, ilits->tfd.block_number);
+
+	return 0;
 }
 
 static u8 ili_chip_id_translate_to_ascii(u8 data)
@@ -1098,6 +1541,7 @@ static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
 	int ret = 0;
 
 	if (!ilits->boot || !ilits->ilitek_pfw) {
+		ilits->gesture_load_code = false;
 
 		if (!ilits->ilitek_pfw) {
 			ilits->ilitek_pfw = vmalloc(MAX_HEX_FILE_SIZE);
@@ -1113,6 +1557,11 @@ static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
 		if (ilitek_tdd_fw_hex_open(ilits, op, ilits->ilitek_pfw) < 0) {
 			ILI_ERR("Open hex file fail\n");
 			ret = -ENOENT;
+			goto out;
+		}
+
+		if (ilitek_tddi_fw_update_block_info(ilits, ilits->ilitek_pfw) < 0) {
+			ret = -EINVAL;
 			goto out;
 		}
 	}

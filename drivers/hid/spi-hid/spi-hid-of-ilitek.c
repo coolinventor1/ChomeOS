@@ -25,6 +25,8 @@
 #define DISABLE				0
 #define ENABLE				1
 
+#define DRIVER_VERSION			"3.0.11.0.260317"
+
 /* --------------------------------------------------------------------------
  * Buffer / size / timeout
  * --------------------------------------------------------------------------
@@ -58,12 +60,36 @@
  * --------------------------------------------------------------------------
  */
 #define CMD_MODE_EN_REG        0x6202C
+#define DLM_START_ADDRESS      0x20610
 #define ICE_HEADER_REG         0x44000
 #define MSPI_REG               0x62084
 #define MS_MISO_SEL_REG        0x62021
 #define SINGLE_TO_QUAL_REG     0x6202C
+#define TDDI_ANA_ID_ADDR       0x400A4
+#define TDDI_CHIP_RESET_ADDR   0x40050
+#define TDDI_OTP_ID_ADDR       0x400A0
+#define TDDI_PC_COUNTER_ADDR   0x44008
+#define TDDI_PC_LATCH_ADDR     0x51010
+#define TDDI_PID_ADDR          0x4009C
+#define TDDI_SECOND_PID_ADDR   0x40098
+#define WDT9_DUMMY2            0x51024
 
 #define MSPI_REG_BYPASS_OFF		BIT(0)
+
+#define TDDI_WHOLE_CHIP_RST_WITH_FLASH_KEY			0x00019878
+#define TDDI_WHOLE_CHIP_RST_WITHOUT_FLASH_KEY		0xA0019878
+#define TDDI_WHOLE_CHIP_RST_WITHOUT_FLASH_PRE_KEY	0xA0009878
+
+/* --------------------------------------------------------------------------
+ * runtime
+ * --------------------------------------------------------------------------
+ */
+#define DATA_FORMAT_DEMO							0
+#define EDGE_DELAY_FOR_FAST_ENTER_ICE				10
+#define ENTER_ICE_MODE_RETRY_COUNT					5
+#define POSITION_PEN_TYPE_OFF						0x03
+#define POSITION_PEN_TYPE_ON						0x00
+
 /* --------------------------------------------------------------------------
  * Logging
  * --------------------------------------------------------------------------
@@ -87,23 +113,62 @@ enum CASCADE_MODE {
 	BOTH,
 };
 
+enum TP_RST_METHOD {
+	TP_IC_WHOLE_RST_WITH_FLASH = 0,
+	TP_IC_WHOLE_RST_WITHOUT_FLASH,
+	TP_HW_RST_ONLY,
+};
+
+struct ilitek_ic_info {
+	u8 type;
+	u8 ver;
+	u32 id;
+	u8 slave_ver;
+	u16 slave_id;
+	u32 slave_pid;
+	u32 slave_second_pid;
+	u32 pid;
+	u32 second_pid;
+	u32 otp_id;
+	u32 ana_id;
+	u32 reset_key;
+	u8 product_id[8];
+};
+
 struct ilitek_ts_data {
 	struct spi_device *spi;
 	struct device *dev;
+	struct ilitek_ic_info chip;
 
 	/* transfer buffer */
 	u8 *spi_tx;
 	u8 *spi_rx;
 
 	u8 spi_ms_mode;
+	/* pen / report */
+	u8 PenType;
+	u8 report_type;
+	u8 pen_data_mode;
+	u8 touch_num;
+
+	/* mode */
+	int actual_tp_mode;
+	int tp_data_mode;
+	int tp_data_format;
+	/* runtime */
+	int reset;
+	int rst_edge_delay;
 
 	bool skip_sync_cmd;
 	bool change_ice_key;
+	bool eng_flow;
+	bool fast_enter_ice_mode;
 
 	/* sync */
 	atomic_t ice_stat;
 	atomic_t stop_sync_stat;
 	atomic_t spi_slave_write_mcu_on;
+	atomic_t tp_reset;
 
 	/* ops */
 	int (*spi_write_then_read)(struct ilitek_ts_data *ilits,
@@ -802,6 +867,156 @@ static int ili_ice_mode_ctrl_by_mode_spi(struct ilitek_ts_data *ilits,
 	return ret;
 }
 
+static int ili_ic_whole_reset(struct ilitek_ts_data *ilits, bool mcu, bool withflash)
+{
+	int ret = 0, rst_edge_delay = 0;
+	bool ice = atomic_read(&ilits->ice_stat);
+
+	if (withflash)
+		ilits->chip.reset_key = TDDI_WHOLE_CHIP_RST_WITH_FLASH_KEY;
+	else
+		ilits->chip.reset_key = TDDI_WHOLE_CHIP_RST_WITHOUT_FLASH_KEY;
+
+	if (!ice)
+		ilits->ice_mode_ctrl(ilits, ENABLE, mcu, BOTH);
+
+	if (!withflash)
+		ili_ice_mode_write_by_mode(ilits,
+			TDDI_CHIP_RESET_ADDR,
+			TDDI_WHOLE_CHIP_RST_WITHOUT_FLASH_PRE_KEY,
+			sizeof(u32),
+			BOTH);
+
+	ILI_INFO("ic whole reset key = 0x%x, edge_delay = %d, withflash = %d\n",
+		ilits->chip.reset_key, ilits->rst_edge_delay, withflash);
+
+	ret = ili_ice_mode_write_by_mode(ilits,
+			TDDI_CHIP_RESET_ADDR,
+			ilits->chip.reset_key,
+			sizeof(u32),
+			BOTH);
+	if (ret < 0) {
+		ILI_ERR("ic whole reset failed\n");
+		/*only fail need disable ice*/
+		if (!ice)
+			ilits->ice_mode_ctrl(ilits, DISABLE, mcu, BOTH);
+	} else {
+		/* Need accurate power sequence, do not change it to msleep */
+		if (ilits->fast_enter_ice_mode) {
+			rst_edge_delay = ilits->rst_edge_delay;
+			ilits->rst_edge_delay = EDGE_DELAY_FOR_FAST_ENTER_ICE;
+			ILI_INFO("fast_enter_ice_mode = %d, modified edge_delay = %d\n",
+				ilits->fast_enter_ice_mode,
+				ilits->rst_edge_delay);
+		}
+		mdelay(ilits->rst_edge_delay);
+		if (ilits->fast_enter_ice_mode)
+			ilits->rst_edge_delay = rst_edge_delay;
+	}
+
+	return ret;
+}
+
+static void ili_tp_reset(struct ilitek_ts_data *ilits)
+{
+	struct spi_hid_of_ilitek_config *conf =
+				container_of(ilits, struct spi_hid_of_ilitek_config, ilits);
+	int rst_edge_delay = 0;
+
+	if (ilits->fast_enter_ice_mode) {
+		rst_edge_delay = ilits->rst_edge_delay;
+		ilits->rst_edge_delay = EDGE_DELAY_FOR_FAST_ENTER_ICE;
+	}
+
+	ILI_INFO("reset edge delay = %d ms\n", ilits->rst_edge_delay);
+
+	/* Reset sequence: HIGH LOW HIGH */
+	gpiod_direction_output(conf->reset_gpio, 1);
+	mdelay(1);
+	gpiod_set_value(conf->reset_gpio, 0);
+	mdelay(5);
+	gpiod_set_value(conf->reset_gpio, 1);
+	mdelay(ilits->rst_edge_delay);
+	if (ilits->fast_enter_ice_mode)
+		ilits->rst_edge_delay = rst_edge_delay;
+}
+
+static int ili_reset_ctrl(struct ilitek_ts_data *ilits, int mode)
+{
+	int ret = 0;
+
+	atomic_set(&ilits->tp_reset, ENABLE);
+
+	switch (mode) {
+	case TP_IC_WHOLE_RST_WITH_FLASH:
+		ILI_INFO("TP IC whole RST\n");
+		ret = ili_ic_whole_reset(ilits, DISABLE, ENABLE);
+		if (ret < 0)
+			ILI_ERR("IC whole reset failed\n");
+		break;
+	case TP_IC_WHOLE_RST_WITHOUT_FLASH:
+		ILI_INFO("TP IC whole RST without flash\n");
+		ret = ili_ic_whole_reset(ilits, DISABLE, DISABLE);
+		if (ret < 0)
+			ILI_ERR("IC whole reset without flash failed\n");
+		break;
+	case TP_HW_RST_ONLY:
+		ILI_INFO("TP HW RST\n");
+		ili_tp_reset(ilits);
+		break;
+	default:
+		ILI_ERR("Unknown reset mode, %d\n", mode);
+		ret = -EINVAL;
+		break;
+	}
+
+	atomic_set(&ilits->ice_stat, DISABLE);
+
+	if (ilits->fast_enter_ice_mode)
+		ilits->fast_enter_ice_mode = false;
+
+	ilits->tp_data_format = DATA_FORMAT_DEMO;
+	ILI_INFO("TP mode = %d, format = %d\n", ilits->actual_tp_mode, ilits->tp_data_format);
+
+	if (ilits->PenType == POSITION_PEN_TYPE_ON) {
+		ILI_INFO("Pen Type = 0x%X, Max Touch Num = %d, Pen Data Mode = %d\n",
+			ilits->report_type,
+			ilits->touch_num,
+			ilits->pen_data_mode);
+	}
+
+	atomic_set(&ilits->tp_reset, DISABLE);
+	return ret;
+}
+
+static int ili_cascade_reset_ctrl(struct ilitek_ts_data *ilits, int reset_mode, bool enter_ice)
+{
+	int ret = 0;
+
+	if (ili_reset_ctrl(ilits, reset_mode) < 0) {
+		ILI_ERR("TP Reset failed during init\n");
+		ret = -EIO;
+	}
+
+	/* No need start sync cmd after reset. */
+	atomic_set(&ilits->stop_sync_stat, DISABLE);
+	ILI_DBG("Set atomic sync stat = %d\n", atomic_read(&ilits->stop_sync_stat));
+
+	return ret;
+}
+
+static u8 ili_chip_id_translate_to_ascii(u8 data)
+{
+	u8 ret = 0;
+
+	if (data >= 0 && data <= 9)
+		ret = data + 48;
+	else if (data >= 0x0A && data <= 0x23)
+		ret = data - 0x0A + 65;
+
+	return ret;
+}
+
 static int ili_core_spi_setup(struct ilitek_ts_data *ilits, int num)
 {
 	u32 freq[] = {
@@ -836,6 +1051,168 @@ static int ili_core_spi_setup(struct ilitek_ts_data *ilits, int num)
 	return 0;
 }
 
+static int ili_ic_dummy_check(struct ilitek_ts_data *ilits)
+{
+	int ret = 0;
+	u32 wdata = 0xA55A5AA5;
+	u32 rdata = 0;
+	int i = 0;
+
+	if (!atomic_read(&ilits->ice_stat)) {
+		ILI_ERR("ice mode doesn't enable\n");
+		return -1;
+	}
+
+	for (i = 0; i < 3; i++) {
+		if (ili_ice_mode_write(ilits, WDT9_DUMMY2, wdata, sizeof(u32)) < 0)
+			ILI_ERR("Write dummy error\n");
+
+		if (ili_ice_mode_read(ilits, WDT9_DUMMY2, &rdata, sizeof(u32)) < 0)
+			ILI_ERR("Read dummy error\n");
+
+		if (rdata == wdata || rdata == (u32)-wdata) {
+			if (rdata == -wdata)
+				ilits->eng_flow = true;
+			else
+				ilits->eng_flow = false;
+
+			break;
+		}
+		mdelay(30);
+	}
+	if (i >= 3) {
+		ILI_ERR("Dummy check incorrect, rdata = %x wdata = %x\n",
+			rdata, wdata);
+		return -1;
+	}
+	ILI_INFO("Ilitek IC check successe ilits->eng_flow = %d\n",
+		 ilits->eng_flow);
+
+	return ret;
+}
+
+static int ili_ic_get_info(struct ilitek_ts_data *ilits)
+{
+	int ret = 0;
+	u8 tmp1 = 0, tmp2 = 0;
+
+	if (!atomic_read(&ilits->ice_stat)) {
+		ILI_ERR("ice mode doesn't enable\n");
+		return -1;
+	}
+
+	if (ili_ice_mode_read(ilits, TDDI_PID_ADDR, &ilits->chip.pid,
+				  sizeof(u32)) < 0)
+		ILI_ERR("Read chip pid error\n");
+
+	if (((ilits->chip.pid >> 28) & 0xF) == 0xF) {
+		/* Need to Read Second Chip ID */
+		if (ili_ice_mode_read(ilits,
+				TDDI_SECOND_PID_ADDR,
+				&ilits->chip.second_pid,
+				sizeof(u32)) < 0)
+			ILI_ERR("Read second chip pid error\n");
+
+		ilits->chip.id =
+			((ilits->chip.second_pid & 0x0000FFFF) << 12) +
+			((ilits->chip.pid & 0x0FFF0000) >> 16);
+
+		tmp1 = (ilits->chip.second_pid & 0xFF00) >> 8;
+		tmp2 = (ilits->chip.pid & 0x00FF0000) >> 16;
+		tmp1 = ili_chip_id_translate_to_ascii(tmp1);
+		tmp2 = ili_chip_id_translate_to_ascii(tmp2);
+		if (tmp1 == 0 || tmp2 == 0)
+			ILI_ERR("Chip id translate error\n");
+		snprintf(ilits->chip.product_id,
+				sizeof(ilits->chip.product_id),
+				"%c%02X%X%c",
+				tmp1,
+				ilits->chip.second_pid & 0xFF,
+				(ilits->chip.pid & 0x0F000000) >> 24,
+				tmp2);
+	} else {
+		ilits->chip.id = ilits->chip.pid >> 16;
+		snprintf(ilits->chip.product_id,
+				sizeof(ilits->chip.product_id),
+				"%04X",
+				ilits->chip.id);
+	}
+
+	if (ili_ice_mode_read(ilits, TDDI_OTP_ID_ADDR, &ilits->chip.otp_id,
+				  sizeof(u32)) < 0)
+		ILI_ERR("Read otp id error\n");
+	if (ili_ice_mode_read(ilits, TDDI_ANA_ID_ADDR, &ilits->chip.ana_id,
+				  sizeof(u32)) < 0)
+		ILI_ERR("Read ana id error\n");
+
+	ilits->chip.type = (ilits->chip.pid & 0x0000FF00) >> 8;
+	ilits->chip.ver = ilits->chip.pid & 0xFF;
+	ilits->chip.otp_id &= 0xFF;
+	ilits->chip.ana_id &= 0xFF;
+
+	ILI_INFO("CHIP ID = %s\n", ilits->chip.product_id);
+
+	ILI_INFO("ILITEK CHIP found.\n");
+
+	ilits->chip.reset_key = TDDI_WHOLE_CHIP_RST_WITH_FLASH_KEY;
+
+	return ret;
+}
+
+static int ili_cascade_ic_get_info(struct ilitek_ts_data *ilits,
+	bool enter_ice, bool exit_ice, bool mcu, bool reset)
+{
+	int ret = 0;
+	bool needSecondSlaveChipID = false;
+
+	if (enter_ice)
+		ilits->ice_mode_ctrl(ilits, ENABLE, mcu, BOTH);
+
+	ili_ic_get_info(ilits);
+
+	ili_spi_ice_mode_read(ilits, TDDI_PID_ADDR, &ilits->chip.slave_pid, sizeof(u32), SLAVE);
+
+	if (((ilits->chip.slave_pid >> 28) & 0xF) == 0xF) {
+		needSecondSlaveChipID = true;
+		ili_spi_ice_mode_read(ilits,
+				TDDI_SECOND_PID_ADDR,
+				&ilits->chip.slave_second_pid,
+				sizeof(u32),
+				SLAVE);
+	}
+
+	/* set mspi 0 */
+	if (ili_ice_mode_write_by_mode(ilits, MSPI_REG, 0x00, 1, MASTER) < 0)
+		ILI_ERR("Failed to write MSPI_REG in ice mode\n");
+
+	if (exit_ice) {
+		if (reset)
+			ili_cascade_reset_ctrl(ilits, TP_IC_WHOLE_RST_WITHOUT_FLASH, false);
+		else
+			ilits->ice_mode_ctrl(ilits, DISABLE, mcu, BOTH);
+	}
+
+	ilits->chip.slave_id = ilits->chip.slave_pid >> 16;
+
+	/* Compare chip id and chip type.*/
+	if (((ilits->chip.pid & 0xFFFFFF00) !=
+			(ilits->chip.slave_pid & 0xFFFFFF00)) ||
+		(needSecondSlaveChipID &&
+			((ilits->chip.second_pid & 0xFFFF) !=
+				(ilits->chip.slave_second_pid & 0xFFFF)))) {
+		ILI_ERR("slave chip pid different from master\n");
+		ret = -EINVAL;
+	}
+
+	ILI_INFO("read slave chip pid = 0x%X, chip id = 0x%X\n",
+		ilits->chip.slave_pid, ilits->chip.slave_id);
+	if (needSecondSlaveChipID)
+		ILI_INFO("read slave second chip pid = 0x%X\n",
+			ilits->chip.second_pid);
+
+	return ret;
+}
+
 static void ili_dev_remove(void *data)
 {
 	struct ilitek_ts_data *ilits = data;
@@ -844,6 +1221,58 @@ static void ili_dev_remove(void *data)
 		return;
 
 	ILI_INFO("Remove TP device\n");
+}
+
+static int ili_tddi_init(struct ilitek_ts_data *ilits)
+{
+	int ret = 0, retry = ENTER_ICE_MODE_RETRY_COUNT;
+
+	ILI_INFO("driver version = %s\n", DRIVER_VERSION);
+
+	atomic_set(&ilits->ice_stat, DISABLE);
+	atomic_set(&ilits->tp_reset, DISABLE);
+	atomic_set(&ilits->spi_slave_write_mcu_on, ENABLE);
+
+	ilits->tp_data_format = DATA_FORMAT_DEMO;
+	ilits->PenType = POSITION_PEN_TYPE_OFF;
+
+	/* Must do hw reset once in first time for work normally if tp reset is available */
+	/* Ensure to fw not running */
+	ilits->fast_enter_ice_mode = true;
+
+	if (ili_cascade_reset_ctrl(ilits, ilits->reset, true) < 0)
+		ILI_ERR("TP Reset failed during init\n");
+	/*
+	 * This status of ice enable will be reset until process of fw upgrade runs.
+	 * it might cause unknown problems if we disable ice mode without any
+	 * codes inside touch ic.
+	 */
+	do {
+		if (ilits->ice_mode_ctrl(ilits, ENABLE, DISABLE, BOTH) < 0)
+			ILI_ERR("Failed to enable ice mode during %s\n", __func__);
+
+		ret = ili_ic_dummy_check(ilits);
+		if (ret == 0)
+			break;
+
+		if (ilits->ice_mode_ctrl(ilits, DISABLE, DISABLE, BOTH) < 0)
+			ILI_ERR("Failed to disable ice mode during %s\n", __func__);
+
+		msleep(1000); //Add 1-second retry delay to avoid 4-second WDT conflict
+
+		retry--;
+		ILI_INFO("IC dummy check retry = %d\n", retry);
+	} while (retry > 0);
+
+	if (retry <= 0) {
+		ILI_ERR("Not found ilitek chip\n");
+		return -ENODEV;
+	}
+
+	if (ili_cascade_ic_get_info(ilits, false, false, false, false) < 0)
+		ILI_ERR("SLAVE Chip info is incorrect\n");
+
+	return 0;
 }
 
 static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device *spi)
@@ -869,10 +1298,23 @@ static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device 
 	ilits->ice_mode_ctrl = ili_ice_mode_ctrl_by_mode_spi;
 	ilits->spi_ms_mode = MASTER;
 	ilits->skip_sync_cmd = DISABLE;
+	ilits->tp_data_format = DATA_FORMAT_DEMO;
+	ilits->reset = TP_HW_RST_ONLY;
+	ilits->rst_edge_delay = 10;
 
 	ret = ili_core_spi_setup(ilits, SPI_CLK);
 	if (ret < 0)
 		return ret;
+
+	ILI_INFO("platform probe\n");
+
+	ret = ili_tddi_init(ilits);
+	if (ret < 0) {
+		ILI_ERR("ILITEK Driver probe failed\n");
+		return -ENODEV;
+	}
+
+	ILI_INFO("ILITEK Driver loaded successfully!\n");
 
 	ret = devm_add_action_or_reset(ilits->dev,
 			ili_dev_remove,

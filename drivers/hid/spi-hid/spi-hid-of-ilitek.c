@@ -26,6 +26,26 @@
 #define ENABLE				1
 
 /* --------------------------------------------------------------------------
+ * Buffer / size / timeout
+ * --------------------------------------------------------------------------
+ */
+#define SPI_RX_BUF_SIZE			(10 * SZ_1K)
+#define SPI_TX_BUF_SIZE			(6 * SZ_1K)
+
+/* --------------------------------------------------------------------------
+ * SPI
+ * --------------------------------------------------------------------------
+ */
+#define DMA_TRANSFER_MAX_CHUNK	4			/* number of chunks */
+#define DMA_TRANSFER_MAX_LEN	(4 * SZ_1K)	/* length of a chunk */
+
+#define SPI_ACK					0xA3
+#define SPI_CLK					4			/* follow by clk list */
+#define SPI_READ				0x83
+#define SPI_WRITE				0x82
+#define SPI_WRITE_SLAVE0		0x87
+
+/* --------------------------------------------------------------------------
  * Logging
  * --------------------------------------------------------------------------
  */
@@ -45,6 +65,10 @@
 struct ilitek_ts_data {
 	struct spi_device *spi;
 	struct device *dev;
+
+	/* transfer buffer */
+	u8 *spi_tx;
+	u8 *spi_rx;
 
 	/* ops */
 	int (*spi_write_then_read)(struct ilitek_ts_data *ilits,
@@ -72,6 +96,253 @@ struct spi_hid_of_ilitek_config {
 
 bool debug_en = DISABLE;
 
+static int ili_spi_write_then_read_split(struct ilitek_ts_data *ilits, struct spi_device *spi,
+		const void *txbuf, unsigned int n_tx,
+		void *rxbuf, unsigned int n_rx)
+{
+	int status = -1, duplex_len = 0;
+	int xfercnt = 0, xferlen = 0, xferloop = 0;
+	int offset = 0;
+	u8 cmd = 0;
+	struct spi_message message;
+	struct spi_transfer xfer[DMA_TRANSFER_MAX_CHUNK];
+
+	if (n_rx > SPI_RX_BUF_SIZE) {
+		ILI_ERR("Rx length is greater than spi local buf, abort\n");
+		status = -ENOMEM;
+		goto out;
+	}
+
+	spi_message_init(&message);
+	memset(xfer, 0, sizeof(xfer));
+	memset(ilits->spi_tx, 0x0, SPI_TX_BUF_SIZE);
+	memset(ilits->spi_rx, 0x0, SPI_RX_BUF_SIZE);
+
+	if ((n_tx > 0) && (n_rx > 0))
+		cmd = SPI_READ;
+	else
+		cmd = SPI_WRITE;
+
+	switch (cmd) {
+	case SPI_WRITE:
+		if (n_tx % DMA_TRANSFER_MAX_LEN)
+			xferloop = (n_tx / DMA_TRANSFER_MAX_LEN) + 1;
+		else
+			xferloop = n_tx / DMA_TRANSFER_MAX_LEN;
+
+		if (xferloop > DMA_TRANSFER_MAX_CHUNK) {
+			ILI_ERR("xferloop = %d > %d\n", xferloop, DMA_TRANSFER_MAX_CHUNK);
+			status = -EINVAL;
+			break;
+		}
+
+		xferlen = n_tx;
+		memcpy(ilits->spi_tx, (u8 *)txbuf, xferlen);
+
+		for (xfercnt = 0; xfercnt < xferloop; xfercnt++) {
+			if (xferlen > DMA_TRANSFER_MAX_LEN)
+				xferlen = DMA_TRANSFER_MAX_LEN;
+
+			xfer[xfercnt].len = xferlen;
+			xfer[xfercnt].tx_buf = ilits->spi_tx + xfercnt * DMA_TRANSFER_MAX_LEN;
+			spi_message_add_tail(&xfer[xfercnt], &message);
+			xferlen = n_tx - (xfercnt+1) * DMA_TRANSFER_MAX_LEN;
+		}
+		status = spi_sync(spi, &message);
+		break;
+	case SPI_READ:
+		if (n_tx > DMA_TRANSFER_MAX_LEN) {
+			ILI_ERR("Tx length must be lower than dma length (%d).\n",
+				DMA_TRANSFER_MAX_LEN);
+			status = -EINVAL;
+			break;
+		}
+
+		memcpy(ilits->spi_tx, txbuf, n_tx);
+		duplex_len = n_tx + n_rx + offset;
+
+		if (duplex_len % DMA_TRANSFER_MAX_LEN)
+			xferloop = (duplex_len / DMA_TRANSFER_MAX_LEN) + 1;
+		else
+			xferloop = duplex_len / DMA_TRANSFER_MAX_LEN;
+
+		if (xferloop > DMA_TRANSFER_MAX_CHUNK) {
+			ILI_ERR("xferloop = %d > %d\n", xferloop, DMA_TRANSFER_MAX_CHUNK);
+			status = -EINVAL;
+			break;
+		}
+
+		xferlen = duplex_len;
+		for (xfercnt = 0; xfercnt < xferloop; xfercnt++) {
+			if (xferlen > DMA_TRANSFER_MAX_LEN)
+				xferlen = DMA_TRANSFER_MAX_LEN;
+
+			xfer[xfercnt].len = xferlen;
+			xfer[xfercnt].tx_buf = ilits->spi_tx;
+			xfer[xfercnt].rx_buf = ilits->spi_rx + xfercnt * DMA_TRANSFER_MAX_LEN;
+			spi_message_add_tail(&xfer[xfercnt], &message);
+			xferlen = duplex_len - (xfercnt + 1) * DMA_TRANSFER_MAX_LEN;
+		}
+
+		status = spi_sync(spi, &message);
+		if (status == 0) {
+			if (ilits->spi_rx[1] != SPI_ACK) {
+				ILI_ERR("Do spi recovery: rxbuf[1] = 0x%x\n",
+					ilits->spi_rx[1]);
+				break;
+			}
+
+			memcpy((u8 *)rxbuf, ilits->spi_rx + offset + 1, n_rx);
+		} else {
+			ILI_ERR("spi read fail, status = %d\n", status);
+		}
+		break;
+	default:
+		ILI_INFO("Unknown command 0x%x\n", cmd);
+		break;
+	}
+
+out:
+	return status;
+}
+
+static int ili_spi_wrapper(struct ilitek_ts_data *ilits,
+		u8 *txbuf, u32 wlen, u8 *rxbuf, u32 rlen, bool spi_irq, bool i2c_irq)
+{
+	int ret = 0;
+	int mode = 0, index = 0;
+	u8 wdata[128] = { 0 };
+
+	if (wlen > 0) {
+		if (!txbuf) {
+			ILI_ERR("txbuf is null\n");
+			return -ENOMEM;
+		}
+
+		/* 3 bytes data consist of length and header */
+		if (((wlen + 4) > sizeof(wdata)) || (wlen > (UINT_MAX - 4))) {
+			ILI_ERR("WARNING! wlen(%d) > wdata(%d), using wdata length to transfer\n",
+				wlen,
+				(int)sizeof(wdata));
+			wlen = sizeof(wdata) - 4;
+		}
+	}
+
+	if (rlen > 0) {
+		if (!rxbuf) {
+			ILI_ERR("rxbuf is null\n");
+			return -ENOMEM;
+		}
+	}
+
+	if (rlen > 0 && !wlen)
+		mode = SPI_READ;
+	else
+		mode = SPI_WRITE;
+
+	if (spi_irq) {
+		ILI_ERR("no support spi irq\n");
+		return -EINVAL;
+	}
+
+	switch (mode) {
+	case SPI_WRITE:
+
+		wdata[0] = SPI_WRITE;
+			put_unaligned_be16(wlen, &wdata[1]);
+			index = 3;
+
+		memcpy(&wdata[index], txbuf, wlen);
+
+		wlen += index;
+
+		ILI_DBG("send cmd delay 2ms\n");
+		mdelay(2);
+
+		ret = ilits->spi_write_then_read(ilits, ilits->spi, wdata, wlen, txbuf, 0);
+
+		if (ret < 0) {
+			ILI_INFO("spi-wrapper write error\n");
+			break;
+		}
+
+		/* Won't break if it needs to read data following with writing. */
+		if (!rlen)
+			break;
+
+		if (spi_irq) {
+			ILI_ERR("no support spi irq\n");
+			return -EINVAL;
+		}
+
+		mdelay(2);
+		wdata[0] = SPI_READ;
+		ret = ilits->spi_write_then_read(ilits, ilits->spi, wdata, 1, rxbuf, rlen);
+		if (ret < 0)
+			ILI_ERR("spi-wrapper read error\n");
+
+		break;
+	case SPI_READ:
+		if (spi_irq) {
+			ILI_ERR("no support spi irq\n");
+			return -EINVAL;
+		}
+
+		wdata[0] = SPI_READ;
+
+		ret = ilits->spi_write_then_read(ilits, ilits->spi, wdata, 1, rxbuf, rlen);
+		if (ret < 0)
+			ILI_ERR("spi-wrapper read error\n");
+
+		break;
+	default:
+		ILI_ERR("Unknown spi mode (%d)\n", mode);
+		ret = -EINVAL;
+		break;
+	}
+
+	if (spi_irq) {
+		ILI_ERR("no support spi irq\n");
+		return -EINVAL;
+	}
+
+	return ret;
+}
+
+static int ili_core_spi_setup(struct ilitek_ts_data *ilits, int num)
+{
+	u32 freq[] = {
+		1000000, 2000000, 3000000, 4000000, 5000000,
+		6000000, 7000000, 8000000, 9000000, 10000000,
+		11000000, 12000000, 13000000, 14000000, 15000000,
+	};
+
+	if (num >= ARRAY_SIZE(freq)) {
+		ILI_ERR("Invalid clk freq, set default clk freq\n");
+		num = 7;
+	}
+
+	ILI_INFO("spi clock = %d\n", freq[num]);
+
+	ilits->spi->mode = SPI_MODE_0;
+	ilits->spi->bits_per_word = 8;
+	ilits->spi->max_speed_hz = freq[num];
+
+	if (spi_setup(ilits->spi) < 0) {
+		ILI_ERR("Failed to setup spi device\n");
+		return -ENODEV;
+	}
+
+	ILI_INFO("name = %s, bus_num = %d,cs = %d, mode = %d, speed = %d\n",
+			ilits->spi->modalias,
+			ilits->spi->master->bus_num,
+			ilits->spi->chip_select,
+			ilits->spi->mode,
+			ilits->spi->max_speed_hz);
+
+	return 0;
+}
+
 static void ili_dev_remove(void *data)
 {
 	struct ilitek_ts_data *ilits = data;
@@ -92,6 +363,20 @@ static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device 
 	ilits->spi = spi;
 	ilits->dev = &spi->dev;
 
+	ilits->spi_tx = devm_kzalloc(ilits->dev, SPI_TX_BUF_SIZE, GFP_KERNEL);
+	if (!ilits->spi_tx)
+		return -ENOMEM;
+
+	ilits->spi_rx = devm_kzalloc(ilits->dev, SPI_RX_BUF_SIZE, GFP_KERNEL);
+	if (!ilits->spi_rx)
+		return -ENOMEM;
+
+	ilits->wrapper = ili_spi_wrapper;
+	ilits->spi_write_then_read = ili_spi_write_then_read_split;
+
+	ret = ili_core_spi_setup(ilits, SPI_CLK);
+	if (ret < 0)
+		return ret;
 
 	ret = devm_add_action_or_reset(ilits->dev,
 			ili_dev_remove,

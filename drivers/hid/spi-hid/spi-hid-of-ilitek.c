@@ -15,9 +15,12 @@
 #include <linux/gpio.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
+#include <linux/mutex.h>
 #include <linux/of.h>
+#include <linux/proc_fs.h>
 #include <linux/slab.h>
 #include <linux/vmalloc.h>
+
 #include <linux/regulator/consumer.h>
 
 #include "spi-hid.h"
@@ -126,6 +129,25 @@
 #define POSITION_PEN_TYPE_ON						0x00
 
 /* --------------------------------------------------------------------------
+ * ioctl
+ * --------------------------------------------------------------------------
+ */
+#define IOCTL_I2C_BUFF			(PAGE_SIZE * 2)
+#define USER_STR_BUFF			(PAGE_SIZE * 2)
+
+#define AP_INT_TIMEOUT			1000
+#define MP_INT_TIMEOUT			5000
+
+#define ILITEK_IOCTL_MAGIC					100
+#define ILITEK_IOCTL_MAXNR					41
+#define ILITEK_IOCTL_DEBUG_CTRL				_IOWR(ILITEK_IOCTL_MAGIC, 40, u8 *)
+#define ILITEK_IOCTL_I2C_SET_READ_LENGTH	_IOWR(ILITEK_IOCTL_MAGIC, 3, int)
+#define ILITEK_IOCTL_I2C_SET_WRITE_LENGTH	_IOWR(ILITEK_IOCTL_MAGIC, 1, int)
+#define ILITEK_IOCTL_INTERFACE_GET			_IOWR(ILITEK_IOCTL_MAGIC, 35, uint8_t *)
+#define ILITEK_IOCTL_TP_MODE_CTRL			_IOWR(ILITEK_IOCTL_MAGIC, 17, u8 *)
+#define ILITEK_IOCTL_WRAPPER_RW				_IOWR(ILITEK_IOCTL_MAGIC, 25, u8 *)
+
+/* --------------------------------------------------------------------------
  * Logging
  * --------------------------------------------------------------------------
  */
@@ -205,6 +227,11 @@ struct ilitek_dma_config {
 	u32 block_size;
 };
 
+enum NODE_MODE_SWITCH {
+	AP_MODE = 0,
+	TEST_MODE,
+};
+
 struct flash_block_info {
 	char *name;
 	u32 start;
@@ -268,12 +295,17 @@ struct ilitek_ts_data {
 	struct touch_fw_data tfd;
 	struct report_info_block rib;
 	struct wakeup_source *ili_upg_wakelock;
+	struct proc_dir_entry *proc_dir;
+	struct proc_dir_entry *proc_ioctl;
+	struct mutex ioctl_lock;
 
 	/* transfer buffer */
 	u8 *spi_tx;
 	u8 *spi_rx;
 	u8 *ilitek_pfw;
 	u8 *update_buf;
+	u8 *ioctl_buf;
+	u8 *ioctl_rbuf;
 
 	u8 spi_ms_mode;
 	/* pen / report */
@@ -315,6 +347,7 @@ struct ilitek_ts_data {
 	bool trans_xy;
 
 	char *md_fw_rq_path;
+	char proc_dir_name[64];
 
 	/* sync */
 	atomic_t ice_stat;
@@ -1198,6 +1231,41 @@ out:
 	return ret;
 }
 
+static int ili_switch_tp_mode(struct ilitek_ts_data *ilits, u8 mode)
+{
+	struct spi_hid_of_ilitek_config *conf =
+		container_of(ilits, struct spi_hid_of_ilitek_config, ilits);
+	int ret = 0;
+
+	ilits->actual_tp_mode = mode;
+
+	switch (ilits->actual_tp_mode) {
+	case P5_X_FW_AP_MODE:
+		ILI_INFO("Switch to AP mode\n");
+		ret = ilits->ili_fw_upgrade_handler(ilits, NULL);
+		WRITE_ONCE(conf->ops.response_timeout_ms, AP_INT_TIMEOUT);
+		ILI_INFO("response_timeout_ms = %u\n", READ_ONCE(conf->ops.response_timeout_ms));
+		break;
+	case P5_X_FW_TEST_MODE:
+		ILI_INFO("Switch to MP mode\n");
+		WRITE_ONCE(conf->ops.response_timeout_ms, MP_INT_TIMEOUT);
+		ILI_INFO("response_timeout_ms = %u\n", READ_ONCE(conf->ops.response_timeout_ms));
+		ret = ilits->ili_fw_upgrade_handler(ilits, NULL);
+		break;
+	default:
+		ILI_ERR("Unknown TP mode: %x\n", mode);
+		ret = -EINVAL;
+		break;
+	}
+
+	if (ret < 0)
+		ILI_ERR("Switch TP mode (%d) failed\n", mode);
+
+	ILI_DBG("Actual TP mode = %d\n", ilits->actual_tp_mode);
+
+	return ret;
+}
+
 static int ili_ic_whole_reset(struct ilitek_ts_data *ilits, bool mcu, bool withflash)
 {
 	int ret = 0, rst_edge_delay = 0;
@@ -1332,6 +1400,35 @@ static int ili_cascade_reset_ctrl(struct ilitek_ts_data *ilits, int reset_mode, 
 	/* No need start sync cmd after reset. */
 	atomic_set(&ilits->stop_sync_stat, DISABLE);
 	ILI_DBG("Set atomic sync stat = %d\n", atomic_read(&ilits->stop_sync_stat));
+
+	return ret;
+}
+
+static int ili_tp_data_mode_ctrl(struct ilitek_ts_data *ilits, u8 *cmd)
+{
+	int ret = 0;
+
+	ILI_INFO("cmd = %d\n", cmd[0]);
+
+	switch (cmd[0]) {
+	case AP_MODE:
+		if (ili_switch_tp_mode(ilits, P5_X_FW_AP_MODE) < 0) {
+			ILI_ERR("Failed to switch demo mode\n");
+			ret = -ENOTTY;
+		}
+		break;
+	case TEST_MODE:
+		if (ili_switch_tp_mode(ilits, P5_X_FW_TEST_MODE) < 0) {
+			ILI_ERR("Failed to switch test mode\n");
+			ret = -ENOTTY;
+		}
+		break;
+	default:
+		ILI_ERR("Unknown TP mode ctrl\n");
+		ret = -ENOTTY;
+		break;
+	}
+	ilits->tp_data_mode = cmd[0];
 
 	return ret;
 }
@@ -2492,6 +2589,181 @@ static int ili_cascade_ic_get_info(struct ilitek_ts_data *ilits,
 	return ret;
 }
 
+static long ilitek_node_ioctl(struct file *filp, unsigned int cmd,
+		unsigned long arg)
+{
+	struct ilitek_ts_data *ilits = pde_data(file_inode(filp));
+	int ret = 0;
+	u8 *szBuf = NULL;
+	static u16 i2c_rw_length;
+	u8 *wrap_rbuf = NULL, wrap_int = 0;
+	u16 wrap_wlen = 0, wrap_rlen = 0;
+	bool spi_irq = false, i2c_irq = false;
+
+	guard(mutex)(&ilits->ioctl_lock);
+
+	if (atomic_read(&ilits->tp_reset) == ENABLE) {
+		ILI_ERR("ignore request! tp reset atomic is ENABLE.\n");
+		return -EINVAL;
+	}
+
+	if (_IOC_TYPE(cmd) != ILITEK_IOCTL_MAGIC) {
+		ILI_ERR("The Magic number doesn't match\n");
+		return -ENOTTY;
+	}
+
+	if (_IOC_NR(cmd) > ILITEK_IOCTL_MAXNR) {
+		ILI_ERR("The number of ioctl doesn't match\n");
+		return -ENOTTY;
+	}
+
+	if (!ilits->ioctl_buf) {
+		ilits->ioctl_buf = kcalloc(IOCTL_I2C_BUFF, sizeof(u8), GFP_KERNEL);
+		if (!ilits->ioctl_buf) {
+			ILI_ERR("Failed to allocate ioctl buffer\n");
+			ret = -ENOMEM;
+			goto out;
+		}
+	}
+
+	szBuf = ilits->ioctl_buf;
+
+	switch (cmd) {
+	case ILITEK_IOCTL_I2C_SET_WRITE_LENGTH:
+	case ILITEK_IOCTL_I2C_SET_READ_LENGTH:
+		i2c_rw_length = arg;
+		ILI_INFO("i2c_rw_length=%d\n", i2c_rw_length);
+		break;
+	case ILITEK_IOCTL_TP_MODE_CTRL:
+		if (copy_from_user(szBuf, (u8 *) arg, 12)) {
+			ILI_ERR("Failed to copy data from user space\n");
+			ret = -ENOTTY;
+			break;
+		}
+		ILI_DBG("ioctl: switch fw format = %d\n", szBuf[0]);
+		ret = ili_tp_data_mode_ctrl(ilits, szBuf);
+		break;
+	case ILITEK_IOCTL_WRAPPER_RW:
+		ILI_DBG("ioctl: wrapper rw\n");
+
+		if (i2c_rw_length > IOCTL_I2C_BUFF || i2c_rw_length == 0) {
+			ILI_ERR("ERROR! i2c_rw_length is invalid\n");
+			ret = -ENOTTY;
+			break;
+		}
+
+		if (copy_from_user(szBuf, (u8 *)arg, i2c_rw_length)) {
+			ILI_ERR("Failed to copy data from user space\n");
+			ret = -ENOTTY;
+			break;
+		}
+
+		wrap_int = szBuf[0];
+		wrap_rlen = get_unaligned_be16(&szBuf[1]);
+		wrap_wlen = get_unaligned_be16(&szBuf[3]);
+
+		ILI_DBG("wrap_int = %d, wrap_rlen = %d, wrap_wlen = %d\n",
+					wrap_int, wrap_rlen, wrap_wlen);
+
+		if (wrap_wlen > IOCTL_I2C_BUFF || wrap_rlen > IOCTL_I2C_BUFF) {
+			ILI_ERR("ERROR! R/W len is largn than ioctl buf\n");
+			ret = -ENOTTY;
+			break;
+		}
+
+		if (wrap_rlen > 0) {
+			if (!ilits->ioctl_rbuf) {
+				ilits->ioctl_rbuf = kcalloc(IOCTL_I2C_BUFF, sizeof(u8), GFP_KERNEL);
+				if (!ilits->ioctl_rbuf) {
+					ILI_ERR("Failed to allocate mem for ioctl_rbuf\n");
+					ret = -ENOMEM;
+					break;
+				}
+			}
+			wrap_rbuf = ilits->ioctl_rbuf;
+		}
+
+		if (wrap_int == 1) {
+			i2c_irq = ENABLE;
+			spi_irq = ENABLE;
+		} else if (wrap_int == 2) {
+			i2c_irq = DISABLE;
+			spi_irq = DISABLE;
+		} else {
+			i2c_irq = DISABLE;
+			spi_irq = (wrap_rlen > 0 ? ENABLE : DISABLE);
+		}
+
+		ILI_DBG("i2c_irq = %d, spi_irq = %d\n", i2c_irq, spi_irq);
+
+		ret = ilits->wrapper(ilits, szBuf + 5, wrap_wlen, wrap_rbuf, wrap_rlen,
+					spi_irq, i2c_irq);
+
+		if (ret < 0)
+			break;
+
+		if (copy_to_user((u8 *)arg, wrap_rbuf, wrap_rlen)) {
+			ILI_ERR("Failed to copy driver ver to user space\n");
+			ret = -ENOTTY;
+		}
+		break;
+	case ILITEK_IOCTL_INTERFACE_GET:
+		szBuf[0] = 0x01;
+		ILI_INFO("ioctl: get interface is %d\n", szBuf[0]);
+		if (copy_to_user((u8 *) arg, szBuf, 1)) {
+			ILI_ERR("Failed to copy data to user space\n");
+			ret = -ENOTTY;
+		}
+		break;
+	default:
+		ret = -ENOTTY;
+		break;
+	}
+out:
+	return ret;
+}
+
+static const struct proc_ops proc_ioctl_fops = {
+	.proc_ioctl = ilitek_node_ioctl,
+	.proc_lseek = default_llseek,
+};
+
+static int ili_node_init(struct ilitek_ts_data *ilits)
+{
+	static bool proc_root_created;
+
+	if (!proc_root_created) {
+		snprintf(ilits->proc_dir_name, sizeof(ilits->proc_dir_name),
+			"ilitek");
+		proc_root_created = true;
+	} else {
+		snprintf(ilits->proc_dir_name, sizeof(ilits->proc_dir_name),
+			"ilitek-%s", dev_name(ilits->dev));
+	}
+
+	ilits->proc_dir = proc_mkdir(ilits->proc_dir_name, NULL);
+	if (!ilits->proc_dir) {
+		ILI_ERR("Failed to create /proc/%s\n", ilits->proc_dir_name);
+		return -ENOMEM;
+	}
+
+	ilits->proc_ioctl = proc_create_data("ioctl",
+					     0644,
+					     ilits->proc_dir,
+					     &proc_ioctl_fops,
+					     ilits);
+	if (!ilits->proc_ioctl) {
+		ILI_ERR("Failed to create ioctl under /proc/%s\n",
+			ilits->proc_dir_name);
+		proc_remove(ilits->proc_dir);
+		ilits->proc_dir = NULL;
+		return -ENOMEM;
+	}
+
+	ILI_INFO("Succeed to create /proc/%s/ioctl\n", ilits->proc_dir_name);
+	return 0;
+}
+
 static void ili_dev_remove(void *data)
 {
 	struct ilitek_ts_data *ilits = data;
@@ -2502,6 +2774,16 @@ static void ili_dev_remove(void *data)
 	if (ilits->ilitek_pfw) {
 		vfree(ilits->ilitek_pfw);
 		ilits->ilitek_pfw = NULL;
+	}
+
+	if (ilits->proc_ioctl) {
+		proc_remove(ilits->proc_ioctl);
+		ilits->proc_ioctl = NULL;
+	}
+
+	if (ilits->proc_dir) {
+		proc_remove(ilits->proc_dir);
+		ilits->proc_dir = NULL;
 	}
 
 	ILI_INFO("Remove TP device\n");
@@ -2558,6 +2840,8 @@ static int ili_tddi_init(struct ilitek_ts_data *ilits)
 	if (ili_cascade_ic_get_info(ilits, false, false, false, false) < 0)
 		ILI_ERR("SLAVE Chip info is incorrect\n");
 
+	ili_node_init(ilits);
+
 	ilits->ili_upg_wakelock = wakeup_source_register(ilits->dev, "ili_upg_wakelock");
 	if (!ilits->ili_upg_wakelock)
 		ILI_ERR("wakeup source request failed\n");
@@ -2600,6 +2884,8 @@ static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device 
 	ilits->rst_edge_delay = 10;
 	ilits->fw_open = REQUEST_FIRMWARE;
 	ilits->actual_tp_mode = P5_X_FW_AP_MODE;
+
+	mutex_init(&ilits->ioctl_lock);
 
 	ret = ili_core_spi_setup(ilits, SPI_CLK);
 	if (ret < 0)
@@ -2852,6 +3138,7 @@ static int spi_hid_of_ilitek_probe(struct spi_device *spi)
 	conf->ops.sleep_minimal_reset_delay =
 		spi_hid_of_ilitek_sleep_minimal_reset_delay;
 	conf->ops.custom_init = spi_hid_of_ilitek_custom_init;
+	conf->ops.response_timeout_ms = AP_INT_TIMEOUT;
 
 	ret = spi_hid_of_ilitek_populate_config(conf, dev);
 	if (ret) {

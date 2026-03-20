@@ -224,7 +224,7 @@ static int spi_hid_acpi_probe(struct spi_device *spi)
 		dev_err(dev, "%s: unable to populate config data.", __func__);
 		return error;
 	}
-	return spi_hid_core_probe(spi, &config->ops, &config->property_conf);
+	return spi_hid_core_probe(spi, &config->ops, &config->property_conf, 0);
 }
 
 static const struct acpi_device_id spi_hid_acpi_match[] = {

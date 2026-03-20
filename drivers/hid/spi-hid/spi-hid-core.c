@@ -23,6 +23,7 @@
 #include <asm/unaligned.h>
 #include <linux/completion.h>
 #include <linux/crc32.h>
+#include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/dma-mapping.h>
 #include <linux/err.h>
@@ -45,6 +46,7 @@
 #include <linux/wait.h>
 #include <linux/workqueue.h>
 
+#include "../hid-ids.h"
 #include "spi-hid.h"
 #include "spi-hid-core.h"
 
@@ -89,6 +91,16 @@
 DEFINE_LOCK_GUARD_1(disable_irq, int,
 		    disable_irq(*_T->lock), enable_irq(*_T->lock))
 		    
+static const struct spi_hid_quirks {
+	__u16 idVendor;
+	__u16 idProduct;
+	__u32 quirks;
+} spi_hid_quirks[] = {
+	{ USB_VENDOR_ID_ILITEK, HID_ANY_ID,
+		SPI_HID_QUIRK_MODE_SWITCH | SPI_HID_QUIRK_TRANSFER_DELAY | SPI_HID_QUIRK_IGNORE_DUMMY_REPORT },
+	{ 0, 0 }
+};
+
 /* Processed data from input report header */
 struct spi_hid_input_header {
 	u8 version;
@@ -114,6 +126,27 @@ struct spi_hid_output_report {
 };
 
 static struct hid_ll_driver spi_hid_ll_driver;
+
+/**
+ * spi_hid_lookup_quirk: return any quirks associated with a SPI HID device
+ * @idVendor: the 16-bit vendor ID
+ * @idProduct: the 16-bit product ID
+ *
+ * Returns: a u32 quirks value.
+ */
+static u32 spi_hid_lookup_quirk(const u16 idVendor, const u16 idProduct)
+{
+	u32 quirks = 0;
+	int n;
+
+	for (n = 0; spi_hid_quirks[n].idVendor; n++)
+		if (spi_hid_quirks[n].idVendor == idVendor &&
+		    (spi_hid_quirks[n].idProduct == (__u16)HID_ANY_ID ||
+		     spi_hid_quirks[n].idProduct == idProduct))
+			quirks = spi_hid_quirks[n].quirks;
+
+	return quirks;
+}
 
 static void spi_hid_populate_read_approvals(const struct spi_hid_conf *conf,
 					    u8 *header_buf, u8 *body_buf)
@@ -386,6 +419,10 @@ static int spi_hid_send_output_report(struct spi_hid *shid,
 	int error;
 
 	guard(mutex)(&shid->output_lock);
+
+	if (shid->quirks & SPI_HID_QUIRK_TRANSFER_DELAY )
+		usleep_range(2000, 2100);
+
 	if (report->content_length > shid->desc.max_output_length) {
 		dev_err(dev, "Output report too big, content_length 0x%x.",
 			report->content_length);
@@ -409,18 +446,38 @@ static int spi_hid_send_output_report(struct spi_hid *shid,
 	return error;
 }
 
+static const u32 spi_hid_get_timeout(struct spi_hid *shid)
+{
+	struct device *dev = &shid->spi->dev;
+	u32 timeout;
+
+	timeout = READ_ONCE(shid->ops->response_timeout_ms);
+
+	if (timeout < SPI_HID_RESP_TIMEOUT || timeout > 10000) {
+		dev_dbg(dev, "Response timeout is out of range, using default %d",
+			SPI_HID_RESP_TIMEOUT);
+		timeout = SPI_HID_RESP_TIMEOUT;
+	}
+
+	return timeout;
+}
+
 static int spi_hid_sync_request(struct spi_hid *shid,
 				struct spi_hid_output_report *report)
 {
 	struct device *dev = &shid->spi->dev;
+	u32 timeout = SPI_HID_RESP_TIMEOUT;
 	int error;
 
 	error = spi_hid_send_output_report(shid, report);
 	if (error)
 		return error;
 
+	if (shid->quirks & SPI_HID_QUIRK_MODE_SWITCH)
+		timeout = spi_hid_get_timeout(shid);
+
 	error = wait_for_completion_interruptible_timeout(&shid->output_done,
-							  msecs_to_jiffies(SPI_HID_RESP_TIMEOUT));
+							  msecs_to_jiffies(timeout));
 	if (error == 0) {
 		dev_err(dev, "Response timed out.");
 		return -ETIMEDOUT;
@@ -563,6 +620,8 @@ static int spi_hid_create_device(struct spi_hid *shid)
 	hid->version = shid->desc.hid_version;
 	hid->vendor = shid->desc.vendor_id;
 	hid->product = shid->desc.product_id;
+
+	shid->quirks = spi_hid_lookup_quirk(hid->vendor, hid->product);
 
 	snprintf(hid->name, sizeof(hid->name), "spi %04X:%04X",
 		 hid->vendor, hid->product);
@@ -744,6 +803,13 @@ static int spi_hid_process_input_report(struct spi_hid *shid,
 			body.input_report_type);
 		break;
 	default:
+		if (shid->quirks & SPI_HID_QUIRK_IGNORE_DUMMY_REPORT) {
+			if (body.input_report_type == 0 && body.content_id == 0) {
+				dev_info(dev,
+					"content id 0x00 is reserved for dummy reports, ignoring.");
+				return 0;
+			}
+		}
 		dev_err(dev, "Unknown input report: 0x%x.", body.input_report_type);
 		return -EPROTO;
 	}
@@ -827,6 +893,9 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 	struct spi_hid_input_header header;
 	int error = 0;
 
+	if (shid->quirks & SPI_HID_QUIRK_TRANSFER_DELAY )
+		usleep_range(100, 200);
+
 	error = spi_hid_input_sync(shid, shid->input->header,
 				   sizeof(shid->input->header), true);
 	if (error) {
@@ -837,6 +906,24 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 	if (shid->power_state == HIDSPI_OFF) {
 		dev_warn(dev, "Device is off after header was received.");
 		goto out;
+	}
+
+	if (shid->quirks & SPI_HID_QUIRK_MODE_SWITCH) {
+		/*
+		 * Update reset_pending on mode transitions inferred from
+		 * response timeout (entering/exiting a mode).
+		 */
+		u32 timeout = spi_hid_get_timeout(shid);
+		bool mode_enabled = timeout > SPI_HID_RESP_TIMEOUT;
+
+		if (mode_enabled != shid->prev_mode_enabled) {
+			if (mode_enabled)
+				set_bit(SPI_HID_RESET_PENDING, &shid->flags);
+			else
+				clear_bit(SPI_HID_RESET_PENDING, &shid->flags);
+		}
+
+		shid->prev_mode_enabled = mode_enabled;
 	}
 
 	if (shid->input_message.status < 0) {
@@ -862,6 +949,9 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 		}
 		goto out;
 	}
+
+	if (shid->quirks & SPI_HID_QUIRK_TRANSFER_DELAY )
+		usleep_range(2000, 2100);
 
 	error = spi_hid_input_sync(shid, shid->input->body, header.report_length,
 				   false);
@@ -1193,6 +1283,8 @@ static int spi_hid_dev_init(struct spi_hid *shid)
 	struct device *dev = &spi->dev;
 	int error;
 
+	shid->ops->custom_init(shid->ops);
+
 	shid->ops->assert_reset(shid->ops);
 
 	shid->ops->sleep_minimal_reset_delay(shid->ops);
@@ -1305,7 +1397,7 @@ static int spi_hid_register_panel_follower(struct spi_hid *shid)
 }
 
 int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
-		       struct spi_hid_conf *conf)
+		       struct spi_hid_conf *conf, u32 quirks)
 {
 	struct device *dev = &spi->dev;
 	struct spi_hid *shid;
@@ -1324,6 +1416,8 @@ int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 	shid->conf = conf;
 	set_bit(SPI_HID_RESET_PENDING, &shid->flags);
 	shid->is_panel_follower = drm_is_panel_follower(&spi->dev);
+
+	shid->quirks |= quirks;
 
 	spi_set_drvdata(spi, shid);
 

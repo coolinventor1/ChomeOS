@@ -207,7 +207,7 @@ static int spi_hid_of_probe(struct spi_device *spi)
 		return error;
 	}
 
-	return spi_hid_core_probe(spi, &config->ops, &config->property_conf);
+	return spi_hid_core_probe(spi, &config->ops, &config->property_conf, 0);
 }
 
 const struct of_device_id spi_hid_of_match[] = {

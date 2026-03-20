@@ -10,6 +10,7 @@
 #include <asm/unaligned.h>
 #include <linux/delay.h>
 #include <linux/device.h>
+#include <linux/firmware.h>
 #include <linux/gpio.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
@@ -27,12 +28,15 @@
 
 #define DRIVER_VERSION			"3.0.11.0.260317"
 
+#define DEF_FW_REQUEST_PATH		"ilitek_fff1.bin"
+
 /* --------------------------------------------------------------------------
  * Buffer / size / timeout
  * --------------------------------------------------------------------------
  */
 #define SPI_RX_BUF_SIZE			(10 * SZ_1K)
 #define SPI_TX_BUF_SIZE			(6 * SZ_1K)
+#define MAX_HEX_FILE_SIZE		(1024 * SZ_1K)
 
 /* --------------------------------------------------------------------------
  * SPI
@@ -119,6 +123,10 @@ enum TP_RST_METHOD {
 	TP_HW_RST_ONLY,
 };
 
+enum TP_FW_OPEN_METHOD {
+	REQUEST_FIRMWARE = 0,
+};
+
 struct ilitek_ic_info {
 	u8 type;
 	u8 ver;
@@ -139,10 +147,12 @@ struct ilitek_ts_data {
 	struct spi_device *spi;
 	struct device *dev;
 	struct ilitek_ic_info chip;
+	struct firmware tp_fw;
 
 	/* transfer buffer */
 	u8 *spi_tx;
 	u8 *spi_rx;
+	u8 *ilitek_pfw;
 
 	u8 spi_ms_mode;
 	/* pen / report */
@@ -158,11 +168,15 @@ struct ilitek_ts_data {
 	/* runtime */
 	int reset;
 	int rst_edge_delay;
+	int fw_open;
 
 	bool skip_sync_cmd;
 	bool change_ice_key;
 	bool eng_flow;
 	bool fast_enter_ice_mode;
+	bool boot;
+
+	char *md_fw_rq_path;
 
 	/* sync */
 	atomic_t ice_stat;
@@ -1005,6 +1019,68 @@ static int ili_cascade_reset_ctrl(struct ilitek_ts_data *ilits, int reset_mode, 
 	return ret;
 }
 
+static int ilitek_tdd_fw_hex_open(struct ilitek_ts_data *ilits, u8 op, u8 *pfw)
+{
+	int ret = 0, fsize = 0;
+	const struct firmware *fw = NULL;
+
+	ILI_INFO("request firmware name : %s\n", ilits->md_fw_rq_path);
+
+	switch (op) {
+	case REQUEST_FIRMWARE:
+		if (request_firmware(&fw, ilits->md_fw_rq_path, ilits->dev) < 0) {
+			ILI_ERR("Request firmware %s failed, try again\n", ilits->md_fw_rq_path);
+			if (request_firmware(&fw, ilits->md_fw_rq_path, ilits->dev) < 0) {
+				ILI_ERR("Request firmware %s failed, after retryn\n",
+					ilits->md_fw_rq_path);
+				return -EINVAL;
+			}
+		}
+
+		fsize = fw->size;
+		ILI_INFO("fsize = %d\n", fsize);
+		if (fsize <= 0) {
+			ILI_ERR("The size of file is invalid\n");
+			release_firmware(fw);
+			ret = -EINVAL;
+			goto out;
+		}
+
+		ilits->tp_fw.size = 0;
+		ilits->tp_fw.data = vmalloc(fsize);
+		if (!ilits->tp_fw.data) {
+			ILI_ERR("Failed to allocate tp_fw by vmalloc, try again\n");
+			ilits->tp_fw.data = vmalloc(fsize);
+			if (!ilits->tp_fw.data) {
+				ILI_ERR("Failed to allocate tp_fw after retry\n");
+				release_firmware(fw);
+				ret = -ENOMEM;
+				goto out;
+			}
+		}
+
+		/* Copy fw data got from request_firmware to global */
+		memcpy((u8 *)ilits->tp_fw.data, fw->data, fsize);
+		ilits->tp_fw.size = fsize;
+		release_firmware(fw);
+		break;
+	default:
+		ILI_ERR("Unknown open file method, %d\n", op);
+		break;
+	}
+
+	if (!ilits->tp_fw.data || ilits->tp_fw.size <= 0) {
+		ILI_ERR("fw data/size is invalid\n");
+		ret = -EINVAL;
+		goto out;
+	}
+
+out:
+	vfree(ilits->tp_fw.data);
+	ilits->tp_fw.data = NULL;
+	return ret;
+}
+
 static u8 ili_chip_id_translate_to_ascii(u8 data)
 {
 	u8 ret = 0;
@@ -1014,6 +1090,49 @@ static u8 ili_chip_id_translate_to_ascii(u8 data)
 	else if (data >= 0x0A && data <= 0x23)
 		ret = data - 0x0A + 65;
 
+	return ret;
+}
+
+static int ili_fw_upgrade(struct ilitek_ts_data *ilits, int op)
+{
+	int ret = 0;
+
+	if (!ilits->boot || !ilits->ilitek_pfw) {
+
+		if (!ilits->ilitek_pfw) {
+			ilits->ilitek_pfw = vmalloc(MAX_HEX_FILE_SIZE);
+			if (!ilits->ilitek_pfw) {
+				ILI_ERR("Failed to allocate pfw memory\n");
+				ret = -ENOMEM;
+				goto out;
+			}
+		}
+
+		memset(ilits->ilitek_pfw, 0xFF, MAX_HEX_FILE_SIZE);
+
+		if (ilitek_tdd_fw_hex_open(ilits, op, ilits->ilitek_pfw) < 0) {
+			ILI_ERR("Open hex file fail\n");
+			ret = -ENOENT;
+			goto out;
+		}
+	}
+
+out:
+	return ret;
+}
+
+static int ili_fw_upgrade_handler_iram(struct ilitek_ts_data *ilits, void *data)
+{
+	int ret = 0;
+
+	ret = ili_fw_upgrade(ilits, ilits->fw_open);
+	if (ret != 0)
+		ILI_ERR("FW upgrade fail\n");
+	else
+		ILI_INFO("FW upgrade pass\n");
+
+	if (!ilits->boot)
+		ilits->boot = true;
 	return ret;
 }
 
@@ -1220,6 +1339,11 @@ static void ili_dev_remove(void *data)
 	if (!ilits)
 		return;
 
+	if (ilits->ilitek_pfw) {
+		vfree(ilits->ilitek_pfw);
+		ilits->ilitek_pfw = NULL;
+	}
+
 	ILI_INFO("Remove TP device\n");
 }
 
@@ -1233,8 +1357,10 @@ static int ili_tddi_init(struct ilitek_ts_data *ilits)
 	atomic_set(&ilits->tp_reset, DISABLE);
 	atomic_set(&ilits->spi_slave_write_mcu_on, ENABLE);
 
+	ilits->boot = false;
 	ilits->tp_data_format = DATA_FORMAT_DEMO;
 	ilits->PenType = POSITION_PEN_TYPE_OFF;
+	ilits->md_fw_rq_path = DEF_FW_REQUEST_PATH;
 
 	/* Must do hw reset once in first time for work normally if tp reset is available */
 	/* Ensure to fw not running */
@@ -1272,6 +1398,8 @@ static int ili_tddi_init(struct ilitek_ts_data *ilits)
 	if (ili_cascade_ic_get_info(ilits, false, false, false, false) < 0)
 		ILI_ERR("SLAVE Chip info is incorrect\n");
 
+	ILI_INFO("fw path = %s\n", ilits->md_fw_rq_path);
+
 	return 0;
 }
 
@@ -1296,11 +1424,13 @@ static int ilitek_plat_dev_init(struct ilitek_ts_data *ilits, struct spi_device 
 	ilits->wrapper = ili_spi_wrapper;
 	ilits->spi_write_then_read = ili_spi_write_then_read_split;
 	ilits->ice_mode_ctrl = ili_ice_mode_ctrl_by_mode_spi;
+	ilits->ili_fw_upgrade_handler = ili_fw_upgrade_handler_iram;
 	ilits->spi_ms_mode = MASTER;
 	ilits->skip_sync_cmd = DISABLE;
 	ilits->tp_data_format = DATA_FORMAT_DEMO;
 	ilits->reset = TP_HW_RST_ONLY;
 	ilits->rst_edge_delay = 10;
+	ilits->fw_open = REQUEST_FIRMWARE;
 
 	ret = ili_core_spi_setup(ilits, SPI_CLK);
 	if (ret < 0)

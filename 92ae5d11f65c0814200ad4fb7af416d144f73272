@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a952870c_27eefa1c",
+        "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2026-03-23T07:44:24Z",
+      "side": 1,
+      "message": "I don\u0027t think that is right configure given two post_power_on_delay_ms (#104 and #105), Are you sure that\u0027s what you plan to do?",
+      "revId": "92ae5d11f65c0814200ad4fb7af416d144f73272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e4dfec4_b4581f7c",
         "filename": "drivers/platform/chrome/chromeos_of_hw_prober.c",
         "patchSetId": 1

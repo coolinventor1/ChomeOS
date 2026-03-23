@@ -21,6 +21,20 @@
 		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
 		vcc33-supply = <&pp3300_tchscr_x>;
 		vccio-supply = <&pp1800_tchscr_report_disable>;
-		status = "okay";
+		status = "fail-needs-probe";
+	};
+
+	/* LX Semicon SW42101A */
+	touchscreen@34 {
+		compatible = "elan,ekth6915";
+		reg = <0x34>;
+		hid-descr-addr = <0x0000>;
+		interrupts-extended = <&pio 15 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+		reset-gpios = <&pio 126 GPIO_ACTIVE_LOW>;
+		vcc33-supply = <&pp3300_tchscr_x>;
+		vccio-supply = <&pp1800_tchscr_report_disable>;
+		status = "fail-needs-probe";
 	};
 };

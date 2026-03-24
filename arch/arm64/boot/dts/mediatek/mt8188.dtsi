@@ -3535,7 +3535,7 @@
 		};
 
 		aie: aie@15310000 {
-			compatible = "mediatek,mt8188-aie", "mediatek,aie-hw3.1";
+			compatible = "mediatek,mt8188-aie";
 			reg = <0 0x15310000 0 0x1000>;
 			interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>;
 			iommus = <&vpp_iommu M4U_PORT_L12_FDVT_RDA_0>,
@@ -3545,30 +3545,12 @@
 			power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
 			clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
 				 <&ipesys CLK_IPE_FDVT>,
-				 <&ipesys CLK_IPE_SMI_LARB12>,
-				 <&ipesys CLK_IPESYS_TOP>;
-			clock-names = "IMG_IPE",
-				      "IPE_FDVT",
-				      "IPE_SMI_LARB12",
-				      "IPE_TOP";
-			operating-points-v2 = <&ipe_opp_table>;
-			dvfsrc-vcore-supply = <&regulator_dvfs_vmm>;
-			mediatek,larb = <&larb12>;
-#if 0
-			interconnects =
-				<&mmqos MASTER_LARB_PORT(M4U_PORT_L12_FDVT_RDA_0)
-				 &mmqos SLAVE_COMMON(1)>,
-				<&mmqos MASTER_LARB_PORT(M4U_PORT_L12_FDVT_RDB_0)
-				 &mmqos SLAVE_COMMON(1)>,
-				<&mmqos MASTER_LARB_PORT(M4U_PORT_L12_FDVT_WRA_0)
-				 &mmqos SLAVE_COMMON(1)>,
-				<&mmqos MASTER_LARB_PORT(M4U_PORT_L12_FDVT_WRB_0)
-				 &mmqos SLAVE_COMMON(1)>;
-			interconnect-names = "l12_fdvt_rda",
-					     "l12_fdvt_rdb",
-					     "l12_fdvt_wra",
-					     "l12_fdvt_wrb";
-#endif
+				 <&ipesys CLK_IPESYS_TOP>,
+				 <&ipesys CLK_IPE_SMI_LARB12>;
+			clock-names = "img-ipe",
+				      "ipe-fdvt",
+				      "ipe-top",
+				      "ipe-smi-larb12";
 		};
 
 		ipesys: clock-controller@15330000 {
@@ -3577,18 +3559,17 @@
 			#clock-cells = <1>;
 		};
 
-		larb12: smi@15340000 {
+		larb12: larb@15340000 {
 			compatible = "mediatek,mt8188-smi-larb";
 			reg = <0 0x15340000 0 0x1000>;
+			mediatek,larb-id = <SMI_L12_ID>;
+			mediatek,smi = <&vpp_smi_common>;
+			mediatek,smi-sub-comm = <&smi_img1>;
+			mediatek,smi-sub-comm-inport = <0>;
 			clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
 				 <&ipesys CLK_IPE_SMI_LARB12>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
-			mediatek,larb-id = <SMI_L12_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-reset = <&ipesys MT8188_SMI_RST_LARB12>;
-			mediatek,smi-sub-comm = <&smi_img1>;
-			mediatek,smi-sub-comm-inport = <0>;
 		};
 
 		imgsys_wpe2: clock-controller@15520000 {

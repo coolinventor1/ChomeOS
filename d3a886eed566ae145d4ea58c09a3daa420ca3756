@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b42187_8f7c9207",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina-trackpad-11.dtso",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-24T09:53:29Z",
+      "side": 1,
+      "message": "Remove suffix to align what you do in another file\n```suggestion\n\ttrackpad_elan: trackpad@15 {\n```",
+      "revId": "d3a886eed566ae145d4ea58c09a3daa420ca3756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015f6735_a2433de6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina-trackpad-11.dtso",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-24T09:53:29Z",
+      "side": 1,
+      "message": "Add an indent",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d3a886eed566ae145d4ea58c09a3daa420ca3756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

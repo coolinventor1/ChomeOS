@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf083fd_c941f5fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222044
+      },
+      "writtenOn": "2026-03-26T02:01:26Z",
+      "side": 1,
+      "message": "Hi Google,\n\nWould you help check the failure in buildbot since the CL cannot get merged?\nThank you very much.",
+      "revId": "1bc102b818aa762045b667a3b891cae27682d3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

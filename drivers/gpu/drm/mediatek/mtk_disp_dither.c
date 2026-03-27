@@ -53,6 +53,7 @@ struct mtk_disp_dither {
 	struct cmdq_client_reg cmdq_reg;
 	const struct mtk_disp_dither_data *data;
 	struct mtk_crtc_crc crc;
+	u32 relay_mode;
 	u8 panel_bpc;
 };
 
@@ -147,6 +148,7 @@ void mtk_dither_config(struct device *dev, unsigned int w,
 {
 	struct mtk_disp_dither *dither = dev_get_drvdata(dev);
 	unsigned int max_bits = MTK_DEFAULT_MAX_BPC;
+	bool relay_dither;
 
 	if (dither->data && dither->data->max_bits)
 		max_bits = dither->data->max_bits;
@@ -156,8 +158,10 @@ void mtk_dither_config(struct device *dev, unsigned int w,
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &dither->cmdq_reg, dither->regs, DISP_REG_DITHER_SIZE);
 	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &dither->cmdq_reg, dither->regs,
 		      DISP_REG_DITHER_CFG);
-	mtk_dither_set_common(dither->regs, &dither->cmdq_reg, max_bits, bpc, DISP_REG_DITHER_CFG,
-			      DITHER_ENGINE_EN, cmdq_pkt);
+
+	/*Relay dither baseed on 'relay-mode' DT property*/
+	relay_dither = dither->relay_mode ? true : false;
+	mtk_dither_bypass(dev, relay_dither, cmdq_pkt);
 }
 
 void mtk_dither_start(struct device *dev)
@@ -315,6 +319,10 @@ static int mtk_disp_dither_probe(struct platform_device *pdev)
 		}
 	}
 #endif
+	ret = of_property_read_u32(dev->of_node, "mediatek,relay-mode",
+				   &priv->relay_mode);
+	if (ret)
+		dev_dbg(dev, "failed to get relay-mode\n");
 
 	priv->data = of_device_get_match_data(dev);
 	platform_set_drvdata(pdev, priv);

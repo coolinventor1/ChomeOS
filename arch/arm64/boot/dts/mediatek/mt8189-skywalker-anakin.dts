@@ -121,6 +121,15 @@
 	};
 };
 
+&disp_dither0 {
+	mediatek,relay-mode = <1>;
+
+};
+
+&disp_dither1 {
+	mediatek,relay-mode = <1>;
+};
+
 &dsi0 {
 	mediatek,phy-timing-da-hs-prepare = <0>;
 	mediatek,phy-timing-da-hs-zero = <6>;

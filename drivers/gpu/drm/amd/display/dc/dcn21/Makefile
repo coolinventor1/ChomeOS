@@ -6,7 +6,11 @@ DCN21 = dcn21_init.o dcn21_hubp.o dcn21_hubbub.o dcn21_resource.o \
 	 dcn21_hwseq.o dcn21_link_encoder.o dcn21_dccg.o
 
 ifdef CONFIG_X86
-CFLAGS_$(AMDDALPATH)/dc/dcn21/dcn21_resource.o := -mhard-float -msse
+  ifeq ($(CONFIG_CC_IS_CLANG),y)
+    CFLAGS_$(AMDDALPATH)/dc/dcn21/dcn21_resource.o := -msse
+  else
+    CFLAGS_$(AMDDALPATH)/dc/dcn21/dcn21_resource.o := -mhard-float -msse
+  endif
 endif
 
 ifdef CONFIG_PPC64

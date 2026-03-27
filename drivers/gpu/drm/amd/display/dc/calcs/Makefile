@@ -26,7 +26,11 @@
 #
 
 ifdef CONFIG_X86
-calcs_ccflags := -mhard-float -msse
+  ifeq ($(CONFIG_CC_IS_CLANG),y)
+    calcs_ccflags := -msse
+  else
+    calcs_ccflags := -mhard-float -msse
+  endif
 endif
 
 ifdef CONFIG_PPC64

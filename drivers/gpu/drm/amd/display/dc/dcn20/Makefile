@@ -10,7 +10,12 @@ DCN20 = dcn20_resource.o dcn20_init.o dcn20_hwseq.o dcn20_dpp.o dcn20_dpp_cm.o d
 DCN20 += dcn20_dsc.o
 
 ifdef CONFIG_X86
-CFLAGS_$(AMDDALPATH)/dc/dcn20/dcn20_resource.o := -mhard-float -msse
+  ifeq ($(CONFIG_CC_IS_CLANG),y)
+    # Clang x86 handles FPU enablement via -msse; -mhard-float is unsupported
+    CFLAGS_$(AMDDALPATH)/dc/dcn20/dcn20_resource.o := -msse
+  else
+    CFLAGS_$(AMDDALPATH)/dc/dcn20/dcn20_resource.o := -mhard-float -msse
+  endif
 endif
 
 ifdef CONFIG_PPC64

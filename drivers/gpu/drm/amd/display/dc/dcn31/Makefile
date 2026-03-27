@@ -25,7 +25,10 @@ ifdef CONFIG_CC_IS_GCC
 ifeq ($(call cc-ifversion, -lt, 0701, y), y)
 IS_OLD_GCC = 1
 endif
+# Ensure Clang doesn't see -mhard-float
+ifneq ($(CONFIG_CC_IS_CLANG),y)
 CFLAGS_$(AMDDALPATH)/dc/dcn31/dcn31_resource.o += -mhard-float
+endif
 endif
 
 ifdef CONFIG_X86

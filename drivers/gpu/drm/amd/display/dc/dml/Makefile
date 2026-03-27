@@ -26,7 +26,13 @@
 # subcomponents.
 
 ifdef CONFIG_X86
-dml_ccflags := -mhard-float -msse
+  ifeq ($(CONFIG_CC_IS_CLANG),y)
+    # Clang on x86 does not support -mhard-float. 
+    # Enabling -msse is sufficient to allow floating point math.
+    dml_ccflags := -msse
+  else
+    dml_ccflags := -mhard-float -msse
+  endif
 endif
 
 ifdef CONFIG_PPC64

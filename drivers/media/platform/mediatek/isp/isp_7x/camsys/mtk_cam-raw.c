@@ -55,8 +55,6 @@ static int debug_dump_fbc;
 module_param(debug_dump_fbc, int, 0644);
 MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 
-#define MTK_RAW_STOP_HW_TIMEOUT			(33)
-
 #define MTK_CAMSYS_RES_IDXMASK		0xF0
 #define MTK_CAMSYS_RES_BIN_TAG		0x10
 #define MTK_CAMSYS_RES_FRZ_TAG		0x20
@@ -2219,18 +2217,7 @@ static int raw_pm_notifier(struct notifier_block *nb,
 	struct mtk_raw_device *raw_dev =
 			container_of(nb, struct mtk_raw_device, pm_notifier);
 
-	switch (action) {
-	case PM_SUSPEND_PREPARE:
-		mtk_raw_pm_suspend_prepare(raw_dev);
-		break;
-	case PM_POST_SUSPEND:
-		mtk_raw_pm_post_suspend(raw_dev);
-		break;
-	default:
-		break;
-	}
-
-	return NOTIFY_OK;
+	return NOTIFY_DONE;
 }
 
 static int mtk_raw_of_probe(struct platform_device *pdev,

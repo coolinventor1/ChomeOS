@@ -114,6 +114,12 @@ struct mtk_crtc {
 	bool				sec_on;
 	/* QoS setting*/
 	struct mtk_crtc_qos_ctx		*qos_ctx;
+
+	/* dual pipe secondary path */
+	unsigned int			ddp_comp_sub_nr;
+	struct mtk_ddp_comp		**ddp_comp_sub;
+	enum mtk_drm_mmsys		*ddp_comp_sub_sys;
+	bool				dual_pipe_en;
 };
 
 void mtk_crtc_check_fast_modeset(struct drm_crtc_state *old_crtc_state,

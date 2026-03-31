@@ -26,6 +26,7 @@
 
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
+#include "mtk_disp_drv.h"
 #include "mtk_disp_pmqos.h"
 #include "mtk_gem.h"
 #include "mtk_plane.h"
@@ -427,6 +428,21 @@ static int mtk_crtc_ddp_clk_enable(struct mtk_crtc *mtk_crtc)
 		}
 	}
 
+	/* enable clocks for dual pipe sub path */
+	if (mtk_crtc->dual_pipe_en) {
+		int j;
+
+		for (j = 0; j < mtk_crtc->ddp_comp_sub_nr; j++) {
+			ret = mtk_ddp_comp_clk_enable(mtk_crtc->ddp_comp_sub[j]);
+			if (ret) {
+				DRM_ERROR("sub path clk enable failed %d: %d\n", j, ret);
+				while (--j >= 0)
+					mtk_ddp_comp_clk_disable(mtk_crtc->ddp_comp_sub[j]);
+				goto err;
+			}
+		}
+	}
+
 	return 0;
 err:
 	while (--i >= 0) {
@@ -451,6 +467,12 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_crtc *mtk_crtc)
 						  mtk_crtc->ddp_comp[i]->id);
 		}
 	}
+
+	/* disable clocks for dual pipe sub path */
+	if (mtk_crtc->dual_pipe_en) {
+		for (i = 0; i < mtk_crtc->ddp_comp_sub_nr; i++)
+			mtk_ddp_comp_clk_disable(mtk_crtc->ddp_comp_sub[i]);
+	}
 }
 
 static
@@ -472,8 +494,32 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 		count += mtk_ddp_comp_layer_nr(comp);
 	}
 
+	/* dual pipe: also search sub path (OVL1 planes) */
+	if (mtk_crtc->dual_pipe_en) {
+		for (i = 0; i < mtk_crtc->ddp_comp_sub_nr; i++) {
+			comp = mtk_crtc->ddp_comp_sub[i];
+			if (local_index < (count + mtk_ddp_comp_layer_nr(comp))) {
+				*local_layer = local_index - count;
+				return comp;
+			}
+			count += mtk_ddp_comp_layer_nr(comp);
+		}
+	}
+
 	WARN(1, "Failed to find component for plane %d\n", plane->index);
 	return NULL;
+}
+
+/* Returns true if comp belongs to the dual pipe secondary path (Pipe B). */
+static bool mtk_crtc_is_sub_comp(struct mtk_crtc *mtk_crtc,
+				  struct mtk_ddp_comp *comp)
+{
+	int i;
+
+	for (i = 0; i < mtk_crtc->ddp_comp_sub_nr; i++)
+		if (mtk_crtc->ddp_comp_sub[i] == comp)
+			return true;
+	return false;
 }
 
 static unsigned int mtk_crtc_hrt_frame_bw(struct drm_crtc *crtc)
@@ -860,6 +906,57 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
 		mtk_mutex_add_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
 
+	/* connect sub path components for dual pipe */
+	if (mtk_crtc->dual_pipe_en) {
+		int k;
+
+		/*
+		 * Use k throughout this block to avoid corrupting i.
+		 * i must remain == ddp_comp_nr-1 for the SOF write below.
+		 */
+		for (k = 0; k < (int)mtk_crtc->ddp_comp_sub_nr - 1; k++) {
+			mmsys = mtk_crtc->ddp_comp_sub_sys[k];
+			if (!mtk_ddp_comp_connect(mtk_crtc->ddp_comp_sub[k],
+						  mtk_crtc->mmsys_dev[mmsys],
+						  mtk_crtc->ddp_comp_sub[k + 1]->id))
+				mtk_mmsys_ddp_connect(mtk_crtc->mmsys_dev[mmsys],
+						      mtk_crtc->ddp_comp_sub[k]->id,
+						      mtk_crtc->ddp_comp_sub[k + 1]->id);
+		}
+
+		/*
+		 * Junction connect: last sub-path comp (CB3) → MERGE0 in main path.
+		 * The sub-path connect loop above only handles intra-sub adjacencies.
+		 * This explicit call triggers the (CB3, MERGE0) routing entries that
+		 * configure CROSSBAR3 SEL_IN=FROM_DITHER1 and MOUT=VPP_MERGE0_1.
+		 */
+		if (mtk_crtc->ddp_comp_sub_nr > 0) {
+			unsigned int last_sub_id =
+				mtk_crtc->ddp_comp_sub[mtk_crtc->ddp_comp_sub_nr - 1]->id;
+
+			for (k = 0; k < mtk_crtc->ddp_comp_nr; k++) {
+				if (mtk_ddp_comp_get_type(mtk_crtc->ddp_comp[k]->id) ==
+				    MTK_DISP_MERGE) {
+					mmsys = mtk_crtc->ddp_comp_sub_sys[
+							mtk_crtc->ddp_comp_sub_nr - 1];
+					mtk_mmsys_ddp_connect(mtk_crtc->mmsys_dev[mmsys],
+							      last_sub_id,
+							      mtk_crtc->ddp_comp[k]->id);
+					break;
+				}
+			}
+		}
+
+		/* add sub path components to mutex for SOF synchronisation */
+		for (k = 0; k < (int)mtk_crtc->ddp_comp_sub_nr; k++) {
+			mmsys = mtk_crtc->ddp_comp_sub_sys[k];
+			if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp_sub[k],
+					      mtk_crtc->mutex[mmsys]))
+				mtk_mutex_add_comp(mtk_crtc->mutex[mmsys],
+						   mtk_crtc->ddp_comp_sub[k]->id);
+		}
+	}
+
 	/* Need to set sof source for all mmsys mutexes in this crtc */
 	for (j = 0; j < MAX_MMSYS; j++)
 		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
@@ -878,9 +975,28 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 		if (mtk_ddp_comp_get_type(comp->id) == MTK_DISP_VIRTUAL)
 			mtk_mmsys_ddp_config(mtk_crtc->mmsys_dev[mtk_crtc->ddp_comp_sys[i]],
 					     comp->id, width, height, NULL);
+		else if (mtk_ddp_comp_get_type(comp->id) == MTK_DISP_MERGE &&
+			 mtk_crtc->dual_pipe_en)
+			mtk_merge_advance_config(comp->dev, width / 2, width / 2,
+						 height, vrefresh, bpc, NULL);
 		else
 			mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
 		mtk_ddp_comp_start(comp);
+	}
+
+	/* config and start sub path components for dual pipe */
+	if (mtk_crtc->dual_pipe_en) {
+		for (i = 0; i < mtk_crtc->ddp_comp_sub_nr; i++) {
+			struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp_sub[i];
+
+			if (mtk_ddp_comp_get_type(comp->id) == MTK_DISP_VIRTUAL)
+				mtk_mmsys_ddp_config(
+					mtk_crtc->mmsys_dev[mtk_crtc->ddp_comp_sub_sys[i]],
+					comp->id, width / 2, height, NULL);
+			else
+				mtk_ddp_comp_config(comp, width / 2, height, vrefresh, bpc, NULL);
+			mtk_ddp_comp_start(comp);
+		}
 	}
 
 	/* Initially configure all planes */
@@ -926,12 +1042,35 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 			mtk_ddp_comp_bgclr_in_off(mtk_crtc->ddp_comp[i]);
 	}
 
+	/* stop sub path components for dual pipe */
+	if (mtk_crtc->dual_pipe_en) {
+		for (i = 0; i < mtk_crtc->ddp_comp_sub_nr; i++)
+			mtk_ddp_comp_stop(mtk_crtc->ddp_comp_sub[i]);
+	}
+
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		mmsys = mtk_crtc->ddp_comp_sys[i];
 		if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
 			mtk_mutex_remove_comp(mtk_crtc->mutex[mtk_crtc->ddp_comp_sys[i]],
 					      mtk_crtc->ddp_comp[i]->id);
 	}
+
+	/*
+	 * Remove sub path comps from mutex before mutex_disable so the
+	 * mutex driver sees a clean state (mirrors what main path does above).
+	 */
+	if (mtk_crtc->dual_pipe_en) {
+		int k;
+
+		for (k = 0; k < (int)mtk_crtc->ddp_comp_sub_nr; k++) {
+			mmsys = mtk_crtc->ddp_comp_sub_sys[k];
+			if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp_sub[k],
+						 mtk_crtc->mutex[mmsys]))
+				mtk_mutex_remove_comp(mtk_crtc->mutex[mmsys],
+						      mtk_crtc->ddp_comp_sub[k]->id);
+		}
+	}
+
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
 			mtk_mutex_disable(mtk_crtc->mutex[i]);
@@ -954,6 +1093,42 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 	mmsys = mtk_crtc->ddp_comp_sys[i];
 	if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
 		mtk_mutex_remove_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
+
+	/* disconnect sub path components for dual pipe */
+	if (mtk_crtc->dual_pipe_en) {
+		int k;
+
+		/* disconnect intra-sub-path adjacencies */
+		for (k = 0; k < (int)mtk_crtc->ddp_comp_sub_nr - 1; k++) {
+			struct mtk_ddp_comp *comp;
+			unsigned int curr, next;
+
+			comp = mtk_crtc->ddp_comp_sub[k];
+			curr = mtk_crtc->ddp_comp_sub[k]->id;
+			next = mtk_crtc->ddp_comp_sub[k + 1]->id;
+			mmsys = mtk_crtc->ddp_comp_sub_sys[k];
+			if (!mtk_ddp_comp_disconnect(comp, mtk_crtc->mmsys_dev[mmsys], next))
+				mtk_mmsys_ddp_disconnect(mtk_crtc->mmsys_dev[mmsys], curr, next);
+		}
+
+		/* junction disconnect: last sub comp (CB3) → MERGE0 */
+		if (mtk_crtc->ddp_comp_sub_nr > 0) {
+			unsigned int last_sub_id =
+				mtk_crtc->ddp_comp_sub[mtk_crtc->ddp_comp_sub_nr - 1]->id;
+
+			for (k = 0; k < mtk_crtc->ddp_comp_nr; k++) {
+				if (mtk_ddp_comp_get_type(mtk_crtc->ddp_comp[k]->id) ==
+				    MTK_DISP_MERGE) {
+					mmsys = mtk_crtc->ddp_comp_sub_sys[
+							mtk_crtc->ddp_comp_sub_nr - 1];
+					mtk_mmsys_ddp_disconnect(mtk_crtc->mmsys_dev[mmsys],
+								 last_sub_id,
+								 mtk_crtc->ddp_comp[k]->id);
+					break;
+				}
+			}
+		}
+	}
 
 	mtk_crtc_ddp_clk_disable(mtk_crtc);
 
@@ -1012,10 +1187,30 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 
 			comp = mtk_ddp_comp_for_plane(crtc, plane, &local_layer);
 
-			if (comp)
-				mtk_ddp_comp_layer_config(comp, local_layer,
-							  plane_state,
-							  cmdq_handle);
+			if (comp) {
+				/*
+				 * Dual pipe: OVL1 (Pipe B) uses coordinates local to
+				 * the right half. Subtract half_width before layer_config
+				 * and restore afterwards so pending state stays consistent.
+				 */
+				if (mtk_crtc->dual_pipe_en &&
+				    mtk_crtc_is_sub_comp(mtk_crtc, comp)) {
+					unsigned int half_w =
+						crtc->state->adjusted_mode.hdisplay / 2;
+					unsigned int saved_x = plane_state->pending.x;
+
+					plane_state->pending.x =
+						(saved_x >= half_w) ? saved_x - half_w : 0;
+					mtk_ddp_comp_layer_config(comp, local_layer,
+								  plane_state,
+								  cmdq_handle);
+					plane_state->pending.x = saved_x;
+				} else {
+					mtk_ddp_comp_layer_config(comp, local_layer,
+								  plane_state,
+								  cmdq_handle);
+				}
+			}
 			if (!cmdq_handle)
 				plane_state->pending.config = false;
 		}
@@ -1036,10 +1231,25 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 
 			comp = mtk_ddp_comp_for_plane(crtc, plane, &local_layer);
 
-			if (comp)
-				mtk_ddp_comp_layer_config(comp, local_layer,
-							  plane_state,
-							  cmdq_handle);
+			if (comp) {
+				if (mtk_crtc->dual_pipe_en &&
+				    mtk_crtc_is_sub_comp(mtk_crtc, comp)) {
+					unsigned int half_w =
+						crtc->state->adjusted_mode.hdisplay / 2;
+					unsigned int saved_x = plane_state->pending.x;
+
+					plane_state->pending.x =
+						(saved_x >= half_w) ? saved_x - half_w : 0;
+					mtk_ddp_comp_layer_config(comp, local_layer,
+								  plane_state,
+								  cmdq_handle);
+					plane_state->pending.x = saved_x;
+				} else {
+					mtk_ddp_comp_layer_config(comp, local_layer,
+								  plane_state,
+								  cmdq_handle);
+				}
+			}
 			if (!cmdq_handle)
 				plane_state->pending.async_config = false;
 		}
@@ -1958,8 +2168,57 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 						&mtk_crtc->base);
 	}
 
+	/* initialize sub path for dual pipe if sub_path is configured */
+	{
+		/* Use base_priv to avoid shadowing the outer priv variable which
+		 * has been modified by the mmsys/path init loops above.
+		 */
+		struct mtk_drm_private *base_priv = drm_dev->dev_private;
+
+		if (base_priv->data->sub_path && base_priv->data->sub_len) {
+			unsigned int sub_len = base_priv->data->sub_len;
+			unsigned int n;
+
+			mtk_crtc->ddp_comp_sub = devm_kcalloc(
+				dev, sub_len, sizeof(*mtk_crtc->ddp_comp_sub),
+				GFP_KERNEL);
+			if (!mtk_crtc->ddp_comp_sub)
+				return -ENOMEM;
+
+			mtk_crtc->ddp_comp_sub_sys = devm_kmalloc_array(
+				dev, sub_len, sizeof(*mtk_crtc->ddp_comp_sub_sys),
+				GFP_KERNEL);
+			if (!mtk_crtc->ddp_comp_sub_sys) {
+				/* ddp_comp_sub_nr not yet set; safe to return */
+				return -ENOMEM;
+			}
+
+			/*
+			 * MT8189 is single-mmsys; sub-path comps live in the
+			 * same base_priv->ddp_comp[] table as the main path.
+			 */
+			for (n = 0; n < sub_len; n++) {
+				unsigned int comp_id = base_priv->data->sub_path[n];
+				struct mtk_ddp_comp *comp = &base_priv->ddp_comp[comp_id];
+
+				if (mtk_ddp_comp_get_type(comp_id) == MTK_DISP_VIRTUAL)
+					comp->id = comp_id;
+				mtk_crtc->ddp_comp_sub[n] = comp;
+				mtk_crtc->ddp_comp_sub_sys[n] = DISPSYS0;
+			}
+
+			/* set nr last so hw_init loops are guarded correctly */
+			mtk_crtc->ddp_comp_sub_nr = sub_len;
+			mtk_crtc->dual_pipe_en = true;
+		}
+	}
+
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		num_comp_planes += mtk_crtc_num_comp_planes(mtk_crtc, i);
+
+	/* dual pipe: count OVL1 layers from sub path */
+	if (mtk_crtc->dual_pipe_en && mtk_crtc->ddp_comp_sub_nr > 0)
+		num_comp_planes += mtk_ddp_comp_layer_nr(mtk_crtc->ddp_comp_sub[0]);
 
 	mtk_crtc->planes = devm_kcalloc(dev, num_comp_planes,
 					sizeof(struct drm_plane), GFP_KERNEL);
@@ -1970,6 +2229,28 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 		ret = mtk_crtc_init_comp_planes(drm_dev, mtk_crtc, i, crtc_i);
 		if (ret)
 			return ret;
+	}
+
+	/* dual pipe: register OVL1 planes so userspace can assign them to Pipe B */
+	if (mtk_crtc->dual_pipe_en && mtk_crtc->ddp_comp_sub_nr > 0) {
+		struct mtk_ddp_comp *sub_ovl = mtk_crtc->ddp_comp_sub[0];
+		unsigned int num_sub_planes = mtk_ddp_comp_layer_nr(sub_ovl);
+		unsigned int n;
+
+		for (n = 0; n < num_sub_planes; n++) {
+			ret = mtk_plane_init(drm_dev,
+					     &mtk_crtc->planes[mtk_crtc->layer_nr],
+					     BIT(crtc_i),
+					     mtk_crtc_plane_type(mtk_crtc->layer_nr,
+								 num_sub_planes),
+					     mtk_ddp_comp_supported_rotations(sub_ovl),
+					     mtk_ddp_comp_get_blend_modes(sub_ovl),
+					     mtk_ddp_comp_get_formats(sub_ovl),
+					     mtk_ddp_comp_get_num_formats(sub_ovl), n);
+			if (ret)
+				return ret;
+			mtk_crtc->layer_nr++;
+		}
 	}
 
 	/*

@@ -85,6 +85,8 @@ struct mtk_mmsys_driver_data {
 	bool default_sec_mode;
 	unsigned int sec_mbox_index;
 	const char *secure_heap;
+	const unsigned int *sub_path;
+	unsigned int sub_len;
 };
 
 struct mtk_drm_private {

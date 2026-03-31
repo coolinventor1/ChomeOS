@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8866593_6faefbfa",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-31T06:37:25Z",
+      "side": 1,
+      "message": "Nothing changed?",
+      "parentUuid": "2a99ab53_2da0e934",
+      "revId": "1152c48180604366b64baa66344abf22ea4826af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb1bdaaa_11a67f81",
         "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
         "patchSetId": 4
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "In APU init flow, apu_top power on without any power off.\nOther devices like apusys_rv,apu_iommu power on/off when they need.\nWhen APU microP firmware try to boot, it clear the power reference count to make reference count correct. However sometimes the clear step will happen after other devices power on apu_top, this make the reference count error.\nWe do power off after apu_top init done to make power on/off operations symmetrical, without clear reference count to prevent reference count error.",
       "parentUuid": "cb1bdaaa_11a67f81",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 62
+      },
+      "revId": "1152c48180604366b64baa66344abf22ea4826af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d3ee13_7ad36e02",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-03-31T06:37:25Z",
+      "side": 1,
+      "message": "Please add this explanation before line 340 (`ret \u003d apusys_pwr_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_OFF, 0)`)",
+      "parentUuid": "451a4351_553a2c75",
       "range": {
         "startLine": 340,
         "startChar": 0,

@@ -366,6 +366,7 @@ static void mtk_disp_merge_remove(struct platform_device *pdev)
 
 static const struct of_device_id mtk_disp_merge_driver_dt_match[] = {
 	{ .compatible = "mediatek,mt8195-disp-merge", },
+	{ .compatible = "mediatek,mt8189-disp-merge", },
 	{},
 };
 

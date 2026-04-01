@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf3159d_1bbb2ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-04-01T01:43:09Z",
+      "side": 1,
+      "message": "out-of-window +1: this looks low/no risk to existing boards",
+      "revId": "49d991cd628b31c9efa5a8a6996d4c0972bf514a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

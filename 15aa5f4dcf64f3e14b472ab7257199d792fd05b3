@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf573d6_4fd388dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2026-04-02T08:56:32Z",
+      "side": 1,
+      "message": "Is this to fix buganizer 390010315? Were you able to reproduce it? Can you explain what test you have done and what is the result?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

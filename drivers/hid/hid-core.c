@@ -308,7 +308,7 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
 	 */
 	if (usages == 1 &&
 	    parser->global.report_size == 64 &&
-	    parser->local.usage[0] == (HID_UP_DIGITIZER | 0x005b) &&
+	    parser->local.usage[0] == HID_DG_TRANSDUCER_SERIAL_NUMBER &&
 	    parser->global.report_count == 1 &&
 	    parser->local.usage_index == 1) {
 		dg_tsn_large_fixup = true;
@@ -352,7 +352,7 @@ static int hid_add_field(struct hid_parser *parser, unsigned report_type, unsign
 	 */
 	if (dg_tsn_large_fixup) {
 		/* Convert second half into Usage(Digitizers.Transducer Serial Number Second 32 Bits) */
-		field->usage[1].hid = (HID_UP_DIGITIZER | 0x006e);
+		field->usage[1].hid = HID_DG_TRANSDUCER_SERIAL_NUMBER_PART2;
 		field->report_size = 32;
 		field->report_count = 2;
 	}

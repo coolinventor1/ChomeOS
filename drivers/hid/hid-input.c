@@ -1154,11 +1154,11 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 			map_key_clear(BTN_STYLUS2);
 			break;
 
-		case 0x5b: /* TransducerSerialNumber */
+		case (HID_DG_TRANSDUCER_SERIAL_NUMBER & 0xff): /* TransducerSerialNumber */
 			map_msc(MSC_SERIAL);
 			break;
 
-		case 0x6e: /* TransducerSerialNumber2 */
+		case (HID_DG_TRANSDUCER_SERIAL_NUMBER_PART2 & 0xff): /* TransducerSerialNumber2 */
 			hidinput_set_battery_sn_64bit(device);
 			usage->type = EV_MSC;
 			return;
@@ -1650,7 +1650,7 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 	struct hid_report *report = field->report;
 	unsigned *quirks = &hid->quirks;
 
-	if (usage->hid == (HID_UP_DIGITIZER | 0x006e)) { /* TransducerSerialNumber2 */
+	if (usage->hid == HID_DG_TRANSDUCER_SERIAL_NUMBER_PART2) { /* TransducerSerialNumber2 */
 		hidinput_update_battery_serial(hid, value, true);
 		return;
 	}
@@ -1663,7 +1663,7 @@ void hidinput_hid_event(struct hid_device *hid, struct hid_field *field, struct 
 		return;
 	}
 
-	if (usage->type == EV_MSC && usage->hid == (HID_UP_DIGITIZER | 0x006e)) { /* TransducerSerialNumber2 */
+	if (usage->type == EV_MSC && usage->hid == HID_DG_TRANSDUCER_SERIAL_NUMBER_PART2) { /* TransducerSerialNumber2 */
 		hidinput_update_battery_serial(hid, value, true);
 		return;
 	}

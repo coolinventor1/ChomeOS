@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a739c3_a25bacf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-04-06T18:44:13Z",
+      "side": 1,
+      "message": "https://patchwork.kernel.org/project/linux-wireless/patch/20260303053637.465465-5-jb.tsai@mediatek.com/",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "2af54f607446e26f7bb87315c3297a75c99110df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006f2b61_5be7ab79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-04-07T07:09:05Z",
+      "side": 1,
+      "message": "Looks like dtor@ already reviewed it on LKML so LGTM.\n\nhttps://lore.kernel.org/all/abD5HV7TeNHtq8hi@google.com/",
+      "revId": "b9eba389b5c0381e32b46d8ecf937ae9676081ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

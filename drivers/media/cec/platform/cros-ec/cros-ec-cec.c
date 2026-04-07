@@ -326,6 +326,18 @@ static const struct cec_dmi_match cec_dmi_match_table[] = {
 	{ "Google", "Taranza", "0000:00:02.0", port_db_conns },
 	/* Google Moxie */
 	{ "Google", "Moxie", "0000:00:02.0", port_b_conns },
+<<<<<<< HEAD   (6dec2f07ddaecff306168a46b21e8967a7d22d6e FROMLIST: misc: rtsx: usb: Ensure mmc child device is active)
+||||||| BASE   (76091000d6201c434cd2edd84733a213fa3be3c0 CHROMIUM: fs: fuse: print expired request opcode)
+	/* Google Dirks */
+	{ "Google", "Dirks", "0000:00:02.0", port_ab_conns },
+=======
+	/* Google Dirks */
+	{ "Google", "Dirks", "0000:00:02.0", port_ab_conns },
+	/* Google Kulnex */
+	{ "Google", "Kulnex", "0000:00:02.0", port_b_conns },
+	/* Google Moxoe */
+	{ "Google", "Moxoe", "0000:00:02.0", port_b_conns },
+>>>>>>> CHANGE (b3873bedfbd25ad57ef5ef8f1e57a276e6d80f31 FROMLIST: media: platform: cros-ec: Add Kulnex and Moxoe to )
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,

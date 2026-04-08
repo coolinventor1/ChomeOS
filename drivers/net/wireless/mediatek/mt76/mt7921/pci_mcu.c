@@ -84,6 +84,11 @@ int mt7921e_mcu_drv_pmctrl(struct mt7921_dev *dev)
 	struct mt76_connac_pm *pm = &dev->pm;
 	int err;
 
+	if (test_bit(MT76_DISCONNECTED, &dev->mphy.state) || test_bit(MT76_REMOVED, &dev->mphy.state))
+	{
+		return -EIO;
+	}
+
 	err = __mt7921e_mcu_drv_pmctrl(dev);
 	if (err < 0)
 		goto out;
@@ -103,6 +108,11 @@ int mt7921e_mcu_fw_pmctrl(struct mt7921_dev *dev)
 	struct mt76_phy *mphy = &dev->mt76.phy;
 	struct mt76_connac_pm *pm = &dev->pm;
 	int i;
+
+	if (test_bit(MT76_DISCONNECTED, &dev->mphy.state) || test_bit(MT76_REMOVED, &dev->mphy.state))
+	{
+		return -EIO;
+	}
 
 	for (i = 0; i < MT7921_DRV_OWN_RETRY_COUNT; i++) {
 		mt76_wr(dev, MT_CONN_ON_LPCTL, PCIE_LPCR_HOST_SET_OWN);

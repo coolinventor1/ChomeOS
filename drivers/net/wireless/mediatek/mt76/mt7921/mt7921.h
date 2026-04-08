@@ -59,6 +59,11 @@
 
 #define MCU_UNI_EVENT_ROC  0x27
 
+/* PCIE part */
+#define PCIE_AER_UNC_STATUS_OFFSET  0x204
+#define PCIE_AER_UNC_MASK_OFFSET    0x208
+#define PCIE_AER_CO_STATUS_OFFSET   0x210
+
 enum {
 	UNI_ROC_ACQUIRE,
 	UNI_ROC_ABORT,
@@ -410,6 +415,12 @@ int mt7921_mcu_set_rxfilter(struct mt7921_dev *dev, u32 fif,
 
 static inline void mt7921_irq_enable(struct mt7921_dev *dev, u32 mask)
 {
+
+	if (test_bit(MT76_DISCONNECTED, &dev->mphy.state) || test_bit(MT76_REMOVED, &dev->mphy.state))
+	{
+		return;
+	}
+
 	mt76_set_irq_mask(&dev->mt76, 0, 0, mask);
 
 	tasklet_schedule(&dev->irq_tasklet);

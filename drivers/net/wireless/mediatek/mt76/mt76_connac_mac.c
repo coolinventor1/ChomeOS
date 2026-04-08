@@ -7,6 +7,11 @@ int mt76_connac_pm_wake(struct mt76_phy *phy, struct mt76_connac_pm *pm)
 {
 	struct mt76_dev *dev = phy->dev;
 
+	if (test_bit(MT76_DISCONNECTED, &dev->phy.state) || test_bit(MT76_REMOVED, &dev->phy.state))
+	{
+		return -EIO;
+	}
+
 	if (mt76_is_usb(dev))
 		return 0;
 
@@ -33,6 +38,11 @@ void mt76_connac_power_save_sched(struct mt76_phy *phy,
 				  struct mt76_connac_pm *pm)
 {
 	struct mt76_dev *dev = phy->dev;
+
+	if (test_bit(MT76_DISCONNECTED, &dev->phy.state) || test_bit(MT76_REMOVED, &dev->phy.state))
+	{
+		return ;
+	}
 
 	if (mt76_is_usb(dev))
 		return;

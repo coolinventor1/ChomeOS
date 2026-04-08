@@ -76,6 +76,11 @@ int mt76_mcu_skb_send_and_get_msg(struct mt76_dev *dev, struct sk_buff *skb,
 	unsigned long expires;
 	int ret, seq;
 
+	if (test_bit(MT76_DISCONNECTED, &dev->phy.state) || test_bit(MT76_REMOVED, &dev->phy.state))
+	{
+		return -EIO;
+	}
+
 	if (ret_skb)
 		*ret_skb = NULL;
 

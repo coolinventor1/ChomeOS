@@ -1192,6 +1192,11 @@ void mt76_rx_poll_complete(struct mt76_dev *dev, enum mt76_rxq_id q,
 	struct sk_buff_head frames;
 	struct sk_buff *skb;
 
+	if (test_bit(MT76_DISCONNECTED, &dev->phy.state) || test_bit(MT76_REMOVED, &dev->phy.state))
+	{
+		return;
+	}
+
 	__skb_queue_head_init(&frames);
 
 	while ((skb = __skb_dequeue(&dev->rx_skb[q])) != NULL) {

@@ -39,6 +39,11 @@ static irqreturn_t mt7921_irq_handler(int irq, void *dev_instance)
 {
 	struct mt7921_dev *dev = dev_instance;
 
+	if (test_bit(MT76_REMOVED, &dev->mphy.state) || test_bit(MT76_DISCONNECTED, &dev->mphy.state))
+	{
+		return IRQ_NONE;
+	}
+
 	mt76_wr(dev, MT_WFDMA0_HOST_INT_ENA, 0);
 
 	if (!test_bit(MT76_STATE_INITIALIZED, &dev->mphy.state))
@@ -367,6 +372,7 @@ static void mt7921_pci_remove(struct pci_dev *pdev)
 	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
 
 	mt7921e_unregister_device(dev);
+	set_bit(MT76_REMOVED, &mdev->phy.state);
 	devm_free_irq(&pdev->dev, pdev->irq, dev);
 	mt76_free_device(&dev->mt76);
 	pci_free_irq_vectors(pdev);
@@ -508,6 +514,75 @@ failed:
 }
 #endif /* CONFIG_PM */
 
+
+static pci_ers_result_t mt7921_error_detected(struct pci_dev *pdev, pci_channel_state_t state)
+{
+	struct mt76_dev *mdev = pci_get_drvdata(pdev);
+	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
+	u32 AERUncVal = 0, AERCoVal = 0;
+
+	dev_err(dev->mt76.dev, "PCIE error detect state: %d\n", state);
+
+	/* Clear SW IRQ tasklet first */
+	tasklet_kill(&dev->irq_tasklet);
+
+	if (state == pci_channel_io_perm_failure)
+	{
+		set_bit(MT76_DISCONNECTED, &mdev->phy.state);
+		return PCI_ERS_RESULT_DISCONNECT;
+	}
+
+	pci_read_config_dword(pdev, PCIE_AER_UNC_STATUS_OFFSET, &AERUncVal);
+	pci_read_config_dword(pdev, PCIE_AER_CO_STATUS_OFFSET, &AERCoVal);
+
+	dev_warn(dev->mt76.dev, "PCIE_AER_UNC_STATUS_OFFSET: 0x%x\n", AERUncVal);
+	dev_warn(dev->mt76.dev, "PCIE_AER_CO_STATUS_OFFSET: 0x%x\n", AERCoVal);
+
+	/* Due to this error is from link error and this AER is un-correctable, so can't covered by device */
+	if (AERUncVal != 0)
+	{
+		set_bit(MT76_DISCONNECTED, &mdev->phy.state);
+		return PCI_ERS_RESULT_DISCONNECT;
+	}
+
+	/* Try to recover it when state is pci_channel_io_frozen or AER is correctable error */
+	if ((state == pci_channel_io_frozen) || (AERCoVal != 0)) {
+		/* Disable PCIE activity first. */
+		pci_disable_device(pdev);
+		return PCI_ERS_RESULT_NEED_RESET;
+	}
+
+	return PCI_ERS_RESULT_NONE;
+}
+
+static pci_ers_result_t mt7921_slot_reset(struct pci_dev *pdev)
+{
+	struct mt76_dev *mdev = pci_get_drvdata(pdev);
+	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
+	int ret = 0;
+
+	ret = pci_enable_device_mem(pdev);
+
+	if (ret) {
+		dev_err(&pdev->dev, "pci_enable_device_mem failed: %d\n", ret);
+		return PCI_ERS_RESULT_DISCONNECT;
+	} else {
+		pci_set_master(pdev);
+		pci_restore_state(pdev);
+		pci_save_state(pdev);
+		/* Also try do the vendor reset to let it more clear. */
+		mt7921_reset(&dev->mt76);
+	}
+
+	return PCI_ERS_RESULT_RECOVERED;
+}
+
+static const struct pci_error_handlers mt7921_err_handler = {
+	.error_detected = mt7921_error_detected,
+	.slot_reset     = mt7921_slot_reset,
+};
+
+
 static void mt7921_pci_shutdown(struct pci_dev *pdev)
 {
 	mt7921_pci_remove(pdev);
@@ -523,6 +598,7 @@ struct pci_driver mt7921_pci_driver = {
 	.resume		= mt7921_pci_resume,
 #endif /* CONFIG_PM */
 	.shutdown	= mt7921_pci_shutdown,
+	.err_handler = &mt7921_err_handler,
 };
 
 module_pci_driver(mt7921_pci_driver);

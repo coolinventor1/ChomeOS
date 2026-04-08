@@ -1045,6 +1045,10 @@ void mt7921_scan_work(struct work_struct *work)
 
 	phy = (struct mt7921_phy *)container_of(work, struct mt7921_phy,
 						scan_work.work);
+	if (test_bit(MT76_DISCONNECTED, &phy->mt76->state) || test_bit(MT76_REMOVED, &phy->mt76->state))
+	{
+		return;
+	}
 
 	while (true) {
 		struct mt7921_mcu_rxd *rxd;

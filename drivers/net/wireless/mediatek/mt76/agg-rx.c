@@ -96,6 +96,11 @@ mt76_rx_aggr_reorder_work(struct work_struct *work)
 	struct sk_buff_head frames;
 	int nframes;
 
+	if (test_bit(MT76_DISCONNECTED, &dev->phy.state) || test_bit(MT76_REMOVED, &dev->phy.state))
+	{
+		return;
+	}
+
 	__skb_queue_head_init(&frames);
 
 	local_bh_disable();
@@ -178,6 +183,11 @@ void mt76_rx_aggr_reorder(struct sk_buff *skb, struct sk_buff_head *frames)
 	if (!tid)
 		return;
 
+	if (test_bit(MT76_DISCONNECTED, &tid->dev->phy.state) || test_bit(MT76_REMOVED, &tid->dev->phy.state))
+	{
+		return;
+	}
+
 	status->flag |= RX_FLAG_DUP_VALIDATED;
 	spin_lock_bh(&tid->lock);
 
@@ -246,6 +256,11 @@ int mt76_rx_aggr_start(struct mt76_dev *dev, struct mt76_wcid *wcid, u8 tidno,
 	struct mt76_rx_tid *tid;
 
 	mt76_rx_aggr_stop(dev, wcid, tidno);
+
+	if (test_bit(MT76_DISCONNECTED, &dev->phy.state) || test_bit(MT76_REMOVED, &dev->phy.state))
+	{
+		return -EIO;
+	}
 
 	tid = kzalloc(struct_size(tid, reorder_buf, size), GFP_KERNEL);
 	if (!tid)

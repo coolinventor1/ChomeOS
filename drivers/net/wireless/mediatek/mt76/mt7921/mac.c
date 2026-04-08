@@ -1280,6 +1280,12 @@ void mt7921_mac_reset_work(struct work_struct *work)
 	int i;
 
 	dev_err(dev->mt76.dev, "chip reset\n");
+
+	if (test_bit(MT76_DISCONNECTED, &dev->mphy.state) || test_bit(MT76_REMOVED, &dev->mphy.state))
+	{
+		return;
+	}
+
 	dev->hw_full_reset = true;
 	ieee80211_stop_queues(hw);
 
@@ -1327,6 +1333,11 @@ void mt7921_reset(struct mt76_dev *mdev)
 	if (pm->suspended)
 		return;
 
+	if (test_bit(MT76_DISCONNECTED, &dev->mphy.state) || test_bit(MT76_REMOVED, &dev->mphy.state))
+	{
+		return;
+	}
+
 	queue_work(dev->mt76.wq, &dev->reset_work);
 }
 EXPORT_SYMBOL_GPL(mt7921_reset);
@@ -1370,6 +1381,11 @@ void mt7921_mac_work(struct work_struct *work)
 					       mac_work.work);
 	phy = mphy->priv;
 
+	if (test_bit(MT76_DISCONNECTED, &mphy->state) || test_bit(MT76_REMOVED, &mphy->state))
+	{
+		return;
+	}
+
 	mt7921_mutex_acquire(phy->dev);
 
 	mt76_update_survey(mphy);
@@ -1394,6 +1410,11 @@ void mt7921_pm_wake_work(struct work_struct *work)
 	dev = (struct mt7921_dev *)container_of(work, struct mt7921_dev,
 						pm.wake_work);
 	mphy = dev->phy.mt76;
+
+	if (test_bit(MT76_DISCONNECTED, &dev->mphy.state) || test_bit(MT76_REMOVED, &dev->mphy.state))
+	{
+		return;
+	}
 
 	if (!mt7921_mcu_drv_pmctrl(dev)) {
 		struct mt76_dev *mdev = &dev->mt76;

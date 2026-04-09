@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66dbcfd6_b33dc7f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "Add BUG",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccf573d6_4fd388dc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -20,6 +37,210 @@
         "endLine": 22,
         "endChar": 7
       },
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520b5448_1e83bc56",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "Why not just remove the switch case below",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb71779_81398fcf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3017,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "Use debug level for log in success path\n```suggestion\n\tdev_dbg(dev, \"%s: enter\\n\", __func__);\n```",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ce7c37_122e9ff1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3039,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112abfc8_70adee35",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3054,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d039a8_943c645b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3073,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7bb53bf_4fdab7fa",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3091,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a352a3_356c0379",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3107,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbf6063_f92b94c7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbee1e35_a9609c3f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3135,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671e8f4c_33b1b35f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c4fd1e_46be8c7a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11adac66_fc81f569",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-09T04:38:55Z",
+      "side": 1,
+      "message": "After disablibf PM notifier, do you still need this?",
       "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

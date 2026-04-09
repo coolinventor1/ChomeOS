@@ -1430,6 +1430,8 @@ static u32 cfg80211_calculate_bitrate_he(struct rate_info *rate)
 
 u32 cfg80211_calculate_bitrate(struct rate_info *rate)
 {
+	if (!rate)
+		sdata_err(sdata, "DBG: cfg80211_calculate_bitrate: rate is NULL!\n");
 	if (rate->flags & RATE_INFO_FLAGS_MCS)
 		return cfg80211_calculate_bitrate_ht(rate);
 	if (rate->flags & RATE_INFO_FLAGS_DMG)

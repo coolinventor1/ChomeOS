@@ -1045,6 +1045,7 @@ static int __must_check __sta_info_destroy_part1(struct sta_info *sta)
 	    rcu_access_pointer(sdata->u.vlan.sta) == sta)
 		RCU_INIT_POINTER(sdata->u.vlan.sta, NULL);
 
+	sdata_err(sdata, "DBG: sta_destroy_part1: END waiting for RCU!\n");
 	return 0;
 }
 
@@ -1055,6 +1056,7 @@ static void __sta_info_destroy_part2(struct sta_info *sta)
 	struct station_info *sinfo;
 	int ret;
 
+	sdata_err(sdata, "DBG: sta_destroy_part2: START sta=%p\n", sta);
 	/*
 	 * NOTE: This assumes at least synchronize_net() was done
 	 *	 after _part1 and before _part2!
@@ -1110,8 +1112,13 @@ static void __sta_info_destroy_part2(struct sta_info *sta)
 	sta_dbg(sdata, "Removed STA %pM\n", sta->sta.addr);
 
 	sinfo = kzalloc(sizeof(*sinfo), GFP_KERNEL);
-	if (sinfo)
+	if (sinfo) {
 		sta_set_sinfo(sta, sinfo, true);
+		if (!sinfo->rate)
+			sdata_err(sdata, "DBG: __sta_info_destroy_part2: rate is NULL!\n");
+	} else
+		sdata_err(sdata, "DBG: __sta_info_destroy_part2: sinfo is NULL!\n");
+
 	cfg80211_del_sta_sinfo(sdata->dev, sta->sta.addr, sinfo, GFP_KERNEL);
 	kfree(sinfo);
 

@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09536c93_2118d19a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-10T03:34:17Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003d477096462\nTEST\u003dBuild Pass, Boot up OK and Suspend/Resume OK\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b6ffc3_34db8541",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-10T03:34:17Z",
+      "side": 1,
+      "message": "add UPSTREAM-TASK",
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56e3f26a_cd0f74cc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

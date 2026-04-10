@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8bb731_34d70836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544412
+      },
+      "writtenOn": "2026-04-10T01:16:45Z",
+      "side": 1,
+      "message": "CHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e3f26a_cd0f74cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544412
+      },
+      "writtenOn": "2026-04-10T01:16:45Z",
+      "side": 1,
+      "message": "Please verify the patch with the FW built from Rauru FW branch. i.e., Make sure the display work normally using RO FW.",
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

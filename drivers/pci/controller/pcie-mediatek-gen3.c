@@ -1104,6 +1104,8 @@ static int mtk_pcie_power_up(struct mtk_gen3_pcie *pcie)
 {
 	struct device *dev = pcie->dev;
 	int err;
+	void __iomem *reg;
+	u32 val;
 
 	/* Downstream Component power up before RC */
 	if (!device_wakeup_path(pcie->dev)) {
@@ -1141,6 +1143,18 @@ static int mtk_pcie_power_up(struct mtk_gen3_pcie *pcie)
 	if (err) {
 		dev_err(dev, "failed to enable clocks\n");
 		goto err_clk_init;
+	}
+
+	reg = ioremap(0x11e50000, 0x1000);
+	if (reg) {
+		val = readl_relaxed(reg + 0x938);
+		val &= ~GENMASK(15, 14);
+		val |= (0x2 << 14);
+		writel_relaxed(val, reg + 0x938);
+
+		dev_info(dev, "0x11e50938 = 0x%x\n", readl_relaxed(reg + 0x938));
+
+		iounmap(reg);
 	}
 
 	return 0;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c8ee92_83064e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-04-10T06:42:24Z",
+      "side": 1,
+      "message": "Looks good to me, but I would like to wait for Alon\u0027s reply on b/500251377#comment7.",
+      "revId": "ae59ccfd1bc8f5a20726e57913e81a289b2958a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934709d1_99d25e7e",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This line was commented out. It should be removed.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3680b42_af95ae59",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This commented-out line should be removed.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d20dbc1_bb075207",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This block of code appears to be obsolete and has been commented out. It should be removed entirely rather than being kept as comments.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063eb3f1_9f69b294",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This line has been commented out and should be removed.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bcd2843_e60a86c4",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This commented-out code should be removed.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bd355c_d42ff148",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This commented-out line should be removed.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c65cac_e6c6f2cc",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This commented-out code should be removed.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab05281_0b898787",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "This commented-out block should be removed.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57bc00f_a5e6f5f5",
+        "filename": "lib/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-04-14T08:40:32Z",
+      "side": 1,
+      "message": "Nit: This blank line can be removed.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "6daf3a650f3529d938852bcf55e192c33307af07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b410d0f_75729e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1235253
+      },
+      "writtenOn": "2026-04-14T02:28:33Z",
+      "side": 1,
+      "message": "Hi Google, Could you kindly help set CQ+2? Thank you",
+      "revId": "2ea4f1dd5c6c20763545617bafbd7c7688523e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

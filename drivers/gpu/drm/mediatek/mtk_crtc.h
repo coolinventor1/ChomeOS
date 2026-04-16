@@ -14,6 +14,7 @@
 
 #define MTK_DEFAULT_MAX_BPC	10
 #define MTK_MIN_BPC		5
+#define OVL_MAX_LAYER_NR	4
 
 /**
  * struct mtk_crtc_crc - crc related information
@@ -72,6 +73,15 @@ struct mtk_crtc {
 	unsigned int			layer_nr;
 	bool				pending_planes;
 	bool				pending_async_planes;
+	/*
+	 * Per-layer dma_buf reference held across CMDQ execution.
+	 * get_dma_buf() is called when a new CMDQ packet is submitted
+	 * (enable or disable path).  dma_buf_put() is called in
+	 * ddp_cmdq_cb() after the packet completes, guaranteeing the
+	 * buffer is not freed while OVL hardware is still scanning it.
+	 * Indexed by layer (plane) index.
+	 */
+	struct dma_buf			*ovl_dma_buf[OVL_MAX_LAYER_NR];
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_client		cmdq_client;

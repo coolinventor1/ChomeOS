@@ -710,7 +710,6 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 			struct mtk_plane_state *plane_state;
 
 			plane_state = to_mtk_plane_state(plane->state);
-
 			plane_state->pending.config = false;
 		}
 		mtk_crtc->pending_planes = false;
@@ -1160,6 +1159,37 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
+		/*
+		 * For each plane whose layer config is being committed in this
+		 * CMDQ packet, hold a reference on the underlying dma_buf.
+		 * This prevents the buffer from being freed by the DRM
+		 * framework (cleanup_planes) before the CMDQ layer_on/off
+		 * actually takes effect at the next vblank.
+		 *
+		 * Release the previous frame's reference (ovl_dma_buf[]) now:
+		 * mbox_flush() at the top of this function has already waited
+		 * for the previous packet to complete, so the hardware is
+		 * guaranteed to no longer be scanning the old buffer.
+		 */
+		for (i = 0; i < mtk_crtc->layer_nr; i++) {
+			struct drm_plane *plane = &mtk_crtc->planes[i];
+			struct mtk_plane_state *plane_state =
+				to_mtk_plane_state(plane->state);
+			struct dma_buf *new_buf = plane_state->dma_buf;
+			struct dma_buf *old_buf = mtk_crtc->ovl_dma_buf[i];
+
+			if (!(pending_planes & BIT(i)))
+				continue;
+
+			if (new_buf)
+				get_dma_buf(new_buf);
+
+			mtk_crtc->ovl_dma_buf[i] = new_buf;
+
+			if (old_buf)
+				dma_buf_put(old_buf);
+		}
+
 		spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 		mtk_crtc->config_updating = false;
 		spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
@@ -1527,6 +1557,14 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
+
+	/* Release any dma_buf references still held from the last CMDQ packet. */
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		if (mtk_crtc->ovl_dma_buf[i]) {
+			dma_buf_put(mtk_crtc->ovl_dma_buf[i]);
+			mtk_crtc->ovl_dma_buf[i] = NULL;
+		}
+	}
 
 #if IS_REACHABLE(CONFIG_MTK_DPC)
 	if (mtk_crtc->dpc_dev) {

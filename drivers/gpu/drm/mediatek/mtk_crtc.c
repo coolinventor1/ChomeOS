@@ -710,7 +710,10 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 			struct mtk_plane_state *plane_state;
 
 			plane_state = to_mtk_plane_state(plane->state);
-
+			if (plane_state->pending.dma_buf) {                                                                                                                                                        
+				dma_buf_put(plane_state->pending.dma_buf);
+				plane_state->pending.dma_buf = NULL;                                                                                                                                                   
+			} 
 			plane_state->pending.config = false;
 		}
 		mtk_crtc->pending_planes = false;

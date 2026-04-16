@@ -14,6 +14,12 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include <linux/debugfs.h>
+#include <linux/of_address.h>
+#include <linux/of_device.h>
+#include <linux/uaccess.h>
+#include <drm/drm_modeset_helper.h>
+#include <linux/dma-buf.h>
 
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
@@ -572,6 +578,12 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 			      DISP_REG_OVL_SRC_SIZE(idx));
 	mtk_ddp_write_relaxed(cmdq_pkt, offset, &ovl->cmdq_reg, ovl->regs,
 			      DISP_REG_OVL_OFFSET(idx));
+if (idx == 1)
+	dev_err(dev, "layer%u on: %ux%u@(%u,%u) fmt=%08x addr=%08llx con=%08x\n",                                                                                                                        
+          idx, pending->width, pending->height,                                                                                                                                                  
+          pending->x, pending->y, pending->format,                                                                                                                                               
+          pending->addr, con);
+
 
 	if (pending->is_secure)
 		mtk_ddp_sec_write(cmdq_pkt, CMDQ_IWC_H_2_MVA, pending->addr, 0,
@@ -585,6 +597,10 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 
 	mtk_ovl_set_bit_depth(dev, idx, fmt, cmdq_pkt);
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
+	if (state->dma_buf){
+		get_dma_buf(state->dma_buf);
+		state->pending.dma_buf = state->dma_buf;  /* 记录到 pending，供 cb 释放 */
+	}
 }
 
 void mtk_ovl_bgclr_in_on(struct device *dev)

@@ -35,11 +35,13 @@ struct mtk_plane_pending_state {
 	enum drm_color_encoding		color_encoding;
 	bool				is_secure;
 	unsigned int			hrt_bw;
+	struct dma_buf  *dma_buf;
 };
 
 struct mtk_plane_state {
 	struct drm_plane_state		base;
 	struct mtk_plane_pending_state	pending;
+	struct dma_buf *dma_buf;
 };
 
 static inline struct mtk_plane_state *

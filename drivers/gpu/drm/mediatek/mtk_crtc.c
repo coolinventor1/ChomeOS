@@ -710,7 +710,6 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 			struct mtk_plane_state *plane_state;
 
 			plane_state = to_mtk_plane_state(plane->state);
-
 			plane_state->pending.config = false;
 		}
 		mtk_crtc->pending_planes = false;
@@ -1143,6 +1142,30 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 			for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 				mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state, cmdq_handle);
 
+		/*
+		 * For each plane that has a new config in this commit, take a
+		 * reference on its dma_buf and store it as pending.  The buffer
+		 * will be moved to ovl_dma_buf[] on the next vblank IRQ, when
+		 * hardware has actually flipped to this new frame, and the
+		 * previous frame's reference will be dropped at that point.
+		 */
+		for (i = 0; i < mtk_crtc->layer_nr; i++) {
+			struct drm_plane *plane = &mtk_crtc->planes[i];
+			struct mtk_plane_state *plane_state =
+				to_mtk_plane_state(plane->state);
+			struct dma_buf *new_buf = plane_state->dma_buf;
+
+			if (!(pending_planes & BIT(i)))
+				continue;
+
+			if (new_buf) {
+				DRM_DEV_ERROR(crtc->dev->dev,
+					"layer %d get_dma_buf %p\n", i, new_buf);
+				get_dma_buf(new_buf);
+				mtk_crtc->ovl_dma_buf_pending[i] = new_buf;
+			}
+		}
+
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
 		if (mtk_crtc->sec_on)
 			cmdq_sec_insert_backup_cookie(cmdq_handle);
@@ -1188,6 +1211,7 @@ static void mtk_crtc_ddp_irq(void *data)
 	struct drm_crtc *crtc = data;
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
+	int i;
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)
@@ -1199,6 +1223,27 @@ static void mtk_crtc_ddp_irq(void *data)
 	if (!priv->data->shadow_register)
 		mtk_crtc_ddp_config(crtc, NULL);
 #endif
+
+	/*
+	 * A pending buf means update_config committed a new frame that hardware
+	 * flipped to at this vsync.  Only then is it safe to put the previous
+	 * frame's buf — if there is no pending buf, hardware is still scanning
+	 * ovl_dma_buf[] and we must not release it.
+	 */
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		if (!mtk_crtc->ovl_dma_buf_pending[i])
+			continue;
+		if (mtk_crtc->ovl_dma_buf[i]) {
+			DRM_DEV_ERROR(crtc->dev->dev,
+				"layer %d dma_buf_put %p (pending new: %p)\n",
+				i, mtk_crtc->ovl_dma_buf[i],
+				mtk_crtc->ovl_dma_buf_pending[i]);
+			dma_buf_put(mtk_crtc->ovl_dma_buf[i]);
+		}
+		mtk_crtc->ovl_dma_buf[i] = mtk_crtc->ovl_dma_buf_pending[i];
+		mtk_crtc->ovl_dma_buf_pending[i] = NULL;
+	}
+
 	mtk_drm_finish_page_flip(mtk_crtc);
 }
 
@@ -1527,6 +1572,11 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		mtk_crtc->ovl_dma_buf[i] = NULL;
+		mtk_crtc->ovl_dma_buf_pending[i] = NULL;
+	}
 
 #if IS_REACHABLE(CONFIG_MTK_DPC)
 	if (mtk_crtc->dpc_dev) {

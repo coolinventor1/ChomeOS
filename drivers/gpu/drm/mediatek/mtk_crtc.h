@@ -14,6 +14,7 @@
 
 #define MTK_DEFAULT_MAX_BPC	10
 #define MTK_MIN_BPC		5
+#define OVL_MAX_LAYER_NR	4
 
 /**
  * struct mtk_crtc_crc - crc related information
@@ -72,6 +73,19 @@ struct mtk_crtc {
 	unsigned int			layer_nr;
 	bool				pending_planes;
 	bool				pending_async_planes;
+	/*
+	 * Per-layer dma_buf lifetime management across frame boundaries.
+	 *
+	 * ovl_dma_buf[]: the buffer OVL is currently scanning out.  Released
+	 *   on the next vblank IRQ, when hardware has flipped to the new frame.
+	 * ovl_dma_buf_pending[]: the buffer committed in the latest update_config
+	 *   call.  Promoted to ovl_dma_buf[] on the same vblank that releases the
+	 *   previous frame's reference.
+	 *
+	 * Indexed by layer (plane) index.
+	 */
+	struct dma_buf			*ovl_dma_buf[OVL_MAX_LAYER_NR];
+	struct dma_buf			*ovl_dma_buf_pending[OVL_MAX_LAYER_NR];
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_client		cmdq_client;

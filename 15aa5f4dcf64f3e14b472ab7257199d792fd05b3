@@ -243,6 +243,24 @@
       "message": "After disablibf PM notifier, do you still need this?",
       "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179bbad6_d823c3e5",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-16T11:14:56Z",
+      "side": 1,
+      "message": "Yes still needed. The PM notifier is just one source of double power-off calls. This check protects against other sources of double power-off calls.",
+      "parentUuid": "11adac66_fc81f569",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

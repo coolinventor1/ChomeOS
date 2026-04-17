@@ -297,6 +297,24 @@
       "parentUuid": "179bbad6_d823c3e5",
       "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a98309_acf7f937",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-17T07:53:38Z",
+      "side": 1,
+      "message": "Do you know any scenarios where this could happen?",
+      "parentUuid": "e45a4383_a64699e6",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

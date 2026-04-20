@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "667e8821_84187bc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-20T09:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66dbcfd6_b33dc7f3",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf573d6_4fd388dc",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-04-02T08:56:32Z",
       "side": 1,
       "message": "Is this to fix buganizer 390010315? Were you able to reproduce it? Can you explain what test you have done and what is the result?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f46a059_49ebaf8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-20T09:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf573d6_4fd388dc",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -72,6 +114,24 @@
       "side": 1,
       "message": "Oh you can even remove the notifier.",
       "parentUuid": "520b5448_1e83bc56",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e44350_54645aac",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-20T09:51:05Z",
+      "side": 1,
+      "message": "I have removed the NOTIFY_OK already.",
+      "parentUuid": "aef52bc0_ff2e4dcd",
       "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

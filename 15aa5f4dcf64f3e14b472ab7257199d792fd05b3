@@ -591,6 +591,24 @@
       "parentUuid": "e45a4383_a64699e6",
       "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db148d0e_f8de52fa",
+        "filename": "drivers/soc/mediatek/mtk-pm-domains.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-20T10:56:08Z",
+      "side": 1,
+      "message": "Scenario 1: User closes the lid while the camera is streaming, runtime PM tries to power off the camera domain while system suspend simultaneously attempts the same operation.\n\nScenario 2: When system resume powers on the camera domain but ISP initialization fails and triggers error rollback power-off at the same moment a runtime PM timer expires, the check prevents both paths from powering off the same domain.",
+      "parentUuid": "d4a98309_acf7f937",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "add `UPSTREAM-TASK\u003db:297128621`",
       "revId": "a069d74781072c48b4b6a80e74e2a5b02b375579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c025f4_d740d4c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-20T10:34:24Z",
+      "side": 1,
+      "message": "Scenario 1: User closes the lid while the camera is streaming, runtime PM tries to power off the camera domain while system suspend simultaneously attempts the same operation.\n\nScenario 2:   When system resume powers on the camera domain but ISP initialization fails and triggers error rollback power-off at the same moment a runtime PM timer expires, the check prevents both paths from powering off the same domain.",
+      "revId": "a069d74781072c48b4b6a80e74e2a5b02b375579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -172,6 +172,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22335bd0_5ea5314c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-20T11:01:26Z",
+      "side": 1,
+      "message": "I can remove the variable, \"struct mtk_raw_device *raw_dev\", since it is not being used. The function has to be there since it is returning the value to other functions.",
+      "parentUuid": "6702afad_b974d78c",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb71779_81398fcf",

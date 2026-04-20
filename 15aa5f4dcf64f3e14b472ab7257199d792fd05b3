@@ -192,6 +192,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe7abfd_c4e847bf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-20T11:04:13Z",
+      "side": 1,
+      "message": "It returns NOTIFY_DONE to the notifier chain but the framework won\u0027t be affected if you remove this notifier block.",
+      "parentUuid": "22335bd0_5ea5314c",
+      "revId": "15aa5f4dcf64f3e14b472ab7257199d792fd05b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb71779_81398fcf",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
         "patchSetId": 3

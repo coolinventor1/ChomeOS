@@ -327,6 +327,20 @@ static const struct cec_dmi_match cec_dmi_match_table[] = {
 	{ "Google", "Taranza", "0000:00:02.0", port_db_conns },
 	/* Google Dirks */
 	{ "Google", "Dirks", "0000:00:02.0", port_ab_conns },
+<<<<<<< HEAD   (4d71e6a24af46fda22261d32602d3f04bad757bf FROMLIST: HID: intel-ish-hid: fix NULL-ptr-deref in ishtp_bu)
+||||||| BASE   (f81e51484dec98b5fa13ea7516cacc467495d1bc UPSTREAM: USB: serial: option: add support for Rolling Wirel)
+	/* Google Kulnex */
+	{ "Google", "Kulnex", "0000:00:02.0", port_b_conns },
+	/* Google Moxoe */
+	{ "Google", "Moxoe", "0000:00:02.0", port_b_conns },
+=======
+	/* Google Kulnex */
+	{ "Google", "Kulnex", "0000:00:02.0", port_b_conns },
+	/* Google Moxoe */
+	{ "Google", "Moxoe", "0000:00:02.0", port_b_conns },
+	/* Google Dirkson */
+	{ "Google", "Dirkson", "0000:00:02.0", port_ab_conns },
+>>>>>>> CHANGE (357f48086205a47c41eaaae3032445eed0587ea6 FROMLIST: media: platform: cros-ec: Add Dirkson to the match)
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,

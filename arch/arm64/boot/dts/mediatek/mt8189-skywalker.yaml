@@ -21,6 +21,19 @@ anakin:
         mask: 0x300
         value: 0x000
 
+r2d2:
+  dtb:
+    mt8189-skywalker-r2d2.dtb: {}
+  dtbo:
+    mt8189-skywalker-r2d2-touchscreen.dtbo:
+      fw_config:
+        mask: 0x1
+        value: 0x1
+    mt8189-skywalker-r2d2-usb-c1.dtbo:
+      fw_config:
+        mask: 0x300
+        value: 0x000
+
 baze:
   dtb:
     mt8189-skywalker-baze.dtb: {}
@@ -203,10 +216,6 @@ padme:
       rev:
         min: 1
         max: 1
-
-r2d2:
-  dtb:
-    mt8189-skywalker-r2d2.dtb: {}
 
 tarkin:
   dtb:

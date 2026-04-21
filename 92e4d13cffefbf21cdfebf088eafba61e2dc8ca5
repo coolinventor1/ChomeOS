@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5ac441_61bc94b9",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-04-21T04:03:44Z",
+      "side": 0,
+      "message": "Is the `mtk_raw_pm_suspend_prepare()` unused? If a static function is unused, it should be removed.",
+      "revId": "92e4d13cffefbf21cdfebf088eafba61e2dc8ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e26c99c0_877e4e29",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-04-21T04:03:44Z",
+      "side": 0,
+      "message": "Ditto.",
+      "revId": "92e4d13cffefbf21cdfebf088eafba61e2dc8ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

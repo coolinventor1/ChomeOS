@@ -51,6 +51,24 @@
       "message": "Ditto.",
       "revId": "92e4d13cffefbf21cdfebf088eafba61e2dc8ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfabda84_7d868960",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 4713652
+      },
+      "writtenOn": "2026-04-21T08:34:16Z",
+      "side": 0,
+      "message": "Yes it is unused.",
+      "parentUuid": "e26c99c0_877e4e29",
+      "revId": "92e4d13cffefbf21cdfebf088eafba61e2dc8ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

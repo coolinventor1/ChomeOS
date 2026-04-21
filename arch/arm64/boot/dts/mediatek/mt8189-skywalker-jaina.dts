@@ -49,7 +49,7 @@
 
 &mipi_tx_config0 {
 	mediatek,ssc-enable;
-	mediatek,ssc-range = <5>;
+	mediatek,ssc-range = <7>;
 };
 
 /* &ufshci's  vccq2-supply */

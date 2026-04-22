@@ -382,9 +382,9 @@ static void mt8196_dsp_remove(struct snd_sof_dev *sdev)
 {
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 
-	platform_device_unregister(priv->ipc_dev);
 	mt8196_sof_hifixdsp_shutdown(sdev);
 	adsp_sram_power_off(sdev);
+	platform_device_unregister(priv->ipc_dev);
 }
 
 static int mt8196_dsp_shutdown(struct snd_sof_dev *sdev)

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed541b1d_b2bb356b",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 0,
+      "message": "Why is this callback removed?",
+      "revId": "f81e51484dec98b5fa13ea7516cacc467495d1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c62e52f_a4a79630",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 0,
+      "message": "Why is mt8195 being removed from here?",
+      "revId": "f81e51484dec98b5fa13ea7516cacc467495d1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6069ac0d_66511fdb",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 0,
+      "message": "???",
+      "revId": "f81e51484dec98b5fa13ea7516cacc467495d1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

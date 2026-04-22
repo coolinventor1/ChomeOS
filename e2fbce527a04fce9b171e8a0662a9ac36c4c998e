@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64f0f2a_b45406fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 1,
+      "message": "The CL has so many more potentially unrelated changes than listed above. Please remove unneeded changes.",
+      "revId": "e2fbce527a04fce9b171e8a0662a9ac36c4c998e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dedcb05_2c53a52e",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 1,
+      "message": "Hmm, the original code seems to only handle the first entry of `chan[]`. Is this change really correct?",
+      "revId": "e2fbce527a04fce9b171e8a0662a9ac36c4c998e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c60d0b3_cddaf73e",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 1,
+      "message": "Isn\u0027t one channel for send and one for receive rather than two for send as in the new code?",
+      "revId": "e2fbce527a04fce9b171e8a0662a9ac36c4c998e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e9cf04_6028818f",
+        "filename": "drivers/mailbox/mtk-adsp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 1,
+      "message": "What\u0027s the guarantee that there wouldn\u0027t be another IRQ signal after this function returns?",
+      "revId": "e2fbce527a04fce9b171e8a0662a9ac36c4c998e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1c7d74_8be57096",
+        "filename": "sound/soc/sof/mediatek/mt8196/mt8196.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-04-22T05:04:04Z",
+      "side": 1,
+      "message": "I\u0027m not very confident that this is correct. The right way to clean up is to:\n 1. unregister any APIs exposed to the user-space (e.g. device nodes), so that new operations can\u0027t be initiated,\n 2. silence the hardware,\n 3. clean up driver data.\n \n My understanding is that unregistering ipc_dev may be actually taking care of 1.",
+      "revId": "e2fbce527a04fce9b171e8a0662a9ac36c4c998e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

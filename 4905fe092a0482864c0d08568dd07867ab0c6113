@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e37c67_62c805a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-22T05:15:42Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: arm64: dts: mt8189-skywalker-jaina:: Add SSC enable for Jaina\n```",
+      "revId": "4905fe092a0482864c0d08568dd07867ab0c6113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212ade6e_e59b28b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2026-04-24T09:35:20Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8683658238884605409) is being automatically retried for the following reasons:\n- Some tests are now retryable:nami-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "18e7587c04f8935f9b5fe83327984ae03c49e18f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ba1e92_6d8ac3e4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-sheev.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2026-04-27T06:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b1f9c32_41bed0c9",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7cd8e5_6c6d7728",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f38d5f_ac63c21d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-sheev.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2026-04-27T06:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7cd8e5_6c6d7728",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9842748_31f2f3ce",
@@ -77,6 +125,24 @@
       "writtenOn": "2026-04-27T03:06:23Z",
       "side": 1,
       "message": "The bit 1 is overlapping?",
+      "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35b43cd_526a92fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1291862
+      },
+      "writtenOn": "2026-04-27T06:29:36Z",
+      "side": 1,
+      "message": "Per our designed for MB, we used FW config of MB(BIT[0:1]) to distinquish 2C_1A and 1C_1A. On DTS, we set \"usb_c1\" to disable as default. Moreover, we set DTSO for usb_c1 to enable if value is 0.\nPlease refer [project/skywalker/sheev/config.star](https://chrome-internal.googlesource.com/chromeos/project/skywalker/sheev/+/refs/heads/main/config.star#25) for more detail.\n - 0: MB_2C_1A\n - 1: MB_1C_1A\n \nThanks.",
+      "parentUuid": "f9842748_31f2f3ce",
       "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

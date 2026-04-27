@@ -86,6 +86,15 @@ struct usbnet {
 #		define EVENT_LINK_CHANGE	11
 #		define EVENT_SET_RX_MODE	12
 #		define EVENT_NO_IP_ALIGN	13
+<<<<<<< HEAD   (a199a42b618af001af115013dc77e5b868b4c783 CHROMIUM: fs: fuse: print expired request opcode)
+||||||| BASE   (2c8115e4757809ffd537ed9108da115026d3581f Linux 5.4.293)
+	u32			rx_speed;	/* in bps - NOT Mbps */
+	u32			tx_speed;	/* in bps - NOT Mbps */
+=======
+#		define EVENT_LINK_CARRIER_ON	14
+	u32			rx_speed;	/* in bps - NOT Mbps */
+	u32			tx_speed;	/* in bps - NOT Mbps */
+>>>>>>> BRANCH (86b57fd7c54e976bdcee78ead678932821a68e2d Linux 5.4.300)
 };
 
 static inline struct usb_driver *driver_of(struct usb_interface *intf)

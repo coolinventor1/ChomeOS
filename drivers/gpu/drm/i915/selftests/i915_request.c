@@ -60,8 +60,18 @@ static int igt_add_request(void *arg)
 	/* Basic preliminary test to create a request and let it loose! */
 
 	request = mock_request(i915->engine[RCS0]->kernel_context, HZ / 10);
+<<<<<<< HEAD   (a199a42b618af001af115013dc77e5b868b4c783 CHROMIUM: fs: fuse: print expired request opcode)
 	if (!request)
 		return -ENOMEM;
+||||||| BASE   (2c8115e4757809ffd537ed9108da115026d3581f Linux 5.4.293)
+	if (!request)
+		goto out_unlock;
+=======
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
+		goto out_unlock;
+	}
+>>>>>>> BRANCH (86b57fd7c54e976bdcee78ead678932821a68e2d Linux 5.4.300)
 
 	i915_request_add(request);
 
@@ -78,9 +88,21 @@ static int igt_wait_request(void *arg)
 	/* Submit a request, then wait upon it */
 
 	request = mock_request(i915->engine[RCS0]->kernel_context, T);
+<<<<<<< HEAD   (a199a42b618af001af115013dc77e5b868b4c783 CHROMIUM: fs: fuse: print expired request opcode)
 	if (!request)
 		return -ENOMEM;
 
+||||||| BASE   (2c8115e4757809ffd537ed9108da115026d3581f Linux 5.4.293)
+	if (!request) {
+		err = -ENOMEM;
+		goto out_unlock;
+	}
+=======
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
+		goto out_unlock;
+	}
+>>>>>>> BRANCH (86b57fd7c54e976bdcee78ead678932821a68e2d Linux 5.4.300)
 	i915_request_get(request);
 
 	if (i915_request_wait(request, 0, 0) != -ETIME) {
@@ -147,8 +169,20 @@ static int igt_fence_wait(void *arg)
 	/* Submit a request, treat it as a fence and wait upon it */
 
 	request = mock_request(i915->engine[RCS0]->kernel_context, T);
+<<<<<<< HEAD   (a199a42b618af001af115013dc77e5b868b4c783 CHROMIUM: fs: fuse: print expired request opcode)
 	if (!request)
 		return -ENOMEM;
+||||||| BASE   (2c8115e4757809ffd537ed9108da115026d3581f Linux 5.4.293)
+	if (!request) {
+		err = -ENOMEM;
+		goto out_locked;
+	}
+=======
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
+		goto out_locked;
+	}
+>>>>>>> BRANCH (86b57fd7c54e976bdcee78ead678932821a68e2d Linux 5.4.300)
 
 	if (dma_fence_wait_timeout(&request->fence, false, T) != -ETIME) {
 		pr_err("fence wait success before submit (expected timeout)!\n");
@@ -202,8 +236,8 @@ static int igt_request_rewind(void *arg)
 	GEM_BUG_ON(IS_ERR(ce));
 	request = mock_request(ce, 2 * HZ);
 	intel_context_put(ce);
-	if (!request) {
-		err = -ENOMEM;
+	if (IS_ERR(request)) {
+		err = PTR_ERR(request);
 		goto err_context_0;
 	}
 
@@ -216,8 +250,8 @@ static int igt_request_rewind(void *arg)
 	GEM_BUG_ON(IS_ERR(ce));
 	vip = mock_request(ce, 0);
 	intel_context_put(ce);
-	if (!vip) {
-		err = -ENOMEM;
+	if (IS_ERR(vip)) {
+		err = PTR_ERR(vip);
 		goto err_context_1;
 	}
 

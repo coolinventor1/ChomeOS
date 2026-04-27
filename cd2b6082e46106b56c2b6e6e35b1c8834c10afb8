@@ -16,6 +16,69 @@
       "message": "Kindly ping to review if no concern. Thanks.",
       "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b1f9c32_41bed0c9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-sheev.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-27T03:06:23Z",
+      "side": 1,
+      "message": "Usually, we want to sort labels by alphabetical order. Move this node below `gpio_keys`.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 2
+      },
+      "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7cd8e5_6c6d7728",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-sheev.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-27T03:06:23Z",
+      "side": 1,
+      "message": "Move this node below `mmc0`",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9842748_31f2f3ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-27T03:06:23Z",
+      "side": 1,
+      "message": "The bit 1 is overlapping?",
+      "revId": "cd2b6082e46106b56c2b6e6e35b1c8834c10afb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

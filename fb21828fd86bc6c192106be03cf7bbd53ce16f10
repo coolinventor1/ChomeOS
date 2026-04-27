@@ -34,6 +34,24 @@
       "parentUuid": "ea1787cf_ad9f136a",
       "revId": "fb21828fd86bc6c192106be03cf7bbd53ce16f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56eccf8e_990f8b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-04-27T13:29:38Z",
+      "side": 1,
+      "message": "There are only several conflicts, so we can leave it as is.",
+      "parentUuid": "d97c584b_df9f88c3",
+      "revId": "fb21828fd86bc6c192106be03cf7bbd53ce16f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

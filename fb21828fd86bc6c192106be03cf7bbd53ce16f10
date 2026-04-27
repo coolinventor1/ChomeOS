@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1787cf_ad9f136a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-04-27T12:16:56Z",
+      "side": 1,
+      "message": "Would it be possible, within a reasonable time \u0026 effort limit, to split the CL so that every tag is merged in a separate CL? It is much easier to review this way.",
+      "revId": "fb21828fd86bc6c192106be03cf7bbd53ce16f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

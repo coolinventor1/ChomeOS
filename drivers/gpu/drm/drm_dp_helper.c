@@ -321,12 +321,24 @@ ssize_t drm_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
 	 * We just have to do it before any DPCD access and hope that the
 	 * monitor doesn't power down exactly after the throw away read.
 	 */
+<<<<<<< HEAD   (a199a42b618af001af115013dc77e5b868b4c783 CHROMIUM: fs: fuse: print expired request opcode)
 	if (!aux->is_remote) {
 		ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_DPCD_REV,
 					 buffer, 1);
 		if (ret != 1)
 			goto out;
 	}
+||||||| BASE   (2c8115e4757809ffd537ed9108da115026d3581f Linux 5.4.293)
+	ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_DPCD_REV, buffer,
+				 1);
+	if (ret != 1)
+		goto out;
+=======
+	ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_LANE0_1_STATUS, buffer,
+				 1);
+	if (ret != 1)
+		goto out;
+>>>>>>> BRANCH (c25f780e491e4734eb27d65aa58e0909fd78ad9f Linux 5.4.297)
 
 	if (aux->is_remote)
 		ret = drm_dp_mst_dpcd_read(aux, offset, buffer, size);

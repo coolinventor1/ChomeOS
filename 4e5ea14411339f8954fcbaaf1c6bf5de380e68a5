@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035766e3_d0a85ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222044
+      },
+      "writtenOn": "2026-04-28T06:32:51Z",
+      "side": 1,
+      "message": "Here is the latest result.\nhttps://partnerissuetracker.corp.google.com/issues/505611814#comment13",
+      "revId": "4e5ea14411339f8954fcbaaf1c6bf5de380e68a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

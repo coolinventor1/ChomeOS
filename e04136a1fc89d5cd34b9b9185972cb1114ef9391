@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463c9ed4_92213abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-04-28T17:13:39Z",
+      "side": 1,
+      "message": "Can hold off on submitting this patch until there is actually an uprev.",
+      "revId": "e04136a1fc89d5cd34b9b9185972cb1114ef9391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

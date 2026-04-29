@@ -16,6 +16,24 @@
       "message": "```suggestion\n\tif (of_property_read_u32(dev-\u003eof_node, \"mediatek,ssc-range\", \u0026mipi_tx-\u003essc_range) \u003c 0)\n```",
       "revId": "96790fcde9e19cd0b35a1f809dc9a0ad1128a2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197e2018_9d859c49",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2026-04-29T06:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab77c813_f8b9309d",
+      "revId": "96790fcde9e19cd0b35a1f809dc9a0ad1128a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

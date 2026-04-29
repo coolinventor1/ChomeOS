@@ -32,7 +32,6 @@
 #define VMW_FENCE_WRAP (1 << 31)
 
 struct vmw_fence_manager {
-	int num_fence_objects;
 	struct vmw_private *dev_priv;
 	spinlock_t lock;
 	struct list_head fence_list;
@@ -111,13 +110,13 @@ static void vmw_fence_obj_destroy(struct dma_fence *f)
 {
 	struct vmw_fence_obj *fence =
 		container_of(f, struct vmw_fence_obj, base);
-
 	struct vmw_fence_manager *fman = fman_from_fence(fence);
 
-	spin_lock(&fman->lock);
-	list_del_init(&fence->head);
-	--fman->num_fence_objects;
-	spin_unlock(&fman->lock);
+	if (!list_empty(&fence->head)) {
+		spin_lock(&fman->lock);
+		list_del_init(&fence->head);
+		spin_unlock(&fman->lock);
+	}
 	fence->destroy(fence);
 }
 
@@ -244,8 +243,15 @@ static const struct dma_fence_ops vmw_fence_ops = {
 	.release = vmw_fence_obj_destroy,
 };
 
+<<<<<<< HEAD   (50dcf5cfc1be71cf1038d542e1a8c0a3bd301b41 CHROMIUM: fs: fuse: print expired request opcode)
 
 /*
+||||||| BASE   (024a4a45fdf87218e3c0925475b05a27bcea103f Linux 5.10.237)
+
+/**
+=======
+/**
+>>>>>>> BRANCH (01e7e36b8606e5d4fddf795938010f7bfa3aa277 Linux 5.10.238)
  * Execute signal actions on fences recently signaled.
  * This is done from a workqueue so we don't have to execute
  * signal actions from atomic context.
@@ -347,7 +353,6 @@ static int vmw_fence_obj_init(struct vmw_fence_manager *fman,
 		goto out_unlock;
 	}
 	list_add_tail(&fence->head, &fman->fence_list);
-	++fman->num_fence_objects;
 
 out_unlock:
 	spin_unlock(&fman->lock);
@@ -395,7 +400,15 @@ static bool vmw_fence_goal_new_locked(struct vmw_fence_manager *fman,
 				      u32 passed_seqno)
 {
 	u32 goal_seqno;
+<<<<<<< HEAD   (50dcf5cfc1be71cf1038d542e1a8c0a3bd301b41 CHROMIUM: fs: fuse: print expired request opcode)
 	struct vmw_fence_obj *fence;
+||||||| BASE   (024a4a45fdf87218e3c0925475b05a27bcea103f Linux 5.10.237)
+	u32 *fifo_mem;
+	struct vmw_fence_obj *fence;
+=======
+	u32 *fifo_mem;
+	struct vmw_fence_obj *fence, *next_fence;
+>>>>>>> BRANCH (01e7e36b8606e5d4fddf795938010f7bfa3aa277 Linux 5.10.238)
 
 	if (likely(!fman->seqno_valid))
 		return false;
@@ -405,7 +418,7 @@ static bool vmw_fence_goal_new_locked(struct vmw_fence_manager *fman,
 		return false;
 
 	fman->seqno_valid = false;
-	list_for_each_entry(fence, &fman->fence_list, head) {
+	list_for_each_entry_safe(fence, next_fence, &fman->fence_list, head) {
 		if (!list_empty(&fence->seq_passed_actions)) {
 			fman->seqno_valid = true;
 			vmw_fifo_mem_write(fman->dev_priv,

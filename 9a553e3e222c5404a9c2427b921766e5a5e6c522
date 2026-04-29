@@ -105,6 +105,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c3e379f_c60da6f9",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2026-04-29T02:05:57Z",
+      "side": 1,
+      "message": "yes, When custom driver registration fails, `shid-\u003eops` will be released, resulting in a null pointer exception when the screen lights up again.",
+      "parentUuid": "c529bfb9_e4757ecb",
+      "revId": "9a553e3e222c5404a9c2427b921766e5a5e6c522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b588c2d_eb6d400d",
         "filename": "drivers/hid/spi-hid/spi-hid.h",
         "patchSetId": 1

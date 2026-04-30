@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed70b9d_2abb337f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557438
+      },
+      "writtenOn": "2026-04-30T02:06:11Z",
+      "side": 1,
+      "message": "Hi google, after discussing with mtk, we decided to modify the value of this cl, no need a new cl for this.",
+      "revId": "faa191b53331f84f1ec3adf4ac1a9830de2be49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "CR+1: MT8189 specific.",
       "revId": "e27105bc437730afeee5ead485c3c6e951003fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35bcbb21_e311e3da",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8189.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-04-30T08:45:00Z",
+      "side": 1,
+      "message": "Use `div_u64` instead",
+      "revId": "e27105bc437730afeee5ead485c3c6e951003fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

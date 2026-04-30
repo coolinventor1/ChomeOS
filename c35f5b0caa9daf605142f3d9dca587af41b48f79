@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50539f6_1ea2ca9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1504745
+      },
+      "writtenOn": "2026-04-30T18:23:49Z",
+      "side": 1,
+      "message": "This patchwork link goes nowhere. I know the upstream commit is from: https://lore.kernel.org/all/20260406-5-10-clang-amdgpu-hard-float-errors-v1-1-09c4c045f848@kernel.org/\n\nKernel owners, what\u0027s the appropriate way to patch this change here?",
+      "revId": "c35f5b0caa9daf605142f3d9dca587af41b48f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

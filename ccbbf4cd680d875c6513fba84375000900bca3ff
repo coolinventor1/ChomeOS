@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f3833e_8dd0723a",
+        "filename": "arch/arm64/kvm/sys_regs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2794,
+      "author": {
+        "id": 1504745
+      },
+      "writtenOn": "2026-05-10T04:46:41Z",
+      "side": 1,
+      "message": "This is a kernel change; are you sure we can\u0027t silence this as a warning? This is not worth making a change here or pulling from upstream.",
+      "revId": "ccbbf4cd680d875c6513fba84375000900bca3ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1286,7 +1286,32 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req)
 	struct nvme_command cmd = { };
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
 	u32 csts = readl(dev->bar + NVME_REG_CSTS);
+	u32 l1sub;
+	u16 lnksta, lnkctl;
+	int l1ss_cap;
+	pci_power_t pci_state = pdev->current_state;
 
+	/*Read standard PCIe Link Status and Control */
+	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
+	pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl);
+
+	/* Find the L1 Substates capability to see if L1.1/L1.2 are active */
+	l1ss_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_L1SS);
+	if (l1ss_cap)
+		pci_read_config_dword(pdev, l1ss_cap + PCI_L1SS_CTL1, &l1sub);
+	else
+		l1sub = 0;
+
+	/* Use ratelimited warning to prevent log buffer overflow during storm */
+	dev_warn_ratelimited(dev->ctrl.device,
+		 "NVMe Timeout Trace: CSTS=0x%08x, LNKSTA=0x%04x (DLL=%s), LnkCtl=0x%04x, L1Sub=0x%08x, PwrState=%s\n",
+		 csts, lnksta, (lnksta & PCI_EXP_LNKSTA_DLLLA) ? "Active" : "Down",
+		 lnkctl, l1sub, pci_power_name(pci_state));
+	/*
+	 * Trigger a non-fatal stack trace.
+	 * This provides the Oops-style dump but allows the kernel to continue.
+	 */
+	WARN_ON(1);
 	/*
 	 * Shutdown the device immediately if we see it is disconnected. This
 	 * unblocks PCIe error handling if the nvme driver is waiting in

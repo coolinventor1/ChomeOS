@@ -1285,9 +1285,33 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req)
 	struct request *abort_req;
 	struct nvme_command cmd = { };
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
-	u32 csts = readl(dev->bar + NVME_REG_CSTS);
+	u32 csts;
+	u16 lnksta, lnkctl;
+	u32 l1sub;
+	int l1ss_cap;
+	pci_power_t pci_state = pdev->current_state;
 
-	/*
+	/* * Read CSTS first. 
+	 * Note: If the link is Down, this returns 0xffffffff.
+	 */
+	csts = readl(dev->bar + NVME_REG_CSTS);
+
+	/* Read standard PCIe Link Status and Control */
+	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
+	pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl);
+
+	/* Find the L1 Substates capability to see if L1.1/L1.2 are active */
+	l1ss_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_L1SS);
+	if (l1ss_cap)
+		pci_read_config_dword(pdev, l1ss_cap + PCI_L1SS_CTL1, &l1sub);
+	else
+		l1sub = 0;
+
+	dev_warn(dev->ctrl.device,
+		 "NVMe Timeout Trace: CSTS=0x%08x, LNKSTA=0x%04x (DLL=%s), LnkCtl=0x%04x, L1Sub=0x%08x, PwrState=%s\n",
+		 csts, lnksta, (lnksta & PCI_EXP_LNKSTA_DLLLA) ? "Active" : "Down",
+		 lnkctl, l1sub, pci_power_name(pci_state));
+        /*
 	 * Shutdown the device immediately if we see it is disconnected. This
 	 * unblocks PCIe error handling if the nvme driver is waiting in
 	 * error_resume for a device that has been removed. We can't unbind the

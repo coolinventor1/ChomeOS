@@ -1286,8 +1286,18 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req)
 	struct nvme_command cmd = { };
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
 	u32 csts = readl(dev->bar + NVME_REG_CSTS);
-
-	/*
+	u16 lnksta;
+	
+	pci_power_t pci_state = pdev->current_state;
+	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
+	dev_warn(dev->ctrl.device,
+		 "NVMe Timeout Trace: CSTS=0x%08x, LNKSTA=0x%04x (Gen%d x%d, DLL=%s), PwrState: %s\n",
+		 csts, lnksta, 
+		 (lnksta & PCI_EXP_LNKSTA_CLS),
+		 (lnksta & PCI_EXP_LNKSTA_NLW) >> 4,
+		 (lnksta & PCI_EXP_LNKSTA_DLLLA) ? "Active" : "Down",
+		 pci_power_name(pci_state));
+        /*
 	 * Shutdown the device immediately if we see it is disconnected. This
 	 * unblocks PCIe error handling if the nvme driver is waiting in
 	 * error_resume for a device that has been removed. We can't unbind the

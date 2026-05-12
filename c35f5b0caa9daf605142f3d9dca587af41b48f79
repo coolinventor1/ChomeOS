@@ -34,6 +34,24 @@
       "parentUuid": "b50539f6_1ea2ca9e",
       "revId": "c35f5b0caa9daf605142f3d9dca587af41b48f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09a5b4f_0e6a993d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-05-12T06:08:40Z",
+      "side": 1,
+      "message": "If this is a stable patch (5.10.y) then why do we cherry-pick it manually (especially FROMLIST)? Wouldn\u0027t we get it via normal stable merge?",
+      "parentUuid": "faa2f7ec_2c439fa0",
+      "revId": "c35f5b0caa9daf605142f3d9dca587af41b48f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

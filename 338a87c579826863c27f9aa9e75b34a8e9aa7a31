@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d30bf17_bcf89265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-05-12T06:33:28Z",
+      "side": 1,
+      "message": "CR+1: this supports new panels and should be no risk to existing boards.",
+      "revId": "338a87c579826863c27f9aa9e75b34a8e9aa7a31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

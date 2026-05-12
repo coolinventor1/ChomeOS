@@ -460,6 +460,24 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 
 	panel_edp_wait(p->unprepared_time, p->desc->delay.unprepare);
 
+	/*
+	 * Force panel power cycle before enabling.
+	 * This ensures a clean state when transitioning from bootloader,
+	 * avoiding DE region interruption issues during link training.
+	 *
+	 * Sequence:
+	 * 1. DPCD 0x600 = D3 (power off main link)
+	 * 2. Wait 1ms
+	 * 3. Panel VCC off
+	 * 4. Wait 500ms
+	 * 5. Panel VCC on (continue original flow)
+	 */
+	if (p->aux)
+		drm_dp_dpcd_writeb(p->aux, DP_SET_POWER, DP_SET_POWER_D3);
+	msleep(100);
+	regulator_force_disable(p->supply);
+	msleep(800);
+
 	err = regulator_enable(p->supply);
 	if (err < 0) {
 		dev_err(dev, "failed to enable supply: %d\n", err);

@@ -46,6 +46,30 @@
       },
       "revId": "3a7e250ec94f9d8f45c77f5cc35e9c7ebdb1e97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c130a4_f260aade",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 4166996
+      },
+      "writtenOn": "2026-05-14T09:17:50Z",
+      "side": 1,
+      "message": "We think the reset engine may result-in un-predictable status. Currently we may suggest timeout and print out message as below to find out what is real situation.\n\ndev_err(dsi-\u003edev, \"DSI IRQ: wait busy timeout! status\u003d0x%x, intsta\u003d0x%x\\n\", status, tmp);",
+      "parentUuid": "82800d40_aa8a1cc2",
+      "range": {
+        "startLine": 604,
+        "startChar": 4,
+        "endLine": 605,
+        "endChar": 30
+      },
+      "revId": "3a7e250ec94f9d8f45c77f5cc35e9c7ebdb1e97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

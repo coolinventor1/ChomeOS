@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cf4974_bf157032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-05-15T09:48:51Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window: this seems low risk to other boards as it adds new panel support.",
+      "revId": "37681ae0d188bcb42519ad223e239018e3a101a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee456a2_d1374c6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-05-16T20:22:41Z",
+      "side": 1,
+      "message": "Kernel fixes should first be submitted upstream and then pulled via FROMGIT or FROMLIST if we can\u0027t wait for it to automaticcaly make it into the ChromeOS kernel.\n\nSee the warning below from the Technical debt checks\n\n--- \n\n\nPlease fix this WARNING reported by Technical debt: This patch is not fully upstream. Please open a tracking bug here: go/cros-kerne...\n\nThis patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.",
+      "revId": "285e511e4680213bb651015760101d3026ddf6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8c5213_86628ff5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-19T02:10:11Z",
+      "side": 1,
+      "message": "Don\u0027t we need `Cq-Depend: chrome-internal:9298742` here?",
+      "revId": "f679ada83563acb5b3f00c113466335be974ee73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

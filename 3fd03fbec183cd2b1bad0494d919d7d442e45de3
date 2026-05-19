@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0b5ed9_f9d24760",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2026-05-19T08:34:42Z",
+      "side": 1,
+      "message": "/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c:2158:12: error: \n      unused function \u0027mtk_raw_pm_suspend_prepare\u0027 [-Werror,-Wunused-function]\n 2158 | static int mtk_raw_pm_suspend_prepare(struct mtk_raw_device *dev)\n      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c:2187:12: error: \n      unused function \u0027mtk_raw_pm_post_suspend\u0027 [-Werror,-Wunused-function]\n 2187 | static int mtk_raw_pm_post_suspend(struct mtk_raw_device *dev)\n\nPlease fix.",
+      "range": {
+        "startLine": 2157,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 1
+      },
+      "revId": "3fd03fbec183cd2b1bad0494d919d7d442e45de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

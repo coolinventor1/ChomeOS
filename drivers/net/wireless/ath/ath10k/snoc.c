@@ -936,7 +936,14 @@ static int ath10k_snoc_hif_start(struct ath10k *ar)
 	bitmap_clear(ar_snoc->pending_ce_irqs, 0, CE_COUNT_MAX);
 
 	ath10k_core_napi_enable(ar);
+<<<<<<< HEAD   (c4f49f5b6b4aa734cbba58d87a0f10ba291433fd CHROMIUM: Merge tag 'v5.10.238' into chromeos-5.10)
 	ath10k_snoc_irq_enable(ar);
+||||||| BASE   (01e7e36b8606e5d4fddf795938010f7bfa3aa277 Linux 5.10.238)
+=======
+	/* IRQs are left enabled when we restart due to a firmware crash */
+	if (!test_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags))
+		ath10k_snoc_irq_enable(ar);
+>>>>>>> BRANCH (ecbc622e0f5202e17a2f13dadb0900273faee0eb Linux 5.10.239)
 	ath10k_snoc_rx_post(ar);
 
 	clear_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags);

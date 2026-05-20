@@ -2784,14 +2784,24 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
 	spin_lock(&swap_lock);
 	plist_for_each_entry(p, &swap_active_head, list) {
 		if (p->flags & SWP_WRITEOK) {
-			struct dentry *dentry = p->swap_file->f_path.dentry;
+			struct dentry *dentry;
+
+			if (!p->swap_file)
+				continue;
+			dentry = p->swap_file->f_path.dentry;
 			if (!dentry)
 				continue; /* negative dentry */
-			if (dentry->d_inode->i_mapping == mapping) {
-				if (victim_path)
+			if (victim_path) {
+				if (dentry->d_inode->i_mapping == mapping) {
 					mapping = p->swap_file->f_mapping;
-				found = 1;
-				break;
+					found = 1;
+					break;
+				}
+			} else {
+				if (p->swap_file->f_mapping == mapping) {
+					found = 1;
+					break;
+				}
 			}
 		}
 	}

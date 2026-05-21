@@ -35,6 +35,24 @@
       "parentUuid": "38a85b9f_5a81f766",
       "revId": "f20923f2afdeb56668716021870577bc6179d7d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8572442_ec4b238c",
+        "filename": "drivers/gpu/drm/i915/gt/uc/intel_guc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T10:47:13Z",
+      "side": 1,
+      "message": "I\u0027d still love to have a pointer to the source about that timing/stability issue, but since it wouldn\u0027t have any negative effects on other platforms, let\u0027s land it for now.",
+      "parentUuid": "f45bd392_204f379d",
+      "revId": "f20923f2afdeb56668716021870577bc6179d7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

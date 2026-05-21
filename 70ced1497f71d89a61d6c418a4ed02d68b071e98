@@ -21,6 +21,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c12ff25d_5bde819c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:29Z",
+      "side": 1,
+      "message": "Factual: The diagnostic logging changes in `skl_universal_plane.c`, `intel_pxp.c`, and `intel_pxp_tee.c` have been kept. While they do not alter execution logic, they are critical for field diagnostics. Without these ratelimited error logs, PXP/Widevine decryption failures result in a completely silent black screen, making field troubleshooting impossible.\n\nThe structural timing workarounds (removing session end and the 50ms delay) have been fully resolved and strictly isolated conditionally to Tiger Lake (`IS_TIGERLAKE`) to prevent any impact on Meteor Lake or Alder Lake platforms.",
+      "parentUuid": "1e2c6a97_ca9636c6",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b254f85_a3b75ed9",
         "filename": "drivers/gpu/drm/i915/display/skl_universal_plane.c",
         "patchSetId": 4

@@ -16,6 +16,24 @@
       "message": "Should pick crrev.com/c/7866532 instead?",
       "revId": "f868380d20966d7e30bacd8afa95cfcd1c631d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea9dd90_81df312b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T12:01:17Z",
+      "side": 1,
+      "message": "I\u0027ll verify the solution by Sergey and going to switch to them, thanks!",
+      "parentUuid": "cb01fa6b_0b113123",
+      "revId": "f868380d20966d7e30bacd8afa95cfcd1c631d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

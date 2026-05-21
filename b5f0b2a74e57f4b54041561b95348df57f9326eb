@@ -16,6 +16,24 @@
       "message": "nit: UPSTREAM-TASK\u003db:514999774",
       "revId": "b5f0b2a74e57f4b54041561b95348df57f9326eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5beea6_78108ff9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-05-21T12:26:30Z",
+      "side": 1,
+      "message": "This is not upstream material.",
+      "parentUuid": "3c612be9_f68f2103",
+      "revId": "b5f0b2a74e57f4b54041561b95348df57f9326eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

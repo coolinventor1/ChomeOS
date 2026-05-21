@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553dca39_cb26d098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T04:47:40Z",
+      "side": 1,
+      "message": "Sorry, I can\u0027t tell right away if this change is correct. @senozhatsky@chromium.org, could you take a look as our mm and swap expert?",
+      "revId": "3fa1c765c0f7985794ee959bd968760245cbb550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0721188a_832df86c",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2801,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T04:47:40Z",
+      "side": 1,
+      "message": "We\u0027re already sure at this point that p-\u003eswap_file !\u003d NULL.",
+      "range": {
+        "startLine": 2801,
+        "startChar": 8,
+        "endLine": 2801,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5c2d61a4_3b7fc5da",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "mm/swapfile.c",
+              "range": {
+                "startLine": 2801,
+                "startChar": 0,
+                "endLine": 2802,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\tif (p-\u003eswap_file-\u003ef_mapping \u003d\u003d mapping) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3fa1c765c0f7985794ee959bd968760245cbb550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

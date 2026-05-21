@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c03830e0_f14a244c",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T08:48:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0721188a_832df86c",
+      "revId": "33ab3978d8f7ab4b0eb0cc33818eb82d1dd51108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

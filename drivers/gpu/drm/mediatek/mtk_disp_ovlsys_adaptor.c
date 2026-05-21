@@ -369,7 +369,8 @@ void mtk_ovlsys_adaptor_crc_detach(struct device *dev)
 
 void mtk_ovlsys_adaptor_config(struct device *dev, unsigned int w,
 			       unsigned int h, unsigned int vrefresh,
-			       unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+			       bool is_dual_pipe, unsigned int bpc,
+			       struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	int i;

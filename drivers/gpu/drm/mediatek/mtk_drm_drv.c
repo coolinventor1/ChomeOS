@@ -339,6 +339,21 @@ static const struct mtk_drm_route mt8189_mtk_ddp_ext_dvo_routes[] = {
 	{1, DDP_COMPONENT_DVO0},
 };
 
+/* mt8189 dualpipe sub-path: right half pipeline, merges into main path at MERGE0 */
+static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_subpipe[] = {
+	DDP_COMPONENT_OVL1,
+	DDP_COMPONENT_RDMA1,
+	DDP_COMPONENT_COLOR1,
+	DDP_COMPONENT_CCORR1,
+	DDP_COMPONENT_CCORR3,
+	DDP_COMPONENT_AAL1,
+	DDP_COMPONENT_GAMMA1,
+	DDP_COMPONENT_DITHER1,
+	DDP_COMPONENT_COMP0_OUT_CB3,
+	DDP_COMPONENT_COMP0_OUT_CB5,
+	DDP_COMPONENT_MERGE0,
+};
+
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
 	.main_path = mt2701_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt2701_mtk_ddp_main),
@@ -415,6 +430,8 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
 static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.main_path = mt8189_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_main),
+	.main_subpipe_path = mt8189_mtk_ddp_main_subpipe,
+	.main_subpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_subpipe),
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
@@ -429,6 +446,8 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_dsi_data = {
 	.main_path = mt8189_mtk_ddp_dsi_main,
 	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_dsi_main),
+	.main_subpipe_path = mt8189_mtk_ddp_main_subpipe,
+	.main_subpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_subpipe),
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),

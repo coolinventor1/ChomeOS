@@ -152,7 +152,8 @@ static void mtk_ddp_clk_disable(struct device *dev)
 
 static void mtk_od_config(struct device *dev, unsigned int w,
 			  unsigned int h, unsigned int vrefresh,
-			  unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+			  bool is_dual_pipe, unsigned int bpc,
+			  struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
 
@@ -171,7 +172,8 @@ static void mtk_od_start(struct device *dev)
 
 static void mtk_mdp_rsz_config(struct device *dev, unsigned int w,
 			       unsigned int h, unsigned int vrefresh,
-			       unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+			       bool is_dual_pipe, unsigned int bpc,
+			       struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
 
@@ -183,7 +185,8 @@ static void mtk_mdp_rsz_config(struct device *dev, unsigned int w,
 
 static void mtk_postmask_config(struct device *dev, unsigned int w,
 				unsigned int h, unsigned int vrefresh,
-				unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+				bool is_dual_pipe, unsigned int bpc,
+				struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
 
@@ -209,7 +212,8 @@ static void mtk_postmask_stop(struct device *dev)
 
 static void mtk_disp_tdshp_config(struct device *dev, unsigned int w,
 				  unsigned int h, unsigned int vrefresh,
-				  unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+				  bool is_dual_pipe, unsigned int bpc,
+				  struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
 
@@ -678,6 +682,11 @@ int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
 			      private->data->main_path,
 			      private->data->main_len,
 			      private->ddp_comp))
+		ret = BIT(0);
+	else if (mtk_ddp_comp_find(dev,
+				   private->data->main_subpipe_path,
+				   private->data->main_subpipe_len,
+				   private->ddp_comp))
 		ret = BIT(0);
 	else if (mtk_ddp_comp_find(dev,
 				   private->data->ext_path,

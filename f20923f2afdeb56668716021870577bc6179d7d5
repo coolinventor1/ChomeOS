@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cceb947d_82bc41de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:32:06Z",
+      "side": 1,
+      "message": "Done. Updated the `UPSTREAM-TASK` tag to `b:418276587` across the commit messages to match the parent tech debt tracking bug.",
+      "parentUuid": "5a733f5f_27de5196",
+      "revId": "f20923f2afdeb56668716021870577bc6179d7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45bd392_204f379d",
+        "filename": "drivers/gpu/drm/i915/gt/uc/intel_guc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:32:06Z",
+      "side": 1,
+      "message": "Done. Updated the comment block in `intel_guc.c` to explicitly document that we disable the autoteardown on Tiger Lake due to firmware timing instability issues that prematurely tear down PXP sessions during normal playback transitions.",
+      "parentUuid": "38a85b9f_5a81f766",
+      "revId": "f20923f2afdeb56668716021870577bc6179d7d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

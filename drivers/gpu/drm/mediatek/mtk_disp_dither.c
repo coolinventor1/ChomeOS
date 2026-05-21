@@ -143,7 +143,8 @@ void mtk_dither_set_common(void __iomem *regs, struct cmdq_client_reg *cmdq_reg,
 
 void mtk_dither_config(struct device *dev, unsigned int w,
 		       unsigned int h, unsigned int vrefresh,
-		       unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		       bool is_dual_pipe, unsigned int bpc,
+		       struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_dither *dither = dev_get_drvdata(dev);
 	unsigned int max_bits = MTK_DEFAULT_MAX_BPC;
@@ -152,6 +153,9 @@ void mtk_dither_config(struct device *dev, unsigned int w,
 		max_bits = dither->data->max_bits;
 
 	dither->panel_bpc = bpc;
+
+	if (is_dual_pipe)
+		w /= 2;
 
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &dither->cmdq_reg, dither->regs, DISP_REG_DITHER_SIZE);
 	mtk_ddp_write(cmdq_pkt, DITHER_RELAY_MODE, &dither->cmdq_reg, dither->regs,

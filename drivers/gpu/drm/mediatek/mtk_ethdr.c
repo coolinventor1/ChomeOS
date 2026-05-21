@@ -213,7 +213,8 @@ void mtk_ethdr_layer_config(struct device *dev, unsigned int idx,
 
 void mtk_ethdr_config(struct device *dev, unsigned int w,
 		      unsigned int h, unsigned int vrefresh,
-		      unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		      bool is_dual_pipe, unsigned int bpc,
+		      struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
 	struct mtk_ethdr_comp *vdo_fe0 = &priv->ethdr_comp[ETHDR_VDO_FE0];

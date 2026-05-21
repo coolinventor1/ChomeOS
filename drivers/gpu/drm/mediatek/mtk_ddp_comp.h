@@ -73,7 +73,8 @@ struct mtk_ddp_comp_funcs {
 	void (*clk_disable)(struct device *dev);
 	void (*config)(struct device *dev, unsigned int w,
 		       unsigned int h, unsigned int vrefresh,
-		       unsigned int bpc, struct cmdq_pkt *cmdq_pkt);
+		       bool is_dual_pipe, unsigned int bpc,
+		       struct cmdq_pkt *cmdq_pkt);
 	void (*start)(struct device *dev);
 	void (*stop)(struct device *dev);
 	void (*bypass)(struct device *dev, bool bypass, struct cmdq_pkt *cmdq_pkt);
@@ -173,11 +174,12 @@ enum drm_mode_status mtk_ddp_comp_mode_valid(struct mtk_ddp_comp *comp,
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,
 				       unsigned int w, unsigned int h,
-				       unsigned int vrefresh, unsigned int bpc,
+				       unsigned int vrefresh, bool is_dual_pipe,
+				       unsigned int bpc,
 				       struct cmdq_pkt *cmdq_pkt)
 {
 	if (comp->funcs && comp->funcs->config)
-		comp->funcs->config(comp->dev, w, h, vrefresh, bpc, cmdq_pkt);
+		comp->funcs->config(comp->dev, w, h, vrefresh, is_dual_pipe, bpc, cmdq_pkt);
 }
 
 static inline void mtk_ddp_comp_start(struct mtk_ddp_comp *comp)

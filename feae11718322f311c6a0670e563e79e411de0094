@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a733f5f_27de5196",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:17:14Z",
+      "side": 1,
+      "message": "b:418276587",
+      "revId": "feae11718322f311c6a0670e563e79e411de0094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a85b9f_5a81f766",
+        "filename": "drivers/gpu/drm/i915/gt/uc/intel_guc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:17:14Z",
+      "side": 1,
+      "message": "Is there any background behind this change that we could mention in the comment above?",
+      "revId": "feae11718322f311c6a0670e563e79e411de0094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

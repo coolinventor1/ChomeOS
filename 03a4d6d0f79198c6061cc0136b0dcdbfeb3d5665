@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d631b1_3b8fb330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T11:52:11Z",
+      "side": 1,
+      "message": "Done. Fully agreed and separated. All diagnostic and cosmetic logging changes (in `skl_universal_plane.c`, `intel_pxp.c`, and `intel_pxp_tee.c`) have been extracted into a brand new, dedicated CL in this chain directly following this one. This CL now strictly contains the functional timing fixes for Tiger Lake.",
+      "parentUuid": "848b244e_86d932ac",
+      "revId": "03a4d6d0f79198c6061cc0136b0dcdbfeb3d5665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -106,6 +106,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7b9ae5b_5a86d863",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T08:12:39Z",
+      "side": 1,
+      "message": "Would it be possible to do this conditionally, only for TGL?",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6e84e298_64bac6d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+              "range": {
+                "startLine": 492,
+                "startChar": 0,
+                "endLine": 498,
+                "endChar": 0
+              },
+              "replacement": "\t\tif (IS_TIGERLAKE(pxp-\u003ectrl_gt-\u003ei915)) {\n\t\t\t/*\n\t\t\t * WA: Insert delay to allow GuC/CSE to resume allowing session\n\t\t\t * inits after an explicit terminate before attempting to\n\t\t\t * reinitialize the arb session\n\t\t\t */\n\t\t\tmsleep(50);\n\t\t}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2de4e386_71b739f9",
         "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
         "patchSetId": 3

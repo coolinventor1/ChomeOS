@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c562c842_f9ad6eff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:30:23Z",
+      "side": 1,
+      "message": "Done. Updated `UPSTREAM-TASK` to `b:418276587` to match the parent tracking bug.",
+      "parentUuid": "d4d2851c_e544da60",
+      "revId": "055ec40a89a64551db55f14e395d9854f3bcf527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

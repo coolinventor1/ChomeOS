@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7cdb41_c6a535e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 1,
+      "message": "b:418276587",
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2c6a97_ca9636c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 1,
+      "message": "Please remove the non-fix changes from this CL. We may want to keep them, but should do it in a separate CL, so that it\u0027s clear which part fixes a problem.",
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25860e26_718d6929",
+        "filename": "drivers/gpu/drm/i915/display/skl_universal_plane.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 1,
+      "message": "Do we need any of the changes in this function? They seem to be purely cosmetic and not \"fixes\" as mentioned by the commit message.",
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05915ba1_00ba4e06",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 1,
+      "message": "Ditto - no change in this function is a fix.",
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c464dd9_81ae3114",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 1,
+      "message": "Let\u0027s mention b/203226288 here.",
+      "fixSuggestions": [
+        {
+          "fixId": "4339c723_54817b53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+              "range": {
+                "startLine": 493,
+                "startChar": 0,
+                "endLine": 495,
+                "endChar": 0
+              },
+              "replacement": "\t\t * WA (b/203226288): Insert delay to allow GuC/CSE to resume\n\t\t * allowing session inits after an explicit terminate before attempting to\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de4e386_71b739f9",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 1,
+      "message": "Same here - no changes in this function are fixes.",
+      "revId": "2e4b25f9333ba5d857a745f33a98377cfbbc144c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

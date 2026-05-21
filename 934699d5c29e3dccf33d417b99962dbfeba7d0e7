@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd46a32_76b69141",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T07:11:44Z",
+      "side": 0,
+      "message": "Why is it okay to remove this code? Especially since it looks like it could affect other platforms.\n\n\nFWIW, looks like the `HAS_ENGINE(pxp-\u003ectrl_gt, GSC0) \u003d\u003d true` case was specifically added for MTL in https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/5231531",
+      "revId": "934699d5c29e3dccf33d417b99962dbfeba7d0e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

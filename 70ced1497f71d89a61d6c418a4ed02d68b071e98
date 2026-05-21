@@ -37,6 +37,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "848b244e_86d932ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T10:45:07Z",
+      "side": 1,
+      "message": "No, sorry, please don\u0027t. As I said, if we want to keep the additional diagnostic code - please add it in a separate CL.",
+      "parentUuid": "c12ff25d_5bde819c",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4b254f85_a3b75ed9",

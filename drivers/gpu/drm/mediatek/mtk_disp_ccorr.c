@@ -58,7 +58,8 @@ void mtk_ccorr_clk_disable(struct device *dev)
 
 void mtk_ccorr_config(struct device *dev, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+			     bool is_dual_pipe, unsigned int bpc,
+			     struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ccorr *ccorr = dev_get_drvdata(dev);
 	u32 cfg_val = CCORR_ENGINE_EN | CCORR_RELAY_MODE | CCORR_GAMMA_OFF;

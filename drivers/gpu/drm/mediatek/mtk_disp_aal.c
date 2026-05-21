@@ -67,7 +67,8 @@ void mtk_aal_clk_disable(struct device *dev)
 
 void mtk_aal_config(struct device *dev, unsigned int w,
 			   unsigned int h, unsigned int vrefresh,
-			   unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+			   bool is_dual_pipe, unsigned int bpc,
+			   struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_aal *aal = dev_get_drvdata(dev);
 	u32 sz;

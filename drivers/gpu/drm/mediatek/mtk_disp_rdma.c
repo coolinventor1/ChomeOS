@@ -190,7 +190,8 @@ void mtk_rdma_stop(struct device *dev)
 
 void mtk_rdma_config(struct device *dev, unsigned int width,
 		     unsigned int height, unsigned int vrefresh,
-		     unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		     bool is_dual_pipe, unsigned int bpc,
+		     struct cmdq_pkt *cmdq_pkt)
 {
 	unsigned int threshold;
 	unsigned int reg;

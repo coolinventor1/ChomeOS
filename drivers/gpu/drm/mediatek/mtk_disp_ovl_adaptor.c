@@ -210,12 +210,13 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 
 void mtk_ovl_adaptor_config(struct device *dev, unsigned int w,
 			    unsigned int h, unsigned int vrefresh,
-			    unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+			    bool is_dual_pipe, unsigned int bpc,
+			    struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 
 	mtk_ethdr_config(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0], w, h,
-			 vrefresh, bpc, cmdq_pkt);
+			 vrefresh, is_dual_pipe, bpc, cmdq_pkt);
 }
 
 void mtk_ovl_adaptor_start(struct device *dev)

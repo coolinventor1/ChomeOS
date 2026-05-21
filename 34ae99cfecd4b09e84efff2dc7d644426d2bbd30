@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6ccf74_5e3de19e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-21T10:55:50Z",
+      "side": 1,
+      "message": "Since this is just a temporary branch, I\u0027m fine landing the current revision here.",
+      "revId": "34ae99cfecd4b09e84efff2dc7d644426d2bbd30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

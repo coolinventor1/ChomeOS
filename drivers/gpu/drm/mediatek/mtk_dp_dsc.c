@@ -174,7 +174,8 @@ void mtk_dsc_set_dsc_info(struct device *dev, const struct dsc_info *dsc_info)
 }
 
 void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
-		unsigned int vrefresh, unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		unsigned int vrefresh, bool is_dual_pipe, unsigned int bpc,
+		struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_dsc *dsc = dev_get_drvdata(dev);
 	unsigned int init_delay_limit, init_delay_height_min, init_delay_height;

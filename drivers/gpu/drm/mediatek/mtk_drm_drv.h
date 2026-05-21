@@ -65,6 +65,8 @@ struct mtk_mmsys_driver_data {
 	const unsigned int *main_path;
 	unsigned int main_len;
 	unsigned int main_order;
+	const unsigned int *main_subpipe_path;
+	unsigned int main_subpipe_len;
 	const unsigned int *ext_path;
 	unsigned int ext_len;
 	unsigned int ext_order;

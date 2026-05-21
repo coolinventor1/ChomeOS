@@ -97,6 +97,11 @@ struct mtk_crtc {
 	struct mtk_ddp_comp		**ddp_comp;
 	enum mtk_drm_mmsys		*ddp_comp_sys;
 	bool				exist[MAX_MMSYS];
+
+	bool				is_dual_pipe;
+	unsigned int			ddp_dualpipe_comp_nr;
+	struct mtk_ddp_comp		**ddp_dualpipe_comp;
+
 	unsigned int			num_conn_routes;
 	const struct mtk_drm_route	*conn_routes;
 	enum mtk_drm_mmsys		conn_routes_sys;

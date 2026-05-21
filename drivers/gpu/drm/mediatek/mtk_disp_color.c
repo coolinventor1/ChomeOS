@@ -59,7 +59,8 @@ void mtk_color_clk_disable(struct device *dev)
 
 void mtk_color_config(struct device *dev, unsigned int w,
 		      unsigned int h, unsigned int vrefresh,
-		      unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		      bool is_dual_pipe, unsigned int bpc,
+		      struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_color *color = dev_get_drvdata(dev);
 

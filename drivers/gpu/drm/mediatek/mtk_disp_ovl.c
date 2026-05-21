@@ -321,9 +321,13 @@ static void mtk_ovl_set_bit_depth(struct device *dev, int idx, u32 format,
 
 void mtk_ovl_config(struct device *dev, unsigned int w,
 		    unsigned int h, unsigned int vrefresh,
-		    unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+		    bool is_dual_pipe, unsigned int bpc,
+		    struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	if (is_dual_pipe)
+		w /= 2;
 
 	if (w != 0 && h != 0)
 		mtk_ddp_write_relaxed(cmdq_pkt, h << 16 | w, &ovl->cmdq_reg, ovl->regs,

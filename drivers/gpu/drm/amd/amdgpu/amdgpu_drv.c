@@ -2595,6 +2595,16 @@ static int amdgpu_runtime_idle_check_display(struct device *dev)
 				return ret;
 		}
 
+<<<<<<< HEAD   (41a29b4dd4688b160cc401e1ef22775553d96da1 FROMGIT: xfrm: esp: ipv4: fix up flags setting)
+||||||| BASE   (f2ddafa93a259310ca47507153b7811ec54ab7fd Linux 6.1.166)
+		if (ret)
+			return ret;
+
+=======
+		if (ret)
+			return ret;
+
+>>>>>>> BRANCH (1989cd3d56e257c783ac75200496a2341b50599c Linux 6.1.167)
 		if (adev->dc_enabled) {
 			struct drm_crtc *crtc;
 

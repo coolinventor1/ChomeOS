@@ -392,10 +392,20 @@ void brcmf_btcoex_detach(struct brcmf_cfg80211_info *cfg)
 	if (!cfg->btcoex)
 		return;
 
+<<<<<<< HEAD   (41a29b4dd4688b160cc401e1ef22775553d96da1 FROMGIT: xfrm: esp: ipv4: fix up flags setting)
 	if (cfg->btcoex->timer_on) {
 		cfg->btcoex->timer_on = false;
 		timer_shutdown_sync(&cfg->btcoex->timer);
 	}
+||||||| BASE   (f2ddafa93a259310ca47507153b7811ec54ab7fd Linux 6.1.166)
+	if (cfg->btcoex->timer_on) {
+		cfg->btcoex->timer_on = false;
+		del_timer_sync(&cfg->btcoex->timer);
+	}
+=======
+	del_timer_sync(&cfg->btcoex->timer);
+	cfg->btcoex->timer_on = false;
+>>>>>>> BRANCH (1989cd3d56e257c783ac75200496a2341b50599c Linux 6.1.167)
 
 	cancel_work_sync(&cfg->btcoex->work);
 

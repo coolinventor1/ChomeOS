@@ -34,6 +34,24 @@
       "parentUuid": "cb01fa6b_0b113123",
       "revId": "f868380d20966d7e30bacd8afa95cfcd1c631d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ad2f7e_d88bb72e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T12:26:03Z",
+      "side": 1,
+      "message": "verified that Sergey\u0027s CL succesfully fixed the test. Replacing with it.",
+      "parentUuid": "fea9dd90_81df312b",
+      "revId": "f868380d20966d7e30bacd8afa95cfcd1c631d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4162558_5868463d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "Done. Updated the `UPSTREAM-TASK` tag to `b:418276587` across the commit messages to match the parent tech debt tracking bug.",
+      "parentUuid": "1a7cdb41_c6a535e2",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b254f85_a3b75ed9",
+        "filename": "drivers/gpu/drm/i915/display/skl_universal_plane.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "While this does not alter execution logic, it introduces critical `drm_err_ratelimited` logging when a plane is forced to black due to decryption key failures (printing the exact `key_ret` status). Without this log, decryption failures in the field result in a silent black screen, making kernel-level troubleshooting extremely difficult. These diagnostic logs have been kept for visibility.",
+      "parentUuid": "25860e26_718d6929",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d08f01_e8ecd61f",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "While this does not alter execution logic, it introduces critical `drm_err_ratelimited` logging when a plane is forced to black due to decryption key failures (printing the exact `key_ret` status). Without this log, decryption failures in the field result in a silent black screen, making kernel-level troubleshooting extremely difficult. These diagnostic logs have been kept for visibility.",
+      "parentUuid": "05915ba1_00ba4e06",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764a004a_08f8459b",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "Done. Updated the comment block to cite the historical tracking bug b/203226288.",
+      "parentUuid": "9c464dd9_81ae3114",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b8a815_f2130b24",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "Done. Made the `msleep(50)` delay workaround conditional on Tiger Lake (`IS_TIGERLAKE`) to avoid introducing unnecessary delays during session invalidation on Alder Lake or MTL platforms.",
+      "parentUuid": "b7b9ae5b_5a86d863",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a1706f_210ceef8",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "Acknowledged. Removing this globally would impact GSC0 platforms like Meteor Lake (MTL). In the revised patchset, the firmware end sessions logic has been restored for GSC0 and non-Tiger Lake TEE platforms. The deactivation skip is now strictly isolated to Tiger Lake (`IS_TIGERLAKE`) to address the specific TGL PXP firmware timing bug without affecting other platforms.",
+      "parentUuid": "bdd46a32_76b69141",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee783e8b_1f7f9947",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T09:31:07Z",
+      "side": 1,
+      "message": "This change adds the exact `ret` code and `vtag` value to the `drm_err` output when a TEE transaction fails, enabling much faster debugging when transactions are interrupted by signals. Kept for diagnostic value.",
+      "parentUuid": "2de4e386_71b739f9",
+      "revId": "70ced1497f71d89a61d6c418a4ed02d68b071e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

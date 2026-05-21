@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "128759b6_e277aa77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-21T12:33:29Z",
+      "side": 1,
+      "message": "I agree that the name of `UPSTREAM-TASK:` is misleading but it\u0027s actually a bug to track the technical debt that also includes the non-upstreamable downstream-specific patches as the template says: https://b.corp.google.com/issues/new?component\u003d1746356\u0026template\u003d2100981 (and the component is \"Technical debt\" which is asctually true for this patch I think...as all the non-upstreamed patches are \"technical debt\" from Linus\u0027s perspective I guess)\n\nTherefore let me reopen the bug...",
+      "parentUuid": "1b5beea6_78108ff9",
+      "revId": "b5f0b2a74e57f4b54041561b95348df57f9326eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d5e84531_4c2a3766",

@@ -38,6 +38,9 @@
 #define DISP_REG_OVL_PITCH_MSB(n)		(0x0040 + 0x20 * (n))
 #define OVL_PITCH_MSB_2ND_SUBBUF			BIT(16)
 #define DISP_REG_OVL_PITCH(n)			(0x0044 + 0x20 * (n))
+#define DISP_REG_OVL_CLIP(n)			(0x004c + 0x20 * (n))
+#define OVL_L_CLIP_FLD_LEFT			GENMASK(7, 0)
+#define OVL_L_CLIP_FLD_RIGHT			GENMASK(15, 8)
 #define OVL_CONST_BLEND					BIT(28)
 #define DISP_REG_OVL_RDMA_CTRL(n)		(0x00c0 + 0x20 * (n))
 #define DISP_REG_OVL_RDMA_GMC(n)		(0x00c8 + 0x20 * (n))
@@ -511,12 +514,19 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	struct mtk_plane_pending_state *pending = &state->pending;
 	unsigned int addr = pending->addr;
 	unsigned int pitch_lsb = pending->pitch & GENMASK(15, 0);
+	unsigned int pitch_msb = (pending->pitch >> 16) & 0xf;
 	unsigned int fmt = pending->format;
+	unsigned int src_x = pending->x;
+	unsigned int src_y = pending->y;
+	unsigned int dst_h = pending->height;
+	unsigned int dst_w = pending->width;
 	unsigned int offset = (pending->y << 16) | pending->x;
 	unsigned int rotation = pending->rotation;
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int blend_mode = state->base.pixel_blend_mode;
 	unsigned int ignore_pixel_alpha = 0;
+	unsigned int bpp = (fmt == DRM_FORMAT_YUYV || fmt == DRM_FORMAT_UYVY) ? 2 : 4;
+	unsigned int clip = 0;
 	unsigned int con;
 
 	if (!pending->enable || !pending->height || !pending->width
@@ -526,6 +536,22 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 		return;
 	}
 
+	/* YUYV formats require 2-pixel alignment; expand and clip if misaligned */
+	if (fmt == DRM_FORMAT_YUYV || fmt == DRM_FORMAT_YVYU ||
+	    fmt == DRM_FORMAT_UYVY || fmt == DRM_FORMAT_VYUY) {
+		if (src_x % 2) {
+			src_x -= 1;
+			dst_w += 1;
+			clip |= (0x1 & OVL_L_CLIP_FLD_LEFT);
+		}
+		if ((src_x + dst_w) % 2) {
+			dst_w += 1;
+			clip |= (0x1 << 8 & OVL_L_CLIP_FLD_RIGHT);
+		}
+	}
+
+	addr += src_x * bpp + src_y * pitch_lsb;
+	src_size = (dst_h << 16) | dst_w;
 	con = mtk_ovl_fmt_convert(ovl, state);
 	if (state->base.fb) {
 		con |= state->base.alpha & OVL_CON_ALPHA;
@@ -586,7 +612,12 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 
 	if (ovl->data->supports_afbc)
 		mtk_ovl_afbc_layer_config(ovl, idx, pending, cmdq_pkt);
+	else
+		mtk_ddp_write_relaxed(cmdq_pkt, pitch_msb, &ovl->cmdq_reg, ovl->regs,
+				      DISP_REG_OVL_PITCH_MSB(idx));
 
+	mtk_ddp_write_relaxed(cmdq_pkt, clip, &ovl->cmdq_reg, ovl->regs,
+			      DISP_REG_OVL_CLIP(idx));
 	mtk_ovl_set_bit_depth(dev, idx, fmt, cmdq_pkt);
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
 }

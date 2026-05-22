@@ -501,7 +501,7 @@ static void mtk_drm_layer_dispatch_to_dual_pipe(struct mtk_plane_state *plane_st
 	int left_bg = w / 2;
 	int right_bg = w / 2;
 	int roi_w = w;
-	unsigned int src_w, dst_w;
+	unsigned int src_w, src_h, dst_w, dst_h;
 
 	if (!plane_state || !plane_state_l || !plane_state_r) {
 		DRM_ERROR("%s input ptr is NULL\n", __func__);
@@ -511,9 +511,15 @@ static void mtk_drm_layer_dispatch_to_dual_pipe(struct mtk_plane_state *plane_st
 	memcpy(plane_state_l, plane_state, sizeof(struct mtk_plane_state));
 	memcpy(plane_state_r, plane_state, sizeof(struct mtk_plane_state));
 
-	/* Cache original src/dst widths for src_x scaling calculation */
-	src_w = plane_state->pending.width;
-	dst_w = plane_state->pending.width;
+	/*
+	 * src_w: source buffer crop width (from drm src rect, fixed-point >> 16)
+	 * dst_w: display destination width (pending.width)
+	 * When scaling is applied, src_w != dst_w.
+	 */
+	src_w = drm_rect_width(&plane_state->base.src) >> 16;
+	src_h = drm_rect_height(&plane_state->base.src) >> 16;
+	dst_w = drm_rect_width(&plane_state->base.dst);
+	dst_h = drm_rect_height(&plane_state->base.dst);
 
 	/* left path: clip at the midpoint */
 	plane_state_l->pending.width = left_bg - plane_state_l->pending.dst_x;
@@ -551,7 +557,7 @@ static void mtk_drm_layer_dispatch_to_dual_pipe(struct mtk_plane_state *plane_st
 			((unsigned long long)plane_state_l->pending.width * src_w) / dst_w;
 		plane_state_r->pending.src_x =
 			plane_state->pending.src_x + (unsigned int)src_offset;
-	} else {
+	} else if (plane_state->pending.width >= plane_state_r->pending.width) {
 		plane_state_r->pending.src_x +=
 			plane_state->pending.width -
 			plane_state_r->pending.width;
@@ -1031,7 +1037,11 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	}
 
 	if (mtk_crtc->is_dual_pipe) {
-		for (i = 0; i < mtk_crtc->ddp_sub_dualpipe_comp_nr; i++) {
+		/*
+		 * Skip the last comp (MERGE0): it is shared with the left pipe
+		 * and has already been config/started by the left-pipe loop above.
+		 */
+		for (i = 0; i < mtk_crtc->ddp_sub_dualpipe_comp_nr - 1; i++) {
 			struct mtk_ddp_comp *comp = mtk_crtc->ddp_sub_dualpipe_comp[i];
 
 			if (i == 1)
@@ -1100,19 +1110,14 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 	}
 
 	if (mtk_crtc->is_dual_pipe) {
-		for (i = 0; i < mtk_crtc->ddp_sub_dualpipe_comp_nr; i++) {
+		/* Skip last comp (MERGE0): handled by left-pipe stop loop above */
+		for (i = 0; i < mtk_crtc->ddp_sub_dualpipe_comp_nr - 1; i++) {
 			mtk_ddp_comp_stop(mtk_crtc->ddp_sub_dualpipe_comp[i]);
 			if (i == 1)
 				mtk_ddp_comp_bgclr_in_off(mtk_crtc->ddp_sub_dualpipe_comp[i]);
 		}
 	}
 
-	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
-		mmsys = mtk_crtc->ddp_comp_sys[i];
-		if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
-			mtk_mutex_remove_comp(mtk_crtc->mutex[mtk_crtc->ddp_comp_sys[i]],
-					      mtk_crtc->ddp_comp[i]->id);
-	}
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
 			mtk_mutex_disable(mtk_crtc->mutex[i]);
@@ -1138,6 +1143,11 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 
 	if (mtk_crtc->is_dual_pipe) {
 		mmsys = mtk_crtc->ddp_comp_sys[0];
+		/*
+		 * Disconnect and remove all right-pipe comps except the last
+		 * one (MERGE0). MERGE0 is shared with the left pipe and has
+		 * already been disconnected/removed by the left-pipe loop above.
+		 */
 		for (i = 0; i < mtk_crtc->ddp_sub_dualpipe_comp_nr - 1; i++) {
 			if (!mtk_ddp_comp_disconnect(mtk_crtc->ddp_sub_dualpipe_comp[i],
 						     mtk_crtc->mmsys_dev[mmsys],
@@ -1150,10 +1160,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 				mtk_mutex_remove_comp(mtk_crtc->mutex[mmsys],
 						      mtk_crtc->ddp_sub_dualpipe_comp[i]->id);
 		}
-		if (!mtk_ddp_comp_remove(mtk_crtc->ddp_sub_dualpipe_comp[i],
-					 mtk_crtc->mutex[mmsys]))
-			mtk_mutex_remove_comp(mtk_crtc->mutex[mmsys],
-					      mtk_crtc->ddp_sub_dualpipe_comp[i]->id);
+		/* Skip remove of sub_dualpipe_comp[nr-1] (MERGE0): handled by left-pipe loop */
 	}
 
 	mtk_crtc_ddp_clk_disable(mtk_crtc);
@@ -1197,6 +1204,11 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 				    state->pending_vrefresh,
 				    mtk_crtc->is_dual_pipe, 0,
 				    cmdq_handle);
+		/* dualpipe: right-pipe OVL1 also needs ROI_SIZE updated on mode change */
+		if (mtk_crtc->is_dual_pipe && mtk_crtc->ddp_sub_dualpipe_comp_nr > 0)
+			mtk_ddp_comp_config(mtk_crtc->ddp_sub_dualpipe_comp[0],
+					    state->pending_width, state->pending_height,
+					    state->pending_vrefresh, true, 0, cmdq_handle);
 
 		if (!cmdq_handle)
 			state->pending_config = false;
@@ -1367,9 +1379,14 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
 
-		if (crtc->state->color_mgmt_changed)
+		if (crtc->state->color_mgmt_changed) {
 			for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 				mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state, cmdq_handle);
+			if (mtk_crtc->is_dual_pipe)
+				for (i = 0; i < mtk_crtc->ddp_sub_dualpipe_comp_nr; i++)
+					mtk_ddp_ctm_set(mtk_crtc->ddp_sub_dualpipe_comp[i],
+							crtc->state, cmdq_handle);
+		}
 
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
 		if (mtk_crtc->sec_on)
@@ -2140,7 +2157,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 
 	if (num_conn_routes) {
 		for (i = 0; i < num_conn_routes; i++)
-			if (conn_routes->crtc_id == crtc_i)
+			if (conn_routes[i].crtc_id == crtc_i)
 				break;
 		if (i == num_conn_routes) {
 			num_conn_routes = 0;

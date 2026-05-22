@@ -494,17 +494,14 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_dsi_data = {
 	.main_path = mt8189_mtk_ddp_dsi_main,
 	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_dsi_main),
-	.sub_dualpipe_path = mt8189_mtk_ddp_sub_dualpipe,
-	.sub_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_sub_dualpipe),
-	.main_dualpipe_path = mt8189_mtk_ddp_main_dualpipe,
-	.main_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_dualpipe),
+	/* DSI (padme) path does not support dualpipe: DSC0 is required in the
+	 * main path and is absent from main_dualpipe_path, so dualpipe would
+	 * silently skip DSC0 and produce incorrect output. */
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_dvo_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_dvo_routes),
-	.conn_routes_dual = mt8189_mtk_ddp_main_routes_dual,
-	.conn_routes_dual_num = ARRAY_SIZE(mt8189_mtk_ddp_main_routes_dual),
 	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,

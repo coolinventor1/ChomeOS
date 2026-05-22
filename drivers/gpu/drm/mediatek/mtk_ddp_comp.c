@@ -684,9 +684,16 @@ int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
 			      private->ddp_comp))
 		ret = BIT(0);
 	else if (mtk_ddp_comp_find(dev,
+				   private->data->main_dualpipe_path,
+				   private->data->main_dualpipe_len,
+				   private->ddp_comp))
+		ret = BIT(0);
+	else if (private->is_dual_pipe &&
+		 mtk_ddp_comp_find(dev,
 				   private->data->sub_dualpipe_path,
 				   private->data->sub_dualpipe_len,
 				   private->ddp_comp))
+		/* right pipe belongs to CRTC0 only in dual pipe mode */
 		ret = BIT(0);
 	else if (mtk_ddp_comp_find(dev,
 				   private->data->ext_path,

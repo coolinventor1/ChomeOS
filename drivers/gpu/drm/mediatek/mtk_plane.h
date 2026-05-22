@@ -24,6 +24,8 @@ struct mtk_plane_pending_state {
 	unsigned int			hdr_pitch;
 	unsigned int			format;
 	unsigned long long		modifier;
+	unsigned int			src_x;
+	unsigned int			src_y;
 	unsigned int			x;
 	unsigned int			y;
 	unsigned int			width;

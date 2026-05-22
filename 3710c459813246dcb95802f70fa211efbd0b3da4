@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a770d98_5804f563",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-05-22T09:15:22Z",
+      "side": 1,
+      "message": "Ahh, `rerere` not recreating resolutions in unmodified files strikes again. Let me correct this straight away and reupload another patchset.\n\nI\u0027ll also double-check the deleted file.",
+      "parentUuid": "547d7e91_49327524",
+      "revId": "3710c459813246dcb95802f70fa211efbd0b3da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fda9f0a_112fbd7b",
         "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
         "patchSetId": 3

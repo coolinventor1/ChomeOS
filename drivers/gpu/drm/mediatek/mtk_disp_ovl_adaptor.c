@@ -151,7 +151,7 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 		pending->enable, pending->format);
 	dev_dbg(dev, "addr 0x%pad, fb w:%d, {%d,%d,%d,%d}\n",
 		&pending->addr, (pending->pitch / fmt_info->cpp[0]),
-		pending->x, pending->y, pending->width, pending->height);
+		pending->dst_x, pending->dst_y, pending->width, pending->height);
 
 	rdma_l = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0 + 2 * idx];
 	rdma_r = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0 + 2 * idx + 1];

@@ -828,7 +828,6 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 			priv_n = private->all_drm_private[j];
 			if (!priv_n)
 				continue;
-
 			if (priv_n->data->max_width)
 				drm->mode_config.max_width = priv_n->data->max_width;
 

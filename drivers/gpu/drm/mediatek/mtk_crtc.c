@@ -2205,6 +2205,12 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 		}
 
 		if (subpipe_priv && subpipe_len) {
+			struct device_node *node =
+				subpipe_priv->comp_node[subpipe_path[0]];
+
+			if (!node || !of_property_read_bool(node, "mediatek,enable-dualpipe"))
+				goto skip_dualpipe;
+
 			mtk_crtc->ddp_dualpipe_comp_nr = subpipe_len;
 			mtk_crtc->ddp_dualpipe_comp =
 				devm_kmalloc_array(dev, subpipe_len,
@@ -2233,6 +2239,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 				}
 			}
 			mtk_crtc->is_dual_pipe = true;
+skip_dualpipe:;
 		}
 	}
 

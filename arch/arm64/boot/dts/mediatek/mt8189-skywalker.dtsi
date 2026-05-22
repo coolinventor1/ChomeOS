@@ -1912,3 +1912,7 @@ ap_i2c_tchpad: &i2c7 {
 &u3port0 {
 	status = "disabled";
 };
+
+&disp_ovl1_4l {
+	mediatek,enable-dualpipe;
+};

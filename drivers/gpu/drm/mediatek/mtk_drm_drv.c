@@ -339,8 +339,16 @@ static const struct mtk_drm_route mt8189_mtk_ddp_ext_dvo_routes[] = {
 	{1, DDP_COMPONENT_DVO0},
 };
 
-/* mt8189 dualpipe sub-path: right half pipeline, merges into main path at MERGE0 */
-static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_subpipe[] = {
+/*
+ * mt8189 dualpipe sub-path (right half): full PQ chain, then
+ * DITHER1→MERGE0 directly.
+ * CB3 (OVL_PQ_OUT_CROSSBAR3) and CB5 (COMP_OUT_CROSSBAR5) are
+ * intentionally skipped for the same reason as CB0 in the left path:
+ * the existing DITHER1→CB3 route sets CB3 MOUT to TO_CB5 (single-pipe
+ * output direction), which conflicts with the dualpipe requirement of
+ * CB3 MOUT = TO_VPP_MERGE0_1.
+ */
+static const enum mtk_ddp_comp_id mt8189_mtk_ddp_sub_dualpipe[] = {
 	DDP_COMPONENT_OVL1,
 	DDP_COMPONENT_RDMA1,
 	DDP_COMPONENT_COLOR1,
@@ -349,9 +357,45 @@ static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_subpipe[] = {
 	DDP_COMPONENT_AAL1,
 	DDP_COMPONENT_GAMMA1,
 	DDP_COMPONENT_DITHER1,
-	DDP_COMPONENT_COMP0_OUT_CB3,
-	DDP_COMPONENT_COMP0_OUT_CB5,
 	DDP_COMPONENT_MERGE0,
+};
+
+/*
+ * mt8189 dual pipe main path (left half):
+ * Full PQ chain, then DITHER0→MERGE0 directly.
+ * CB0 (OVL_PQ_OUT_CROSSBAR0) is intentionally skipped: including it
+ * would trigger the existing DITHER0→CB0 route which sets the CB0 MOUT
+ * to TO_COMP_OUT_CROSSBAR4 (single-pipe output), conflicting with the
+ * dualpipe route that must set CB0 MOUT to TO_VPP_MERGE0_0.
+ * The DITHER0→MERGE0 route entry writes CB0 MOUT=TO_VPP_MERGE0_0 directly.
+ */
+/*
+ * mt8189 dual pipe main path (left half).
+ * MERGE0 is the last entry so hw_init's left-pipe connect loop reaches
+ * connect(DITHER0, MERGE0). MERGE0 also appears at the end of
+ * sub_dualpipe_path (right half) so hw_init's right-pipe loop reaches
+ * connect(DITHER1, MERGE0). Both pipes must end with MERGE0.
+ * The duplicate mutex add() for MERGE0 is benign.
+ * After hw_init, ddp_comp_nr is incremented by 1 and the extra slot
+ * is filled by update_output() with the active connector (DVO0/DSI0/DVO1).
+ */
+static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_dualpipe[] = {
+	DDP_COMPONENT_OVL0,
+	DDP_COMPONENT_RDMA0,
+	DDP_COMPONENT_COLOR0,
+	DDP_COMPONENT_CCORR0,
+	DDP_COMPONENT_CCORR2,
+	DDP_COMPONENT_AAL0,
+	DDP_COMPONENT_GAMMA0,
+	DDP_COMPONENT_DITHER0,
+	DDP_COMPONENT_MERGE0,
+};
+
+/* Dual pipe conn routes: output connectors (mmsys routes MERGE0→CB4→connector) */
+static const struct mtk_drm_route mt8189_mtk_ddp_main_routes_dual[] = {
+	{0, DDP_COMPONENT_DVO0},
+	{0, DDP_COMPONENT_DSI0},
+	{0, DDP_COMPONENT_DVO1},
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -430,13 +474,17 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
 static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.main_path = mt8189_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_main),
-	.main_subpipe_path = mt8189_mtk_ddp_main_subpipe,
-	.main_subpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_subpipe),
+	.sub_dualpipe_path = mt8189_mtk_ddp_sub_dualpipe,
+	.sub_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_sub_dualpipe),
+	.main_dualpipe_path = mt8189_mtk_ddp_main_dualpipe,
+	.main_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_dualpipe),
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
+	.conn_routes_dual = mt8189_mtk_ddp_main_routes_dual,
+	.conn_routes_dual_num = ARRAY_SIZE(mt8189_mtk_ddp_main_routes_dual),
 	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,
@@ -446,13 +494,17 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_dsi_data = {
 	.main_path = mt8189_mtk_ddp_dsi_main,
 	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_dsi_main),
-	.main_subpipe_path = mt8189_mtk_ddp_main_subpipe,
-	.main_subpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_subpipe),
+	.sub_dualpipe_path = mt8189_mtk_ddp_sub_dualpipe,
+	.sub_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_sub_dualpipe),
+	.main_dualpipe_path = mt8189_mtk_ddp_main_dualpipe,
+	.main_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_dualpipe),
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_dvo_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_dvo_routes),
+	.conn_routes_dual = mt8189_mtk_ddp_main_routes_dual,
+	.conn_routes_dual_num = ARRAY_SIZE(mt8189_mtk_ddp_main_routes_dual),
 	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,
@@ -742,6 +794,21 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 			if (drv_data->conn_routes[i].route_ddp == comp_id)
 				return true;
 
+	if (drv_data->main_dualpipe_path)
+		for (i = 0; i < drv_data->main_dualpipe_len; i++)
+			if (drv_data->main_dualpipe_path[i] == comp_id)
+				return true;
+
+	if (drv_data->sub_dualpipe_path)
+		for (i = 0; i < drv_data->sub_dualpipe_len; i++)
+			if (drv_data->sub_dualpipe_path[i] == comp_id)
+				return true;
+
+	if (drv_data->conn_routes_dual)
+		for (i = 0; i < drv_data->conn_routes_dual_num; i++)
+			if (drv_data->conn_routes_dual[i].route_ddp == comp_id)
+				return true;
+
 	return false;
 }
 
@@ -841,6 +908,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				ret = mtk_crtc_create(drm, CRTC_MAIN);
 				if (ret)
 					goto err_component_unbind;
+
+				/* Propagate is_dual_pipe from crtc to priv for route selection */
+				priv_n->is_dual_pipe = mtk_crtc_is_dual_pipe(drm, 0);
 
 				break;
 			} else if (i == CRTC_EXT && priv_n->data->ext_len) {

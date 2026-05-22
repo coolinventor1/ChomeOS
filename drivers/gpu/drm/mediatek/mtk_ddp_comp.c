@@ -684,8 +684,8 @@ int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
 			      private->ddp_comp))
 		ret = BIT(0);
 	else if (mtk_ddp_comp_find(dev,
-				   private->data->main_subpipe_path,
-				   private->data->main_subpipe_len,
+				   private->data->sub_dualpipe_path,
+				   private->data->sub_dualpipe_len,
 				   private->ddp_comp))
 		ret = BIT(0);
 	else if (mtk_ddp_comp_find(dev,

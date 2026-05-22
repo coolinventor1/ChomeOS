@@ -237,7 +237,7 @@ void mtk_disp_exdma_layer_config(struct device *dev, struct mtk_plane_state *sta
 	unsigned int val;
 
 	if (!pending->enable || pending->height == 0 || pending->width == 0 ||
-	    pending->x > OVL_EXDMA_MAX_SIZE || pending->y > OVL_EXDMA_MAX_SIZE) {
+	    pending->dst_x > OVL_EXDMA_MAX_SIZE || pending->dst_y > OVL_EXDMA_MAX_SIZE) {
 		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs,
 				   DISP_REG_OVL_EXDMA_RDMA0_CTRL, OVL_EXDMA_RDMA0_EN);
 		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs,
@@ -250,7 +250,7 @@ void mtk_disp_exdma_layer_config(struct device *dev, struct mtk_plane_state *sta
 	mtk_ddp_write(cmdq_pkt, pending->height << 16 | pending->width, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_OVL_EXDMA_SRC_SIZE);
 
-	mtk_ddp_write(cmdq_pkt, pending->y << 16 | pending->x, &priv->cmdq_reg, priv->regs,
+	mtk_ddp_write(cmdq_pkt, pending->dst_y << 16 | pending->dst_x, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_OVL_EXDMA_L0_OFFSET);
 	if (pending->is_secure)
 		mtk_ddp_sec_write(cmdq_pkt, CMDQ_IWC_H_2_MVA, pending->addr, 0,

@@ -511,12 +511,12 @@ static void mtk_drm_layer_dispatch_to_dual_pipe(struct mtk_plane_state *plane_st
 	memcpy(plane_state_r, plane_state, sizeof(struct mtk_plane_state));
 
 	/* left path: clip at the midpoint */
-	plane_state_l->pending.width = left_bg - plane_state_l->pending.x;
+	plane_state_l->pending.width = left_bg - plane_state_l->pending.dst_x;
 	if (plane_state_l->pending.width > plane_state->pending.width)
 		plane_state_l->pending.width = plane_state->pending.width;
 
-	if (w / 2 <= plane_state->pending.x) {
-		plane_state_l->pending.x = 0;
+	if (w / 2 <= plane_state->pending.dst_x) {
+		plane_state_l->pending.dst_x = 0;
 		plane_state_l->pending.width = 0;
 		plane_state_l->pending.height = 0;
 		plane_state_l->pending.enable = false;
@@ -527,17 +527,21 @@ static void mtk_drm_layer_dispatch_to_dual_pipe(struct mtk_plane_state *plane_st
 
 	/* right path: offset the start point into the right half */
 	plane_state_r->pending.width +=
-		plane_state_r->pending.x - (roi_w - right_bg);
+		plane_state_r->pending.dst_x - (roi_w - right_bg);
 
 	if (plane_state_r->pending.width > plane_state->pending.width)
 		plane_state_r->pending.width = plane_state->pending.width;
 
-	plane_state_r->pending.x +=
+	plane_state_r->pending.dst_x +=
 		plane_state->pending.width -
 		plane_state_r->pending.width - (roi_w - right_bg);
 
-	if ((roi_w - right_bg) > (plane_state->pending.width + plane_state->pending.x)) {
-		plane_state_r->pending.x = 0;
+	plane_state_r->pending.src_x +=
+		plane_state->pending.width -
+		plane_state_r->pending.width;
+
+	if ((roi_w - right_bg) > (plane_state->pending.width + plane_state->pending.dst_x)) {
+		plane_state_r->pending.dst_x = 0;
 		plane_state_r->pending.width = 0;
 		plane_state_r->pending.height = 0;
 		plane_state_r->pending.enable = false;

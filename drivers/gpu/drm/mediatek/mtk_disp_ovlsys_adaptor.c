@@ -281,7 +281,7 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 	DRM_DEV_DEBUG_DRIVER(dev, "idx:%d enable:%d fmt:0x%x addr:0x%pad fb_w:%d {%d,%d,%d,%d}\n",
 			     idx, pending->enable, pending->format,
 			     &pending->addr, (pending->pitch / fmt_info->cpp[0]),
-			     pending->x, pending->y, pending->width, pending->height);
+			     pending->dst_x, pending->dst_y, pending->width, pending->height);
 
 	exdma = get_comp_by_type_idx(dev, OVLSYS_ADAPTOR_TYPE_EXDMA, idx);
 	if (!exdma) {

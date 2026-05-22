@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2abefc2_dca7d1aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:04:41Z",
+      "side": 1,
+      "message": "The \"Conflicts\" section should be indented in the same way as other merge commits.",
+      "revId": "1108ebc2dc1526208c358c358926cd9ba443ad61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44aaa60_80f35522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:04:41Z",
+      "side": 1,
+      "message": "There is a small error in the commit message. Otherwise, lgtm.",
+      "revId": "1108ebc2dc1526208c358c358926cd9ba443ad61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

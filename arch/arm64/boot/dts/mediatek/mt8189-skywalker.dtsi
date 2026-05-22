@@ -1916,3 +1916,7 @@ ap_i2c_tchpad: &i2c7 {
 &disp_ovl1_4l {
 	mediatek,enable-dualpipe;
 };
+
+&disp_merge0 {
+	mediatek,merge-fifo-en;
+};

@@ -126,6 +126,7 @@ void mtk_crtc_check_fast_modeset(struct drm_crtc_state *old_crtc_state,
 void mtk_crtc_commit(struct drm_crtc *crtc);
 int mtk_crtc_create(struct drm_device *drm_dev,
 		    enum mtk_crtc_path path_sel);
+bool mtk_crtc_is_dual_pipe(struct drm_device *drm_dev, unsigned int crtc_index);
 void mtk_crtc_disable_secure_state(struct drm_crtc *crtc);
 int mtk_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
 			 struct mtk_plane_state *state);

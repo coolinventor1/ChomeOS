@@ -65,8 +65,10 @@ struct mtk_mmsys_driver_data {
 	const unsigned int *main_path;
 	unsigned int main_len;
 	unsigned int main_order;
-	const unsigned int *main_subpipe_path;
-	unsigned int main_subpipe_len;
+	const unsigned int *sub_dualpipe_path;
+	unsigned int sub_dualpipe_len;
+	const unsigned int *main_dualpipe_path;
+	unsigned int main_dualpipe_len;
 	const unsigned int *ext_path;
 	unsigned int ext_len;
 	unsigned int ext_order;
@@ -75,6 +77,8 @@ struct mtk_mmsys_driver_data {
 	unsigned int third_order;
 	const struct mtk_drm_route *conn_routes;
 	unsigned int num_conn_routes;
+	const struct mtk_drm_route *conn_routes_dual;
+	unsigned int conn_routes_dual_num;
 
 	bool shadow_register;
 	unsigned int mmsys_id;
@@ -94,6 +98,7 @@ struct mtk_drm_private {
 	struct device *dma_dev;
 	bool mtk_drm_bound;
 	bool drm_master;
+	bool is_dual_pipe;
 	struct device *dev;
 	struct device_node *mutex_node;
 	struct device *mutex_dev;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497befcf_ee5d54ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:28:31Z",
+      "side": 1,
+      "message": "Thanks for the thorough and concise explanations. They helped me quickly do the review.",
+      "revId": "d77e29a76279dfe8c4731b3d8a1d2f8593d57172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

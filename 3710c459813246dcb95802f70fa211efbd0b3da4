@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b7f18d8_7115a7f7",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T09:20:25Z",
+      "side": 1,
+      "message": "Some advice from my workflow.\n\nI have done the same error so so so many times, that I started doing this to very that the rebase introduces exactly the changes I expected.\n\n```\n$ git branch chromeos-5.10.253-v12 # bump the version after any major changes to the branch\n$ ... do rebase here\n$ git diff chromeos-5.10.253-v12..HEAD\n# if it looks good, immediately save a new version\n$ git branch chromeos-5.10.253-v13\n```",
+      "parentUuid": "3a770d98_5804f563",
+      "revId": "3710c459813246dcb95802f70fa211efbd0b3da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fda9f0a_112fbd7b",
         "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
         "patchSetId": 3

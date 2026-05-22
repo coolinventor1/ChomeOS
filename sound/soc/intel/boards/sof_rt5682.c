@@ -961,7 +961,7 @@ static const struct platform_device_id board_ids[] = {
 	},
 	{
 		.name = "tgl_mx98373_rt5682",
-		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
+		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_E |
 					SOF_RT5682_SSP_CODEC(0) |
 					SOF_SPEAKER_AMP_PRESENT |
 					SOF_MAX98373_SPEAKER_AMP_PRESENT |

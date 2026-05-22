@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c8feb3_19d08a88",
+        "filename": "sound/soc/intel/boards/bxt_da7219_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:54:03Z",
+      "side": 0,
+      "message": "The MODULE_ALIAS lines were deleted downstream in d0bf848a1e90f201 \"BACKPORT: ASoC: Intel: use MODULE_DEVICE_TABLE with platform_device_id tables\". I think they should remain deleted here.",
+      "revId": "88e9ee38e632ce9428d9bb79a54de2e7eb93cbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82677535_c9dde6ee",
+        "filename": "sound/soc/intel/boards/glk_rt5682_max98357a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:54:03Z",
+      "side": 0,
+      "message": "The MODULE_ALIAS lines were deleted downstream in d0bf848a1e90f201 \"BACKPORT: ASoC: Intel: use MODULE_DEVICE_TABLE with platform_device_id tables\". I think they should remain deleted here.",
+      "revId": "88e9ee38e632ce9428d9bb79a54de2e7eb93cbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429d3c97_89cd1561",
+        "filename": "sound/soc/intel/boards/sof_da7219_max98373.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:54:03Z",
+      "side": 0,
+      "message": "The MODULE_ALIAS lines were deleted downstream in d0bf848a1e90f201 \"BACKPORT: ASoC: Intel: use MODULE_DEVICE_TABLE with platform_device_id tables\". I think they should remain deleted here.",
+      "revId": "88e9ee38e632ce9428d9bb79a54de2e7eb93cbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491eb2c4_6c9f67c0",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-22T07:54:03Z",
+      "side": 0,
+      "message": "The MODULE_ALIAS lines were deleted downstream in d0bf848a1e90f201 \"BACKPORT: ASoC: Intel: use MODULE_DEVICE_TABLE with platform_device_id tables\". I think they should remain deleted here.",
+      "revId": "88e9ee38e632ce9428d9bb79a54de2e7eb93cbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

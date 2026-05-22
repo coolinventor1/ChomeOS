@@ -516,11 +516,11 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int pitch_lsb = pending->pitch & GENMASK(15, 0);
 	unsigned int pitch_msb = (pending->pitch >> 16) & 0xf;
 	unsigned int fmt = pending->format;
-	unsigned int src_x = pending->x;
-	unsigned int src_y = pending->y;
+	unsigned int src_x = pending->src_x;
+	unsigned int src_y = pending->src_y;
 	unsigned int dst_h = pending->height;
 	unsigned int dst_w = pending->width;
-	unsigned int offset = (pending->y << 16) | pending->x;
+	unsigned int offset = (pending->dst_y << 16) | pending->dst_x;
 	unsigned int rotation = pending->rotation;
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int blend_mode = state->base.pixel_blend_mode;
@@ -530,8 +530,8 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	unsigned int con;
 
 	if (!pending->enable || !pending->height || !pending->width
-		|| pending->x > ovl->data->max_size
-		|| pending->y > ovl->data->max_size) {
+		|| pending->dst_x > ovl->data->max_size
+		|| pending->dst_y > ovl->data->max_size) {
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}

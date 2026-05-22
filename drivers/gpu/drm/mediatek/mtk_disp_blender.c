@@ -159,12 +159,12 @@ void mtk_disp_blender_layer_config(struct device *dev, struct mtk_plane_state *s
 	unsigned int blend_mode = DRM_MODE_BLEND_PIXEL_NONE;
 
 	if (!pending->enable || pending->height == 0 || pending->width == 0 ||
-	    pending->x > OVL_BLD_MAX_SIZE || pending->y > OVL_BLD_MAX_SIZE) {
+	    pending->dst_x > OVL_BLD_MAX_SIZE || pending->dst_y > OVL_BLD_MAX_SIZE) {
 		mtk_ddp_write(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_BLD_L_EN);
 		return;
 	}
 
-	mtk_ddp_write(cmdq_pkt, pending->y << 16 | pending->x, &priv->cmdq_reg, priv->regs,
+	mtk_ddp_write(cmdq_pkt, pending->dst_y << 16 | pending->dst_x, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_OVL_BLD_OFFSET);
 	mtk_ddp_write(cmdq_pkt, pending->height << 16 | pending->width, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_OVL_BLD_SRC_SIZE);

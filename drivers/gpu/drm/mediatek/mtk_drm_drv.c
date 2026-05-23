@@ -358,6 +358,7 @@ static const enum mtk_ddp_comp_id mt8189_mtk_ddp_sub_dualpipe[] = {
 	DDP_COMPONENT_GAMMA1,
 	DDP_COMPONENT_DITHER1,
 	DDP_COMPONENT_MERGE0,
+	DDP_COMPONENT_DSI0,
 };
 
 /*
@@ -389,14 +390,13 @@ static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_dualpipe[] = {
 	DDP_COMPONENT_GAMMA0,
 	DDP_COMPONENT_DITHER0,
 	DDP_COMPONENT_MERGE0,
+	DDP_COMPONENT_DSI0,
 };
 
-/* Dual pipe conn routes: output connectors (mmsys routes MERGE0→CB4→connector) */
-static const struct mtk_drm_route mt8189_mtk_ddp_main_routes_dual[] = {
-	{0, DDP_COMPONENT_DVO0},
-	{0, DDP_COMPONENT_DSI0},
-	{0, DDP_COMPONENT_DVO1},
-};
+/*
+ * No conn_routes_dual needed: DSI0 is the fixed output for dualpipe mode
+ * and is already the last component in main_dualpipe_path.
+ */
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
 	.main_path = mt2701_mtk_ddp_main,
@@ -483,8 +483,6 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
-	.conn_routes_dual = mt8189_mtk_ddp_main_routes_dual,
-	.conn_routes_dual_num = ARRAY_SIZE(mt8189_mtk_ddp_main_routes_dual),
 	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,

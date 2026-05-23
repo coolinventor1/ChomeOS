@@ -73,6 +73,9 @@ void mtk_aal_config(struct device *dev, unsigned int w,
 	struct mtk_disp_aal *aal = dev_get_drvdata(dev);
 	u32 sz;
 
+	if (is_dual_pipe)
+		w /= 2;
+
 	sz = FIELD_PREP(DISP_AAL_SIZE_HSIZE, w);
 	sz |= FIELD_PREP(DISP_AAL_SIZE_VSIZE, h);
 

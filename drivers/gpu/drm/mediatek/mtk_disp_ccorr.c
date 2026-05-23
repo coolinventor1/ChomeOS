@@ -64,6 +64,9 @@ void mtk_ccorr_config(struct device *dev, unsigned int w,
 	struct mtk_disp_ccorr *ccorr = dev_get_drvdata(dev);
 	u32 cfg_val = CCORR_ENGINE_EN | CCORR_RELAY_MODE | CCORR_GAMMA_OFF;
 
+	if (is_dual_pipe)
+		w /= 2;
+
 	mtk_ddp_write(cmdq_pkt, w << 16 | h, &ccorr->cmdq_reg, ccorr->regs, DISP_CCORR_SIZE);
 	mtk_ddp_write(cmdq_pkt, cfg_val, &ccorr->cmdq_reg, ccorr->regs, DISP_CCORR_CFG);
 }

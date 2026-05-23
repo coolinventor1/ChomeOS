@@ -639,8 +639,8 @@ static int mtk_ddp_comp_find_in_route(struct device *dev,
 {
 	unsigned int i;
 
-	if (!routes)
-		return -EINVAL;
+	if (!routes || !num_routes)
+		return -ENODEV;
 
 	for (i = 0; i < num_routes; i++) {
 		if (mtk_dpi_v2)
@@ -705,11 +705,24 @@ int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
 				   private->data->third_len,
 				   private->ddp_comp))
 		ret = BIT(2);
-	else
+	else {
+		/*
+		 * Check dual-pipe connector routes first (unconditionally,
+		 * since is_dual_pipe is not yet set at component bind time).
+		 * This ensures connectors in conn_routes_dual (DSI0/DVO0/DVO1
+		 * with crtc_id=0) get possible_crtcs=BIT(0) instead of being
+		 * incorrectly assigned BIT(1) via the single-pipe conn_routes.
+		 */
 		ret = mtk_ddp_comp_find_in_route(dev,
-						 private->data->conn_routes,
-						 private->data->num_conn_routes,
+						 private->data->conn_routes_dual,
+						 private->data->conn_routes_dual_num,
 						 private->ddp_comp);
+		if (ret == -ENODEV)
+			ret = mtk_ddp_comp_find_in_route(dev,
+							 private->data->conn_routes,
+							 private->data->num_conn_routes,
+							 private->ddp_comp);
+	}
 
 	return ret;
 }

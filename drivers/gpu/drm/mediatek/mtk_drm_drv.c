@@ -348,6 +348,15 @@ static const struct mtk_drm_route mt8189_mtk_ddp_ext_dvo_routes[] = {
  * output direction), which conflicts with the dualpipe requirement of
  * CB3 MOUT = TO_VPP_MERGE0_1.
  */
+/*
+ * mt8189 dualpipe sub-path (right half): OVL1 full PQ chain ending at MERGE0.
+ * DITHER1 connects directly to MERGE0 (port 1). CB3/CB5 are intentionally
+ * skipped because the existing DITHER1→CB3 route would set CB3 MOUT to
+ * TO_CB5 (single-pipe direction), conflicting with the dualpipe requirement
+ * of CB3 MOUT = TO_VPP_MERGE0_1.
+ * The output connector is NOT listed here; it is selected dynamically by
+ * update_output() via conn_routes_dual based on the active encoder.
+ */
 static const enum mtk_ddp_comp_id mt8189_mtk_ddp_sub_dualpipe[] = {
 	DDP_COMPONENT_OVL1,
 	DDP_COMPONENT_RDMA1,
@@ -379,6 +388,18 @@ static const enum mtk_ddp_comp_id mt8189_mtk_ddp_sub_dualpipe[] = {
  * After hw_init, ddp_comp_nr is incremented by 1 and the extra slot
  * is filled by update_output() with the active connector (DVO0/DSI0/DVO1).
  */
+/*
+ * mt8189 dualpipe main path (left half): OVL0 full PQ chain ending at MERGE0.
+ * DITHER0 connects directly to MERGE0 (port 0). CB0 is intentionally skipped
+ * because the existing DITHER0→CB0 route would set CB0 MOUT to TO_CB4
+ * (single-pipe direction), conflicting with the dualpipe requirement of
+ * CB0 MOUT = TO_VPP_MERGE0_0.
+ * The output connector is NOT listed here; it is selected dynamically by
+ * update_output() via conn_routes_dual based on the active encoder.
+ * Both main and sub paths must end with MERGE0 so hw_init connects:
+ *   left:  connect(DITHER0, MERGE0)
+ *   right: connect(DITHER1, MERGE0)
+ */
 static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_dualpipe[] = {
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_RDMA0,
@@ -391,10 +412,14 @@ static const enum mtk_ddp_comp_id mt8189_mtk_ddp_main_dualpipe[] = {
 	DDP_COMPONENT_MERGE0,
 };
 
-/* Dual pipe conn routes: output connectors (mmsys routes MERGE0→CB4→connector) */
+/*
+ * Dualpipe output connector routes: MERGE0 → CB2 → DSI0/DVO0/DVO1.
+ * update_output() selects the active connector at runtime based on
+ * encoder_mask. All connectors use crtc_id=0 (CRTC_MAIN).
+ */
 static const struct mtk_drm_route mt8189_mtk_ddp_main_routes_dual[] = {
-	{0, DDP_COMPONENT_DVO0},
 	{0, DDP_COMPONENT_DSI0},
+	{0, DDP_COMPONENT_DVO0},
 	{0, DDP_COMPONENT_DVO1},
 };
 
@@ -478,13 +503,13 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.sub_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_sub_dualpipe),
 	.main_dualpipe_path = mt8189_mtk_ddp_main_dualpipe,
 	.main_dualpipe_len = ARRAY_SIZE(mt8189_mtk_ddp_main_dualpipe),
+	.conn_routes_dual = mt8189_mtk_ddp_main_routes_dual,
+	.conn_routes_dual_num = ARRAY_SIZE(mt8189_mtk_ddp_main_routes_dual),
 	.mmsys_dev_num = 1,
 	.ext_path = mt8189_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
 	.conn_routes = mt8189_mtk_ddp_ext_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
-	.conn_routes_dual = mt8189_mtk_ddp_main_routes_dual,
-	.conn_routes_dual_num = ARRAY_SIZE(mt8189_mtk_ddp_main_routes_dual),
 	.max_width = 4096,
 	.min_width = 1,
 	.min_height = 1,

@@ -967,6 +967,8 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
+		if (WARN_ON(!mtk_crtc->ddp_comp[i + 1]))
+			break;
 		mmsys = mtk_crtc->ddp_comp_sys[i];
 		if (!mtk_ddp_comp_connect(mtk_crtc->ddp_comp[i], mtk_crtc->mmsys_dev[mmsys],
 					  mtk_crtc->ddp_comp[i + 1]->id))
@@ -1013,6 +1015,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 
 	/* Need to set sof source for all mmsys mutexes in this crtc */
 	i = mtk_crtc->ddp_comp_nr - 1;
+	if (WARN_ON(!mtk_crtc->ddp_comp[i])) {
+		ret = -EINVAL;
+		goto err_mutex_unprepare;
+	}
 	for (j = 0; j < MAX_MMSYS; j++)
 		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
 			mtk_mutex_write_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
@@ -1126,6 +1132,8 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 		struct mtk_ddp_comp *comp;
 		unsigned int curr, next;
 
+		if (WARN_ON(!mtk_crtc->ddp_comp[i + 1]))
+			break;
 		comp = mtk_crtc->ddp_comp[i];
 		curr = mtk_crtc->ddp_comp[i]->id;
 		next = mtk_crtc->ddp_comp[i + 1]->id;
@@ -1581,12 +1589,24 @@ static int mtk_crtc_verify_crc_source(struct drm_crtc *crtc, const char *src,
 int mtk_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
 			 struct mtk_plane_state *state)
 {
+	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	unsigned int local_layer;
 	struct mtk_ddp_comp *comp;
+	int ret;
 
 	comp = mtk_ddp_comp_for_plane(crtc, plane, &local_layer);
-	if (comp)
-		return mtk_ddp_comp_layer_check(comp, local_layer, state);
+	if (comp) {
+		ret = mtk_ddp_comp_layer_check(comp, local_layer, state);
+		if (ret)
+			return ret;
+	}
+
+	if (mtk_crtc->is_dual_pipe) {
+		comp = mtk_ddp_sub_dualpipe_comp_for_plane(crtc, plane, &local_layer);
+		if (comp)
+			return mtk_ddp_comp_layer_check(comp, local_layer, state);
+	}
+
 	return 0;
 }
 
@@ -2213,9 +2233,9 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	if (!mtk_crtc->ddp_comp)
 		return -ENOMEM;
 
-	mtk_crtc->ddp_comp_sys = devm_kmalloc_array(dev, mtk_crtc->ddp_comp_nr +
-						    (conn_routes ? 1 : 0),
-						    sizeof(*mtk_crtc->ddp_comp_sys), GFP_KERNEL);
+	mtk_crtc->ddp_comp_sys = devm_kcalloc(dev, mtk_crtc->ddp_comp_nr +
+					       (conn_routes ? 1 : 0),
+					       sizeof(*mtk_crtc->ddp_comp_sys), GFP_KERNEL);
 	if (!mtk_crtc->ddp_comp_sys)
 		return -ENOMEM;
 

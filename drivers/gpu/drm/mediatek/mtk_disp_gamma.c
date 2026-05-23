@@ -216,6 +216,9 @@ void mtk_gamma_config(struct device *dev, unsigned int w,
 	struct mtk_disp_gamma *gamma = dev_get_drvdata(dev);
 	u32 sz;
 
+	if (is_dual_pipe)
+		w /= 2;
+
 	sz = FIELD_PREP(DISP_GAMMA_SIZE_HSIZE, w);
 	sz |= FIELD_PREP(DISP_GAMMA_SIZE_VSIZE, h);
 

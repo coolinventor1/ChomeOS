@@ -486,6 +486,16 @@ static void xhci_dbc_tty_unregister_device(struct xhci_dbc *dbc)
 
 	if (!port->registered)
 		return;
+<<<<<<< HEAD   (e966126487f9de121acbc84bc2a491eaec3d6d92 CHROMIUM: Merge tag 'v5.15.197' into chromeos-5.15)
+||||||| BASE   (68efe5a6c16a05391e3d96025b41e9bf573f968c Linux 5.15.197)
+=======
+	/*
+	 * Hang up the TTY. This wakes up any blocked
+	 * writers and causes subsequent writes to fail.
+	 */
+	tty_vhangup(port->port.tty);
+
+>>>>>>> BRANCH (9eec9a14ee10820a0c00dd3e02ac1e0ab27ad142 Linux 5.15.198)
 	tty_unregister_device(dbc_tty_driver, port->minor);
 	xhci_dbc_tty_exit_port(port);
 	port->registered = false;
@@ -515,8 +525,22 @@ int xhci_dbc_tty_probe(struct device *dev, void __iomem *base, struct xhci_hcd *
 		return -ENODEV;
 
 	port = kzalloc(sizeof(*port), GFP_KERNEL);
+<<<<<<< HEAD   (e966126487f9de121acbc84bc2a491eaec3d6d92 CHROMIUM: Merge tag 'v5.15.197' into chromeos-5.15)
 	if (!port)
 		return -ENOMEM;
+||||||| BASE   (68efe5a6c16a05391e3d96025b41e9bf573f968c Linux 5.15.197)
+	if (!port) {
+		status = -ENOMEM;
+		goto out;
+	}
+
+	dbc_tty_driver->driver_state = port;
+=======
+	if (!port) {
+		status = -ENOMEM;
+		goto out;
+	}
+>>>>>>> BRANCH (9eec9a14ee10820a0c00dd3e02ac1e0ab27ad142 Linux 5.15.198)
 
 	dbc = xhci_alloc_dbc(dev, base, &dbc_driver);
 

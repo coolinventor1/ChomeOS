@@ -741,8 +741,16 @@ static int pot_hole(struct i915_address_space *vm,
 		u64 step = BIT_ULL(pot);
 		u64 addr;
 
+<<<<<<< HEAD   (e966126487f9de121acbc84bc2a491eaec3d6d92 CHROMIUM: Merge tag 'v5.15.197' into chromeos-5.15)
 		for (addr = round_up(hole_start + min_alignment, step) - min_alignment;
 		     hole_end > addr && hole_end - addr >= 2 * min_alignment;
+||||||| BASE   (68efe5a6c16a05391e3d96025b41e9bf573f968c Linux 5.15.197)
+		for (addr = round_up(hole_start + I915_GTT_PAGE_SIZE, step) - I915_GTT_PAGE_SIZE;
+		     addr <= round_down(hole_end - 2*I915_GTT_PAGE_SIZE, step) - I915_GTT_PAGE_SIZE;
+=======
+		for (addr = round_up(hole_start + I915_GTT_PAGE_SIZE, step) - I915_GTT_PAGE_SIZE;
+		     hole_end > addr && hole_end - addr >= 2 * I915_GTT_PAGE_SIZE;
+>>>>>>> BRANCH (9eec9a14ee10820a0c00dd3e02ac1e0ab27ad142 Linux 5.15.198)
 		     addr += step) {
 			err = i915_vma_pin(vma, 0, 0, addr | flags);
 			if (err) {

@@ -941,7 +941,13 @@ static const struct platform_device_id board_ids[] = {
 		.name = "sof_rt5682",
 	},
 	{
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 		.name = "tgl_mx98357_rt5682",
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+		.name = "tgl_max98357a_rt5682",
+=======
+		.name = "tgl_mx98357a_rt5682",
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)
 		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
 					SOF_RT5682_SSP_CODEC(0) |
 					SOF_SPEAKER_AMP_PRESENT |
@@ -971,7 +977,13 @@ static const struct platform_device_id board_ids[] = {
 					SOF_SSP_BT_OFFLOAD_PRESENT),
 	},
 	{
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 		.name = "jsl_rt5682_mx98360",
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+		.name = "jsl_rt5682_max98360a",
+=======
+		.name = "jsl_rt5682_mx98360a",
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)
 		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
 					SOF_RT5682_MCLK_24MHZ |
 					SOF_RT5682_SSP_CODEC(0) |
@@ -1120,6 +1132,20 @@ MODULE_AUTHOR("Sathya Prakash M R <sathya.prakash.m.r@intel.com>");
 MODULE_AUTHOR("Brent Lu <brent.lu@intel.com>");
 MODULE_AUTHOR("Mac Chiang <mac.chiang@intel.com>");
 MODULE_LICENSE("GPL v2");
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 MODULE_IMPORT_NS(SND_SOC_INTEL_HDA_DSP_COMMON);
 MODULE_IMPORT_NS(SND_SOC_INTEL_SOF_MAXIM_COMMON);
 MODULE_IMPORT_NS(SND_SOC_INTEL_SOF_REALTEK_COMMON);
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+MODULE_ALIAS("platform:sof_rt5682");
+MODULE_ALIAS("platform:tgl_max98357a_rt5682");
+MODULE_ALIAS("platform:jsl_rt5682_rt1015");
+MODULE_ALIAS("platform:tgl_max98373_rt5682");
+MODULE_ALIAS("platform:jsl_rt5682_max98360a");
+=======
+MODULE_ALIAS("platform:sof_rt5682");
+MODULE_ALIAS("platform:tgl_mx98357a_rt5682");
+MODULE_ALIAS("platform:jsl_rt5682_rt1015");
+MODULE_ALIAS("platform:tgl_mx98373_rt5682");
+MODULE_ALIAS("platform:jsl_rt5682_mx98360a");
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)

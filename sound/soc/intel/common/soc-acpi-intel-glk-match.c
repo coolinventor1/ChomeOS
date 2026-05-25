@@ -35,7 +35,13 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_glk_machines[] = {
 		.sof_tplg_filename = "sof-glk-da7219.tplg",
 	},
 	{
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 		.comp_ids = &glk_rt5682_rt5682s_hp,
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+		.id = "10EC5682",
+=======
+		.id = "10EC5682",
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)
 		.drv_name = "glk_rt5682_mx98357a",
 		.fw_filename = "intel/dsp_fw_glk.bin",
 		.machine_quirk = snd_soc_acpi_codec_list,

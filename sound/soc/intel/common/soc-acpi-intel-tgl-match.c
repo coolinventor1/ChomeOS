@@ -360,14 +360,44 @@ static const struct snd_soc_acpi_codecs tgl_lt6911_hdmi = {
 
 struct snd_soc_acpi_mach snd_soc_acpi_intel_tgl_machines[] = {
 	{
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 		.comp_ids = &tgl_rt5682_rt5682s_hp,
 		.drv_name = "tgl_mx98357_rt5682",
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+		.id = "10EC1308",
+		.drv_name = "sof_sdw",
+		.link_mask = 0x1, /* RT711 on SoundWire link0 */
+		.links = tgl_i2s_rt1308,
+		.sof_fw_filename = "sof-tgl.ri",
+		.sof_tplg_filename = "sof-tgl-rt711-i2s-rt1308.tplg",
+	},
+	{
+		.id = "10EC5682",
+		.drv_name = "tgl_max98357a_rt5682",
+=======
+		.id = "10EC1308",
+		.drv_name = "sof_sdw",
+		.link_mask = 0x1, /* RT711 on SoundWire link0 */
+		.links = tgl_i2s_rt1308,
+		.sof_fw_filename = "sof-tgl.ri",
+		.sof_tplg_filename = "sof-tgl-rt711-i2s-rt1308.tplg",
+	},
+	{
+		.id = "10EC5682",
+		.drv_name = "tgl_mx98357a_rt5682",
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)
 		.machine_quirk = snd_soc_acpi_codec_list,
 		.quirk_data = &tgl_codecs,
 		.sof_tplg_filename = "sof-tgl-max98357a-rt5682.tplg",
 	},
 	{
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 		.comp_ids = &tgl_rt5682_rt5682s_hp,
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+		.id = "10EC5682",
+=======
+		.id = "10EC5682",
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)
 		.drv_name = "tgl_mx98373_rt5682",
 		.machine_quirk = snd_soc_acpi_codec_list,
 		.quirk_data = &tgl_max98373_amp,

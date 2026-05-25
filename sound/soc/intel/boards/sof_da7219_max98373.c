@@ -456,4 +456,12 @@ module_platform_driver(audio)
 MODULE_DESCRIPTION("ASoC Intel(R) SOF Machine driver");
 MODULE_AUTHOR("Yong Zhi <yong.zhi@intel.com>");
 MODULE_LICENSE("GPL v2");
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 MODULE_IMPORT_NS(SND_SOC_INTEL_HDA_DSP_COMMON);
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+MODULE_ALIAS("platform:sof_da7219_max98360a");
+MODULE_ALIAS("platform:sof_da7219_max98373");
+=======
+MODULE_ALIAS("platform:sof_da7219_mx98360a");
+MODULE_ALIAS("platform:sof_da7219_mx98373");
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)

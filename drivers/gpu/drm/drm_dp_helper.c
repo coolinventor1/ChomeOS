@@ -393,9 +393,21 @@ ssize_t drm_dp_dpcd_read(struct drm_dp_aux *aux, unsigned int offset,
 	 * monitor doesn't power down exactly after the throw away read.
 	 */
 	if (!aux->is_remote) {
+<<<<<<< HEAD   (9d8f3d1ce46241d9302e853620d94615eac6109e CHROMIUM: Merge tag 'v5.10.241' into chromeos-5.10)
 		ret = drm_dp_dpcd_probe(aux, DP_LANE0_1_STATUS);
 		if (ret < 0)
 			return ret;
+||||||| BASE   (c6a3b81c36f98083cf13cc2de67b04a6ff381cba Linux 5.10.241)
+		ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_LANE0_1_STATUS,
+					 buffer, 1);
+		if (ret != 1)
+			goto out;
+=======
+		ret = drm_dp_dpcd_access(aux, DP_AUX_NATIVE_READ, DP_DPCD_REV,
+					 buffer, 1);
+		if (ret != 1)
+			goto out;
+>>>>>>> BRANCH (c30b4019ea89633d790f0bfcbb03234f0d006f87 Linux 5.10.242)
 	}
 
 	if (aux->is_remote)

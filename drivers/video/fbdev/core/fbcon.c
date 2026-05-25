@@ -1027,7 +1027,13 @@ static void fbcon_init(struct vc_data *vc, int init)
 	struct vc_data *svc = *default_mode;
 	struct fbcon_display *t, *p = &fb_display[vc->vc_num];
 	int logo = 1, new_rows, new_cols, rows, cols;
+<<<<<<< HEAD   (f6ad3141d6f61878f6cf73971ff417d37ddc3d2b CHROMIUM: Merge tag 'v5.10.247' into chromeos-5.10)
 	int ret;
+||||||| BASE   (f964b940099f9982d723d4c77988d4b0dda9c165 Linux 5.10.247)
+	int cap, ret;
+=======
+	int cap, ret;
+>>>>>>> BRANCH (9260a632f76e4743a6209992c5c22919e749ffd3 Linux 5.10.248)
 
 	if (WARN_ON(info_idx == -1))
 	    return;

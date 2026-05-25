@@ -6023,14 +6023,26 @@ static void ufshcd_err_handler(struct work_struct *work)
 		up(&hba->host_sem);
 		return;
 	}
-	ufshcd_set_eh_in_progress(hba);
 	spin_unlock_irqrestore(hba->host->host_lock, flags);
+
 	ufshcd_err_handling_prepare(hba);
+<<<<<<< HEAD   (f6ad3141d6f61878f6cf73971ff417d37ddc3d2b CHROMIUM: Merge tag 'v5.10.247' into chromeos-5.10)
 	/* Complete requests that have door-bell cleared by h/w */
 	ufshcd_complete_requests(hba);
+||||||| BASE   (f964b940099f9982d723d4c77988d4b0dda9c165 Linux 5.10.247)
+=======
+
+>>>>>>> BRANCH (9260a632f76e4743a6209992c5c22919e749ffd3 Linux 5.10.248)
 	spin_lock_irqsave(hba->host->host_lock, flags);
+<<<<<<< HEAD   (f6ad3141d6f61878f6cf73971ff417d37ddc3d2b CHROMIUM: Merge tag 'v5.10.247' into chromeos-5.10)
 	if (hba->ufshcd_state != UFSHCD_STATE_ERROR)
 		hba->ufshcd_state = UFSHCD_STATE_RESET;
+||||||| BASE   (f964b940099f9982d723d4c77988d4b0dda9c165 Linux 5.10.247)
+	ufshcd_scsi_block_requests(hba);
+=======
+	ufshcd_set_eh_in_progress(hba);
+	ufshcd_scsi_block_requests(hba);
+>>>>>>> BRANCH (9260a632f76e4743a6209992c5c22919e749ffd3 Linux 5.10.248)
 	/*
 	 * A full reset and restore might have happened after preparation
 	 * is finished, double check whether we should stop.

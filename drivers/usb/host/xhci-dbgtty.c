@@ -486,7 +486,19 @@ static void xhci_dbc_tty_unregister_device(struct xhci_dbc *dbc)
 
 	if (!port->registered)
 		return;
+<<<<<<< HEAD   (f6ad3141d6f61878f6cf73971ff417d37ddc3d2b CHROMIUM: Merge tag 'v5.10.247' into chromeos-5.10)
 	tty_unregister_device(dbc_tty_driver, port->minor);
+||||||| BASE   (f964b940099f9982d723d4c77988d4b0dda9c165 Linux 5.10.247)
+	tty_unregister_device(dbc_tty_driver, 0);
+=======
+	/*
+	 * Hang up the TTY. This wakes up any blocked
+	 * writers and causes subsequent writes to fail.
+	 */
+	tty_vhangup(port->port.tty);
+
+	tty_unregister_device(dbc_tty_driver, 0);
+>>>>>>> BRANCH (9260a632f76e4743a6209992c5c22919e749ffd3 Linux 5.10.248)
 	xhci_dbc_tty_exit_port(port);
 	port->registered = false;
 

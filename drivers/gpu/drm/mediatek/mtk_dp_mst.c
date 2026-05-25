@@ -928,13 +928,52 @@ static bool mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(const struct mtk_dp
 	return true;
 }
 
+static void mtk_dp_mst_drv_detect_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_dp_con *mtk_con)
+{
+	struct drm_dp_aux *dsc_aux;
+	int con_id = mtk_dp_con_id(mtk_dp, mtk_con);
+
+	/* Re-read dsc_aux in case it was NULL during connector creation */
+	dsc_aux = drm_dp_mst_dsc_aux_for_port(mtk_con->port);
+
+	if (!dsc_aux) {
+		/* Still NULL, DSC not available for this port */
+		dev_err(mtk_dp->dev,
+			"[DPTX] Connector[%d] DSC aux not available\n", con_id);
+		mtk_con->dsc_aux = NULL;
+		memset(mtk_con->dsc_dpcd, 0, sizeof(mtk_con->dsc_dpcd));
+		mtk_con->fec_cap = 0;
+		return;
+	}
+
+	/* DSC aux is now available, read capabilities */
+	if (mtk_con->dsc_aux != dsc_aux) {
+		/* dsc_aux changed, need to re-read */
+		mtk_con->dsc_aux = dsc_aux;
+
+		/* Clear old values */
+		memset(mtk_con->dsc_dpcd, 0, sizeof(mtk_con->dsc_dpcd));
+		mtk_con->fec_cap = 0;
+
+		/* Read new capabilities */
+		mtk_dp_mst_drv_read_port_dsc_caps(mtk_dp, mtk_con);
+
+		dev_err(mtk_dp->dev,
+			"[DPTX] Connector[%d] DSC caps updated in detect phase\n", con_id);
+	}
+}
+
 static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_dp_con *connector)
 {
 	u8 dpcd_caps[DP_RECEIVER_CAP_SIZE];
 	memset(dpcd_caps, 0, sizeof(dpcd_caps));
 
-	if (!connector->dsc_aux)
+	if (!connector->dsc_aux) {
+		dev_dbg(mtk_dp->dev,
+			"[DPTX] Connector[%d] dsc_aux not available yet\n",
+			mtk_dp_con_id(connector->mtk_dp, connector));
 		return;
+	}
 
 	if (drm_dp_read_dpcd_caps(connector->dsc_aux, dpcd_caps) < 0)
 		return;
@@ -1346,13 +1385,18 @@ static int mtk_dp_mst_connector_detect(struct drm_connector *connector,
 {
 	struct mtk_dp_con *mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	struct mtk_dp *mtk_dp = mtk_con->mtk_dp;
+	struct drm_dp_aux *dsc_aux;
 	int ret;
 
 	ret = drm_dp_mst_detect_port(connector, ctx, &mtk_dp->mgr,
 			mtk_con->port);
 
-	drm_dbg_kms(mtk_dp->drm_dev,
-		    "[DPTX] connector[%d] MST detect:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), ret);
+	/* Re-detect DSC capabilities if port is connected */
+	if (ret == connector_status_connected)
+		mtk_dp_mst_drv_detect_dsc_caps(mtk_dp, mtk_con);
+
+	dev_err(mtk_dp->dev,
+		"[DPTX] connector[%d] MST detect:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), ret);
 
 	return ret;
 }

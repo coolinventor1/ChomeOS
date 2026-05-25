@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9c0643_9492f21c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-25T10:34:32Z",
+      "side": 1,
+      "message": "Other than the inline comments, this CL lgtm.",
+      "revId": "0d0b7f602d60671c93f960d9b7f452fe8ee4b11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

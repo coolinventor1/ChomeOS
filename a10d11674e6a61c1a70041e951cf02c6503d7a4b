@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40831092_0fce312c",
+        "filename": "drivers/scsi/ufs/ufshcd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6045,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-25T10:34:32Z",
+      "side": 0,
+      "message": "This conflict was difficult to review. The resolution in the CL looks wrong. Not just wrong, but I can see the \"obvious mistakes\" that took place during the resolution.\n\nHowever, after examining the commit message and the diffs, I see that the resolution is (almost) correct and that the \"obvious mistakes\" were not mistakes at all. (Once again, thanks for the clear explanation in the commit message).\n\nI found two problems:\n  - Trailing whitespace.\n  - I don\u0027t understand why `ufshcd_scsi_block_requests` was added.",
+      "revId": "a10d11674e6a61c1a70041e951cf02c6503d7a4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

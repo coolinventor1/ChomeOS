@@ -1554,9 +1554,53 @@ static void ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
 	mutex_unlock(&ab->core_lock);
 
 	ath11k_dp_free(ab);
+<<<<<<< HEAD   (28417a3221f8dcbc0423300007934e29b2c36db5 CHROMIUM: img-rogue: Queue and Block Synchroniser)
 	ath11k_reg_free(ab);
+||||||| BASE   (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
+	ath11k_hal_srng_deinit(ab);
+=======
+	ath11k_hal_srng_clear(ab);
+>>>>>>> BRANCH (cc5ec87693063acebb60f587e8a019ba9b94ae0e Linux 5.15.196)
 
+<<<<<<< HEAD   (28417a3221f8dcbc0423300007934e29b2c36db5 CHROMIUM: img-rogue: Queue and Block Synchroniser)
 	ab->free_vdev_map = (1LL << (ab->num_radios * TARGET_NUM_VDEVS(ab))) - 1;
+||||||| BASE   (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
+	ab->free_vdev_map = (1LL << (ab->num_radios * TARGET_NUM_VDEVS)) - 1;
+
+	ret = ath11k_hal_srng_init(ab);
+	if (ret)
+		return ret;
+
+	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+
+	ret = ath11k_core_qmi_firmware_ready(ab);
+	if (ret)
+		goto err_hal_srng_deinit;
+
+	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+
+	return 0;
+
+err_hal_srng_deinit:
+	ath11k_hal_srng_deinit(ab);
+	return ret;
+=======
+	ab->free_vdev_map = (1LL << (ab->num_radios * TARGET_NUM_VDEVS)) - 1;
+
+	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+
+	ret = ath11k_core_qmi_firmware_ready(ab);
+	if (ret)
+		goto err_hal_srng_deinit;
+
+	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+
+	return 0;
+
+err_hal_srng_deinit:
+	ath11k_hal_srng_deinit(ab);
+	return ret;
+>>>>>>> BRANCH (cc5ec87693063acebb60f587e8a019ba9b94ae0e Linux 5.15.196)
 }
 
 void ath11k_core_halt(struct ath11k *ar)

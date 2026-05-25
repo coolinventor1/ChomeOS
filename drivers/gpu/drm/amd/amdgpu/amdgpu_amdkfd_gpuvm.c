@@ -2208,6 +2208,7 @@ void amdgpu_amdkfd_gpuvm_unmap_gtt_bo_from_kernel(struct kgd_mem *mem)
 {
 	struct amdgpu_bo *bo = mem->bo;
 
+<<<<<<< HEAD   (28417a3221f8dcbc0423300007934e29b2c36db5 CHROMIUM: img-rogue: Queue and Block Synchroniser)
 	amdgpu_bo_reserve(bo, true);
 	amdgpu_bo_kunmap(bo);
 	amdgpu_bo_unpin(bo);
@@ -2218,9 +2219,23 @@ int amdgpu_amdkfd_gpuvm_get_vm_fault_info(struct amdgpu_device *adev,
 					  struct kfd_vm_fault_info *mem)
 {
 	if (atomic_read(&adev->gmc.vm_fault_info_updated) == 1) {
+||||||| BASE   (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
+	adev = (struct amdgpu_device *)kgd;
+	if (atomic_read(&adev->gmc.vm_fault_info_updated) == 1) {
+=======
+	adev = (struct amdgpu_device *)kgd;
+	if (atomic_read_acquire(&adev->gmc.vm_fault_info_updated) == 1) {
+>>>>>>> BRANCH (cc5ec87693063acebb60f587e8a019ba9b94ae0e Linux 5.15.196)
 		*mem = *adev->gmc.vm_fault_info;
+<<<<<<< HEAD   (28417a3221f8dcbc0423300007934e29b2c36db5 CHROMIUM: img-rogue: Queue and Block Synchroniser)
 		mb(); /* make sure read happened */
 		atomic_set(&adev->gmc.vm_fault_info_updated, 0);
+||||||| BASE   (ac56c046adf41fdb64ddda46fd66090f21dc381a Linux 5.15.195)
+		mb();
+		atomic_set(&adev->gmc.vm_fault_info_updated, 0);
+=======
+		atomic_set_release(&adev->gmc.vm_fault_info_updated, 0);
+>>>>>>> BRANCH (cc5ec87693063acebb60f587e8a019ba9b94ae0e Linux 5.15.196)
 	}
 	return 0;
 }

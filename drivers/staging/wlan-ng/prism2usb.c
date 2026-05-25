@@ -171,9 +171,19 @@ static void prism2sta_disconnect_usb(struct usb_interface *interface)
 		 */
 		prism2sta_ifstate(wlandev, P80211ENUM_ifstate_disable);
 
+<<<<<<< HEAD   (649d18225de68df0f682a426790ccc30c78839b6 CHROMIUM: Merge tag 'v5.15.199' into chromeos-5.15)
 		timer_shutdown_sync(&hw->throttle);
 		timer_shutdown_sync(&hw->reqtimer);
 		timer_shutdown_sync(&hw->resptimer);
+||||||| BASE   (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
+		del_singleshot_timer_sync(&hw->throttle);
+		del_singleshot_timer_sync(&hw->reqtimer);
+		del_singleshot_timer_sync(&hw->resptimer);
+=======
+		del_timer_sync(&hw->throttle);
+		del_timer_sync(&hw->reqtimer);
+		del_timer_sync(&hw->resptimer);
+>>>>>>> BRANCH (e45d5d41c1343aad8c7587a5b15d58e99aff4c8a Linux 5.15.200)
 
 		/* Unlink all the URBs. This "removes the wheels"
 		 * from the entire CTLX handling mechanism.

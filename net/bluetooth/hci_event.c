@@ -2743,7 +2743,26 @@ static void hci_cs_disconnect(struct hci_dev *hdev, u8 status)
 			hci_enable_advertising(hdev);
 		}
 
+<<<<<<< HEAD   (649d18225de68df0f682a426790ccc30c78839b6 CHROMIUM: Merge tag 'v5.15.199' into chromeos-5.15)
 		goto done;
+||||||| BASE   (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
+		/* If the disconnection failed for any reason, the upper layer
+		 * does not retry to disconnect in current implementation.
+		 * Hence, we need to do some basic cleanup here and re-enable
+		 * advertising if necessary.
+		 */
+		hci_conn_del(conn);
+=======
+		/* Inform sockets conn is gone before we delete it */
+		hci_disconn_cfm(conn, HCI_ERROR_UNSPECIFIED);
+
+		/* If the disconnection failed for any reason, the upper layer
+		 * does not retry to disconnect in current implementation.
+		 * Hence, we need to do some basic cleanup here and re-enable
+		 * advertising if necessary.
+		 */
+		hci_conn_del(conn);
+>>>>>>> BRANCH (e45d5d41c1343aad8c7587a5b15d58e99aff4c8a Linux 5.15.200)
 	}
 
 	mgmt_conn = test_and_clear_bit(HCI_CONN_MGMT_CONNECTED, &conn->flags);

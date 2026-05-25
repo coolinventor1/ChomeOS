@@ -1390,10 +1390,19 @@ static int __try_to_del_timer_sync(struct timer_list *timer, bool shutdown)
 
 	base = lock_timer_base(timer, &flags);
 
+<<<<<<< HEAD   (649d18225de68df0f682a426790ccc30c78839b6 CHROMIUM: Merge tag 'v5.15.199' into chromeos-5.15)
 	if (base->running_timer != timer)
 		ret = detach_if_pending(timer, base, true);
 	if (shutdown)
 		timer->function = NULL;
+||||||| BASE   (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
+=======
+	if (base->running_timer != timer) {
+		ret = detach_if_pending(timer, base, true);
+		if (shutdown)
+			timer->function = NULL;
+	}
+>>>>>>> BRANCH (e45d5d41c1343aad8c7587a5b15d58e99aff4c8a Linux 5.15.200)
 
 	raw_spin_unlock_irqrestore(&base->lock, flags);
 
@@ -1537,7 +1546,12 @@ static int __timer_delete_sync(struct timer_list *timer, bool shutdown)
 	 * don't use it in hardirq context, because it
 	 * could lead to deadlock.
 	 */
+<<<<<<< HEAD   (649d18225de68df0f682a426790ccc30c78839b6 CHROMIUM: Merge tag 'v5.15.199' into chromeos-5.15)
 	WARN_ON(in_hardirq() && !(timer->flags & TIMER_IRQSAFE));
+||||||| BASE   (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
+=======
+	WARN_ON(in_irq() && !(timer->flags & TIMER_IRQSAFE));
+>>>>>>> BRANCH (e45d5d41c1343aad8c7587a5b15d58e99aff4c8a Linux 5.15.200)
 
 	/*
 	 * Must be able to sleep on PREEMPT_RT because of the slowpath in

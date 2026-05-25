@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea80b68f_9083c144",
+        "filename": "sound/soc/cirrus/ep93xx-i2s.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-25T08:53:14Z",
+      "side": 0,
+      "message": "This keeps the wrong `ep93xx_i2s_startup()`. The top one should be deleted.\n\nFor reference, the incoming commits here are:\n```\n6768564120c1c435 ASoC: ep93xx: Fix unchecked clk_prepare_enable() and add rollback on failure \nf0538113ea2ab324 ASoC: ep93xx: i2s: move enable call to startup callback\n```",
+      "revId": "5801d1e9ef6084da4c746ada1471e415be7b49e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

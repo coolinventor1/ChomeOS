@@ -16,6 +16,7 @@
 #include <linux/mmc/mmc.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/card.h>
+#include <linux/pci.h>
 
 #include "cqhci.h"
 #include "cqhci-crypto.h"
@@ -898,6 +899,11 @@ static bool cqhci_timeout(struct mmc_host *mmc, struct mmc_request *mrq,
 	struct cqhci_slot *slot = &cq_host->slot[tag];
 	unsigned long flags;
 	bool timed_out;
+	struct pci_dev *pdev = to_pci_dev(mmc->parent);
+	u16 lnksta = 0, lnkctl = 0;
+	u32 l1sub = 0;
+	int l1ss_cap;
+	int pci_state_val = (int)pdev->current_state;
 
 	spin_lock_irqsave(&cq_host->lock, flags);
 	timed_out = slot->mrq == mrq;
@@ -912,6 +918,23 @@ static bool cqhci_timeout(struct mmc_host *mmc, struct mmc_request *mrq,
 		pr_err("%s: cqhci: timeout for tag %d, qcnt %d\n",
 		       mmc_hostname(mmc), tag, cq_host->qcnt);
 		cqhci_dumpregs(cq_host);
+
+		if (mmc->parent) {
+			pci_read_config_word(pdev, pdev->pcie_cap + PCI_EXP_LNKSTA, &lnksta);
+			pci_read_config_word(pdev, pdev->pcie_cap + PCI_EXP_LNKCTL, &lnkctl);
+
+			/* Find the L1 Substates capability safely */
+			l1ss_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_L1SS);
+			if (l1ss_cap)
+				pci_read_config_dword(pdev, l1ss_cap + PCI_L1SS_CTL1, &l1sub);
+
+			/* Consolidated warning telemetry line including the Port (BDF) address */
+			pr_warn("%s: CQHCI Timeout Trace: Port=%s, LNKSTA=0x%04x (DLL=%s), LnkCtl=0x%04x, L1Sub=0x%08x, PwrStateRaw=%d\n",
+				mmc_hostname(mmc), pci_name(pdev),
+				lnksta, (lnksta & PCI_EXP_LNKSTA_DLLLA) ? "Active" : "Down",
+				lnkctl, l1sub, pci_state_val);
+		}
+		WARN_ON(1);
 	}
 
 	return timed_out;

@@ -38,6 +38,24 @@ struct ttm_resource;
 struct ttm_buffer_object;
 struct ttm_operation_ctx;
 
+<<<<<<< HEAD   (6831a23eb3fc1436fd9e39d3ebfd783a1d21fe53 CHROMIUM: Merge tag 'v5.15.198' into chromeos-5.15)
+||||||| BASE   (9eec9a14ee10820a0c00dd3e02ac1e0ab27ad142 Linux 5.15.198)
+#define TTM_PAGE_FLAG_SWAPPED         (1 << 4)
+#define TTM_PAGE_FLAG_ZERO_ALLOC      (1 << 6)
+#define TTM_PAGE_FLAG_SG              (1 << 8)
+#define TTM_PAGE_FLAG_NO_RETRY	      (1 << 9)
+
+#define TTM_PAGE_FLAG_PRIV_POPULATED  (1 << 31)
+
+=======
+#define TTM_PAGE_FLAG_SWAPPED         (1 << 4)
+#define TTM_PAGE_FLAG_ZERO_ALLOC      (1 << 6)
+#define TTM_PAGE_FLAG_SG              (1 << 8)
+#define TTM_PAGE_FLAG_NO_RETRY	      (1 << 9)
+
+#define TTM_PAGE_FLAG_PRIV_POPULATED  (1U << 31)
+
+>>>>>>> BRANCH (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
 /**
  * struct ttm_tt - This is a structure holding the pages, caching- and aperture
  * binding status for a buffer object that isn't backed by fixed (VRAM / AGP)

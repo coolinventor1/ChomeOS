@@ -2398,9 +2398,30 @@ static int hci_suspend_notifier(struct notifier_block *nb, unsigned long action,
 		container_of(nb, struct hci_dev, suspend_notifier);
 	int ret = 0;
 
+<<<<<<< HEAD   (6831a23eb3fc1436fd9e39d3ebfd783a1d21fe53 CHROMIUM: Merge tag 'v5.15.198' into chromeos-5.15)
 	/* Userspace has full control of this device. Do nothing. */
 	if (hci_dev_test_flag(hdev, HCI_USER_CHANNEL))
 		return NOTIFY_DONE;
+||||||| BASE   (9eec9a14ee10820a0c00dd3e02ac1e0ab27ad142 Linux 5.15.198)
+	/* If powering down, wait for completion. */
+	if (mgmt_powering_down(hdev)) {
+		set_bit(SUSPEND_POWERING_DOWN, hdev->suspend_tasks);
+		ret = hci_suspend_wait_event(hdev);
+		if (ret)
+			goto done;
+	}
+=======
+	/* To avoid a potential race with hci_unregister_dev. */
+	hci_dev_hold(hdev);
+
+	/* If powering down, wait for completion. */
+	if (mgmt_powering_down(hdev)) {
+		set_bit(SUSPEND_POWERING_DOWN, hdev->suspend_tasks);
+		ret = hci_suspend_wait_event(hdev);
+		if (ret)
+			goto done;
+	}
+>>>>>>> BRANCH (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
 
 	/* To avoid a potential race with hci_unregister_dev. */
 	hci_dev_hold(hdev);

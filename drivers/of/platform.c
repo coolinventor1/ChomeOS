@@ -592,6 +592,18 @@ static int __init of_platform_default_populate_init(void)
 
 		node = of_get_compatible_child(of_chosen, "simple-framebuffer");
 		of_platform_device_create(node, NULL, NULL);
+<<<<<<< HEAD   (6831a23eb3fc1436fd9e39d3ebfd783a1d21fe53 CHROMIUM: Merge tag 'v5.15.198' into chromeos-5.15)
+||||||| BASE   (9eec9a14ee10820a0c00dd3e02ac1e0ab27ad142 Linux 5.15.198)
+
+	node = of_find_node_by_path("/firmware");
+	if (node) {
+		of_platform_populate(node, NULL, NULL, NULL);
+=======
+
+	node = of_find_node_by_path("/firmware");
+	if (node) {
+		of_platform_default_populate(node, NULL, NULL);
+>>>>>>> BRANCH (7b232985052fcf6a78bf0f965aa4241c0678c2ba Linux 5.15.199)
 		of_node_put(node);
 
 		/* Populate everything else. */

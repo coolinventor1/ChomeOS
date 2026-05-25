@@ -88,7 +88,12 @@ static const char * const i2s1_ws_groups[] = { "gpio7" };
 static const char * const i2s1_data_groups[] = { "gpio8", "gpio9" };
 static const char * const wsa_swr_clk_groups[] = { "gpio10" };
 static const char * const wsa_swr_data_groups[] = { "gpio11" };
+<<<<<<< HEAD   (490862f42819698305b676a6014c9f6b899b7f15 CHROMIUM: Merge tag 'v5.15.201' into chromeos-5.15)
 static const char * const i2s2_data_groups[] = { "gpio12", "gpio12" };
+||||||| BASE   (3330a8d33e086f76608bb4e80a3dc569d04a8814 Linux 5.15.201)
+=======
+static const char * const i2s2_data_groups[] = { "gpio12", "gpio13" };
+>>>>>>> BRANCH (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
 
 static const struct lpi_pingroup sm8250_groups[] = {
 	LPI_PINGROUP(0, 0, swr_tx_clk, qua_mi2s_sclk, _, _),

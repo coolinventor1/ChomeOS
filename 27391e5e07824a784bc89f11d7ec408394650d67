@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab209672_98723720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-26T01:58:13Z",
+      "side": 1,
+      "message": "Now the series is sorted out (Thanks Tzung-Bi!!!) so CR+2",
+      "revId": "27391e5e07824a784bc89f11d7ec408394650d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

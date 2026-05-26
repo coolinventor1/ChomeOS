@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa31a588_8c93bfdc",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-26T05:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b7f18d8_7115a7f7",
+      "revId": "3710c459813246dcb95802f70fa211efbd0b3da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fda9f0a_112fbd7b",
@@ -67,6 +85,24 @@
       "writtenOn": "2026-05-22T09:08:18Z",
       "side": 1,
       "message": "In CL rev1 and rev2, the Gerrit UI shows that the merge commit deletes this file (v4l2-ctrls.c). In rev3, the file is not deleted. Which one is correct?\n\nIn my experience, when files have been renamed downstream, sometimes Gerrit gets confused and shows a weird diff. Maybe that is happening here.",
+      "revId": "3710c459813246dcb95802f70fa211efbd0b3da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4fb0b0_762a3b6c",
+        "filename": "drivers/media/v4l2-core/v4l2-ctrls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-26T05:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fda9f0a_112fbd7b",
       "revId": "3710c459813246dcb95802f70fa211efbd0b3da4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

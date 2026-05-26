@@ -1096,6 +1096,7 @@ struct amdgpu_device {
 
 	bool                            job_hang;
 	bool                            dc_enabled;
+<<<<<<< HEAD   (e583e35b2af36c2c6295bbd9301008c906e06f37 CHROMIUM: media: mtk-cam: Fix camera ISP crash after suspend)
 	/* Mask of active clusters */
 	uint32_t			aid_mask;
 
@@ -1103,6 +1104,9 @@ struct amdgpu_device {
 	bool                            debug_vm;
 	bool                            debug_largebar;
 	bool                            debug_disable_soft_recovery;
+||||||| BASE   (f2ddafa93a259310ca47507153b7811ec54ab7fd Linux 6.1.166)
+=======
+>>>>>>> BRANCH (1989cd3d56e257c783ac75200496a2341b50599c Linux 6.1.167)
 };
 
 static inline uint32_t amdgpu_ip_version(const struct amdgpu_device *adev,

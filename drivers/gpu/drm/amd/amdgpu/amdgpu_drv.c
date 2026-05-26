@@ -2595,6 +2595,16 @@ static int amdgpu_runtime_idle_check_display(struct device *dev)
 				return ret;
 		}
 
+<<<<<<< HEAD   (e583e35b2af36c2c6295bbd9301008c906e06f37 CHROMIUM: media: mtk-cam: Fix camera ISP crash after suspend)
+||||||| BASE   (f2ddafa93a259310ca47507153b7811ec54ab7fd Linux 6.1.166)
+		if (ret)
+			return ret;
+
+=======
+		if (ret)
+			return ret;
+
+>>>>>>> BRANCH (1989cd3d56e257c783ac75200496a2341b50599c Linux 6.1.167)
 		if (adev->dc_enabled) {
 			struct drm_crtc *crtc;
 

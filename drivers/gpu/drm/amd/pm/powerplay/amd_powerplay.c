@@ -1567,6 +1567,7 @@ static void pp_pm_compute_clocks(void *handle)
 	struct amdgpu_device *adev = hwmgr->adev;
 
 	if (!adev->dc_enabled) {
+<<<<<<< HEAD   (e583e35b2af36c2c6295bbd9301008c906e06f37 CHROMIUM: media: mtk-cam: Fix camera ISP crash after suspend)
 		amdgpu_dpm_get_active_displays(adev);
 		adev->pm.pm_display_cfg.num_display = adev->pm.dpm.new_active_crtc_count;
 		adev->pm.pm_display_cfg.vrefresh = amdgpu_dpm_get_vrefresh(adev);
@@ -1577,6 +1578,20 @@ static void pp_pm_compute_clocks(void *handle)
 		if (adev->pm.pm_display_cfg.vrefresh > 120)
 			adev->pm.pm_display_cfg.min_vblank_time = 0;
 
+||||||| BASE   (f2ddafa93a259310ca47507153b7811ec54ab7fd Linux 6.1.166)
+		amdgpu_dpm_get_active_displays(adev);
+		adev->pm.pm_display_cfg.num_display = adev->pm.dpm.new_active_crtc_count;
+		adev->pm.pm_display_cfg.vrefresh = amdgpu_dpm_get_vrefresh(adev);
+		adev->pm.pm_display_cfg.min_vblank_time = amdgpu_dpm_get_vblank_time(adev);
+		/* we have issues with mclk switching with
+		 * refresh rates over 120 hz on the non-DC code.
+		 */
+		if (adev->pm.pm_display_cfg.vrefresh > 120)
+			adev->pm.pm_display_cfg.min_vblank_time = 0;
+
+=======
+		amdgpu_dpm_get_display_cfg(adev);
+>>>>>>> BRANCH (1989cd3d56e257c783ac75200496a2341b50599c Linux 6.1.167)
 		pp_display_configuration_change(handle,
 						&adev->pm.pm_display_cfg);
 	}

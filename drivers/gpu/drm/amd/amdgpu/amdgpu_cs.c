@@ -1271,12 +1271,22 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
 			continue;
 
 		fence = &p->jobs[i]->base.s_fence->scheduled;
+<<<<<<< HEAD   (e583e35b2af36c2c6295bbd9301008c906e06f37 CHROMIUM: media: mtk-cam: Fix camera ISP crash after suspend)
 		dma_fence_get(fence);
 		r = drm_sched_job_add_dependency(&leader->base, fence);
 		if (r) {
 			dma_fence_put(fence);
 			return r;
 		}
+||||||| BASE   (f2ddafa93a259310ca47507153b7811ec54ab7fd Linux 6.1.166)
+		r = amdgpu_sync_fence(&leader->sync, fence);
+		if (r)
+			goto error_cleanup;
+=======
+		r = amdgpu_sync_fence(&leader->sync, fence);
+		if (r)
+			return r;
+>>>>>>> BRANCH (1989cd3d56e257c783ac75200496a2341b50599c Linux 6.1.167)
 	}
 
 	if (p->gang_size > 1) {

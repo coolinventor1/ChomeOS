@@ -365,19 +365,20 @@ cros_ec_sensor_ring_ts_filter(struct cros_ec_sensors_ts_filter_state *state,
  */
 static void
 cros_ec_sensor_ring_fix_overflow(s64 *ts,
-				 const s64 overflow_period,
 				 struct cros_ec_sensors_ec_overflow_state
-				 *state)
+				 *state,
+				 s64 c_us)
 {
-	s64 adjust;
+	s64 expected_ts;
+	s32 diff;
 
-	*ts += state->offset;
-	if (abs(state->last - *ts) > (overflow_period / 2)) {
-		adjust = state->last > *ts ? overflow_period : -overflow_period;
-		state->offset += adjust;
-		*ts += adjust;
-	}
-	state->last = *ts;
+	if (state->offset == 0)
+		state->offset = c_us - *ts;
+
+	expected_ts = c_us - state->offset;
+	diff = (u32)*ts - (u32)expected_ts;
+	*ts = expected_ts + diff;
+	state->offset = c_us - *ts;
 }
 
 static void
@@ -433,11 +434,10 @@ cros_ec_sensor_ring_process_event(struct cros_ec_sensorhub *sensorhub,
 		s64 a = in->timestamp;
 		s64 b = fifo_info->timestamp;
 		s64 c = fifo_timestamp;
+		s64 c_us = div_s64(c, 1000);
 
-		cros_ec_sensor_ring_fix_overflow(&a, 1LL << 32,
-					  &sensorhub->overflow_a);
-		cros_ec_sensor_ring_fix_overflow(&b, 1LL << 32,
-					  &sensorhub->overflow_b);
+		cros_ec_sensor_ring_fix_overflow(&a, &sensorhub->overflow_a, c_us);
+		cros_ec_sensor_ring_fix_overflow(&b, &sensorhub->overflow_b, c_us);
 
 		if (sensorhub->tight_timestamps) {
 			cros_ec_sensor_ring_ts_filter_update(

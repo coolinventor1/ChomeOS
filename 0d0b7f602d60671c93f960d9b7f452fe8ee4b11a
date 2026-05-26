@@ -39,6 +39,30 @@
       },
       "revId": "0d0b7f602d60671c93f960d9b7f452fe8ee4b11a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4cab5d_64e78f00",
+        "filename": "drivers/usb/host/xhci-dbgtty.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-05-26T05:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2086a4_bc43b983",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 1
+      },
+      "revId": "0d0b7f602d60671c93f960d9b7f452fe8ee4b11a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada319a9_5f596085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2026-05-26T06:36:00Z",
+      "side": 1,
+      "message": "PTAL thanks! +cc @hungmn@google.com who owns the divergence CL:5416875.",
+      "revId": "3953c1a1910bfc9bf59e5dd55a6854cd5719e73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e5d894_c44c0173",
+        "filename": "drivers/nvdimm/virtio_pmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2026-05-26T06:36:00Z",
+      "side": 1,
+      "message": "I\u0027m a bit torn between whether to rename this to something else; on one hand given our divergence this mutex is taken for both flush and discard; on the other hand changing the name is further divergence.",
+      "revId": "3953c1a1910bfc9bf59e5dd55a6854cd5719e73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

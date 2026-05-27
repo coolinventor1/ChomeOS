@@ -11833,12 +11833,16 @@ F:	drivers/scsi/smartpqi/smartpqi*.[ch]
 F:	include/linux/cciss*.h
 F:	include/uapi/linux/cciss*.h
 
+<<<<<<< HEAD   (6d7b9919e86e441128c4f779e175cc0d50881e3b CHROMIUM: Merge tag 'v5.10.238' into chromeos-5.10)
 MICROSOFT SURFACE GPE LID SUPPORT DRIVER
 M:	Maximilian Luz <luzmaximilian@gmail.com>
 L:	platform-driver-x86@vger.kernel.org
 S:	Maintained
 F:	drivers/platform/surface/surface_gpe.c
 
+||||||| BASE   (01e7e36b8606e5d4fddf795938010f7bfa3aa277 Linux 5.10.238)
+=======
+>>>>>>> BRANCH (ecbc622e0f5202e17a2f13dadb0900273faee0eb Linux 5.10.239)
 MICROSOFT SURFACE HARDWARE PLATFORM SUPPORT
 M:	Hans de Goede <hdegoede@redhat.com>
 M:	Mark Gross <mgross@linux.intel.com>

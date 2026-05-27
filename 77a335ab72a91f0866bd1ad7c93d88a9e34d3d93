@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1f3bf1_904a2ea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-05-27T07:43:03Z",
+      "side": 1,
+      "message": "This is a fix for a crash (using sleeping functions in the timer callback).",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

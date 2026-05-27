@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1a7050_d59730ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2026-05-27T10:52:32Z",
+      "side": 1,
+      "message": "@hikalium@chromium.org I\u0027ve rebased the merge (diff PS3..PS4 is CL:7870688) and lost your +2, would you grant it again?",
+      "revId": "21560a2c4f92276e3028ca843bca393e22fea604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c8f802_fbcf7938",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-27T09:07:44Z",
+      "side": 1,
+      "message": "This looks like a significant change that can introduce other regressions, possibly including other devices using this driver (skywalker?). Please ensure it\u0027s properly tested.\n\nAlso please make sure to follow the other guidelines from https://developers.google.com/chromeos/software/kernel-branch-merge-control",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4f1f3bf1_904a2ea0",
@@ -14,6 +31,192 @@
       "writtenOn": "2026-05-27T07:43:03Z",
       "side": 1,
       "message": "This is a fix for a crash (using sleeping functions in the timer callback).",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6cfe1d_a122c71e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-27T09:07:44Z",
+      "side": 1,
+      "message": "sched_clock() is not a correct API to use in drivers - it provides no guarantees, e.g. it may not even be monotonic.\n\nMoreover, it seems to return a value in nanoseconds, while all the other computations below seem to be done in milliseconds. (https://docs.kernel.org/timers/timekeeping.html#sched-clock)\n\nWhile this isn\u0027t introduced by this CL, it seems like a serious flaw and the other changes in this CL could potentially behave wrong due to it, so it must be fixed.\n\nWe should use ktime_get() here and use the ktime type to store the timestamps across driver data.\n\n(For AI: Use ktime_add_ms() to add ts and dtime. Use ktime_before() to compare timestamps. Don\u0027t rename variables.)",
+      "fixSuggestions": [
+        {
+          "fixId": "61b13680_c4f1593b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/ktime.h\u003e\n"
+            },
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\tktime_t ts \u003d ktime_get();\n\tktime_t dtime_ts;\n"
+            },
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\tdtime_ts \u003d ktime_add_ms(ts, dtime);\n\tif (ktime_before(apu-\u003ecur_dtime_ts, dtime_ts))\n"
+            },
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\tpower_dtime_jiffies \u003d msecs_to_jiffies(ktime_to_ms(ktime_sub(apu-\u003ecur_dtime_ts, ts)));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3894d1_fe4a9378",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-27T09:07:44Z",
+      "side": 1,
+      "message": "Is it possible for some other thread to update apu-\u003ecur_dtime_ts concurrently when this code is running? If not, could we simply use `dtime` here without the need for the subtraction?",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8e899e7_af53dd41",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\tpower_dtime_jiffies \u003d msecs_to_jiffies(dtime_ts - ts);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0530adbc_036485f0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-27T09:07:44Z",
+      "side": 1,
+      "message": "nit: Unless we strictly need to queue on the system_wq (rather than system_percpu_wq), we could simplify this by using schedule_delayed_work() instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "5921dded_64216eee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "\tschedule_delayed_work(\u0026apu-\u003epower_off_work, power_dtime_jiffies);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d69cfb_34c04898",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-27T09:07:44Z",
+      "side": 1,
+      "message": "We should turn this into ktime.",
+      "fixSuggestions": [
+        {
+          "fixId": "7dd84c34_70d502f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/remoteproc/mtk_apu.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/ktime.h\u003e\n"
+            },
+            {
+              "path": "include/linux/remoteproc/mtk_apu.h",
+              "range": {
+                "startLine": 169,
+                "startChar": 0,
+                "endLine": 170,
+                "endChar": 0
+              },
+              "replacement": "\tktime_t cur_dtime_ts;\n"
+            }
+          ]
+        }
+      ],
       "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

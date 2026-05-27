@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ea6a4d_45b119cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-05-27T20:26:37Z",
+      "side": 1,
+      "message": "Updated this bug to include hid-spi driver, add justification and plan.",
+      "revId": "102ebd3b09a672e588fcb0c9606977a222405b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

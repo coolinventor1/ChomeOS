@@ -50,6 +50,24 @@
       "message": "I\u0027m a bit torn between whether to rename this to something else; on one hand given our divergence this mutex is taken for both flush and discard; on the other hand changing the name is further divergence.",
       "revId": "3953c1a1910bfc9bf59e5dd55a6854cd5719e73e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53423546_9d88222b",
+        "filename": "drivers/nvdimm/virtio_pmem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-05-27T05:21:01Z",
+      "side": 1,
+      "message": "I think it\u0027s okay to keep this name, as the upstream uses this name and discard can be thought as one of \"flush\" operations.",
+      "parentUuid": "34e5d894_c44c0173",
+      "revId": "3953c1a1910bfc9bf59e5dd55a6854cd5719e73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

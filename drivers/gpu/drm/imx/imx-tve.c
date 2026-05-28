@@ -434,6 +434,68 @@ static int tve_clk_init(struct imx_tve *tve, void __iomem *base)
 	return 0;
 }
 
+<<<<<<< HEAD   (8ab7f017af12c807dec57ff205b51e5cd8dfc15a CHROMIUM: Merge tag 'v5.10.248' into chromeos-5.10)
+||||||| BASE   (9260a632f76e4743a6209992c5c22919e749ffd3 Linux 5.10.248)
+static int imx_tve_register(struct drm_device *drm, struct imx_tve *tve)
+{
+	int encoder_type;
+	int ret;
+
+	encoder_type = tve->mode == TVE_MODE_VGA ?
+				DRM_MODE_ENCODER_DAC : DRM_MODE_ENCODER_TVDAC;
+
+	ret = imx_drm_encoder_parse_of(drm, &tve->encoder, tve->dev->of_node);
+	if (ret)
+		return ret;
+
+	drm_encoder_helper_add(&tve->encoder, &imx_tve_encoder_helper_funcs);
+	drm_simple_encoder_init(drm, &tve->encoder, encoder_type);
+
+	drm_connector_helper_add(&tve->connector,
+			&imx_tve_connector_helper_funcs);
+	drm_connector_init_with_ddc(drm, &tve->connector,
+				    &imx_tve_connector_funcs,
+				    DRM_MODE_CONNECTOR_VGA,
+				    tve->ddc);
+
+	drm_connector_attach_encoder(&tve->connector, &tve->encoder);
+
+	return 0;
+}
+
+=======
+static int imx_tve_register(struct drm_device *drm, struct imx_tve *tve)
+{
+	struct drm_encoder *encoder = &tve->encoder;
+	struct drm_connector *connector = &tve->connector;
+	int encoder_type;
+	int ret;
+
+	encoder_type = tve->mode == TVE_MODE_VGA ?
+				DRM_MODE_ENCODER_DAC : DRM_MODE_ENCODER_TVDAC;
+
+	memset(connector, 0, sizeof(*connector));
+	memset(encoder, 0, sizeof(*encoder));
+
+	ret = imx_drm_encoder_parse_of(drm, encoder, tve->dev->of_node);
+	if (ret)
+		return ret;
+
+	drm_encoder_helper_add(encoder, &imx_tve_encoder_helper_funcs);
+	drm_simple_encoder_init(drm, encoder, encoder_type);
+
+	drm_connector_helper_add(connector, &imx_tve_connector_helper_funcs);
+	drm_connector_init_with_ddc(drm, connector,
+				    &imx_tve_connector_funcs,
+				    DRM_MODE_CONNECTOR_VGA,
+				    tve->ddc);
+
+	drm_connector_attach_encoder(connector, encoder);
+
+	return 0;
+}
+
+>>>>>>> BRANCH (f92598df4891f970e86d207f358b4b22966bc647 Linux 5.10.249)
 static void imx_tve_disable_regulator(void *data)
 {
 	struct imx_tve *tve = data;
@@ -483,6 +545,7 @@ static int imx_tve_bind(struct device *dev, struct device *master, void *data)
 {
 	struct drm_device *drm = data;
 	struct imx_tve *tve = dev_get_drvdata(dev);
+<<<<<<< HEAD   (8ab7f017af12c807dec57ff205b51e5cd8dfc15a CHROMIUM: Merge tag 'v5.10.248' into chromeos-5.10)
 	struct imx_tve_encoder *tvee;
 	struct drm_encoder *encoder;
 	struct drm_connector *connector;
@@ -520,6 +583,23 @@ static int imx_tve_bind(struct device *dev, struct device *master, void *data)
 static const struct component_ops imx_tve_ops = {
 	.bind	= imx_tve_bind,
 };
+||||||| BASE   (9260a632f76e4743a6209992c5c22919e749ffd3 Linux 5.10.248)
+=======
+
+	return imx_tve_register(drm, tve);
+}
+
+static const struct component_ops imx_tve_ops = {
+	.bind	= imx_tve_bind,
+};
+
+static void imx_tve_put_device(void *_dev)
+{
+	struct device *dev = _dev;
+
+	put_device(dev);
+}
+>>>>>>> BRANCH (f92598df4891f970e86d207f358b4b22966bc647 Linux 5.10.249)
 
 static int imx_tve_probe(struct platform_device *pdev)
 {
@@ -543,6 +623,12 @@ static int imx_tve_probe(struct platform_device *pdev)
 	if (ddc_node) {
 		tve->ddc = of_find_i2c_adapter_by_node(ddc_node);
 		of_node_put(ddc_node);
+		if (tve->ddc) {
+			ret = devm_add_action_or_reset(dev, imx_tve_put_device,
+						       &tve->ddc->dev);
+			if (ret)
+				return ret;
+		}
 	}
 
 	tve->mode = of_get_tve_mode(np);

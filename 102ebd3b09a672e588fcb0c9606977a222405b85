@@ -16,6 +16,23 @@
       "message": "Updated this bug to include hid-spi driver, add justification and plan.",
       "revId": "102ebd3b09a672e588fcb0c9606977a222405b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dba7e7c_c073d22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-28T03:08:03Z",
+      "side": 1,
+      "message": "This is actually a FROMLIST patch, I suppose from this series: https://patchwork.kernel.org/project/linux-input/list/?series\u003d1076119 . Please cherry pick it correctly as FROMLIST, including your own Signed-off-by tag.",
+      "revId": "102ebd3b09a672e588fcb0c9606977a222405b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

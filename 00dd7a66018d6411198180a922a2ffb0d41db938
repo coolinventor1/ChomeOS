@@ -16,6 +16,23 @@
       "message": "OK, as far as it is only for a specific device.",
       "revId": "00dd7a66018d6411198180a922a2ffb0d41db938",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d255006f_09590398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2026-05-28T18:27:09Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8680570706372490081) is being automatically retried for the following reasons:\n- Some child builders are now retryable:brya-cq, eve-cq, guybrush-cq, guybrush-incremental-cq, nissa-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "00dd7a66018d6411198180a922a2ffb0d41db938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

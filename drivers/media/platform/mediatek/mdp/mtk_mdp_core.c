@@ -291,11 +291,23 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	}
 
 	mdp->vpu_dev = vpu_get_plat_device(pdev);
+	if (!mdp->vpu_dev) {
+		dev_err(&pdev->dev, "Failed to get vpu device\n");
+		ret = -ENODEV;
+		goto err_vpu_get_dev;
+	}
+
 	ret = vpu_wdt_reg_handler(mdp->vpu_dev, mtk_mdp_reset_handler, mdp,
 				  VPU_RST_MDP);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to register reset handler\n");
+<<<<<<< HEAD   (f50179bcf3b4ef3d583dc9e465f5a8f52853d16d CHROMIUM: Merge tag 'v6.6.127' into chromeos-6.6)
 		goto err_wdt_reg;
+||||||| BASE   (7a137e9bfa0e1919555d60f9dc0c05a7a5ba75d0 Linux 6.6.127)
+		goto err_m2m_register;
+=======
+		goto err_reg_handler;
+>>>>>>> BRANCH (682d8e2f892b73c2f574684c8dd6b625361b4c03 Linux 6.6.128)
 	}
 
 	platform_set_drvdata(pdev, mdp);
@@ -303,7 +315,13 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	ret = vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to set vb2 dma mag seg size\n");
+<<<<<<< HEAD   (f50179bcf3b4ef3d583dc9e465f5a8f52853d16d CHROMIUM: Merge tag 'v6.6.127' into chromeos-6.6)
 		goto err_set_max_seg_size;
+||||||| BASE   (7a137e9bfa0e1919555d60f9dc0c05a7a5ba75d0 Linux 6.6.127)
+		goto err_m2m_register;
+=======
+		goto err_reg_handler;
+>>>>>>> BRANCH (682d8e2f892b73c2f574684c8dd6b625361b4c03 Linux 6.6.128)
 	}
 
 	ret = component_master_add_with_match(dev, &mtk_mdp_com_ops, match);
@@ -316,12 +334,24 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 	return 0;
 
+<<<<<<< HEAD   (f50179bcf3b4ef3d583dc9e465f5a8f52853d16d CHROMIUM: Merge tag 'v6.6.127' into chromeos-6.6)
 err_component_master_add:
 	vb2_dma_contig_clear_max_seg_size(&pdev->dev);
 
 err_set_max_seg_size:
 
 err_wdt_reg:
+||||||| BASE   (7a137e9bfa0e1919555d60f9dc0c05a7a5ba75d0 Linux 6.6.127)
+err_m2m_register:
+=======
+err_reg_handler:
+	platform_device_put(mdp->vpu_dev);
+
+err_vpu_get_dev:
+	mtk_mdp_unregister_m2m_device(mdp);
+
+err_m2m_register:
+>>>>>>> BRANCH (682d8e2f892b73c2f574684c8dd6b625361b4c03 Linux 6.6.128)
 	v4l2_device_unregister(&mdp->v4l2_dev);
 
 err_dev_register:
@@ -344,6 +374,13 @@ static void mtk_mdp_remove(struct platform_device *pdev)
 	component_master_del(&pdev->dev, &mtk_mdp_com_ops);
 
 	vb2_dma_contig_clear_max_seg_size(&pdev->dev);
+<<<<<<< HEAD   (f50179bcf3b4ef3d583dc9e465f5a8f52853d16d CHROMIUM: Merge tag 'v6.6.127' into chromeos-6.6)
+||||||| BASE   (7a137e9bfa0e1919555d60f9dc0c05a7a5ba75d0 Linux 6.6.127)
+	mtk_mdp_unregister_m2m_device(mdp);
+=======
+	platform_device_put(mdp->vpu_dev);
+	mtk_mdp_unregister_m2m_device(mdp);
+>>>>>>> BRANCH (682d8e2f892b73c2f574684c8dd6b625361b4c03 Linux 6.6.128)
 	v4l2_device_unregister(&mdp->v4l2_dev);
 
 	destroy_workqueue(mdp->wdt_wq);

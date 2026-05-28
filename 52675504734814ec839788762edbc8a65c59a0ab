@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6608afe7_cbb08d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-05-28T03:13:28Z",
+      "side": 1,
+      "message": "Given the existing sign-offs, isn\u0027t this actually a FROMLIST patch? I suppose from an older revision of this series: https://patchwork.kernel.org/project/linux-input/list/?series\u003d1076119 . Please cherry pick it correctly as FROMLIST, including your own Signed-off-by tag.",
+      "revId": "52675504734814ec839788762edbc8a65c59a0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

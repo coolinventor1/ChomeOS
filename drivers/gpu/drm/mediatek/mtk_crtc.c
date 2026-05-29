@@ -2060,7 +2060,6 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 				goto cmdq_err;
 			}
 			init_completion(&mtk_crtc->cmdq_handle.done);
-			mtk_crtc->cmdq_complete = &mtk_crtc->cmdq_handle.done;
 		}
 
 		/* for callback to kthread communication */
@@ -2151,6 +2150,15 @@ void mtk_crtc_atomic_commit_complete(struct drm_crtc *crtc)
 		return;
 
 	/*
+	 * Skip if no pending CMDQ command.
+	 * cmdq_complete is set by mtk_crtc_update_config() when sending a command,
+	 * and cleared by mtk_crtc_atomic_commit_complete() after waiting for completion.
+	 * This prevents double-waiting and waiting on stale completion.
+	 */
+	if (!mtk_crtc->cmdq_complete)
+		return;
+
+	/*
 	 * Wait for CMDQ completion using completion API.
 	 * This provides independent synchronization per atomic commit without
 	 * interfering with the callback-kthread communication mechanism.
@@ -2168,6 +2176,13 @@ void mtk_crtc_atomic_commit_complete(struct drm_crtc *crtc)
 	 */
 	ret = wait_for_completion_timeout(mtk_crtc->cmdq_complete,
 					  msecs_to_jiffies(500));
+
+	/*
+	 * Clear cmdq_complete immediately after waiting to prevent:
+	 * 1. Double-waiting from mtk_atomic_commit_tail() after disable
+	 * 2. Use-After-Free when sec_cmdq_handle is freed below
+	 */
+	mtk_crtc->cmdq_complete = NULL;
 
 	if (ret == 0)
 		DRM_WARN("CRTC %d: CMDQ completion timeout after 500ms\n",

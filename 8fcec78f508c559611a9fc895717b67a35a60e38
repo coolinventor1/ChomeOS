@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970fbe90_08af9497",
+        "filename": "fs/ext4/mballoc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3746,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-05-29T09:33:25Z",
+      "side": 0,
+      "message": "This code was removed downstream by a local-only commit:\n```\ne33481120b23b (\"CHROMIUM: Revert \"ext4: get discard out of jbd2 commit kthread contex\"\")\n```\nThe reverted commit introduced this logic, along with `s_discard_work` and `s_discard_list` fields. The revert together with the current resolution cause compilation errors.\n\nIMO, the correct resolution is to take the incoming hunk from c84c0272e0b6 but drop 1c82f863f090 altogether, effectively removing the following lines from the current revision of the file:\n```c\n\t/*\n\t * wait the discard work to drain all of ext4_free_data\n\t */\n\tflush_work(\u0026sbi-\u003es_discard_work);\n\tWARN_ON_ONCE(!list_empty(\u0026sbi-\u003es_discard_list));\n```",
+      "revId": "8fcec78f508c559611a9fc895717b67a35a60e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

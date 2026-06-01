@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d0e420_98b436e2",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-06-01T05:48:16Z",
+      "side": 0,
+      "message": "From reading the commit message from incoming ecf6dc2676ead4b \"Bluetooth: hci_event: call disconnect callback before deleting conn\", I believe the correct resolution is to ensure that this function always calls hci_disconn_cfm() before hci_conn_del(), which requires that the hci_disconn_cfm() be moved to the `done` label.",
+      "revId": "676f0d345e62154d03bd1f1f2d0cd121d9771ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

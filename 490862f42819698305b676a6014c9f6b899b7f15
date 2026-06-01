@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5283c2b_59e83004",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-06-01T05:49:18Z",
+      "side": 1,
+      "message": "Please say \"No conflicts\" in the commit message, to assist future explorers of the git log.",
+      "revId": "490862f42819698305b676a6014c9f6b899b7f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

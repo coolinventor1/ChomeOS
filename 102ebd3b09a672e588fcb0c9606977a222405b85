@@ -33,6 +33,24 @@
       "message": "This is actually a FROMLIST patch, I suppose from this series: https://patchwork.kernel.org/project/linux-input/list/?series\u003d1076119 . Please cherry pick it correctly as FROMLIST, including your own Signed-off-by tag.",
       "revId": "102ebd3b09a672e588fcb0c9606977a222405b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43adffc_c251013c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2026-06-01T21:51:18Z",
+      "side": 1,
+      "message": "This patch has been upstreamed but the upstream version is not stable and not fully tested yet. We would like to merge the ebuild driver (has been deployed on Padme for some time in private overlay) to chromium for now. This driver will be replaced with the upstream version once it lands.",
+      "parentUuid": "3dba7e7c_c073d22b",
+      "revId": "102ebd3b09a672e588fcb0c9606977a222405b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,14 +18,14 @@ CFLAGS_$(AMDDALPATH)/dc/dcn301/dcn301_resource.o := -msse
 endif
 
 ifdef CONFIG_PPC64
-CFLAGS_$(AMDDALPATH)/dc/dcn301/dcn301_resource.o := -mhard-float -maltivec
+CFLAGS_$(AMDDALPATH)/dc/dcn301/dcn301_resource.o :=  -maltivec
 endif
 
 ifdef CONFIG_CC_IS_GCC
 ifeq ($(call cc-ifversion, -lt, 0701, y), y)
 IS_OLD_GCC = 1
 endif
-CFLAGS_$(AMDDALPATH)/dc/dcn301/dcn301_resource.o += -mhard-float
+CFLAGS_$(AMDDALPATH)/dc/dcn301/dcn301_resource.o += 
 endif
 
 ifdef CONFIG_X86

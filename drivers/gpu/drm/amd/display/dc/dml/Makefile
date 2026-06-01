@@ -26,11 +26,11 @@
 # subcomponents.
 
 ifdef CONFIG_X86
-dml_ccflags := -mhard-float -msse
+dml_ccflags := -msse
 endif
 
 ifdef CONFIG_PPC64
-dml_ccflags := -mhard-float -maltivec
+dml_ccflags :=  -maltivec
 endif
 
 ifdef CONFIG_CC_IS_GCC

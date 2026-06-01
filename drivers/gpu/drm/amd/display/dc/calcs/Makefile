@@ -26,11 +26,11 @@
 #
 
 ifdef CONFIG_X86
-calcs_ccflags := -mhard-float -msse
+calcs_ccflags :=  -msse
 endif
 
 ifdef CONFIG_PPC64
-calcs_ccflags := -mhard-float -maltivec
+calcs_ccflags :=  -maltivec
 endif
 
 ifdef CONFIG_CC_IS_GCC

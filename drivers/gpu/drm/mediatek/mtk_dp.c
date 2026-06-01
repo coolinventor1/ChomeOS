@@ -121,6 +121,11 @@ struct mtk_dp {
 	u8 max_lanes;
 	u8 max_linkrate;
 	u8 rx_cap[DP_RECEIVER_CAP_SIZE];
+	/* eDP 1.4+ SUPPORTED_LINK_RATES support */
+	u8 edp_dpcd[4];
+	int sink_rates[DP_MAX_SUPPORTED_RATES];
+	int num_sink_rates;
+	bool use_rate_select;
 	u32 cal_data[MTK_DP_CAL_MAX];
 	u32 irq_thread_handle;
 	/* irq_thread_lock is used to protect irq_thread_handle */
@@ -2050,6 +2055,36 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 
 	mtk_dp->train_info.sink_ssc = drm_dp_max_downspread(mtk_dp->rx_cap);
 
+	/*
+	 * eDP 1.4+ SUPPORTED_LINK_RATES handling:
+	 * For eDP panels, read eDP DPCD to determine version.
+	 * If eDP 1.4+, unconditionally try SUPPORTED_LINK_RATES first.
+	 * Fallback to MAX_LINK_RATE if SUPPORTED_LINK_RATES is empty.
+	 */
+	if (mtk_dp->bridge.type == DRM_MODE_CONNECTOR_eDP) {
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_EDP_DPCD_REV,
+				       mtk_dp->edp_dpcd, sizeof(mtk_dp->edp_dpcd));
+		if (ret == sizeof(mtk_dp->edp_dpcd)) {
+			dev_info(mtk_dp->dev, "eDP DPCD rev: 0x%02x\n", mtk_dp->edp_dpcd[0]);
+
+			if (mtk_dp->edp_dpcd[0] >= DP_EDP_14) {
+				mtk_edp_set_sink_rates(mtk_dp);
+			}
+		}
+
+		/* Fallback to MAX_LINK_RATE if no rates from SUPPORTED_LINK_RATES */
+		if (mtk_dp->num_sink_rates == 0) {
+			mtk_edp_set_dpcd_sink_rates(mtk_dp);
+		}
+
+		/* Last resort fallback if still no rates */
+		if (mtk_dp->num_sink_rates == 0) {
+			dev_warn(mtk_dp->dev, "No valid link rate, fallback to HBR3\n");
+			mtk_dp->sink_rates[0] = drm_dp_bw_code_to_link_rate(DP_LINK_BW_8_1);
+			mtk_dp->num_sink_rates = 1;
+		}
+	}
+
 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_MSTM_CAP, &val);
 	if (ret < 1) {
 		dev_err(mtk_dp->dev, "Read mstm cap failed: %zd\n", ret);
@@ -2098,13 +2133,96 @@ static void mtk_dp_train_change_mode(struct mtk_dp *mtk_dp)
 	mtk_dp_reset_swing_pre_emphasis(mtk_dp);
 }
 
+/*
+ * eDP 1.4+ SUPPORTED_LINK_RATES handling.
+ * For eDP 1.4+, unconditionally read SUPPORTED_LINK_RATES first.
+ * Use the rates if available, otherwise fallback to MAX_LINK_RATE.
+ *
+ * SUPPORTED_LINK_RATES units: 200 kHz per LSB (eDP 1.4 spec)
+ * DRM link rate units: 10 kHz (used by drm_dp_link_rate_to_bw_code)
+ * Conversion: rate_drm = rate_dpcd * 200 / 10 = rate_dpcd * 20
+ */
+#define DP_LINK_RATE_MULTIPLIER	20
+
+static void mtk_edp_set_sink_rates(struct mtk_dp *mtk_dp)
+{
+	__le16 supported_rates[DP_MAX_SUPPORTED_RATES];
+	int i, max_rate = 0;
+	ssize_t ret;
+
+	mtk_dp->num_sink_rates = 0;
+
+	ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_SUPPORTED_LINK_RATES,
+			       supported_rates, sizeof(supported_rates));
+	if (ret != sizeof(supported_rates)) {
+		dev_dbg(mtk_dp->dev, "Failed to read SUPPORTED_LINK_RATES: %zd\n", ret);
+		return;
+	}
+
+	for (i = 0; i < DP_MAX_SUPPORTED_RATES; i++) {
+		int rate = le16_to_cpu(supported_rates[i]);
+
+		if (rate == 0)
+			break;
+
+		rate = rate * DP_LINK_RATE_MULTIPLIER;
+		if (rate > max_rate)
+			max_rate = rate;
+		mtk_dp->sink_rates[mtk_dp->num_sink_rates++] = rate;
+	}
+
+	if (mtk_dp->num_sink_rates > 0) {
+		dev_info(mtk_dp->dev, "eDP: using SUPPORTED_LINK_RATES, max %d kHz (%d rates)\n",
+			 max_rate * 10, mtk_dp->num_sink_rates);
+	}
+}
+
+static void mtk_edp_set_dpcd_sink_rates(struct mtk_dp *mtk_dp)
+{
+	int max_link_rate = drm_dp_bw_code_to_link_rate(mtk_dp->rx_cap[DP_MAX_LINK_RATE]);
+
+	mtk_dp->num_sink_rates = 0;
+
+	if (max_link_rate == 0)
+		return;
+
+	mtk_dp->sink_rates[mtk_dp->num_sink_rates++] = max_link_rate;
+	dev_info(mtk_dp->dev, "eDP: using MAX_LINK_RATE 0x%02x (%d kHz)\n",
+		 mtk_dp->rx_cap[DP_MAX_LINK_RATE], max_link_rate * 10);
+}
+
+static int mtk_edp_get_max_link_rate(struct mtk_dp *mtk_dp)
+{
+	int i, max_rate = 0;
+
+	for (i = 0; i < mtk_dp->num_sink_rates; i++) {
+		if (mtk_dp->sink_rates[i] > max_rate)
+			max_rate = mtk_dp->sink_rates[i];
+	}
+
+	return max_rate;
+}
+
+
 static int mtk_dp_training(struct mtk_dp *mtk_dp)
 {
 	int ret;
 	u8 lane_count, link_rate, train_limit, max_link_rate;
+	int max_sink_rate;
 
-	link_rate = min_t(u8, mtk_dp->max_linkrate,
-			  mtk_dp->rx_cap[DP_MAX_LINK_RATE]);
+	/*
+	 * eDP 1.4+ link rate selection:
+	 * For eDP, use rates from SUPPORTED_LINK_RATES (parsed in mtk_dp_parse_capabilities).
+	 * For DP, use MAX_LINK_RATE from DPCD.
+	 */
+	if (mtk_dp->bridge.type == DRM_MODE_CONNECTOR_eDP && mtk_dp->num_sink_rates > 0) {
+		max_sink_rate = mtk_edp_get_max_link_rate(mtk_dp);
+		link_rate = drm_dp_link_rate_to_bw_code(max_sink_rate);
+		link_rate = min_t(u8, mtk_dp->max_linkrate, link_rate);
+	} else {
+		link_rate = min_t(u8, mtk_dp->max_linkrate,
+				  mtk_dp->rx_cap[DP_MAX_LINK_RATE]);
+	}
 	max_link_rate = link_rate;
 	lane_count = min_t(u8, mtk_dp->max_lanes,
 			   drm_dp_max_lane_count(mtk_dp->rx_cap));

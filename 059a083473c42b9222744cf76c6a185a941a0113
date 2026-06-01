@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6314fddc_808ff9b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-06-01T05:07:34Z",
+      "side": 1,
+      "message": "Other than ath11k, the CL lgtm.",
+      "revId": "059a083473c42b9222744cf76c6a185a941a0113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I think this resolution is wrong.\n\nThe incoming commit 0e143e87264db1da explains the fix like this:\n```\nwifi: ath11k: HAL SRNG: don\u0027t deinitialize and re-initialize again\n\n[ Upstream commit 32be3ca4cf78b309dfe7ba52fe2d7cc3c23c5634 ]\n\nDon\u0027t deinitialize and reinitialize the HAL helpers. The dma memory is\ndeallocated and there is high possibility that we\u0027ll not be able to get\nthe same memory allocated from dma when there is high memory pressure.\n```\n\nDownstream commit 6782ccc9d62adb27 moved the problematic code to ath11k_core_start_device(), and the commit message says that crash recover calls the start hook.\n\nTherefore, I think the incoming commit 0e143e87264db1da needs to be semantically applied to ath11k_core_start_device().",
       "revId": "947194a50e4221c04b447ceda0f6251dae86656e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23046cb0_ca54bad4",
+        "filename": "drivers/net/wireless/ath/ath11k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-01T09:01:41Z",
+      "side": 0,
+      "message": "One risk for doing that is: ath11k_core_start_device() is not only called in ath11k_core_reconfigure_on_crash() but also ath11k_mac_op_start() in ChromeOS downstream kernel.  It seems 0e143e87264db1da fixes the reinitialization only in the path of ath11k_core_reconfigure_on_crash().\n\nI\u0027m not sure if applying the fix to ath11k_core_start_device() still works.\n\nWhat would you suggest?",
+      "parentUuid": "fd2b7430_ebc40d27",
+      "revId": "947194a50e4221c04b447ceda0f6251dae86656e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

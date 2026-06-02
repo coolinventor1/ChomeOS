@@ -440,7 +440,12 @@ static int __tegra_channel_try_format(struct tegra_vi_channel *chan,
 		.target = V4L2_SEL_TGT_CROP_BOUNDS,
 	};
 	struct v4l2_rect *try_crop;
+<<<<<<< HEAD   (dc7e11009cd53cf37d88e8e11b5ecdf9de9fb9fd CHROMIUM: Merge tag 'v6.6.129' into chromeos-6.6)
 	int ret;
+||||||| BASE   (4fc00fe35d46b4fc8dac2eb543a0e3d44bb15f47 Linux 6.6.129)
+=======
+	int ret = 0;
+>>>>>>> BRANCH (c09fbcd31ae6d71e7c69545839bec92d8e15c13b Linux 6.6.130)
 
 	subdev = tegra_channel_get_remote_source_subdev(chan);
 	if (!subdev)
@@ -474,7 +479,12 @@ static int __tegra_channel_try_format(struct tegra_vi_channel *chan,
 	 * Attempt to obtain the format size from subdev.
 	 * If not available, try to get crop boundary from subdev.
 	 */
+<<<<<<< HEAD   (dc7e11009cd53cf37d88e8e11b5ecdf9de9fb9fd CHROMIUM: Merge tag 'v6.6.129' into chromeos-6.6)
 	try_crop = v4l2_subdev_state_get_crop(sd_state, 0);
+||||||| BASE   (4fc00fe35d46b4fc8dac2eb543a0e3d44bb15f47 Linux 6.6.129)
+=======
+	try_crop = v4l2_subdev_get_pad_crop(subdev, sd_state, 0);
+>>>>>>> BRANCH (c09fbcd31ae6d71e7c69545839bec92d8e15c13b Linux 6.6.130)
 	fse.code = fmtinfo->code;
 	ret = v4l2_subdev_call(subdev, pad, enum_frame_size, sd_state, &fse);
 	if (ret) {
@@ -484,8 +494,10 @@ static int __tegra_channel_try_format(struct tegra_vi_channel *chan,
 		} else {
 			ret = v4l2_subdev_call(subdev, pad, get_selection,
 					       NULL, &sdsel);
-			if (ret)
-				return -EINVAL;
+			if (ret) {
+				ret = -EINVAL;
+				goto out_free;
+			}
 
 			try_crop->width = sdsel.r.width;
 			try_crop->height = sdsel.r.height;
@@ -497,14 +509,15 @@ static int __tegra_channel_try_format(struct tegra_vi_channel *chan,
 
 	ret = v4l2_subdev_call(subdev, pad, set_fmt, sd_state, &fmt);
 	if (ret < 0)
-		return ret;
+		goto out_free;
 
 	v4l2_fill_pix_format(pix, &fmt.format);
 	chan->vi->ops->vi_fmt_align(pix, fmtinfo->bpp);
 
+out_free:
 	__v4l2_subdev_state_free(sd_state);
 
-	return 0;
+	return ret;
 }
 
 static int tegra_channel_try_format(struct file *file, void *fh,

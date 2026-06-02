@@ -732,6 +732,26 @@ void amdgpu_gmc_get_vbios_allocations(struct amdgpu_device *adev)
 	case CHIP_RENOIR:
 		adev->mman.keep_stolen_vga_memory = true;
 		break;
+<<<<<<< HEAD   (dc7e11009cd53cf37d88e8e11b5ecdf9de9fb9fd CHROMIUM: Merge tag 'v6.6.129' into chromeos-6.6)
+||||||| BASE   (4fc00fe35d46b4fc8dac2eb543a0e3d44bb15f47 Linux 6.6.129)
+	case CHIP_YELLOW_CARP:
+		if (amdgpu_discovery == 0) {
+			adev->mman.stolen_reserved_offset = 0x1ffb0000;
+			adev->mman.stolen_reserved_size = 64 * PAGE_SIZE;
+		}
+		break;
+=======
+	case CHIP_POLARIS10:
+	case CHIP_POLARIS11:
+	case CHIP_POLARIS12:
+		/* MacBookPros with switchable graphics put VRAM at 0 when
+		 * the iGPU is enabled which results in cursor issues if
+		 * the cursor ends up at 0.  Reserve vram at 0 in that case.
+		 */
+		if (adev->gmc.vram_start == 0)
+			adev->mman.keep_stolen_vga_memory = true;
+		break;
+>>>>>>> BRANCH (c09fbcd31ae6d71e7c69545839bec92d8e15c13b Linux 6.6.130)
 	default:
 		adev->mman.keep_stolen_vga_memory = false;
 		break;

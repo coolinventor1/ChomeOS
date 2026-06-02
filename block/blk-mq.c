@@ -3421,15 +3421,12 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
 
 	q->tag_set = set;
 
-	INIT_DELAYED_WORK(&q->stall_work, blk_stall_watchdog);
-	kblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, &q->stall_work,
-				    blk_stall_warn_timeout(q));
-
 	q->queue_flags |= QUEUE_FLAG_MQ_DEFAULT;
 	if (set->nr_maps > HCTX_TYPE_POLL &&
 	    set->map[HCTX_TYPE_POLL].nr_queues)
 		blk_queue_flag_set(QUEUE_FLAG_POLL, q);
 
+	blk_mq_init_stall_watchdog(q);
 	INIT_DELAYED_WORK(&q->requeue_work, blk_mq_requeue_work);
 	INIT_LIST_HEAD(&q->requeue_list);
 	spin_lock_init(&q->requeue_lock);
@@ -4157,6 +4154,13 @@ void blk_mq_cancel_work_sync(struct request_queue *q)
 		queue_for_each_hw_ctx(q, hctx, i)
 			cancel_delayed_work_sync(&hctx->run_work);
 	}
+}
+
+void blk_mq_init_stall_watchdog(struct request_queue *q)
+{
+	INIT_DELAYED_WORK(&q->stall_work, blk_stall_watchdog);
+	kblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, &q->stall_work,
+				    blk_stall_warn_timeout(q));
 }
 
 static int __init blk_mq_init(void)

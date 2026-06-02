@@ -683,13 +683,37 @@ static int fbcon_invalid_charcount(struct fb_info *info, unsigned charcount)
 
 static void fbcon_release(struct fb_info *info)
 {
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 	lock_fb_info(info);
 	if (info->fbops->fb_release)
 		info->fbops->fb_release(info, 0);
 	unlock_fb_info(info);
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+	struct fbcon_ops *ops = NULL;
+	int err = 0;
+=======
+	if (info->fbops->fb_release)
+		info->fbops->fb_release(info, 0);
 
 	module_put(info->fbops->owner);
+}
 
+static int fbcon_open(struct fb_info *info)
+{
+	struct fbcon_ops *ops;
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
+
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
+	module_put(info->fbops->owner);
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+	if (!try_module_get(info->fbops->owner))
+		err = -ENODEV;
+=======
+	if (!try_module_get(info->fbops->owner))
+		return -ENODEV;
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
+
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 	if (info->fbcon_par) {
 		struct fbcon_ops *ops = info->fbcon_par;
 
@@ -746,6 +770,148 @@ static int con2fb_acquire_newinfo(struct vc_data *vc, struct fb_info *info,
 		set_blitting_type(vc, info);
 
 	return err;
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+	if (!err && info->fbops->fb_open &&
+	    info->fbops->fb_open(info, 0))
+		err = -ENODEV;
+
+	if (!err) {
+		ops = kzalloc(sizeof(struct fbcon_ops), GFP_KERNEL);
+		if (!ops)
+			err = -ENOMEM;
+	}
+
+	if (!err) {
+		ops->cur_blink_jiffies = HZ / 5;
+		ops->info = info;
+		info->fbcon_par = ops;
+
+		if (vc)
+			set_blitting_type(vc, info);
+	}
+
+	if (err) {
+		con2fb_map[unit] = oldidx;
+		module_put(info->fbops->owner);
+	}
+
+	return err;
+}
+
+static int con2fb_release_oldinfo(struct vc_data *vc, struct fb_info *oldinfo,
+				  struct fb_info *newinfo, int unit,
+				  int oldidx, int found)
+{
+	struct fbcon_ops *ops = oldinfo->fbcon_par;
+	int err = 0, ret;
+
+	if (oldinfo->fbops->fb_release &&
+	    oldinfo->fbops->fb_release(oldinfo, 0)) {
+		con2fb_map[unit] = oldidx;
+		if (!found && newinfo->fbops->fb_release)
+			newinfo->fbops->fb_release(newinfo, 0);
+		if (!found)
+			module_put(newinfo->fbops->owner);
+		err = -ENODEV;
+	}
+
+	if (!err) {
+		fbcon_del_cursor_timer(oldinfo);
+		kfree(ops->cursor_state.mask);
+		kfree(ops->cursor_data);
+		kfree(ops->cursor_src);
+		kfree(ops->fontbuffer);
+		kfree(oldinfo->fbcon_par);
+		oldinfo->fbcon_par = NULL;
+		module_put(oldinfo->fbops->owner);
+		/*
+		  If oldinfo and newinfo are driving the same hardware,
+		  the fb_release() method of oldinfo may attempt to
+		  restore the hardware state.  This will leave the
+		  newinfo in an undefined state. Thus, a call to
+		  fb_set_par() may be needed for the newinfo.
+		*/
+		if (newinfo && newinfo->fbops->fb_set_par) {
+			ret = newinfo->fbops->fb_set_par(newinfo);
+
+			if (ret)
+				printk(KERN_ERR "con2fb_release_oldinfo: "
+					"detected unhandled fb_set_par error, "
+					"error code %d\n", ret);
+		}
+	}
+
+	return err;
+=======
+	if (info->fbops->fb_open &&
+	    info->fbops->fb_open(info, 0)) {
+		module_put(info->fbops->owner);
+		return -ENODEV;
+	}
+
+	ops = kzalloc(sizeof(struct fbcon_ops), GFP_KERNEL);
+	if (!ops) {
+		fbcon_release(info);
+		return -ENOMEM;
+	}
+
+	INIT_DELAYED_WORK(&ops->cursor_work, fb_flashcursor);
+	ops->info = info;
+	info->fbcon_par = ops;
+	ops->cur_blink_jiffies = HZ / 5;
+
+	return 0;
+}
+
+static int con2fb_acquire_newinfo(struct vc_data *vc, struct fb_info *info,
+				  int unit)
+{
+	int err;
+
+	err = fbcon_open(info);
+	if (err)
+		return err;
+
+	if (vc)
+		set_blitting_type(vc, info);
+
+	return err;
+}
+
+static int con2fb_release_oldinfo(struct vc_data *vc, struct fb_info *oldinfo,
+				  struct fb_info *newinfo, int unit,
+				  int oldidx, int found)
+{
+	struct fbcon_ops *ops = oldinfo->fbcon_par;
+	int ret;
+
+	fbcon_release(oldinfo);
+
+	fbcon_del_cursor_work(oldinfo);
+	kfree(ops->cursor_state.mask);
+	kfree(ops->cursor_data);
+	kfree(ops->cursor_src);
+	kfree(ops->fontbuffer);
+	kfree(oldinfo->fbcon_par);
+	oldinfo->fbcon_par = NULL;
+	/*
+	  If oldinfo and newinfo are driving the same hardware,
+	  the fb_release() method of oldinfo may attempt to
+	  restore the hardware state.  This will leave the
+	  newinfo in an undefined state. Thus, a call to
+	  fb_set_par() may be needed for the newinfo.
+	*/
+	if (newinfo && newinfo->fbops->fb_set_par) {
+		ret = newinfo->fbops->fb_set_par(newinfo);
+
+		if (ret)
+			printk(KERN_ERR "con2fb_release_oldinfo: "
+				"detected unhandled fb_set_par error, "
+				"error code %d\n", ret);
+	}
+
+	return 0;
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 }
 
 static void con2fb_release_oldinfo(struct vc_data *vc, struct fb_info *oldinfo,
@@ -850,7 +1016,19 @@ static int set_con2fb_map(int unit, int newidx, int user)
 		fbcon_add_cursor_work(info);
 	}
 
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 	con2fb_map[unit] = newidx;
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+	con2fb_map[unit] = newidx;
+	if (!err && !found)
+		err = con2fb_acquire_newinfo(vc, info, unit, oldidx);
+=======
+	if (!err && !found) {
+		err = con2fb_acquire_newinfo(vc, info, unit);
+		if (!err)
+			con2fb_map[unit] = newidx;
+	}
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 
 	/*
 	 * If old fb is not mapped to any of the consoles,
@@ -862,8 +1040,22 @@ static int set_con2fb_map(int unit, int newidx, int user)
 	show_logo = (fg_console == 0 && !user &&
 			 logo_shown != FBCON_LOGO_DONTSHOW);
 
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 	con2fb_map_boot[unit] = newidx;
 	con2fb_init_display(vc, info, unit, show_logo);
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+		if (!found)
+			fbcon_add_cursor_timer(info);
+		con2fb_map_boot[unit] = newidx;
+		con2fb_init_display(vc, info, unit, show_logo);
+	}
+=======
+		if (!found)
+			fbcon_add_cursor_work(info);
+		con2fb_map_boot[unit] = newidx;
+		con2fb_init_display(vc, info, unit, show_logo);
+	}
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 
 	if (!search_fb_in_map(info_idx))
 		info_idx = newidx;
@@ -1016,7 +1208,14 @@ static void fbcon_init(struct vc_data *vc, bool init)
 		return;
 
 	if (!info->fbcon_par)
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 		con2fb_acquire_newinfo(vc, info, vc->vc_num);
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+		con2fb_acquire_newinfo(vc, info, vc->vc_num, -1);
+=======
+		if (con2fb_acquire_newinfo(vc, info, vc->vc_num))
+			return;
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 
 	/* If we are not the first console on this
 	   fb, copy the font from that console */
@@ -2822,6 +3021,26 @@ int fbcon_mode_deleted(struct fb_info *info,
 	return found;
 }
 
+static void fbcon_delete_mode(struct fb_videomode *m)
+{
+	struct fbcon_display *p;
+	int i;
+
+	for (i = first_fb_vc; i <= last_fb_vc; i++) {
+		p = &fb_display[i];
+		if (p->mode == m)
+			p->mode = NULL;
+	}
+}
+
+void fbcon_delete_modelist(struct list_head *head)
+{
+	struct fb_modelist *modelist;
+
+	list_for_each_entry(modelist, head, list)
+		fbcon_delete_mode(&modelist->mode);
+}
+
 #ifdef CONFIG_VT_HW_CONSOLE_BINDING
 static void fbcon_unbind(void)
 {
@@ -3391,6 +3610,121 @@ static void fbcon_start(void)
 		return;
 	}
 #endif
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+
+	if (num_registered_fb) {
+		int i;
+
+		for_each_registered_fb(i) {
+			info_idx = i;
+			break;
+		}
+
+		do_fbcon_takeover(0);
+	}
+}
+
+static void fbcon_exit(void)
+{
+	struct fb_info *info;
+	int i, j, mapped;
+
+#ifdef CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER
+	if (deferred_takeover) {
+		dummycon_unregister_output_notifier(&fbcon_output_nb);
+		deferred_takeover = false;
+	}
+#endif
+
+	for_each_registered_fb(i) {
+		int pending = 0;
+
+		mapped = 0;
+		info = registered_fb[i];
+
+		if (info->queue.func)
+			pending = cancel_work_sync(&info->queue);
+		pr_debug("fbcon: %s pending work\n", (pending ? "canceled" : "no"));
+
+		for (j = first_fb_vc; j <= last_fb_vc; j++) {
+			if (con2fb_map[j] == i) {
+				mapped = 1;
+				con2fb_map[j] = -1;
+			}
+		}
+
+		if (mapped) {
+			if (info->fbops->fb_release)
+				info->fbops->fb_release(info, 0);
+			module_put(info->fbops->owner);
+
+			if (info->fbcon_par) {
+				struct fbcon_ops *ops = info->fbcon_par;
+
+				fbcon_del_cursor_timer(info);
+				kfree(ops->cursor_src);
+				kfree(ops->cursor_state.mask);
+				kfree(info->fbcon_par);
+				info->fbcon_par = NULL;
+			}
+
+			if (info->queue.func == fb_flashcursor)
+				info->queue.func = NULL;
+		}
+	}
+=======
+
+	if (num_registered_fb) {
+		int i;
+
+		for_each_registered_fb(i) {
+			info_idx = i;
+			break;
+		}
+
+		do_fbcon_takeover(0);
+	}
+}
+
+static void fbcon_exit(void)
+{
+	struct fb_info *info;
+	int i, j, mapped;
+
+#ifdef CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER
+	if (deferred_takeover) {
+		dummycon_unregister_output_notifier(&fbcon_output_nb);
+		deferred_takeover = false;
+	}
+#endif
+
+	for_each_registered_fb(i) {
+		mapped = 0;
+		info = registered_fb[i];
+
+		for (j = first_fb_vc; j <= last_fb_vc; j++) {
+			if (con2fb_map[j] == i) {
+				mapped = 1;
+				con2fb_map[j] = -1;
+			}
+		}
+
+		if (mapped) {
+			if (info->fbcon_par) {
+				struct fbcon_ops *ops = info->fbcon_par;
+
+				fbcon_del_cursor_work(info);
+				kfree(ops->cursor_src);
+				kfree(ops->cursor_state.mask);
+				kfree(info->fbcon_par);
+				info->fbcon_par = NULL;
+			}
+
+			fbcon_release(info);
+		}
+	}
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 }
 
 void __init fb_console_init(void)

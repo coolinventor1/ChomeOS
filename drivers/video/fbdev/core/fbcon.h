@@ -18,6 +18,15 @@
 
 #include <asm/io.h>
 
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+#define FBCON_FLAGS_INIT         1
+#define FBCON_FLAGS_CURSOR_TIMER 2
+
+=======
+#define FBCON_FLAGS_INIT         1
+
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
    /*
     *    This is the interface between the low-level console driver and the
     *    low-level frame buffer device

@@ -215,7 +215,12 @@ again:
 			write_lock_bh(&smc->clcsock->sk->sk_callback_lock);
 			smc_clcsock_restore_cb(&smc->clcsock->sk->sk_data_ready,
 					       &smc->clcsk_data_ready);
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 			smc->clcsock->sk->sk_user_data = NULL;
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+=======
+			rcu_assign_sk_user_data(smc->clcsock->sk, NULL);
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 			write_unlock_bh(&smc->clcsock->sk->sk_callback_lock);
 			rc = kernel_sock_shutdown(smc->clcsock, SHUT_RDWR);
 		}

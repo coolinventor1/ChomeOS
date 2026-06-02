@@ -283,6 +283,15 @@ static inline struct smc_sock *smc_clcsock_user_data(const struct sock *clcsk)
 	       ((uintptr_t)clcsk->sk_user_data & ~SK_USER_DATA_NOCOPY);
 }
 
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+=======
+static inline struct smc_sock *smc_clcsock_user_data_rcu(const struct sock *clcsk)
+{
+	return (struct smc_sock *)rcu_dereference_sk_user_data(clcsk);
+}
+
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 /* save target_cb in saved_cb, and replace target_cb with new_cb */
 static inline void smc_clcsock_replace_cb(void (**target_cb)(struct sock *),
 					  void (*new_cb)(struct sock *),

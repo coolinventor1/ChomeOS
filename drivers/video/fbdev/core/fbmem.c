@@ -1644,9 +1644,15 @@ static void do_unregister_framebuffer(struct fb_info *fb_info)
 	if (fb_info->pixmap.addr &&
 	    (fb_info->pixmap.flags & FB_PIXMAP_DEFAULT)) {
 		kfree(fb_info->pixmap.addr);
+<<<<<<< HEAD   (5b844d9033092f3c4a4a772106388672916dfa18 CHROMIUM: Merge tag 'v5.15.202' into chromeos-5.15)
 		fb_info->pixmap.addr = NULL;
 	}
 
+||||||| BASE   (91d48252ad4b17577cf8cc8d3e1353402e4da8f1 Linux 5.15.202)
+=======
+
+	fbcon_delete_modelist(&fb_info->modelist);
+>>>>>>> BRANCH (b9d57c40a767db4d2ef905abb91f73cbe0a791e1 Linux 5.15.203)
 	fb_destroy_modelist(&fb_info->modelist);
 	registered_fb[fb_info->node] = NULL;
 	num_registered_fb--;

@@ -22,6 +22,30 @@
       },
       "revId": "37969a92a87b27a63732fd91e8196e2c4f8743c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc33e0a_34200ce4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-02T10:13:42Z",
+      "side": 1,
+      "message": "It will churn a lot.  It is a treewide change to make .remove() of platform_driver to return void instead of int.",
+      "parentUuid": "5df1caae_989eff92",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "37969a92a87b27a63732fd91e8196e2c4f8743c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

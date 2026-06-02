@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3482650_22ef87b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-02T08:54:04Z",
+      "side": 1,
+      "message": "I think we should squash this with the previous patch for bisectability (and since one can\u0027t really exist without the other anyway). In 6.6 we can land it as a FIXUP: patch.\n\n+/- 1 finding by autoreview",
+      "revId": "fc642cda0b67da6b8b9a0378d784b143352d187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326c0886_1c42c2b2",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4161,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-02T08:54:04Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Since this function is called both during initial queue allocation and from `elevator_init_mq()` to *restart* the watchdog, it will call `INIT_DELAYED_WORK()` on an already-initialized `work_struct`. This is generally an anti-pattern and triggers warnings when `CONFIG_DEBUG_OBJECTS_WORK` is enabled.\n\nConsider separating the initialization (`INIT_DELAYED_WORK`) from the starting of the watchdog (`kblockd_mod_delayed_work_on`), so that `elevator.c` can safely restart the watchdog without re-initializing it.",
+      "range": {
+        "startLine": 4161,
+        "startChar": 0,
+        "endLine": 4161,
+        "endChar": 0
+      },
+      "revId": "fc642cda0b67da6b8b9a0378d784b143352d187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

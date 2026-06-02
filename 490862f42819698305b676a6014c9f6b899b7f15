@@ -16,6 +16,24 @@
       "message": "Please say \"No conflicts\" in the commit message, to assist future explorers of the git log.",
       "revId": "490862f42819698305b676a6014c9f6b899b7f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8462c36a_7fe02e59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-02T06:05:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5283c2b_59e83004",
+      "revId": "490862f42819698305b676a6014c9f6b899b7f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

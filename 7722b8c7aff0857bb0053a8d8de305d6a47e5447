@@ -34,6 +34,24 @@
       "parentUuid": "65783649_f6008ed7",
       "revId": "7722b8c7aff0857bb0053a8d8de305d6a47e5447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c68a14_a8b6ce10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-03T03:19:54Z",
+      "side": 1,
+      "message": "Yes. Cq-Depend is only relevant for the CQ. git bisect doesn\u0027t have any idea about it.",
+      "parentUuid": "913b53ea_c5d6df46",
+      "revId": "7722b8c7aff0857bb0053a8d8de305d6a47e5447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

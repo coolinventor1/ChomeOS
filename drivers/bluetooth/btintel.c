@@ -3105,7 +3105,11 @@ static int btintel_set_dsbr(struct hci_dev *hdev, struct intel_version_tlv *ver)
 	/* DSBR command needs to be sent for,
 	 * 1. BlazarI or BlazarIW + B0 step product in IML image.
 	 * 2. Gale Peak2 or BlazarU in OP image.
+<<<<<<< HEAD   (70693227ae00f53ae6c5e3b9797322374828fd63 CHROMIUM: Merge tag 'v6.12.55' into chromeos-6.12)
 	 * 3. Scorpious Peak in IML image.
+||||||| BASE   (4fc43debf5047d2469bdef3b25c02121afa7ef3d Linux 6.12.55)
+=======
+>>>>>>> BRANCH (4408a3d67ea73cb72b57992118eea98cf9a8e007 Linux 6.12.56)
 	 */
 
 	switch (cnvi) {
@@ -3121,10 +3125,14 @@ static int btintel_set_dsbr(struct hci_dev *hdev, struct intel_version_tlv *ver)
 		    hdev->bus == HCI_USB)
 			break;
 		return 0;
+<<<<<<< HEAD   (70693227ae00f53ae6c5e3b9797322374828fd63 CHROMIUM: Merge tag 'v6.12.55' into chromeos-6.12)
 	case BTINTEL_CNVI_SCP:
 		if (ver->img_type == BTINTEL_IMG_IML)
 			break;
 		return 0;
+||||||| BASE   (4fc43debf5047d2469bdef3b25c02121afa7ef3d Linux 6.12.55)
+=======
+>>>>>>> BRANCH (4408a3d67ea73cb72b57992118eea98cf9a8e007 Linux 6.12.56)
 	default:
 		return 0;
 	}

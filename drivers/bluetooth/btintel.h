@@ -63,7 +63,11 @@ struct intel_tlv {
 #define BTINTEL_CNVI_BLAZARIW		0x901
 #define BTINTEL_CNVI_GAP		0x910
 #define BTINTEL_CNVI_BLAZARU		0x930
+<<<<<<< HEAD   (70693227ae00f53ae6c5e3b9797322374828fd63 CHROMIUM: Merge tag 'v6.12.55' into chromeos-6.12)
  #define BTINTEL_CNVI_SCP		0xA00
+||||||| BASE   (4fc43debf5047d2469bdef3b25c02121afa7ef3d Linux 6.12.55)
+=======
+>>>>>>> BRANCH (4408a3d67ea73cb72b57992118eea98cf9a8e007 Linux 6.12.56)
 
 #define BTINTEL_IMG_BOOTLOADER		0x01	/* Bootloader image */
 #define BTINTEL_IMG_IML			0x02	/* Intermediate image */

@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaaf6645_5dafd531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-03T03:47:11Z",
+      "side": 1,
+      "message": "It\u0027s still a separate CL, so it isn\u0027t really squashed, is it?",
+      "parentUuid": "c0f8c175_032882d8",
+      "revId": "fc642cda0b67da6b8b9a0378d784b143352d187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "326c0886_1c42c2b2",
         "filename": "block/blk-mq.c",
         "patchSetId": 1
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "I specifically asked gemini-next before sending the patch if that was okay.",
       "parentUuid": "326c0886_1c42c2b2",
+      "range": {
+        "startLine": 4161,
+        "startChar": 0,
+        "endLine": 4161,
+        "endChar": 0
+      },
+      "revId": "fc642cda0b67da6b8b9a0378d784b143352d187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1473f117_f0651f1f",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4161,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-03T03:47:11Z",
+      "side": 1,
+      "message": "\u003e I specifically asked gemini-next before sending the patch if that was okay.\n\nI\u0027d be wary of asking the AI if something is okay, it definitely has a positive bias. I\u0027d recommend asking for potential problems and using it as a way to discover potentially overlooked things, but definitely not consider it an authoritative source of truth.\n\nLooking at the code, if the object state is not one of \n\n```\n\tcase ODEBUG_STATE_NONE:\n\tcase ODEBUG_STATE_INIT:\n\tcase ODEBUG_STATE_INACTIVE:\n```\n\nit would print a warning. However, also looking at the workqueue code, it seems to deactive the object when the work is dequeued, so I think we should be good.",
+      "parentUuid": "1a5aafb3_c8020684",
       "range": {
         "startLine": 4161,
         "startChar": 0,

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00e520d_ca7059c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-03T03:24:15Z",
+      "side": 1,
+      "message": "Skywalker does not have APU enabled on ChromeOS. Only rauru.",
+      "parentUuid": "d0c8f802_fbcf7938",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4f1f3bf1_904a2ea0",

@@ -259,9 +259,19 @@ static int maps_open(struct inode *inode, struct file *file,
 		return -ENOMEM;
 
 	priv->inode = inode;
+<<<<<<< HEAD   (0412d770d57393fc642284eb9eb3fc7783b13232 CHROMIUM: Merge tag 'v6.12.58' into chromeos-6.12)
 	priv->mm = proc_mem_open(file, PTRACE_MODE_READ);
 	if (IS_ERR(priv->mm)) {
 		int err = PTR_ERR(priv->mm);
+||||||| BASE   (7475d784169c7df48b0c55525fb862e06674d63c Linux 6.12.58)
+	priv->mm = proc_mem_open(inode, PTRACE_MODE_READ);
+	if (IS_ERR(priv->mm)) {
+		int err = PTR_ERR(priv->mm);
+=======
+	priv->mm = proc_mem_open(inode, PTRACE_MODE_READ);
+	if (IS_ERR_OR_NULL(priv->mm)) {
+		int err = priv->mm ? PTR_ERR(priv->mm) : -ESRCH;
+>>>>>>> BRANCH (d5dc97879a97b328a89ec092271faa3db9f2bff3 Linux 6.12.59)
 
 		seq_release_private(inode, file);
 		return err;

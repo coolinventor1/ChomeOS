@@ -887,8 +887,22 @@ static const struct file_operations proc_single_file_operations = {
 	.release	= single_release,
 };
 
+<<<<<<< HEAD   (0412d770d57393fc642284eb9eb3fc7783b13232 CHROMIUM: Merge tag 'v6.12.58' into chromeos-6.12)
 
 static void report_mem_rw_reject(const char *action, struct task_struct *task)
+||||||| BASE   (7475d784169c7df48b0c55525fb862e06674d63c Linux 6.12.58)
+
+struct mm_struct *proc_mem_open(struct inode *inode, unsigned int mode)
+=======
+/*
+ * proc_mem_open() can return errno, NULL or mm_struct*.
+ *
+ *   - Returns NULL if the task has no mm (PF_KTHREAD or PF_EXITING)
+ *   - Returns mm_struct* on success
+ *   - Returns error code on failure
+ */
+struct mm_struct *proc_mem_open(struct inode *inode, unsigned int mode)
+>>>>>>> BRANCH (d5dc97879a97b328a89ec092271faa3db9f2bff3 Linux 6.12.59)
 {
 	pr_warn_ratelimited("Denied %s of /proc/%d/mem (%s) by pid %d (%s)\n",
 			    action, task_pid_nr(task), task->comm,
@@ -971,8 +985,8 @@ static int __mem_open(struct inode *inode, struct file *file, unsigned int mode)
 {
 	struct mm_struct *mm = proc_mem_open(file, mode);
 
-	if (IS_ERR(mm))
-		return PTR_ERR(mm);
+	if (IS_ERR_OR_NULL(mm))
+		return mm ? PTR_ERR(mm) : -ESRCH;
 
 	file->private_data = mm;
 	return 0;

@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43d75319_47310b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-03T03:55:57Z",
+      "side": 1,
+      "message": "Just to keep `git log` similar: here is the patch A, and here\u0027s the fixup patch.",
+      "parentUuid": "6e08d522_dd85ac6a",
+      "revId": "fc642cda0b67da6b8b9a0378d784b143352d187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "326c0886_1c42c2b2",
         "filename": "block/blk-mq.c",
         "patchSetId": 1

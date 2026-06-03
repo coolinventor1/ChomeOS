@@ -992,7 +992,10 @@ static unsigned long blk_stall_warn_timeout(struct request_queue *q)
 {
 	unsigned long timeout = READ_ONCE(q->rq_timeout);
 
-	return max(timeout, sysctl_hung_task_timeout_secs * HZ / 2);
+	if (!sysctl_hung_task_timeout_secs)
+		return timeout;
+
+	return sysctl_hung_task_timeout_secs * HZ / 2;
 }
 
 struct blk_stall_info {
@@ -1002,22 +1005,16 @@ struct blk_stall_info {
 	unsigned int	nr_stalled;
 };
 
-static unsigned int blk_rq_nr_bios(struct request *rq)
-{
-	unsigned int nr = 0;
-	struct bio *bio;
-
-	__rq_for_each_bio(bio, rq)
-		nr++;
-	return nr;
-}
-
 static bool blk_stall_check_rq(struct blk_mq_hw_ctx *hctx, struct request *rq,
 			       void *priv, bool reserved)
 {
 	struct blk_stall_info *info = priv;
 	struct task_struct *task;
 	u64 age_ms;
+
+	/* Skip requests that didn't have time stamping enabled */
+	if (!rq->start_time_ns)
+		return true;
 
 	if (blk_mq_rq_state(rq) != MQ_RQ_IN_FLIGHT)
 		return true;
@@ -1032,11 +1029,11 @@ static bool blk_stall_check_rq(struct blk_mq_hw_ctx *hctx, struct request *rq,
 
 	rcu_read_lock();
 	task = find_task_by_vpid(rq->alloc_pid);
-	pr_warn("  rq: tag=%d hctx=%u op=%s sector=%llu len=%u bios=%u age=%llu ms pid=%d comm=%s state=%c\n",
+	pr_warn("  rq: tag=%d hctx=%u op=%s sector=%llu len=%u age=%llu ms pid=%d comm=%s state=%c\n",
 		rq->tag, hctx->queue_num,
 		blk_op_str(req_op(rq)),
 		(unsigned long long)blk_rq_pos(rq),
-		blk_rq_bytes(rq), blk_rq_nr_bios(rq),
+		blk_rq_bytes(rq),
 		age_ms, rq->alloc_pid,
 		task ? task->comm : "(exited)",
 		task ? task_state_to_char(task) : '?');
@@ -3421,10 +3418,6 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
 
 	q->tag_set = set;
 
-	INIT_DELAYED_WORK(&q->stall_work, blk_stall_watchdog);
-	kblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, &q->stall_work,
-				    blk_stall_warn_timeout(q));
-
 	q->queue_flags |= QUEUE_FLAG_MQ_DEFAULT;
 	if (set->nr_maps > HCTX_TYPE_POLL &&
 	    set->map[HCTX_TYPE_POLL].nr_queues)
@@ -3444,6 +3437,10 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
 	blk_mq_init_cpu_queues(q, set->nr_hw_queues);
 	blk_mq_add_queue_tag_set(set, q);
 	blk_mq_map_swqueue(q);
+
+	INIT_DELAYED_WORK(&q->stall_work, blk_stall_watchdog);
+	blk_mq_start_stall_watchdog(q);
+
 	return 0;
 
 err_hctxs:
@@ -4157,6 +4154,12 @@ void blk_mq_cancel_work_sync(struct request_queue *q)
 		queue_for_each_hw_ctx(q, hctx, i)
 			cancel_delayed_work_sync(&hctx->run_work);
 	}
+}
+
+void blk_mq_start_stall_watchdog(struct request_queue *q)
+{
+	kblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, &q->stall_work,
+				    blk_stall_warn_timeout(q));
 }
 
 static int __init blk_mq_init(void)

@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17eef624_5955bd27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-03T03:56:59Z",
+      "side": 1,
+      "message": "\u003e In fact, how about simply reverting the bad one in 6.6 and re-landing the right one?\n\nOK, that can do. Let me take a look.",
+      "parentUuid": "43d75319_47310b00",
+      "revId": "fc642cda0b67da6b8b9a0378d784b143352d187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "326c0886_1c42c2b2",
         "filename": "block/blk-mq.c",
         "patchSetId": 1

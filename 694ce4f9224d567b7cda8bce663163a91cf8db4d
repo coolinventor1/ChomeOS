@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e4990a_8081adf7",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T07:43:41Z",
+      "side": 1,
+      "message": "We should bail out if timeout is 0 to avoid spurious alerts and incorrectly re-arming the work, if someone disables that hung task watchdog (e.g. for testing purposes on a local DUT).\n\nSure, this will break the stall watchdog until the queue is reinitialized, but at least it won\u0027t explode, as it would do in current version.",
+      "fixSuggestions": [
+        {
+          "fixId": "0241c407_a11fcabd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "block/blk-mq.c",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\tif (!timeout)\n\t\treturn;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167fe343_3bb2e59f",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5106,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T07:43:41Z",
+      "side": 1,
+      "message": "Someone may want to disable the hung task watchdog for debugging purposes, which would make this use 0 as the timeout, which would schedule the work immediately. Can we skip this when the timeout is 0?",
+      "fixSuggestions": [
+        {
+          "fixId": "f2170b68_8d082975",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "block/blk-mq.c",
+              "range": {
+                "startLine": 5105,
+                "startChar": 0,
+                "endLine": 5107,
+                "endChar": 0
+              },
+              "replacement": "\tunsigned long timeout \u003d blk_stall_warn_timeout(q);\n\n\tif (!timeout)\n\t\treturn;\n\n\tkblockd_mod_delayed_work_on(WORK_CPU_UNBOUND, \u0026q-\u003estall_work, timeout);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

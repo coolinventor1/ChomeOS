@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcb09d9b_2fd47df7",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T08:04:04Z",
+      "side": 1,
+      "message": "Why? What would be the impact of that race condition? We just need to make sure this doesn\u0027t explode. If it isn\u0027t re-armed, nothing bad happens, we just stop monitoring for timeouts.\n\nMy reasoning here is that we only care about this stall watchdog in regular circumstances, so we don\u0027t care if someone\u0027s special settings stop it from working, but we need to make sure the system doesn\u0027t break badly.",
+      "parentUuid": "74c5d38b_355f9224",
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "167fe343_3bb2e59f",
         "filename": "block/blk-mq.c",
         "patchSetId": 2
@@ -121,6 +139,24 @@
       "side": 1,
       "message": "Hmm that\u0027s not supported currently. We are not a periodic timer that just fires every N seconds, if someone disables hung-watchdog for long enough (longer than stall-watchdog tick) then enabling hung watchdog will not re-enable queue stall-watchdog. Because that thing is self-firing.",
       "parentUuid": "167fe343_3bb2e59f",
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40eec04f_208031f7",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5106,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T08:04:04Z",
+      "side": 1,
+      "message": "Yes. Is that a problem? This is just a debugging feature to run in regular circumstances. The only thing we need to ensure is that it doesn\u0027t break the system, and in the current implementation it has a potential to do so, for certain development use cases.",
+      "parentUuid": "53b2ca77_6911ec19",
       "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

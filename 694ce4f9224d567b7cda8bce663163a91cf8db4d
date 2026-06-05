@@ -144,6 +144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "004caba8_3ff3c339",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T08:17:15Z",
+      "side": 1,
+      "message": "I think that wouldn\u0027t really be a wrong stalled request, just a right one reported unnecessarily. But yeah, the version from patch set 3 is the most correct - let\u0027s go with it (+/- testing).",
+      "parentUuid": "ebb1dfef_fe02d627",
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167fe343_3bb2e59f",

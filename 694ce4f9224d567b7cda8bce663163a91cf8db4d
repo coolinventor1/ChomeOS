@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "507e09a8_35dd9eeb",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-05T07:55:54Z",
+      "side": 1,
+      "message": "Then I guess one will argue that there is a race condition and so on, maybe we can just more timeout reading to the rq check callback.",
+      "parentUuid": "58e4990a_8081adf7",
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "167fe343_3bb2e59f",
         "filename": "block/blk-mq.c",
         "patchSetId": 2
@@ -67,6 +85,24 @@
           ]
         }
       ],
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b2ca77_6911ec19",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5106,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-05T07:55:54Z",
+      "side": 1,
+      "message": "Hmm that\u0027s not supported currently. We are not a periodic timer that just fires every N seconds, if someone disables hung-watchdog for long enough (longer than stall-watchdog tick) then enabling hung watchdog will not re-enable queue stall-watchdog. Because that thing is self-firing.",
+      "parentUuid": "167fe343_3bb2e59f",
       "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

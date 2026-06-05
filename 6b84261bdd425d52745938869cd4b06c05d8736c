@@ -16,6 +16,52 @@
       "message": "We need more reviews, if we want to land this.",
       "revId": "6b84261bdd425d52745938869cd4b06c05d8736c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8c9d76_2c2a25db",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T06:25:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: If `sysctl_hung_task_timeout_secs \u003d\u003d 0` (e.g. hung task detection is disabled), this falls back to returning `q-\u003erq_timeout`. The watchdog will therefore continue to run and check requests. However, `blk_mq_need_time_stamp()` explicitly stops forcing timestamps when `sysctl_hung_task_timeout_secs \u003d\u003d 0`.\n\nThis creates a mismatch: the watchdog runs but encounters requests with `start_time_ns \u003d\u003d 0`, leading to false positive stall warnings (as `age_ms` will evaluate to the system uptime).\n\n* If the intention is to keep the watchdog sleeping in the background to gracefully handle dynamic changes to `sysctl_hung_task_timeout_secs`, you should skip the `blk_mq_queue_tag_busy_iter()` call in `blk_stall_watchdog` when the sysctl is 0.\n* If the stall watchdog should simply be disabled when the sysctl is 0, this should return 0, and the callers (`blk_mq_start_stall_watchdog` and `blk_stall_watchdog`) must be updated to not reschedule if `timeout \u003d\u003d 0`.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1699,
+        "endChar": 0
+      },
+      "revId": "6b84261bdd425d52745938869cd4b06c05d8736c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7048046_7af414dd",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-05T06:25:38Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: There is a race condition here that will lead to false positive stall warnings.\n\n`info-\u003enow` is captured before the iteration over all tags begins. If a request is started concurrently during the iteration, its `rq-\u003estart_time_ns` can be greater than `info-\u003enow`.\n\nSince both variables are unsigned, `info-\u003enow - rq-\u003estart_time_ns` will wrap around to a very large value. `age_ms` will then be much larger than `info-\u003ethreshold`, and this brand new request will be falsely reported as stalled.\n\nYou can fix this by adding a safeguard before the subtraction:\n```c\n\tif (rq-\u003estart_time_ns \u003d\u003d 0 || rq-\u003estart_time_ns \u003e\u003d info-\u003enow)\n\t\treturn true;\n```\n(The `start_time_ns \u003d\u003d 0` check also protects against the case where timestamps are disabled, e.g., when `sysctl_hung_task_timeout_secs \u003d\u003d 0`).",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1723,
+        "endChar": 0
+      },
+      "revId": "6b84261bdd425d52745938869cd4b06c05d8736c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f32879d_b952540d",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-05T06:57:08Z",
+      "side": 1,
+      "message": "We can put just `sysctl_hung_task_timeout_secs` there.",
+      "parentUuid": "377434ec_27aa4c32",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1699,
+        "endChar": 0
+      },
+      "revId": "6b84261bdd425d52745938869cd4b06c05d8736c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7048046_7af414dd",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "The concern is not about -\u003estart_time_ns, but info-\u003enow and new requests potentially showing up in the queue during iteration. But with the 60 sec timeout I guess this would never be a problem in real life?\n\nStill, since we want to land this code to the production tree, it would be good to avoid unhandled cases.\n\n(My suggestion would be to just disable this stall watchdog if hung task watchdog is not enabled either and be done with those weird special cases.)",
       "parentUuid": "f381e5dd_66485c36",
+      "range": {
+        "startLine": 1723,
+        "startChar": 0,
+        "endLine": 1723,
+        "endChar": 0
+      },
+      "revId": "6b84261bdd425d52745938869cd4b06c05d8736c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37db5a1d_a87a1a58",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-05T06:57:08Z",
+      "side": 1,
+      "message": "I misread it, sorry.",
+      "parentUuid": "ca3f7c9a_363d7049",
       "range": {
         "startLine": 1723,
         "startChar": 0,

@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebb1dfef_fe02d627",
+        "filename": "block/blk-mq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-05T08:10:49Z",
+      "side": 1,
+      "message": "\u003e Why? What would be the impact of that race condition? \n\nThe scenario that I thought about was:\n- we have check running but we read `timeout` before the queue rq iterration loop\n- someone sets timeout to 0\n- we can report stalled requests even with timeout being 0\n\nJust a completely theoretical case. If reporting \"wrong\" stalled requests is a \"problem\" (pointed out by LLM) then we can mis-report.",
+      "parentUuid": "e726247d_74586847",
+      "revId": "694ce4f9224d567b7cda8bce663163a91cf8db4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "167fe343_3bb2e59f",
         "filename": "block/blk-mq.c",
         "patchSetId": 2

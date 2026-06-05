@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3609797_03cabfb4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-05T07:12:58Z",
+      "side": 1,
+      "message": "Well this is not the only instance of `sched_clock()` in their drivers.\n\nMediaTek should check whether the time units are actually correct, but I suggest doing the move to `ktime*()` to another CL / bug and actually get a proper fix in first.",
+      "parentUuid": "bc6cfe1d_a122c71e",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba3894d1_fe4a9378",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
         "patchSetId": 2
@@ -155,6 +173,30 @@
           ]
         }
       ],
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f826609_07448393",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-05T07:12:58Z",
+      "side": 1,
+      "message": "AI fix is wrong. Anyway I suggest moving cleanup work to another CL / bug and actually get a proper fix in first.",
+      "parentUuid": "ba3894d1_fe4a9378",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 62
+      },
       "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +277,24 @@
           ]
         }
       ],
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d57436dc_1f03a8cd",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-05T07:12:58Z",
+      "side": 1,
+      "message": "I suggest moving cleanup work to another CL / bug and actually get a proper fix in first.",
+      "parentUuid": "85d69cfb_34c04898",
       "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

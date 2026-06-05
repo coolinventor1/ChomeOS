@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8788e820_a5f2c1f5",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-05T07:16:32Z",
+      "side": 1,
+      "message": "And honestly, both the timer and delayed work functions take jiffies, so even if it was wrong before, it\u0027s not going to affect the API switch anyway.\n\nWhat we want in this CL is to move the driver away from the timer API so that the \"sleep in atomic context\" warning is fixed.",
+      "parentUuid": "c3609797_03cabfb4",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba3894d1_fe4a9378",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
         "patchSetId": 2

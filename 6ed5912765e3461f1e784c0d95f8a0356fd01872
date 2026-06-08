@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dd8ff9_d6c63b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-06-08T18:03:07Z",
+      "side": 1,
+      "message": "Will we need this for 5.10 (R138) and 6.6 (ToT) as well for constitution",
+      "revId": "6ed5912765e3461f1e784c0d95f8a0356fd01872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

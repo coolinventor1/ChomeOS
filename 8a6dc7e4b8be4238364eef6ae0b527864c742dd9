@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7989ab60_4a0ee909",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-09T09:20:47Z",
+      "side": 1,
+      "message": "This is 64-bit integer division, which needs special helpers or will fail to build on ARM 32-bit. Please include `linux/math64.h` and switch to `div_u64()` for the division.",
+      "fixSuggestions": [
+        {
+          "fixId": "74cac16d_2592a2a9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/math64.h\u003e\n"
+            },
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\tuint64_t ts \u003d div_u64(sched_clock(), NSEC_PER_MSEC);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8a6dc7e4b8be4238364eef6ae0b527864c742dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

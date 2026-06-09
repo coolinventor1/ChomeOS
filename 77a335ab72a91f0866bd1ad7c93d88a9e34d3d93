@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1bd9b057_7c83f0f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-09T06:01:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d00e520d_ca7059c5",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4f1f3bf1_904a2ea0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -154,6 +172,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a727f7_1d8482d9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-09T06:01:02Z",
+      "side": 1,
+      "message": "\u003e Well this is not the only instance of sched_clock() in their drivers.\n\nAnd? That is not an excuse for using an internal API with possibly incorrect assumptions.\n\nI agree on doing it in a separate CL. Just both need to be taken care of with priority.\n\nPlease work with MTK to ensure that this is addressed in a follow-up CL.",
+      "parentUuid": "8788e820_a5f2c1f5",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3894d1_fe4a9378",
@@ -219,6 +255,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef83585_605c4318",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-09T06:01:02Z",
+      "side": 1,
+      "message": "It\u0027s not just clean-up. Something is suspicious in this code, because it doesn\u0027t protect from concurrent access to apu-\u003ecur_dtime_ts, but if such parallel access is impossible, then we should simply use `dtime` here. I\u0027m seeking clarification on the concurrent access part.\n\nThat said, it\u0027s about code that already existed, so I\u0027m fine with following up on this separately without blocking this CL.",
+      "parentUuid": "8f826609_07448393",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0530adbc_036485f0",
@@ -250,6 +310,24 @@
           ]
         }
       ],
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca32fcde_a29a6305",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-09T06:01:02Z",
+      "side": 1,
+      "message": "FWIW this is also not just a clean-up, but rather a proper question on whether the system_wq (rather than percpu) is expected here.",
+      "parentUuid": "0530adbc_036485f0",
       "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -313,6 +391,24 @@
       "side": 1,
       "message": "I suggest moving cleanup work to another CL / bug and actually get a proper fix in first.",
       "parentUuid": "85d69cfb_34c04898",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5ef9b5_e91e3e90",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-09T06:01:02Z",
+      "side": 1,
+      "message": "That\u0027s not really clean-up, but another fix, but yes, I agree that it could be done in another CL. Please work with MTK to make sure it\u0027s addressed.",
+      "parentUuid": "d57436dc_1f03a8cd",
       "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

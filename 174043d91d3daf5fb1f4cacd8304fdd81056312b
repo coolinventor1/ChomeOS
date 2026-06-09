@@ -16,6 +16,23 @@
       "message": "(Same as https://crrev.com/c/7845134)\nCR+1 outside of merge window: this looks no risk to existing boards (changing tools/lib/bpf/).",
       "revId": "174043d91d3daf5fb1f4cacd8304fdd81056312b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb572c03_da9feb27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2026-06-09T14:51:24Z",
+      "side": 1,
+      "message": "i agree this should be no risk if the CQ is happy, so +2",
+      "revId": "174043d91d3daf5fb1f4cacd8304fdd81056312b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

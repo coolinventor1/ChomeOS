@@ -360,9 +360,17 @@ int snd_sof_bytes_ext_put(struct snd_kcontrol *kcontrol,
 	}
 
 	/* be->max is coming from topology */
-	if (header.length > be->max) {
-		dev_err_ratelimited(scomp->dev, "error: Bytes data size %d exceeds max %d.\n",
-				    header.length, be->max);
+	if (header.length > be->max - sizeof(*cdata)) {
+		dev_err_ratelimited(scomp->dev, "error: Bytes data size %u exceeds max %zu.\n",
+				    header.length, be->max - sizeof(*cdata));
+		return -EINVAL;
+	}
+
+	/* Ensure the data is large enough to contain the ABI header */
+	if (header.length < sizeof(struct sof_abi_hdr)) {
+		dev_err_ratelimited(scomp->dev,
+				    "error: Bytes data size %u less than ABI header %zu.\n",
+				    header.length, sizeof(struct sof_abi_hdr));
 		return -EINVAL;
 	}
 
@@ -391,7 +399,7 @@ int snd_sof_bytes_ext_put(struct snd_kcontrol *kcontrol,
 	}
 
 	/* be->max has been verified to be >= sizeof(struct sof_abi_hdr) */
-	if (cdata->data->size > be->max - sizeof(struct sof_abi_hdr)) {
+	if (cdata->data->size > be->max - sizeof(*cdata) - sizeof(struct sof_abi_hdr)) {
 		dev_err_ratelimited(scomp->dev, "error: Mismatch in ABI data size (truncated?).\n");
 		return -EINVAL;
 	}
@@ -440,10 +448,10 @@ int snd_sof_bytes_ext_volatile_get(struct snd_kcontrol *kcontrol, unsigned int _
 		goto out;
 
 	/* check data size doesn't exceed max coming from topology */
-	if (cdata->data->size > be->max - sizeof(struct sof_abi_hdr)) {
-		dev_err_ratelimited(scomp->dev, "error: user data size %d exceeds max size %zu.\n",
+	if (cdata->data->size > be->max - sizeof(*cdata) - sizeof(struct sof_abi_hdr)) {
+		dev_err_ratelimited(scomp->dev, "error: user data size %u exceeds max size %zu.\n",
 				    cdata->data->size,
-				    be->max - sizeof(struct sof_abi_hdr));
+				    be->max - sizeof(*cdata) - sizeof(struct sof_abi_hdr));
 		ret = -EINVAL;
 		goto out;
 	}
@@ -503,10 +511,10 @@ int snd_sof_bytes_ext_get(struct snd_kcontrol *kcontrol,
 	cdata->data->abi = SOF_ABI_VERSION;
 
 	/* check data size doesn't exceed max coming from topology */
-	if (cdata->data->size > be->max - sizeof(struct sof_abi_hdr)) {
-		dev_err_ratelimited(scomp->dev, "error: user data size %d exceeds max size %zu.\n",
+	if (cdata->data->size > be->max - sizeof(*cdata) - sizeof(struct sof_abi_hdr)) {
+		dev_err_ratelimited(scomp->dev, "error: user data size %u exceeds max size %zu.\n",
 				    cdata->data->size,
-				    be->max - sizeof(struct sof_abi_hdr));
+				    be->max - sizeof(*cdata) - sizeof(struct sof_abi_hdr));
 		return -EINVAL;
 	}
 

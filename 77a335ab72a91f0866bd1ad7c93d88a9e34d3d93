@@ -190,6 +190,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "484a7081_a38d0062",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-10T03:18:53Z",
+      "side": 1,
+      "message": "Sure. The time unit is fixed in CL:7911323.\n\nAbout `sched_clock()` vs `ktime_get()`, I believe I asked them about this in the past, but I couldn\u0027t find any records. IIRC dtime is a parameter given by userspace to specify how long to delay the power off (when userspace knows another job is going to be submitted very soon).",
+      "parentUuid": "34a727f7_1d8482d9",
+      "revId": "77a335ab72a91f0866bd1ad7c93d88a9e34d3d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3894d1_fe4a9378",

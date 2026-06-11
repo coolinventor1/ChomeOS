@@ -188,6 +188,8 @@ int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
 		IWL_DEBUG_RADIO(fwrt,
 				"DSM value overflows the expected size, truncating\n");
 	*value = (u32)tmp;
+	fwrt->dsm_revision = ACPI_DSM_REV;
+	fwrt->dsm_source = BIOS_SOURCE_ACPI;
 
 	return 0;
 }

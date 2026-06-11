@@ -16,6 +16,23 @@
       "message": "CR outside of the merge window: Fixes a hung task issue.",
       "revId": "72c70880c9e92b7e5c1cea51b7b8f28a339e6f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f9b30b_580e7477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-06-11T02:17:21Z",
+      "side": 1,
+      "message": "We need to hold off this, until we have a proper fix.",
+      "revId": "72c70880c9e92b7e5c1cea51b7b8f28a339e6f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

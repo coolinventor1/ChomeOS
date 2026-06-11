@@ -757,6 +757,8 @@ int iwl_uefi_get_dsm(struct iwl_fw_runtime *fwrt, enum iwl_dsm_funcs func,
 	}
 
 	*value = data->functions[func];
+	fwrt->dsm_revision = IWL_UEFI_DSM_REVISION;
+	fwrt->dsm_source = BIOS_SOURCE_UEFI;
 	ret = 0;
 out:
 	kfree(data);

@@ -165,8 +165,8 @@ struct mtk_apu {
 	void *resv_mem_va;
 
 	/* delay power off */
-	struct timer_list power_off_timer;
-	uint64_t cur_dtime_ts;
+	struct delayed_work power_off_work;
+	ktime_t cur_dtime_ts;
 
 	struct regmap_field *config_regmap_field;
 

@@ -32,6 +32,7 @@
 #include <linux/slab.h>
 #include <linux/iommu.h>
 #include <linux/pci.h>
+#include <linux/pci-ats.h>
 #include <linux/devcoredump.h>
 #include <generated/utsrelease.h>
 #include <linux/pci-p2pdma.h>
@@ -3974,6 +3975,10 @@ fence_driver_init:
 	r = register_pm_notifier(&adev->pm_nb);
 	if (r)
 		goto failed;
+
+	/* HACK: Force enable PASID and PRI to trigger SyncFlood */
+	pci_enable_pasid(adev->pdev, 0);
+	pci_enable_pri(adev->pdev, 32);
 
 	return 0;
 

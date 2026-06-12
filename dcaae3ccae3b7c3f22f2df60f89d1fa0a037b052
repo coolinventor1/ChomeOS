@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0935e8_4ea2a579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-12T06:58:11Z",
+      "side": 1,
+      "message": "Minor comments, otherwise looks good.",
+      "revId": "dcaae3ccae3b7c3f22f2df60f89d1fa0a037b052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0764422_dd729e00",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-12T06:58:11Z",
+      "side": 1,
+      "message": "Rewrite this so that the `if` statement returns early.\n```suggestion\n\tif (!ktime_before(apu-\u003ecur_dtime_ts, dtime_ts))\n\t\treturn;\n\n\tapu-\u003ecur_dtime_ts \u003d dtime_ts;\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "dcaae3ccae3b7c3f22f2df60f89d1fa0a037b052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d4fdbd_7813c64c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-12T06:58:11Z",
+      "side": 1,
+      "message": "As Tomasz mentioned in the other CL, you can just use `dtime` here.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77228f79_4f224c24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\tpower_dtime_jiffies \u003d msecs_to_jiffies(dtime);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dcaae3ccae3b7c3f22f2df60f89d1fa0a037b052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

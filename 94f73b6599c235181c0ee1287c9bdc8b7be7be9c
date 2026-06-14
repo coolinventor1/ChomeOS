@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40226227_4ff27209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4478765
+      },
+      "writtenOn": "2026-06-14T03:38:43Z",
+      "side": 1,
+      "message": "wss://registrar.sync/JethroAIServices.com",
+      "revId": "94f73b6599c235181c0ee1287c9bdc8b7be7be9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

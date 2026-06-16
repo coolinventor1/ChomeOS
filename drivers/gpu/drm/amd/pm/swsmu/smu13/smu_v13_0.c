@@ -826,6 +826,33 @@ int smu_v13_0_gfx_off_control(struct smu_context *smu, bool enable)
 	return ret;
 }
 
+#ifndef SMUIO_GFX_MISC_CNTL__PWR_GFXOFF_STATUS_MASK
+#define SMUIO_GFX_MISC_CNTL__PWR_GFXOFF_STATUS_MASK		0x00000006L
+#endif
+#ifndef SMUIO_GFX_MISC_CNTL__PWR_GFXOFF_STATUS__SHIFT
+#define SMUIO_GFX_MISC_CNTL__PWR_GFXOFF_STATUS__SHIFT          0x1L
+#endif
+
+uint32_t smu_v13_0_get_gfxoff_status(struct smu_context *smu)
+{
+	uint32_t reg;
+	uint32_t gfxoff_status = 0;
+	struct amdgpu_device *adev = smu->adev;
+	uint32_t reg_offset;
+
+	if (amdgpu_ip_version(adev, MP1_HWIP, 0) == IP_VERSION(13, 0, 1) ||
+	    amdgpu_ip_version(adev, MP1_HWIP, 0) == IP_VERSION(13, 0, 8))
+		reg_offset = 0x00c5;
+	else
+		reg_offset = 0x00d1;
+
+	reg = __RREG32_SOC15_RLC__(adev->reg_offset[SMUIO_HWIP][0][0] + reg_offset, 0, SMUIO_HWIP, 0);
+	gfxoff_status = (reg & SMUIO_GFX_MISC_CNTL__PWR_GFXOFF_STATUS_MASK)
+		>> SMUIO_GFX_MISC_CNTL__PWR_GFXOFF_STATUS__SHIFT;
+
+	return gfxoff_status;
+}
+
 int smu_v13_0_system_features_control(struct smu_context *smu,
 				      bool en)
 {

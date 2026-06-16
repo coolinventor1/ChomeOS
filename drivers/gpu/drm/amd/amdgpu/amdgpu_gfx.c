@@ -720,6 +720,23 @@ void amdgpu_gfx_off_ctrl(struct amdgpu_device *adev, bool enable)
 			    !amdgpu_dpm_set_powergating_by_smu(adev, AMD_IP_BLOCK_TYPE_GFX, false)) {
 				adev->gfx.gfx_off_state = false;
 
+				/* Wait for GPU to fully exit GFXOFF state before returning */
+				{
+					int retry = 2000;
+					uint32_t status = 0;
+					int r;
+					while (retry--) {
+						r = amdgpu_dpm_get_status_gfxoff(adev, &status);
+						if (r == -EOPNOTSUPP)
+							break;
+						if (!r && status == 2)
+							break;
+						udelay(10);
+					}
+					if (r != -EOPNOTSUPP && retry < 0)
+						dev_err(adev->dev, "Timeout waiting for GFXOFF to disable!\n");
+				}
+
 				if (adev->gfx.funcs->init_spm_golden) {
 					dev_dbg(adev->dev,
 						"GFXOFF is disabled, re-init SPM golden settings\n");

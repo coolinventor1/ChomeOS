@@ -7,6 +7,7 @@
 #include <linux/clk.h>
 #include <linux/dma-mapping.h>
 #include <linux/mailbox_controller.h>
+#include <linux/module.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-dpc.h>
@@ -67,6 +68,38 @@ static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 {
 	return container_of(s, struct mtk_crtc_state, base);
 }
+
+/*
+ * b/521680767 minimal trace.
+ *
+ * Frame-drop is panel dependent on mt8189 (CMN 76420kHz, vtotal 800 drops;
+ * BOE 75740kHz, vtotal 806 does not). To pin down whether the shorter CMN
+ * vblank starves the OVL/RDMA/DVO FIFO or pushes CMDQ register writes past
+ * the next vsync, only three signals are recorded:
+ *
+ *   1. mode_set       -- one-shot panel timing (vtotal/vfp/vbp/vsync), so
+ *                        the absolute vblank window can be computed.
+ *   2. vblank2done    -- one integer per frame (ns from vblank IRQ to
+ *                        CMDQ done callback). A BOE baseline distribution
+ *                        defines what "normal" looks like; CMN p99/max
+ *                        far above the BOE max indicates CMDQ is slipping
+ *                        toward / past the next vsync.
+ *   3. dvo / rdma UNDERFLOW (in mtk_dvo.c / mtk_disp_rdma.c) -- only fires
+ *      on the IRQ; counts directly indicate FIFO starvation.
+ *
+ * Trace is OFF by default. Enable per session with:
+ *   echo 1 > /sys/module/mediatek_drm/parameters/mtk_ft_trace
+ *
+ * Output volume when on: ~60 lines/sec of one integer + sparse underflow.
+ * The flag is shared with mtk_disp_rdma.c and mtk_dvo.c via extern.
+ */
+bool mtk_ft_trace;
+module_param(mtk_ft_trace, bool, 0644);
+MODULE_PARM_DESC(mtk_ft_trace,
+		 "b/521680767 frame trace (0=off, 1=on)");
+
+/* Per-CRTC last vblank IRQ timestamp, paired with cmdq_done in ddp_cmdq_cb. */
+static ktime_t mtk_ft_last_vblank[MAX_CRTC];
 
 static void mtk_crtc_finish_page_flip(struct mtk_crtc *mtk_crtc)
 {
@@ -696,6 +729,21 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	else
 		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 
+	/*
+	 * b/521680767: emit one integer per frame -- ns from the latest
+	 * vblank IRQ on this CRTC to this CMDQ-done callback. Compare BOE
+	 * vs CMN p50/p99/max distributions to tell whether CMDQ writes are
+	 * slipping toward the next vsync on the CMN panel.
+	 */
+	if (mtk_ft_trace) {
+		int idx = drm_crtc_index(&mtk_crtc->base);
+		ktime_t v = mtk_ft_last_vblank[idx];
+
+		if (v)
+			pr_info("MTK_FT vblank2done crtc%d %lld\n",
+				idx, ktime_to_ns(ktime_sub(ktime_get(), v)));
+	}
+
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
@@ -810,6 +858,27 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 			 crtc->state->adjusted_mode.crtc_htotal,
 			 crtc->state->adjusted_mode.crtc_vtotal,
 			 crtc->state->adjusted_mode.crtc_clock / 1000);
+
+	/*
+	 * b/521680767: dump vblank window so BOE (vtotal 806) and CMN
+	 * (vtotal 800) panels can be compared at a glance. Printed
+	 * unconditionally (one shot per CRTC enable) so the boot log
+	 * already contains it without enabling mtk_ft_trace.
+	 */
+	pr_info("MTK_FT mode_set crtc%d %dx%d clk=%dkHz htotal=%d vtotal=%d vrefresh=%d vfp=%d vbp=%d vsync=%d\n",
+		drm_crtc_index(crtc),
+		crtc->state->adjusted_mode.crtc_hdisplay,
+		crtc->state->adjusted_mode.crtc_vdisplay,
+		crtc->state->adjusted_mode.crtc_clock,
+		crtc->state->adjusted_mode.crtc_htotal,
+		crtc->state->adjusted_mode.crtc_vtotal,
+		drm_mode_vrefresh(&crtc->state->adjusted_mode),
+		crtc->state->adjusted_mode.crtc_vsync_start -
+			crtc->state->adjusted_mode.crtc_vdisplay,
+		crtc->state->adjusted_mode.crtc_vtotal -
+			crtc->state->adjusted_mode.crtc_vsync_end,
+		crtc->state->adjusted_mode.crtc_vsync_end -
+			crtc->state->adjusted_mode.crtc_vsync_start);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
@@ -1189,6 +1258,9 @@ static void mtk_crtc_ddp_irq(void *data)
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 
+	/* b/521680767: stamp vblank IRQ time so ddp_cmdq_cb can compute delta. */
+	if (mtk_ft_trace)
+		mtk_ft_last_vblank[drm_crtc_index(crtc)] = ktime_get();
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)
 		mtk_crtc_ddp_config(crtc, NULL);

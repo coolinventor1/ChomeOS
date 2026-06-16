@@ -8,6 +8,7 @@
 #include <linux/component.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
+#include <linux/ktime.h>
 #include <linux/media-bus-format.h>
 #include <linux/of.h>
 #include <linux/of_graph.h>
@@ -28,6 +29,9 @@
 #include <drm/drm_simple_kms_helper.h>
 
 #include "mtk_dvo_regs.h"
+
+/* b/521680767: gated by /sys/module/mediatek_drm/parameters/mtk_ft_trace */
+extern bool mtk_ft_trace;
 #include "mtk_drm_drv.h"
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
@@ -287,8 +291,20 @@ static irqreturn_t mtk_dvo_irq_handler(int irq, void *dev_id)
 
 	if (val & EXT_VDE_END_STA)
 		DRM_DEV_DEBUG_DRIVER(dvo->dev, "frame complete!\n");
-	if (val & INT_UNDERFLOW_STA)
+	if (val & INT_UNDERFLOW_STA) {
 		dev_err(dvo->dev, "frame underflow!\n");
+		/*
+		 * b/521680767: DVO is the output stage to the panel on
+		 * mt8189. A panel-dependent underflow rate (CMN drops,
+		 * BOE doesn't) directly supports the "vblank too tight"
+		 * hypothesis. Gated on mtk_ft_trace to avoid mixing with
+		 * the existing "frame underflow!" message during normal
+		 * operation; only the experiment window is recorded.
+		 */
+		if (mtk_ft_trace)
+			pr_err("MTK_FT t=%lld dvo UNDERFLOW status=0x%x\n",
+			       ktime_get_ns(), val);
+	}
 
 	return IRQ_HANDLED;
 }

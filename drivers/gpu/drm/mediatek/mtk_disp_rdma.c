@@ -95,12 +95,27 @@ struct mtk_disp_rdma {
 	unsigned int disable_underflow;
 };
 
+/* b/521680767: gated by /sys/module/mediatek_drm/parameters/mtk_ft_trace */
+extern bool mtk_ft_trace;
+
 static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_rdma *priv = dev_id;
+	u32 status;
+
+	status = readl(priv->regs + DISP_REG_RDMA_INT_STATUS);
 
 	/* Clear frame completion interrupt */
 	writel(0x0, priv->regs + DISP_REG_RDMA_INT_STATUS);
+
+	/*
+	 * b/521680767: if a panel-dependent dropped-frame is caused by
+	 * display path bandwidth (CMN 76420 kHz vs BOE 75740 kHz), the
+	 * RDMA FIFO underflow rate should differ between the two panels.
+	 */
+	if (mtk_ft_trace && (status & RDMA_FIFO_UNDERFLOW_INT))
+		pr_err("MTK_FT t=%lld rdma UNDERFLOW status=0x%x\n",
+		       ktime_get_ns(), status);
 
 	if (!priv->vblank_cb)
 		return IRQ_NONE;

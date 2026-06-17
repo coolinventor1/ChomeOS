@@ -16,6 +16,24 @@
       "message": "I would think that the garbage is from the panel itself and has nothing to do with the backlight? If that\u0027s the case then the delay should be in the panel-edp driver?",
       "revId": "0571c0a14a5917a38d6af073d15c2d802cf32b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e00fe5d6_e93fe8cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-17T08:24:51Z",
+      "side": 1,
+      "message": "The delay should be set in the `.enable` and/or `.prepare_to_enable` values in `panel-edp.c`.",
+      "parentUuid": "254e4b44_77f4f68d",
+      "revId": "0571c0a14a5917a38d6af073d15c2d802cf32b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

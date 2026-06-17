@@ -3609,7 +3609,13 @@ mt7925_mcu_rate_txpower_band(struct mt76_phy *phy,
 		memcpy(tx_power_tlv->alpha2, dev->alpha2, sizeof(dev->alpha2));
 		tx_power_tlv->n_chan = num_ch;
 		tx_power_tlv->tag = cpu_to_le16(0x1);
+<<<<<<< HEAD   (c6b92e26f160a53d29ba03e875617846412e2ed6 UPSTREAM: USB: serial: option: add missing RSVD(5) flag for )
 		tx_power_tlv->len = cpu_to_le16(sizeof(*tx_power_tlv));
+||||||| BASE   (624c2919cb12b3c480285abe47b30d4d5290d7b6 UPSTREAM: wifi: mt76: mt7925: fix incorrect length field in )
+		tx_power_tlv->len = cpu_to_le16(msg_len);
+=======
+		tx_power_tlv->len = cpu_to_le16(msg_len - 4);
+>>>>>>> CHANGE (554c54d295388f590f3fa05b1f2a337427ebbad2 FROMLIST: wifi: mt76: mt7925: fix msg len mismatch between d)
 
 		switch (band) {
 		case NL80211_BAND_2GHZ:

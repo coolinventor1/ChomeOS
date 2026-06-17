@@ -52,6 +52,24 @@
       "parentUuid": "254e4b44_77f4f68d",
       "revId": "0571c0a14a5917a38d6af073d15c2d802cf32b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5b7596_e44a9754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-17T08:31:49Z",
+      "side": 1,
+      "message": "Curious why do you think the community might not agree?\n\nIf you can provide the eDP timings and the EDID data, it should be doable.",
+      "parentUuid": "796bb8ef_f126917f",
+      "revId": "0571c0a14a5917a38d6af073d15c2d802cf32b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

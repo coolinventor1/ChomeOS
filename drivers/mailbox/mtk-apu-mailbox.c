@@ -42,7 +42,7 @@ static inline struct mtk_apu_mailbox *get_mtk_apu_mailbox(struct mbox_controller
 	return container_of(mbox, struct mtk_apu_mailbox, mbox);
 }
 
-static irqreturn_t mtk_apu_mailbox_irq(int irq, void *data)
+static irqreturn_t mtk_apu_mailbox_irq_thread(int irq, void *data)
 {
 	struct mbox_chan *chan = data;
 	struct mtk_apu_mailbox *apu_mbox = get_mtk_apu_mailbox(chan->mbox);
@@ -54,16 +54,6 @@ static irqreturn_t mtk_apu_mailbox_irq(int irq, void *data)
 
 	mbox_chan_received_data(link, apu_mbox->msgs.data);
 
-	return IRQ_WAKE_THREAD;
-}
-
-static irqreturn_t mtk_apu_mailbox_irq_thread(int irq, void *data)
-{
-	struct mbox_chan *chan = data;
-	struct mtk_apu_mailbox *apu_mbox = get_mtk_apu_mailbox(chan->mbox);
-	struct mbox_chan *link = &apu_mbox->mbox.chans[0];
-
-	mbox_chan_received_data_bh(link, apu_mbox->msgs.data);
 	writel(readl(apu_mbox->regs + MTK_APU_MBOX_OUTBOX_IRQ),
 	       apu_mbox->regs + MTK_APU_MBOX_OUTBOX_IRQ);
 
@@ -167,7 +157,7 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
-	ret = devm_request_threaded_irq(dev, irq, mtk_apu_mailbox_irq,
+	ret = devm_request_threaded_irq(dev, irq, NULL,
 					mtk_apu_mailbox_irq_thread, IRQF_ONESHOT,
 					dev_name(dev), apu_mbox->mbox.chans);
 	if (ret)

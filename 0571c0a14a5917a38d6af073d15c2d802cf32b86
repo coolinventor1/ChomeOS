@@ -34,6 +34,24 @@
       "parentUuid": "254e4b44_77f4f68d",
       "revId": "0571c0a14a5917a38d6af073d15c2d802cf32b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796bb8ef_f126917f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2026-06-17T08:26:17Z",
+      "side": 1,
+      "message": "It seems so. We need to delay the backlight by 1 second when the screen is turned on to avoid this problem, but if we add it directly to panel-edp.c, I think the kernel community might not agree to this change.\n\nWe\u0027ll adopt the same modification method as mt8186-corsola-ponyta360-sku131072.dts.",
+      "parentUuid": "254e4b44_77f4f68d",
+      "revId": "0571c0a14a5917a38d6af073d15c2d802cf32b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

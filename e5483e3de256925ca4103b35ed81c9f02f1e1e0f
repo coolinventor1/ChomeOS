@@ -46,6 +46,30 @@
       },
       "revId": "e5483e3de256925ca4103b35ed81c9f02f1e1e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667f57cd_8efcff35",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-06-18T09:18:09Z",
+      "side": 1,
+      "message": "Since this is shared by all skywalker devices (and maybe other devices in the future). I\u0027m hesitate to approve this without the confirmation from ITE.",
+      "parentUuid": "5d33c8cf_79709ae1",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1207,
+        "endChar": 38
+      },
+      "revId": "e5483e3de256925ca4103b35ed81c9f02f1e1e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8ab920_ee9e9d69",
+        "filename": "drivers/gpu/drm/bridge/ite-it61620.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-06-18T08:50:12Z",
+      "side": 1,
+      "message": "Won\u0027t this affect other skywalker devices?",
+      "range": {
+        "startLine": 1199,
+        "startChar": 0,
+        "endLine": 1207,
+        "endChar": 38
+      },
+      "revId": "e5483e3de256925ca4103b35ed81c9f02f1e1e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

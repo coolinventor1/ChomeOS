@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e8a0f9_c29bb048",
+        "filename": "kernel/printk/printk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-18T07:32:10Z",
+      "side": 1,
+      "message": "The block is moved in 98a0465531a5 (\"printk: fix illegal pbufs access for !CONFIG_PRINTK\").\n\nThe code location is different but the block should be removed in the patch too.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "98b90fa60baa85751df489be589c74d0edd944e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

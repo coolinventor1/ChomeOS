@@ -16,6 +16,23 @@
       "message": "CR+1 outside of merge window: new panel support.",
       "revId": "9c239275335d4de7563a62c7e3e9964fd6ddb0da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4898208f_f33cd870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2026-06-18T07:33:15Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8678684527199515521) is being automatically retried for the following reasons:\n- Some tests are now retryable:brya-cq.hw.cq-minimal, rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "9c239275335d4de7563a62c7e3e9964fd6ddb0da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

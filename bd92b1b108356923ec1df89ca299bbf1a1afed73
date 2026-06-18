@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2347b6_fd13c33c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-18T15:40:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Consider using `ktime_get_ns()` here instead of `ktime_to_ns(ktime_get())`. It directly returns a `u64` timestamp in nanoseconds and serves as a cleaner drop-in replacement for `sched_clock()`.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84900e3f_aa4a77ba",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-18T15:40:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Consider keeping this as `unsigned long long` (or `u64`) and using `ktime_get_ns()` instead of `ktime_get()`. This would avoid the need for `ktime_sub()` and `ktime_to_ns()` later, making the change a simpler drop-in replacement that closely matches the original logic.",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665eedf9_23505d4e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-18T15:40:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: If `irq_start_time` is updated to use `ktime_get_ns()`, this can be simplified to:\n```c\ndev_dbg(dev, \"irq_time \u003d %lld ns\\n\", ktime_get_ns() - irq_start_time);\n```",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce06faa_1d8710f6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_timesync.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-18T15:40:20Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Consider using `ktime_get_ns()` instead of `ktime_to_ns(ktime_get())` for the same reasons as above.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

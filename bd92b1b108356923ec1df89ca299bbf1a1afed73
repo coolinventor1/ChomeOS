@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3804d9bb_c382dc34",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-06-19T11:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de2347b6_fd13c33c",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84900e3f_aa4a77ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-06-18T15:40:20Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: Consider keeping this as `unsigned long long` (or `u64`) and using `ktime_get_ns()` instead of `ktime_get()`. This would avoid the need for `ktime_sub()` and `ktime_to_ns()` later, making the change a simpler drop-in replacement that closely matches the original logic.",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa85cf3_bd2a2ac3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-06-19T11:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84900e3f_aa4a77ba",
       "range": {
         "startLine": 538,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4f90d4_306a0810",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-06-19T11:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665eedf9_23505d4e",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ce06faa_1d8710f6",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-06-18T15:40:20Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: Consider using `ktime_get_ns()` instead of `ktime_to_ns(ktime_get())` for the same reasons as above.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "bd92b1b108356923ec1df89ca299bbf1a1afed73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc8648e_ac5e7199",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_timesync.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-06-19T11:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce06faa_1d8710f6",
       "range": {
         "startLine": 18,
         "startChar": 0,

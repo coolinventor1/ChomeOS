@@ -16,6 +16,9 @@
 #include <linux/log2.h>
 #include <linux/bitfield.h>
 
+static bool trig_msdu_fail = false;
+module_param(trig_msdu_fail, bool, 0644);
+
 /* when under memory pressure rx ring refill may fail and needs a retry */
 #define HTT_RX_RING_REFILL_RETRY_MS 50
 
@@ -680,7 +683,8 @@ static int ath10k_htt_rx_pop_paddr32_list(struct ath10k_htt *htt,
 			skb_put(msdu, __le16_to_cpu(msdu_desc->msdu_len));
 
 			if (!(__le32_to_cpu(rxd->attention.flags) &
-			      RX_ATTENTION_FLAGS_MSDU_DONE)) {
+			      RX_ATTENTION_FLAGS_MSDU_DONE) || trig_msdu_fail) {
+					trig_msdu_fail = false;
 				ath10k_warn(htt->ar, "tried to pop an incomplete frame, oops!\n");
 				return -EIO;
 			}
@@ -741,7 +745,8 @@ static int ath10k_htt_rx_pop_paddr64_list(struct ath10k_htt *htt,
 			skb_put(msdu, __le16_to_cpu(msdu_desc->msdu_len));
 
 			if (!(__le32_to_cpu(rxd->attention.flags) &
-			      RX_ATTENTION_FLAGS_MSDU_DONE)) {
+			      RX_ATTENTION_FLAGS_MSDU_DONE) || trig_msdu_fail) {
+					trig_msdu_fail = false;
 				ath10k_warn(htt->ar, "tried to pop an incomplete frame, oops!\n");
 				return -EIO;
 			}

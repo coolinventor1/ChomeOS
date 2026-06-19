@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74aa3d59_66cde3b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-19T14:24:22Z",
+      "side": 1,
+      "message": "Approving outside of the merge window, because this driver is only enabled on ambassador.",
+      "revId": "dc4fe4728d4bb5db859146c8ba47f765889c8e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

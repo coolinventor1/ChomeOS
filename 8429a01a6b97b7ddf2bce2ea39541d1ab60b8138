@@ -22,6 +22,30 @@
       },
       "revId": "8429a01a6b97b7ddf2bce2ea39541d1ab60b8138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc1a98b_5a8ce0aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-06-22T04:36:49Z",
+      "side": 1,
+      "message": "There\u0027s a Cq-Depend to the top CL in this stack on the private overlay CL: https://chrome-internal-review.git.corp.google.com/c/chromeos/overlays/chipset-mt8196-private/+/9446694/1",
+      "parentUuid": "a054adfe_b97f12ef",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "8429a01a6b97b7ddf2bce2ea39541d1ab60b8138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

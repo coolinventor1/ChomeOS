@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a054adfe_b97f12ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-06-22T04:31:53Z",
+      "side": 1,
+      "message": "I think we should add a Cq-Depend here to prevent the CQ from picking this before the local overlay patch is removed, and running into a conflict/build error.\n\n```suggestion\nCq-Depend: chrome-internal:9446696\nChange-Id: Id91ecf1c3dcd9c319897533777ca9291e1e0931f\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "8429a01a6b97b7ddf2bce2ea39541d1ab60b8138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

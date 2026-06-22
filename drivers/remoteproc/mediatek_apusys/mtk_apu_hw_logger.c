@@ -1030,7 +1030,6 @@ out:
 static int hw_logger_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct device_link *link;
 	struct mtk_apu_hw_logger *hw_logger_data;
 	struct device_node *apu_power_np;
 	struct regmap *regmap;
@@ -1064,11 +1063,6 @@ static int hw_logger_probe(struct platform_device *pdev)
 	if (!hw_logger_data->power_pdev)
 		return dev_err_probe(dev, -EPROBE_DEFER,
 				     "failed to find power device for hw logger\n");
-
-	link = device_link_add(dev, &hw_logger_data->power_pdev->dev, DL_FLAG_PM_RUNTIME);
-	if (!link)
-		return dev_err_probe(dev, -EPROBE_DEFER,
-				     "failed to add device link between hw logger and mtk apu power\n");
 
 	regmap = mtk_apu_get_mbox_regmap(dev->of_node);
 	if (IS_ERR(regmap))

@@ -391,7 +391,6 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
 	struct device_node *hw_logger_np, *apu_power_np;
-	struct device_link *link;
 	struct rproc *rproc;
 	struct mtk_apu *apu;
 	const struct mtk_apu_platdata *data;
@@ -426,9 +425,6 @@ static int mtk_apu_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, -EPROBE_DEFER, "failed to find power device for mtk_apu\n");
 
 	devm_pm_runtime_enable(dev);
-	link = device_link_add(dev, &apu->power_pdev->dev, DL_FLAG_PM_RUNTIME);
-	if (!link)
-		dev_err(dev, "Unable to create device link between mtk_apu and mtk apu power\n");
 
 	hw_logger_np = of_parse_phandle(np, "mediatek,hw-logger", 0);
 	if (!hw_logger_np)

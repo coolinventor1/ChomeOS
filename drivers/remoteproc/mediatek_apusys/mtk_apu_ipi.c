@@ -48,7 +48,6 @@ static void mtk_apu_power_dtime_handler(struct mtk_apu *apu, int dtime)
 	uint64_t ts = div_u64(sched_clock(), NSEC_PER_MSEC);
 	uint64_t dtime_ts;
 	unsigned long power_dtime_jiffies;
-	struct device *power_dev = &(apu->power_pdev)->dev;
 	int ret;
 
 	dtime = clamp_val(dtime, MIN_DTIME, MAX_DTIME);
@@ -74,7 +73,7 @@ static void mtk_apu_power_dtime_handler(struct mtk_apu *apu, int dtime)
 		 * Without this put the refcount would only ever grow and the
 		 * device would never actually power off.
 		 */
-		ret = pm_runtime_put_sync(power_dev);
+		ret = pm_runtime_put_sync(apu->dev);
 		if (ret != 0)
 			dev_err(apu->dev, "%s: power off fail id=%d, ret=%d\n",
 				__func__, MTK_APU_IPI_MIDDLEWARE, ret);

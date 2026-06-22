@@ -15,6 +15,7 @@
 #include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
+#include <linux/pm_domain.h>
 #include <linux/regmap.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 
@@ -45,6 +46,8 @@ enum apupw_reg {
 struct mtk_apu_power {
 	void __iomem *regs[APUPW_MAX_REGS];
 	struct regmap_field *apu_smmu_sema_regmap_field;
+	struct generic_pm_domain genpd;
+	struct device *dev;
 };
 
 static const char *reg_name[APUPW_MAX_REGS] = {
@@ -308,6 +311,22 @@ static int mt8196_apu_top_off_pm(struct device *dev)
 	return 0;
 }
 
+static int apusys_pd_power_on(struct generic_pm_domain *genpd)
+{
+	struct mtk_apu_power *apupw =
+		container_of(genpd, struct mtk_apu_power, genpd);
+
+	return mt8196_apu_top_on_pm(apupw->dev);
+}
+
+static int apusys_pd_power_off(struct generic_pm_domain *genpd)
+{
+	struct mtk_apu_power *apupw =
+		container_of(genpd, struct mtk_apu_power, genpd);
+
+	return mt8196_apu_top_off_pm(apupw->dev);
+}
+
 static int mt8196_apu_top_probe(struct platform_device *pdev)
 {
 	int ret = 0, val = 0;
@@ -350,6 +369,21 @@ static int mt8196_apu_top_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, ret, "failed to release hw sema (%d)\n", ret);
 
 	dev_set_drvdata(dev, apupw);
+
+	apupw->dev = dev;
+	apupw->genpd.name = "apusys-power-domain";
+	apupw->genpd.power_on = apusys_pd_power_on;
+	apupw->genpd.power_off = apusys_pd_power_off;
+	ret = pm_genpd_init(&apupw->genpd, NULL, true);
+	if (ret)
+		return ret;
+
+	ret = of_genpd_add_provider_simple(dev->of_node, &apupw->genpd);
+	if (ret) {
+		dev_err(dev, "%s: failed to genpd_add_provider_simple(ret:%d)", __func__, ret);
+		pm_genpd_remove(&apupw->genpd);
+		return ret;
+	}
 
 	/*
 	 * During APU init, apu_top is powered on without a matching power-off.

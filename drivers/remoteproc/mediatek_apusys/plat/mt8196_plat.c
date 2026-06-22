@@ -101,14 +101,13 @@ static int mt8196_cold_boot_power_on(struct mtk_apu *apu)
 {
 	int ret;
 	struct device *dev = apu->dev;
-	struct device *power_dev = &(apu->power_pdev)->dev;
 
 	if (!(apu->platdata->flags.secure_boot)) {
 		dev_err(dev, "Not support in non-secure boot\n");
 		return -EINVAL;
 	}
 
-	ret = pm_runtime_resume_and_get(power_dev);
+	ret = pm_runtime_resume_and_get(dev);
 	if (ret < 0) {
 		dev_err(dev, "Failed to power on APU, ret=%d\n", ret);
 	} else {
@@ -123,18 +122,17 @@ static int mt8196_power_on_off_locked(struct mtk_apu *apu, u32 id, u32 on, u32 o
 {
 	int ret = 0;
 	struct device *dev = apu->dev;
-	struct device *power_dev = &(apu->power_pdev)->dev;
 
 	if (on == 1 && off == 0) {
 		if (apu->is_under_lp_scp_recovery_flow)
 			return -EBUSY;
 
-		ret = pm_runtime_resume_and_get(power_dev);
+		ret = pm_runtime_resume_and_get(dev);
 		if (ret < 0)
 			dev_err(dev, "%s: after power on fail id=%u, ret=%d\n", __func__, id, ret);
 		dev_dbg(dev, "%s: after power on id=%u, ret=%d\n", __func__, id, ret);
 	} else if (on == 0 && off == 1) {
-		ret = pm_runtime_put_sync(power_dev);
+		ret = pm_runtime_put_sync(dev);
 		if (ret != 0)
 			dev_err(dev, "%s: after power off fail id=%u, ret=%d\n", __func__, id, ret);
 

@@ -2798,6 +2798,7 @@
 			interrupts = <GIC_SPI 629 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "apu_wdt";
 			mboxes = <&apu_mailbox 0>;
+			power-domains = <&apu_top_3>;
 			mediatek,mbox-spare-reg = <&apu_mailbox>;
 			mediatek,hw-logger = <&apusys_hw_logger>;
 			mediatek,apu-power = <&apu_top_3>;
@@ -2966,6 +2967,7 @@
 				    "RPC";
 			mediatek,mbox-spare-reg = <&apu_mailbox>;
 			memory-region = <&apu_reserve_memory>;
+			#power-domain-cells = <0>;
 		};
 
 		apusys_hw_logger: logger@19024000 {
@@ -2973,6 +2975,7 @@
 			reg = <0 0x19024000 0 0x1000>;
 			interrupts = <GIC_SPI 632 IRQ_TYPE_EDGE_RISING 0>;
 			iommus = <&apu_smmu 12>;
+			power-domains = <&apu_top_3>;
 			mediatek,mbox-spare-reg = <&apu_mailbox>;
 			mediatek,apu-power = <&apu_top_3>;
 		};

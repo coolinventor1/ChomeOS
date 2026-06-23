@@ -30,6 +30,13 @@
 #include "mtk_gem.h"
 #include "mtk_plane.h"
 
+struct mtk_crtc_commit_stats {
+	unsigned int flush_cnt;       /* total atomic_flush calls */
+	unsigned int dirty_cnt;       /* flushes that had pending plane updates */
+	unsigned int vblank_cnt;      /* vblank/page-flip completions */
+	unsigned long last_report_jiffies;
+};
+
 struct mtk_crtc_qos_ctx {
 	unsigned int last_hrt_req;
 	unsigned int last_channel_hrt_req[BW_CHANNEL_NR];
@@ -79,6 +86,9 @@ static void mtk_crtc_finish_page_flip(struct mtk_crtc *mtk_crtc)
 		drm_crtc_vblank_put(crtc);
 		mtk_crtc->event = NULL;
 		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+
+		if (mtk_crtc->commit_stats)
+			mtk_crtc->commit_stats->vblank_cnt++;
 	}
 }
 
@@ -1627,7 +1637,9 @@ static void mtk_crtc_atomic_flush(struct drm_crtc *crtc,
 				  struct drm_atomic_state *state)
 {
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_crtc_commit_stats *stats = mtk_crtc->commit_stats;
 	int i;
+	bool has_dirty = false;
 
 	if (crtc->state->color_mgmt_changed)
 		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
@@ -1636,6 +1648,32 @@ static void mtk_crtc_atomic_flush(struct drm_crtc *crtc,
 			if (!mtk_crtc->cmdq_client.chan)
 				mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state, NULL);
 		}
+
+	if (stats) {
+		for (i = 0; i < mtk_crtc->layer_nr; i++) {
+			struct mtk_plane_state *ps =
+				to_mtk_plane_state(mtk_crtc->planes[i].state);
+			if (ps->pending.dirty || ps->pending.async_dirty) {
+				has_dirty = true;
+				break;
+			}
+		}
+		stats->flush_cnt++;
+		if (has_dirty)
+			stats->dirty_cnt++;
+
+		if (time_after(jiffies, stats->last_report_jiffies + HZ)) {
+			unsigned int crtc_id = drm_crtc_index(crtc);
+
+			DRM_INFO("crtc%d commit_stats: flush=%u dirty=%u vblank=%u (per sec)\n",
+				 crtc_id, stats->flush_cnt, stats->dirty_cnt,
+				 stats->vblank_cnt);
+			stats->flush_cnt = 0;
+			stats->dirty_cnt = 0;
+			stats->vblank_cnt = 0;
+			stats->last_report_jiffies = jiffies;
+		}
+	}
 
 	mtk_crtc_update_config(mtk_crtc, !!mtk_crtc->event);
 }
@@ -1912,6 +1950,12 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	mtk_crtc->qos_ctx = devm_kzalloc(dev, sizeof(struct mtk_crtc_qos_ctx), GFP_KERNEL);
 	if (!mtk_crtc->qos_ctx)
 		return -ENOMEM;
+
+	mtk_crtc->commit_stats = devm_kzalloc(dev, sizeof(struct mtk_crtc_commit_stats),
+					       GFP_KERNEL);
+	if (!mtk_crtc->commit_stats)
+		return -ENOMEM;
+	mtk_crtc->commit_stats->last_report_jiffies = jiffies;
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (priv->all_drm_private[i])

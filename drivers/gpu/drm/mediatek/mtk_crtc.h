@@ -15,6 +15,8 @@
 #define MTK_DEFAULT_MAX_BPC	10
 #define MTK_MIN_BPC		5
 
+struct mtk_crtc_commit_stats;
+
 /**
  * struct mtk_crtc_crc - crc related information
  * @ofs: register offset of crc
@@ -114,6 +116,9 @@ struct mtk_crtc {
 	bool				sec_on;
 	/* QoS setting*/
 	struct mtk_crtc_qos_ctx		*qos_ctx;
+
+	/* commit rate statistics (debug) */
+	struct mtk_crtc_commit_stats	*commit_stats;
 };
 
 void mtk_crtc_check_fast_modeset(struct drm_crtc_state *old_crtc_state,

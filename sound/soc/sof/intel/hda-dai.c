@@ -77,12 +77,29 @@ static const struct hda_dai_widget_dma_ops *
 hda_dai_get_ops(struct snd_pcm_substream *substream, struct snd_soc_dai *cpu_dai)
 {
 	struct snd_soc_dapm_widget *w = snd_soc_dai_get_widget(cpu_dai, substream->stream);
-	struct snd_sof_widget *swidget = w->dobj.private;
+	struct snd_sof_widget *swidget;
 	struct snd_sof_dev *sdev;
 	struct snd_sof_dai *sdai;
 
+<<<<<<< HEAD   (6e2e6670f9b4feeee4b5f87c848fee384ca3b5bf CHROMIUM: Merge tag 'v6.6.140' into chromeos-6.6)
 	sdev = widget_to_sdev(w);
 
+||||||| BASE   (eac8889a3a1c81d7113cc4656b9420e84c379cf5 Linux 6.6.140)
+	sdev = widget_to_sdev(w);
+=======
+	/*
+	 * this is unlikely if the topology and the machine driver DAI links match.
+	 * But if there's a missing DAI link in topology, this will prevent a NULL pointer
+	 * dereference later on.
+	 */
+	if (!w) {
+		dev_err(cpu_dai->dev, "%s: widget is NULL\n", __func__);
+		return NULL;
+	}
+
+	sdev = widget_to_sdev(w);
+	swidget = w->dobj.private;
+>>>>>>> BRANCH (0a40c6fbd105802fbbcaadca249e0948fbf8095a Linux 6.6.141)
 	if (!swidget) {
 		dev_err(sdev->dev, "%s: swidget is NULL\n", __func__);
 		return NULL;

@@ -1456,7 +1456,13 @@ int mxc_isi_video_register(struct mxc_isi_pipe *pipe,
 	q->mem_ops = &vb2_dma_contig_memops;
 	q->buf_struct_size = sizeof(struct mxc_isi_buffer);
 	q->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+<<<<<<< HEAD   (6e2e6670f9b4feeee4b5f87c848fee384ca3b5bf CHROMIUM: Merge tag 'v6.6.140' into chromeos-6.6)
 	q->min_queued_buffers = 2;
+||||||| BASE   (eac8889a3a1c81d7113cc4656b9420e84c379cf5 Linux 6.6.140)
+	q->min_buffers_needed = 2;
+=======
+	q->min_buffers_needed = 0;
+>>>>>>> BRANCH (0a40c6fbd105802fbbcaadca249e0948fbf8095a Linux 6.6.141)
 	q->lock = &video->lock;
 	q->dev = pipe->isi->dev;
 

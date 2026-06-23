@@ -16,6 +16,23 @@
       "message": "Hi @mhiramat@google.com,\n\nWe know that it\u0027s outside the merge window for M151, but would you please help approve this urgent but trivial change? Thanks!",
       "revId": "c79b00bb843fb1293d5b352f98ae640c69a0dec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ba22bf_7b13041b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-06-23T06:00:43Z",
+      "side": 1,
+      "message": "Since this only affects the development hardwar for verification, we can push it.",
+      "revId": "c79b00bb843fb1293d5b352f98ae640c69a0dec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40fe850_701a1eda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2026-06-23T01:40:47Z",
+      "side": 1,
+      "message": "done in PS2",
+      "parentUuid": "49d13608_6f894ff9",
+      "revId": "beed94bb5a9b7035c67425b620f088c050c6fc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9052e4a7_7044de33",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-06-22T07:49:59Z",
       "side": 1,
       "message": "The patch is all ready in upstream.\n```suggestion\n(cherry picked from commit 4259cdbfc7cee53f4e9bbc4fffd7d0d2d73b26ba)\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 85
+      },
+      "revId": "beed94bb5a9b7035c67425b620f088c050c6fc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a91bb7c_d946cff2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2026-06-23T01:40:47Z",
+      "side": 1,
+      "message": "done in PS2",
+      "parentUuid": "9052e4a7_7044de33",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -71,6 +113,42 @@
       "writtenOn": "2026-06-22T07:44:26Z",
       "side": 1,
       "message": "new module maker that brings up this new vid/pid?",
+      "revId": "beed94bb5a9b7035c67425b620f088c050c6fc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c5e6ee_28e66c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2026-06-23T01:40:47Z",
+      "side": 1,
+      "message": "The module is from AZWAVE but with a different PID",
+      "parentUuid": "8a2f3194_5da2fb45",
+      "revId": "beed94bb5a9b7035c67425b620f088c050c6fc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74e973c_19f3e67c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2026-06-23T01:40:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cffe6f4b_c58b6094",
       "revId": "beed94bb5a9b7035c67425b620f088c050c6fc34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

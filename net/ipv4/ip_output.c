@@ -1467,7 +1467,12 @@ ssize_t	ip_append_page(struct sock *sk, struct flowi4 *fl4, struct page *page,
 			goto error;
 		}
 
+<<<<<<< HEAD   (60744f746e6052cb0d00a89a66ec040abea816b7 CHROMIUM: Merge tag 'v6.1.170' into chromeos-6.1)
 		skb_shinfo(skb)->flags |= SKBFL_SHARED_FRAG;
+||||||| BASE   (4931e0e1673d2592ba7ab7365a25d1248b6a41b8 Linux 6.1.170)
+=======
+		skb_shinfo(skb)->tx_flags |= SKBFL_SHARED_FRAG;
+>>>>>>> BRANCH (128a674368bf4493be63895d126ef9bc98516f4b Linux 6.1.171)
 
 		if (skb->ip_summed == CHECKSUM_NONE) {
 			__wsum csum;

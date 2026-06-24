@@ -22,6 +22,30 @@
       },
       "revId": "98b90fa60baa85751df489be589c74d0edd944e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6950c3_19bf3334",
+        "filename": "kernel/printk/printk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-06-24T04:30:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "75e8a0f9_c29bb048",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "98b90fa60baa85751df489be589c74d0edd944e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

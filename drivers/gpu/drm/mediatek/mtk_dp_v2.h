@@ -86,6 +86,23 @@ static inline int encoder_id_to_con_id(struct mtk_dp *mtk_dp,
 	}
 
 	dev_err(mtk_dp->dev, "[DPTX] fail to find the connector id by the encoder id\n");
+
+	/* ---- DEBUG: dump what we wanted vs. what exists ---- */
+	dev_err(mtk_dp->dev,
+		"[DPTX] fail to find con: want encoder_id=%d dp_mode=%d\n",
+		encoder_id, dp_mode);
+	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
+		struct mtk_dp_con *c = mtk_dp->mtk_con[i];
+
+		if (!c) {
+			dev_err(mtk_dp->dev, "[DPTX]   con[%d] = NULL\n", i);
+			continue;
+		}
+		dev_err(mtk_dp->dev,
+			"[DPTX]   con[%d]: encoder=%p encoder_id=%d dp_mode=%d port=%p video_en=%d\n",
+			i, c->encoder, c->encoder_id, c->dp_mode, c->port,
+			c->video_enable);
+	}
 	return -ENODEV;
 }
 

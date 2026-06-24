@@ -3722,6 +3722,14 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 		return;
 	}
 
+	dev_err(mtk_dp->dev,
+			"[DPTX] video_config enter: enc=%d mst=%d mode=%dx%d out_timing=%dx%d@%d\n",
+			encoder_id, mtk_dp->mst_enable,
+			mtk_dp->mode[encoder_id].hdisplay, mtk_dp->mode[encoder_id].vdisplay,
+			mtk_dp->info[encoder_id].dp_output_timing.hde,
+			mtk_dp->info[encoder_id].dp_output_timing.vde,
+			mtk_dp->info[encoder_id].dp_output_timing.frame_rate);
+
 	mtk_dp_mn_overwrite_v2(mtk_dp, encoder_id, false, 0x0, 0x8000);
 
 	vm.hactive = mtk_dp->mode[encoder_id].hdisplay;

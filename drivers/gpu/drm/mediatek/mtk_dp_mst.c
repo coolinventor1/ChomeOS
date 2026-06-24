@@ -433,6 +433,24 @@ static bool mtk_dp_mst_drv_first_stream_enable(struct mtk_dp *mtk_dp)
 	return video_enable_count == 0;
 }
 
+static inline bool mst_payload_gate_dbg(struct mtk_dp *mtk_dp,
+							struct drm_dp_mst_topology_state *mst_state, int encoder_id,
+							const char *where)
+{
+	bool gate = (mst_state->payload_mask >> encoder_id) & 0x1;
+	int con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+	struct drm_dp_mst_atomic_payload *p = (con_id >= 0) ?
+				drm_atomic_get_mst_payload_state(mst_state,
+				mtk_dp->mtk_con[con_id]->port) : NULL;
+
+	dev_err(mtk_dp->dev,
+			"[DPTX] %s: enc_id=%d mask=0x%x gate=%d con_id=%d vcpi=%d %s\n",
+			where, encoder_id, mst_state->payload_mask, gate, con_id,
+			p ? p->vcpi : -1,
+			(p && (p->vcpi - 1 != encoder_id)) ? "VCPI_MISMATCH!!" : "");
+	return gate;
+}
+
 static void mtk_dp_mst_payload_debug(struct mtk_dp *mtk_dp)
 {
 	int con_id = 0;
@@ -448,7 +466,7 @@ static void mtk_dp_mst_payload_debug(struct mtk_dp *mtk_dp)
 	}
 
 	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
-		if ((mst_state->payload_mask >> encoder_id) & 0x1) {
+		if (mst_payload_gate_dbg(mtk_dp, mst_state, encoder_id, "payload_dbg")) {
 			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 			if (con_id < 0)
 				continue;
@@ -486,38 +504,41 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_i
 	if (mtk_dp_mst_drv_first_stream_enable(mtk_dp))
 		mtk_dp_mst_hal_reset_payload(mtk_dp);
 
-	con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-	if (con_id < 0)
-		return;
+        /* DEBUG: print payload_mask gate / VCPI mismatch (log only, does not gate) */
+        mst_payload_gate_dbg(mtk_dp, mst_state, encoder_id, "update_vcp");
 
-	dev_err(mtk_dp->dev, "[DPTX] %d\n", con_id);
+        con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+        if (con_id < 0)
+                return;
 
-	payload = drm_atomic_get_mst_payload_state(mst_state,
-				mtk_dp->mtk_con[con_id]->port);
-	if (IS_ERR_OR_NULL(payload)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst payload state!\n");
-		return;
-	}
+        dev_err(mtk_dp->dev, "[DPTX] %d\n", con_id);
 
-	start_slot = payload->vc_start_slot;
-	end_slot = start_slot + payload->time_slots;
+        payload = drm_atomic_get_mst_payload_state(mst_state,
+                                mtk_dp->mtk_con[con_id]->port);
+        if (IS_ERR_OR_NULL(payload)) {
+                dev_err(mtk_dp->dev, "[DPTX] fail to get mst payload state!\n");
+                return;
+        }
 
-	mtk_dp_mst_hal_set_mtp_size(mtk_dp, encoder_id, payload->time_slots);
+        start_slot = payload->vc_start_slot;
+        end_slot = start_slot + payload->time_slots;
 
-	dev_err(mtk_dp->dev,
-		    "[DPTX] Start allocate VCPI %d, start slot %d, end slot %d\n",
-		    payload->vcpi, start_slot, end_slot - 1);
-	/* reg_vc_payload_timeslot */
-	if (payload->vcpi < 1 || payload->vcpi > DP_ENCODER_NUM) {
-		dev_err(mtk_dp->dev, "[DPTX] Invalid VCPI, vcpi %d\n", payload->vcpi);
-	} else if ((start_slot > 64) || (end_slot > 64)) {
-		dev_err(mtk_dp->dev, "[DPTX] Invalid slot region, start_slot %d, end_slot %d\n",
-			start_slot, end_slot);
-	} else {
-		mtk_dp_mst_hal_set_timeslot(mtk_dp, encoder_id,
-					    start_slot, end_slot, payload->vcpi);
-		mtk_dp_mst_hal_set_id_buf(mtk_dp, encoder_id, payload->vcpi);
-	}
+        mtk_dp_mst_hal_set_mtp_size(mtk_dp, encoder_id, payload->time_slots);
+
+        dev_err(mtk_dp->dev,
+                    "[DPTX] Start allocate VCPI %d, start slot %d, end slot %d\n",
+                    payload->vcpi, start_slot, end_slot - 1);
+        /* reg_vc_payload_timeslot */
+        if (payload->vcpi < 1 || payload->vcpi > DP_ENCODER_NUM) {
+                dev_err(mtk_dp->dev, "[DPTX] Invalid VCPI, vcpi %d\n", payload->vcpi);
+        } else if ((start_slot > 64) || (end_slot > 64)) {
+                dev_err(mtk_dp->dev, "[DPTX] Invalid slot region, start_slot %d, end_slot %d\n",
+                        start_slot, end_slot);
+        } else {
+                mtk_dp_mst_hal_set_timeslot(mtk_dp, encoder_id,
+                                            start_slot, end_slot, payload->vcpi);
+                mtk_dp_mst_hal_set_id_buf(mtk_dp, encoder_id, payload->vcpi);
+        }
 
 	mtk_dp_mst_hal_vcp_table_update(mtk_dp);
 }
@@ -1358,6 +1379,16 @@ static struct drm_encoder *mtk_dp_mst_connector_atomic_best_encoder(struct drm_c
 
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
+
+	/* ---- DEBUG ---- */
+	{
+		struct drm_connector_state *cs =
+			state ? drm_atomic_get_new_connector_state(state, connector) : NULL;
+		dev_err(mtk_dp->dev,
+			"[DPTX] best_encoder enter: con[%d] cached_enc=%p cached_id=%d state=%p crtc=%p\n",
+			mtk_dp_con_id(mtk_dp, mtk_con), mtk_con->encoder,
+			mtk_con->encoder_id, state, cs ? cs->crtc : NULL);
+	}
 
 	if (mtk_con->encoder)
 		return mtk_con->encoder;

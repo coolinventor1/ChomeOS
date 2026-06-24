@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f00e4b9_6e25b36f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4017543
+      },
+      "writtenOn": "2026-06-24T08:29:44Z",
+      "side": 1,
+      "message": "Hi @hikalium@chromium.org, kindly take a look and let us know your review comments!",
+      "revId": "8e23c5582db90bb9d3758f1d2f4582ecc3c10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

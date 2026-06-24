@@ -433,6 +433,61 @@ static bool mtk_dp_mst_drv_first_stream_enable(struct mtk_dp *mtk_dp)
 	return video_enable_count == 0;
 }
 
+static inline bool mst_payload_gate_dbg(struct mtk_dp *mtk_dp,
+							struct drm_dp_mst_topology_state *mst_state, int encoder_id,
+							const char *where)
+{
+	bool gate = (mst_state->payload_mask >> encoder_id) & 0x1;
+	int con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+	struct drm_dp_mst_atomic_payload *p = (con_id >= 0) ?
+				drm_atomic_get_mst_payload_state(mst_state,
+				mtk_dp->mtk_con[con_id]->port) : NULL;
+
+	dev_err(mtk_dp->dev,
+			"[DPTX] %s: enc_id=%d mask=0x%x gate=%d con_id=%d vcpi=%d %s\n",
+			where, encoder_id, mst_state->payload_mask, gate, con_id,
+			p ? p->vcpi : -1,
+			(p && (p->vcpi - 1 != encoder_id)) ? "VCPI_MISMATCH!!" : "");
+	return gate;
+}
+
+static void mtk_dp_mst_payload_debug(struct mtk_dp *mtk_dp)
+{
+	int con_id = 0;
+	u16 start_slot, end_slot;
+	struct drm_dp_mst_atomic_payload *payload = NULL;
+	struct drm_dp_mst_topology_state *mst_state;
+	int encoder_id;
+
+	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
+	if (IS_ERR(mst_state)) {
+		dev_err(mtk_dp->dev, "payload_debug, fail to get mst topology state!\n");
+		return;
+	}
+
+	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+		if (mst_payload_gate_dbg(mtk_dp, mst_state, encoder_id, "payload_dbg")) {
+			con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+			if (con_id < 0)
+				continue;
+
+			dev_err(mtk_dp->dev, "payload_debug, con id:%d\n", con_id);
+
+			payload = drm_atomic_get_mst_payload_state(mst_state,
+						mtk_dp->mtk_con[con_id]->port);
+			if (payload) {
+				start_slot = payload->vc_start_slot;
+				end_slot = start_slot + payload->time_slots;
+
+				dev_err(mtk_dp->dev, "payload_debug, encoder:%d, Start allocate VCPI %d, start slot %d, end slot %d\n",
+					encoder_id, payload->vcpi, start_slot, end_slot - 1);
+			} else {
+				dev_err(mtk_dp->dev, "payload_debug, payload is NULL\n");
+			}
+		}
+	}
+}
+
 static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_id)
 {
 	int con_id = 0;
@@ -449,7 +504,7 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_i
 	if (mtk_dp_mst_drv_first_stream_enable(mtk_dp))
 		mtk_dp_mst_hal_reset_payload(mtk_dp);
 
-	if ((mst_state->payload_mask >> encoder_id) & 0x1) {
+	if (mst_payload_gate_dbg(mtk_dp, mst_state, encoder_id, "update_vcp")) {
 		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 		if (con_id < 0)
 			return;
@@ -1285,6 +1340,16 @@ static struct drm_encoder *mtk_dp_mst_connector_atomic_best_encoder(struct drm_c
 
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
+
+	/* ---- DEBUG ---- */
+	{
+		struct drm_connector_state *cs =
+			state ? drm_atomic_get_new_connector_state(state, connector) : NULL;
+		dev_err(mtk_dp->dev,
+			"[DPTX] best_encoder enter: con[%d] cached_enc=%p cached_id=%d state=%p crtc=%p\n",
+			mtk_dp_con_id(mtk_dp, mtk_con), mtk_con->encoder,
+			mtk_con->encoder_id, state, cs ? cs->crtc : NULL);
+	}
 
 	if (mtk_con->encoder)
 		return mtk_con->encoder;

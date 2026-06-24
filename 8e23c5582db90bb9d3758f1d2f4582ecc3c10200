@@ -50,6 +50,23 @@
       "message": "Per mentioned in Chat, please drop an email to chromeos-kernel-stability-team@google.com for clarification?\n\nWe usually land kernel patches when merge window opens.\n(https://developers.google.com/chromeos/software/kernel-branch-merge-control)\n(go/cros-kernel-merge-control)",
       "revId": "8e23c5582db90bb9d3758f1d2f4582ecc3c10200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d75121c_70c9f2e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-24T10:03:53Z",
+      "side": 1,
+      "message": "The commit message of the whole series doesn\u0027t look good to me.\n\nThe order of Signed-off-by lines matters and it seems you modify the commit message without preserving the order.\n\n\nThe commit message should be:\n\n[Part 1: The original commit messages.]\n[Part 2: Your conflict resolution, or note, or etc.]\n[Part 3: Tags, like Change-Id and your Signed-off-by, and etc.]",
+      "revId": "8e23c5582db90bb9d3758f1d2f4582ecc3c10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

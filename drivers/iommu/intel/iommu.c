@@ -4702,6 +4702,7 @@ static void quirk_iommu_igfx(struct pci_dev *dev)
 	disable_igfx_iommu = 1;
 }
 
+<<<<<<< HEAD   (cf8b1878ade2f2620c7e5bccd0305e477eaffb4a CHROMIUM: Merge tag 'v6.12.90' into chromeos-6.12)
 static void quirk_iommu_ipu(struct pci_dev *dev)
 {
 	if (!IS_INTEL_IPU(dev))
@@ -4713,6 +4714,11 @@ static void quirk_iommu_ipu(struct pci_dev *dev)
 	pci_info(dev, "Passthrough IOMMU for integrated Intel IPU\n");
 	dmar_map_ipu = 0;
 }
+||||||| BASE   (2538fbeff8a94ee2b54eb09d92209e24a1e650d4 Linux 6.12.90)
+=======
+/* Q35 integrated gfx dmar support is totally busted. */
+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x29b2, quirk_iommu_igfx);
+>>>>>>> BRANCH (c4ffbe29c40ed851601bce640d5ead48eaaae08d Linux 6.12.91)
 
 /* G4x/GM45 integrated gfx dmar support is totally busted. */
 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2a40, quirk_iommu_igfx);

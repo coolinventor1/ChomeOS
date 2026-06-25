@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa40ce3_f22b9560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-25T07:57:02Z",
+      "side": 1,
+      "message": "I\u0027d give my CR+2 in advance. Please only submit the series (via CQ+2) when the merge window opens. The upcoming merge window opens at Mon, Jun 29, 2026 (Pacific Time).",
+      "revId": "9dfa83b8db9bde344321ef6ed896e92e8adea68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -29,12 +29,16 @@
 #include <drm/drm_print.h>
 #include <sound/hdmi-codec.h>
 #include <linux/pm_runtime.h>
+#include <linux/string.h>
 
 #include <crypto/hash.h>
 #include <drm/display/drm_hdcp_helper.h>
 
 #define EDID_R_BURST_NUM 16
 #define DDC_FIFO_DEPTH 32
+
+#define IT61620_HDMI_AFE_TABLE_SIZE	4
+#define IT61620_HDMI_AFE_VAL_COUNT	24
 
 #define MIPIRX_I2C_ADDRESS (0x78 >> 1)
 #define TX_I2C_ADDRESS (0xC0 >> 1)
@@ -544,6 +548,10 @@ struct it61620 {
 	struct mipi_dsi_device *dsi;
 
 	struct it61620_mipirx mipirx_config;
+
+	/* DT overrides for hdmi_afe[].afe_val (full 24-byte table per entry) */
+	unsigned int hdmi_afe_dt_val[IT61620_HDMI_AFE_TABLE_SIZE][IT61620_HDMI_AFE_VAL_COUNT];
+	bool hdmi_afe_dt_override[IT61620_HDMI_AFE_TABLE_SIZE];
 
 	struct videomode vm;
 
@@ -1209,9 +1217,11 @@ static const struct it61620_hdmi_afe_setting hdmi_afe[4] = {
 
 static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 {
-	int i;
+	int i, afe_idx;
 	unsigned int reg_ofset;
 	const struct it61620_hdmi_afe_setting *afe;
+	struct drm_device *drm = it61620->drm;
+	u8 afe_val[ARRAY_SIZE(hdmi_afe[0].afe_val)];
 
 	it61620_hdmi_reg_set(it61620, TX_REG_AFE30, 0x1F, 0x07);
 	it61620_hdmi_reg_write(it61620, TX_REG_AFEE9, 0x10);
@@ -1221,12 +1231,33 @@ static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 	it61620_hdmi_reg_write(it61620, TX_REG_AFE35, 0x00);
 	it61620_hdmi_reg_write(it61620, TX_REG_AFEE9, 0x10);
 
-	for (i = 0; i < sizeof(hdmi_afe); i++) {
-		if (clock > hdmi_afe[i].clock || hdmi_afe[i].clock == 0)
+	for (afe_idx = 0; afe_idx < ARRAY_SIZE(hdmi_afe); afe_idx++) {
+		if (clock > hdmi_afe[afe_idx].clock ||
+		    hdmi_afe[afe_idx].clock == 0)
 			break;
 	}
 
-	afe = &hdmi_afe[i];
+	afe = &hdmi_afe[afe_idx];
+	if (it61620->hdmi_afe_dt_override[afe_idx]) {
+		dev_warn(it61620->dev,
+			 "HDMI AFE: using device tree afe_val for table entry %d (clock threshold %u KHz)\n",
+			 afe_idx, afe->clock);
+		for (i = 0; i < IT61620_HDMI_AFE_VAL_COUNT; i++) {
+			afe_val[i] = it61620->hdmi_afe_dt_val[afe_idx][i];
+			if (afe_val[i] != (afe->afe_val[i] & 0xFF))
+				drm_dbg(drm,
+					"HDMI AFE afe_idx=%d afe_val[%d] default 0x%02x -> dt 0x%02x\n",
+					afe_idx, i, afe->afe_val[i] & 0xFF,
+					afe_val[i]);
+		}
+	} else {
+		for (i = 0; i < IT61620_HDMI_AFE_VAL_COUNT; i++)
+			afe_val[i] = afe->afe_val[i];
+	}
+
+	drm_dbg(drm,
+		"HDMI AFE setup: clock=%d KHz afe_idx=%d afe_val=%*ph\n",
+		clock, afe_idx, (int)sizeof(afe_val), afe_val);
 
 	it61620_hdmi_reg_write(it61620, TX_REG_AFE0E, 0xF0);
 
@@ -1249,7 +1280,7 @@ static void it61620_hdmi_setup_afe(struct it61620 *it61620, int clock)
 	it61620_hdmi_reg_set(it61620, TX_REG_TXDRV_CTRL, 0x02, afe->hs);
 
 	for (i = 0, reg_ofset = 0x280; reg_ofset <= 0x297; reg_ofset++)
-		it61620_hdmi_reg_write(it61620, reg_ofset, afe->afe_val[i++]);
+		it61620_hdmi_reg_write(it61620, reg_ofset, afe_val[i++]);
 
 	it61620_hdmi_reg_set(it61620, TX_REG_INT_MASK3, B_TMDS_STB_CHG,
 			     B_TMDS_STB_CHG);
@@ -2945,12 +2976,62 @@ static void it61620_detach_dsi(struct it61620 *it61620)
 	mipi_dsi_detach(it61620->dsi);
 }
 
+static const struct {
+	const char *prop;
+	int idx;
+} it61620_hdmi_afe_dt_props[] = {
+	{ "ite,hdmi-afe-high-375", 0 },
+	{ "ite,hdmi-afe-high-340", 1 },
+	{ "ite,hdmi-afe-mid", 2 },
+	{ "ite,hdmi-afe-low", 3 },
+};
+
+static void it61620_dt_read_hdmi_afe_val(struct it61620 *it61620,
+					 const char *prop, int idx)
+{
+	struct device *dev = it61620->dev;
+	struct device_node *np = dev->of_node;
+	u32 vals[IT61620_HDMI_AFE_VAL_COUNT];
+	int count, i, ret;
+
+	if (idx < 0 || idx >= IT61620_HDMI_AFE_TABLE_SIZE)
+		return;
+
+	count = of_property_count_elems_of_size(np, prop, sizeof(u32));
+	if (count <= 0)
+		return;
+
+	if (count != IT61620_HDMI_AFE_VAL_COUNT) {
+		dev_warn(dev, "%s: expected %d values, got %d\n",
+			 prop, IT61620_HDMI_AFE_VAL_COUNT, count);
+		return;
+	}
+
+	ret = of_property_read_u32_array(np, prop, vals, count);
+	if (ret) {
+		dev_warn(dev, "%s: failed to read property (%d)\n", prop, ret);
+		return;
+	}
+
+	for (i = 0; i < count; i++) {
+		if (vals[i] > 0xFF)
+			dev_warn(dev, "%s[%d]: value 0x%x truncated to 0x%02x\n",
+				 prop, i, vals[i], vals[i] & 0xFF);
+		it61620->hdmi_afe_dt_val[idx][i] = vals[i] & 0xFF;
+	}
+
+	it61620->hdmi_afe_dt_override[idx] = true;
+	dev_warn(dev, "%s: HDMI AFE table entry %d override loaded from device tree\n",
+		 prop, idx);
+}
+
 static unsigned int it61620_parse_dt(struct it61620 *it61620)
 {
 	struct device *dev = it61620->dev;
 	struct device_node *np = it61620->dev->of_node;
 
 	u32 num_lanes = 0;
+	int i;
 
 	it61620->en_audio = true;
 	it61620->mipirx_config.lane_num = 4;
@@ -2963,6 +3044,18 @@ static unsigned int it61620_parse_dt(struct it61620 *it61620)
 			"cannot read dsi-lanes reg property\n");
 
 	dev_dbg(dev, "num_lanes = %x\n", num_lanes);
+
+	/*
+	 * Optional full afe_val[24] overrides (see ite-it61620-hdmi-afe.dts.example):
+	 *   ite,hdmi-afe-high-375 -> hdmi_afe[0], clock > 375 MHz
+	 *   ite,hdmi-afe-high-340 -> hdmi_afe[1], 340 MHz < clock <= 375 MHz
+	 *   ite,hdmi-afe-mid      -> hdmi_afe[2], 150 MHz < clock <= 340 MHz
+	 *   ite,hdmi-afe-low      -> hdmi_afe[3], clock <= 150 MHz
+	 */
+	for (i = 0; i < ARRAY_SIZE(it61620_hdmi_afe_dt_props); i++)
+		it61620_dt_read_hdmi_afe_val(it61620,
+					     it61620_hdmi_afe_dt_props[i].prop,
+					     it61620_hdmi_afe_dt_props[i].idx);
 
 	return 0;
 }

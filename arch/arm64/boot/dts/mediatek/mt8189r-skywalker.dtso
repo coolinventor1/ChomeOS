@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2026 MediaTek Inc.
+ */
+/dts-v1/;
+/plugin/;
+
+&cpuhvfs {
+	proc2-supply = <&mt6319_8_vbuck1>; //B
+};

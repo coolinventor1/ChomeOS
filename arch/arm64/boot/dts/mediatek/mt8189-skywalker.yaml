@@ -4,6 +4,11 @@ DEFAULT: {}
 skywalker:
   dtb:
     mt8189-skywalker.dtb: {}
+  dtbo:
+    mt8189r-skywalker.dtbo:
+      fw_config:
+        mask:  0x8000000000000000
+        value: 0x8000000000000000
 
 anakin:
   dtb:

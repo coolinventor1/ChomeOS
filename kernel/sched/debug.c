@@ -340,7 +340,27 @@ static unsigned long fair_server_period_min = (100) * NSEC_PER_USEC;     /* 100 
 static int sched_fair_server_write(long cpu, u64 period, u64 runtime)
 {
 	struct rq *rq = cpu_rq(cpu);
+<<<<<<< HEAD   (7b74924ef6cb02ab5ced4536efab7cae4370597a CHROMIUM: Change to branch owners)
 	int ret = 0;
+||||||| BASE   (444b39ef6108313e8452010b22aaba588e8fb92b Linux 6.12.74)
+	u64 runtime, period;
+	size_t err;
+	int retval;
+	u64 value;
+
+	err = kstrtoull_from_user(ubuf, cnt, 10, &value);
+	if (err)
+		return err;
+=======
+	u64 runtime, period;
+	int retval = 0;
+	size_t err;
+	u64 value;
+
+	err = kstrtoull_from_user(ubuf, cnt, 10, &value);
+	if (err)
+		return err;
+>>>>>>> BRANCH (c1924e059c728edf4138c6343fafb2c6d234ac35 Linux 6.12.75)
 
 	scoped_guard (rq_lock_irqsave, rq) {
 
@@ -352,7 +372,15 @@ static int sched_fair_server_write(long cpu, u64 period, u64 runtime)
 			dl_server_stop(&rq->fair_server);
 		}
 
+<<<<<<< HEAD   (7b74924ef6cb02ab5ced4536efab7cae4370597a CHROMIUM: Change to branch owners)
 		ret = dl_server_apply_params(&rq->fair_server, runtime, period, 0);
+||||||| BASE   (444b39ef6108313e8452010b22aaba588e8fb92b Linux 6.12.74)
+		retval = dl_server_apply_params(&rq->fair_server, runtime, period, 0);
+		if (retval)
+			cnt = retval;
+=======
+		retval = dl_server_apply_params(&rq->fair_server, runtime, period, 0);
+>>>>>>> BRANCH (c1924e059c728edf4138c6343fafb2c6d234ac35 Linux 6.12.75)
 
 		if (!runtime)
 			printk_deferred("Fair server disabled in CPU %d, system may crash due to starvation.\n",
@@ -360,6 +388,9 @@ static int sched_fair_server_write(long cpu, u64 period, u64 runtime)
 
 		if (rq->cfs.h_nr_queued)
 			dl_server_start(&rq->fair_server);
+
+		if (retval < 0)
+			return retval;
 	}
 
 	return ret;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22499b2_0ad9d56b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-26T03:59:11Z",
+      "side": 1,
+      "message": "To be clear, I\u0027d pause reviewing the series by this CL.  Please address comments and mark them as resolved.",
+      "revId": "7cfc9aeb597285a7a8a5eb79c2cad61d4393f63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

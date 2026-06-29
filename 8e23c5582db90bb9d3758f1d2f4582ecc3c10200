@@ -121,6 +121,42 @@
       "parentUuid": "9d75121c_70c9f2e2",
       "revId": "8e23c5582db90bb9d3758f1d2f4582ecc3c10200",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7a3ae8_f3baaee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-06-29T06:32:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5feb3564_80f52911",
+      "revId": "8e23c5582db90bb9d3758f1d2f4582ecc3c10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83367022_faa8259d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-06-29T06:32:11Z",
+      "side": 1,
+      "message": "Done. I have updated the commit messages across the entire series to strictly follow the requested structure: original messages/tags first, followed by backport notes where applicable, and ending with the tracking metadata (Change-Id and signatures). Please take another look when you have a chance. Thanks",
+      "parentUuid": "9d75121c_70c9f2e2",
+      "revId": "8e23c5582db90bb9d3758f1d2f4582ecc3c10200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

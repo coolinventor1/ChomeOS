@@ -2834,6 +2834,39 @@ u32 mtk_dp_dsc_cal_clock_v2(struct drm_display_mode *mode)
 	return pixel_clock;
 }
 
+/*
+ * Count *other* connectors that currently hold a DSC decompression ref on the
+ * same aux device. Aligns with i915 intel_dp_dsc_aux_ref_count: the ref-count
+ * key is the aux (the device that decompresses / passes through), NOT the
+ * encoder. Daisy-chained sinks that decompress at different devices therefore
+ * get independent counts and never wrongly skip each other.
+ */
+static int mtk_dp_dsc_aux_ref_count_v2(struct mtk_dp *mtk_dp,
+									 enum dp_encoder_id cur_id,
+									 struct drm_dp_aux *aux)
+{
+	int cur_con_id = encoder_id_to_con_id(mtk_dp, cur_id, DRM_DP_MST);
+	int ref = 0;
+	u8 i;
+
+	if (!aux)
+		return 0;
+
+	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
+		struct mtk_dp_con *c = mtk_dp->mtk_con[i];
+
+		if (!c || i == cur_con_id)
+			continue;
+		if (c->dp_mode != DRM_DP_MST)
+			continue;
+		if (!c->dsc_decompression_enabled)
+			continue;
+		if (c->dsc_aux == aux)
+			ref++;
+	}
+	return ref;
+}
+
 static int set_dsc_decompression_flag_v2(struct drm_dp_aux *aux, u8 flag, bool set)
 {
 	int err;
@@ -3691,6 +3724,60 @@ static void mtk_dp_verify_clock_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	dev_err(mtk_dp->dev, "[DPTX] [%d] audio M:0x%llx, fs:%llu\n", encoder_id, m, fs);
 }
 
+/**
+ * mtk_dp_sink_dsc_disable_v2 - Disable DSC decompression flag on sink/branch DPCD
+ * @mtk_dp: DP driver context
+ * @encoder_id: Encoder ID to disable DSC for
+ *
+ * This function writes to DPCD registers (not hardware registers).
+ * It's different from mtk_dp_dsc_disable_v2() which controls DSC hardware.
+ *
+ * Handles both SST and MST with proper mode detection (passthrough/branch/sink-only)
+ */
+static void mtk_dp_sink_dsc_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+{
+	int con_id;
+
+	if (mtk_dp->mst_enable) {
+		struct mtk_dp_con *con;
+		struct drm_dp_mst_port *port;
+		struct drm_dp_aux *dsc_aux;
+
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
+
+		con     = mtk_dp->mtk_con[con_id];
+		port    = con->port;
+		dsc_aux = con->dsc_aux;
+
+		if (!con->dsc_decompression_enabled)
+			return;   /* we don't hold a ref, nothing to clear */
+
+		con->dsc_decompression_enabled = 0;   /* release our ref first */
+
+		/*
+		 * Align with i915 intel_dp_sink_disable_decompression(): gate on the
+		 * decompression aux only. When we are the last user of it, clear both
+		 * the decompression flag and (if any) the upstream passthrough flag.
+		 */
+		if (dsc_aux &&
+			mtk_dp_dsc_aux_ref_count_v2(mtk_dp, encoder_id, dsc_aux) == 0) {
+			set_dsc_decompression_flag_v2(dsc_aux,
+										DP_DECOMPRESSION_EN, false);
+
+			if (port && port->passthrough_aux)
+				set_dsc_decompression_flag_v2(port->passthrough_aux,
+											DP_DSC_PASSTHROUGH_EN, false);
+		}
+	} else {
+		/* SST: only sink decompression */
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+									DP_DECOMPRESSION_EN, false);
+	}
+}
+
 void mtk_dp_video_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	dev_err(mtk_dp->dev, "[DPTX] Output Video[%d] enable\n", encoder_id);
@@ -3707,15 +3794,18 @@ void mtk_dp_video_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id enc
 	mtk_dp_stop_sent_sdp_v2(mtk_dp, encoder_id);
 	mtk_dp_sdp_path_reset_v2(mtk_dp, encoder_id);
 
+	/* Disable DSC hardware */
 	mtk_dp_dsc_disable_v2(mtk_dp, encoder_id);
+
+	/* Disable DSC DPCD flags (passthrough and decompression) */
+	mtk_dp_sink_dsc_disable_v2(mtk_dp, encoder_id);
 }
 
 static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	struct dp_timing_parameter *dp_timing = &mtk_dp->info[encoder_id].dp_output_timing;
 	struct videomode vm = {0};
-	int con_id, enc_id;
-	bool mst_dsc = false;
+	int con_id;
 
 	if (!mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] %s, DP is not ready\n", __func__);
@@ -3791,15 +3881,46 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 	}
 
 	if (mtk_dp->mst_enable) {
+		struct mtk_dp_con *con;
+		struct drm_dp_mst_port *port;
+		struct drm_dp_aux *dsc_aux;
+
 		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 		if (con_id < 0)
 			return;
 
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
+		con     = mtk_dp->mtk_con[con_id];
+		port    = con->port;
+		dsc_aux = con->dsc_aux;
+
+		/*
+		 * Align with i915: the DSC mode (passthrough / branch-decomp /
+		 * sink-only) is encoded by drm_dp_mst_dsc_aux_for_port() into two
+		 * aux pointers. Ref-count each aux so that when several streams
+		 * share the same decompression/passthrough device, only the first
+		 * user writes the DPCD flag.
+		 */
+		if (mtk_dp->dsc_enable[encoder_id] && !con->dsc_decompression_enabled) {
+			/*
+			 * Align with i915 intel_dp_sink_enable_decompression(): gate on
+			 * the decompression aux only. When we are the first user of it,
+			 * set the upstream passthrough flag (if any) then the
+			 * decompression flag.
+			 */
+			if (dsc_aux &&
+				mtk_dp_dsc_aux_ref_count_v2(mtk_dp, encoder_id, dsc_aux) == 0) {
+				if (port && port->passthrough_aux)
+					set_dsc_decompression_flag_v2(port->passthrough_aux,
+												DP_DSC_PASSTHROUGH_EN, true);
+
+				set_dsc_decompression_flag_v2(dsc_aux,
+											DP_DECOMPRESSION_EN, true);
+			}
+
+			con->dsc_decompression_enabled = 1;   /* take ref */
+		}
 	} else {
+		/* SST: only sink decompression */
 		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
 			set_dsc_decompression_flag_v2(&mtk_dp->aux,
 						      DP_DECOMPRESSION_EN,

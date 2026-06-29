@@ -912,40 +912,60 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 
 	need_pbn = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode, bpp, false);
 	slots = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp, dfixed_trunc(mst_state->pbn_div), need_pbn);
-	if (slots && (slots * dfixed_trunc(mst_state->pbn_div)) < valid_pbn &&
-		slots * dfixed_trunc(mst_state->pbn_div) < mtk_con->port->full_pbn) {
+	if (slots && (slots * dfixed_trunc(mst_state->pbn_div)) <= valid_pbn) {
 		*dsc = false;
 		ret = MODE_OK;
 		goto end;
 	}
 
 	if (mtk_dp->data->dsc_support &&
-		drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap) &&
+		mtk_con->dsc_aux &&
 		drm_dp_sink_supports_fec(mtk_con->fec_cap) &&
-		drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd)
-		) {
+		drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd)) {
+
 		/* DSC only support RGB 8bit now */
 		need_pbn = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode,
 			mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT), true);
 		slots = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp,
 					dfixed_trunc(mst_state->pbn_div), need_pbn);
-		if (slots && (slots * dfixed_trunc(mst_state->pbn_div)) < valid_pbn &&
-			slots * dfixed_trunc(mst_state->pbn_div) < mtk_con->port->full_pbn) {
-			*dsc = true;
-			ret = MODE_OK;
+
+		/* compressed first hop must fit */
+		if (!(slots && (slots * dfixed_trunc(mst_state->pbn_div)) <= valid_pbn))
+			goto end;
+
+		if (mtk_con->dsc_aux == &mtk_con->port->aux) {
+			/* sink decompresses -> branch->sink carries COMPRESSED data;
+			 * since valid_pbn here is the per-sink share (total/sink_count)
+			 * and does NOT include port->full_pbn, the compressed first hop
+			 * must be checked against full_pbn explicitly
+			 */
+			if (slots * dfixed_trunc(mst_state->pbn_div) <= (int)mtk_con->port->full_pbn) {
+				*dsc = true;
+				ret = MODE_OK;
+			}
+		} else {
+			/* upstream decompresses (incl. Synaptics quirk) -> branch->sink
+			 * is uncompressed, must fit port->full_pbn */
+			int need_pbn_uncomp = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode, bpp, false);
+
+			if (need_pbn_uncomp <= (int)mtk_con->port->full_pbn) {
+				*dsc = true;
+				ret = MODE_OK;
+			}
 		}
 	}
 
 end:
 	dev_err(mtk_dp->dev,
-		    "[DPTX] Connector[%d] pbn_div:%d, slots:%d, valid_pbn:%d, need_pbn:%d, dsc:%d, "
-		    "port_full:%d, ret:%d, fec1:%d, fec2:%d, supprt_dsc:%d\n",
-		    mtk_dp_con_id(mtk_con->mtk_dp, mtk_con),
-		    dfixed_trunc(mst_state->pbn_div), slots, valid_pbn, need_pbn, *dsc,
-		    mtk_con->port->full_pbn, ret,
-		    drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap),
-		    drm_dp_sink_supports_fec(mtk_con->fec_cap),
-		    drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd));
+			"[DPTX] Connector[%d] pbn_div:%d, slots:%d, valid_pbn:%d, need_pbn:%d, dsc:%d, "
+			"port_full:%d, ret:%d, dsc_aux:%p, sink_decomp:%d, con_fec:%d, con_dsc:%d\n",
+			mtk_dp_con_id(mtk_con->mtk_dp, mtk_con),
+			dfixed_trunc(mst_state->pbn_div), slots, valid_pbn, need_pbn, *dsc,
+			mtk_con->port->full_pbn, ret,
+			mtk_con->dsc_aux,
+			mtk_con->dsc_aux == &mtk_con->port->aux,   /* 1=sink decompression, 0=upstream decompression */
+			drm_dp_sink_supports_fec(mtk_con->fec_cap),
+			drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd));
 
 	return ret;
 }
@@ -1176,7 +1196,14 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	}
 
 	bpp = mtk_dp_color_get_bpp_v2(mtk_dp->info[id].format, mtk_dp->info[id].depth);
-	mtk_dp_mst_drv_check_mode(mtk_dp, mtk_dp->mtk_con[con_id], &crtc_state->adjusted_mode, bpp, &dsc);
+	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_dp->mtk_con[con_id], &crtc_state->adjusted_mode, bpp, &dsc);
+
+	if (ret != MODE_OK) {
+		dev_err(mtk_dp->dev,
+				"[DPTX] bridge[%d] mode check failed, status:%d\n", id, ret);
+		ret = -ENOSPC;
+		goto fail;
+	}
 
 	if (dsc)
 		bpp = mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT);

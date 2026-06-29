@@ -16,6 +16,23 @@
       "message": "LGTM, but will wait until next week for the merge window to open in order to land this patch, thanks!",
       "revId": "87db7c4ab3a819211d0cd519d7464ae57eb94c0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6431f3b8_68591639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-06-29T21:11:00Z",
+      "side": 1,
+      "message": "Please review now that kernel review window is open, thanks!",
+      "revId": "87db7c4ab3a819211d0cd519d7464ae57eb94c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

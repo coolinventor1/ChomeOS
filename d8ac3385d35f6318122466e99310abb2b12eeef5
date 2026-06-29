@@ -34,6 +34,24 @@
       "parentUuid": "8c9ba9bf_2f8f6a53",
       "revId": "d8ac3385d35f6318122466e99310abb2b12eeef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318b6fb1_d735a6d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-06-29T10:43:13Z",
+      "side": 1,
+      "message": "Apologies for the oversight. I\u0027ve rolled back the patches.",
+      "parentUuid": "621c4056_7be3b0c4",
+      "revId": "d8ac3385d35f6318122466e99310abb2b12eeef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I\u0027d give my CR+2 in advance.  Please only submit the series (via CQ+2) when the merge window opens.  The upcoming merge window opens at Mon, Jun 29, 2026 (Pacific Time).",
       "revId": "d8ac3385d35f6318122466e99310abb2b12eeef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621c4056_7be3b0c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-06-29T09:27:48Z",
+      "side": 1,
+      "message": "It seems you didn\u0027t read the message.",
+      "parentUuid": "8c9ba9bf_2f8f6a53",
+      "revId": "d8ac3385d35f6318122466e99310abb2b12eeef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

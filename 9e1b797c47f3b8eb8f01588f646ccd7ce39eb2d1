@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152cea7b_78f90f1a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-06-30T07:24:37Z",
+      "side": 1,
+      "message": "This is horribly not standardized among drivers, but it seems to be more common to return `-ETIMEDOUT`, at least when the error code is not returned to userspace.\n\nPlease also update the commit message when you fix this.",
+      "revId": "9e1b797c47f3b8eb8f01588f646ccd7ce39eb2d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

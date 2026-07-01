@@ -16,6 +16,24 @@
       "message": "Pick 11a921909fea (\"kernel misc: Remove the now superfluous sentinel elements from ctl_table array\").",
       "revId": "032d1159cd107f0ba29f2d45e57be4dbfdb4d1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbc572c_b28da946",
+        "filename": "kernel/panic.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-01T10:19:41Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5ca394af_9111f517",
+      "revId": "032d1159cd107f0ba29f2d45e57be4dbfdb4d1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

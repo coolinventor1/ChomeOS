@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef56245_c8a2711d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-01T10:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e5cbe7d_05e3b8af",
+      "revId": "5122dd39d14fc9a4ed0467f0dcba0f84efc8ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e347fa65_2bd34308",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-01T06:54:48Z",
       "side": 1,
       "message": "I\u0027m not sure I understand this.  Does this from your editor setting?",
+      "revId": "5122dd39d14fc9a4ed0467f0dcba0f84efc8ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3b7374_359b9a1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-01T10:19:41Z",
+      "side": 1,
+      "message": "Deleting this line because it’s unnecessary and doesn\u0027t impact the syntax or indentation.",
+      "parentUuid": "e347fa65_2bd34308",
       "revId": "5122dd39d14fc9a4ed0467f0dcba0f84efc8ce8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,30 @@
       "writtenOn": "2026-07-01T07:50:07Z",
       "side": 1,
       "message": "This is a wrong backport.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "5122dd39d14fc9a4ed0467f0dcba0f84efc8ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e53f29_568862a7",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-01T10:19:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3fded77_f312b9ed",
       "range": {
         "startLine": 52,
         "startChar": 0,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40785331_9dac8f96",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-01T07:50:41Z",
+      "side": 0,
+      "message": "https://crrev.com/c/7835389 wrongly backported it.  Thus this is different.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "74e904aa27da5610aa5d377d200f93022ceaa626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

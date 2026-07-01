@@ -50,6 +50,29 @@
       "message": "Just a note from Seanbot:\n\nFeedback 1\n\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!! NOTE: This patch has been referenced in the Fixes: tag of another commit. As\n!!       such, manual review of this patch is required. If you haven\u0027t already,\n!!       consider backporting the following patch[es]:\n!!  5f264c00b669b docs: panic: correct some sys_ifo names in sysctl doc\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\nThis fixes only the docs.  Good to have but it\u0027s fine if we don\u0027t pick it.",
       "revId": "5122dd39d14fc9a4ed0467f0dcba0f84efc8ce8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3fded77_f312b9ed",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-01T07:50:07Z",
+      "side": 1,
+      "message": "This is a wrong backport.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "5122dd39d14fc9a4ed0467f0dcba0f84efc8ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

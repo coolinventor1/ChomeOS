@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "450f06da_f6dadad3",
+        "filename": "kernel/panic.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T09:45:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3d14c151_706ca0a3",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "730c12376843ea5126c4dcfee82fc725004de0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e96ae20_40680139",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a76897_df3ff2af",
+        "filename": "kernel/panic.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T09:45:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e96ae20_40680139",
+      "range": {
+        "startLine": 119,
+        "startChar": 18,
+        "endLine": 119,
+        "endChar": 40
+      },
+      "revId": "730c12376843ea5126c4dcfee82fc725004de0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f303dbbd_f40ad40f",
@@ -77,6 +125,30 @@
       "writtenOn": "2026-07-02T08:17:34Z",
       "side": 1,
       "message": "This is a wrong backport.",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 0
+      },
+      "revId": "730c12376843ea5126c4dcfee82fc725004de0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30abcd52_3c2b1402",
+        "filename": "kernel/panic.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T09:45:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f303dbbd_f40ad40f",
       "range": {
         "startLine": 248,
         "startChar": 0,

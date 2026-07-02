@@ -22,6 +22,30 @@
       },
       "revId": "74e904aa27da5610aa5d377d200f93022ceaa626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817e2cd0_adca6c19",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T12:23:16Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "40785331_9dac8f96",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "74e904aa27da5610aa5d377d200f93022ceaa626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

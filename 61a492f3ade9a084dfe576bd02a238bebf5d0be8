@@ -16,6 +16,24 @@
       "message": "After fixing the wrong backports in https://crrev.com/c/7835389, this should be an UPSTREAM patch.",
       "revId": "61a492f3ade9a084dfe576bd02a238bebf5d0be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372f6735_66c80eca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T12:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af71cf48_2e3bff23",
+      "revId": "61a492f3ade9a084dfe576bd02a238bebf5d0be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

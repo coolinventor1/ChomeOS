@@ -16,6 +16,24 @@
       "message": "Please fix Seanbot\u0027s comment.",
       "revId": "f21ee8e50d2f5f8b03b9185bd9f6c88cd5133867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96007de5_bc658d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T12:23:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "982b6fe8_533c7adf",
+      "revId": "f21ee8e50d2f5f8b03b9185bd9f6c88cd5133867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

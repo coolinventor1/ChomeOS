@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a485f5_88b21372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T11:43:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47968530_7738fce7",
+      "revId": "74e904aa27da5610aa5d377d200f93022ceaa626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "243dc689_5f86e16c",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-01T07:43:23Z",
       "side": 1,
       "message": "This is a wrong backport.  d13adc6147f5 (\"panic: sys_info:replace struct sys_info_name with plain array of strings\") tries to align the parameters.",
+      "revId": "74e904aa27da5610aa5d377d200f93022ceaa626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967ab58c_45473f25",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T11:43:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "243dc689_5f86e16c",
       "revId": "74e904aa27da5610aa5d377d200f93022ceaa626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

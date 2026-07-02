@@ -16,6 +16,24 @@
       "message": "This is a wrong backport.",
       "revId": "562a9d51f962fc1665a9881a16f26e58a3b8fe12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf39955_d50926c4",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 4653369
+      },
+      "writtenOn": "2026-07-02T11:43:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2c32f45b_b96132f0",
+      "revId": "562a9d51f962fc1665a9881a16f26e58a3b8fe12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

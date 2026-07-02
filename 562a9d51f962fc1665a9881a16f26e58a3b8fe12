@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c32f45b_b96132f0",
+        "filename": "lib/sys_info.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-02T08:21:24Z",
+      "side": 1,
+      "message": "This is a wrong backport.",
+      "revId": "562a9d51f962fc1665a9881a16f26e58a3b8fe12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f71387_0969ad4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-03T07:11:40Z",
+      "side": 1,
+      "message": "Some dependencies is not picked.  Please check Seanbot\u0027s comment.",
+      "revId": "17d9d5bda75f2608c5a97a60c29f61e699f50545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

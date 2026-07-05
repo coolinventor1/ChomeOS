@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143572d3_09a4bfdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-07-05T04:13:08Z",
+      "side": 1,
+      "message": "Interesting, I edited commit message and that triggered seanbot.",
+      "revId": "24133b28c0ab661f7cb5ec0b0adf7f411cb2a490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

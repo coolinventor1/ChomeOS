@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037cff60_8373e8db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504745
+      },
+      "writtenOn": "2026-07-06T20:07:22Z",
+      "side": 1,
+      "message": "This did not seem to inline correctly on the latest CQ run... May try to revert kernel AFDO instead in the meantime.",
+      "revId": "6982d245a505ae02b672a55ac83d41d69a2c9643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

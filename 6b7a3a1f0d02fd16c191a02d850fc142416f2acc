@@ -33,6 +33,23 @@
       "message": "Change looks good.\n\nPlease fix formatting on the patchwork and lore links.",
       "revId": "6b7a3a1f0d02fd16c191a02d850fc142416f2acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e46651_235b0be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-07-06T18:25:40Z",
+      "side": 1,
+      "message": "Additional note: Please also backport this change to chromeos 6.12: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.12/.\n\nThanks!",
+      "revId": "6b7a3a1f0d02fd16c191a02d850fc142416f2acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -158,7 +158,7 @@ static void __init dir_add(const char *name, time64_t mtime)
 	INIT_LIST_HEAD(&de->list);
 	strscpy(de->name, name, nlen);
 	de->mtime = mtime;
-	list_add(&de->list, &dir_list);
+	[[clang::always_inline]] list_add(&de->list, &dir_list);
 }
 
 static void __init dir_utime(void)

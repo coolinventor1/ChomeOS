@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c1ebe6_8ce6bb19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2026-07-06T17:09:11Z",
+      "side": 1,
+      "message": "LGTM except the commit message format pointed by the SeanBot.",
+      "revId": "6b7a3a1f0d02fd16c191a02d850fc142416f2acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

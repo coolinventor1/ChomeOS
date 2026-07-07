@@ -72,6 +72,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "635660a6_d0daca84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-07T10:23:19Z",
+      "side": 1,
+      "message": "Approving a critical bug fix (slightly) outside of the merge window.",
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffe7b92_f027eedb",
@@ -121,6 +138,24 @@
       "side": 1,
       "message": "Sorry I don\u0027t see how that answers my question.",
       "parentUuid": "f935f98d_31bb3bf5",
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3cd191_ceedc0c7",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-07T10:23:19Z",
+      "side": 1,
+      "message": "According to Gemini\n\n1. **RCU Deferred Freeing**: In the mac80211 subsystem, virtual interfaces (`vif`) and their Multi-Link Operation (MLO) configurations (where `bss_conf` comes from) are RCU-protected. When an MLO link is removed, mac80211 first atomically sets the link\u0027s pointer to `NULL`. The actual memory deallocation of the `bss_conf` object is deferred until all current RCU readers have finished (using `kfree_rcu` or after a `synchronize_rcu()`).\n\n2. **The Iterator\u0027s Lock**: The function `mt7925_vif_connect_iter()` is not called directly; it is passed as a callback to `ieee80211_iterate_active_interfaces()` (seen in `mt7925_mac_reset_work()`). This mac80211 helper function acquires the `rcu_read_lock()` (and/or relevant interface list locks) around the iteration.\n\n3. **Safe Dereference**: Because the RCU read lock is held by the iterator caller, if `mt792x_vif_to_bss_conf()` evaluates the pointer and it is **not NULL**, the RCU contract guarantees that the memory backing it cannot be freed out from under you until the RCU read lock is released (which happens after your callback finishes).This is why the driver was experiencing a `NULL` pointer dereference rather than a Use-After-Free. The pointer had already been safely nullified by the networking stack to mark it for deletion, but the MediaTek driver was blindly passing it to `mt76_connac_mcu_uni_add_dev()` without checking if the teardown process had started.\n\nSo I think we should be safe indeed. I was hoping to get this kind of an answer.",
+      "parentUuid": "7c99a839_9ad6b1ad",
       "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

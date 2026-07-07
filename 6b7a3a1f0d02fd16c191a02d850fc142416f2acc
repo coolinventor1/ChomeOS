@@ -50,6 +50,42 @@
       "message": "Additional note: Please also backport this change to chromeos 6.12: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.12/.\n\nThanks!",
       "revId": "6b7a3a1f0d02fd16c191a02d850fc142416f2acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca5c92c_feb8e1ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4743975
+      },
+      "writtenOn": "2026-07-07T06:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04204e4_43923341",
+      "revId": "6b7a3a1f0d02fd16c191a02d850fc142416f2acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff01e8dc_9323657a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4743975
+      },
+      "writtenOn": "2026-07-07T06:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e46651_235b0be1",
+      "revId": "6b7a3a1f0d02fd16c191a02d850fc142416f2acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

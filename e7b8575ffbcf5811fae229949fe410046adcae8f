@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a1673d2_68ee7b99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-07T09:55:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the driver ensure the bitmap is up to date, though? To me it sounds like some synchronization is missing.",
+      "parentUuid": "6e7e8e13_6414ddfe",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ffe7b92_f027eedb",
         "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mac.c",
         "patchSetId": 1
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "This is to fix an issue caused by the previous patch. The previous patch didn’t handle a null pointer.",
       "parentUuid": "3ffe7b92_f027eedb",
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c99a839_9ad6b1ad",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-07T09:55:28Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t see how that answers my question.",
+      "parentUuid": "f935f98d_31bb3bf5",
       "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e8e13_6414ddfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1522468
+      },
+      "writtenOn": "2026-07-07T08:58:31Z",
+      "side": 1,
+      "message": "During the firmware/device reset flow, the driver needs to disconnect and then reconnect proactively.",
+      "parentUuid": "3139120e_c3ca8dd0",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffe7b92_f027eedb",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-06-17T08:38:56Z",
       "side": 1,
       "message": "How is it guaranteed that if we get a non-null pointer here, the underyling structure wouldn\u0027t be destroyed concurrently? and cause a crash (or worse, memory corruption) later in the code?",
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f935f98d_31bb3bf5",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1522468
+      },
+      "writtenOn": "2026-07-07T08:58:31Z",
+      "side": 1,
+      "message": "This is to fix an issue caused by the previous patch. The previous patch didn’t handle a null pointer.",
+      "parentUuid": "3ffe7b92_f027eedb",
       "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

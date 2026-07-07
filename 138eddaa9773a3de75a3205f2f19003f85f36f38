@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98782b94_d83c1ff7",
+        "filename": "drivers/net/wireless/mediatek/mt76/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-07-07T16:26:05Z",
+      "side": 1,
+      "message": "Why introduce this diff from the version on patchwork? I ask because it may actually make future backports more difficult.",
+      "range": {
+        "startLine": 537,
+        "startChar": 1,
+        "endLine": 538,
+        "endChar": 2
+      },
+      "revId": "138eddaa9773a3de75a3205f2f19003f85f36f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -40,6 +40,8 @@
 #include <linux/pm_runtime.h>
 #include <linux/idr.h>
 #include <linux/debugfs.h>
+#include <linux/slab.h>
+#include <linux/sched/clock.h>
 
 #include <linux/mmc/ioctl.h>
 #include <linux/mmc/card.h>
@@ -182,6 +184,9 @@ static void mmc_blk_rw_rq_prep(struct mmc_queue_req *mqrq,
 static void mmc_blk_hsq_req_done(struct mmc_request *mrq);
 static int mmc_spi_err_check(struct mmc_card *card);
 static int mmc_blk_busy_cb(void *cb_data, bool *busy);
+struct mmc_card;
+static void mmc_capture_snapshot(struct mmc_card *card);
+static void mmc_panic_dump_regs(struct mmc_card *card);
 
 static struct mmc_blk_data *mmc_blk_get(struct gendisk *disk)
 {
@@ -1784,6 +1789,8 @@ static void mmc_blk_read_single(struct mmc_queue *mq, struct request *req)
 	blk_status_t error = BLK_STS_OK;
 	size_t bytes_per_read = queue_physical_block_size(mq->queue);
 
+	mmc_capture_snapshot(card);
+
 	do {
 		u32 status;
 		int err;
@@ -1812,8 +1819,11 @@ static void mmc_blk_read_single(struct mmc_queue *mq, struct request *req)
 		if (mrq->cmd->error ||
 		    mrq->data->error ||
 		    (!mmc_host_is_spi(host) &&
-		     (mrq->cmd->resp[0] & CMD_ERRORS || status & CMD_ERRORS)))
+		     (mrq->cmd->resp[0] & CMD_ERRORS || status & CMD_ERRORS))){
 			error = BLK_STS_IOERR;
+			mmc_capture_snapshot(card);
+			mmc_panic_dump_regs(card);
+		}
 		else
 			error = BLK_STS_OK;
 
@@ -2139,6 +2149,119 @@ static void mmc_blk_hsq_req_done(struct mmc_request *mrq)
 		blk_mq_complete_request(req);
 }
 
+/* Ring buffer definition to capture continuous metrics */
+#define MMC_SNAP_HISTORY_SIZE 8
+
+struct mmc_bus_snapshot {
+	u32 ocr;
+	u16 rca;
+	u32 raw_cid[4];
+	u32 raw_csd[4];
+	u32 state;
+	unsigned int clock;
+	unsigned char vdd;
+	unsigned char signal_voltage;
+	unsigned char power_mode;
+	unsigned char drv_type;
+	unsigned char bus_width;
+	unsigned char timing;
+	bool enhanced_strobe;
+	u64 timestamp;
+};
+
+static struct mmc_bus_snapshot mmc_history[MMC_SNAP_HISTORY_SIZE];
+static atomic_t mmc_history_idx = ATOMIC_INIT(0);
+
+static void mmc_capture_snapshot(struct mmc_card *card)
+{
+	int idx;
+	struct mmc_bus_snapshot *snap;
+
+	if (!card || !card->host)
+		return;
+
+	idx = atomic_inc_return(&mmc_history_idx) % MMC_SNAP_HISTORY_SIZE;
+	snap = &mmc_history[idx];
+
+	snap->ocr = card->ocr;
+	snap->rca = card->rca;
+	memcpy(snap->raw_cid, card->raw_cid, sizeof(snap->raw_cid));
+	memcpy(snap->raw_csd, card->raw_csd, sizeof(snap->raw_csd));
+	snap->state = card->state;
+
+	/* Capturing all electrical and bus metrics */
+	snap->clock = card->host->ios.clock;
+	snap->vdd = card->host->ios.vdd;
+	snap->signal_voltage = card->host->ios.signal_voltage;
+	snap->power_mode = card->host->ios.power_mode;
+	snap->drv_type = card->host->ios.drv_type;
+	snap->bus_width = card->host->ios.bus_width;
+	snap->timing = card->host->ios.timing;
+	snap->enhanced_strobe = card->host->ios.enhanced_strobe;
+
+	snap->timestamp = local_clock();
+}
+
+static void mmc_panic_dump_regs(struct mmc_card *card)
+{
+	int i, idx, curr_idx;
+	struct mmc_bus_snapshot *snap;
+
+	if (!card || !card->host)
+		return;
+
+	pr_emerg("================================================\n");
+	pr_emerg("MMC_DUMP: Critical Read Error Event Triggered!\n");
+
+	/* --- STATE AFTER ERROR (LIVE CURRENT VALUES) --- */
+	pr_emerg("MMC_DUMP: === [AFTER ERROR] CURRENT LIVE REGISTER VALUES ===\n");
+	pr_emerg("MMC_DUMP: OCR: 0x%08x | RCA: 0x%04x | State: 0x%08x\n", card->ocr, card->rca, card->state);
+	pr_emerg("MMC_DUMP: CID: %08x%08x%08x%08x\n", card->raw_cid[0], card->raw_cid[1], card->raw_cid[2], card->raw_cid[3]);
+	pr_emerg("MMC_DUMP: CSD: %08x%08x%08x%08x\n", card->raw_csd[0], card->raw_csd[1], card->raw_csd[2], card->raw_csd[3]);
+	pr_emerg("MMC_DUMP: Clk: %u Hz | Width: %d-bit | Timing: %d | ES: %s\n",
+		 card->host->ios.clock, 1 << card->host->ios.bus_width, card->host->ios.timing,
+		 card->host->ios.enhanced_strobe ? "on" : "off");
+	pr_emerg("MMC_DUMP: VDD: 0x%02x | I/O Signal Voltage: %d (%s)\n",
+		 card->host->ios.vdd, card->host->ios.signal_voltage,
+		 card->host->ios.signal_voltage == 1 ? "1.8V" : (card->host->ios.signal_voltage == 2 ? "1.2V" : "3.3V"));
+	pr_emerg("MMC_DUMP: Power Mode State:   %d (%s) | Host Driver Type: %d\n",
+		 card->host->ios.power_mode,
+		 card->host->ios.power_mode == 2 ? "On" : (card->host->ios.power_mode == 1 ? "Up" : "Off"),
+		 card->host->ios.drv_type);
+
+	pr_emerg("------------------------------------------------\n");
+	pr_emerg("MMC_DUMP: === HISTORICAL LOGS (LATEST FIRST) ===\n");
+
+	curr_idx = atomic_read(&mmc_history_idx);
+
+	/* Loop backwards from newest written snapshot down to the oldest data */
+	for (i = 0; i < MMC_SNAP_HISTORY_SIZE; i++) {
+		idx = (curr_idx - i + MMC_SNAP_HISTORY_SIZE) % MMC_SNAP_HISTORY_SIZE;
+		snap = &mmc_history[idx];
+
+		if (snap->timestamp == 0)
+			continue;
+
+		bool is_latest = (i == 0 || idx == ((curr_idx - 1 + MMC_SNAP_HISTORY_SIZE) % MMC_SNAP_HISTORY_SIZE));
+
+		pr_emerg("MMC_SNAP [%d] [%s] Time: %llu ns\n"
+			 "  -> Registers   : OCR: 0x%08x | RCA: 0x%04x | State: 0x%08x\n"
+			 "  -> Electrical  : Clk: %u Hz | Width: %d-bit | Timing: %d | ES: %s\n"
+			 "  -> Power/Bus   : VDD: 0x%02x | SigVolt: %d (%s) | PwrMode: %d (%s) | DrvType: %d\n",
+			 idx, is_latest ? "LATEST LOG BEFORE/AT ERR" : "PAST HISTORY",
+			 (unsigned long long)snap->timestamp, 
+			 snap->ocr, snap->rca, snap->state,
+			 snap->clock, (1 << snap->bus_width), snap->timing, snap->enhanced_strobe ? "on" : "off",
+			 snap->vdd,
+			 snap->signal_voltage,
+			 snap->signal_voltage == 1 ? "1.8V" : (snap->signal_voltage == 2 ? "1.2V" : "3.3V"),
+			 snap->power_mode,
+			 snap->power_mode == 2 ? "On" : (snap->power_mode == 1 ? "Up" : "Off"),
+			 snap->drv_type);
+	}
+	pr_emerg("================================================\n");
+}
+
 void mmc_blk_mq_complete(struct request *req)
 {
 	struct mmc_queue *mq = req->q->queuedata;
@@ -2408,6 +2531,10 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_queue *mq, struct request *req)
 	struct mmc_card *card = md->queue.card;
 	struct mmc_host *host = card->host;
 	int ret;
+
+	if (card) {
+		mmc_capture_snapshot(card);
+	}
 
 	ret = mmc_blk_part_switch(card, md->part_type);
 	if (ret)

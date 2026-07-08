@@ -22,6 +22,30 @@
       },
       "revId": "138eddaa9773a3de75a3205f2f19003f85f36f38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225100eb_80b69a6a",
+        "filename": "drivers/net/wireless/mediatek/mt76/sdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 4743975
+      },
+      "writtenOn": "2026-07-08T02:54:38Z",
+      "side": 1,
+      "message": "I introduced this accidentally and have uploaded a new patch to fix it.",
+      "parentUuid": "98782b94_d83c1ff7",
+      "range": {
+        "startLine": 537,
+        "startChar": 1,
+        "endLine": 538,
+        "endChar": 2
+      },
+      "revId": "138eddaa9773a3de75a3205f2f19003f85f36f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

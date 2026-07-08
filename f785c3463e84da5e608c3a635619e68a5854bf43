@@ -16,6 +16,24 @@
       "message": "It looks like something got mixed up in this upload- the scaling calculation is performed twice now",
       "revId": "f785c3463e84da5e608c3a635619e68a5854bf43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6d0b81_31aaeecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4602780
+      },
+      "writtenOn": "2026-07-08T08:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0a2ae6d_345b7254",
+      "revId": "f785c3463e84da5e608c3a635619e68a5854bf43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

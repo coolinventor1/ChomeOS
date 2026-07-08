@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d8203e_5ad7738f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-08T06:58:43Z",
+      "side": 1,
+      "message": "How is this an UPSTREAM-TASK bug? Looks more like the bug that should be listed in the BUG\u003d labedl.\n\nPlease file a bug to track upstreaming of this series using go/cros-kernel-upstream-bug.",
+      "revId": "6b0642f650e435b3a9c45aa33a8fb675a7c9760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8d1c92_f0d843fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-08T06:58:43Z",
+      "side": 1,
+      "message": "The kernel merge window is closed currently. If this is something that should land ASAP, please follow the guidelines on https://developers.google.com/chromeos/software/kernel-branch-merge-control and provide a justification for landing outside of a merge window.",
+      "revId": "6b0642f650e435b3a9c45aa33a8fb675a7c9760f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

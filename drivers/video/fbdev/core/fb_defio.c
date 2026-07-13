@@ -236,6 +236,13 @@ EXPORT_SYMBOL_GPL(fb_deferred_io_fsync);
 static vm_fault_t fb_deferred_io_track_page(struct fb_deferred_io_state *fbdefio_state,
 					    unsigned long offset, struct page *page)
 {
+<<<<<<< HEAD   (d74057193d14f2ee217561641ccfcce03d1b5437 CHROMIUM: Merge tag 'v5.15.209' into chromeos-5.15)
+||||||| BASE   (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
+	struct page *page = vmf->page;
+=======
+	struct page *page = vmf->page;
+	struct fb_deferred_io_state *fbdefio_state = vmf->vma->vm_private_data;
+>>>>>>> BRANCH (eceeec79dbc646d6dace49ed1ba2f656683d5537 Linux 5.15.210)
 	struct fb_info *info;
 	struct fb_deferred_io *fbdefio;
 	struct fb_deferred_io_pageref *pageref;
@@ -442,7 +449,11 @@ EXPORT_SYMBOL_GPL(fb_deferred_io_release);
 
 void fb_deferred_io_cleanup(struct fb_info *info)
 {
+<<<<<<< HEAD   (d74057193d14f2ee217561641ccfcce03d1b5437 CHROMIUM: Merge tag 'v5.15.209' into chromeos-5.15)
 	struct fb_deferred_io *fbdefio = info->fbdefio;
+||||||| BASE   (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
+=======
+>>>>>>> BRANCH (eceeec79dbc646d6dace49ed1ba2f656683d5537 Linux 5.15.210)
 	struct fb_deferred_io_state *fbdefio_state = info->fbdefio_state;
 
 	fb_deferred_io_lastclose(info);

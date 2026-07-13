@@ -146,6 +146,7 @@ void __kvm_flush_vm_context(void)
 {
 	dsb(ishst);
 	__tlbi(alle1is);
+<<<<<<< HEAD   (d74057193d14f2ee217561641ccfcce03d1b5437 CHROMIUM: Merge tag 'v5.15.209' into chromeos-5.15)
 
 	/*
 	 * VIPT and PIPT caches are not affected by VMID, so no maintenance
@@ -159,5 +160,21 @@ void __kvm_flush_vm_context(void)
 	if (icache_is_vpipt())
 		asm volatile("ic ialluis");
 
+||||||| BASE   (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
+
+	/*
+	 * VIPT and PIPT caches are not affected by VMID, so no maintenance
+	 * is necessary across a VMID rollover.
+	 *
+	 * VPIPT caches constrain lookup and maintenance to the active VMID,
+	 * so we need to invalidate lines with a stale VMID to avoid an ABA
+	 * race after multiple rollovers.
+	 *
+	 */
+	if (icache_is_vpipt())
+		asm volatile("ic ialluis");
+
+=======
+>>>>>>> BRANCH (eceeec79dbc646d6dace49ed1ba2f656683d5537 Linux 5.15.210)
 	__tlbi_sync_s1ish_hyp();
 }

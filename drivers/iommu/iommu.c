@@ -2846,15 +2846,21 @@ iommu_sva_bind_device(struct device *dev, struct mm_struct *mm, void *drvdata)
 	struct iommu_sva *handle = ERR_PTR(-EINVAL);
 	const struct iommu_ops *ops = dev_iommu_ops(dev);
 
+<<<<<<< HEAD   (d47ced4ee3c8849f592bbe16c392932a7e7387e7 BACKPORT: fbdev: defio: Disconnect deferred I/O from the lif)
 	if (!ops->sva_bind)
+||||||| BASE   (241d66fa280c91b65942d641e92d06c9ae6a0b95 Linux 5.15.208)
+	if (!ops || !ops->sva_bind)
+=======
+	if (IS_ENABLED(CONFIG_X86))
+		return ERR_PTR(-EOPNOTSUPP);
+
+	if (!ops || !ops->sva_bind)
+>>>>>>> BRANCH (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
 		return ERR_PTR(-ENODEV);
 
 	group = iommu_group_get(dev);
 	if (!group)
 		return ERR_PTR(-ENODEV);
-
-	if (IS_ENABLED(CONFIG_X86))
-		return ERR_PTR(-EOPNOTSUPP);
 
 	/* Ensure device count and domain don't change while we're binding */
 	mutex_lock(&group->mutex);

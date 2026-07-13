@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ecdca4c_42a4620b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-13T05:20:33Z",
+      "side": 1,
+      "message": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!! NOTE: This patch has been referenced in the Fixes: tag of another commit. As\n!!       such, manual review of this patch is required. If you haven\u0027t already,\n!!       consider backporting the following patch[es]:\n!!  dbac35bee8fc8 lib/Kconfig.debug: fix BOOTPARAM_HUNG_TASK_PANIC comment\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n\nwhich is a minor fix.  We can ignore it.",
+      "revId": "bc60a25d7bd4bd092ddf3526b8a30cad3dd51185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

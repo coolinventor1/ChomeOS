@@ -152,7 +152,12 @@ static inline unsigned long get_trans_granule(void)
 
 #define __repeat_tlbi_sync(op, arg...)						\
 do {										\
+<<<<<<< HEAD   (d6f80198686f31ca244976d5ab76a85c3340a103 CHROMIUM: Merge tag 'v6.1.175' into chromeos-6.1)
 	if (!cpus_have_const_cap(ARM64_WORKAROUND_REPEAT_TLBI))	\
+||||||| BASE   (228da13e907e2b46b7222cfc35290fbfad920bef Linux 6.1.175)
+=======
+	if (!alternative_has_feature_unlikely(ARM64_WORKAROUND_REPEAT_TLBI))	\
+>>>>>>> BRANCH (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
 		break;								\
 	__tlbi(op, ##arg);							\
 	dsb(ish);								\

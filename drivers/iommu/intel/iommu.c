@@ -5109,6 +5109,7 @@ static void quirk_iommu_igfx(struct pci_dev *dev)
 	dmar_map_gfx = 0;
 }
 
+<<<<<<< HEAD   (753590d9cdeaee71f362197896e801af1253f9c0 BACKPORT: fbdev: defio: Disconnect deferred I/O from the lif)
 static void quirk_iommu_ipu(struct pci_dev *dev)
 {
 	if (!IS_INTEL_IPU(dev))
@@ -5120,6 +5121,11 @@ static void quirk_iommu_ipu(struct pci_dev *dev)
 	pci_info(dev, "Passthrough IOMMU for integrated Intel IPU\n");
 	dmar_map_ipu = 0;
 }
+||||||| BASE   (241d66fa280c91b65942d641e92d06c9ae6a0b95 Linux 5.15.208)
+=======
+/* Q35 integrated gfx dmar support is totally busted. */
+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x29b2, quirk_iommu_igfx);
+>>>>>>> BRANCH (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
 
 /* G4x/GM45 integrated gfx dmar support is totally busted. */
 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2a40, quirk_iommu_igfx);

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2409e1_bf40cb90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-14T09:06:43Z",
+      "side": 1,
+      "message": "We should do some basic smoke tests before delegating the rest to the CI. Getting one device of the affected board/model/SKU and checking whether the basic Wi-Fi functionality is still there would be a good example.",
+      "revId": "128a9ea4f4525b37adcb595b71c2dd16c49fb582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "743da28e_d0bc5493",
@@ -31,6 +48,23 @@
       "writtenOn": "2026-07-10T05:47:26Z",
       "side": 1,
       "message": "Approving: stability fix",
+      "revId": "128a9ea4f4525b37adcb595b71c2dd16c49fb582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7931a73_ebda8eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-14T09:06:43Z",
+      "side": 1,
+      "message": "Approving a crash fix outside of a merge window.",
       "revId": "128a9ea4f4525b37adcb595b71c2dd16c49fb582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

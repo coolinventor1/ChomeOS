@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003aaf68_4eca58e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-07-15T11:27:52Z",
+      "side": 1,
+      "message": "Some of the hunks in 41ff66baf81c6 do not appear in the Gerrit diff, but I confirmed that they are also included in the merge (with `git show --diff-merges\u003dc  drivers/thermal/thermal_core.c` on this merge commit).",
+      "revId": "f88fda23621128e701584426b0f940d19f16bb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

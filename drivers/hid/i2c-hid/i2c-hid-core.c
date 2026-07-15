@@ -130,6 +130,16 @@ static const struct i2c_hid_quirks {
 		 I2C_HID_QUIRK_RESET_ON_RESUME },
 	{ USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720,
 		I2C_HID_QUIRK_BAD_INPUT_SIZE },
+<<<<<<< HEAD   (715463fedd0d7c356e79249c0bcf6c4567dd05bb FROMLIST: media: platform: cros-ec: Add Dirkson to the match)
+||||||| BASE   (f80cebc9ec548b9b1ee93c8050d5a4da50c2f28f CHROMIUM: arm64: dts: mt8189-skywalker-jaina: update drive-s)
+	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1063,
+		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
+=======
+	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1063,
+		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
+	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_D0C1,
+		I2C_HID_QUIRK_NO_IRQ_AFTER_RESET },
+>>>>>>> CHANGE (c375579c408c2adccf506768c4aaaf9960ce6ee3 BACKPORT: FROMLIST: HID: i2c-hid: Add a quirk for a Cirque I)
 	/*
 	 * Sending the wakeup after reset actually break ELAN touchscreen controller
 	 */

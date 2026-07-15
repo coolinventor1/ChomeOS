@@ -298,6 +298,17 @@
 
 #define USB_VENDOR_ID_CIDC		0x1677
 
+<<<<<<< HEAD   (715463fedd0d7c356e79249c0bcf6c4567dd05bb FROMLIST: media: platform: cros-ec: Add Dirkson to the match)
+||||||| BASE   (f80cebc9ec548b9b1ee93c8050d5a4da50c2f28f CHROMIUM: arm64: dts: mt8189-skywalker-jaina: update drive-s)
+#define I2C_VENDOR_ID_CIRQUE           0x0488
+#define I2C_PRODUCT_ID_CIRQUE_1063     0x1063
+
+=======
+#define I2C_VENDOR_ID_CIRQUE           0x0488
+#define I2C_PRODUCT_ID_CIRQUE_1063     0x1063
+#define I2C_PRODUCT_ID_CIRQUE_D0C1     0xD0C1
+
+>>>>>>> CHANGE (c375579c408c2adccf506768c4aaaf9960ce6ee3 BACKPORT: FROMLIST: HID: i2c-hid: Add a quirk for a Cirque I)
 #define USB_VENDOR_ID_CJTOUCH		0x24b8
 #define USB_DEVICE_ID_CJTOUCH_MULTI_TOUCH_0020	0x0020
 #define USB_DEVICE_ID_CJTOUCH_MULTI_TOUCH_0040	0x0040

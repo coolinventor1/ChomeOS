@@ -268,6 +268,12 @@ static const struct arm64_cpu_capabilities arm64_repeat_tlbi_list[] = {
 			MIDR_ALL_VERSIONS(MIDR_NEOVERSE_V2),
 			MIDR_ALL_VERSIONS(MIDR_NEOVERSE_V3),
 			MIDR_ALL_VERSIONS(MIDR_NEOVERSE_V3AE),
+<<<<<<< HEAD   (c88a3728d72307e103f9a8e34a7365e485f98ccc CHROMIUM: Merge tag 'v6.6.142' into chromeos-6.6)
+||||||| BASE   (924b4a879cbb75aef37c160b955b92f6894b11a4 Linux 6.6.142)
+=======
+			MIDR_ALL_VERSIONS(MIDR_NVIDIA_OLYMPUS),
+			MIDR_ALL_VERSIONS(MIDR_MICROSOFT_AZURE_COBALT_100),
+>>>>>>> BRANCH (d1cfde2d5d15be14123bdd1689162bd27f995a90 Linux 6.6.143)
 			{}
 		})),
 	},

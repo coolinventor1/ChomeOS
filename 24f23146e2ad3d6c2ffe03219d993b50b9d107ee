@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013a2b1c_fe4651c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-16T06:12:22Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window:\n\n- Per discussed with @druth@chromium.org, this is low risk to any devices but it fixes something we missed in Rauru.\n- Per b/502346698#comment52, it is required for some FSI image\n\nGiven that, I think it\u0027s good to go.",
+      "revId": "24f23146e2ad3d6c2ffe03219d993b50b9d107ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

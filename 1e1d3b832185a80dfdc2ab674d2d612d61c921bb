@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0b9511_7d99a666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2026-07-17T19:43:29Z",
+      "side": 1,
+      "message": "Requesting approval for cherry-pick, branch owner already approved in b/530083322",
+      "revId": "1e1d3b832185a80dfdc2ab674d2d612d61c921bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

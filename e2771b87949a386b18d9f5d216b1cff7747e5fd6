@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6c71d1_d025b2ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-17T15:02:17Z",
+      "side": 1,
+      "message": "Note that I suspect this will affect the other AMD boards using the 6.6 kernel - guybrush and zork. Have you tested them for any regressions?",
+      "revId": "e2771b87949a386b18d9f5d216b1cff7747e5fd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

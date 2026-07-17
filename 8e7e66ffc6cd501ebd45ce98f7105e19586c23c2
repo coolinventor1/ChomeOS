@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4196475_b88602fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-17T02:26:09Z",
+      "side": 1,
+      "message": "Does this commit exist in the upstream 6.6.y stable branch? If yes, we should pick it from there. Note that there can be some additional dependencies and/or changes needed for backport - a commit from torvalds/master applying cleanly doesn\u0027t mean it\u0027s a correct backport.",
+      "revId": "8e7e66ffc6cd501ebd45ce98f7105e19586c23c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

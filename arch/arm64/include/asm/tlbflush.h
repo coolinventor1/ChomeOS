@@ -150,12 +150,25 @@ static inline unsigned long get_trans_granule(void)
 #define __TLBI_RANGE_NUM(pages, scale)	\
 	((((pages) >> (5 * (scale) + 1)) & TLBI_RANGE_MASK) - 1)
 
+<<<<<<< HEAD   (bdfe43ce89ac37ba2dddb1c1b5b2cc401baadc97 CHROMIUM: Merge tag 'v5.10.258' into chromeos-5.10)
 #define __repeat_tlbi_sync(op, arg...)						\
 do {										\
 	if (!cpus_have_const_cap(ARM64_WORKAROUND_REPEAT_TLBI))	\
 		break;								\
 	__tlbi(op, ##arg);							\
 	dsb(ish);								\
+||||||| BASE   (5dbd240ac9a06a52a2c7e70b69b6fd7d11aeb359 Linux 5.10.258)
+=======
+#define __repeat_tlbi_sync(op, arg)						\
+do {										\
+	asm volatile(								\
+	ALTERNATIVE("nop\n			nop",				\
+		    "tlbi " #op ", %x0\n	dsb ish",			\
+		    ARM64_WORKAROUND_REPEAT_TLBI,				\
+		    CONFIG_ARM64_WORKAROUND_REPEAT_TLBI)			\
+	:									\
+	: "rZ" (arg));								\
+>>>>>>> BRANCH (d9666dca97c01de1c7395ac53041634eb75120e2 Linux 5.10.259)
 } while (0)
 
 /*

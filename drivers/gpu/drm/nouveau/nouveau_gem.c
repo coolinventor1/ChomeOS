@@ -668,8 +668,16 @@ nouveau_gem_pushbuf_reloc_apply(struct nouveau_cli *cli,
 		}
 		nvbo = (void *)(unsigned long)bo[r->reloc_bo_index].user_priv;
 
+<<<<<<< HEAD   (bdfe43ce89ac37ba2dddb1c1b5b2cc401baadc97 CHROMIUM: Merge tag 'v5.10.258' into chromeos-5.10)
 		if (unlikely(r->reloc_bo_offset + 4 >
 			     nvbo->bo.base.size)) {
+||||||| BASE   (5dbd240ac9a06a52a2c7e70b69b6fd7d11aeb359 Linux 5.10.258)
+		if (unlikely(r->reloc_bo_offset + 4 >
+			     nvbo->bo.mem.num_pages << PAGE_SHIFT)) {
+=======
+		if (unlikely((u64)r->reloc_bo_offset + 4 >
+			     nvbo->bo.mem.num_pages << PAGE_SHIFT)) {
+>>>>>>> BRANCH (d9666dca97c01de1c7395ac53041634eb75120e2 Linux 5.10.259)
 			NV_PRINTK(err, cli, "reloc outside of bo\n");
 			ret = -EINVAL;
 			break;

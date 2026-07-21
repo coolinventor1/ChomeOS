@@ -1032,7 +1032,12 @@ static void thermal_release(struct device *dev)
 		     sizeof("thermal_zone") - 1)) {
 		tz = to_thermal_zone(dev);
 		thermal_zone_destroy_device_groups(tz);
+<<<<<<< HEAD   (bdfe43ce89ac37ba2dddb1c1b5b2cc401baadc97 CHROMIUM: Merge tag 'v5.10.258' into chromeos-5.10)
 		mutex_destroy(&tz->lock);
+||||||| BASE   (5dbd240ac9a06a52a2c7e70b69b6fd7d11aeb359 Linux 5.10.258)
+=======
+		thermal_set_governor(tz, NULL);
+>>>>>>> BRANCH (d9666dca97c01de1c7395ac53041634eb75120e2 Linux 5.10.259)
 		kfree(tz);
 	} else if (!strncmp(dev_name(dev), "cooling_device",
 			    sizeof("cooling_device") - 1)) {
@@ -1511,8 +1516,10 @@ thermal_zone_device_register(const char *type, int trips, int mask,
 	/* sys I/F */
 	/* Add nodes that are always present via .groups */
 	result = thermal_zone_create_device_groups(tz, mask);
-	if (result)
+	if (result) {
+		thermal_set_governor(tz, NULL);
 		goto remove_id;
+	}
 
 	/* A new thermal zone needs to be updated anyway. */
 	atomic_set(&tz->need_update, 1);
@@ -1634,8 +1641,6 @@ void thermal_zone_device_unregister(struct thermal_zone_device *tz)
 	mutex_unlock(&thermal_list_lock);
 
 	cancel_delayed_work_sync(&tz->poll_queue);
-
-	thermal_set_governor(tz, NULL);
 
 	thermal_remove_hwmon_sysfs(tz);
 	ida_simple_remove(&thermal_tz_ida, tz->id);

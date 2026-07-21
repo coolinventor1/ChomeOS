@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9de5c67_2d26bba3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-07-21T00:58:55Z",
+      "side": 1,
+      "message": "Hm, this change is in the core of mac80211, so most of the wifi devices are affected (except for iwl7000, which has an upstream clone code inside).\n\nAnyway, we need to find a way to inject PCI bus error to reset wifi connection for testing. Maybe we can use fault injection ?",
+      "parentUuid": "1f2409e1_bf40cb90",
+      "revId": "128a9ea4f4525b37adcb595b71c2dd16c49fb582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "743da28e_d0bc5493",

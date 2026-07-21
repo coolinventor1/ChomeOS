@@ -112,6 +112,7 @@ static void mdw_mem_release(struct mdw_mem *m, bool put_mpriv)
 		list_del_init(&m->u_item);
 
 	kfree(m);
+	m = NULL;
 
 	if (put_mpriv == true)
 		mpriv->put(mpriv);
@@ -658,7 +659,7 @@ int mdw_mem_unmap(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 	mdw_mem_show(m);
 	m_invoke = mdw_mem_invoke_find(mpriv, m);
 	if (m_invoke == NULL) {
-		mdw_drv_warn("s(0x%llx) no invoke m(0x%llx)\n",
+		mdw_drv_err("s(0x%llx) no invoke m(0x%llx)\n",
 			(uint64_t)mpriv, (uint64_t)m);
 		ret = -EINVAL;
 		goto out;
@@ -805,6 +806,7 @@ static int mdw_mem_ioctl_map(struct mdw_fpriv *mpriv,
 
 	mutex_lock(&mpriv->mtx);
 	mutex_lock(&mpriv->mdev->mctl_mtx);
+	mpriv->skip_lock = true;
 
 	/* query mem from apu's mem list */
 	m = mdw_mem_get_by_dbuf(mpriv, dbuf);
@@ -830,6 +832,7 @@ static int mdw_mem_ioctl_map(struct mdw_fpriv *mpriv,
 		mdw_mem_put(mpriv, m);
 	}
 
+	m->mpriv->skip_lock = true;
 	/* Compare user input addr with memory addr */
 	m_highaddr = (m->flags & F_MDW_MEM_HIGHADDR) ? true : false;
 	if (in_highaddr != m_highaddr) {
@@ -866,8 +869,11 @@ out:
 	if (m) {
 		args->out.map.device_va = m->device_va;
 		args->out.map.type = m->type;
+		if (m->mpriv)
+			m->mpriv->skip_lock = false;
 	}
 	dma_buf_put(dbuf);
+	mpriv->skip_lock = false;
 	mutex_unlock(&mpriv->mdev->mctl_mtx);
 	mutex_unlock(&mpriv->mtx);
 	if (ret || !m)
@@ -887,6 +893,7 @@ static int mdw_mem_ioctl_unmap(struct mdw_fpriv *mpriv,
 
 	mutex_lock(&mpriv->mtx);
 	mutex_lock(&mpriv->mdev->mctl_mtx);
+	mpriv->skip_lock = true;
 	m = mdw_mem_get(mpriv, handle);
 	if (!m)
 		goto out;
@@ -894,9 +901,11 @@ static int mdw_mem_ioctl_unmap(struct mdw_fpriv *mpriv,
 		mdw_mem_put(mpriv, m);
 
 	mdw_mem_show(m);
+	m->mpriv->skip_lock = true;
 	ret = mdw_mem_unmap(mpriv, m);
 
 out:
+	mpriv->skip_lock = false;
 	mutex_unlock(&mpriv->mdev->mctl_mtx);
 	mutex_unlock(&mpriv->mtx);
 	if (ret)

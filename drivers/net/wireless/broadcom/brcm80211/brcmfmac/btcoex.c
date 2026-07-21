@@ -392,10 +392,20 @@ void brcmf_btcoex_detach(struct brcmf_cfg80211_info *cfg)
 	if (!cfg->btcoex)
 		return;
 
+<<<<<<< HEAD   (3d530efb082c74488d47108f5949ea7d7e3805b5 CHROMIUM: Merge tag 'v5.15.209' into chromeos-5.15)
 	if (cfg->btcoex->timer_on) {
 		cfg->btcoex->timer_on = false;
 		timer_shutdown_sync(&cfg->btcoex->timer);
 	}
+||||||| BASE   (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
+	if (cfg->btcoex->timer_on) {
+		cfg->btcoex->timer_on = false;
+		del_timer_sync(&cfg->btcoex->timer);
+	}
+=======
+	del_timer_sync(&cfg->btcoex->timer);
+	cfg->btcoex->timer_on = false;
+>>>>>>> BRANCH (eceeec79dbc646d6dace49ed1ba2f656683d5537 Linux 5.15.210)
 
 	cancel_work_sync(&cfg->btcoex->work);
 

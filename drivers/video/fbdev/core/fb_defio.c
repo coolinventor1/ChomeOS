@@ -236,6 +236,13 @@ EXPORT_SYMBOL_GPL(fb_deferred_io_fsync);
 static vm_fault_t fb_deferred_io_track_page(struct fb_deferred_io_state *fbdefio_state,
 					    unsigned long offset, struct page *page)
 {
+<<<<<<< HEAD   (3d530efb082c74488d47108f5949ea7d7e3805b5 CHROMIUM: Merge tag 'v5.15.209' into chromeos-5.15)
+||||||| BASE   (dc027a595035729e290c0adffae363a653acde7c Linux 5.15.209)
+	struct page *page = vmf->page;
+=======
+	struct page *page = vmf->page;
+	struct fb_deferred_io_state *fbdefio_state = vmf->vma->vm_private_data;
+>>>>>>> BRANCH (eceeec79dbc646d6dace49ed1ba2f656683d5537 Linux 5.15.210)
 	struct fb_info *info;
 	struct fb_deferred_io *fbdefio;
 	struct fb_deferred_io_pageref *pageref;

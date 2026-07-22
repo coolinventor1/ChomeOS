@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e867579_cf16e964",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-07-22T06:15:55Z",
+      "side": 1,
+      "message": "This is a merge commit. Please use the actual commit sha instead.",
+      "revId": "aa9f0f10b59d0ce3f4660161b8daa109e1a9ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87a585a_a8553541",
+        "filename": "chromeos/config/chromeos/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-07-22T03:30:56Z",
+      "side": 1,
+      "message": "We purposely did not enable SRSO mitigations on ChromeOS. See b/297466181.\nI would not be against enabling it, but the performance team has to be OK with it.",
+      "revId": "46589813eb2c6133e0d0ec298eca83f398bcf3e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

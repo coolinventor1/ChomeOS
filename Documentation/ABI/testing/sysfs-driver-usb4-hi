@@ -1,0 +1,30 @@
+What:		/sys/class/misc/<dev_name>/reg_size
+Date:		July 2026
+Contact:	Andrei Kuchynski <akuchynski@chromium.org>
+Description:
+		(RO) Displays the size (in bytes) of the physical Memory-Mapped
+		I/O (MMIO) BAR register space allocated to the USB4 Host
+		Controller interface.
+
+What:		/sys/class/misc/<dev_name>/interrupts
+Date:		July 2026
+Contact:	Andrei Kuchynski <akuchynski@chromium.org>
+Description:
+		(RW) Controls and reflects the active state of interrupt
+		counting and hardware interrupt processing.
+		Reading returns "on" or "off".
+		Writing a boolean value enables or disables the hardware interrupt
+		vector. Enabling interrupts resets all ring interrupt counters to zero.
+
+What:		/sys/class/misc/<dev_name>/interrupt_counters/tx_ring_<idx>
+What:		/sys/class/misc/<dev_name>/interrupt_counters/rx_ring_<idx>
+What:		/sys/class/misc/<dev_name>/interrupt_counters/rx_vacancy_ring_<idx>
+Date:		July 2026
+Contact:	Andrei Kuchynski <akuchynski@chromium.org>
+Description:
+		(RO) Displays the cumulative count of interrupts triggered for a
+		specific ring index <idx>:
+		- tx_ring_<idx>: Interrupt count for Transmit ring <idx>.
+		- rx_ring_<idx>: Interrupt count for Receive ring <idx>.
+		- rx_vacancy_ring_<idx>: Interrupt count for Receive Vacancy state
+		  on ring <idx>.

@@ -13,9 +13,9 @@
 
 #include "cros_ec_trace.h"
 
-#define EC_COMMAND_RETRIES	50
-#define RWSIG_CONTINUE_RETRIES	8
-#define RWSIG_CONTINUE_MAX_ERRORS_IN_ROW	3
+#define EC_COMMAND_RETRIES 50
+#define RWSIG_CONTINUE_RETRIES 8
+#define RWSIG_CONTINUE_MAX_ERRORS_IN_ROW 3
 
 static const int cros_ec_error_map[] = {
 	[EC_RES_INVALID_COMMAND] = -EOPNOTSUPP,
@@ -45,7 +45,8 @@ static int cros_ec_map_error(uint32_t result)
 	int ret = 0;
 
 	if (result != EC_RES_SUCCESS) {
-		if (result < ARRAY_SIZE(cros_ec_error_map) && cros_ec_error_map[result])
+		if (result < ARRAY_SIZE(cros_ec_error_map) &&
+		    cros_ec_error_map[result])
 			ret = cros_ec_error_map[result];
 		else
 			ret = -EPROTO;
@@ -109,7 +110,8 @@ static int prepare_tx_legacy(struct cros_ec_device *ec_dev,
 	return EC_MSG_TX_PROTO_BYTES + msg->outsize;
 }
 
-static int cros_ec_xfer_command(struct cros_ec_device *ec_dev, struct cros_ec_command *msg)
+static int cros_ec_xfer_command(struct cros_ec_device *ec_dev,
+				struct cros_ec_command *msg)
 {
 	int ret;
 	int (*xfer_fxn)(struct cros_ec_device *ec, struct cros_ec_command *msg);
@@ -125,7 +127,8 @@ static int cros_ec_xfer_command(struct cros_ec_device *ec_dev, struct cros_ec_co
 		 * the EC is trying to use protocol v2, on an underlying
 		 * communication mechanism that does not support v2.
 		 */
-		dev_err_once(ec_dev->dev, "missing EC transfer API, cannot send command\n");
+		dev_err_once(ec_dev->dev,
+			     "missing EC transfer API, cannot send command\n");
 		return -EIO;
 	}
 
@@ -136,7 +139,8 @@ static int cros_ec_xfer_command(struct cros_ec_device *ec_dev, struct cros_ec_co
 	return ret;
 }
 
-static int cros_ec_wait_until_complete(struct cros_ec_device *ec_dev, uint32_t *result)
+static int cros_ec_wait_until_complete(struct cros_ec_device *ec_dev,
+				       struct cros_ec_command *orig_msg)
 {
 	struct {
 		struct cros_ec_command msg;
@@ -161,7 +165,7 @@ static int cros_ec_wait_until_complete(struct cros_ec_device *ec_dev, uint32_t *
 		if (ret < 0)
 			return ret;
 
-		*result = msg->result;
+		orig_msg->result = msg->result;
 		if (msg->result != EC_RES_SUCCESS)
 			return ret;
 
@@ -170,8 +174,23 @@ static int cros_ec_wait_until_complete(struct cros_ec_device *ec_dev, uint32_t *
 			break;
 		}
 
-		if (!(status->flags & EC_COMMS_STATUS_PROCESSING))
-			return ret;
+		if (!(status->flags & EC_COMMS_STATUS_PROCESSING)) {
+			/*
+			 * If original command requested response payload, retrieve it via
+			 * EC_CMD_RESEND_RESPONSE into orig_msg->data. Otherwise return 0
+			 * for zero-payload commands.
+			 */
+			if (orig_msg->insize > 0) {
+				uint32_t orig_cmd = orig_msg->command;
+
+				orig_msg->command = EC_CMD_RESEND_RESPONSE;
+				orig_msg->outsize = 0;
+				ret = cros_ec_xfer_command(ec_dev, orig_msg);
+				orig_msg->command = orig_cmd;
+				return ret;
+			}
+			return 0;
+		}
 	}
 
 	if (i >= EC_COMMAND_RETRIES)
@@ -180,12 +199,13 @@ static int cros_ec_wait_until_complete(struct cros_ec_device *ec_dev, uint32_t *
 	return ret;
 }
 
-static int cros_ec_send_command(struct cros_ec_device *ec_dev, struct cros_ec_command *msg)
+static int cros_ec_send_command(struct cros_ec_device *ec_dev,
+				struct cros_ec_command *msg)
 {
 	int ret = cros_ec_xfer_command(ec_dev, msg);
 
 	if (msg->result == EC_RES_IN_PROGRESS)
-		ret = cros_ec_wait_until_complete(ec_dev, &msg->result);
+		ret = cros_ec_wait_until_complete(ec_dev, msg);
 
 	return ret;
 }
@@ -254,7 +274,8 @@ EXPORT_SYMBOL(cros_ec_check_result);
  * the caller has ec_dev->lock mutex, or the caller knows there is
  * no other command in progress.
  */
-static int cros_ec_get_host_event_wake_mask(struct cros_ec_device *ec_dev, uint32_t *mask)
+static int cros_ec_get_host_event_wake_mask(struct cros_ec_device *ec_dev,
+					    uint32_t *mask)
 {
 	struct cros_ec_command *msg;
 	struct ec_response_host_event_mask *r;
@@ -362,7 +383,8 @@ static int cros_ec_get_proto_info(struct cros_ec_device *ec_dev, int devidx)
 	if (!msg)
 		return -ENOMEM;
 
-	msg->command = EC_CMD_PASSTHRU_OFFSET(devidx) | EC_CMD_GET_PROTOCOL_INFO;
+	msg->command = EC_CMD_PASSTHRU_OFFSET(devidx) |
+		       EC_CMD_GET_PROTOCOL_INFO;
 	msg->insize = sizeof(*info);
 
 	ret = cros_ec_send_command(ec_dev, msg);
@@ -390,19 +412,22 @@ static int cros_ec_get_proto_info(struct cros_ec_device *ec_dev, int devidx)
 	switch (devidx) {
 	case CROS_EC_DEV_EC_INDEX:
 		ec_dev->max_request = info->max_request_packet_size -
-						sizeof(struct ec_host_request);
+				      sizeof(struct ec_host_request);
 		ec_dev->max_response = info->max_response_packet_size -
-						sizeof(struct ec_host_response);
+				       sizeof(struct ec_host_response);
 		ec_dev->proto_version = min(EC_HOST_REQUEST_VERSION,
 					    fls(info->protocol_versions) - 1);
-		ec_dev->din_size = info->max_response_packet_size + EC_MAX_RESPONSE_OVERHEAD;
-		ec_dev->dout_size = info->max_request_packet_size + EC_MAX_REQUEST_OVERHEAD;
+		ec_dev->din_size = info->max_response_packet_size +
+				   EC_MAX_RESPONSE_OVERHEAD;
+		ec_dev->dout_size =
+			info->max_request_packet_size + EC_MAX_REQUEST_OVERHEAD;
 
-		dev_dbg(ec_dev->dev, "using proto v%u\n", ec_dev->proto_version);
+		dev_dbg(ec_dev->dev, "using proto v%u\n",
+			ec_dev->proto_version);
 		break;
 	case CROS_EC_DEV_PD_INDEX:
 		ec_dev->max_passthru = info->max_request_packet_size -
-						sizeof(struct ec_host_request);
+				       sizeof(struct ec_host_request);
 
 		dev_dbg(ec_dev->dev, "found PD chip\n");
 		break;
@@ -426,7 +451,8 @@ static int cros_ec_get_proto_info_legacy(struct cros_ec_device *ec_dev)
 
 	ec_dev->proto_version = 2;
 
-	msg = kzalloc(sizeof(*msg) + max(sizeof(*params), sizeof(*response)), GFP_KERNEL);
+	msg = kzalloc(sizeof(*msg) + max(sizeof(*params), sizeof(*response)),
+		      GFP_KERNEL);
 	if (!msg)
 		return -ENOMEM;
 
@@ -439,14 +465,17 @@ static int cros_ec_get_proto_info_legacy(struct cros_ec_device *ec_dev)
 
 	ret = cros_ec_send_command(ec_dev, msg);
 	if (ret < 0) {
-		dev_dbg(ec_dev->dev, "EC failed to respond to v2 hello: %d\n", ret);
+		dev_dbg(ec_dev->dev, "EC failed to respond to v2 hello: %d\n",
+			ret);
 		goto exit;
 	}
 
 	mapped = cros_ec_map_error(msg->result);
 	if (mapped) {
 		ret = mapped;
-		dev_err(ec_dev->dev, "EC responded to v2 hello with error: %d\n", msg->result);
+		dev_err(ec_dev->dev,
+			"EC responded to v2 hello with error: %d\n",
+			msg->result);
 		goto exit;
 	}
 
@@ -494,7 +523,8 @@ exit:
  * the caller has ec_dev->lock mutex or the caller knows there is
  * no other command in progress.
  */
-static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev, u16 cmd, u32 *mask)
+static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
+						 u16 cmd, u32 *mask)
 {
 	struct ec_params_get_cmd_versions *pver;
 	struct ec_response_get_cmd_versions *rver;
@@ -586,21 +616,25 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 	}
 
 	/* Probe if MKBP event is supported */
-	ret = cros_ec_get_host_command_version_mask(ec_dev, EC_CMD_GET_NEXT_EVENT, &ver_mask);
+	ret = cros_ec_get_host_command_version_mask(
+		ec_dev, EC_CMD_GET_NEXT_EVENT, &ver_mask);
 	if (ret < 0 || ver_mask == 0) {
 		ec_dev->mkbp_event_supported = 0;
 	} else {
 		ec_dev->mkbp_event_supported = fls(ver_mask);
 
-		dev_dbg(ec_dev->dev, "MKBP support version %u\n", ec_dev->mkbp_event_supported - 1);
+		dev_dbg(ec_dev->dev, "MKBP support version %u\n",
+			ec_dev->mkbp_event_supported - 1);
 	}
 
 	/* Probe if host sleep v1 is supported for S0ix failure detection. */
-	ret = cros_ec_get_host_command_version_mask(ec_dev, EC_CMD_HOST_SLEEP_EVENT, &ver_mask);
+	ret = cros_ec_get_host_command_version_mask(
+		ec_dev, EC_CMD_HOST_SLEEP_EVENT, &ver_mask);
 	ec_dev->host_sleep_v1 = (ret == 0 && (ver_mask & EC_VER_MASK(1)));
 
 	/* Get host event wake mask. */
-	ret = cros_ec_get_host_event_wake_mask(ec_dev, &ec_dev->host_event_wake_mask);
+	ret = cros_ec_get_host_event_wake_mask(ec_dev,
+					       &ec_dev->host_event_wake_mask);
 	if (ret < 0) {
 		/*
 		 * If the EC doesn't support EC_CMD_HOST_EVENT_GET_WAKE_MASK,
@@ -611,7 +645,8 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 		 * if anything, we'd like to continue suspending (to save
 		 * power), not wake up.
 		 */
-		ec_dev->host_event_wake_mask = U32_MAX &
+		ec_dev->host_event_wake_mask =
+			U32_MAX &
 			~(EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED) |
 			  EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED) |
 			  EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_LOW) |
@@ -679,8 +714,7 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev, struct cros_ec_command *msg)
 		if (msg->outsize > ec_dev->max_request) {
 			dev_err(ec_dev->dev,
 				"request of size %u is too big (max: %u)\n",
-				msg->outsize,
-				ec_dev->max_request);
+				msg->outsize, ec_dev->max_request);
 			mutex_unlock(&ec_dev->lock);
 			return -EMSGSIZE;
 		}
@@ -688,8 +722,7 @@ int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev, struct cros_ec_command *msg)
 		if (msg->outsize > ec_dev->max_passthru) {
 			dev_err(ec_dev->dev,
 				"passthru rq of size %u is too big (max: %u)\n",
-				msg->outsize,
-				ec_dev->max_passthru);
+				msg->outsize, ec_dev->max_passthru);
 			mutex_unlock(&ec_dev->lock);
 			return -EMSGSIZE;
 		}
@@ -826,8 +859,7 @@ static int get_keyboard_state_event(struct cros_ec_device *ec_dev)
  * bytes received (i.e., an event was retrieved successfully). Event types are
  * written out to @ec_dev->event_data.event_type on success.
  */
-int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
-			   bool *wake_event,
+int cros_ec_get_next_event(struct cros_ec_device *ec_dev, bool *wake_event,
 			   bool *has_more_events)
 {
 	u8 event_type;
@@ -866,9 +898,8 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 		dev_dbg(ec_dev->dev,
 			"GET_NEXT_EVENT returned invalid version error.\n");
 		mutex_lock(&ec_dev->lock);
-		ret = cros_ec_get_host_command_version_mask(ec_dev,
-							EC_CMD_GET_NEXT_EVENT,
-							&ver_mask);
+		ret = cros_ec_get_host_command_version_mask(
+			ec_dev, EC_CMD_GET_NEXT_EVENT, &ver_mask);
 		mutex_unlock(&ec_dev->lock);
 		if (ret < 0 || ver_mask == 0)
 			/*
@@ -893,7 +924,7 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 
 	if (has_more_events)
 		*has_more_events = ec_dev->event_data.event_type &
-			EC_MKBP_HAS_MORE_EVENTS;
+				   EC_MKBP_HAS_MORE_EVENTS;
 	ec_dev->event_data.event_type &= EC_MKBP_EVENT_TYPE_MASK;
 
 	if (wake_event) {
@@ -969,15 +1000,16 @@ bool cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 
 	if (features->flags[0] == -1U && features->flags[1] == -1U) {
 		/* features bitmap not read yet */
-		ret = cros_ec_cmd(ec->ec_dev, 0, EC_CMD_GET_FEATURES + ec->cmd_offset,
-				  NULL, 0, features, sizeof(*features));
+		ret = cros_ec_cmd(ec->ec_dev, 0,
+				  EC_CMD_GET_FEATURES + ec->cmd_offset, NULL, 0,
+				  features, sizeof(*features));
 		if (ret < 0) {
 			dev_warn(ec->dev, "cannot get EC features: %d\n", ret);
 			memset(features, 0, sizeof(*features));
 		}
 
-		dev_dbg(ec->dev, "EC features %08x %08x\n",
-			features->flags[0], features->flags[1]);
+		dev_dbg(ec->dev, "EC features %08x %08x\n", features->flags[0],
+			features->flags[1]);
 	}
 
 	return !!(features->flags[feature / 32] & EC_FEATURE_MASK_0(feature));
@@ -1031,10 +1063,9 @@ int cros_ec_get_sensor_count(struct cros_ec_dev *ec)
 	 * via LPC interface.
 	 */
 	if (sensor_count < 0 && ec->cmd_offset == 0 && ec_dev->cmd_readmem) {
-		ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_ACC_STATUS,
-				1, &status);
-		if (ret >= 0 &&
-		    (status & EC_MEMMAP_ACC_STATUS_PRESENCE_BIT)) {
+		ret = ec_dev->cmd_readmem(ec_dev, EC_MEMMAP_ACC_STATUS, 1,
+					  &status);
+		if (ret >= 0 && (status & EC_MEMMAP_ACC_STATUS_PRESENCE_BIT)) {
 			/*
 			 * We have 2 sensors, one in the lid, one in the base.
 			 */
@@ -1063,12 +1094,8 @@ EXPORT_SYMBOL_GPL(cros_ec_get_sensor_count);
  *
  * Return: >= 0 on success, negative error number on failure.
  */
-int cros_ec_cmd(struct cros_ec_device *ec_dev,
-		unsigned int version,
-		int command,
-		void *outdata,
-		size_t outsize,
-		void *indata,
+int cros_ec_cmd(struct cros_ec_device *ec_dev, unsigned int version,
+		int command, void *outdata, size_t outsize, void *indata,
 		size_t insize)
 {
 	struct cros_ec_command *msg;
@@ -1108,7 +1135,8 @@ EXPORT_SYMBOL_GPL(cros_ec_cmd);
  *
  * Return: >= 0 on success, negative error number on failure.
  */
-int cros_ec_cmd_readmem(struct cros_ec_device *ec_dev, u8 offset, u8 size, void *dest)
+int cros_ec_cmd_readmem(struct cros_ec_device *ec_dev, u8 offset, u8 size,
+			void *dest)
 {
 	struct ec_params_read_memmap params = {};
 
@@ -1120,7 +1148,7 @@ int cros_ec_cmd_readmem(struct cros_ec_device *ec_dev, u8 offset, u8 size, void 
 
 	params.offset = offset;
 	params.size = size;
-	return cros_ec_cmd(ec_dev, 0, EC_CMD_READ_MEMMAP,
-			   &params, sizeof(params), dest, size);
+	return cros_ec_cmd(ec_dev, 0, EC_CMD_READ_MEMMAP, &params,
+			   sizeof(params), dest, size);
 }
 EXPORT_SYMBOL_GPL(cros_ec_cmd_readmem);

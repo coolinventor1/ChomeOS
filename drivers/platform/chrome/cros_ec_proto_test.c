@@ -42,7 +42,8 @@ static void cros_ec_proto_test_prepare_tx_legacy_normal(struct kunit *test)
 
 	ret = cros_ec_prepare_tx(ec_dev, msg);
 
-	KUNIT_EXPECT_EQ(test, ret, EC_MSG_TX_PROTO_BYTES + EC_PROTO2_MAX_PARAM_SIZE);
+	KUNIT_EXPECT_EQ(test, ret,
+			EC_MSG_TX_PROTO_BYTES + EC_PROTO2_MAX_PARAM_SIZE);
 	KUNIT_EXPECT_EQ(test, ec_dev->dout[0], EC_CMD_VERSION0);
 	KUNIT_EXPECT_EQ(test, ec_dev->dout[1], EC_CMD_HELLO);
 	KUNIT_EXPECT_EQ(test, ec_dev->dout[2], EC_PROTO2_MAX_PARAM_SIZE);
@@ -52,7 +53,8 @@ static void cros_ec_proto_test_prepare_tx_legacy_normal(struct kunit *test)
 	KUNIT_EXPECT_EQ(test, ec_dev->dout[EC_MSG_TX_HEADER_BYTES + 2], 0xbe);
 	KUNIT_EXPECT_EQ(test, ec_dev->dout[EC_MSG_TX_HEADER_BYTES + 3], 0xef);
 	for (i = 4; i < EC_PROTO2_MAX_PARAM_SIZE; ++i)
-		KUNIT_EXPECT_EQ(test, ec_dev->dout[EC_MSG_TX_HEADER_BYTES + i], 0);
+		KUNIT_EXPECT_EQ(test, ec_dev->dout[EC_MSG_TX_HEADER_BYTES + i],
+				0);
 
 	csum = EC_CMD_VERSION0;
 	csum += EC_CMD_HELLO;
@@ -61,12 +63,14 @@ static void cros_ec_proto_test_prepare_tx_legacy_normal(struct kunit *test)
 	csum += 0xad;
 	csum += 0xbe;
 	csum += 0xef;
-	KUNIT_EXPECT_EQ(test,
-			ec_dev->dout[EC_MSG_TX_HEADER_BYTES + EC_PROTO2_MAX_PARAM_SIZE],
-			csum);
+	KUNIT_EXPECT_EQ(
+		test,
+		ec_dev->dout[EC_MSG_TX_HEADER_BYTES + EC_PROTO2_MAX_PARAM_SIZE],
+		csum);
 }
 
-static void cros_ec_proto_test_prepare_tx_legacy_bad_msg_outsize(struct kunit *test)
+static void
+cros_ec_proto_test_prepare_tx_legacy_bad_msg_outsize(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -86,7 +90,8 @@ static void cros_ec_proto_test_prepare_tx_normal(struct kunit *test)
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
 	struct cros_ec_command *msg = priv->msg;
-	struct ec_host_request *request = (struct ec_host_request *)ec_dev->dout;
+	struct ec_host_request *request =
+		(struct ec_host_request *)ec_dev->dout;
 	int ret, i;
 	u8 csum;
 
@@ -264,16 +269,21 @@ static void cros_ec_proto_test_query_all_normal(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 
-		KUNIT_EXPECT_EQ(test, ec_dev->max_request, 0xbe - sizeof(struct ec_host_request));
-		KUNIT_EXPECT_EQ(test, ec_dev->max_response, 0xef - sizeof(struct ec_host_response));
+		KUNIT_EXPECT_EQ(test, ec_dev->max_request,
+				0xbe - sizeof(struct ec_host_request));
+		KUNIT_EXPECT_EQ(test, ec_dev->max_response,
+				0xef - sizeof(struct ec_host_response));
 		KUNIT_EXPECT_EQ(test, ec_dev->proto_version, 3);
-		KUNIT_EXPECT_EQ(test, ec_dev->din_size, 0xef + EC_MAX_RESPONSE_OVERHEAD);
-		KUNIT_EXPECT_EQ(test, ec_dev->dout_size, 0xbe + EC_MAX_REQUEST_OVERHEAD);
+		KUNIT_EXPECT_EQ(test, ec_dev->din_size,
+				0xef + EC_MAX_RESPONSE_OVERHEAD);
+		KUNIT_EXPECT_EQ(test, ec_dev->dout_size,
+				0xbe + EC_MAX_REQUEST_OVERHEAD);
 	}
 
 	/* For cros_ec_get_proto_info() with passthru. */
@@ -284,12 +294,13 @@ static void cros_ec_proto_test_query_all_normal(struct kunit *test)
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 
-		KUNIT_EXPECT_EQ(test, ec_dev->max_passthru, 0xbf - sizeof(struct ec_host_request));
+		KUNIT_EXPECT_EQ(test, ec_dev->max_passthru,
+				0xbf - sizeof(struct ec_host_request));
 	}
 
 	/* For cros_ec_get_host_command_version_mask() for MKBP. */
@@ -300,7 +311,8 @@ static void cros_ec_proto_test_query_all_normal(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
@@ -319,7 +331,8 @@ static void cros_ec_proto_test_query_all_normal(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
@@ -336,8 +349,10 @@ static void cros_ec_proto_test_query_all_normal(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HOST_EVENT_GET_WAKE_MASK);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_host_event_mask));
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_HOST_EVENT_GET_WAKE_MASK);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_host_event_mask));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 
 		KUNIT_EXPECT_EQ(test, ec_dev->host_event_wake_mask, 0xbeef);
@@ -372,7 +387,8 @@ static void cros_ec_proto_test_query_all_no_pd_return_error(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -386,7 +402,8 @@ static void cros_ec_proto_test_query_all_no_pd_return_error(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -400,7 +417,7 @@ static void cros_ec_proto_test_query_all_no_pd_return_error(struct kunit *test)
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -451,7 +468,8 @@ static void cros_ec_proto_test_query_all_no_pd_return0(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -465,7 +483,7 @@ static void cros_ec_proto_test_query_all_no_pd_return0(struct kunit *test)
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -474,7 +492,8 @@ static void cros_ec_proto_test_query_all_no_pd_return0(struct kunit *test)
 	}
 }
 
-static void cros_ec_proto_test_query_all_legacy_normal_v3_return_error(struct kunit *test)
+static void
+cros_ec_proto_test_query_all_legacy_normal_v3_return_error(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -483,7 +502,8 @@ static void cros_ec_proto_test_query_all_legacy_normal_v3_return_error(struct ku
 
 	/* For cros_ec_get_proto_info() without passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -508,7 +528,8 @@ static void cros_ec_proto_test_query_all_legacy_normal_v3_return_error(struct ku
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -523,15 +544,18 @@ static void cros_ec_proto_test_query_all_legacy_normal_v3_return_error(struct ku
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HELLO);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_hello));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
 
 		data = (struct ec_params_hello *)mock->i_data;
 		KUNIT_EXPECT_EQ(test, data->in_data, 0xa0b0c0d0);
 
 		KUNIT_EXPECT_EQ(test, ec_dev->proto_version, 2);
-		KUNIT_EXPECT_EQ(test, ec_dev->max_request, EC_PROTO2_MAX_PARAM_SIZE);
-		KUNIT_EXPECT_EQ(test, ec_dev->max_response, EC_PROTO2_MAX_PARAM_SIZE);
+		KUNIT_EXPECT_EQ(test, ec_dev->max_request,
+				EC_PROTO2_MAX_PARAM_SIZE);
+		KUNIT_EXPECT_EQ(test, ec_dev->max_response,
+				EC_PROTO2_MAX_PARAM_SIZE);
 		KUNIT_EXPECT_EQ(test, ec_dev->max_passthru, 0);
 		KUNIT_EXPECT_PTR_EQ(test, ec_dev->pkt_xfer, NULL);
 		KUNIT_EXPECT_EQ(test, ec_dev->din_size, EC_PROTO2_MSG_BYTES);
@@ -539,7 +563,8 @@ static void cros_ec_proto_test_query_all_legacy_normal_v3_return_error(struct ku
 	}
 }
 
-static void cros_ec_proto_test_query_all_legacy_normal_v3_return0(struct kunit *test)
+static void
+cros_ec_proto_test_query_all_legacy_normal_v3_return0(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -573,7 +598,8 @@ static void cros_ec_proto_test_query_all_legacy_normal_v3_return0(struct kunit *
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -588,15 +614,18 @@ static void cros_ec_proto_test_query_all_legacy_normal_v3_return0(struct kunit *
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HELLO);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_hello));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
 
 		data = (struct ec_params_hello *)mock->i_data;
 		KUNIT_EXPECT_EQ(test, data->in_data, 0xa0b0c0d0);
 
 		KUNIT_EXPECT_EQ(test, ec_dev->proto_version, 2);
-		KUNIT_EXPECT_EQ(test, ec_dev->max_request, EC_PROTO2_MAX_PARAM_SIZE);
-		KUNIT_EXPECT_EQ(test, ec_dev->max_response, EC_PROTO2_MAX_PARAM_SIZE);
+		KUNIT_EXPECT_EQ(test, ec_dev->max_request,
+				EC_PROTO2_MAX_PARAM_SIZE);
+		KUNIT_EXPECT_EQ(test, ec_dev->max_response,
+				EC_PROTO2_MAX_PARAM_SIZE);
 		KUNIT_EXPECT_EQ(test, ec_dev->max_passthru, 0);
 		KUNIT_EXPECT_PTR_EQ(test, ec_dev->pkt_xfer, NULL);
 		KUNIT_EXPECT_EQ(test, ec_dev->din_size, EC_PROTO2_MSG_BYTES);
@@ -613,13 +642,15 @@ static void cros_ec_proto_test_query_all_legacy_xfer_error(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() without passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
 	/* For cros_ec_get_proto_info_legacy(). */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, -EIO, EC_RES_SUCCESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, -EIO, EC_RES_SUCCESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -634,7 +665,8 @@ static void cros_ec_proto_test_query_all_legacy_xfer_error(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -647,8 +679,10 @@ static void cros_ec_proto_test_query_all_legacy_xfer_error(struct kunit *test)
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HELLO);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_hello));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_hello));
 	}
 }
 
@@ -661,13 +695,15 @@ static void cros_ec_proto_test_query_all_legacy_return_error(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() without passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
 	/* For cros_ec_get_proto_info_legacy(). */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -682,7 +718,8 @@ static void cros_ec_proto_test_query_all_legacy_return_error(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -695,8 +732,10 @@ static void cros_ec_proto_test_query_all_legacy_return_error(struct kunit *test)
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HELLO);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_hello));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_hello));
 	}
 }
 
@@ -709,7 +748,8 @@ static void cros_ec_proto_test_query_all_legacy_data_error(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() without passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -735,7 +775,8 @@ static void cros_ec_proto_test_query_all_legacy_data_error(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -748,8 +789,10 @@ static void cros_ec_proto_test_query_all_legacy_data_error(struct kunit *test)
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HELLO);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_hello));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_hello));
 	}
 }
 
@@ -762,7 +805,8 @@ static void cros_ec_proto_test_query_all_legacy_return0(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() without passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -783,7 +827,8 @@ static void cros_ec_proto_test_query_all_legacy_return0(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -796,8 +841,10 @@ static void cros_ec_proto_test_query_all_legacy_return0(struct kunit *test)
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HELLO);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_hello));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_hello));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_hello));
 	}
 }
 
@@ -829,7 +876,8 @@ static void cros_ec_proto_test_query_all_no_mkbp(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -854,7 +902,8 @@ static void cros_ec_proto_test_query_all_no_mkbp(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -868,7 +917,7 @@ static void cros_ec_proto_test_query_all_no_mkbp(struct kunit *test)
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -882,7 +931,8 @@ static void cros_ec_proto_test_query_all_no_mkbp(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
@@ -894,7 +944,8 @@ static void cros_ec_proto_test_query_all_no_mkbp(struct kunit *test)
 	}
 }
 
-static void cros_ec_proto_test_query_all_no_mkbp_return_error(struct kunit *test)
+static void
+cros_ec_proto_test_query_all_no_mkbp_return_error(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -922,13 +973,15 @@ static void cros_ec_proto_test_query_all_no_mkbp_return_error(struct kunit *test
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
 	/* For cros_ec_get_host_command_version_mask() for MKBP. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -942,7 +995,8 @@ static void cros_ec_proto_test_query_all_no_mkbp_return_error(struct kunit *test
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -956,7 +1010,7 @@ static void cros_ec_proto_test_query_all_no_mkbp_return_error(struct kunit *test
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -970,7 +1024,8 @@ static void cros_ec_proto_test_query_all_no_mkbp_return_error(struct kunit *test
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
@@ -1010,7 +1065,8 @@ static void cros_ec_proto_test_query_all_no_mkbp_return0(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1030,7 +1086,8 @@ static void cros_ec_proto_test_query_all_no_mkbp_return0(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1044,7 +1101,7 @@ static void cros_ec_proto_test_query_all_no_mkbp_return0(struct kunit *test)
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1058,7 +1115,8 @@ static void cros_ec_proto_test_query_all_no_mkbp_return0(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
@@ -1098,7 +1156,8 @@ static void cros_ec_proto_test_query_all_no_host_sleep(struct kunit *test)
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1129,7 +1188,8 @@ static void cros_ec_proto_test_query_all_no_host_sleep(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1143,7 +1203,7 @@ static void cros_ec_proto_test_query_all_no_host_sleep(struct kunit *test)
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1155,10 +1215,12 @@ static void cros_ec_proto_test_query_all_no_host_sleep(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 	}
 
 	/* For cros_ec_get_host_command_version_mask() for host sleep v1. */
@@ -1167,16 +1229,19 @@ static void cros_ec_proto_test_query_all_no_host_sleep(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 
 		KUNIT_EXPECT_FALSE(test, ec_dev->host_sleep_v1);
 	}
 }
 
-static void cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *test)
+static void
+cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1204,7 +1269,8 @@ static void cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *tes
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1236,7 +1302,8 @@ static void cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *tes
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1250,7 +1317,7 @@ static void cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *tes
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1262,10 +1329,12 @@ static void cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *tes
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 	}
 
 	/* For cros_ec_get_host_command_version_mask() for host sleep v1. */
@@ -1274,16 +1343,19 @@ static void cros_ec_proto_test_query_all_no_host_sleep_return0(struct kunit *tes
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 
 		KUNIT_EXPECT_FALSE(test, ec_dev->host_sleep_v1);
 	}
 }
 
-static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct kunit *test)
+static void
+cros_ec_proto_test_query_all_default_wake_mask_return_error(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1311,7 +1383,8 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1329,7 +1402,8 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 
 	/* For cros_ec_get_host_event_wake_mask(). */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1343,7 +1417,8 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1357,7 +1432,7 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1369,10 +1444,12 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 	}
 
 	/* For cros_ec_get_host_command_version_mask() for host sleep v1. */
@@ -1381,10 +1458,12 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 	}
 
 	/* For cros_ec_get_host_event_wake_mask(). */
@@ -1395,22 +1474,43 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return_error(struct k
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HOST_EVENT_GET_WAKE_MASK);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_host_event_mask));
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_HOST_EVENT_GET_WAKE_MASK);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_host_event_mask));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 
 		mask = ec_dev->host_event_wake_mask;
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_LOW), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_CRITICAL), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_STATUS), 0);
+		KUNIT_EXPECT_EQ(
+			test,
+			mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED), 0);
+		KUNIT_EXPECT_EQ(test,
+				mask & EC_HOST_EVENT_MASK(
+					       EC_HOST_EVENT_AC_DISCONNECTED),
+				0);
+		KUNIT_EXPECT_EQ(
+			test,
+			mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_LOW),
+			0);
+		KUNIT_EXPECT_EQ(test,
+				mask & EC_HOST_EVENT_MASK(
+					       EC_HOST_EVENT_BATTERY_CRITICAL),
+				0);
+		KUNIT_EXPECT_EQ(
+			test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY),
+			0);
+		KUNIT_EXPECT_EQ(test,
+				mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU),
+				0);
+		KUNIT_EXPECT_EQ(
+			test,
+			mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_STATUS),
+			0);
 	}
 }
 
-static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit *test)
+static void
+cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1438,7 +1538,8 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit 
 
 	/* For cros_ec_get_proto_info() with passthru. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1470,7 +1571,8 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit 
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_PROTOCOL_INFO);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1484,7 +1586,7 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command,
 				EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) |
-				EC_CMD_GET_PROTOCOL_INFO);
+					EC_CMD_GET_PROTOCOL_INFO);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_protocol_info));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1496,10 +1598,12 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit 
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 	}
 
 	/* For cros_ec_get_host_command_version_mask() for host sleep v1. */
@@ -1508,10 +1612,12 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit 
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_CMD_VERSIONS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_CMD_VERSIONS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_cmd_versions));
-		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(struct ec_params_get_cmd_versions));
+		KUNIT_EXPECT_EQ(test, mock->msg.outsize,
+				sizeof(struct ec_params_get_cmd_versions));
 	}
 
 	/* For get_host_event_wake_mask(). */
@@ -1522,18 +1628,38 @@ static void cros_ec_proto_test_query_all_default_wake_mask_return0(struct kunit 
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_HOST_EVENT_GET_WAKE_MASK);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_host_event_mask));
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_HOST_EVENT_GET_WAKE_MASK);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_host_event_mask));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 
 		mask = ec_dev->host_event_wake_mask;
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_LOW), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_CRITICAL), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU), 0);
-		KUNIT_EXPECT_EQ(test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_STATUS), 0);
+		KUNIT_EXPECT_EQ(
+			test,
+			mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_LID_CLOSED), 0);
+		KUNIT_EXPECT_EQ(test,
+				mask & EC_HOST_EVENT_MASK(
+					       EC_HOST_EVENT_AC_DISCONNECTED),
+				0);
+		KUNIT_EXPECT_EQ(
+			test,
+			mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_LOW),
+			0);
+		KUNIT_EXPECT_EQ(test,
+				mask & EC_HOST_EVENT_MASK(
+					       EC_HOST_EVENT_BATTERY_CRITICAL),
+				0);
+		KUNIT_EXPECT_EQ(
+			test, mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY),
+			0);
+		KUNIT_EXPECT_EQ(test,
+				mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU),
+				0);
+		KUNIT_EXPECT_EQ(
+			test,
+			mask & EC_HOST_EVENT_MASK(EC_HOST_EVENT_BATTERY_STATUS),
+			0);
 	}
 }
 
@@ -1636,7 +1762,8 @@ static void cros_ec_proto_test_cmd_xfer_excess_msg_insize(struct kunit *test)
 	}
 }
 
-static void cros_ec_proto_test_cmd_xfer_excess_msg_outsize_without_passthru(struct kunit *test)
+static void cros_ec_proto_test_cmd_xfer_excess_msg_outsize_without_passthru(
+	struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1659,7 +1786,8 @@ static void cros_ec_proto_test_cmd_xfer_excess_msg_outsize_without_passthru(stru
 	KUNIT_EXPECT_EQ(test, ret, -EMSGSIZE);
 }
 
-static void cros_ec_proto_test_cmd_xfer_excess_msg_outsize_with_passthru(struct kunit *test)
+static void
+cros_ec_proto_test_cmd_xfer_excess_msg_outsize_with_passthru(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1674,7 +1802,8 @@ static void cros_ec_proto_test_cmd_xfer_excess_msg_outsize_with_passthru(struct 
 	ec_dev->max_passthru = 0xdd;
 
 	buf.msg.version = 0;
-	buf.msg.command = EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) + EC_CMD_HELLO;
+	buf.msg.command =
+		EC_CMD_PASSTHRU_OFFSET(CROS_EC_DEV_PD_INDEX) + EC_CMD_HELLO;
 	buf.msg.insize = 4;
 	buf.msg.outsize = 0xdd + 1;
 
@@ -1756,7 +1885,8 @@ static void cros_ec_proto_test_cmd_xfer_protocol_v2_no_op(struct kunit *test)
 	KUNIT_EXPECT_EQ(test, ret, -EIO);
 }
 
-static void cros_ec_proto_test_cmd_xfer_in_progress_normal(struct kunit *test)
+static void
+cros_ec_proto_test_cmd_xfer_in_progress_payload_0bytes(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1770,7 +1900,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_normal(struct kunit *test)
 
 	/* For the first host command to return EC_RES_IN_PROGRESS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1786,7 +1917,7 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_normal(struct kunit *test)
 	}
 
 	ret = cros_ec_cmd_xfer(ec_dev, &msg);
-	KUNIT_EXPECT_EQ(test, ret, sizeof(struct ec_response_get_comms_status));
+	KUNIT_EXPECT_EQ(test, ret, 0);
 
 	KUNIT_EXPECT_EQ(test, msg.result, EC_RES_SUCCESS);
 
@@ -1802,7 +1933,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_normal(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_COMMS_STATUS);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_COMMS_STATUS);
 		KUNIT_EXPECT_EQ(test, mock->msg.insize,
 				sizeof(struct ec_response_get_comms_status));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
@@ -1811,7 +1943,155 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_normal(struct kunit *test)
 	KUNIT_EXPECT_EQ(test, cros_kunit_ec_pkt_xfer_mock_called, 2);
 }
 
-static void cros_ec_proto_test_cmd_xfer_in_progress_retries_eagain(struct kunit *test)
+static void
+cros_ec_proto_test_cmd_xfer_in_progress_payload_4bytes(struct kunit *test)
+{
+	struct cros_ec_proto_test_priv *priv = test->priv;
+	struct cros_ec_device *ec_dev = &priv->ec_dev;
+	struct ec_xfer_mock *mock;
+	u8 resp_data[4] = { 0x11, 0x22, 0x33, 0x44 };
+	struct {
+		struct cros_ec_command msg;
+		u8 data[4];
+	} buf;
+	struct cros_ec_command *msg = &buf.msg;
+	int ret;
+
+	memset(&buf, 0, sizeof(buf));
+	msg->version = 0;
+	msg->command = 0x1234;
+	msg->insize = sizeof(buf.data);
+
+	ec_dev->pkt_xfer = cros_kunit_ec_pkt_xfer_mock;
+
+	/* For initial command returning EC_RES_IN_PROGRESS. */
+	{
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
+		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
+	}
+
+	/* For EC_CMD_GET_COMMS_STATUS status polling. */
+	{
+		struct ec_response_get_comms_status *data;
+
+		mock = cros_kunit_ec_xfer_mock_add(test, sizeof(*data));
+		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
+
+		data = (struct ec_response_get_comms_status *)mock->o_data;
+		data->flags = 0;
+	}
+
+	/* For EC_CMD_RESEND_RESPONSE returning 4 bytes payload. */
+	{
+		mock = cros_kunit_ec_xfer_mock_add(test, sizeof(resp_data));
+		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
+		memcpy(mock->o_data, resp_data, sizeof(resp_data));
+	}
+
+	ret = cros_ec_cmd_xfer(ec_dev, msg);
+	KUNIT_EXPECT_EQ(test, ret, 4);
+	KUNIT_EXPECT_EQ(test, msg->result, EC_RES_SUCCESS);
+	KUNIT_EXPECT_EQ(test, memcmp(msg->data, resp_data, sizeof(resp_data)),
+			0);
+
+	/* Verify mock sequence */
+	{
+		mock = cros_kunit_ec_xfer_mock_next();
+		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
+
+		mock = cros_kunit_ec_xfer_mock_next();
+		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_COMMS_STATUS);
+
+		mock = cros_kunit_ec_xfer_mock_next();
+		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_RESEND_RESPONSE);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize, 4);
+	}
+
+	KUNIT_EXPECT_EQ(test, cros_kunit_ec_pkt_xfer_mock_called, 3);
+}
+
+static void
+cros_ec_proto_test_cmd_xfer_in_progress_payload_gt4bytes(struct kunit *test)
+{
+	struct cros_ec_proto_test_priv *priv = test->priv;
+	struct cros_ec_device *ec_dev = &priv->ec_dev;
+	struct ec_xfer_mock *mock;
+	u8 resp_data[16];
+	struct {
+		struct cros_ec_command msg;
+		u8 data[16];
+	} buf;
+	struct cros_ec_command *msg = &buf.msg;
+	int ret, i;
+
+	for (i = 0; i < sizeof(resp_data); ++i)
+		resp_data[i] = (u8)(i + 1);
+
+	memset(&buf, 0, sizeof(buf));
+	msg->version = 0;
+	msg->command = 0x5678;
+	msg->insize = sizeof(buf.data);
+
+	ec_dev->pkt_xfer = cros_kunit_ec_pkt_xfer_mock;
+
+	/* For initial command returning EC_RES_IN_PROGRESS. */
+	{
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
+		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
+	}
+
+	/* For EC_CMD_GET_COMMS_STATUS status polling. */
+	{
+		struct ec_response_get_comms_status *data;
+
+		mock = cros_kunit_ec_xfer_mock_add(test, sizeof(*data));
+		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
+
+		data = (struct ec_response_get_comms_status *)mock->o_data;
+		data->flags = 0;
+	}
+
+	/* For EC_CMD_RESEND_RESPONSE returning 16 bytes payload. */
+	{
+		mock = cros_kunit_ec_xfer_mock_add(test, sizeof(resp_data));
+		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
+		memcpy(mock->o_data, resp_data, sizeof(resp_data));
+	}
+
+	ret = cros_ec_cmd_xfer(ec_dev, msg);
+	KUNIT_EXPECT_EQ(test, ret, 16);
+	KUNIT_EXPECT_EQ(test, msg->result, EC_RES_SUCCESS);
+	KUNIT_EXPECT_EQ(test, memcmp(msg->data, resp_data, sizeof(resp_data)),
+			0);
+
+	/* Verify mock sequence */
+	{
+		mock = cros_kunit_ec_xfer_mock_next();
+		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
+
+		mock = cros_kunit_ec_xfer_mock_next();
+		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_GET_COMMS_STATUS);
+
+		mock = cros_kunit_ec_xfer_mock_next();
+		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_RESEND_RESPONSE);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize, 16);
+	}
+
+	KUNIT_EXPECT_EQ(test, cros_kunit_ec_pkt_xfer_mock_called, 3);
+}
+
+static void
+cros_ec_proto_test_cmd_xfer_in_progress_retries_eagain(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1825,7 +2105,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_retries_eagain(struct kunit 
 
 	/* For the first host command to return EC_RES_IN_PROGRESS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1839,7 +2120,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_retries_eagain(struct kunit 
 	KUNIT_EXPECT_EQ(test, cros_kunit_ec_pkt_xfer_mock_called, 51);
 }
 
-static void cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing(struct kunit *test)
+static void cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing(
+	struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1853,7 +2135,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing(st
 
 	/* For the first host command to return EC_RES_IN_PROGRESS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1866,7 +2149,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing(st
 			mock = cros_kunit_ec_xfer_mock_add(test, sizeof(*data));
 			KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 
-			data = (struct ec_response_get_comms_status *)mock->o_data;
+			data = (struct ec_response_get_comms_status *)
+				       mock->o_data;
 			data->flags |= EC_COMMS_STATUS_PROCESSING;
 		}
 	}
@@ -1878,7 +2162,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing(st
 	KUNIT_EXPECT_EQ(test, cros_kunit_ec_pkt_xfer_mock_called, 51);
 }
 
-static void cros_ec_proto_test_cmd_xfer_in_progress_xfer_error(struct kunit *test)
+static void
+cros_ec_proto_test_cmd_xfer_in_progress_xfer_error(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1890,13 +2175,15 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_xfer_error(struct kunit *tes
 
 	/* For the first host command to return EC_RES_IN_PROGRESS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
 	/* For EC_CMD_GET_COMMS_STATUS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, -EIO, EC_RES_SUCCESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, -EIO, EC_RES_SUCCESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1904,7 +2191,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_xfer_error(struct kunit *tes
 	KUNIT_EXPECT_EQ(test, ret, -EIO);
 }
 
-static void cros_ec_proto_test_cmd_xfer_in_progress_return_error(struct kunit *test)
+static void
+cros_ec_proto_test_cmd_xfer_in_progress_return_error(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -1918,13 +2206,15 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_return_error(struct kunit *t
 
 	/* For the first host command to return EC_RES_IN_PROGRESS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
 	/* For EC_CMD_GET_COMMS_STATUS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_INVALID_COMMAND, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0,
+						    EC_RES_INVALID_COMMAND, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1950,7 +2240,8 @@ static void cros_ec_proto_test_cmd_xfer_in_progress_return0(struct kunit *test)
 
 	/* For the first host command to return EC_RES_IN_PROGRESS. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, 0, EC_RES_IN_PROGRESS,
+						    0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -1998,7 +2289,8 @@ static void cros_ec_proto_test_cmd_xfer_status_xfer_error(struct kunit *test)
 
 	/* For cros_ec_cmd_xfer(). */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, -EPROTO, EC_RES_SUCCESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, -EPROTO,
+						    EC_RES_SUCCESS, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -2084,7 +2376,8 @@ static void cros_ec_proto_test_get_next_event_no_mkbp_event(struct kunit *test)
 	ret = cros_ec_get_next_event(ec_dev, &wake_event, &more_events);
 	KUNIT_EXPECT_EQ(test, ret, sizeof(union ec_response_get_next_data_v1));
 
-	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type, EC_MKBP_EVENT_KEY_MATRIX);
+	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type,
+			EC_MKBP_EVENT_KEY_MATRIX);
 	KUNIT_EXPECT_EQ(test, ec_dev->event_data.data.host_event, 0xbeef);
 
 	KUNIT_EXPECT_TRUE(test, wake_event);
@@ -2097,12 +2390,14 @@ static void cros_ec_proto_test_get_next_event_no_mkbp_event(struct kunit *test)
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_MKBP_STATE);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(union ec_response_get_next_data_v1));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(union ec_response_get_next_data_v1));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 	}
 }
 
-static void cros_ec_proto_test_get_next_event_mkbp_event_ec_suspended(struct kunit *test)
+static void
+cros_ec_proto_test_get_next_event_mkbp_event_ec_suspended(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -2115,7 +2410,8 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_ec_suspended(struct kun
 	KUNIT_EXPECT_EQ(test, ret, -EHOSTDOWN);
 }
 
-static void cros_ec_proto_test_get_next_event_mkbp_event_version0(struct kunit *test)
+static void
+cros_ec_proto_test_get_next_event_mkbp_event_version0(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -2139,14 +2435,16 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_version0(struct kunit *
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 
 		data = (struct ec_response_get_next_event *)mock->o_data;
-		data->event_type = EC_MKBP_EVENT_SENSOR_FIFO | EC_MKBP_HAS_MORE_EVENTS;
+		data->event_type = EC_MKBP_EVENT_SENSOR_FIFO |
+				   EC_MKBP_HAS_MORE_EVENTS;
 		data->data.sysrq = 0xbeef;
 	}
 
 	ret = cros_ec_get_next_event(ec_dev, &wake_event, &more_events);
 	KUNIT_EXPECT_EQ(test, ret, sizeof(struct ec_response_get_next_event));
 
-	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type, EC_MKBP_EVENT_SENSOR_FIFO);
+	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type,
+			EC_MKBP_EVENT_SENSOR_FIFO);
 	KUNIT_EXPECT_EQ(test, ec_dev->event_data.data.sysrq, 0xbeef);
 
 	KUNIT_EXPECT_FALSE(test, wake_event);
@@ -2159,12 +2457,14 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_version0(struct kunit *
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_NEXT_EVENT);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_get_next_event));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_get_next_event));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 	}
 }
 
-static void cros_ec_proto_test_get_next_event_mkbp_event_version2(struct kunit *test)
+static void
+cros_ec_proto_test_get_next_event_mkbp_event_version2(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -2193,9 +2493,11 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_version2(struct kunit *
 	}
 
 	ret = cros_ec_get_next_event(ec_dev, &wake_event, &more_events);
-	KUNIT_EXPECT_EQ(test, ret, sizeof(struct ec_response_get_next_event_v1));
+	KUNIT_EXPECT_EQ(test, ret,
+			sizeof(struct ec_response_get_next_event_v1));
 
-	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type, EC_MKBP_EVENT_FINGERPRINT);
+	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type,
+			EC_MKBP_EVENT_FINGERPRINT);
 	KUNIT_EXPECT_EQ(test, ec_dev->event_data.data.sysrq, 0xbeef);
 
 	KUNIT_EXPECT_TRUE(test, wake_event);
@@ -2214,7 +2516,8 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_version2(struct kunit *
 	}
 }
 
-static void cros_ec_proto_test_get_next_event_mkbp_event_host_event_rtc(struct kunit *test)
+static void
+cros_ec_proto_test_get_next_event_mkbp_event_host_event_rtc(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -2233,20 +2536,24 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_host_event_rtc(struct k
 
 	/* For get_next_event_xfer(). */
 	{
-		mock = cros_kunit_ec_xfer_mock_add(test,
-						   sizeof(data->event_type) +
-						   sizeof(data->data.host_event));
+		mock = cros_kunit_ec_xfer_mock_add(
+			test, sizeof(data->event_type) +
+				      sizeof(data->data.host_event));
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 
 		data = (struct ec_response_get_next_event_v1 *)mock->o_data;
 		data->event_type = EC_MKBP_EVENT_HOST_EVENT;
-		put_unaligned_le32(EC_HOST_EVENT_MASK(EC_HOST_EVENT_RTC), &data->data.host_event);
+		put_unaligned_le32(EC_HOST_EVENT_MASK(EC_HOST_EVENT_RTC),
+				   &data->data.host_event);
 	}
 
 	ret = cros_ec_get_next_event(ec_dev, &wake_event, NULL);
-	KUNIT_EXPECT_EQ(test, ret, sizeof(data->event_type) + sizeof(data->data.host_event));
+	KUNIT_EXPECT_EQ(test, ret,
+			sizeof(data->event_type) +
+				sizeof(data->data.host_event));
 
-	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type, EC_MKBP_EVENT_HOST_EVENT);
+	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type,
+			EC_MKBP_EVENT_HOST_EVENT);
 
 	KUNIT_EXPECT_FALSE(test, wake_event);
 
@@ -2263,7 +2570,8 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_host_event_rtc(struct k
 	}
 }
 
-static void cros_ec_proto_test_get_next_event_mkbp_event_host_event_masked(struct kunit *test)
+static void cros_ec_proto_test_get_next_event_mkbp_event_host_event_masked(
+	struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -2275,28 +2583,33 @@ static void cros_ec_proto_test_get_next_event_mkbp_event_host_event_masked(struc
 	ec_dev->max_request = 0xff;
 	ec_dev->max_response = 0xee;
 	ec_dev->mkbp_event_supported = 3;
-	ec_dev->host_event_wake_mask = U32_MAX & ~EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED);
+	ec_dev->host_event_wake_mask =
+		U32_MAX & ~EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED);
 
 	/* Set some garbage bytes. */
 	wake_event = true;
 
 	/* For get_next_event_xfer(). */
 	{
-		mock = cros_kunit_ec_xfer_mock_add(test,
-						   sizeof(data->event_type) +
-						   sizeof(data->data.host_event));
+		mock = cros_kunit_ec_xfer_mock_add(
+			test, sizeof(data->event_type) +
+				      sizeof(data->data.host_event));
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 
 		data = (struct ec_response_get_next_event_v1 *)mock->o_data;
 		data->event_type = EC_MKBP_EVENT_HOST_EVENT;
-		put_unaligned_le32(EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED),
-				   &data->data.host_event);
+		put_unaligned_le32(
+			EC_HOST_EVENT_MASK(EC_HOST_EVENT_AC_DISCONNECTED),
+			&data->data.host_event);
 	}
 
 	ret = cros_ec_get_next_event(ec_dev, &wake_event, NULL);
-	KUNIT_EXPECT_EQ(test, ret, sizeof(data->event_type) + sizeof(data->data.host_event));
+	KUNIT_EXPECT_EQ(test, ret,
+			sizeof(data->event_type) +
+				sizeof(data->data.host_event));
 
-	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type, EC_MKBP_EVENT_HOST_EVENT);
+	KUNIT_EXPECT_EQ(test, ec_dev->event_data.event_type,
+			EC_MKBP_EVENT_HOST_EVENT);
 
 	KUNIT_EXPECT_FALSE(test, wake_event);
 
@@ -2338,7 +2651,8 @@ static void cros_ec_proto_test_get_host_event_not_host_event(struct kunit *test)
 	KUNIT_EXPECT_EQ(test, ret, 0);
 }
 
-static void cros_ec_proto_test_get_host_event_wrong_event_size(struct kunit *test)
+static void
+cros_ec_proto_test_get_host_event_wrong_event_size(struct kunit *test)
 {
 	struct cros_ec_proto_test_priv *priv = test->priv;
 	struct cros_ec_device *ec_dev = &priv->ec_dev;
@@ -2438,7 +2752,8 @@ static void cros_ec_proto_test_check_features_not_cached(struct kunit *test)
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 0);
 		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_GET_FEATURES);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_get_features));
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_get_features));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, 0);
 	}
 }
@@ -2479,8 +2794,10 @@ static void cros_ec_proto_test_get_sensor_count_normal(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 1);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_MOTION_SENSE_CMD);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_motion_sense));
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_MOTION_SENSE_CMD);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_motion_sense));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
 
 		data = (struct ec_params_motion_sense *)mock->i_data;
@@ -2504,7 +2821,8 @@ static void cros_ec_proto_test_get_sensor_count_xfer_error(struct kunit *test)
 
 	/* For EC_CMD_MOTION_SENSE_CMD. */
 	{
-		mock = cros_kunit_ec_xfer_mock_addx(test, -EPROTO, EC_RES_SUCCESS, 0);
+		mock = cros_kunit_ec_xfer_mock_addx(test, -EPROTO,
+						    EC_RES_SUCCESS, 0);
 		KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 	}
 
@@ -2519,8 +2837,10 @@ static void cros_ec_proto_test_get_sensor_count_xfer_error(struct kunit *test)
 		KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 		KUNIT_EXPECT_EQ(test, mock->msg.version, 1);
-		KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_MOTION_SENSE_CMD);
-		KUNIT_EXPECT_EQ(test, mock->msg.insize, sizeof(struct ec_response_motion_sense));
+		KUNIT_EXPECT_EQ(test, mock->msg.command,
+				EC_CMD_MOTION_SENSE_CMD);
+		KUNIT_EXPECT_EQ(test, mock->msg.insize,
+				sizeof(struct ec_response_motion_sense));
 		KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
 
 		data = (struct ec_params_motion_sense *)mock->i_data;
@@ -2553,15 +2873,19 @@ static void cros_ec_proto_test_get_sensor_count_legacy(struct kunit *test)
 	for (i = 0; i < ARRAY_SIZE(test_data); ++i) {
 		/* For EC_CMD_MOTION_SENSE_CMD. */
 		{
-			mock = cros_kunit_ec_xfer_mock_addx(test, -EPROTO, EC_RES_SUCCESS, 0);
+			mock = cros_kunit_ec_xfer_mock_addx(test, -EPROTO,
+							    EC_RES_SUCCESS, 0);
 			KUNIT_ASSERT_PTR_NE(test, mock, NULL);
 		}
 
 		/* For readmem. */
 		{
-			cros_kunit_readmem_mock_data = kunit_kzalloc(test, 1, GFP_KERNEL);
-			KUNIT_ASSERT_PTR_NE(test, cros_kunit_readmem_mock_data, NULL);
-			cros_kunit_readmem_mock_data[0] = test_data[i].readmem_data;
+			cros_kunit_readmem_mock_data =
+				kunit_kzalloc(test, 1, GFP_KERNEL);
+			KUNIT_ASSERT_PTR_NE(test, cros_kunit_readmem_mock_data,
+					    NULL);
+			cros_kunit_readmem_mock_data[0] =
+				test_data[i].readmem_data;
 
 			cros_kunit_ec_xfer_mock_default_ret = 1;
 		}
@@ -2577,9 +2901,11 @@ static void cros_ec_proto_test_get_sensor_count_legacy(struct kunit *test)
 			KUNIT_EXPECT_PTR_NE(test, mock, NULL);
 
 			KUNIT_EXPECT_EQ(test, mock->msg.version, 1);
-			KUNIT_EXPECT_EQ(test, mock->msg.command, EC_CMD_MOTION_SENSE_CMD);
-			KUNIT_EXPECT_EQ(test, mock->msg.insize,
-					sizeof(struct ec_response_motion_sense));
+			KUNIT_EXPECT_EQ(test, mock->msg.command,
+					EC_CMD_MOTION_SENSE_CMD);
+			KUNIT_EXPECT_EQ(
+				test, mock->msg.insize,
+				sizeof(struct ec_response_motion_sense));
 			KUNIT_EXPECT_EQ(test, mock->msg.outsize, sizeof(*data));
 
 			data = (struct ec_params_motion_sense *)mock->i_data;
@@ -2588,7 +2914,8 @@ static void cros_ec_proto_test_get_sensor_count_legacy(struct kunit *test)
 
 		/* For readmem. */
 		{
-			KUNIT_EXPECT_EQ(test, cros_kunit_readmem_mock_offset, EC_MEMMAP_ACC_STATUS);
+			KUNIT_EXPECT_EQ(test, cros_kunit_readmem_mock_offset,
+					EC_MEMMAP_ACC_STATUS);
 		}
 	}
 }
@@ -2619,7 +2946,8 @@ static void cros_ec_proto_test_ec_cmd(struct kunit *test)
 		data[1] = 0x99;
 	}
 
-	ret = cros_ec_cmd(ec_dev, 0x88, 0x77, out, ARRAY_SIZE(out), in, ARRAY_SIZE(in));
+	ret = cros_ec_cmd(ec_dev, 0x88, 0x77, out, ARRAY_SIZE(out), in,
+			  ARRAY_SIZE(in));
 	KUNIT_EXPECT_EQ(test, ret, 2);
 
 	{
@@ -2709,15 +3037,20 @@ static struct kunit_case cros_ec_proto_test_cases[] = {
 	KUNIT_CASE(cros_ec_proto_test_query_all_default_wake_mask_return0),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_normal),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_excess_msg_insize),
-	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_excess_msg_outsize_without_passthru),
-	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_excess_msg_outsize_with_passthru),
+	KUNIT_CASE(
+		cros_ec_proto_test_cmd_xfer_excess_msg_outsize_without_passthru),
+	KUNIT_CASE(
+		cros_ec_proto_test_cmd_xfer_excess_msg_outsize_with_passthru),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_protocol_v3_normal),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_protocol_v3_no_op),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_protocol_v2_normal),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_protocol_v2_no_op),
-	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_normal),
+	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_payload_0bytes),
+	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_payload_4bytes),
+	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_payload_gt4bytes),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_retries_eagain),
-	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing),
+	KUNIT_CASE(
+		cros_ec_proto_test_cmd_xfer_in_progress_retries_status_processing),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_xfer_error),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_return_error),
 	KUNIT_CASE(cros_ec_proto_test_cmd_xfer_in_progress_return0),
@@ -2729,7 +3062,8 @@ static struct kunit_case cros_ec_proto_test_cases[] = {
 	KUNIT_CASE(cros_ec_proto_test_get_next_event_mkbp_event_version0),
 	KUNIT_CASE(cros_ec_proto_test_get_next_event_mkbp_event_version2),
 	KUNIT_CASE(cros_ec_proto_test_get_next_event_mkbp_event_host_event_rtc),
-	KUNIT_CASE(cros_ec_proto_test_get_next_event_mkbp_event_host_event_masked),
+	KUNIT_CASE(
+		cros_ec_proto_test_get_next_event_mkbp_event_host_event_masked),
 	KUNIT_CASE(cros_ec_proto_test_get_host_event_no_mkbp_event),
 	KUNIT_CASE(cros_ec_proto_test_get_host_event_not_host_event),
 	KUNIT_CASE(cros_ec_proto_test_get_host_event_wrong_event_size),

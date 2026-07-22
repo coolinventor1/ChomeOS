@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e690567_7102d521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-07-22T10:12:23Z",
+      "side": 1,
+      "message": "AFAIK the timing violation should be fixed by disabling TX in firmware.",
+      "revId": "27e5c853173893370ff2a53b7257f3163da56309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -151,6 +151,13 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-trackpad-11.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-trackpad-14.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-keyboard-us.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-keyboard-jp.dtbo
+<<<<<<< HEAD   (219f4db56803ae27ef78a2f43483804073b8fe5d CHROMIUM: arm64: dts: mt8189-skywalker-jaina: Fix Quick Inse)
+||||||| BASE   (5c224965e126381df8ede667d64af990b76f1b46 CHROMIUM: drm/mediatek: Fix vblank event race in fast consec)
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-keyboard-us2.dtbo
+=======
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-keyboard-us2.dtbo
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-keyboard-us3.dtbo
+>>>>>>> CHANGE (655af482f87e8d3a7cd55a7da47ca7de16c53bdd CHROMIUM: arm64: dts: mt8189-skywalker-jaina: Add keyboard M)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-keyboard-uk.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-thermal-11.dtbo
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-jaina-thermal-14.dtbo

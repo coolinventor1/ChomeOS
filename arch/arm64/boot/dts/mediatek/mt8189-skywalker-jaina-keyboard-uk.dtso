@@ -49,10 +49,19 @@
 		MATRIX_KEY(0x03, 0x05, KEY_VOLUMEUP)                    /* T13 */
 
 		/* Define keys missing from standard_v30.c for OS-level recognition */
+<<<<<<< HEAD   (219f4db56803ae27ef78a2f43483804073b8fe5d CHROMIUM: arm64: dts: mt8189-skywalker-jaina: Fix Quick Inse)
 		MATRIX_KEY(0x00, 0x0d, KEY_RIGHTALT)                    /* 62: Right Alt */
 		MATRIX_KEY(0x04, 0x0a, KEY_FN)                          /* 127: Left FN */
 		MATRIX_KEY(0x03, 0x00, KEY_LEFTMETA)                    /* 30: G KEY (Search) */
 		MATRIX_KEY(0x03, 0x0e, KEY_102ND)                       /* 45: | \ */
+||||||| BASE   (5c224965e126381df8ede667d64af990b76f1b46 CHROMIUM: drm/mediatek: Fix vblank event race in fast consec)
+=======
+		MATRIX_KEY(0x03, 0x00, KEY_LEFTMETA)                    /* 30: G KEY (Search) */
+		MATRIX_KEY(0x06, 0x0a, KEY_BACKSLASH)                   /* 42: \ */
+		MATRIX_KEY(0x02, 0x07, KEY_102ND)                       /* 45: 102ND */
+		MATRIX_KEY(0x00, 0x0d, KEY_RIGHTALT)                    /* 62: Right Alt */
+		MATRIX_KEY(0x04, 0x0a, KEY_FN)                          /* 127: FN */
+>>>>>>> CHANGE (655af482f87e8d3a7cd55a7da47ca7de16c53bdd CHROMIUM: arm64: dts: mt8189-skywalker-jaina: Add keyboard M)
 	>;
 };
 

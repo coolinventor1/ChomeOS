@@ -126,16 +126,32 @@ jaina:
         value: 0x00000001
     mt8189-skywalker-jaina-keyboard-us.dtbo:
       fw_config:
-        mask: 0x00000060
+        mask: 0x00000160
         value: 0x00000000
     mt8189-skywalker-jaina-keyboard-jp.dtbo:
       fw_config:
-        mask: 0x00000060
+        mask: 0x00000160
         value: 0x00000020
     mt8189-skywalker-jaina-keyboard-uk.dtbo:
       fw_config:
-        mask: 0x00000060
+        mask: 0x00000160
         value: 0x00000040
+<<<<<<< HEAD   (219f4db56803ae27ef78a2f43483804073b8fe5d CHROMIUM: arm64: dts: mt8189-skywalker-jaina: Fix Quick Inse)
+||||||| BASE   (5c224965e126381df8ede667d64af990b76f1b46 CHROMIUM: drm/mediatek: Fix vblank event race in fast consec)
+    mt8189-skywalker-jaina-keyboard-us3.dtbo:
+      fw_config:
+        mask: 0x00000060
+        value: 0x00000060
+=======
+    mt8189-skywalker-jaina-keyboard-us3.dtbo:
+      fw_config:
+        mask: 0x00000160
+        value: 0x00000060
+    mt8189-skywalker-jaina-keyboard-uk.dtbo:
+      fw_config:
+        mask: 0x00000160
+        value: 0x00000100
+>>>>>>> CHANGE (655af482f87e8d3a7cd55a7da47ca7de16c53bdd CHROMIUM: arm64: dts: mt8189-skywalker-jaina: Add keyboard M)
     mt8189-skywalker-jaina-thermal-11.dtbo:
       fw_config:
         mask: 0x00000080

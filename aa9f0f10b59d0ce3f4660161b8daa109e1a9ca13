@@ -33,6 +33,23 @@
       "message": "This is a merge commit. Please use the actual commit sha instead.",
       "revId": "aa9f0f10b59d0ce3f4660161b8daa109e1a9ca13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c058a9_ac98077c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2026-07-22T06:21:58Z",
+      "side": 1,
+      "message": "It looks like this commit id is a merge commit. We don\u0027t cherry-pick a merge commit usually. Please cherry-pick the individual patches please.\n\nMerge tag \u0027timers-urgent-2026-07-11\u0027 of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d767707a53ef7d7cfe7d1b1f22c37fe4af17efc5e",
+      "revId": "aa9f0f10b59d0ce3f4660161b8daa109e1a9ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

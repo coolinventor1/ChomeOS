@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "718c3db9_6524a34f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-07-22T06:18:01Z",
+      "side": 1,
+      "message": "You also need to have the whole original commit message.",
+      "revId": "aa9f0f10b59d0ce3f4660161b8daa109e1a9ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e867579_cf16e964",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7

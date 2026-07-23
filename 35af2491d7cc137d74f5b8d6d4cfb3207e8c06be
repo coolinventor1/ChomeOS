@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b127a34_e75289f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-07-23T23:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc86241d_799b0a25",
+      "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "755c4390_0f392559",
@@ -51,6 +69,42 @@
       "side": 1,
       "message": "[Gerrit AI Review] You are modifying `orig_msg-\u003eoutsize` here but not restoring it, unlike `orig_msg-\u003ecommand`. To avoid unexpectedly mutating the caller\u0027s `cros_ec_command` struct (which may lead to subtle bugs if the struct is reused or inspected later), it would be safer and more consistent to save and restore `outsize` as well.\n\nSuggested fix:\n```c\n\t\t\t\tuint32_t orig_cmd \u003d orig_msg-\u003ecommand;\n\t\t\t\tuint32_t orig_outsize \u003d orig_msg-\u003eoutsize;\n\n\t\t\t\torig_msg-\u003ecommand \u003d EC_CMD_RESEND_RESPONSE;\n\t\t\t\torig_msg-\u003eoutsize \u003d 0;\n\t\t\t\tret \u003d cros_ec_xfer_command(ec_dev, orig_msg);\n\t\t\t\torig_msg-\u003ecommand \u003d orig_cmd;\n\t\t\t\torig_msg-\u003eoutsize \u003d orig_outsize;\n```",
       "isAi": true,
+      "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb237f6_faf2d32f",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-07-23T23:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755c4390_0f392559",
+      "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81ba06e_bebeee63",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2026-07-23T23:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f52100_1b33349a",
       "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

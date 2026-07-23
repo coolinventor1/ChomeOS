@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc86241d_799b0a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-23T18:29:03Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM with minor suggestions** — See inline comments for optional improvements. [[trajectory](go/traj/aeb66d80-b86c-446e-88ff-4d6313514d6f)]\n\n**Review Summary**\n* **Functionality \u0026 Consistency:** The fix for retrieving response payloads after `EC_RES_IN_PROGRESS` looks correct and solves the 4-byte vs 0-byte issue effectively. However, `orig_msg-\u003eoutsize` is overwritten to `0` during the `EC_CMD_RESEND_RESPONSE` call and is not restored. While this doesn\u0027t break immediate callers, it mutates the caller\u0027s struct unexpectedly. I\u0027ve left a minor inline suggestion to restore it.\n* **Style:** The code modifications are clean and follow kernel style guidelines.\n* **Testing:** The new KUnit test cases for 0-byte, 4-byte, and \u003e4-byte payloads are excellent and provide thorough coverage for the new logic.\n* **Security:** No security issues identified.\n\nTAG\u003dagy",
+      "isAi": true,
+      "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755c4390_0f392559",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-23T18:29:03Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] \n**Functionality / Consistency**\n\nThe code modifies `orig_msg-\u003eoutsize` (and implicitly leaves `orig_msg-\u003eversion` untouched), but does not restore `outsize` before returning. \nIf the original command had `outsize \u003e 0`, the caller will find `msg-\u003eoutsize` zeroed out after `cros_ec_cmd_xfer` returns. This could break callers that reuse the `struct cros_ec_command` for retries or logging.\n\nAdditionally, `EC_CMD_RESEND_RESPONSE` is a fundamental protocol command that likely expects `version \u003d 0` (similar to `EC_CMD_GET_COMMS_STATUS` on line 150). Since `orig_msg-\u003eversion` is untouched, if the original command was version 1 or 2, we will send `EC_CMD_RESEND_RESPONSE` with that same version, which might cause the EC to return `EC_RES_INVALID_VERSION`.\n\n**Recommendation:** Save and restore `command`, `version`, and `outsize` to avoid side effects on the caller\u0027s struct and ensure the resend command is well-formed.\n\n```c\n\t\t\tif (orig_msg-\u003einsize \u003e 0) {\n\t\t\t\tuint32_t orig_cmd \u003d orig_msg-\u003ecommand;\n\t\t\t\tuint32_t orig_outsize \u003d orig_msg-\u003eoutsize;\n\t\t\t\tuint32_t orig_version \u003d orig_msg-\u003eversion;\n\n\t\t\t\torig_msg-\u003ecommand \u003d EC_CMD_RESEND_RESPONSE;\n\t\t\t\torig_msg-\u003eoutsize \u003d 0;\n\t\t\t\torig_msg-\u003eversion \u003d 0;\n\t\t\t\t\n\t\t\t\tret \u003d cros_ec_xfer_command(ec_dev, orig_msg);\n\t\t\t\t\n\t\t\t\torig_msg-\u003ecommand \u003d orig_cmd;\n\t\t\t\torig_msg-\u003eoutsize \u003d orig_outsize;\n\t\t\t\torig_msg-\u003eversion \u003d orig_version;\n\t\t\t\t\n\t\t\t\treturn ret;\n\t\t\t}\n```",
+      "isAi": true,
+      "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f52100_1b33349a",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-23T18:29:03Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] You are modifying `orig_msg-\u003eoutsize` here but not restoring it, unlike `orig_msg-\u003ecommand`. To avoid unexpectedly mutating the caller\u0027s `cros_ec_command` struct (which may lead to subtle bugs if the struct is reused or inspected later), it would be safer and more consistent to save and restore `outsize` as well.\n\nSuggested fix:\n```c\n\t\t\t\tuint32_t orig_cmd \u003d orig_msg-\u003ecommand;\n\t\t\t\tuint32_t orig_outsize \u003d orig_msg-\u003eoutsize;\n\n\t\t\t\torig_msg-\u003ecommand \u003d EC_CMD_RESEND_RESPONSE;\n\t\t\t\torig_msg-\u003eoutsize \u003d 0;\n\t\t\t\tret \u003d cros_ec_xfer_command(ec_dev, orig_msg);\n\t\t\t\torig_msg-\u003ecommand \u003d orig_cmd;\n\t\t\t\torig_msg-\u003eoutsize \u003d orig_outsize;\n```",
+      "isAi": true,
+      "revId": "35af2491d7cc137d74f5b8d6d4cfb3207e8c06be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

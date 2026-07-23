@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c635f80c_714e582d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-07-23T23:23:51Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/0990a33f-93a8-4c8e-b42e-e3d9c73e0101)]\n\n**Review Summary**\n* **Functionality \u0026 Consistency:** The code correctly addresses the `cros_ec_wait_until_complete` bug where response payloads were either incorrectly sized or left uninitialized. The previous suggestions regarding saving and restoring `outsize` and `version` alongside `command` have been implemented properly, avoiding side-effects on the caller\u0027s struct.\n* **Style:** The code modifications are clean and follow kernel style guidelines.\n* **Testing:** The new KUnit test cases for 0-byte, 4-byte, and \u003e4-byte payloads provide thorough coverage for the new logic.\n* **Security:** No security issues identified.\n\nTAG\u003dagy\nCONV\u003d88e6da37-761d-41c4-abde-eb89fbcc017a",
+      "isAi": true,
+      "revId": "6ae0aae650978d651abd88f1aa7f6b9b93e63087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

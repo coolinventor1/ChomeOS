@@ -33,6 +33,24 @@
       "message": "Just to confirm: BACKPORT in 6.12, but in 6.6 it was a clean cherry-pick?",
       "revId": "b1026b04ae602819001b3b24e44107fbdb58c7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d572c6_2bbbedb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5003912
+      },
+      "writtenOn": "2026-07-27T12:01:35Z",
+      "side": 1,
+      "message": "Yes, it was a clean cherry-pick in 6.6, whereas it was a backport in 6.12.",
+      "parentUuid": "e07f51ac_0db91db0",
+      "revId": "b1026b04ae602819001b3b24e44107fbdb58c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

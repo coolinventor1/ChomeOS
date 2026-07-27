@@ -16,6 +16,23 @@
       "message": "approved: security fix.",
       "revId": "b1026b04ae602819001b3b24e44107fbdb58c7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07f51ac_0db91db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-07-27T11:55:13Z",
+      "side": 1,
+      "message": "Just to confirm: BACKPORT in 6.12, but in 6.6 it was a clean cherry-pick?",
+      "revId": "b1026b04ae602819001b3b24e44107fbdb58c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -113,6 +113,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1382ed3_16f0ccdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565700
+      },
+      "writtenOn": "2026-07-27T20:19:21Z",
+      "side": 1,
+      "message": "Hi @jb.tsai@mediatek.corp-partner.google.com,\n\nCan you change this CL as the UPSTREAM version? https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/net/wireless/mediatek/mt76/mt7925?id\u003dbd8b2ec838184236c3fcbf738a926328836adf12\n\nYou can reuse the same \"Change-Id\" so that gerrit will overwrite this CL instead of creating a new one.\n\nThanks!",
+      "revId": "e7b8575ffbcf5811fae229949fe410046adcae8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ffe7b92_f027eedb",

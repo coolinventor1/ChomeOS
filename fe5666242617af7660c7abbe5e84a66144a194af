@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f50ebd_0f7a7aa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1557040
+      },
+      "writtenOn": "2026-07-28T08:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f40f9cbc_1816e8e5",
+      "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf68c13_568e572c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11109860_db0d9918",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1557040
+      },
+      "writtenOn": "2026-07-28T08:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf68c13_568e572c",
+      "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e5a8a1_411edd04",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-07-28T07:00:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128b8dc2_9dd4a7f3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1557040
+      },
+      "writtenOn": "2026-07-28T08:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51e5a8a1_411edd04",
       "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

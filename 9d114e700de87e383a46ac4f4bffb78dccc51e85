@@ -16,6 +16,24 @@
       "message": "A bot found an issue with the CL:\n\u003e The following issue was found with your patch:\n\u003e \n\u003e This patch is labeled as FROMGIT, however it seems like it\u0027s already been\n\u003e applied to mainline. Please revise your patch subject to replace FROMGIT with\n\u003e UPSTREAM.\n\u003e \n\u003e Want to retry?\n\u003e \n\u003e If you suspect the issue(s) found are a result of a bug in this review script\n\u003e as opposed to your patch, add \"retry-bot-review\" to the Topic [1] (space\n\u003e delimited with any existing Topic) and the reviewer will re-evaluate your\n\u003e change.\n\nThis is strange, given that this cherry-pick comes from a stable branch where all commits come from mainline (the commit message explicitly mentions the upstream mainline sha for reference). All other cherry-picks in this chain follow the same pattern, yet only this CL received CR-1 instead of CR+1.\n\nI\u0027m wondering if it\u0027s safe to simply override the -1 vote.",
       "revId": "9d114e700de87e383a46ac4f4bffb78dccc51e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3317514d_e56f5387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2026-07-28T07:39:13Z",
+      "side": 1,
+      "message": "This looks like a bug the seanbot. Something occurs in this commit message that is very rare for commits on the stable branch, and I suspect that\u0027s what confused seanbot.\n\nThe commit on the stable branch contains a cherry-pick line in the trailer section. `(cherry picked from commit a6dc643c69311677c574a0f17a3f4d66a5f3744b)`. That is rare on the stable branch, and usually only occurs in commits that we cherry-pick ourselves. Because that cherry-pick line occurs before the one you added, I suspect seanbot stopped parsing the message at the first cherry pick line it found. And a6dc643c69311677c574a0f17a3f4d66a5f3744b is of course on mainline, not on linux-6.1.y.\n\nI believe we should override seanbot here.",
+      "parentUuid": "7475f754_121ca8e4",
+      "revId": "9d114e700de87e383a46ac4f4bffb78dccc51e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

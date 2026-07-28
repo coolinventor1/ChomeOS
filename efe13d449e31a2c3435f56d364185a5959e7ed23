@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e42da87_3808742c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-07-28T10:55:37Z",
+      "side": 1,
+      "message": "Thanks for the rework, it looks much better now. I left one more comment.",
+      "revId": "efe13d449e31a2c3435f56d364185a5959e7ed23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9667eb9b_28f32e0a",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-07-28T10:55:37Z",
+      "side": 1,
+      "message": "It could be cleaner to use `pcie_capability_read_word` to read the register, both for `lnksta` and `lnkctl`.",
+      "revId": "efe13d449e31a2c3435f56d364185a5959e7ed23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

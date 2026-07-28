@@ -33,6 +33,24 @@
       "message": "It could be cleaner to use `pcie_capability_read_word` to read the register, both for `lnksta` and `lnkctl`.",
       "revId": "efe13d449e31a2c3435f56d364185a5959e7ed23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f832662_39373b80",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-07-28T12:09:25Z",
+      "side": 1,
+      "message": "Done. Switched to pcie_capability_read_word().",
+      "parentUuid": "9667eb9b_28f32e0a",
+      "revId": "efe13d449e31a2c3435f56d364185a5959e7ed23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

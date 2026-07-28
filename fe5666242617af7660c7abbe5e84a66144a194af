@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40f9cbc_1816e8e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-07-28T07:00:30Z",
+      "side": 1,
+      "message": "Add a valid tag e.g. UPSTREAM, FROMGIT, FROMLIST, CHROMIUM",
+      "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf68c13_568e572c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-07-28T07:00:30Z",
+      "side": 1,
+      "message": "You don\u0027t need to set `status \u003d \"okay\"`. It\u0027s not disabled by default.",
+      "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e5a8a1_411edd04",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-07-28T07:00:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "fe5666242617af7660c7abbe5e84a66144a194af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

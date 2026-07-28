@@ -79,6 +79,23 @@
       "message": "Please verify the patch with the FW built from Rauru FW branch. i.e., Make sure the display work normally using RO FW.",
       "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f6b6bc_71c33886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-07-28T05:43:38Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

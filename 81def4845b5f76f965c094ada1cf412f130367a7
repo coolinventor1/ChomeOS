@@ -132,6 +132,24 @@
       "parentUuid": "b5f6b6bc_71c33886",
       "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046437bc_daf87cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544412
+      },
+      "writtenOn": "2026-07-28T06:34:32Z",
+      "side": 1,
+      "message": "this requires RO FW change. MTK should come out with a backward compatible solution.",
+      "parentUuid": "1a0be918_570d00d7",
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

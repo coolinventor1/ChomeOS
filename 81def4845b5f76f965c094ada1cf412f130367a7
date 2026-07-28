@@ -96,6 +96,24 @@
       "message": "Do we still need this?",
       "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0be918_570d00d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-07-28T06:04:50Z",
+      "side": 1,
+      "message": "This need to be landed with a firmware change, so I\u0027m afraid that we can barely land this.",
+      "parentUuid": "b5f6b6bc_71c33886",
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

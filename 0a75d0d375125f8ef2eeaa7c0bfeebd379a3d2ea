@@ -34,6 +34,23 @@
       "parentUuid": "825c5a85_39d80295",
       "revId": "0a75d0d375125f8ef2eeaa7c0bfeebd379a3d2ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0524ad04_ce5af27c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-07-28T05:43:59Z",
+      "side": 1,
+      "message": "+ Jarried for viz.",
+      "revId": "0a75d0d375125f8ef2eeaa7c0bfeebd379a3d2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

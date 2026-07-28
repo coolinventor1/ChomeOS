@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e55930_833e6dfc",
+        "filename": "arch/x86/kernel/acpi/wakeup_64.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-07-28T03:44:57Z",
+      "side": 1,
+      "message": "nit: Unrelated to this change.",
+      "revId": "afdd681831dee1b3414135f98177aa9f38fab605",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

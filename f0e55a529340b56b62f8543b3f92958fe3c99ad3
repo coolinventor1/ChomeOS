@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d833eb09_cc65283a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-07-29T02:29:31Z",
+      "side": 1,
+      "message": "CR+1: the merge window is open.\n\nDefer to Jędrzej for reviewing the details.",
+      "revId": "f0e55a529340b56b62f8543b3f92958fe3c99ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

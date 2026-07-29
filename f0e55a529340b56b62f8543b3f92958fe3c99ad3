@@ -50,6 +50,42 @@
       "message": "Also, please note that the function returns an error code. Please take a look at the possible return values, and if any case requires special handling, do it here.",
       "revId": "f0e55a529340b56b62f8543b3f92958fe3c99ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21700b28_f27ceff7",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-07-29T08:04:30Z",
+      "side": 1,
+      "message": "Done. Updated both calls to pass PCI_EXP_LNKSTA and PCI_EXP_LNKCTL directly without adding pdev-\u003epcie_cap.",
+      "parentUuid": "1b5abfd3_2b7104e3",
+      "revId": "f0e55a529340b56b62f8543b3f92958fe3c99ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d03eb018_a3d04ea3",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-07-29T08:04:30Z",
+      "side": 1,
+      "message": "Fixed in Patchset 5. Explicitly checking the return values of pcie_capability_read_word() and resetting lnksta / lnkctl to 0 on error to ensure we don\u0027t log uninitialized values if reading fails.",
+      "parentUuid": "b9b30b1f_cdb8b1af",
+      "revId": "f0e55a529340b56b62f8543b3f92958fe3c99ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

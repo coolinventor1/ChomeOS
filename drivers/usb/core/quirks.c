@@ -511,8 +511,15 @@ static const struct usb_device_id usb_quirk_list[] = {
 	/* Lenovo ThinkPad USB-C Dock Gen2 Ethernet (RTL8153 GigE) */
 	{ USB_DEVICE(0x17ef, 0xa387), .driver_info = USB_QUIRK_NO_LPM },
 
+<<<<<<< HEAD   (374c791ad536ea6b17a315c5b254fa42d0505665 CHROMIUM: Merge tag 'v6.1.175' into chromeos-6.1)
 	/* Google - Plankton */
 	{ USB_DEVICE(0x18d1, 0x501e), .driver_info = USB_QUIRK_NO_LPM },
+||||||| BASE   (228da13e907e2b46b7222cfc35290fbfad920bef Linux 6.1.175)
+=======
+	/* Lenovo ThinkPad USB-C Dock Gen2 USB 3.1 and USB 2.0 hub controllers */
+	{ USB_DEVICE(0x17ef, 0xa391), .driver_info = USB_QUIRK_NO_LPM },
+	{ USB_DEVICE(0x17ef, 0xa392), .driver_info = USB_QUIRK_NO_LPM },
+>>>>>>> BRANCH (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
 
 	/* BUILDWIN Photo Frame */
 	{ USB_DEVICE(0x1908, 0x1315), .driver_info =

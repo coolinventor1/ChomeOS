@@ -9776,7 +9776,27 @@ static int rtl8152_probe_once(struct usb_interface *intf,
 	struct net_device *netdev;
 	int ret;
 
+<<<<<<< HEAD   (374c791ad536ea6b17a315c5b254fa42d0505665 CHROMIUM: Merge tag 'v6.1.175' into chromeos-6.1)
 	usb_reset_device(udev);
+||||||| BASE   (228da13e907e2b46b7222cfc35290fbfad920bef Linux 6.1.175)
+	if (version == RTL_VER_UNKNOWN)
+		return -ENODEV;
+
+	if (intf->cur_altsetting->desc.bInterfaceClass != USB_CLASS_VENDOR_SPEC)
+		return -ENODEV;
+
+	if (!rtl_check_vendor_ok(intf))
+		return -ENODEV;
+
+	usb_reset_device(udev);
+=======
+	ret = usb_reset_device(udev);
+	if (ret < 0) {
+		dev_err(&intf->dev, "USB reset failed, errno=%d\n", ret);
+		return ret;
+	}
+
+>>>>>>> BRANCH (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
 	netdev = alloc_etherdev(sizeof(struct r8152));
 	if (!netdev) {
 		dev_err(&intf->dev, "Out of memory\n");

@@ -33,6 +33,23 @@
       "message": "Please take a look at the parameters taken by `pcie_capability_read_word`: the second parameter is register offset only. The address is calculated inside the function. Your current implementation is incorrect.\n```suggestion\n\tpcie_capability_read_word(pdev, PCI_EXP_LNKSTA, \u0026lnksta);\n```\nThe same change should be done to the other call.",
       "revId": "f0e55a529340b56b62f8543b3f92958fe3c99ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b30b1f_cdb8b1af",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-07-29T06:48:45Z",
+      "side": 1,
+      "message": "Also, please note that the function returns an error code. Please take a look at the possible return values, and if any case requires special handling, do it here.",
+      "revId": "f0e55a529340b56b62f8543b3f92958fe3c99ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

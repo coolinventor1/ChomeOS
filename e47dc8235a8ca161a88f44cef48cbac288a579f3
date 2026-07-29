@@ -33,6 +33,24 @@
       "message": "Shouldn\u0027t we undo the regmap_write() from line 994?",
       "revId": "e47dc8235a8ca161a88f44cef48cbac288a579f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fee000_f58a9a53",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-07-29T03:34:52Z",
+      "side": 1,
+      "message": "I think we should be able to restore it to 0, but let me find the datasheet to confirm..",
+      "parentUuid": "f69a762a_f9f45523",
+      "revId": "e47dc8235a8ca161a88f44cef48cbac288a579f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "AFAIK the timing violation should be fixed by disabling TX in firmware.",
       "revId": "27e5c853173893370ff2a53b7257f3163da56309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfbc134_e0d4523e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-07-29T06:14:08Z",
+      "side": 1,
+      "message": "Since the firmware patch has not been landed and we need to cherry-pick this back to R152 to avoid T9+T10 timing violation, land the revert for now and will reland after firmware patch lands.",
+      "parentUuid": "9e690567_7102d521",
+      "revId": "27e5c853173893370ff2a53b7257f3163da56309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

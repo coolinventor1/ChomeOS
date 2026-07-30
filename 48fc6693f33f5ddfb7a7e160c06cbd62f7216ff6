@@ -16,6 +16,24 @@
       "message": "Verified-1 from the CL owner?",
       "revId": "48fc6693f33f5ddfb7a7e160c06cbd62f7216ff6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c26e210_f72f65c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272113
+      },
+      "writtenOn": "2026-07-30T07:42:43Z",
+      "side": 1,
+      "message": "To set Verified-1 first until I confirmed that emerge built successfully. Thank you.",
+      "parentUuid": "363046bc_5ef1fe2a",
+      "revId": "48fc6693f33f5ddfb7a7e160c06cbd62f7216ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1486,6 +1486,9 @@ static int amdgpu_device_init_apu_flags(struct amdgpu_device *adev)
 		adev->apu_flags |= AMD_APU_IS_VANGOGH;
 		break;
 	case CHIP_YELLOW_CARP:
+		/* Debug workaround: Disable GFXOFF (bit 15) to prevent SyncFloods */
+		amdgpu_pp_feature_mask &= ~PP_GFXOFF_MASK;
+		dev_info(adev->dev, "amdgpu: Force disabled GFXOFF for Yellow Carp testing\n");
 		break;
 	case CHIP_CYAN_SKILLFISH:
 		if ((adev->pdev->device == 0x13FE) ||

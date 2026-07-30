@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13432094_422dcbd8",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-07-30T09:32:58Z",
+      "side": 1,
+      "message": "I checked the include/uapi/linux/pci_regs.h and updated the code in Patchset 6 to initialize/assign 0xFFFF on failure, as 0xFFFF is the standard PCI marker for an unreadable/failed bus access.",
+      "parentUuid": "5860ae18_16ea7e62",
+      "revId": "8eb806de090aaf230b46a250d8e72ee9ad769aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ca04654_2ac0a23b",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-07-30T07:56:40Z",
       "side": 1,
       "message": "```suggestion\n\tpci_warn(pdev, \"CQHCI Timeout Trace: LnkSta\u003d0x%04x (DLL\u003d%s), LnkCtl\u003d0x%04x, L1Sub\u003d0x%08x, PwrStateRaw\u003d%d\\n\",\n```\n\nPascal case for consistency with other regs.",
+      "revId": "8eb806de090aaf230b46a250d8e72ee9ad769aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39cac39_73c7fc3a",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-07-30T09:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca04654_2ac0a23b",
       "revId": "8eb806de090aaf230b46a250d8e72ee9ad769aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

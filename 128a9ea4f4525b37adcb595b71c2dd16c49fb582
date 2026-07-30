@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ddad180b_ddfcfeeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-07-30T02:45:48Z",
+      "side": 1,
+      "message": "OK, it seems we can use `mac80211_hwsim` to reproduce the problem. I\u0027ll share the idea with WiFi team for the long term test.",
+      "parentUuid": "685e26e1_0aedd36f",
+      "revId": "128a9ea4f4525b37adcb595b71c2dd16c49fb582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "743da28e_d0bc5493",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

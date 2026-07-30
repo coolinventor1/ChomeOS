@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "685e26e1_0aedd36f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-30T02:39:55Z",
+      "side": 1,
+      "message": "I mean, for landing this CL, just do some very basic smoke test, boot, connect to Wi-Fi, suspend/resume.\n\nAlthough in the long term, we should have a test that validates error handling like that. Something to fail a new feature request bug for and engage with the Wi-Fi team.",
+      "parentUuid": "a9de5c67_2d26bba3",
+      "revId": "128a9ea4f4525b37adcb595b71c2dd16c49fb582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "743da28e_d0bc5493",

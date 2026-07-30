@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5860ae18_16ea7e62",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-07-30T07:56:40Z",
+      "side": 1,
+      "message": "`pcie_capability_read_word` sets the output value to zero in case a non-zero error code is returned. This assignment seems redundant then.\n\nAlso, since you decided to handle the return value of `pcie_capability_read_word`, it seems wasteful not to make any use of this information in the context of the debug log. Suppose that the reads are in fact unsuccessful, and the printed log says that LNKSTA was 0 and LNKCTL was 0. If these are valid values of these registers, there\u0027s no way to tell if:\n\n1. The reads were successful and returned two zeroes,\n2. The reads were unsuccessful and zeroes were assigned to both variables.\n\nCheck the spec for valid values of these registers and consider assigning them specific, invalid values that can be attributed to unsuccessful reads with high probability when checking the debug logs.\n\nThat\u0027s my suggestion at least.",
+      "revId": "8eb806de090aaf230b46a250d8e72ee9ad769aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca04654_2ac0a23b",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-07-30T07:56:40Z",
+      "side": 1,
+      "message": "```suggestion\n\tpci_warn(pdev, \"CQHCI Timeout Trace: LnkSta\u003d0x%04x (DLL\u003d%s), LnkCtl\u003d0x%04x, L1Sub\u003d0x%08x, PwrStateRaw\u003d%d\\n\",\n```\n\nPascal case for consistency with other regs.",
+      "revId": "8eb806de090aaf230b46a250d8e72ee9ad769aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362be4a7_40e208a4",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-07-31T07:45:24Z",
+      "side": 1,
+      "message": "The power off case is a bit more tricky. If a clock and/or regulator is disabled while the hardware is stuck being busy (which I believe would be the case if we time out above), then we could end up glitching the entire SoC.\n\nRealistically, the system is probably already in a really bad state if such timeouts happen, so we may not make it much worse, and I\u0027m okay with this change, though. Would be good to verify with MediaTek, though.\n\nBut we should at least move the error message before these clock and regulator force-disable to have a chance to see what happened in case the SoC glitches and hangs.",
+      "revId": "adee276b049a737fbb1f2d249015cf880e9ab8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

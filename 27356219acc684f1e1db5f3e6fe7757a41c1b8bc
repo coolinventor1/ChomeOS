@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1332a62c_9ede768d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2026-07-31T06:57:24Z",
+      "side": 1,
+      "message": "Merged approved on b/527647303#comment35",
+      "revId": "27356219acc684f1e1db5f3e6fe7757a41c1b8bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

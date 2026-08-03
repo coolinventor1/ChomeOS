@@ -16,6 +16,23 @@
       "message": "Please add someone from nissa project",
       "revId": "a0ec8be9e564281451238ccddb2c9757f9d4991a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f4d617_02546ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342943
+      },
+      "writtenOn": "2026-08-03T08:28:36Z",
+      "side": 1,
+      "message": "Hi shenashley@google.com, Because I am not a committer. Could you help to set CQ+2? Thanks a lots.",
+      "revId": "a0ec8be9e564281451238ccddb2c9757f9d4991a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

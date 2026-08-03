@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ae3394_9939d2d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-08-03T18:43:15Z",
+      "side": 1,
+      "message": "have you run matfunc to confirm no new breakages? if so, please mention what boards you ran matfunc on in this `TEST` block and update the commit messages of all the other CLs in this stack as well, thanks!",
+      "revId": "340a4a74d282b7e428e5d10557fe383d0951b2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85b1894a_d413c380",

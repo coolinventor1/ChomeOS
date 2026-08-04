@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3327a04c_70c7be8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-04T07:20:04Z",
+      "side": 1,
+      "message": "While I\u0027m okay landing this, I\u0027m concerned that this is just masking a deeper issue with the I2C bus. Are you sure this isn\u0027t a bug in the I2C controller driver and/or battery driver?",
+      "revId": "17f87789e9e639062543f7c6e8969fc73de142bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

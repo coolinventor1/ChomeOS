@@ -24,6 +24,8 @@
 #include <linux/backlight.h>
 #include <linux/err.h>
 #include <linux/module.h>
+#include <linux/wait.h>
+#include <linux/sysfs.h>
 
 #include <drm/drm_crtc.h>
 #include <drm/drm_panel.h>
@@ -63,11 +65,61 @@ void drm_panel_init(struct drm_panel *panel, struct device *dev,
 	INIT_LIST_HEAD(&panel->list);
 	INIT_LIST_HEAD(&panel->followers);
 	mutex_init(&panel->follower_lock);
+	init_waitqueue_head(&panel->follower_wq);
 	panel->dev = dev;
 	panel->funcs = funcs;
 	panel->connector_type = connector_type;
 }
 EXPORT_SYMBOL(drm_panel_init);
+
+static struct drm_panel *find_panel_by_own_dev(struct device *dev)
+{
+	struct drm_panel *panel;
+
+	mutex_lock(&panel_lock);
+	list_for_each_entry(panel, &panel_list, list) {
+		if (panel->dev == dev) {
+			mutex_unlock(&panel_lock);
+			return panel;
+		}
+	}
+	mutex_unlock(&panel_lock);
+	return NULL;
+}
+
+static ssize_t followers_ready_show(struct device *dev,
+				    struct device_attribute *attr,
+				    char *buf)
+{
+	struct drm_panel *panel = find_panel_by_own_dev(dev);
+	int ret;
+
+	if (!panel)
+		return -ENODEV;
+
+	/*
+	 * Block the userspace process reading this file until:
+	 * 1. The panel is powered off (!panel->prepared)
+	 * 2. A follower actually registers (!list_empty)
+	 * 3. 10 seconds pass (timeout)
+	 */
+	ret = wait_event_interruptible_timeout(
+		panel->follower_wq,
+		!panel->prepared || !list_empty(&panel->followers),
+		msecs_to_jiffies(10000)
+	);
+
+	if (ret == -ERESTARTSYS)
+		return -ERESTARTSYS;
+	if (ret == 0)
+		return -ETIMEDOUT;
+
+	if (!list_empty(&panel->followers))
+		return sysfs_emit(buf, "1\n");
+	else
+		return sysfs_emit(buf, "0\n");
+}
+static DEVICE_ATTR_RO(followers_ready);
 
 /**
  * drm_panel_add - add a panel to the global registry
@@ -82,6 +134,7 @@ void drm_panel_add(struct drm_panel *panel)
 	mutex_lock(&panel_lock);
 	list_add_tail(&panel->list, &panel_list);
 	mutex_unlock(&panel_lock);
+	device_create_file(panel->dev, &dev_attr_followers_ready);
 }
 EXPORT_SYMBOL(drm_panel_add);
 
@@ -93,6 +146,7 @@ EXPORT_SYMBOL(drm_panel_add);
  */
 void drm_panel_remove(struct drm_panel *panel)
 {
+	device_remove_file(panel->dev, &dev_attr_followers_ready);
 	mutex_lock(&panel_lock);
 	list_del_init(&panel->list);
 	mutex_unlock(&panel_lock);
@@ -601,6 +655,8 @@ int drm_panel_add_follower(struct device *follower_dev,
 	mutex_lock(&panel->follower_lock);
 
 	list_add_tail(&follower->list, &panel->followers);
+	wake_up_interruptible(&panel->follower_wq);
+
 	if (panel->prepared && follower->funcs->panel_prepared) {
 		ret = follower->funcs->panel_prepared(follower);
 		if (ret < 0)

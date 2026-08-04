@@ -29,6 +29,7 @@
 #include <linux/list.h>
 #include <linux/mutex.h>
 #include <linux/kref.h>
+#include <linux/wait.h>
 
 struct backlight_device;
 struct dentry;
@@ -258,6 +259,13 @@ struct drm_panel {
 	 * Lock for followers list.
 	 */
 	struct mutex follower_lock;
+
+	/**
+	 * @follower_wq:
+	 *
+	 * Wait queue for userspace to block until followers are registered.
+	 */
+	wait_queue_head_t follower_wq;
 
 	/**
 	 * @prepare_prev_first:

@@ -24,6 +24,7 @@
 #include <linux/backlight.h>
 #include <linux/err.h>
 #include <linux/module.h>
+#include <linux/sysfs.h>
 
 #include <drm/drm_crtc.h>
 #include <drm/drm_panel.h>
@@ -69,6 +70,44 @@ void drm_panel_init(struct drm_panel *panel, struct device *dev,
 }
 EXPORT_SYMBOL(drm_panel_init);
 
+static struct drm_panel *find_panel_by_own_dev(struct device *dev)
+{
+	struct drm_panel *panel;
+
+	mutex_lock(&panel_lock);
+	list_for_each_entry(panel, &panel_list, list) {
+		if (panel->dev == dev) {
+			mutex_unlock(&panel_lock);
+			return panel;
+		}
+	}
+	mutex_unlock(&panel_lock);
+	return NULL;
+}
+
+static ssize_t followers_ready_show(struct device *dev,
+				    struct device_attribute *attr,
+				    char *buf)
+{
+	struct drm_panel *panel = find_panel_by_own_dev(dev);
+	bool ready;
+
+	if (!panel)
+		return -ENODEV;
+
+	mutex_lock(&panel->follower_lock);
+	/*
+	 * The touch updater script relies on this node to know when it is safe
+	 * to probe TDDI ICs. We return panel->prepared so userspace scripts
+	 * correctly block until the panel actually receives power during boot.
+	 */
+	ready = panel->prepared;
+	mutex_unlock(&panel->follower_lock);
+
+	return sysfs_emit(buf, "%d\n", ready);
+}
+static DEVICE_ATTR_RO(followers_ready);
+
 /**
  * drm_panel_add - add a panel to the global registry
  * @panel: panel to add
@@ -82,6 +121,7 @@ void drm_panel_add(struct drm_panel *panel)
 	mutex_lock(&panel_lock);
 	list_add_tail(&panel->list, &panel_list);
 	mutex_unlock(&panel_lock);
+	device_create_file(panel->dev, &dev_attr_followers_ready);
 }
 EXPORT_SYMBOL(drm_panel_add);
 
@@ -93,6 +133,7 @@ EXPORT_SYMBOL(drm_panel_add);
  */
 void drm_panel_remove(struct drm_panel *panel)
 {
+	device_remove_file(panel->dev, &dev_attr_followers_ready);
 	mutex_lock(&panel_lock);
 	list_del_init(&panel->list);
 	mutex_unlock(&panel_lock);
@@ -145,6 +186,9 @@ int drm_panel_prepare(struct drm_panel *panel)
 exit:
 	mutex_unlock(&panel->follower_lock);
 
+	if (ret == 0)
+		sysfs_notify(&panel->dev->kobj, NULL, "followers_ready");
+
 	return ret;
 }
 EXPORT_SYMBOL(drm_panel_prepare);
@@ -195,6 +239,9 @@ int drm_panel_unprepare(struct drm_panel *panel)
 	ret = 0;
 exit:
 	mutex_unlock(&panel->follower_lock);
+
+	if (ret == 0)
+		sysfs_notify(&panel->dev->kobj, NULL, "followers_ready");
 
 	return ret;
 }
@@ -616,6 +663,8 @@ int drm_panel_add_follower(struct device *follower_dev,
 
 	mutex_unlock(&panel->follower_lock);
 
+	sysfs_notify(&panel->dev->kobj, NULL, "followers_ready");
+
 	return 0;
 }
 EXPORT_SYMBOL(drm_panel_add_follower);
@@ -652,6 +701,8 @@ void drm_panel_remove_follower(struct drm_panel_follower *follower)
 	list_del_init(&follower->list);
 
 	mutex_unlock(&panel->follower_lock);
+
+	sysfs_notify(&panel->dev->kobj, NULL, "followers_ready");
 
 	put_device(panel->dev);
 }

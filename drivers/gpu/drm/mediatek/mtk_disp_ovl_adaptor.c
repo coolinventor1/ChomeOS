@@ -178,7 +178,10 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	} else {
 		l_w = align_width;
 	}
-	mtk_merge_advance_config(merge, l_w, r_w, pending->height, 0, 0, cmdq_pkt);
+	mtk_merge_advance_config(merge, l_w, r_w, pending->height, 0, 0,
+				 r_w ? MTK_MERGE_MODE_1PI_1PI_2PO_0PO_MERGE :
+				       MTK_MERGE_MODE_2PI_0PI_2PO_0PO_BUF,
+				 cmdq_pkt);
 	mtk_mmsys_merge_async_config(ovl_adaptor->mmsys_dev, idx, align_width / 2,
 				     pending->height, cmdq_pkt);
 

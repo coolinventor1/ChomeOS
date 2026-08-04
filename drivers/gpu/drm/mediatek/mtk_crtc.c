@@ -1461,9 +1461,8 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	/* Get dsc_info from output comp */
 	comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
 	i = mtk_crtc->conn_routes_sys;
-	priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[i];
-	dev_dbg(priv->dev, "Updated DSC info path index %d\n",
-		mtk_crtc->ddp_comp_nr - 1);
+	dev_dbg(comp->dev, "Get dsc_info from path[%d] comp_id:%d\n",
+		mtk_crtc->ddp_comp_nr - 1, comp->id);
 	mtk_ddp_comp_get_dsc_info(comp, &mtk_crtc_state->dsc);
 
 	/* Set dsc_info in current crtc */

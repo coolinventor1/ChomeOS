@@ -66,6 +66,14 @@ struct dsc_info {
 	struct drm_dsc_config dsc_config;
 };
 
+enum mtk_merge_mode {
+	MTK_MERGE_MODE_1PI_1PI_2PO_0PO_BYPASS	= 2,
+	MTK_MERGE_MODE_1PI_0PI_2PO_0PO_BUF	= 6,
+	MTK_MERGE_MODE_2PI_0PI_2PO_0PO_BUF	= 8,
+	MTK_MERGE_MODE_1PI_1PI_2PO_0PO_MERGE	= 18,
+	MTK_MERGE_MODE_2PI_2PI_2PO_0PO_MERGE	= 24,
+};
+
 struct mtk_ddp_comp;
 struct cmdq_pkt;
 struct mtk_ddp_comp_funcs {

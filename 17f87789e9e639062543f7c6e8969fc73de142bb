@@ -52,6 +52,24 @@
       "parentUuid": "6c22664c_7d9c15bf",
       "revId": "17f87789e9e639062543f7c6e8969fc73de142bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b87ba3b_ec752bd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551118
+      },
+      "writtenOn": "2026-08-04T08:10:28Z",
+      "side": 1,
+      "message": "Right, ectool doesn\u0027t use the I2C tunnel. The fact that it can read the battery info proves the I2C bus is working fine. Also, when the issue occurs, re-binding the sbs-battery driver fixes it",
+      "parentUuid": "6779dc21_14377e88",
+      "revId": "17f87789e9e639062543f7c6e8969fc73de142bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

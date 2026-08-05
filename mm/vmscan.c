@@ -4805,8 +4805,15 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 	unsigned long bitmap[BITS_TO_LONGS(MIN_LRU_BATCH)];
 	unsigned long last = 0;
 	int young = 0;
+<<<<<<< HEAD   (2e54fe85f354c62dad170ee66bf95b59e43e3813 FROMGIT: mm/damon/reclaim: fix typo in damon_reclaim_timer_f)
 	pte_t *pte = pvmw->pte;
 	unsigned long addr = pvmw->address;
+||||||| BASE   (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
+	unsigned long bitmap[BITS_TO_LONGS(MIN_LRU_BATCH)] = {};
+=======
+	unsigned long bitmap[BITS_TO_LONGS(MIN_LRU_BATCH)] = {};
+	struct vm_area_struct *vma = pvmw->vma;
+>>>>>>> BRANCH (090666d3cc906176fc47363520eb746b94c7d578 Linux 6.1.177)
 	struct folio *folio = pfn_folio(pvmw->pfn);
 	struct mem_cgroup *memcg = folio_memcg(folio);
 	struct pglist_data *pgdat = folio_pgdat(folio);
@@ -4825,14 +4832,26 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 	if (spin_is_contended(pvmw->ptl))
 		return young;
 
+	/* exclude special VMAs containing anon pages from COW */
+	if (vma->vm_flags & VM_SPECIAL)
+		return;
+
 	/* avoid taking the LRU lock under the PTL when possible */
 	walk = current->reclaim_state ? current->reclaim_state->mm_walk : NULL;
 
+<<<<<<< HEAD   (2e54fe85f354c62dad170ee66bf95b59e43e3813 FROMGIT: mm/damon/reclaim: fix typo in damon_reclaim_timer_f)
 	start = max(addr & PMD_MASK, pvmw->vma->vm_start);
 	end = min(addr | ~PMD_MASK, pvmw->vma->vm_end - 1) + 1;
 
 	if (end - start == PAGE_SIZE)
 		return young;
+||||||| BASE   (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
+	start = max(pvmw->address & PMD_MASK, pvmw->vma->vm_start);
+	end = min(pvmw->address | ~PMD_MASK, pvmw->vma->vm_end - 1) + 1;
+=======
+	start = max(pvmw->address & PMD_MASK, vma->vm_start);
+	end = min(pvmw->address | ~PMD_MASK, vma->vm_end - 1) + 1;
+>>>>>>> BRANCH (090666d3cc906176fc47363520eb746b94c7d578 Linux 6.1.177)
 
 	if (end - start > MIN_LRU_BATCH * PAGE_SIZE) {
 		if (addr - start < MIN_LRU_BATCH * PAGE_SIZE / 2)
@@ -4858,9 +4877,17 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 		unsigned long pfn;
 		bool activate;
 
+<<<<<<< HEAD   (2e54fe85f354c62dad170ee66bf95b59e43e3813 FROMGIT: mm/damon/reclaim: fix typo in damon_reclaim_timer_f)
 		pfn = get_pte_pfn(pte[i], pvmw->vma, addr);
 		if (pfn == -1) {
 			skip_spte_young(pvmw->vma->vm_mm, addr, bitmap, &last);
+||||||| BASE   (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
+		pfn = get_pte_pfn(pte[i], pvmw->vma, addr);
+		if (pfn == -1)
+=======
+		pfn = get_pte_pfn(pte[i], vma, addr);
+		if (pfn == -1)
+>>>>>>> BRANCH (090666d3cc906176fc47363520eb746b94c7d578 Linux 6.1.177)
 			continue;
 		}
 
@@ -4876,9 +4903,17 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 			continue;
 		}
 
+<<<<<<< HEAD   (2e54fe85f354c62dad170ee66bf95b59e43e3813 FROMGIT: mm/damon/reclaim: fix typo in damon_reclaim_timer_f)
 		clear_spte_young(pvmw->vma->vm_mm, addr, bitmap, &last);
 		if (pte_young(pte[i]))
 			ptep_test_and_clear_young(pvmw->vma, addr, pte + i);
+||||||| BASE   (fdb6fcb41cc741ad5eaa7995f278dfcb94fdf795 Linux 6.1.176)
+		if (!ptep_test_and_clear_young(pvmw->vma, addr, pte + i))
+			VM_WARN_ON_ONCE(true);
+=======
+		if (!ptep_test_and_clear_young(vma, addr, pte + i))
+			VM_WARN_ON_ONCE(true);
+>>>>>>> BRANCH (090666d3cc906176fc47363520eb746b94c7d578 Linux 6.1.177)
 
 		young++;
 

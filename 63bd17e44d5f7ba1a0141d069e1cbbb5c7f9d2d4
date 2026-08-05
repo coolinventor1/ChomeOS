@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793d4878_03ad9da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-05T14:01:02Z",
+      "side": 1,
+      "message": "To kernel owner:\nWe need this patch for one of Tarkin\u0027s (skywalker) panel",
+      "revId": "63bd17e44d5f7ba1a0141d069e1cbbb5c7f9d2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

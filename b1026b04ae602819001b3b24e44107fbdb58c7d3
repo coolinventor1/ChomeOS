@@ -51,6 +51,23 @@
       "parentUuid": "e07f51ac_0db91db0",
       "revId": "b1026b04ae602819001b3b24e44107fbdb58c7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd06172_13553881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2026-08-05T10:59:18Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8674335408443104657) is being automatically retried for the following reasons:\n- Some child builders are now retryable:guybrush-cq, guybrush-incremental-cq, skyrim-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "b1026b04ae602819001b3b24e44107fbdb58c7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

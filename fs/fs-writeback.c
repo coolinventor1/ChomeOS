@@ -1216,6 +1216,15 @@ void cgroup_writeback_umount(struct super_block *sb)
 		 * in-flight switcher that already passed the SB_ACTIVE check
 		 * to finish queueing its work, so flush_workqueue() below
 		 * will then drain it.
+<<<<<<< HEAD   (0b0ead701a63ba4a4e760d9beae1b4b697b149dd CHROMIUM: Merge tag 'v6.12.95' into chromeos-6.12)
+||||||| BASE   (296aabce459470a4c1b68ffd0c0c0920e563aaad Linux 6.12.95)
+=======
+		 */
+		synchronize_rcu();
+		/*
+		 * Use rcu_barrier() to wait for all pending callbacks to
+		 * ensure that all in-flight wb switches are in the workqueue.
+>>>>>>> BRANCH (6d15a1029d425b15c59463910ebdccc4afe760d6 Linux 6.12.96)
 		 */
 		synchronize_rcu();
 		flush_workqueue(isw_wq);

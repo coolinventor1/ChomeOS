@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eda2d200_71414935",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-08-06T20:17:52Z",
+      "side": 1,
+      "message": "This is upstream at https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/net/wireless/mediatek/mt76?id\u003dc5c32d63068c4d849a7f66929331a06eec3df041. Please convert it to be from UPSTREAM.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "340a4a74d282b7e428e5d10557fe383d0951b2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0972d8d4_9ce2abcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-08-06T20:17:52Z",
+      "side": 1,
+      "message": "Doesn\u0027t apply here, but please always prefer the linux-wireless patchwork. The linux-mediatek patchwork doesn\u0027t actually seem to feed into upstream.",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "340a4a74d282b7e428e5d10557fe383d0951b2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2ae3394_9939d2d0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

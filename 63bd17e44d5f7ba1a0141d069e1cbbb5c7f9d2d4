@@ -16,6 +16,23 @@
       "message": "To kernel owner:\nWe need this patch for one of Tarkin\u0027s (skywalker) panel",
       "revId": "63bd17e44d5f7ba1a0141d069e1cbbb5c7f9d2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91f09ee_7766a242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-08-06T01:44:34Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window: MT8189 specific.",
+      "revId": "63bd17e44d5f7ba1a0141d069e1cbbb5c7f9d2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

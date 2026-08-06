@@ -3881,6 +3881,9 @@ static bool mtk_dp_check_sink_cap_v2(struct mtk_dp *mtk_dp)
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] SINK NOT SUPPORT SSC\n");
 	}
 
+	mtk_dp->training_info.sink_ssc_en = false;
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] [yuting] force SSC = %d\n", mtk_dp->training_info.sink_ssc_en);
+
 	// 4.2.2.7, Read 80 when DOWN_STREAM_PORT were detected
 	// DPCD 00005 or 02205: DOWN_STREAM_PORT_PRESENT
 	// DPCD 00007 or 02207: DFP_COUNT
@@ -4738,7 +4741,7 @@ static enum drm_mode_status mtk_dp_con_mode_valid_v2(struct drm_connector *conne
 	mode_status = mtk_dp_check_mode_v2(mtk_dp, mode, bpp, &dsc);
 
 	drm_dbg_kms(mtk_dp->drm_dev,
-		    "[DPTX] connector[%d] SST mode valid status:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d, YCBCR422:%d\n",
+		    "[DPTX] connector[%d] SST mode valid status:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d, YCBCR422:%d ##### yuting\n",
 		    mtk_dp_con_id(mtk_dp, mtk_con), mode_status, dsc,
 		    mode->htotal, mode->vtotal,
 		    mode->hdisplay, mode->vdisplay,

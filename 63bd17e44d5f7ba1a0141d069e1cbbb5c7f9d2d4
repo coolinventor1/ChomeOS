@@ -33,6 +33,23 @@
       "message": "CR+1 outside of merge window: MT8189 specific.",
       "revId": "63bd17e44d5f7ba1a0141d069e1cbbb5c7f9d2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9b3e63_4fb459e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-08-06T05:35:06Z",
+      "side": 1,
+      "message": "This was landed upstream. Would you like to update it to FROMGIT?",
+      "revId": "63bd17e44d5f7ba1a0141d069e1cbbb5c7f9d2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d546823d_a35b86d1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-07T06:48:55Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: The active pixel bandwidth for 5120x2160@60 is `5120 * 2160 * 60 ≈ 663.5M` pixels/sec. This is less than the `DP_DSC_HIGH_BW_THRESHOLD` of 680M, meaning it will not exceed the threshold and will fall back to 2 slices, which contradicts the commit message.\n\nIf the intention is to check the pixel clock (which exceeds 680MHz for 5120x2160@60), you should use `mode-\u003eclock * 1000ULL` instead of calculating the active pixels.",
+      "range": {
+        "startLine": 2799,
+        "startChar": 0,
+        "endLine": 2799,
+        "endChar": 0
+      },
+      "revId": "ff455389eafdda4b8c62f3ca82d997fbb651c003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

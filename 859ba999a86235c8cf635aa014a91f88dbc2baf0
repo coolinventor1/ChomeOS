@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d7c461_bd55e6d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-08-07T02:02:30Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window: MT8189 specific.",
+      "revId": "859ba999a86235c8cf635aa014a91f88dbc2baf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

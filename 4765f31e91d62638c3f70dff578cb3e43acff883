@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c85ca197_280bdeeb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-07T10:31:32Z",
+      "side": 1,
+      "message": "You\u0027re right. I should not change this.",
+      "parentUuid": "2e02c73c_14ec1824",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "4765f31e91d62638c3f70dff578cb3e43acff883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9b9a13_7e114fa6",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-07T05:53:49Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: In the previous implementation, `dsc_cfg` defaulted to `0xb687d82b` and was only changed to `0x22` for `MT8189`. Here, it is set to `0x22` for `MT8196`. This effectively changes the configuration for `MT8196` from `0xb687d82b` to `0x22`. Is this an intentional fix, or a copy-paste error from `mt8189_dsc_driver_conf`?",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 0
+      },
+      "revId": "4765f31e91d62638c3f70dff578cb3e43acff883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61824d7_1fad9453",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-07T10:31:32Z",
+      "side": 1,
+      "message": "The reason why I change it to 0x22 is to align to 8196P AL.\nI\u0027ll separate it to another patch.",
+      "parentUuid": "da9b9a13_7e114fa6",
       "range": {
         "startLine": 493,
         "startChar": 0,

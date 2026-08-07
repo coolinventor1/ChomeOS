@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef62ec8_baac7bcf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-07T11:17:30Z",
+      "side": 1,
+      "message": "I didn\u0027t check every single write operation, but please be extra careful with values and make sure they do not overflow to other bitfields.",
+      "revId": "705db3aeab88580110a0e1803bf5919cbfbc62e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd05f57c_b7da1fd5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-07T11:17:30Z",
+      "side": 1,
+      "message": "While you\u0027re at this, can you integrate https://arsp-review.git.corp.google.com/c/kernel-desktop/private/desktop-google/+/4935592 to here? This should also fix the issue that the CL wants to address I assume.",
+      "revId": "705db3aeab88580110a0e1803bf5919cbfbc62e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c034f95c_94bf336f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-07T11:17:30Z",
+      "side": 1,
+      "message": "IDK what others bits are, but now we can at least move 10bit DSC config out: `DSC_CONFIG_10BIT_SETTING | 0xb687d003`. (please double check)",
+      "range": {
+        "startLine": 477,
+        "startChar": 12,
+        "endLine": 477,
+        "endChar": 22
+      },
+      "revId": "705db3aeab88580110a0e1803bf5919cbfbc62e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

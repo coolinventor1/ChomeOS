@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a966ab_c1b69be8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-07T17:40:31Z",
+      "side": 1,
+      "message": "Is there really no bug tracking this?",
+      "revId": "30f6c5a7d31b06b9cac7a1e913bb79bdbcf1f639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae0b341_bef05290",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-07T13:17:18Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed the current flow won\u0027t have an UAF in dsc_info.\n\nBut it\u0027s worth to add this in mtk_dsc_stop to avoid UAF.\n```\nmtk_dsc-\u003edsc_info \u003d NULL;\n```\nI\u0027ll add it into DSC and MERGE.",
+      "parentUuid": "5f327d37_7e0cacb1",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "03b30134708814507c61403feb1318847c98089c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7bffd18_e4f7e38e",

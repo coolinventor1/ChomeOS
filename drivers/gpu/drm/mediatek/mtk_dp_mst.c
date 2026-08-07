@@ -24,6 +24,23 @@
 #define DPTX_DPCD_TRANS_BYTES_MAX	16
 #define TOTAL_AVAVIL_SLOT		63
 
+static int set_dsc_decompression_flag_v2(struct drm_dp_aux *aux, u8 flag, bool set)
+{
+	int err;
+	u8 val;
+
+	err = drm_dp_dpcd_readb(aux, DP_DSC_ENABLE, &val);
+	if (err < 0)
+		return err;
+
+	if (set)
+		val |= flag;
+	else
+		val &= ~flag;
+
+	return drm_dp_dpcd_writeb(aux, DP_DSC_ENABLE, val);
+}
+
 static void mtk_dp_mst_hal_enc_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id id,
 				const u8 enable)
 {
@@ -562,19 +579,38 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 
 	drm_dp_send_power_updown_phy(&mtk_dp->mgr, mtk_con->port, true);
 
+	/*
+	 * Set DSC passthrough/decompression before payload allocation.
+	 * Some hubs require these flags before they'll accept the payload.
+	 * mtk_dp_sink_dsc_enable_v2() in video_config handles ref-counting
+	 * and won't re-write if already set.
+	 */
+	if (mtk_dp->dsc_enable[mtk_con->encoder_id] &&
+	    drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd)) {
+		if (mtk_con->port->passthrough_aux)
+			set_dsc_decompression_flag_v2(
+				mtk_con->port->passthrough_aux,
+				DP_DSC_PASSTHROUGH_EN, true);
+		set_dsc_decompression_flag_v2(mtk_con->dsc_aux,
+					      DP_DECOMPRESSION_EN, true);
+		drm_dbg_kms(mtk_dp->drm_dev,
+			    "[DPTX] update_payload: DSC flags set before payload (passthrough:%d)\n",
+			    !!mtk_con->port->passthrough_aux);
+	}
+
 	if (first_stream)
 		drm_dp_mst_topology_queue_probe(&mtk_dp->mgr);
 
 	ret = drm_dp_add_payload_part1(&mtk_dp->mgr, mst_state, payload);
 	if (ret < 0) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to add payload part1!");
+		dev_err(mtk_dp->dev, "[DPTX] fail to add payload part1! ret:%d\n", ret);
 		return;
 	}
 
 	mtk_dp_mst_hal_trigger_act(mtk_dp);
 	ret = drm_dp_check_act_status(&mtk_dp->mgr);
 	if (ret != 0)
-		dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
+		dev_err(mtk_dp->dev, "[DPTX] fail to check act status! ret:%d\n", ret);
 
 	if (first_stream)
 		mtk_dp_mst_drv_wait_fec_detected(mtk_dp, true);
@@ -582,7 +618,7 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 	ret = drm_dp_add_payload_part2(&mtk_dp->mgr,
 			drm_atomic_get_mst_payload_state(mst_state, mtk_con->port));
 	if (ret < 0) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to add payload part2!");
+		dev_err(mtk_dp->dev, "[DPTX] fail to add payload part2! ret:%d\n", ret);
 		return;
 	}
 }
@@ -855,6 +891,11 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 		return ret;
 	}
 
+	/*
+	 * Use the full link bandwidth for mode validation instead of
+	 * dividing evenly by sink_count. The actual slot allocation is
+	 * validated at atomic_check time by drm_dp_atomic_find_time_slots().
+	 */
 	valid_pbn = dfixed_trunc(mst_state->pbn_div) * TOTAL_AVAVIL_SLOT;
 
 	need_pbn = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode, bpp, false);
@@ -867,7 +908,7 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 	}
 
 	if (mtk_dp->data->dsc_support &&
-		drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap) &&
+		mtk_con->dsc_aux &&
 		drm_dp_sink_supports_fec(mtk_con->fec_cap) &&
 		drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd)
 		) {
@@ -876,19 +917,38 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 			mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT), true);
 		slots = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp,
 					dfixed_trunc(mst_state->pbn_div), need_pbn);
-		if (slots && (slots * dfixed_trunc(mst_state->pbn_div)) < valid_pbn &&
-			slots * dfixed_trunc(mst_state->pbn_div) < mtk_con->port->full_pbn) {
+
+		/* compressed first hop must fit */
+		if (!(slots && (slots * dfixed_trunc(mst_state->pbn_div)) <= valid_pbn))
+			goto end;
+
+		if (mtk_con->dsc_aux == &mtk_con->port->aux) {
+			/* sink decompresses -> branch->sink is compressed, no 2nd-hop check */
 			*dsc = true;
 			ret = MODE_OK;
+		} else {
+			/* upstream decompresses -> branch->sink
+			 * is uncompressed, must fit port->full_pbn
+			 */
+			int need_pbn_uncomp = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode,
+									   bpp, false);
+
+			if (need_pbn_uncomp <= (int)mtk_con->port->full_pbn) {
+				*dsc = true;
+				ret = MODE_OK;
+			}
 		}
 	}
 
 end:
 	drm_dbg_kms(mtk_dp->drm_dev,
-		    "[DPTX] pbn_div:%d, slots:%d, valid_pbn:%d, need_pbn:%d, dsc:%d, "
-		    "port_full:%d, ret:%d\n",
-		    dfixed_trunc(mst_state->pbn_div), slots, valid_pbn, need_pbn, *dsc,
-		    mtk_con->port->full_pbn, ret);
+		    "[DPTX] %s: con[%d] %dx%d@%d pbn_div:%d slots:%d dsc:%d ret:%d port_full:%d dsc_aux=%s\n",
+		    __func__, mtk_dp_con_id(mtk_dp, mtk_con), mode->hdisplay, mode->vdisplay,
+		    drm_mode_vrefresh(mode), dfixed_trunc(mst_state->pbn_div), slots, *dsc, ret,
+		    mtk_con->port->full_pbn,
+		    mtk_con->dsc_aux ?
+		    (mtk_con->dsc_aux == &mtk_con->port->aux ?
+		    "endpoint" : "upstream") : "NULL");
 
 	return ret;
 }
@@ -951,6 +1011,7 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 			DP_DSC_SUPPORT);
 		return;
 	}
+
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DSC DPCD: %*ph\n",
 		    DP_DSC_RECEIVER_CAP_SIZE, connector->dsc_dpcd);
 
@@ -1062,7 +1123,7 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	if (con_id < 0)
 		return;
 
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST enable", id);
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST enable, con_id:%d\n", id, con_id);
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] bridge[%d] MST cable_plug_in:%d, dp_ready:%d",
@@ -1092,10 +1153,10 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	struct drm_atomic_state *state = crtc_state->state;
 	struct drm_dp_mst_topology_state *mst_state;
 	int con_id;
-	int pbn_need;
-	int pbn_allocated;
-	int slot_need;
-	int slot_allocated;
+	int pbn_need = 0;
+	int pbn_allocated = 0;
+	int slot_need = 0;
+	int slot_allocated = 0;
 	bool dsc = false;
 	u8 bpp;
 	int ret;
@@ -1120,7 +1181,14 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	}
 
 	bpp = mtk_dp_color_get_bpp_v2(mtk_dp->info[id].format, mtk_dp->info[id].depth);
-	mtk_dp_mst_drv_check_mode(mtk_dp, mtk_dp->mtk_con[con_id], &crtc_state->adjusted_mode, bpp, &dsc);
+	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_dp->mtk_con[con_id],
+					&crtc_state->adjusted_mode, bpp, &dsc);
+	if (ret != MODE_OK) {
+		dev_err(mtk_dp->dev,
+			"[DPTX] bridge[%d] mode check failed, status:%d\n", id, ret);
+		ret = -EINVAL;
+		goto fail;
+	}
 
 	if (dsc)
 		bpp = mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT);
@@ -1435,6 +1503,56 @@ static const struct drm_connector_helper_funcs mtk_dp_mst_connector_helper_funcs
 	.detect_ctx = mtk_dp_mst_connector_detect,
 };
 
+/*
+ * Detect DSC passthrough capability and fix up passthrough_aux when the
+ * framework's drm_dp_mst_dsc_aux_for_port() missed it (endpoint DPCD
+ * not ready at the time of the call).
+ */
+static void mtk_dp_mst_detect_dsc_passthrough(struct mtk_dp *mtk_dp,
+					       struct mtk_dp_con *mtk_con)
+{
+	struct drm_dp_mst_port *port = mtk_con->port;
+	struct drm_dp_mst_port *upstream_port;
+	u8 upstream_dsc = 0, endpoint_dsc = 0, endpoint_fec = 0;
+
+	drm_dp_dpcd_read(&port->aux, DP_DSC_SUPPORT, &endpoint_dsc, 1);
+	drm_dp_dpcd_read(&port->aux, DP_FEC_CAPABILITY, &endpoint_fec, 1);
+
+	upstream_port = port->parent ? port->parent->port_parent : NULL;
+	if (upstream_port)
+		drm_dp_dpcd_read(&upstream_port->aux,
+				 DP_DSC_SUPPORT, &upstream_dsc, 1);
+	else
+		drm_dp_dpcd_read(&mtk_dp->aux, DP_DSC_SUPPORT, &upstream_dsc, 1);
+
+	drm_dbg_kms(mtk_dp->drm_dev,
+		    "[DPTX] DSC caps: endpoint=0x%02x, fec=0x%02x, upstream=0x%02x, dsc_aux=%s, passthrough=%s\n",
+		    endpoint_dsc, endpoint_fec, upstream_dsc,
+		    mtk_con->dsc_aux ? (mtk_con->dsc_aux == &port->aux ? "endpoint" : "upstream") : "NULL",
+		    port->passthrough_aux ? "yes" : "no");
+
+	/*
+	 * If hub supports passthrough but drm_dp_mst_dsc_aux_for_port()
+	 * didn't set passthrough_aux (endpoint DPCD not ready yet),
+	 * manually set it so DSC pass-through can work.
+	 */
+	if ((upstream_dsc & DP_DSC_PASSTHROUGH_IS_SUPPORTED) &&
+	    (endpoint_dsc & DP_DSC_DECOMPRESSION_IS_SUPPORTED) &&
+	    (endpoint_fec & DP_FEC_CAPABLE) &&
+	    !port->passthrough_aux) {
+		upstream_port = port->parent ? port->parent->port_parent : NULL;
+		if (upstream_port) {
+			port->passthrough_aux = &upstream_port->aux;
+			mtk_con->dsc_aux = &port->aux;
+		} else {
+			port->passthrough_aux = &mtk_dp->aux;
+			mtk_con->dsc_aux = &port->aux;
+		}
+		drm_dbg_kms(mtk_dp->drm_dev,
+			    "[DPTX] Manually set passthrough_aux for port\n");
+	}
+}
+
 static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr *mgr,
 								struct drm_dp_mst_port *port,
 								const char *pathprop)
@@ -1472,6 +1590,7 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	drm_dp_mst_get_port_malloc(port);
 
 	mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
+	mtk_dp_mst_detect_dsc_passthrough(mtk_dp, mtk_con);
 	mtk_dp_mst_drv_read_port_dsc_caps(mtk_dp, mtk_con);
 	mtk_con->dsc_hblank_expansion_quirk =
 		mtk_dp_mst_drv_detect_dsc_hblank_expansion_quirk(mtk_con);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c9bce8_163cfe1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-08-07T01:35:36Z",
+      "side": 1,
+      "message": "CR+2 outside of merge window: Per b/504743428, this fixes an urgent issue (release blocker).",
+      "revId": "7160e2db3886292765de21d9d451b950134b6ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

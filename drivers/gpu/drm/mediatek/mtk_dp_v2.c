@@ -3780,28 +3780,57 @@ static void mtk_dp_video_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 				      0xfff,
 				      DP_PG_LOCATION_ALL);
 
+	/* Set DSC passthrough/decompression flags BEFORE sending PPS */
+	if (mtk_dp->mst_enable) {
+		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+		if (con_id < 0)
+			return;
+
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd)) {
+			int ret;
+			u8 readback = 0;
+
+			/* Enable DSC pass-through on the branch device if supported */
+			if (mtk_dp->mtk_con[con_id]->port->passthrough_aux) {
+				ret = set_dsc_decompression_flag_v2(
+					mtk_dp->mtk_con[con_id]->port->passthrough_aux,
+					DP_DSC_PASSTHROUGH_EN,
+					mtk_dp->dsc_enable[encoder_id]);
+				drm_dp_dpcd_readb(mtk_dp->mtk_con[con_id]->port->passthrough_aux,
+						  DP_DSC_ENABLE, &readback);
+				dev_info(mtk_dp->dev,
+					 "[DPTX] MST DSC: PASSTHROUGH_EN on hub, dsc_en:%d, ret:%d, readback:0x%02x\n",
+					 mtk_dp->dsc_enable[encoder_id], ret, readback);
+			}
+			/* Enable DSC decompression on the endpoint (or upstream if no passthrough) */
+			readback = 0;
+			ret = set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
+						      DP_DECOMPRESSION_EN,
+						      mtk_dp->dsc_enable[encoder_id]);
+			drm_dp_dpcd_readb(mtk_dp->mtk_con[con_id]->dsc_aux,
+					  DP_DSC_ENABLE, &readback);
+			dev_info(mtk_dp->dev,
+				 "[DPTX] MST DSC: DECOMPRESSION_EN on %s, dsc_en:%d, con_id:%d, ret:%d, readback:0x%02x\n",
+				 mtk_dp->mtk_con[con_id]->port->passthrough_aux ? "endpoint" : "upstream",
+				 mtk_dp->dsc_enable[encoder_id], con_id, ret, readback);
+		} else {
+			dev_info(mtk_dp->dev,
+				 "[DPTX] MST DSC: sink does NOT support DSC, con_id:%d, dsc_dpcd[0]:0x%02x\n",
+				 con_id, mtk_dp->mtk_con[con_id]->dsc_dpcd[0]);
+		}
+	} else {
+		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
+			set_dsc_decompression_flag_v2(&mtk_dp->aux,
+						      DP_DECOMPRESSION_EN,
+						      mtk_dp->dsc_enable[encoder_id]);
+	}
+
 	if (!mtk_dp->dsc_enable[encoder_id]) {
 		mtk_dp_color_set_depth_v2(mtk_dp, encoder_id, mtk_dp->info[encoder_id].depth);
 		mtk_dp_color_set_format_v2(mtk_dp, encoder_id, mtk_dp->info[encoder_id].format);
 	} else {
 		mtk_dp_dsc_pps_send_v2(mtk_dp, encoder_id);
 		mtk_dp_dsc_enable_v2(mtk_dp, encoder_id);
-	}
-
-	if (mtk_dp->mst_enable) {
-		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-		if (con_id < 0)
-			return;
-
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[con_id]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(mtk_dp->mtk_con[con_id]->dsc_aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
-	} else {
-		if (drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd))
-			set_dsc_decompression_flag_v2(&mtk_dp->aux,
-						      DP_DECOMPRESSION_EN,
-						      mtk_dp->dsc_enable[encoder_id]);
 	}
 }
 
@@ -4986,8 +5015,26 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts_v2(struct drm_bridge *bridge
 	u32 rate = drm_dp_bw_code_to_link_rate(mtk_dp->training_info.link_rate) * lane_count_min;
 	int fmt = MEDIA_BUS_FMT_RGB888_1X24; /* default format: RGB888 */
 
-	if (mtk_dp->mst_enable)
+	if (mtk_dp->mst_enable) {
+		enum dp_encoder_id id = mtk_bridge->encoder_id;
+
+		bpp = 24;
+		mtk_dp_check_mode_v2(mtk_dp, mode, bpp, &dsc);
+		drm_mode_copy(&mtk_dp->mode[id], mode);
+		mtk_dp->dsc_enable[id] = dsc;
+		if (dsc) {
+			mtk_dp->info[id].format = DP_PIXELFORMAT_RGB;
+			mtk_dp->info[id].depth = DP_COLOR_DEPTH_8BIT;
+			mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
+		}
+		if (mtk_dp->prop_dsc_enable[id])
+			mtk_dp->prop_dsc_enable[id]->values[0] = dsc ? 1 : 0;
+		dev_info(mtk_dp->dev,
+			 "[DPTX] get_input_bus_fmts MST: encoder_id:%d, dsc:%d, mode:%dx%d@%d\n",
+			 id, dsc, mode->hdisplay, mode->vdisplay,
+			 drm_mode_vrefresh(mode));
 		goto set_fmts;
+	}
 
 	support_422 = conn_state->connector->display_info.color_formats &
 		DRM_COLOR_FORMAT_YCBCR422 ? true : false;

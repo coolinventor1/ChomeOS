@@ -164,6 +164,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	unsigned int init_delay_limit, init_delay_height_min, init_delay_height;
 	unsigned int pic_group_width, pic_height_ext_num;
 	unsigned int slice_group_width;
+	unsigned int dsc_cfg;
 	unsigned int pad_num;
 	unsigned int bp_enable;
 	unsigned int slice_mode;
@@ -176,6 +177,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	}
 
 	cfg = &dsc_info->dsc_config;
+	dsc_cfg = dsc->data->dsc_cfg;
 
 	dev_dbg(dsc->dev, "w:%d, h:%d, compression_enable:%d\n",
 		w, h, dsc_info->compression_enable);
@@ -242,7 +244,10 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	mtk_dsc_write(dsc, DISP_REG_DSC_MODE,
 		      slice_mode | (rgb_swap << 2) | (init_delay_height << 8));
 
-	mtk_dsc_write(dsc, DISP_REG_DSC_CFG, dsc->data->dsc_cfg);
+	if (dsc->dsc_info->dsc_config.bits_per_component == 10 &&
+	    dsc_cfg == DSC_CONFIG_8BIT_SETTING)
+		dsc_cfg = DSC_CONFIG_10BIT_SETTING;
+	mtk_dsc_write(dsc, DISP_REG_DSC_CFG, dsc_cfg);
 
 	mtk_dsc_write_mask(dsc, DISP_REG_DSC_PAD, pad_num, GENMASK(2, 0));
 
@@ -480,7 +485,7 @@ static const struct mtk_dsc_data mt8195_dsc_driver_conf = {
 
 static const struct mtk_dsc_data mt8196_dsc_driver_conf = {
 	.pt_mem_en = true,
-	.dsc_cfg = 0xb687d82b,
+	.dsc_cfg = DSC_CONFIG_8BIT_SETTING,
 	.obuf = 0x410,
 };
 

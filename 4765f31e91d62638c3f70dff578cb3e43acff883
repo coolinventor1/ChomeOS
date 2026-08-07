@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e02c73c_14ec1824",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-07T05:53:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: By replacing `mtk_dsc_write_mask` with `mtk_dsc_write` here, the lower 16 bits of `DISP_REG_DSC_CHUNK_SIZE` and the upper 16 bits of `DISP_REG_DSC_PIC_W` are now cleared to 0 (which were previously preserved by the masks). Please verify if this is intended, or consider using `mtk_dsc_write_mask` for these two registers as well (similar to `DISP_REG_DSC_PIC_H` just below).",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "4765f31e91d62638c3f70dff578cb3e43acff883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9b9a13_7e114fa6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-07T05:53:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: In the previous implementation, `dsc_cfg` defaulted to `0xb687d82b` and was only changed to `0x22` for `MT8189`. Here, it is set to `0x22` for `MT8196`. This effectively changes the configuration for `MT8196` from `0xb687d82b` to `0x22`. Is this an intentional fix, or a copy-paste error from `mt8189_dsc_driver_conf`?",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 493,
+        "endChar": 0
+      },
+      "revId": "4765f31e91d62638c3f70dff578cb3e43acff883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

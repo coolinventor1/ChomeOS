@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f327d37_7e0cacb1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-07T12:13:52Z",
+      "side": 1,
+      "message": "This make `mtk_dsc-\u003edsc_info` point to a struct inside mtk_crtc. I\u0027m slightly worried about the lifetime of this pointer. I wonder whether it will cause UAF or not.",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 30
+      },
+      "revId": "03b30134708814507c61403feb1318847c98089c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7bffd18_e4f7e38e",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
         "patchSetId": 7

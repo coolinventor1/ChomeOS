@@ -16,6 +16,24 @@
       "message": "Actually this doesn\u0027t avoid UAF. Currently, we rely on this driver doesn\u0027t access dsc_info after mtk_crtc is freed. If mtk_crtc might be freed before the access from this driver, UAF will happen regardless of this reset.",
       "revId": "53663b63d09e15a71b5b51619812e58d7764eb76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd70bd67_208d9a11",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-08T15:29:43Z",
+      "side": 1,
+      "message": "OK I got your point. Trying to save a little space and risking a potential UAF is not worth it. I\u0027ll change it back to static one.",
+      "parentUuid": "111a462d_ec0cfc83",
+      "revId": "53663b63d09e15a71b5b51619812e58d7764eb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

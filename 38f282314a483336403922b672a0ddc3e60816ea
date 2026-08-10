@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7544bcd3_43872548",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T06:30:16Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: If `dsc_info` is `NULL`, dereferencing it here will cause a kernel panic. Since the `dev_dbg` just above guards `dsc_info` with a ternary operator, it implies `dsc_info` can indeed be `NULL`. Please restore the `if (dsc_info)` check around this assignment like in the original code.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "38f282314a483336403922b672a0ddc3e60816ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2f42c8_e3791381",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_dsc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T06:30:16Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: The error message mentions `dsc_info` is not set, but the condition only checks `!dsc-\u003edata`. Additionally, `dsc_info` is a local pointer assigned to the address of `\u0026dsc-\u003edsc_info`, so it will never be `NULL`. Consider updating the error message to just say `data is not set` to avoid confusion.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "38f282314a483336403922b672a0ddc3e60816ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

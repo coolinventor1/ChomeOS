@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97db61a5_117ebc15",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T09:08:11Z",
+      "side": 1,
+      "message": "Originally, I thought I would be more flexible if we can support dynamically allocating encoders. However, after the second thought, this is complicated. The supported mode will be changed when display plug/unplug or even change mode will affect each other.",
+      "parentUuid": "d055eba0_af48a947",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1334,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f512a2e9_dfb6fd70",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "This is a pre-existing pattern in this driver, the original code before this patch already cached mtk_con-\u003eencoder inside atomic_best_encoder. This commit only refactors the selection logic into platform hooks without changing the assignment mechanism.\n\nYou\u0027re right that subclassing drm_connector_state would be the architecturally correct approach, but that\u0027s a larger refactor that touches all atomic paths (atomic_enable, atomic_disable, atomic_check, payload allocation) which rely on mtk_con-\u003eencoder_id. I\u0027d prefer to address that as a separate commit.",
       "parentUuid": "f512a2e9_dfb6fd70",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4840fe5f_08746333",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T09:08:11Z",
+      "side": 1,
+      "message": "Agreed. I didn\u0027t notice that this is pre-existing pattern. I only check the intel\u0027s implementation and agree with AI that we should not touch encoder assignment in this function. Let\u0027s address this issue in a separate commit.",
+      "parentUuid": "457206d5_2169ff60",
       "range": {
         "startLine": 1386,
         "startChar": 0,

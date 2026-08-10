@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d54574e_4f79645f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T07:37:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: During the initial mode probe, `mtk_con-\u003eencoder` is NULL because no atomic commit has assigned one yet. This means `mst_encoder_mode_valid` is bypassed, and \u003e4K modes will be exposed to userspace even if encoder 0 is already in use by another monitor.\n\nIf the user then tries to set a \u003e4K mode, `atomic_best_encoder` will fall back to assigning encoder 1. Because `mtk_dp_mst_atomic_check()` does not currently call `mst_encoder_mode_valid()`, the atomic check will succeed and the driver will attempt to drive a \u003e4K mode on encoder 1, which the hardware cannot handle.\n\nTo fix this, you should also call `mst_encoder_mode_valid()` inside `mtk_dp_mst_atomic_check()` (using the assigned `id` and the requested mode in `crtc_state`), and return `-EINVAL` if the mode is not supported.",
+      "range": {
+        "startLine": 1264,
+        "startChar": 0,
+        "endLine": 1264,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935eea7f_448f1b6a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T07:37:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Scanning all `connector-\u003emodes` here means a 5K-capable monitor will always claim encoder 0, even if the user only requests a lower resolution (e.g., 1080p). This unnecessarily hogs the dual-DSC encoder and prevents a second 5K monitor from running at 5K.\n\nConsider changing the `mst_best_encoder` hook signature to accept `struct drm_atomic_state *state`. Then you can inspect the actual requested mode via `drm_atomic_get_new_crtc_state()` and only return `DP_ENCODER_ID_0` if the *requested* mode exceeds 4K.",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1334,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f512a2e9_dfb6fd70",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T07:37:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Modifying persistent connector state (`mtk_con-\u003eencoder`) inside `atomic_best_encoder` is an anti-pattern, as this function is part of the `atomic_check` phase.\n\nIf userspace performs an atomic TEST-ONLY commit (or if the commit fails later in the check phase), `mtk_con-\u003eencoder` will be permanently modified even though the state was never actually applied. Because `mtk_dp_mst_connector_mode_valid` now relies on `mtk_con-\u003eencoder`, a test-only commit that falls back to encoder 1 will permanently (and incorrectly) hide \u003e4K modes from userspace!\n\nIdeally, the assigned encoder should be tracked in the atomic connector state (by subclassing `drm_connector_state`) instead of being cached in the persistent `mtk_dp_con` structure.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

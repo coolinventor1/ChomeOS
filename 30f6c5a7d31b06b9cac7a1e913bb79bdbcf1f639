@@ -16,6 +16,24 @@
       "message": "Is there really no bug tracking this?",
       "revId": "30f6c5a7d31b06b9cac7a1e913bb79bdbcf1f639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020fbe58_2383a0f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-10T06:47:43Z",
+      "side": 1,
+      "message": "AI found this while fixing b:536947276. So, yes, I don\u0027t think any bug is tracking this.",
+      "parentUuid": "84a966ab_c1b69be8",
+      "revId": "30f6c5a7d31b06b9cac7a1e913bb79bdbcf1f639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

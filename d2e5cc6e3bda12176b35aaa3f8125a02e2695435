@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad47adb6_e7e10bd9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-10T08:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d54574e_4f79645f",
+      "range": {
+        "startLine": 1264,
+        "startChar": 0,
+        "endLine": 1264,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "935eea7f_448f1b6a",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d055eba0_af48a947",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-10T08:42:01Z",
+      "side": 1,
+      "message": "The encoder assignment is cached, once atomic_best_encoder assigns an encoder to a connector, it\u0027s reused for the lifetime of that connection (if (mtk_con-\u003eencoder) return mtk_con-\u003eencoder). If we base the decision on the currently requested mode, a 5K monitor doing an initial 1080p modeset would get encoder 1. Then when the user switches to 5K, atomic_check would reject it via mst_encoder_mode_valid (encoder 1 can\u0027t drive \u003e 4K), and there\u0027s no path to reassign encoder 0 without unplugging.\n\nAssigning based on the monitor\u0027s capability (mode list) is intentional, it ensures a 5K-capable monitor always has access to its full resolution throughout the session. The tradeoff is that if two 5K monitors are connected, the second one is limited to 4K, but that\u0027s a hardware constraint (only one dual-DSC encoder exists), not something policy can solve.",
+      "parentUuid": "935eea7f_448f1b6a",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1334,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f512a2e9_dfb6fd70",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2026-08-10T07:37:09Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: Modifying persistent connector state (`mtk_con-\u003eencoder`) inside `atomic_best_encoder` is an anti-pattern, as this function is part of the `atomic_check` phase.\n\nIf userspace performs an atomic TEST-ONLY commit (or if the commit fails later in the check phase), `mtk_con-\u003eencoder` will be permanently modified even though the state was never actually applied. Because `mtk_dp_mst_connector_mode_valid` now relies on `mtk_con-\u003eencoder`, a test-only commit that falls back to encoder 1 will permanently (and incorrectly) hide \u003e4K modes from userspace!\n\nIdeally, the assigned encoder should be tracked in the atomic connector state (by subclassing `drm_connector_state`) instead of being cached in the persistent `mtk_dp_con` structure.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 0
+      },
+      "revId": "d2e5cc6e3bda12176b35aaa3f8125a02e2695435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457206d5_2169ff60",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-08-10T08:42:01Z",
+      "side": 1,
+      "message": "This is a pre-existing pattern in this driver, the original code before this patch already cached mtk_con-\u003eencoder inside atomic_best_encoder. This commit only refactors the selection logic into platform hooks without changing the assignment mechanism.\n\nYou\u0027re right that subclassing drm_connector_state would be the architecturally correct approach, but that\u0027s a larger refactor that touches all atomic paths (atomic_enable, atomic_disable, atomic_check, payload allocation) which rely on mtk_con-\u003eencoder_id. I\u0027d prefer to address that as a separate commit.",
+      "parentUuid": "f512a2e9_dfb6fd70",
       "range": {
         "startLine": 1386,
         "startChar": 0,

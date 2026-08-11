@@ -22,6 +22,30 @@
       },
       "revId": "4d74d0639b1074f1f926e0004c56ef8016b5a381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07cefe59_f7584b20",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-08-11T11:08:18Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "2d906af5_52409289",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 0
+      },
+      "revId": "4d74d0639b1074f1f926e0004c56ef8016b5a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

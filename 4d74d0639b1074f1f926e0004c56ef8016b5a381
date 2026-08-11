@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d906af5_52409289",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-11T10:53:05Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: This overwrites the local `is_running` variable, which is used as a flag at line 1105 (`if (is_running) mdw_cmd_put(c);`) to balance the `mdw_cmd_get(c)` call from line 1004. \n\nIf the wait completes successfully, `atomic_read` will return 0, clearing the `is_running` flag. Then the `mdw_cmd_put(c)` at line 1106 will be skipped, leading to a reference leak.\n\nConsider checking the atomic variable directly without updating the local `is_running` flag:\n```c\nif (atomic_read(\u0026c-\u003eis_running)) {\n```",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1012,
+        "endChar": 0
+      },
+      "revId": "4d74d0639b1074f1f926e0004c56ef8016b5a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

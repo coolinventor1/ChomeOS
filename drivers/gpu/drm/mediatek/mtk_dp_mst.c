@@ -1155,6 +1155,76 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	}
 }
 
+static int mtk_dp_mst_reduce_timing_retry(struct mtk_dp *mtk_dp,
+					  enum dp_encoder_id id, int con_id,
+					  struct drm_atomic_state *state,
+					  struct drm_crtc_state *crtc_state,
+					  struct drm_connector *connector,
+					  struct drm_dp_mst_topology_state *mst_state,
+					  u8 bpp)
+{
+	struct drm_display_mode *mode = &crtc_state->adjusted_mode;
+	struct drm_display_mode *m, *best = NULL;
+	struct drm_dp_mst_atomic_payload *payload;
+	int pbn_div = dfixed_trunc(mst_state->pbn_div);
+	int avail_slots;
+	int other_slots = 0;
+	int pbn_need, slot_need, pbn_allocated;
+	int ret;
+
+	list_for_each_entry(payload, &mst_state->payloads, next) {
+		if (payload->delete)
+			continue;
+		if (payload->port != mtk_dp->mtk_con[con_id]->port)
+			other_slots += payload->time_slots;
+	}
+	avail_slots = mst_state->total_avail_slots - other_slots;
+
+	/* Try to find an EDID mode with same resolution/refresh but smaller clock */
+	list_for_each_entry(m, &connector->modes, head) {
+		if (m->hdisplay == mode->hdisplay && m->vdisplay == mode->vdisplay)
+			dev_info(mtk_dp->dev,
+				 "[DPTX] bridge[%d] candidate mode: %dx%d@%d Htt:%d clk:%d",
+				 id, m->hdisplay, m->vdisplay, drm_mode_vrefresh(m),
+				 m->htotal, m->clock);
+		if (m->hdisplay == mode->hdisplay &&
+		    m->vdisplay == mode->vdisplay &&
+		    drm_mode_vrefresh(m) == drm_mode_vrefresh(mode) &&
+		    m->clock < mode->clock) {
+			if (!best || m->clock < best->clock)
+				best = m;
+		}
+	}
+
+	if (!best) {
+		dev_info(mtk_dp->dev,
+			 "[DPTX] bridge[%d] no EDID reduced timing found\n", id);
+		return -ENOSPC;
+	}
+
+	dev_info(mtk_dp->dev,
+		 "[DPTX] bridge[%d] use EDID reduced timing clk:%d->%d Htt:%d->%d (avail_slots:%d)\n",
+		 id, mode->clock, best->clock, mode->htotal, best->htotal, avail_slots);
+	drm_mode_copy(mode, best);
+
+	pbn_need = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode, bpp, true);
+	slot_need = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp, pbn_div, pbn_need,
+						   mst_state->total_avail_slots);
+	pbn_allocated = slot_need * pbn_div;
+	ret = drm_dp_atomic_find_time_slots(state, &mtk_dp->mgr,
+					    mtk_dp->mtk_con[con_id]->port,
+					    pbn_allocated);
+	if (ret < 0)
+		return ret;
+
+	ret = drm_dp_mst_atomic_check(state);
+	if (ret)
+		dev_info(mtk_dp->dev,
+			 "[DPTX] bridge[%d] reduce timing retry still failed:%d\n", id, ret);
+
+	return ret;
+}
+
 int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			    struct drm_bridge_state *bridge_state,
 			    struct drm_crtc_state *crtc_state,
@@ -1217,6 +1287,12 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	}
 
 	ret = drm_dp_mst_atomic_check(state);
+	if (ret && dsc) {
+		dev_info(mtk_dp->dev, "[DPTX] bridge[%d] atomic check fail, try reduce timing\n", id);
+		ret = mtk_dp_mst_reduce_timing_retry(mtk_dp, id, con_id, state,
+						     crtc_state, conn_state->connector,
+						     mst_state, bpp);
+	}
 	if (ret) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to atomic check:%d", ret);
 		goto fail;

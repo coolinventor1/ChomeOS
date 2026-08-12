@@ -803,6 +803,9 @@ int mdw_cmd_ioctl_del(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 	if (!c) {
 		ret = -EINVAL;
 		mdw_drv_warn("can't find id(%lld)\n", in->id);
+	} else if (atomic_read(&c->is_running)) {
+		ret = -EBUSY;
+		mdw_drv_warn("cmd (%lld) still running\n", in->id);
 	} else {
 		if (c != idr_remove(&mpriv->cmds, c->id))
 			mdw_drv_warn("remove cmd idr conflict(0x%llx/%d)\n", c->kid, c->id);

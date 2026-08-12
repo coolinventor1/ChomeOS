@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8832b1b_a7e42be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314845
+      },
+      "writtenOn": "2026-08-12T16:32:05Z",
+      "side": 1,
+      "message": "[Gerrit AI Review] ✅ **LGTM** — All checks pass. [[trajectory](go/traj/4807c16c-d1d0-4344-8fad-af1e5b031f23)]\n\n**Review Summary**\n* **Functionality \u0026 Consistency:** The code effectively fixes the deferred response handling. Explicitly resetting and restoring `command`, `outsize`, and `version` properly protects the caller\u0027s struct from unintended modifications. The explicit `return 0;` for zero-payload commands resolves the issue where the `EC_CMD_GET_COMMS_STATUS` 4-byte response was improperly returned to userspace.\n* **Style:** The code is clean and adheres to kernel coding guidelines.\n* **Security:** No security issues identified.\n* **Testing:** The KUnit tests in `cros_ec_proto_test.c` provide robust and comprehensive coverage, accurately mocking the `EC_RES_IN_PROGRESS` flow and validating 0-byte, 4-byte, and 16-byte payloads.\n* **CL Size \u0026 Scope:** The CL is well-scoped, self-contained, and targets the bug accurately.\n\nTAG\u003dagy\nCONV\u003d2ef22122-3e1e-4f3e-a43c-488a3fb9dd52",
+      "isAi": true,
+      "revId": "d5548e18c9c1211c3741e26594dbe416eb586768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

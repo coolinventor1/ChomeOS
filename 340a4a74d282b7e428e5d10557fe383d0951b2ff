@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c0c67e_1f268a6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1522468
+      },
+      "writtenOn": "2026-08-12T07:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda2d200_71414935",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "340a4a74d282b7e428e5d10557fe383d0951b2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0972d8d4_9ce2abcd",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-08-06T20:17:52Z",
       "side": 1,
       "message": "Doesn\u0027t apply here, but please always prefer the linux-wireless patchwork. The linux-mediatek patchwork doesn\u0027t actually seem to feed into upstream.",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "340a4a74d282b7e428e5d10557fe383d0951b2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0dcaf0_840bc4e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1522468
+      },
+      "writtenOn": "2026-08-12T07:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0972d8d4_9ce2abcd",
       "range": {
         "startLine": 14,
         "startChar": 9,

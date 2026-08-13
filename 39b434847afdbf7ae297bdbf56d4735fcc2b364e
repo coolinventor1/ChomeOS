@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffe4081_d67fd77f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-08-13T06:32:26Z",
+      "side": 1,
+      "message": "The format should be BUG\u003db:\u003cnumber\u003e.",
+      "revId": "39b434847afdbf7ae297bdbf56d4735fcc2b364e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea79c608_a523f462",

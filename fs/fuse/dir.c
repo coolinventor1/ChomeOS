@@ -910,6 +910,30 @@ static int fuse_mkdir(struct mnt_idmap *idmap, struct inode *dir,
 	return create_new_entry(fm, &args, dir, entry, S_IFDIR);
 }
 
+<<<<<<< PATCH SET (7d9f8bf6deeed2f22100525d64d639c48734bde8 Revert "CHROMIUM: fuse: Implement CHROMEOS_TMPFILE")
+||||||| BASE      (bb59d6640ec52fa02609c1a80f3403ad06db5122 UPSTREAM: Input: elan_i2c - add ic type 0x19)
+static int fuse_chromeos_tmpfile(struct mnt_idmap *idmap, struct inode *dir,
+				 struct file *file, umode_t mode)
+{
+	struct fuse_chromeos_tmpfile_in inarg;
+	struct fuse_mount *fm = get_fuse_mount(dir);
+	FUSE_ARGS(args);
+
+	if (!fm->fc->dont_mask)
+		mode &= ~current_umask();
+
+	memset(&inarg, 0, sizeof(inarg));
+	inarg.mode = mode;
+	inarg.umask = current_umask();
+	args.opcode = FUSE_CHROMEOS_TMPFILE;
+	args.in_numargs = 1;
+	args.in_args[0].size = sizeof(inarg);
+	args.in_args[0].value = &inarg;
+
+	return create_new_entry(fm, &args, dir, file->f_path.dentry, S_IFREG);
+}
+
+=======
 static int fuse_chromeos_tmpfile(struct mnt_idmap *idmap, struct inode *dir,
 				 struct file *file, umode_t mode)
 {
@@ -933,6 +957,7 @@ static int fuse_chromeos_tmpfile(struct mnt_idmap *idmap, struct inode *dir,
 	return finish_open_simple(file, err);
 }
 
+>>>>>>> BASE      (cc1a33bf3fcee271d9f66ccd9fbbc7b06eacdabd CHROMIUM: arm64: dts: mt8189-skywalker-yoda: Increase batter)
 static int fuse_symlink(struct mnt_idmap *idmap, struct inode *dir,
 			struct dentry *entry, const char *link)
 {
@@ -2157,7 +2182,6 @@ static const struct inode_operations fuse_dir_inode_operations = {
 	.set_acl	= fuse_set_acl,
 	.fileattr_get	= fuse_fileattr_get,
 	.fileattr_set	= fuse_fileattr_set,
-	.tmpfile	= fuse_chromeos_tmpfile,
 };
 
 static const struct file_operations fuse_dir_operations = {

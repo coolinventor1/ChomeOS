@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af19ab0_836a32ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-14T10:24:02Z",
+      "side": 1,
+      "message": "Actually, I don\u0027t think we need to revert this. Is any issue observed?",
+      "parentUuid": "be8c2b05_30a5c9b7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "18f7c64a41d5ae3908a4dbf4741ce4936b2b736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3a41f951_79eb14ff",

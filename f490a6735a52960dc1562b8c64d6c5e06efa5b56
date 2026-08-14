@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74db2c34_1cf4e80d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-08-14T06:14:27Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window: Reven specific.",
+      "revId": "f490a6735a52960dc1562b8c64d6c5e06efa5b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

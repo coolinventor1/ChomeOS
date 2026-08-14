@@ -39,6 +39,23 @@
       "message": "Original commit is reviewed by Tzung-Bi, so I reroute to him.",
       "revId": "18f7c64a41d5ae3908a4dbf4741ce4936b2b736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e062a3_d8db420e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-08-14T09:48:39Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window: MT8189 specific.",
+      "revId": "18f7c64a41d5ae3908a4dbf4741ce4936b2b736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

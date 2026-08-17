@@ -16,6 +16,23 @@
       "message": "Wait for next merge window on the week of Aug 17",
       "revId": "0f2a259e001c4a9bdd30fd1934e7e30f6f23f49b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c583d790_21dc8655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-17T16:55:16Z",
+      "side": 1,
+      "message": "Since this is a new feature and it seems to add quite a bit of code, this will have to wait for the next merge window. (go/cros-kernel-merge-control)",
+      "revId": "0f2a259e001c4a9bdd30fd1934e7e30f6f23f49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

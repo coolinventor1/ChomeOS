@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64e545f_e46e923d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-17T05:09:07Z",
+      "side": 1,
+      "message": "Looks good to me, but let\u0027s wait for the next merge window. (go/cros-kernel-merge-control)",
+      "revId": "e0a9f4cc4372eac77412c953178aabaece14a597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -417,8 +417,11 @@ static int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 	unsigned long flags;
 
 	spin_lock_irqsave(&pipe->job_lock, flags);
+	list_for_each_entry_safe(req, next, &pipe->pipe_job_pending_list, list)
+		list_del_init(&req->list);
 	list_splice_init(&pipe->pipe_job_running_list, &job_list);
 	pipe->num_jobs = 0;
+	pipe->num_pending_jobs = 0;
 	spin_unlock_irqrestore(&pipe->job_lock, flags);
 
 	ret = wait_event_freezable_timeout
@@ -548,5 +551,6 @@ void mtk_dip_hw_enqueue(struct mtk_dip_dev *dip_dev,
 		__func__, frameparams->index, frameparams->frame_no);
 
 	INIT_WORK(&req->fw_work, dip_composer_workfunc);
+	media_request_get(&req->req);
 	queue_work(dip_dev->composer_wq, &req->fw_work);
 }

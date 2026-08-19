@@ -415,7 +415,9 @@ int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 
 	spin_lock_irqsave(&pipe->job_lock, flags);
 	list_splice_init(&pipe->pipe_job_running_list, &job_list);
+	list_splice_tail_init(&pipe->pipe_job_pending_list, &job_list);
 	pipe->num_jobs = 0;
+	pipe->num_pending_jobs = 0;
 	spin_unlock_irqrestore(&pipe->job_lock, flags);
 
 	ret = wait_event_freezable_timeout

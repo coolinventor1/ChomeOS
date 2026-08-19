@@ -734,7 +734,8 @@ static void mtk_dip_request_free(struct media_request *req)
 
 	if (pipe) {
 		spin_lock_irqsave(&pipe->job_lock, flags);
-		list_del_init(&dip_req->list);
+		if (!list_empty(&dip_req->list))
+			list_del_init(&dip_req->list);
 		spin_unlock_irqrestore(&pipe->job_lock, flags);
 	}
 

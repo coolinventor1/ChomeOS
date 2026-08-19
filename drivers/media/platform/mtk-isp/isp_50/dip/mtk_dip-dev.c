@@ -110,7 +110,7 @@ void mtk_dip_pipe_remove_job(struct mtk_dip_request *req)
 	unsigned long flags;
 
 	spin_lock_irqsave(&req->dip_pipe->job_lock, flags);
-	list_del(&req->list);
+	list_del_init(&req->list);
 	req->dip_pipe->num_jobs = req->dip_pipe->num_jobs - 1;
 	spin_unlock_irqrestore(&req->dip_pipe->job_lock, flags);
 }

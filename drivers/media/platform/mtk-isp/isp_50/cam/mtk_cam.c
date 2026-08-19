@@ -215,10 +215,16 @@ static void mtk_cam_dev_req_cleanup(struct mtk_cam_dev *cam)
 
 	flush_workqueue(p1_dev->composer_wq);
 
+	LIST_HEAD(temp_list);
+
 	spin_lock_irqsave(&cam->pending_job_lock, flags);
-	list_for_each_entry_safe(req, req_prev, &cam->pending_job_list, list)
-		list_del_init(&req->list);
+	list_splice_init(&cam->pending_job_list, &temp_list);
 	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
+
+	list_for_each_entry_safe(req, req_prev, &temp_list, list) {
+		list_del_init(&req->list);
+		media_request_put(&req->req);
+	}
 
 	spin_lock_irqsave(&cam->running_job_lock, flags);
 	list_for_each_entry_safe(req, req_prev, &cam->running_job_list, list)
@@ -247,6 +253,7 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_dev *cam)
 		list_del(&req->list);
 		list_add_tail(&req->list, &cam->running_job_list);
 		mtk_isp_req_enqueue(cam, req);
+		media_request_put(&req->req);
 	}
 	spin_unlock_irqrestore(&cam->running_job_lock, flags);
 	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
@@ -264,6 +271,15 @@ static struct media_request *mtk_cam_req_alloc(struct media_device *mdev)
 static void mtk_cam_req_free(struct media_request *req)
 {
 	struct mtk_cam_dev_request *cam_dev_req = mtk_cam_req_to_dev_req(req);
+	struct mtk_cam_dev *cam = container_of(req->mdev, struct mtk_cam_dev,
+					       media_dev);
+	unsigned long flags;
+
+	spin_lock_irqsave(&cam->pending_job_lock, flags);
+	spin_lock_irqsave(&cam->running_job_lock, flags);
+	list_del_init(&cam_dev_req->list);
+	spin_unlock_irqrestore(&cam->running_job_lock, flags);
+	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
 
 	kfree(cam_dev_req);
 }
@@ -280,6 +296,7 @@ static void mtk_cam_req_queue(struct media_request *req)
 
 	/* add to pending job list */
 	spin_lock_irqsave(&cam->pending_job_lock, flags);
+	media_request_get(req);
 	list_add_tail(&cam_req->list, &cam->pending_job_list);
 	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
 

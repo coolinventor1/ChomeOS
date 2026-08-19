@@ -419,6 +419,24 @@ void mdw_cmd_history_reset(struct mdw_fpriv *mpriv)
 	mutex_unlock(&mdev->h_mtx);
 }
 
+static void mdw_cmd_history_tbl_node_delete(struct mdw_cmd *c)
+{
+	struct mdw_cmd_history_tbl *ch_tbl = NULL, *tmp = NULL;
+
+	mutex_lock(&c->mpriv->ch_mtx);
+	list_for_each_entry_safe(ch_tbl, tmp, &c->mpriv->ch_list, ch_tbl_node) {
+		if (ch_tbl->kid == c->kid) {
+			list_del(&ch_tbl->ch_tbl_node);
+			mdw_cmd_debug("s(0x%llx) kid(0x%llx) delete old ch_tbl\n",
+				(uint64_t)c->mpriv, ch_tbl->kid);
+			kfree(ch_tbl->h_sc_einfo);
+			kfree(ch_tbl);
+			break;
+		}
+	}
+	mutex_unlock(&c->mpriv->ch_mtx);
+}
+
 static void mdw_cmd_history_tbl_delete(struct mdw_fpriv *mpriv)
 {
 	struct mdw_cmd_history_tbl *ch_tbl = NULL, *tmp = NULL;
@@ -426,8 +444,8 @@ static void mdw_cmd_history_tbl_delete(struct mdw_fpriv *mpriv)
 	mutex_lock(&mpriv->ch_mtx);
 	list_for_each_entry_safe(ch_tbl, tmp, &mpriv->ch_list, ch_tbl_node) {
 		list_del(&ch_tbl->ch_tbl_node);
-		mdw_cmd_debug("s(0x%llx) uid(0x%llx) delete ch_tbl\n",
-			(uint64_t)mpriv, ch_tbl->uid);
+		mdw_cmd_debug("s(0x%llx) kid(0x%llx) delete ch_tbl\n",
+			(uint64_t)mpriv, ch_tbl->kid);
 		kfree(ch_tbl->h_sc_einfo);
 		kfree(ch_tbl);
 	}
@@ -617,6 +635,7 @@ static void mdw_cmd_release(struct kref *ref)
 		c->del_internal(c);
 	mutex_lock(&mpriv->mdev->mctl_mtx);
 	mdw_cmd_unvoke_map(c);
+	mdw_cmd_history_tbl_node_delete(c);
 	mdw_cmd_delete_infos(c->mpriv, c);
 	mdw_mem_put(c->mpriv, c->exec_infos);
 	mutex_unlock(&mpriv->mdev->mctl_mtx);

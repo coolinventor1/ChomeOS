@@ -30,7 +30,7 @@ static void mdw_drv_priv_delete(struct kref *ref)
 	struct mdw_fpriv *mpriv =
 			container_of(ref, struct mdw_fpriv, ref);
 
-	mdw_drv_debug("mpriv(0x%llx) free\n", (uint64_t) mpriv);
+	mdw_flw_debug("mpriv(0x%llx) free\n", (uint64_t) mpriv);
 	mdw_dev_session_delete(mpriv);
 	kfree(mpriv);
 }

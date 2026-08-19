@@ -458,6 +458,7 @@ void mtk_dip_pipe_try_enqueue(struct mtk_dip_pipe *pipe);
 void mtk_dip_hw_enqueue(struct mtk_dip_dev *dip_dev,
 			struct mtk_dip_request *req);
 
+int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe);
 int mtk_dip_hw_streamoff(struct mtk_dip_pipe *pipe);
 
 int mtk_dip_hw_streamon(struct mtk_dip_pipe *pipe);

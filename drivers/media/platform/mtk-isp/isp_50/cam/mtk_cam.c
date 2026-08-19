@@ -214,10 +214,14 @@ void mtk_cam_dev_dequeue_req_frame(struct mtk_cam_dev *cam,
 static void mtk_cam_dev_req_cleanup(struct mtk_cam_dev *cam)
 {
 	struct mtk_cam_dev_request *req, *req_prev;
+	struct mtk_isp_p1_device *p1_dev = dev_get_drvdata(cam->dev);
 	unsigned long flags;
 	LIST_HEAD(temp_list);
 
 	dev_dbg(cam->dev, "%s\n", __func__);
+
+	if (p1_dev->composer_wq)
+		flush_workqueue(p1_dev->composer_wq);
 
 	spin_lock_irqsave(&cam->pending_job_lock, flags);
 	list_splice_init(&cam->pending_job_list, &temp_list);
@@ -1311,10 +1315,29 @@ static const struct vb2_ops mtk_cam_vb2_ops = {
 	.buf_request_complete = mtk_cam_vb2_request_complete,
 };
 
+static int mtk_cam_v4l2_release(struct file *file)
+{
+	struct video_device *vdev = video_devdata(file);
+	struct mtk_cam_dev *cam = video_get_drvdata(vdev);
+	bool empty;
+	int ret;
+
+	ret = vb2_fop_release(file);
+
+	mutex_lock(&cam->op_lock);
+	empty = (cam->stream_count == 0);
+	mutex_unlock(&cam->op_lock);
+
+	if (empty)
+		mtk_cam_dev_req_cleanup(cam);
+
+	return ret;
+}
+
 static const struct v4l2_file_operations mtk_cam_v4l2_fops = {
 	.unlocked_ioctl = video_ioctl2,
 	.open = v4l2_fh_open,
-	.release = vb2_fop_release,
+	.release = mtk_cam_v4l2_release,
 	.poll = vb2_fop_poll,
 	.mmap = vb2_fop_mmap,
 };

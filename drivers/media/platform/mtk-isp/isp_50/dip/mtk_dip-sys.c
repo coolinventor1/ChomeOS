@@ -400,7 +400,7 @@ static void dip_composer_workfunc(struct work_struct *work)
 
 static int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 {
-	struct mtk_dip_request *req;
+	struct mtk_dip_request *req, *next;
 	struct list_head job_list = LIST_HEAD_INIT(job_list);
 	int num;
 	int ret;
@@ -408,7 +408,9 @@ static int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 
 	spin_lock_irqsave(&pipe->job_lock, flags);
 	list_splice_init(&pipe->pipe_job_running_list, &job_list);
+	list_splice_tail_init(&pipe->pipe_job_pending_list, &job_list);
 	pipe->num_jobs = 0;
+	pipe->num_pending_jobs = 0;
 	spin_unlock_irqrestore(&pipe->job_lock, flags);
 
 	ret = wait_event_freezable_timeout
@@ -422,7 +424,7 @@ static int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 		return -EINVAL;
 	}
 
-	list_for_each_entry(req, &job_list, list)
+	list_for_each_entry_safe(req, next, &job_list, list)
 		mtk_dip_pipe_job_finish(req, VB2_BUF_STATE_ERROR);
 
 	return 0;

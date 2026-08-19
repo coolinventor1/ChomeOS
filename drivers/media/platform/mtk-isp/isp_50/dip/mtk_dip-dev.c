@@ -143,6 +143,7 @@ void mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
 		list_del(&dev_buf->list);
 		spin_unlock_irqrestore(&node->buf_list_lock, flags);
 	}
+	media_request_put(&req->req);
 }
 
 static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,

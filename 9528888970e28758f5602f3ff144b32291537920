@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc16354d_54512f9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-19T14:58:37Z",
+      "side": 1,
+      "message": "Missing BUG\u003d and TEST\u003d tags.",
+      "revId": "9528888970e28758f5602f3ff144b32291537920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03a824d_2a5882a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-19T14:58:37Z",
+      "side": 1,
+      "message": "What tree is this commit hash referring to?",
+      "revId": "9528888970e28758f5602f3ff144b32291537920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcba699d_6fb4c968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-19T14:58:37Z",
+      "side": 1,
+      "message": "@druth@chromium.org How does this change fit within the go/cros-kernel-merge-control guidelines?",
+      "revId": "9528888970e28758f5602f3ff144b32291537920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

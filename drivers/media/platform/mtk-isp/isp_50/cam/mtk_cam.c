@@ -114,7 +114,8 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 	unsigned long flags;
 	unsigned int fbc_cnt;
 
-	if (!cam->vdev_nodes[node_id].enabled || !cam->streaming)
+	if (!cam->vdev_nodes[node_id].enabled || !cam->streaming ||
+	    cam->vdev_nodes[node_id].vbq.uses_requests)
 		return;
 
 	/*
@@ -284,7 +285,8 @@ static void mtk_cam_req_free(struct media_request *req)
 
 	spin_lock_irqsave(&cam->pending_job_lock, flags);
 	spin_lock(&cam->running_job_lock);
-	list_del_init(&cam_dev_req->list);
+	if (!list_empty(&cam_dev_req->list))
+		list_del_init(&cam_dev_req->list);
 	spin_unlock(&cam->running_job_lock);
 	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
 

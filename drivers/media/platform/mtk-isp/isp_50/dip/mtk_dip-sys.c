@@ -547,5 +547,6 @@ void mtk_dip_hw_enqueue(struct mtk_dip_dev *dip_dev,
 		__func__, frameparams->index, frameparams->frame_no);
 
 	INIT_WORK(&req->fw_work, dip_composer_workfunc);
+	media_request_get(&req->req);
 	queue_work(dip_dev->composer_wq, &req->fw_work);
 }

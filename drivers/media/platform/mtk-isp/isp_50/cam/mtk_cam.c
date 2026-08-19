@@ -261,6 +261,17 @@ static struct media_request *mtk_cam_req_alloc(struct media_device *mdev)
 static void mtk_cam_req_free(struct media_request *req)
 {
 	struct mtk_cam_dev_request *cam_dev_req = mtk_cam_req_to_dev_req(req);
+	struct mtk_cam_dev *cam;
+	unsigned long flags;
+
+	if (req->mdev) {
+		cam = container_of(req->mdev, struct mtk_cam_dev, media_dev);
+		spin_lock_irqsave(&cam->pending_job_lock, flags);
+		spin_lock(&cam->running_job_lock);
+		list_del_init(&cam_dev_req->list);
+		spin_unlock(&cam->running_job_lock);
+		spin_unlock_irqrestore(&cam->pending_job_lock, flags);
+	}
 
 	kfree(cam_dev_req);
 }

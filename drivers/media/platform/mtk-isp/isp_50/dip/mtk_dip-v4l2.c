@@ -859,10 +859,24 @@ static const struct vb2_ops mtk_dip_vb2_video_ops = {
 	.buf_request_complete = mtk_dip_vb2_request_complete,
 };
 
+static int mtk_dip_v4l2_release(struct file *file)
+{
+	struct video_device *vdev = video_devdata(file);
+	struct mtk_dip_pipe *pipe = video_get_drvdata(vdev);
+	int ret;
+
+	ret = vb2_fop_release(file);
+
+	if (!pipe->streaming)
+		mtk_dip_hw_flush_pipe_jobs(pipe);
+
+	return ret;
+}
+
 static const struct v4l2_file_operations mtk_dip_v4l2_fops = {
 	.unlocked_ioctl = video_ioctl2,
 	.open = v4l2_fh_open,
-	.release = vb2_fop_release,
+	.release = mtk_dip_v4l2_release,
 	.poll = vb2_fop_poll,
 	.mmap = vb2_fop_mmap,
 };

@@ -405,7 +405,7 @@ static void dip_composer_workfunc(struct work_struct *work)
 	media_request_put(&req->req);
 }
 
-static int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
+int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 {
 	struct mtk_dip_request *req, *next;
 	struct list_head job_list = LIST_HEAD_INIT(job_list);

@@ -282,6 +282,7 @@ void mtk_isp_req_enqueue(struct mtk_cam_dev *cam,
 	req->frame_params.frame_seq_no = ++p1_dev->enqueued_frame_seq_no;
 
 	INIT_WORK(&req->frame_work, isp_tx_frame_worker);
+	media_request_get(&req->req);
 	queue_work(p1_dev->composer_wq, &req->frame_work);
 	dev_dbg(cam->dev, "enqueue fd:%s frame_seq_no:%d job cnt:%d\n",
 		req->req.debug_str, req->frame_params.frame_seq_no,

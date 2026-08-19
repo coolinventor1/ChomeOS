@@ -1020,11 +1020,38 @@ static int mdw_cmd_ioctl_run_v4(struct mdw_fpriv *mpriv, union mdw_cmd_args *arg
 				mdw_cmd_put(c);
 				goto out;
 			}
+
+			/* c could have been replaced */
+			priv_c = c;
+			c = (struct mdw_cmd *)idr_find(&mpriv->cmds, in->id);
+
+			/* if priv_c != NULL, still have one extra refcount on it */
+			if (!c) {
+				/* fallthrough and create new cmd */
+				mdw_cmd_debug("s(0x%llx) stale(0x%llx) gone, create new\n",
+					      (uint64_t)mpriv, (uint64_t)priv_c);
+				mdw_cmd_put(priv_c);
+				priv_c = NULL;
+				is_running = 0;
+			} else if (c == priv_c) {
+				priv_c = NULL;
+				/* run stale cmd; extra reference dropped later */
+				mdw_cmd_debug("s(0x%llx) run stale(0x%llx)\n",
+					      (uint64_t)mpriv, (uint64_t)c);
+				goto exec;
+			} else {
+				/* stale cmd was replaced */
+				mdw_cmd_put(priv_c);
+				priv_c = NULL;
+				ret = -ENOENT;
+				goto out;
+			}
+		} else {
+			/* run stale cmd */
+			mdw_cmd_debug("s(0x%llx) run stale(0x%llx)\n",
+				      (uint64_t)mpriv, (uint64_t)c);
+			goto exec;
 		}
-		/* run stale cmd */
-		mdw_cmd_debug("s(0x%llx) run stale(0x%llx)\n",
-			(uint64_t)mpriv, (uint64_t)c);
-		goto exec;
 	} else {
 		/* release stale cmd and create new */
 		mdw_cmd_debug("s(0x%llx) delete stale(0x%llx) and create new\n",

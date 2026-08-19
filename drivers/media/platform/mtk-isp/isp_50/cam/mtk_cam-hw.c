@@ -55,6 +55,7 @@ static void isp_tx_frame_worker(struct work_struct *work)
 
 	scp_ipi_send(p1_dev->scp, SCP_IPI_ISP_FRAME, &req->frame_params,
 		     sizeof(req->frame_params), MTK_ISP_IPI_SEND_TIMEOUT);
+	media_request_put(&req->req);
 }
 
 static void isp_composer_handler(void *data, unsigned int len, void *priv)

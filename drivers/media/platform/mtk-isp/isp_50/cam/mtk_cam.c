@@ -208,18 +208,21 @@ void mtk_cam_dev_dequeue_req_frame(struct mtk_cam_dev *cam,
 static void mtk_cam_dev_req_cleanup(struct mtk_cam_dev *cam)
 {
 	struct mtk_cam_dev_request *req, *req_prev;
+	struct mtk_isp_p1_device *p1_dev = dev_get_drvdata(cam->dev);
 	unsigned long flags;
 
 	dev_dbg(cam->dev, "%s\n", __func__);
 
+	flush_workqueue(p1_dev->composer_wq);
+
 	spin_lock_irqsave(&cam->pending_job_lock, flags);
 	list_for_each_entry_safe(req, req_prev, &cam->pending_job_list, list)
-		list_del(&req->list);
+		list_del_init(&req->list);
 	spin_unlock_irqrestore(&cam->pending_job_lock, flags);
 
 	spin_lock_irqsave(&cam->running_job_lock, flags);
 	list_for_each_entry_safe(req, req_prev, &cam->running_job_list, list)
-		list_del(&req->list);
+		list_del_init(&req->list);
 	spin_unlock_irqrestore(&cam->running_job_lock, flags);
 }
 

@@ -4,9 +4,17 @@
 
 obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
 				   remove.o pci.o pci-driver.o search.o \
+<<<<<<< HEAD   (cf47b0388b0cd902461e4658bdafcffa3f60d813 CHROMIUM: Merge tag 'v5.15.211' into chromeos-5.15)
 				   pci-sysfs.o rom.o setup-res.o irq.o vpd.o \
 				   setup-bus.o vc.o mmap.o setup-irq.o msi.o \
 				   drvr-allowlist.o
+||||||| BASE   (c86c4726e7f044ab73b493c6f00527aafef640cd Linux 5.15.211)
+				   pci-sysfs.o rom.o setup-res.o irq.o vpd.o \
+				   setup-bus.o vc.o mmap.o setup-irq.o msi.o
+=======
+				   pci-sysfs.o rebar.o rom.o setup-res.o irq.o vpd.o \
+				   setup-bus.o vc.o mmap.o setup-irq.o msi.o
+>>>>>>> BRANCH (674f684f7c61c3db475450e8c2b0c5701f9e4ae7 Linux 5.15.212)
 
 obj-$(CONFIG_PCI)		+= pcie/
 

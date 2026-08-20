@@ -33,6 +33,24 @@
       "message": "Since this is a new feature and it seems to add quite a bit of code, this will have to wait for the next merge window. (go/cros-kernel-merge-control)",
       "revId": "0f2a259e001c4a9bdd30fd1934e7e30f6f23f49b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ee3cce_1824cac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565700
+      },
+      "writtenOn": "2026-08-20T20:56:20Z",
+      "side": 1,
+      "message": "Thank you for this note. The next branch date for the next even-number milestone (M154) is [Aug31](https://chromiumdash.appspot.com/schedule), and I will set up a bugjuggler reminder in the associated bug to merge on that day or the following week. Please correct me if my understanding of the policy is incorrect. Thank you!",
+      "parentUuid": "c583d790_21dc8655",
+      "revId": "0f2a259e001c4a9bdd30fd1934e7e30f6f23f49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

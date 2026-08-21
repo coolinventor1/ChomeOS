@@ -870,6 +870,7 @@ static const struct file_operations proc_single_file_operations = {
 
 static void report_mem_rw_reject(const char *action, struct task_struct *task)
 {
+<<<<<<< HEAD   (b4250ec1851cf5123efa2e199f1251a59957d5de CHROMIUM: Merge tag 'v6.1.178' into chromeos-6.1)
 	pr_warn_ratelimited("Denied %s of /proc/%d/mem (%s) by pid %d (%s)\n",
 			    action, task_pid_nr(task), task->comm,
 			    task_pid_nr(current), current->comm);
@@ -925,7 +926,15 @@ struct mm_struct *proc_mem_open(struct file  *file, unsigned int mode)
 	struct task_struct *task = get_proc_task(file_inode(file));
 	struct mm_struct *mm = ERR_PTR(-ESRCH);
 	int ret;
+||||||| BASE   (dc5c83b7f5f83ea99aea5c771b1ec77458263a15 Linux 6.1.178)
+	struct task_struct *task = get_proc_task(inode);
+	struct mm_struct *mm = ERR_PTR(-ESRCH);
+=======
+	struct task_struct *task = get_proc_task(inode);
+	struct mm_struct *mm;
+>>>>>>> BRANCH (1016ca6176ee53f6ddb5d84838fa9181e92f789c Linux 6.1.179)
 
+<<<<<<< HEAD   (b4250ec1851cf5123efa2e199f1251a59957d5de CHROMIUM: Merge tag 'v6.1.178' into chromeos-6.1)
 	if (task) {
 		ret = __mem_open_access_permitted(file, task);
 		if (ret) {
@@ -935,14 +944,25 @@ struct mm_struct *proc_mem_open(struct file  *file, unsigned int mode)
 
 		mm = mm_access(task, mode | PTRACE_MODE_FSCREDS);
 		put_task_struct(task);
+||||||| BASE   (dc5c83b7f5f83ea99aea5c771b1ec77458263a15 Linux 6.1.178)
+	if (task) {
+		mm = mm_access(task, mode | PTRACE_MODE_FSCREDS);
+		put_task_struct(task);
+=======
+	if (!task)
+		return ERR_PTR(-ESRCH);
+>>>>>>> BRANCH (1016ca6176ee53f6ddb5d84838fa9181e92f789c Linux 6.1.179)
 
-		if (!IS_ERR_OR_NULL(mm)) {
-			/* ensure this mm_struct can't be freed */
-			mmgrab(mm);
-			/* but do not pin its memory */
-			mmput(mm);
-		}
-	}
+	mm = mm_access(task, mode | PTRACE_MODE_FSCREDS);
+	put_task_struct(task);
+
+	if (IS_ERR(mm))
+		return mm == ERR_PTR(-ESRCH) ? NULL : mm;
+
+	/* ensure this mm_struct can't be freed */
+	mmgrab(mm);
+	/* but do not pin its memory */
+	mmput(mm);
 
 	return mm;
 }
@@ -2370,7 +2390,7 @@ static int map_files_d_revalidate(struct dentry *dentry, unsigned int flags)
 		goto out_notask;
 
 	mm = mm_access(task, PTRACE_MODE_READ_FSCREDS);
-	if (IS_ERR_OR_NULL(mm))
+	if (IS_ERR(mm))
 		goto out;
 
 	if (!dname_to_vma_addr(dentry, &vm_start, &vm_end)) {

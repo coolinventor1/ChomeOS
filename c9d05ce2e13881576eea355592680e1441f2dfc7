@@ -16,6 +16,24 @@
       "message": "There is no notes for:\n- drivers/thermal/intel/therm_throt.c\n- arch/x86/kernel/cpu/mce/therm_throt.c",
       "revId": "c9d05ce2e13881576eea355592680e1441f2dfc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42b415c_6b3689ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-08-24T08:21:14Z",
+      "side": 1,
+      "message": "This conflict is only shown in Gerrit. The allegedly deleted file, `arch/x86/kernel/cpu/mce/therm_throt.c`, was moved to the new location downstream by an upstream cherry-pick, `de84e225dd3bf`. Git handled the updated location though, correctly applying the intended change to the moved file. I verified it by checking that the diff of diffs is empty:\n```\n$ export cros_v5_10_261\u003dc9d05ce2e1388\n$ interdiff \u003c(git diff cros/chromeos-5.10..$cros_v5_10_261 -- drivers/thermal/intel)\n\u003c(git diff v5.10.260..v5.10.261 -- arch/x86/kernel/cpu/mce)\n```",
+      "parentUuid": "aae849bf_622dc4b5",
+      "revId": "c9d05ce2e13881576eea355592680e1441f2dfc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

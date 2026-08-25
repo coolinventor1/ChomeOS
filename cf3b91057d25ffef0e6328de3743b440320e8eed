@@ -16,6 +16,23 @@
       "message": "Approved: fix build breakage.",
       "revId": "cf3b91057d25ffef0e6328de3743b440320e8eed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b50fb84_c53694e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-08-25T02:50:55Z",
+      "side": 1,
+      "message": "I guess you can just copy commit message from crrev/c/8274554",
+      "revId": "cf3b91057d25ffef0e6328de3743b440320e8eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

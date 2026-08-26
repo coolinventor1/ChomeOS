@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eca7500_8f2b6ea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-26T12:36:40Z",
+      "side": 1,
+      "message": "Isn\u0027t the FROMGIT CL identical to the one already landed? In that case there is no value in polluting the git history with reverts and relands.",
+      "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

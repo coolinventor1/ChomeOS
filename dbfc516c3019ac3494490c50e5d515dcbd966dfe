@@ -34,6 +34,24 @@
       "parentUuid": "1c04fa60_b5308ac9",
       "revId": "dbfc516c3019ac3494490c50e5d515dcbd966dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d2c047_3a67ea29",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2187,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-26T09:08:26Z",
+      "side": 1,
+      "message": "Acknowledged, I squashed CL:8293343 into this one.",
+      "parentUuid": "4c0b6809_bb91868f",
+      "revId": "dbfc516c3019ac3494490c50e5d515dcbd966dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

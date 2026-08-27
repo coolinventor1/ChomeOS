@@ -16,6 +16,29 @@
       "message": "uid seems to come from the userspace. Is there any guarantee that it\u0027s unique for each mdw_cmd object? My reading of the current code is that multiple mdw_cmd objects could share the same history table.",
       "revId": "ba1f6a6cdd8a47d298d6890054e3561b5c2f557f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2065f4_cb101833",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-27T09:42:53Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: `mpriv-\u003ecmd_cnt` is incremented on every `mdw_cmd_create` but is never decremented (e.g. in `mdw_cmd_release`).\n\nPreviously, `cmd_cnt` tracked the number of unique command history tables in `ch_list`, which was bounded by unique `uid`s. Now, it acts as a monotonic counter for total commands created during the session. If userspace repeatedly creates and deletes commands using `MDW_CMD_IOCTL_RUN` (instead of reusing them with `RUN_STALE`), `cmd_cnt` will grow indefinitely.\n\nOnce it exceeds `MDW_CMD_MAX`, `mdw_cmd_ch_tbl_sanity_check(mpriv)` will endlessly spam the debug log with `\"session has %d cmd\\n\"`.\n\nConsider either decrementing `cmd_cnt` when `mdw_cmd` is released, or removing `cmd_cnt` and `mdw_cmd_ch_tbl_sanity_check` entirely since the `ch_list` global limit is no longer applicable.",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 0
+      },
+      "revId": "ba1f6a6cdd8a47d298d6890054e3561b5c2f557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

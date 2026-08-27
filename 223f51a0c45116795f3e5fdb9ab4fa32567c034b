@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a476172c_7a9ea15e",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-27T09:31:20Z",
+      "side": 0,
+      "message": "The original code accounted for `c-\u003enum_subcmds` changing at this point, but this CL allocates the array based on the value at mdw_cmd_create() and never re-allocates it. Is that really okay?",
+      "range": {
+        "startLine": 1068,
+        "startChar": 0,
+        "endLine": 1079,
+        "endChar": 2
+      },
+      "revId": "223f51a0c45116795f3e5fdb9ab4fa32567c034b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

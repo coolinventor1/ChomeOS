@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687d9ae1_2caa2382",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-27T09:31:20Z",
+      "side": 1,
+      "message": "uid seems to come from the userspace. Is there any guarantee that it\u0027s unique for each mdw_cmd object? My reading of the current code is that multiple mdw_cmd objects could share the same history table.",
+      "revId": "ba1f6a6cdd8a47d298d6890054e3561b5c2f557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

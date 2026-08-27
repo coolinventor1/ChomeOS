@@ -171,6 +171,7 @@ enum cons_flags {
 	CON_BRL			= BIT(5),
 	CON_EXTENDED		= BIT(6),
 	CON_SUSPENDED		= BIT(7),
+	CON_BYPASS_LOGLEVEL	= BIT(10),
 };
 
 /**

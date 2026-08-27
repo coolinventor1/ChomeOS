@@ -70,6 +70,24 @@
       "parentUuid": "5507df2d_49347e65",
       "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e858a9_ffef72ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-27T08:48:13Z",
+      "side": 1,
+      "message": "Yes, with a comment that points to the upstream change that landed and mentions that it\u0027s exactly the same as the FROMLIST CL that landed. Thanks.",
+      "parentUuid": "ef6a0667_8bef22f5",
+      "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

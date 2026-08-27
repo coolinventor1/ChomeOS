@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9674ffa1_5c6126d9",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-27T14:10:58Z",
+      "side": 1,
+      "message": "Ah, okay, I wasn\u0027t aware of that CL. It seems like it indeed makes the relationship 1:1. So I guess we should be good. Thanks!\n\nBut double checking with MediaTek would be good indeed.",
+      "parentUuid": "47a72f58_b53d7792",
+      "revId": "ba1f6a6cdd8a47d298d6890054e3561b5c2f557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd2065f4_cb101833",
         "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
         "patchSetId": 1

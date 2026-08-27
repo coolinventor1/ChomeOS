@@ -52,6 +52,24 @@
       "parentUuid": "7b917b86_8bc07c61",
       "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6a0667_8bef22f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-27T02:52:58Z",
+      "side": 1,
+      "message": "So should we close the upstream task bug  directly (without landing the FROMGIT/UPSTREAM) in this case?",
+      "parentUuid": "5507df2d_49347e65",
+      "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

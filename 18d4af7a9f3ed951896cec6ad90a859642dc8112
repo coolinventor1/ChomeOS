@@ -34,6 +34,24 @@
       "parentUuid": "5eca7500_8f2b6ea3",
       "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5507df2d_49347e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-08-27T01:49:06Z",
+      "side": 1,
+      "message": "Yes, but aren\u0027t the FROMLIST and FROMGIT patches exactly the same except the commit message? We don\u0027t need to replace the patches if they are otherwise identical.",
+      "parentUuid": "7b917b86_8bc07c61",
+      "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

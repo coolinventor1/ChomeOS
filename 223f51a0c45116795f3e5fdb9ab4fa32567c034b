@@ -22,6 +22,30 @@
       },
       "revId": "223f51a0c45116795f3e5fdb9ab4fa32567c034b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f029bf2_0692ab8a",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-08-27T10:12:43Z",
+      "side": 0,
+      "message": "I think it is fine. Prior to this change, you could have a new `c` object with the same `c-\u003euid`, and that would find an existing `ch_tbl` object from the pool, and thus needs to account for changes to `c-\u003enum_subcmds`.\n\nAfter this change, there no longer is a `ch_tbl` object pool. Both objects are tied together. There is no chance of reuse. `c-\u003enum_subcmds` is fixed at time of object creation.\n\nAnalysis first done by AI, then rechecked by me.",
+      "parentUuid": "a476172c_7a9ea15e",
+      "range": {
+        "startLine": 1068,
+        "startChar": 0,
+        "endLine": 1079,
+        "endChar": 2
+      },
+      "revId": "223f51a0c45116795f3e5fdb9ab4fa32567c034b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

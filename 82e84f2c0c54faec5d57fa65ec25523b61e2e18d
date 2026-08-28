@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c23812_186de0fc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-28T07:29:19Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: The `if` condition checks for changes in `vback_porch`, but the code inside only updates the front porch (`DVO_TGEN_V0` with `VFP`). Is an update to the back porch register (e.g., using `VSYNC2ACT`) missing here?",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 906,
+        "endChar": 0
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6745a34a_026a8630",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-08-28T07:29:19Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Since the mask is `dvo-\u003econf-\u003edimension_mask \u003c\u003c VFP`, the value `tmp` likely needs to be shifted by `VFP` as well (i.e., `tmp \u003c\u003c VFP`), similar to how `sync-\u003efront_porch \u003c\u003c VFP` is passed to `mtk_dvo_mask` earlier in the file.",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 908,
+        "endChar": 0
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

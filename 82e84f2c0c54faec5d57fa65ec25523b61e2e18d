@@ -45,6 +45,29 @@
       },
       "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ea11ea_41169c0c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-08-28T08:00:41Z",
+      "side": 1,
+      "message": "This is probably OK for downstream. But for upstream this really should be done in a proper way using the existing framework.\n\nYou can call these checks in the bridge\u0027s `.mode_valid` or `.atomic_check` callbacks, and they will be called as part of `drm_atomic_helper_check()`, instead of requiring a custom `mtk_atomic_check()` function.\n\nSimilarly there should be some place to call `mtk_dvo_update_config()` within the bridge callbacks.",
+      "range": {
+        "startLine": 926,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 66
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

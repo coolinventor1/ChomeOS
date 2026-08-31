@@ -16,6 +16,87 @@
       "message": "PS6 addresses Chen-Yu\u0027s comment on PS4 about the custom mtk_encoder hooks.\n\nWhat changed:\n- is_seamless_switch and compute_config are gone from struct mtk_encoder.\n  They are now file-static in mtk_dvo.c, reached from\n  mtk_dvo_bridge_atomic_check() via a new mtk_dvo_check_seamless_switch()\n  that keeps the eDP / crtc / needs-modeset filters.\n- mtk_atomic_check() in mtk_drm_drv.c is deleted and .atomic_check is back\n  to drm_atomic_helper_check, so there is no hand-rolled connector loop\n  anymore.\n- Net -24 lines.\n\nupdate_config could not move to the bridge. It needs the CRTC-private CMDQ\npacket (mtk_crtc-\u003ecmdq_handle), and no drm_bridge_funcs callback takes a\ncmdq_pkt argument. It stays an mtk_encoder hook, called from\nmtk_crtc_atomic_begin(). Happy to revisit if you have a specific callback\nin mind.\n\nOne thing I want to flag rather than let a reviewer find it: this is NOT a\nno-op refactor. drm_atomic_helper_check() runs check_modeset() then\ncheck_planes(), and a bridge .atomic_check fires inside check_modeset(),\nwhereas the old mtk_atomic_check() ran after drm_atomic_helper_check() had\ncompleted in full. So mtk_crtc_check_fast_modeset() now clears\nmode_changed before check_planes() instead of after, and the plane checks\nsee mode_changed \u003d\u003d false. I don\u0027t think that is a problem, but it cannot\nbe settled by reading the code.\n\nI have no display hardware, so PS6 is build-verified only (see TEST\u003d).\nCould someone with a rauru + eDP panel confirm the seamless refresh rate\nswitch still works? I\u0027d rather not carry an unverified ordering change.",
       "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61569ef_33ce59c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "I think we need ODM to verify this as mentioned in the issue (comment#64).",
+      "parentUuid": "a3e60152_67341cb4",
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65bb376_63bbd027",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "Just a reminder that `mtk_dvo_check_config()` never returns an error. It\u0027s okay if it\u0027s intended that way, leaving a place for future error handling.",
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f82cec_9b1ccb39",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "Move these declarations to the top of the function or inside the \u0027if\u0027 block to follow kernel coding style.",
+      "range": {
+        "startLine": 933,
+        "startChar": 0,
+        "endLine": 933,
+        "endChar": 0
+      },
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5137ec_30bf58d8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: The math here seems incorrect. If you only update the VFP register (DVO_TGEN_V0) and leave the VBP register (DVO_TGEN_V1) untouched, the new VFP value should be \u0027old_vm.vfront_porch + vtotal_diff\u0027.\n\nUsing \u0027new_vm.vfront_porch + vtotal_diff\u0027 will result in an incorrect vtotal because \u0027new_vm.vfront_porch\u0027 already reflects the target mode\u0027s porches. Furthermore, the \u0027vtotal_diff \u003c 0\u0027 case is inconsistent.",
+      "range": {
+        "startLine": 934,
+        "startChar": 0,
+        "endLine": 934,
+        "endChar": 0
+      },
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

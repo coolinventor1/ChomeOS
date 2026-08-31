@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267bffd1_6806c38f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "66e9c54a_46dacbcd",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 906,
+        "endChar": 0
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6745a34a_026a8630",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ca5829_cc76c611",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e68a3bd6_081b0853",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 908,
+        "endChar": 0
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ea11ea_41169c0c",
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "Done in PS6. is_seamless_switch and compute_config are no longer mtk_encoder hooks — they are file-static in mtk_dvo.c now, driven from mtk_dvo_bridge_atomic_check(), and mtk_atomic_check() is deleted so the hand-rolled connector loop is gone.                                       \nupdate_config had to stay a hook: it needs the CRTC-private CMDQ packet and no drm_bridge_funcs callback takes a cmdq_pkt argument. If you had a particular callback in mind, I\u0027m happy to look again.",
       "parentUuid": "b1ea11ea_41169c0c",
+      "range": {
+        "startLine": 926,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 66
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d87593_529d7f9e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-08-31T05:52:37Z",
+      "side": 1,
+      "message": "Done.\n\nBTW, next time feel free to resolve the fixed or inapplicable comments. That will help us better tracking the remaining items.",
+      "parentUuid": "12409e4a_f18f3423",
       "range": {
         "startLine": 926,
         "startChar": 0,

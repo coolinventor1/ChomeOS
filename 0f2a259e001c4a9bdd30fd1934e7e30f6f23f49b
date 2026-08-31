@@ -68,6 +68,24 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8671935024540503841) is being automatically retried for the following reasons:\n- Some child builders are now retryable:cq-orchestrator\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "0f2a259e001c4a9bdd30fd1934e7e30f6f23f49b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7107d8_3a25bc36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565700
+      },
+      "writtenOn": "2026-08-31T20:03:43Z",
+      "side": 1,
+      "message": "Hi Tomasz @tfiga@chromium.org,\n\nThe merging window is open. Could you please review for owner approval and kernel stability review?\n\nThe same CL has already merged in AL for 5 months and no issue is found from the Sapphire platform that uses the same mt7925 wifi chip and nearly the same platform.\n\nThanks!",
+      "parentUuid": "16ee3cce_1824cac8",
+      "revId": "0f2a259e001c4a9bdd30fd1934e7e30f6f23f49b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

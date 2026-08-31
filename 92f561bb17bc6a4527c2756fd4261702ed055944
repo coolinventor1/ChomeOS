@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f167b3d1_dbd74ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-08-31T09:09:43Z",
+      "side": 1,
+      "message": "Thanks — and noted on resolving threads, I\u0027ll keep them tidy from now on.\n  PS7 addresses both of your mtk_dvo.c comments:\n  - :933 declarations moved to the top of the function. Pure no-op, mtk_dvo.o\n    byte-identical to PS6.\n  - :934 the VFP baseline is now old_vm.vfront_porch and the ternary is gone,\n    so the negative vtotal_diff case behaves consistently. There is a\n    paragraph on it in the commit message.\n\n  Details, plus two adjacent pre-existing issues I deliberately did not fold\n  in (the enclosing if\u0027s predicate, and the missing range check on the VFP\n  value), are in the :934 thread.",
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

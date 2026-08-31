@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6cd949_173f4676",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-08-31T09:09:43Z",
+      "side": 1,
+      "message": "Done in PS7. Declarations moved to the top of the function; the assignments\n  stay after the two drm_display_mode_to_videomode() calls.\n\n  I left them uninitialised at the declaration on purpose: initialising\n  vtotal_diff there keeps it live across those two calls and costs an extra\n  callee-saved register (frame 0xb0 -\u003e 0xc0, +5 instructions). As written the\n  change is a pure no-op — mtk_dvo.o is byte-identical to PS6 once .debug* is\n  stripped.\n  \n  I did not use the other option you offered, moving them inside the if block:\n  tmp\u0027s line would reach 102 columns at that indentation and need wrapping.\n  Happy to switch if you prefer the tighter scope.",
+      "parentUuid": "f4f82cec_9b1ccb39",
+      "range": {
+        "startLine": 933,
+        "startChar": 0,
+        "endLine": 933,
+        "endChar": 0
+      },
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da5137ec_30bf58d8",
@@ -89,6 +113,30 @@
       "writtenOn": "2026-08-31T05:52:37Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: The math here seems incorrect. If you only update the VFP register (DVO_TGEN_V0) and leave the VBP register (DVO_TGEN_V1) untouched, the new VFP value should be \u0027old_vm.vfront_porch + vtotal_diff\u0027.\n\nUsing \u0027new_vm.vfront_porch + vtotal_diff\u0027 will result in an incorrect vtotal because \u0027new_vm.vfront_porch\u0027 already reflects the target mode\u0027s porches. Furthermore, the \u0027vtotal_diff \u003c 0\u0027 case is inconsistent.",
+      "range": {
+        "startLine": 934,
+        "startChar": 0,
+        "endLine": 934,
+        "endChar": 0
+      },
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fac8aec_fe366ee1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-08-31T09:09:43Z",
+      "side": 1,
+      "message": "Done in PS7:\n      tmp \u003d old_vm.vfront_porch + vtotal_diff;\n  You\u0027re right on both counts. The baseline has to be the front porch the\n  hardware currently has, and dropping the ternary is what makes the negative\n  case consistent — one expression now covers both directions.\n  Why this is correct with DVO_TGEN_V1 untouched: VSYNC2ACT, vsync and\n  vactive are all left alone, so after the write\n      hw vtotal \u003d old vtotal - vfp_old + tmp \u003d old vtotal + vtotal_diff\n                \u003d new vtotal\n  which holds as long as the two modes share vactive and vsync_len — the case\n  for a refresh-rate-only switch.\n  It also fixes something nobody had raised: when the clock changed but vtotal\n  did not, the old code fell into the \u003c\u003d 0 branch and wrote vfp_new, moving hw\n  vtotal even though the target vtotal was unchanged. Now vtotal_diff \u003d\u003d 0\n  rewrites vfp_old, which is harmless.",
+      "parentUuid": "da5137ec_30bf58d8",
       "range": {
         "startLine": 934,
         "startChar": 0,

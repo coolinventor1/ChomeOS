@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66e9c54a_46dacbcd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-08-31T02:33:03Z",
+      "side": 1,
+      "message": "Not missing — this is intentional.\nDuring a seamless switch only DVO_TGEN_V0\u0027s VFP field is reprogrammed. DVO_TGEN_V1 (VSYNC2ACT \u003d vbp + vsync_len) is deliberately left at whatever the last \nfull modeset programmed, and the entire vtotal delta — including the vbp portion — is folded into VFP via vtotal_diff. That is exactly why the condition \nalso tests vback_porch: a vbp-only change still needs the VFP write to happen, otherwise the refresh rate would not change at all.\n\nTwo reasons for doing it this way. VFP is the trailing blanking, so extending it does not move the start of active video for the frame currently being \nscanned out, whereas reprogramming vbp mid-scanout would. And it keeps a seamless switch down to a single register write, with no window where one field is\nupdated and the other is not.\n\nI\u0027ve added a comment above the condition in PS5 so this isn\u0027t mistaken for an omission again.",
+      "parentUuid": "40c23812_186de0fc",
+      "range": {
+        "startLine": 906,
+        "startChar": 0,
+        "endLine": 906,
+        "endChar": 0
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6745a34a_026a8630",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 4
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e68a3bd6_081b0853",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-08-31T02:33:03Z",
+      "side": 1,
+      "message": "Done in PS5.\n\nFor the record this is a no-op at runtime: VFP is 0 and dimension_mask is HFP_MASK (0xffff \u003c\u003c 0) for every conf, so the value was already landing in the \nright field. I verified it — with CONFIG_MTK_CMDQ\u003dy, mtk_dvo.o is byte-identical before and after once .debug* is stripped, and mtk_dvo_update_config() \ndisassembles to the same instruction sequence.\nAdding the shift anyway, for consistency with mtk_dvo_config_vsync() and so the write stays correct if VFP ever moves off bit 0. The call needed \nre-wrapping since the line would otherwise exceed 100 columns.",
+      "parentUuid": "6745a34a_026a8630",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 908,
+        "endChar": 0
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1ea11ea_41169c0c",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2026-08-28T08:00:41Z",
       "side": 1,
       "message": "This is probably OK for downstream. But for upstream this really should be done in a proper way using the existing framework.\n\nYou can call these checks in the bridge\u0027s `.mode_valid` or `.atomic_check` callbacks, and they will be called as part of `drm_atomic_helper_check()`, instead of requiring a custom `mtk_atomic_check()` function.\n\nSimilarly there should be some place to call `mtk_dvo_update_config()` within the bridge callbacks.",
+      "range": {
+        "startLine": 926,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 66
+      },
+      "revId": "82e84f2c0c54faec5d57fa65ec25523b61e2e18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12409e4a_f18f3423",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-08-31T02:33:03Z",
+      "side": 1,
+      "message": "Done in PS6. is_seamless_switch and compute_config are no longer mtk_encoder hooks — they are file-static in mtk_dvo.c now, driven from mtk_dvo_bridge_atomic_check(), and mtk_atomic_check() is deleted so the hand-rolled connector loop is gone.                                       \nupdate_config had to stay a hook: it needs the CRTC-private CMDQ packet and no drm_bridge_funcs callback takes a cmdq_pkt argument. If you had a particular callback in mind, I\u0027m happy to look again.",
+      "parentUuid": "b1ea11ea_41169c0c",
       "range": {
         "startLine": 926,
         "startChar": 0,

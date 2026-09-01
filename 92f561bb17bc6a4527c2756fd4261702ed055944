@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75afde7a_2d5f25de",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-09-01T10:27:54Z",
+      "side": 1,
+      "message": "Confirmed and fixed in PS8 with your suggested conjunct verbatim.\n  clk_set_rate() is only in mtk_dvo_set_display_mode() \u003c-\n  mtk_dvo_bridge_enable(), which a fastset skips, and\n  mtk_dvo_check_config() only logs — so a clock-differing pair landed on\n  an unrequested refresh rate with no diagnostic.\n  Same reasoning applied to one more field: added flags \u003d\u003d too, since\n  DISPLAY_FLAGS_INTERLACED is programmed in mtk_dvo_config_interface(),\n  also reachable only from a full modeset. Also added the missing range\n  check, so an out-of-range folded VFP declines the fastset instead of\n  being truncated against the mask.\n  This declines more switches, but for clock the trade is \"silently\n  wrong\" vs \"correct with a modeset\", and an RR-only switch never changes\n  interlace. One question for ODM though: does the target panel\u0027s mode\n  pair share a pixel clock? If not, a VFP-only write cannot do seamless\n  RR on that panel at all.",
+      "parentUuid": "12863ac2_762d9bf5",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 0
+      },
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3205175d_ad5e274c",
@@ -77,6 +101,30 @@
       "writtenOn": "2026-09-01T08:23:23Z",
       "side": 1,
       "message": "Please fix this WARNING reported by autoreview issue finding: Because the entire `vtotal` delta is folded into the hardware\u0027s VFP while leaving VBP untouched, the hardware\u0027s actual VFP may no longer match `new_mode-\u003evfront_porch` (for example, if the switch was originally caused by a VBP change). \n\nBy unconditionally copying `new_mode` into `dvo-\u003emode`, you lose track of the actual programmed hardware VFP. On a subsequent fastset, `old_vm.vfront_porch` will be derived from the target VFP of the previous mode rather than the folded hardware VFP, causing `tmp` to be calculated incorrectly and programming the wrong `vtotal`.\n\nTo fix this, you should adjust `dvo-\u003emode`\u0027s vsync timings to reflect the folded VFP so the next calculation remains correct:\n```c\n\t\tdrm_mode_copy(\u0026dvo-\u003emode, new_mode);\n\t\t/* The hardware VFP absorbed the whole delta, so adjust the cached mode to match */\n\t\tdvo-\u003emode.vsync_start \u003d dvo-\u003emode.vdisplay + tmp;\n\t\tdvo-\u003emode.vsync_end \u003d dvo-\u003emode.vsync_start + new_vm.vsync_len;\n```",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 947,
+        "endChar": 0
+      },
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceade043_6a082c0b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-09-01T10:27:54Z",
+      "side": 1,
+      "message": "Confirmed and fixed in PS8, as you wrote it. Only deviation is\n  mechanical: PS8 drops the drm_display_mode_to_videomode() calls, so\n  vsync_len comes from new_mode, and the baseline is\n  dvo-\u003emode.vsync_start - dvo-\u003emode.vdisplay via a new shared helper.\n  Reason: videomode\u0027s vfront_porch is u32, and PS8 now uses vfp \u003e\u003d 0 as a\n  correctness gate, so the arithmetic has to stay signed.\n  \n  Error size, for the record: at switch n it is exactly -(vbp of the mode\n  being left - vbp of the last full-modeset mode), so it needs two\n  fastsets with no modeset in between and an earlier vbp move. I modelled\n  the arithmetic exhaustively (233,280 mode sequences, including the mask\n  truncation): PS7 ends on the wrong vtotal in 108,192 of them, PS8 in\n  none.\n  \n  Three things to disclose: after a fastset dvo-\u003emode carries the folded\n  vfp/vbp split, so a DPMS off/on cycle reprograms that split (same\n  vtotal and refresh rate); dvo-\u003emode is driver-global, so the range gate\n  is advisory under queued commits, though the written value is still\n  recomputed correctly at .atomic_begin; and pre-existing, untouched, the\n  code never checks the target vfreq against monitor_range.\n  \n  Not verified on panel — no display hardware here, needs ODM retest per comment#64.",
+      "parentUuid": "cf1a68d9_70a91d77",
       "range": {
         "startLine": 947,
         "startChar": 0,

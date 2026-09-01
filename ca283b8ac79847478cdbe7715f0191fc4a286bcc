@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7877587_b2cf15a7",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_valid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-01T10:42:31Z",
+      "side": 1,
+      "message": "Done. Seems like this path is not exercised by our userspace.",
+      "parentUuid": "1042136f_5840d424",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 0
+      },
+      "revId": "ca283b8ac79847478cdbe7715f0191fc4a286bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0afb6a27_1951bfd2",

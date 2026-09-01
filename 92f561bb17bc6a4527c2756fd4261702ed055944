@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3205175d_ad5e274c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-01T10:09:20Z",
+      "side": 1,
+      "message": "`mtk_dvo_update_config()` is called in the `.atomic_begin` op. This op should not change DRM software anymore; it should only update hardware.\n\nThe mode should be adjusted in the legacy `.mode_fixup()`  or atomic `.atomic_check()` callbacks by tweaking `crtc_state-\u003eadjusted_mode`. At that time you could also keep the state of whether \"seamless switch\" is possible. And then either in this function or the bridge\u0027s `.atomic_enable` or `.mode_set` callback, you just check if \"seamless switch\" is possible, and do the `cmdq` write accordingly.",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 936,
+        "endChar": 41
+      },
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf1a68d9_70a91d77",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 7

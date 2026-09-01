@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7baa924c_df9e14a1",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-09-01T08:35:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Consider removing the duplicated cleanup code and just falling through to the `out_unmap_err` label instead. Since `ret` is initialized to 0, you can use the same block for both success and error paths:\n\n```c\nout_unmap_err:\n\tdma_buf_end_cpu_access(hash_pool[session_id]-\u003ehash_dma_buf[hash_id], DMA_TO_DEVICE);\n\n\tif (p_buf)\n\t\tdma_buf_vunmap(hash_pool[session_id]-\u003ehash_dma_buf[hash_id], \u0026sys_map);\n\n\treturn ret;\n```",
+      "range": {
+        "startLine": 790,
+        "startChar": 0,
+        "endLine": 790,
+        "endChar": 0
+      },
+      "revId": "48edd444f788eea9a248bc17c54f588260ef3b2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

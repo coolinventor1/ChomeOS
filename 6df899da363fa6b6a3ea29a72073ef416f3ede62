@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f941e47_70e08399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-01T08:50:26Z",
+      "side": 1,
+      "message": "In the `.enable()` callback, you could probably get the crtc with `bridge-\u003eencoder-\u003ecrtc` and convert it to `mtk_crtc`?, but the bridge enable op gets called much later in drm_atomic_helper_commit_tail() when compared to the current proposal.\n\nAFAIK DRM encoders are pretty much deprecated; all operations are done in crtc, bridge or connector.\n\nJust for comparison, other drivers that have to handle different hardware engines simple let each engine type provide callbacks that map to and get called in the crtc ops.",
+      "parentUuid": "a61569ef_33ce59c0",
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f65bb376_63bbd027",

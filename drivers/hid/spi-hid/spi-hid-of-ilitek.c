@@ -3354,6 +3354,20 @@ int ilitek_plat_gpio_register(void)
 	return 0;
 }
 
+static ssize_t firmware_version_show(struct device *dev,
+				     struct device_attribute *attr, char *buf)
+{
+	if (!ilits || !ilits->chip)
+		return -ENODEV;
+
+	return sysfs_emit(buf, "%d.%d.%d.%d\n",
+		       (ilits->chip->fw_ver >> 24) & 0xff,
+		       (ilits->chip->fw_ver >> 16) & 0xff,
+		       (ilits->chip->fw_ver >> 8) & 0xff,
+		       ilits->chip->fw_ver & 0xff);
+}
+static DEVICE_ATTR_RO(firmware_version);
+
 int ilitek_plat_probe(void)
 {
 	ILI_INFO("platform probe\n");
@@ -3368,6 +3382,9 @@ int ilitek_plat_probe(void)
 		return -ENODEV;
 	}
 
+	if (sysfs_create_file(&ilits->dev->kobj, &dev_attr_firmware_version.attr))
+		ILI_ERR("Failed to create firmware_version sysfs node\n");
+
 	ILI_INFO("ILITEK Driver loaded successfully!\n");
 	return 0;
 }
@@ -3377,6 +3394,8 @@ int ilitek_plat_remove(void)
 	ILI_INFO("remove plat dev\n");
 	if (!ilits)
 		return 0;
+
+	sysfs_remove_file(&ilits->dev->kobj, &dev_attr_firmware_version.attr);
 
 	ili_dev_remove();
 

@@ -16,6 +16,52 @@
       "message": "Thanks — and noted on resolving threads, I\u0027ll keep them tidy from now on.\n  PS7 addresses both of your mtk_dvo.c comments:\n  - :933 declarations moved to the top of the function. Pure no-op, mtk_dvo.o\n    byte-identical to PS6.\n  - :934 the VFP baseline is now old_vm.vfront_porch and the ternary is gone,\n    so the negative vtotal_diff case behaves consistently. There is a\n    paragraph on it in the commit message.\n\n  Details, plus two adjacent pre-existing issues I deliberately did not fold\n  in (the enclosing if\u0027s predicate, and the missing range check on the VFP\n  value), are in the :934 thread.",
       "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12863ac2_762d9bf5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-09-01T08:23:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: The comment above states `Only allow vfp/vbp change`. However, if the modes have a different clock (`old_mode-\u003eclock !\u003d new_mode-\u003eclock`), this function will return `true` and trigger a fastset. \n\nSince `mtk_dvo_update_config()` only updates the VFP register and never reprograms the hardware clock (which is done via `clk_set_rate` in `mtk_dvo_set_display_mode` during a full modeset), any clock changes will be completely ignored by the hardware during a fastset.\n\nThis condition should likely enforce that the clock remains the same:\n```c\n\t    old_mode-\u003eclock \u003d\u003d new_mode-\u003eclock \u0026\u0026\n\t    old_mode-\u003evtotal !\u003d new_mode-\u003evtotal)\n```",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 0
+      },
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1a68d9_70a91d77",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-09-01T08:23:23Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by autoreview issue finding: Because the entire `vtotal` delta is folded into the hardware\u0027s VFP while leaving VBP untouched, the hardware\u0027s actual VFP may no longer match `new_mode-\u003evfront_porch` (for example, if the switch was originally caused by a VBP change). \n\nBy unconditionally copying `new_mode` into `dvo-\u003emode`, you lose track of the actual programmed hardware VFP. On a subsequent fastset, `old_vm.vfront_porch` will be derived from the target VFP of the previous mode rather than the folded hardware VFP, causing `tmp` to be calculated incorrectly and programming the wrong `vtotal`.\n\nTo fix this, you should adjust `dvo-\u003emode`\u0027s vsync timings to reflect the folded VFP so the next calculation remains correct:\n```c\n\t\tdrm_mode_copy(\u0026dvo-\u003emode, new_mode);\n\t\t/* The hardware VFP absorbed the whole delta, so adjust the cached mode to match */\n\t\tdvo-\u003emode.vsync_start \u003d dvo-\u003emode.vdisplay + tmp;\n\t\tdvo-\u003emode.vsync_end \u003d dvo-\u003emode.vsync_start + new_vm.vsync_len;\n```",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 947,
+        "endChar": 0
+      },
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

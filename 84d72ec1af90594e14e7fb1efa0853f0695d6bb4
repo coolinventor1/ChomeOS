@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd47d42_4dfcdb6e",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-09-01T07:17:05Z",
+      "side": 1,
+      "message": "Not relevant to this CL, but Autoreview found this:\n\nThis function leaks the dma_buf mapping (from dma_buf_vmap at line 648) and the CPU access (from dma_buf_begin_cpu_access at line 661) if it returns early here. Consider using a goto to a cleanup label at the end of the function that calls dma_buf_end_cpu_access and dma_buf_vunmap.",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 0
+      },
+      "revId": "84d72ec1af90594e14e7fb1efa0853f0695d6bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1052c996_08c127db",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-09-01T07:17:05Z",
+      "side": 1,
+      "message": "Autoreview:\n\nWhile checking the raw pointer works, using iosys_map_is_set(\u0026sys_map) is the more idiomatic way to check if the map is valid before unmapping.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 0
+      },
+      "revId": "84d72ec1af90594e14e7fb1efa0853f0695d6bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d963ce_e0f89609",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-01T07:48:18Z",
+      "side": 1,
+      "message": "Probably fix it in a separate CL.",
+      "parentUuid": "ebd47d42_4dfcdb6e",
+      "range": {
+        "startLine": 681,
+        "startChar": 0,
+        "endLine": 681,
+        "endChar": 0
+      },
+      "revId": "84d72ec1af90594e14e7fb1efa0853f0695d6bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1052c996_08c127db",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-01T07:17:05Z",
       "side": 1,
       "message": "Autoreview:\n\nWhile checking the raw pointer works, using iosys_map_is_set(\u0026sys_map) is the more idiomatic way to check if the map is valid before unmapping.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 0
+      },
+      "revId": "84d72ec1af90594e14e7fb1efa0853f0695d6bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4baecd80_b0c500c6",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-01T07:48:18Z",
+      "side": 1,
+      "message": "Probably fix it in a separate CL... if we even want to fix it.\n\nThis code is owned by MediaTek and deviating even more from their in house version would probably make maintenance even harder.",
+      "parentUuid": "1052c996_08c127db",
       "range": {
         "startLine": 780,
         "startChar": 0,

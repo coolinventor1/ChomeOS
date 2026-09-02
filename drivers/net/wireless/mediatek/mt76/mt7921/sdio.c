@@ -44,12 +44,61 @@ static void mt7921s_unregister_device(struct mt7921_dev *dev)
 
 	cancel_work_sync(&dev->init_work);
 	mt76_unregister_device(&dev->mt76);
+
+	/* mac80211 is gone, so no driver callback can re-arm the work items
+	 * below anymore. pm->suspended turns mt76_connac_power_save_sched() and
+	 * mt7921_reset() into no-ops and MT76_REMOVED stops the unsolicited MCU
+	 * event handlers, so that the RX and MCU paths cannot re-arm them
+	 * either. Neither may be set before mt76_unregister_device(): the
+	 * teardown still sends MCU commands, and pm->suspended would stop
+	 * mt76_connac_pm_wake() from waking the chip up for them.
+	 */
+	pm->suspended = true;
+	set_bit(MT76_REMOVED, &dev->mphy.state);
+
+	/* The order matters: mt7921_mac_reset_work() re-arms mac_work and
+	 * ps_work, and ps_work putting the chip back to sleep makes
+	 * mt7921s_txrx_worker() re-arm wake_work, which in turn re-arms
+	 * mac_work. Cancel each work item only once nothing that can re-arm it
+	 * is left running.
+	 */
+	if (work_pending(&dev->reset_work))
+		dev_warn(dev->mt76.dev, "reset_work still pending\n");
+	cancel_work_sync(&dev->reset_work);
+	if (delayed_work_pending(&pm->ps_work))
+		dev_warn(dev->mt76.dev, "ps_work still pending\n");
 	cancel_delayed_work_sync(&pm->ps_work);
 	cancel_work_sync(&pm->wake_work);
+	if (delayed_work_pending(&dev->mphy.mac_work))
+		dev_warn(dev->mt76.dev, "mac_work still pending\n");
+	cancel_delayed_work_sync(&dev->mphy.mac_work);
+	if (delayed_work_pending(&dev->phy.scan_work))
+		dev_warn(dev->mt76.dev, "scan_work still pending\n");
+	cancel_delayed_work_sync(&dev->phy.scan_work);
 
 	mt76s_deinit(&dev->mt76);
 	mt7921s_wfsys_reset(dev);
 	skb_queue_purge(&dev->mt76.mcu.res_q);
+
+	/* Last chance to catch a work item that was re-armed behind the
+	 * cancellations above. mt76_free_device() destroys dev->mt76.wq and
+	 * frees the device, but a delayed_work whose timer has not expired yet
+	 * is not queued on the workqueue, so drain_workqueue() does not disarm
+	 * it: the timer then fires on freed memory and delayed_work_timer_fn()
+	 * dereferences a NULL dwork->wq from timer softirq context, which is
+	 * fatal. mt76s_deinit() has torn down everything that could re-arm
+	 * these by now, so anything still armed here is a bug.
+	 */
+	if (work_pending(&dev->reset_work))
+		dev_warn(dev->mt76.dev, "reset_work re-armed after cancel\n");
+	if (delayed_work_pending(&pm->ps_work))
+		dev_warn(dev->mt76.dev, "ps_work re-armed after cancel\n");
+	if (delayed_work_pending(&dev->mphy.mac_work))
+		dev_warn(dev->mt76.dev, "mac_work re-armed after cancel\n");
+	if (delayed_work_pending(&dev->phy.scan_work))
+		dev_warn(dev->mt76.dev, "scan_work re-armed after cancel\n");
+	if (delayed_work_pending(&dev->coredump.work))
+		dev_warn(dev->mt76.dev, "coredump.work armed at free\n");
 
 	mt76_free_device(&dev->mt76);
 }

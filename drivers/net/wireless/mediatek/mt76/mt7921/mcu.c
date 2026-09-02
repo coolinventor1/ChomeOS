@@ -259,6 +259,15 @@ mt7921_mcu_rx_unsolicited_event(struct mt7921_dev *dev, struct sk_buff *skb)
 {
 	struct mt76_connac2_mcu_rxd *rxd;
 
+	/* See mt7921_mcu_uni_rx_unsolicited_event(). MCU_EVENT_SCAN_DONE and
+	 * MCU_EVENT_COREDUMP in particular arm scan_work and coredump.work
+	 * after mt7921s_unregister_device() has already cancelled them.
+	 */
+	if (!test_bit(MT76_STATE_REGISTERED, &dev->mphy.state)) {
+		dev_kfree_skb(skb);
+		return;
+	}
+
 	rxd = (struct mt76_connac2_mcu_rxd *)skb->data;
 	switch (rxd->eid) {
 	case MCU_EVENT_BSS_BEACON_LOSS:
@@ -293,6 +302,16 @@ mt7921_mcu_uni_rx_unsolicited_event(struct mt7921_dev *dev,
 				    struct sk_buff *skb)
 {
 	struct mt76_connac2_mcu_rxd *rxd;
+
+	/* Every handler below either calls into mac80211 or arms a work item or
+	 * timer that does. MT76_STATE_REGISTERED is cleared before
+	 * ieee80211_unregister_hw() destroys the workqueue those run on, so
+	 * there is no window here: drop the event instead.
+	 */
+	if (!test_bit(MT76_STATE_REGISTERED, &dev->mphy.state)) {
+		dev_kfree_skb(skb);
+		return;
+	}
 
 	rxd = (struct mt76_connac2_mcu_rxd *)skb->data;
 

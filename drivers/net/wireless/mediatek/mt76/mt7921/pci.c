@@ -111,11 +111,23 @@ static void mt7921e_unregister_device(struct mt7921_dev *dev)
 
 	cancel_work_sync(&dev->init_work);
 	mt76_unregister_device(&dev->mt76);
+
+	/* See mt7921s_unregister_device(). Unlike SDIO, napi_disable() below
+	 * stops the RX path before the cancellations rather than after them,
+	 * so nothing can re-arm a work item once they have run and a single
+	 * pass is enough here. MT76_REMOVED is not set: on v5.15 PCIe nothing
+	 * reads it - mt7921_irq_handler() gates on MT76_STATE_INITIALIZED.
+	 */
+	pm->suspended = true;
 	mt76_for_each_q_rx(&dev->mt76, i)
 		napi_disable(&dev->mt76.napi[i]);
+	cancel_work_sync(&dev->reset_work);
 	cancel_delayed_work_sync(&pm->ps_work);
 	cancel_work_sync(&pm->wake_work);
-	cancel_work_sync(&dev->reset_work);
+	cancel_delayed_work_sync(&dev->mphy.mac_work);
+	cancel_delayed_work_sync(&dev->phy.scan_work);
+	cancel_delayed_work_sync(&dev->coredump.work);
+	skb_queue_purge(&dev->coredump.msg_list);
 
 	mt7921_tx_token_put(dev);
 	__mt7921_mcu_drv_pmctrl(dev);

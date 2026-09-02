@@ -30,7 +30,14 @@ static void mt7921s_txrx_worker(struct mt76_worker *w)
 	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
 
 	if (!mt76_connac_pm_ref(&dev->mphy, &dev->pm)) {
-		queue_work(mdev->wq, &dev->pm.wake_work);
+		/* Never wake a device that is going away: this worker outlives
+		 * the cancellations in mt7921s_unregister_device() and only
+		 * stops in mt76s_deinit(), and mt7921_pm_wake_work() would talk
+		 * to the firmware over a bus that is being torn down and call
+		 * into mac80211 after it has been unregistered.
+		 */
+		if (!test_bit(MT76_REMOVED, &dev->mphy.state))
+			queue_work(mdev->wq, &dev->pm.wake_work);
 		return;
 	}
 
@@ -44,12 +51,87 @@ static void mt7921s_unregister_device(struct mt7921_dev *dev)
 
 	cancel_work_sync(&dev->init_work);
 	mt76_unregister_device(&dev->mt76);
+
+	/* mac80211 is gone, and MT76_STATE_REGISTERED was cleared inside
+	 * mt76_unregister_device() before it started tearing it down, so no
+	 * driver callback and no unsolicited MCU event can re-arm the work
+	 * items below anymore. pm->suspended closes the two paths that do not
+	 * go through mac80211 at all, by turning
+	 * mt76_connac_power_save_sched() and mt7921_reset() into no-ops.
+	 * MT76_REMOVED stops what still touches the bus: the tx status poll
+	 * loop in mt76s_status_worker() and mt7921s_txrx_worker() queueing
+	 * wake_work. Neither may be set before mt76_unregister_device(): the
+	 * teardown still sends MCU commands, and pm->suspended would stop
+	 * mt76_connac_pm_wake() from waking the chip up for them.
+	 */
+	pm->suspended = true;
+	set_bit(MT76_REMOVED, &dev->mphy.state);
+
+	/* First pass, while the SDIO bus is still up so that a work item
+	 * caught running can finish its firmware access. The order matters:
+	 * mt7921_mac_reset_work() re-arms mac_work and ps_work, and ps_work
+	 * putting the chip back to sleep makes mt7921s_txrx_worker() re-arm
+	 * wake_work, which in turn re-arms mac_work.
+	 */
+	if (work_pending(&dev->reset_work))
+		dev_warn(dev->mt76.dev, "reset_work still pending\n");
+	cancel_work_sync(&dev->reset_work);
+	if (delayed_work_pending(&pm->ps_work))
+		dev_warn(dev->mt76.dev, "ps_work still pending\n");
 	cancel_delayed_work_sync(&pm->ps_work);
+	if (work_pending(&pm->wake_work))
+		dev_warn(dev->mt76.dev, "wake_work still pending\n");
 	cancel_work_sync(&pm->wake_work);
+	if (delayed_work_pending(&dev->mphy.mac_work))
+		dev_warn(dev->mt76.dev, "mac_work still pending\n");
+	cancel_delayed_work_sync(&dev->mphy.mac_work);
+	if (delayed_work_pending(&dev->phy.scan_work))
+		dev_warn(dev->mt76.dev, "scan_work still pending\n");
+	cancel_delayed_work_sync(&dev->phy.scan_work);
 
 	mt76s_deinit(&dev->mt76);
 	mt7921s_wfsys_reset(dev);
 	skb_queue_purge(&dev->mt76.mcu.res_q);
+
+	/* Second pass. This is the one that has to be airtight:
+	 * mt76_free_device() destroys dev->mt76.wq and frees the device, but a
+	 * delayed_work whose timer has not expired yet is not queued on the
+	 * workqueue, so draining it does not disarm the timer. The timer then
+	 * fires on freed memory and delayed_work_timer_fn() dereferences a NULL
+	 * dwork->wq from timer softirq context, which is fatal.
+	 *
+	 * mt76s_deinit() has torn down every worker that could re-arm these by
+	 * now, so anything still armed here was re-armed behind the first pass
+	 * and is a bug worth warning about - but warning is not enough, it has
+	 * to be disarmed too. dev->coredump.work is included because it
+	 * re-arms itself and no bus cancels it anywhere else.
+	 */
+	if (work_pending(&dev->reset_work))
+		dev_warn(dev->mt76.dev, "reset_work re-armed after cancel\n");
+	if (delayed_work_pending(&pm->ps_work))
+		dev_warn(dev->mt76.dev, "ps_work re-armed after cancel\n");
+	if (work_pending(&pm->wake_work))
+		dev_warn(dev->mt76.dev, "wake_work re-armed after cancel\n");
+	if (delayed_work_pending(&dev->mphy.mac_work))
+		dev_warn(dev->mt76.dev, "mac_work re-armed after cancel\n");
+	if (delayed_work_pending(&dev->phy.scan_work))
+		dev_warn(dev->mt76.dev, "scan_work re-armed after cancel\n");
+	if (delayed_work_pending(&dev->coredump.work))
+		dev_warn(dev->mt76.dev, "coredump.work armed at free\n");
+
+	cancel_work_sync(&dev->reset_work);
+	cancel_delayed_work_sync(&pm->ps_work);
+	cancel_work_sync(&pm->wake_work);
+	cancel_delayed_work_sync(&dev->mphy.mac_work);
+	cancel_delayed_work_sync(&dev->phy.scan_work);
+	cancel_delayed_work_sync(&dev->coredump.work);
+
+	/* mt7921_coredump_work() is the only consumer of this queue, so
+	 * cancelling it above would otherwise leak whatever the firmware had
+	 * already dumped. Nothing can queue more by now: the unsolicited event
+	 * handler that feeds it is gated on MT76_STATE_REGISTERED.
+	 */
+	skb_queue_purge(&dev->coredump.msg_list);
 
 	mt76_free_device(&dev->mt76);
 }

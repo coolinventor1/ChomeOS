@@ -536,7 +536,7 @@ void mt76_unregister_phy(struct mt76_phy *phy)
 {
 	struct mt76_dev *dev = phy->dev;
 
-	if (!test_bit(MT76_STATE_REGISTERED, &phy->state))
+	if (!test_and_clear_bit(MT76_STATE_REGISTERED, &phy->state))
 		return;
 
 	mt76_tx_status_check(dev, true);
@@ -670,7 +670,12 @@ void mt76_unregister_device(struct mt76_dev *dev)
 {
 	struct ieee80211_hw *hw = dev->hw;
 
-	if (!test_bit(MT76_STATE_REGISTERED, &dev->phy.state))
+	/* Cleared before ieee80211_unregister_hw() so that a driver can tell
+	 * that mac80211 is going away: past this point nothing may arm a
+	 * mac80211 backed work item or timer anymore, because
+	 * ieee80211_unregister_hw() destroys the workqueue they run on.
+	 */
+	if (!test_and_clear_bit(MT76_STATE_REGISTERED, &dev->phy.state))
 		return;
 
 	if (IS_ENABLED(CONFIG_MT76_LEDS))

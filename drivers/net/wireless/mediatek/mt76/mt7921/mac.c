@@ -754,6 +754,9 @@ void mt7921_mac_reset_work(struct work_struct *work)
 	cancel_work_sync(&pm->wake_work);
 
 	for (i = 0; i < 10; i++) {
+		if (!test_bit(MT76_STATE_REGISTERED, &dev->mphy.state))
+			goto out;
+
 		mutex_lock(&dev->mt76.mutex);
 		ret = mt7921_dev_reset(dev);
 		mutex_unlock(&dev->mt76.mutex);
@@ -775,8 +778,18 @@ void mt7921_mac_reset_work(struct work_struct *work)
 		ieee80211_scan_completed(dev->mphy.hw, &info);
 	}
 
+out:
 	dev->hw_full_reset = false;
 	clear_bit(MT76_RESET, &dev->mphy.state);
+
+	/* Leave pm->suspended alone while the device is going away: the removal
+	 * path relies on it to keep mt76_connac_power_save_sched() and
+	 * mt7921_reset() from re-arming any work item. mac80211 is being
+	 * unregistered, so its workqueue must not be touched anymore either.
+	 */
+	if (!test_bit(MT76_STATE_REGISTERED, &dev->mphy.state))
+		return;
+
 	pm->suspended = false;
 	ieee80211_wake_queues(hw);
 	ieee80211_iterate_active_interfaces(hw,

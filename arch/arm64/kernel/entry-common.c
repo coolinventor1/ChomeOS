@@ -13,6 +13,7 @@
 #include <linux/sched.h>
 #include <linux/sched/debug.h>
 #include <linux/thread_info.h>
+#include <linux/cpu_flight_recorder.h>
 
 #include <asm/cpufeature.h>
 #include <asm/daifflags.h>
@@ -475,6 +476,8 @@ asmlinkage void noinstr el1h_64_sync_handler(struct pt_regs *regs)
 {
 	unsigned long esr = read_sysreg(esr_el1);
 
+	cpu_flight_record_exception_enter(esr, regs ? regs->pc : 0);
+
 	switch (ESR_ELx_EC(esr)) {
 	case ESR_ELx_EC_DABT_CUR:
 	case ESR_ELx_EC_IABT_CUR:
@@ -506,6 +509,8 @@ asmlinkage void noinstr el1h_64_sync_handler(struct pt_regs *regs)
 	default:
 		__panic_unhandled(regs, "64-bit el1h sync", esr);
 	}
+
+	cpu_flight_record_exception_exit();
 }
 
 static __always_inline void __el1_pnmi(struct pt_regs *regs,
@@ -554,11 +559,16 @@ asmlinkage void noinstr el1h_64_error_handler(struct pt_regs *regs)
 {
 	unsigned long esr = read_sysreg(esr_el1);
 
+	cpu_flight_record_exception_enter(esr, regs ? regs->pc : 0);
+
 	local_daif_restore(DAIF_ERRCTX);
 	arm64_enter_nmi(regs);
 	do_serror(regs, esr);
 	arm64_exit_nmi(regs);
+
+	cpu_flight_record_exception_exit();
 }
+
 
 static void noinstr el0_da(struct pt_regs *regs, unsigned long esr)
 {

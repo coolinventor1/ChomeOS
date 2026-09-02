@@ -10,6 +10,7 @@
 #include <asm/cpuidle.h>
 #include <asm/cpufeature.h>
 #include <asm/sysreg.h>
+#include <linux/cpu_flight_recorder.h>
 
 /*
  *	cpu_do_idle()
@@ -24,12 +25,14 @@ void __cpuidle cpu_do_idle(void)
 {
 	struct arm_cpuidle_irq_context context;
 
+	cpu_flight_record_idle_enter(0);
 	arm_cpuidle_save_irq_context(&context);
 
 	dsb(sy);
 	wfi();
 
 	arm_cpuidle_restore_irq_context(&context);
+	cpu_flight_record_idle_exit();
 }
 
 /*

@@ -7,6 +7,7 @@
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
 
 #include <linux/arm-smccc.h>
+#include <linux/cpu_flight_recorder.h>
 #include <linux/cpuhotplug.h>
 #include <linux/errno.h>
 #include <linux/firmware.h>
@@ -887,12 +888,21 @@ static void optee_handle_rpc(struct tee_context *ctx,
 static int optee_smc_do_call_with_arg(struct tee_context *ctx,
 				      struct tee_shm *shm, u_int offs)
 {
+	struct optee_msg_arg *msg_arg = tee_shm_get_va(shm, offs);
 	struct optee *optee = tee_get_drvdata(ctx->teedev);
 	struct optee_call_waiter w;
 	struct optee_rpc_param param = { };
 	struct optee_call_ctx call_ctx = { };
 	struct optee_msg_arg *rpc_arg = NULL;
+	u8 ta_uuid[16] = { 0 };
 	int rc;
+
+	if (!IS_ERR_OR_NULL(msg_arg) &&
+	    msg_arg->cmd == OPTEE_MSG_CMD_OPEN_SESSION &&
+	    msg_arg->num_params >= 1) {
+		memcpy(ta_uuid, &msg_arg->params[0].u.value.a, 8);
+		memcpy(ta_uuid + 8, &msg_arg->params[0].u.value.b, 8);
+	}
 
 	if (optee->rpc_param_count) {
 		struct optee_msg_arg *arg;
@@ -930,11 +940,17 @@ static int optee_smc_do_call_with_arg(struct tee_context *ctx,
 	while (true) {
 		struct arm_smccc_res res;
 
+		if (!IS_ERR_OR_NULL(msg_arg))
+			cpu_flight_record_optee_enter(msg_arg->cmd,
+						      msg_arg->func,
+						      msg_arg->session,
+						      ta_uuid);
 		trace_optee_invoke_fn_begin(&param);
 		optee->smc.invoke_fn(param.a0, param.a1, param.a2, param.a3,
 				     param.a4, param.a5, param.a6, param.a7,
 				     &res);
 		trace_optee_invoke_fn_end(&param, &res);
+		cpu_flight_record_optee_exit();
 
 		if (res.a0 == OPTEE_SMC_RETURN_ETHREAD_LIMIT) {
 			/*

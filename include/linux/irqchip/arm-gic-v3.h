@@ -641,6 +641,8 @@ int its_cpu_init(void);
 int its_init(struct fwnode_handle *handle, struct rdists *rdists,
 	     struct irq_domain *domain);
 int mbi_init(struct fwnode_handle *fwnode, struct irq_domain *parent);
+bool gic_read_rdist_state(int cpu, u32 *waker, u32 *ispendr, u32 *isactiver);
+const char *gic_get_irq_name(u32 irqnr);
 
 static inline bool gic_enable_sre(void)
 {

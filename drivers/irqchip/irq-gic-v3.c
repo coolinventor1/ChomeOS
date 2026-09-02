@@ -12,6 +12,7 @@
 #include <linux/delay.h>
 #include <linux/interrupt.h>
 #include <linux/irqdomain.h>
+#include <linux/irqdesc.h>
 #include <linux/kstrtox.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
@@ -20,6 +21,7 @@
 #include <linux/refcount.h>
 #include <linux/slab.h>
 #include <linux/wakeup_reason.h>
+#include <linux/cpu_flight_recorder.h>
 
 
 #include <linux/irqchip.h>
@@ -797,6 +799,7 @@ static void __gic_handle_irq(u32 irqnr, struct pt_regs *regs)
 	if (gic_irqnr_is_special(irqnr))
 		return;
 
+	cpu_flight_record_irq_enter(irqnr);
 	gic_complete_ack(irqnr);
 
 	if (generic_handle_domain_irq(gic_data.domain, irqnr)) {
@@ -804,6 +807,7 @@ static void __gic_handle_irq(u32 irqnr, struct pt_regs *regs)
 		log_abnormal_wakeup_reason("unexpected HW IRQ %u", irqnr);
 		gic_deactivate_unhandled(irqnr);
 	}
+	cpu_flight_record_irq_exit();
 }
 
 static void __gic_handle_nmi(u32 irqnr, struct pt_regs *regs)
@@ -811,13 +815,16 @@ static void __gic_handle_nmi(u32 irqnr, struct pt_regs *regs)
 	if (gic_irqnr_is_special(irqnr))
 		return;
 
+	cpu_flight_record_irq_enter(irqnr);
 	gic_complete_ack(irqnr);
 
 	if (generic_handle_domain_nmi(gic_data.domain, irqnr)) {
 		WARN_ONCE(true, "Unexpected pseudo-NMI (irqnr %u)\n", irqnr);
 		gic_deactivate_unhandled(irqnr);
 	}
+	cpu_flight_record_irq_exit();
 }
+
 
 /*
  * An exception has been taken from a context with IRQs enabled, and this could
@@ -2668,3 +2675,43 @@ IRQCHIP_ACPI_DECLARE(gic_v3_or_v4, ACPI_MADT_TYPE_GENERIC_DISTRIBUTOR,
 		     acpi_validate_gic_table, ACPI_MADT_GIC_VERSION_NONE,
 		     gic_acpi_init);
 #endif
+
+bool gic_read_rdist_state(int cpu, u32 *waker, u32 *ispendr, u32 *isactiver)
+{
+	void __iomem *rbase;
+	void __iomem *sbase;
+
+	if (!gic_data.rdists.rdist)
+		return false;
+
+	rbase = per_cpu_ptr(gic_data.rdists.rdist, cpu)->rd_base;
+	if (!rbase)
+		return false;
+
+	sbase = rbase + SZ_64K;
+	if (waker)
+		*waker = readl_relaxed(rbase + GICR_WAKER);
+	if (ispendr)
+		*ispendr = readl_relaxed(sbase + GICD_ISPENDR);
+	if (isactiver)
+		*isactiver = readl_relaxed(sbase + GICD_ISACTIVER);
+
+	return true;
+}
+EXPORT_SYMBOL(gic_read_rdist_state);
+
+
+const char *gic_get_irq_name(u32 irqnr)
+{
+	struct irq_desc *desc;
+
+	if (!gic_data.domain)
+		return NULL;
+
+	desc = irq_resolve_mapping(gic_data.domain, irqnr);
+	if (desc && desc->action && desc->action->name)
+		return desc->action->name;
+
+	return NULL;
+}
+EXPORT_SYMBOL(gic_get_irq_name);

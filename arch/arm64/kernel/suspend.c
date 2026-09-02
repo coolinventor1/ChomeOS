@@ -5,6 +5,7 @@
 #include <linux/uaccess.h>
 #include <linux/pgtable.h>
 #include <linux/cpuidle.h>
+#include <linux/cpu_flight_recorder.h>
 #include <asm/alternative.h>
 #include <asm/cacheflush.h>
 #include <asm/cpufeature.h>
@@ -148,6 +149,7 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
 	} else {
 		ct_cpuidle_exit();
 		__cpu_suspend_exit();
+		cpu_flight_record_smc_exit();
 	}
 
 	arm_cpuidle_restore_irq_context(&context);

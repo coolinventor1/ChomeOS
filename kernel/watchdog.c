@@ -25,6 +25,7 @@
 #include <linux/stop_machine.h>
 #include <linux/sysctl.h>
 #include <linux/tick.h>
+#include <linux/cpu_flight_recorder.h>
 
 #include <linux/sched/clock.h>
 #include <linux/sched/debug.h>
@@ -183,6 +184,7 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
 		 * get the message about the lockup out.
 		 */
 		pr_emerg("Watchdog detected hard LOCKUP on cpu %d\n", cpu);
+		cpu_flight_recorder_dump_all();
 		printk_cpu_sync_get_irqsave(flags);
 
 		print_modules();

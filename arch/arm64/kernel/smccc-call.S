@@ -28,10 +28,11 @@
  *		  unsigned long a6, unsigned long a7, struct arm_smccc_res *res,
  *		  struct arm_smccc_quirk *quirk)
  */
-SYM_FUNC_START(__arm_smccc_smc)
+SYM_FUNC_START(__arm_smccc_smc_raw)
 	SMCCC	smc
-SYM_FUNC_END(__arm_smccc_smc)
-EXPORT_SYMBOL(__arm_smccc_smc)
+SYM_FUNC_END(__arm_smccc_smc_raw)
+EXPORT_SYMBOL(__arm_smccc_smc_raw)
+
 
 /*
  * void arm_smccc_hvc(unsigned long a0, unsigned long a1, unsigned long a2,
@@ -96,7 +97,7 @@ EXPORT_SYMBOL(arm_smccc_1_2_hvc)
  * void arm_smccc_1_2_smc(const struct arm_smccc_1_2_regs *args,
  *			  struct arm_smccc_1_2_regs *res);
  */
-SYM_FUNC_START(arm_smccc_1_2_smc)
+SYM_FUNC_START(arm_smccc_1_2_smc_raw)
 	SMCCC_1_2 smc
-SYM_FUNC_END(arm_smccc_1_2_smc)
-EXPORT_SYMBOL(arm_smccc_1_2_smc)
+SYM_FUNC_END(arm_smccc_1_2_smc_raw)
+EXPORT_SYMBOL(arm_smccc_1_2_smc_raw)

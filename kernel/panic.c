@@ -36,6 +36,7 @@
 #include <linux/sysfs.h>
 #include <linux/context_tracking.h>
 #include <linux/sys_info.h>
+#include <linux/cpu_flight_recorder.h>
 #include <trace/events/error_report.h>
 #include <asm/sections.h>
 
@@ -285,6 +286,8 @@ static void panic_trigger_all_cpu_backtrace(void)
  */
 static void panic_other_cpus_shutdown(bool crash_kexec)
 {
+	cpu_flight_recorder_dump_all();
+
 	if (panic_print & SYS_INFO_ALL_BT)
 		panic_trigger_all_cpu_backtrace();
 

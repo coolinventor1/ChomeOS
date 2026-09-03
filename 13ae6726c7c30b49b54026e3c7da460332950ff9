@@ -70,6 +70,24 @@
       "parentUuid": "2274a81a_da50925f",
       "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064bed20_34b2bc15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-09-03T08:22:54Z",
+      "side": 1,
+      "message": "Hmm, it looks like a part of a bigger series (https://lore.kernel.org/all/20241120034054.13575-1-pkshih@realtek.com/), so I think we\u0027ll be better keeping this CL as is. Sorry for the noise.",
+      "parentUuid": "c733752f_226478ae",
+      "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

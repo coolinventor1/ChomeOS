@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbe1a9c_ff81c7d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-09-03T02:29:16Z",
+      "side": 1,
+      "message": "Would it be possible to instead cherry pick the upstream commit that added those helpers? To avoid future conflicts.\n\nOverall if there are cherry picks that can be taken easily and reduce (eliminate) conflicts, taking them is recommended.",
+      "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

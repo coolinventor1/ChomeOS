@@ -112,6 +112,11 @@ __rb_insert(struct rb_node *node, struct rb_root *root,
 
 		gparent = rb_red_parent(parent);
 
+		if (WARN_ON_ONCE(!gparent)) {
+			rb_set_parent_color(parent, NULL, RB_BLACK);
+			break;
+		}
+
 		tmp = gparent->rb_right;
 		if (parent != tmp) {	/* parent == gparent->rb_left */
 			if (tmp && rb_is_red(tmp)) {

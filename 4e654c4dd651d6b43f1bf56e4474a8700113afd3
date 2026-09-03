@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafbc334_5185ba92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-09-03T09:57:25Z",
+      "side": 1,
+      "message": "PS9 restructures where the seamless-switch decision lives, per\n  Chen-Yu\u0027s two comments (replies in those threads).\n  \n  The arithmetic from PS8 is unchanged - only its input moved: the fold\n  baseline is now the old CRTC state\u0027s adjusted_mode instead of a\n  driver-private copy of the mode. Hsin-Te\u0027s :732 and :947 fixes are\n  intact.\n  \n  This one touches shared files for the first time: the mtk_encoder hook\n  is replaced by a per-engine mtk_ddp_comp_funcs callback, so mtk_crtc.c,\n  mtk_ddp_comp.c/.h, mtk_disp_drv.h and mtk_drm_drv.h are in the diff.\n  For DSI/DPI this only adds an unused callback slot - no behaviour\n  change on those paths.\n  \n  Sorry about the votes: PS9 is a real code change, so the two +1s from\n  PS8 were cleared and it needs another look. Still not verified on panel\n  (no display hardware here); ODM verification per comment#64 is still\n  outstanding.",
+      "revId": "4e654c4dd651d6b43f1bf56e4474a8700113afd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

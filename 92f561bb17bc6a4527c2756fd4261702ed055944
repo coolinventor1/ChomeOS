@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e9c9e2_90cb3b4c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-09-03T09:57:25Z",
+      "side": 1,
+      "message": "Done in PS9, along the lines you described.\n  \n  The fold now happens in the DVO bridge\u0027s .atomic_check: it writes the\n  folded vsync_start/vsync_end into crtc_state-\u003eadjusted_mode, and\n  whether a seamless switch is possible is carried in the CRTC state\u0027s\n  fast_modeset flag. .atomic_begin only reads adjusted_mode and issues\n  the one cmdq write - it touches no DRM state any more.\n  \n  One knock-on that made this more than a move: the baseline for the\n  fold used to be the driver-global dvo-\u003emode. It is now the old CRTC\n  state\u0027s adjusted_mode, which is already swapped in by the time the\n  next commit is checked, so the range check and the value actually\n  written can no longer disagree under queued commits.\n  \n  The bridge\u0027s .enable() also had to start programming from\n  crtc-\u003estate-\u003eadjusted_mode. A fastset leaves mode_changed clear so\n  .mode_set never runs, and a later DPMS off/on only sets\n  active_changed, which crtc_set_mode() skips as well - reprogramming\n  from a driver-private mode there would resurrect the pre-switch\n  refresh rate.",
+      "parentUuid": "3205175d_ad5e274c",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 936,
+        "endChar": 41
+      },
+      "revId": "92f561bb17bc6a4527c2756fd4261702ed055944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1a68d9_70a91d77",

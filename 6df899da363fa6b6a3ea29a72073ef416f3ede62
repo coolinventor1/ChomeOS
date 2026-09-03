@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa0b78a_b8f7dbee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-09-03T09:57:25Z",
+      "side": 1,
+      "message": "PS9 takes the third suggestion. mtk_dvo_update_config() is now a\n  per-engine callback in mtk_ddp_comp_funcs, registered in ddp_dvo and\n  dispatched from the CRTC\u0027s .atomic_begin by walking\n  mtk_crtc-\u003eddp_comp[]. The custom mtk_encoder hook is gone.\n  \n  The register write stays in .atomic_begin for the reason you point\n  out: it needs the CRTC-private cmdq packet, which only exists between\n  .atomic_begin and .atomic_flush - both run before the bridge enable\n  op. bridge-\u003eencoder-\u003ecrtc is used in .enable() though, for the timing\n  rather than the write, since .mode_set is skipped both on a fastset\n  and on a DPMS cycle and the driver-private mode was the wrong source\n  there.\n  \n  On encoders: the custom hooks are gone, but struct mtk_encoder and\n  drm_simple_encoder_init() survive. The wrapper came in with\n  8ab11eb6e737 for DSI and dsi/dpi/dpi_v2 all embed it, so\n  to_mtk_encoder now has zero users but removing it is a driver-wide\n  cleanup rather than part of this change. Happy to send that as a\n  follow-up.\n  \n  Leaving this thread open: ODM verification (comment#64) is still outstanding.",
+      "parentUuid": "4f941e47_70e08399",
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f65bb376_63bbd027",

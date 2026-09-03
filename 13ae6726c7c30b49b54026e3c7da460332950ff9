@@ -52,6 +52,24 @@
       "parentUuid": "acfedc69_a13288fc",
       "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c733752f_226478ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2026-09-03T06:10:17Z",
+      "side": 1,
+      "message": "It\u0027s commit 144c6cd24b35 (\"wifi: rtw89: 8922a: configure AP_LINK_PS if FW supports\").",
+      "parentUuid": "2274a81a_da50925f",
+      "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

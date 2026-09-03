@@ -3039,7 +3039,25 @@ static inline void skb_frag_ref(struct sk_buff *skb, int f)
  */
 static inline void __skb_frag_unref(skb_frag_t *frag)
 {
-	put_page(skb_frag_page(frag));
+	struct page *page = skb_frag_page(frag);
+
+	if (unlikely(!page))
+		return;
+
+	/*
+	 * Defensive guard against skb page-free mismatch (refcount:0 or
+	 * mapped page being freed). Warn and leak the page rather than
+	 * triggering BUG: Bad page state kernel panic.
+	 */
+	if (unlikely(page_ref_count(page) <= 0 ||
+		     (page_ref_count(page) == 1 && page_mapcount(page) > 0))) {
+		WARN_RATELIMIT(1, "skb_frag_unref: bad page state pfn:%lx ref:%d map:%d\n",
+			       page_to_pfn(page), page_ref_count(page),
+			       page_mapcount(page));
+		return;
+	}
+
+	put_page(page);
 }
 
 /**

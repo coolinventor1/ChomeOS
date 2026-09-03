@@ -16,6 +16,24 @@
       "message": "Would it be possible to instead cherry pick the upstream commit that added those helpers? To avoid future conflicts.\n\nOverall if there are cherry picks that can be taken easily and reduce (eliminate) conflicts, taking them is recommended.",
       "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfedc69_a13288fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2026-09-03T03:43:34Z",
+      "side": 1,
+      "message": "I can do it.\n\nN.B. The upstream commit introducing these helpers contains feature which is not required in chromium currently. But, I think it should be fine.",
+      "parentUuid": "1dbe1a9c_ff81c7d7",
+      "revId": "13ae6726c7c30b49b54026e3c7da460332950ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

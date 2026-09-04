@@ -150,6 +150,24 @@
       "parentUuid": "1a0be918_570d00d7",
       "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79912bc2_bcfd4f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-09-04T02:53:02Z",
+      "side": 1,
+      "message": "For record, we suspect this is needed to resolve crashes like b/536029801",
+      "parentUuid": "046437bc_daf87cb8",
+      "revId": "81def4845b5f76f965c094ada1cf412f130367a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

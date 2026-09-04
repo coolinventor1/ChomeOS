@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479dc8a5_4c92006a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-09-04T08:06:16Z",
+      "side": 1,
+      "message": "Can you elaborate more here or on the bug? I don\u0027t see why we need this CL.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "371e026b7a7a643830ce7e627b52f805fb5a4fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1537c7a5_7b8b47bb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker-jaina-touchscreen-11.dtso",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-09-04T08:06:16Z",
+      "side": 1,
+      "message": "Note that `post-reset-deassert-delay-ms` MUST not be used in devicetree files, so please remove it.",
+      "revId": "371e026b7a7a643830ce7e627b52f805fb5a4fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

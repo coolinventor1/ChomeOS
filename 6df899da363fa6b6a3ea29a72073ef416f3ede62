@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "982dc1ba_8c078296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-09-07T08:44:22Z",
+      "side": 1,
+      "message": "Since patchset 5 and later versions focus on adjustments to the DRM seamless code flow, we will dedicate a separate CL:8363448 to modify this part.\n\nCould we apply this CL first to get the DRR functionality working for LCFC?",
+      "parentUuid": "4fa0b78a_b8f7dbee",
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f65bb376_63bbd027",

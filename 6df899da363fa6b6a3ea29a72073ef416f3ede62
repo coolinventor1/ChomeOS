@@ -92,6 +92,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ce07c7fc_6066f625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-09-07T08:45:00Z",
+      "side": 1,
+      "message": "Chatted with Jason. \n\nODM already verified PS5, and we also reviewed that patchset. To unblock ODM testing, the CL is restored to PS5 (i.e. PS10 \u003d\u003d PS5), and the plan is to merge with that version first before merge window is closed. \n\nFollow-up tunings will be sent after more testing.",
+      "parentUuid": "4fa0b78a_b8f7dbee",
+      "revId": "6df899da363fa6b6a3ea29a72073ef416f3ede62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f65bb376_63bbd027",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 6

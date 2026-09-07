@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c8c723_6adacef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-09-07T02:51:54Z",
+      "side": 1,
+      "message": "The fix is ready to land.  It got positive feedback from the linux-stable maintainer (https://lore.kernel.org/all/2026-09-05-daily-reply-0028-alsa-seq-port-lock-leak-6-1-ack@kernel.org/).",
+      "revId": "01a2220469a5b88359189fa8c5456b5bd5e4464e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

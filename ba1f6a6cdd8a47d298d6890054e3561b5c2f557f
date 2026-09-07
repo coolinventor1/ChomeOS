@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb67a879_f05bb697",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-09-07T05:40:34Z",
+      "side": 1,
+      "message": "uid is userspace-provided with no uniqueness check, so your reading of the original code was correct.\n\nThe switch to c-\u003ekid in CL:8182310 is deliberate -- 1:1 is intended behaviour on our side, so no objection to embedding the table.",
+      "parentUuid": "9674ffa1_5c6126d9",
+      "revId": "ba1f6a6cdd8a47d298d6890054e3561b5c2f557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd2065f4_cb101833",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "Removing it probably makes more sense.\n\nEven in the original code, if userspace created more than `MDW_CMD_MAX` cmd objects, all with different `c-\u003euid` values, this debug log would be printed.\n\nAlso not sure why there is a limit to begin with. This limit doesn\u0027t match the IDR range, which is 1~64.",
       "parentUuid": "fd2065f4_cb101833",
+      "range": {
+        "startLine": 984,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 0
+      },
+      "revId": "ba1f6a6cdd8a47d298d6890054e3561b5c2f557f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a92ed920_ee06af8f",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-09-07T05:40:34Z",
+      "side": 1,
+      "message": "Agreed, let\u0027s remove it -- it\u0027s been dead code from the start. \n\nThe original intent was to evict the oldest history table once a session exceeded 32, but that eviction was never implemented; the function has only ever printed a debug log.\n\nThat also explains the mismatch you spotted: MDW_CMD_MAX was meant to bound ch_list growth, not the number of live cmds. Will drop ```cmd_cnt```, ```mdw_cmd_ch_tbl_sanity_check()``` and ```MDW_CMD_MAX```.",
+      "parentUuid": "b20f67f7_b3f28b45",
       "range": {
         "startLine": 984,
         "startChar": 0,

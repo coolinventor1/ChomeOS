@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8e275017_9382a464",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-09-07T07:09:19Z",
+      "side": 1,
+      "message": "Not sure what 3rd-party lab qualification expects, but `i2c_hid_of_elan` driver is used for multiple vendor\u0027s touch controller e.g. ilitek, focaltech, parade. To be honest, driver name is not a good identifier.",
+      "revId": "946a1894a18dbc6aa7ade917e61860c5911107b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5bc480b6_bf794c9e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4

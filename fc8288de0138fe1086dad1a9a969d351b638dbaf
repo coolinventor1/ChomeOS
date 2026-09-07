@@ -46,6 +46,23 @@
       },
       "revId": "fc8288de0138fe1086dad1a9a969d351b638dbaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1bfeb1_b671440b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-07T08:55:45Z",
+      "side": 1,
+      "message": "Checked the IRQ table in the datasheet.",
+      "revId": "fc8288de0138fe1086dad1a9a969d351b638dbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

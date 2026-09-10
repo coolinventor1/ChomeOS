@@ -16,6 +16,24 @@
       "message": "Use sysfs_emit (https://docs.kernel.org/filesystems/sysfs.html)",
       "revId": "53e75e1f22a3d1981eaad2973bff8138d9af35a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f4de30_d21459e9",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 4666615
+      },
+      "writtenOn": "2026-09-10T10:37:13Z",
+      "side": 1,
+      "message": "Done. Switched from sprintf to sysfs_emit as suggested.",
+      "parentUuid": "2517f3cd_92e4565d",
+      "revId": "53e75e1f22a3d1981eaad2973bff8138d9af35a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1151,9 +1151,6 @@ static void nhi_shutdown(struct tb_nhi *nhi)
 		flush_work(&nhi->interrupt_work);
 	}
 	ida_destroy(&nhi->msix_ida);
-
-	if (nhi->ops && nhi->ops->shutdown)
-		nhi->ops->shutdown(nhi);
 }
 
 static void nhi_check_quirks(struct tb_nhi *nhi)

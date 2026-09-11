@@ -485,19 +485,26 @@ void mvpu25_clear_hash(uint32_t session_id, uint32_t hash_id)
 		hash_pool[session_id]->rp_num[hash_id] = 0;
 		hash_pool[session_id]->hash_list[hash_id] = 0;
 
-		dma_buf_unmap_attachment(hash_pool[session_id]->attach[hash_id],
-								hash_pool[session_id]->sgt[hash_id],
-								DMA_BIDIRECTIONAL);
+		if (!IS_ERR_OR_NULL(hash_pool[session_id]->sgt[hash_id]))
+			dma_buf_unmap_attachment(hash_pool[session_id]->attach[hash_id],
+						 hash_pool[session_id]->sgt[hash_id],
+						 DMA_BIDIRECTIONAL);
+		hash_pool[session_id]->sgt[hash_id] = NULL;
 
-		dma_buf_detach(hash_pool[session_id]->hash_dma_buf[hash_id],
-						hash_pool[session_id]->attach[hash_id]);
+		if (!IS_ERR_OR_NULL(hash_pool[session_id]->attach[hash_id]))
+			dma_buf_detach(hash_pool[session_id]->hash_dma_buf[hash_id],
+				       hash_pool[session_id]->attach[hash_id]);
+		hash_pool[session_id]->attach[hash_id] = NULL;
 
-		dma_buf_put(hash_pool[session_id]->hash_dma_buf[hash_id]);
+		if (!IS_ERR_OR_NULL(hash_pool[session_id]->hash_dma_buf[hash_id]))
+			dma_buf_put(hash_pool[session_id]->hash_dma_buf[hash_id]);
+		hash_pool[session_id]->hash_dma_buf[hash_id] = NULL;
 
 		hash_pool[session_id]->hash_base_iova[hash_id] = 0;
 		hash_pool[session_id]->hash_pool_size[hash_id] = 0;
 
 		kfree(hash_pool[session_id]->sec_chk_addr[hash_id]);
+		hash_pool[session_id]->sec_chk_addr[hash_id] = NULL;
 
 #ifdef FULL_RP_INFO
 		kfree(hash_pool[session_id]->target_buf_old_base[hash_id]);
@@ -509,6 +516,7 @@ void mvpu25_clear_hash(uint32_t session_id, uint32_t hash_id)
 #endif
 
 		kfree(hash_pool[session_id]->hash_offset[hash_id]);
+		hash_pool[session_id]->hash_offset[hash_id] = NULL;
 
 		if (mvpu_loglvl_sec >= APUSYS_MVPU_LOG_DBG)
 			pr_info("[MVPU][Sec] Clear hash_id[%d] settings\n",
@@ -628,9 +636,7 @@ int mvpu25_update_hash_pool(void *session,
 		DMA_BIDIRECTIONAL);
 
 	if (IS_ERR(hash_pool[session_id]->sgt[hash_id])) {
-		pr_info("[MVPU][Sec] map failed, detach and return\n");
-		dma_buf_detach(hash_pool[session_id]->hash_dma_buf[hash_id],
-						hash_pool[session_id]->attach[hash_id]);
+		pr_info("[MVPU][Sec] map failed, return\n");
 		return PTR_ERR(hash_pool[session_id]->sgt[hash_id]);
 	}
 

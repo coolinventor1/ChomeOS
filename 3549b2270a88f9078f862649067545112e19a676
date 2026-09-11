@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed880ddc_3aa5a74e",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-11T10:16:21Z",
+      "side": 1,
+      "message": "(Found by AI, verified by me) In `mvpu25_update_hash_pool()` at line 627 below, if `dma_buf_attach()` fails it returns an error pointer.\n\n```suggestion\n\t\tif (!IS_ERR_OR_NULL(hash_pool[session_id]-\u003eattach[hash_id])) {\n```",
+      "revId": "3549b2270a88f9078f862649067545112e19a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a588d43_2ecc249b",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-11T10:16:21Z",
+      "side": 1,
+      "message": "wrapped lines should start at the left parenthesis.\n```suggestion\n\t\t\tdma_buf_unmap_attachment(hash_pool[session_id]-\u003eattach[hash_id],\n\t\t\t\t\t\t hash_pool[session_id]-\u003esgt[hash_id],\n\t\t\t\t\t\t DMA_BIDIRECTIONAL);\n```",
+      "range": {
+        "startLine": 489,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 28
+      },
+      "revId": "3549b2270a88f9078f862649067545112e19a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7d9272_800edbd5",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-11T10:16:21Z",
+      "side": 1,
+      "message": "wrapped lines should start at the left parenthesis.\n\n```suggestion\n\t\t\t\tdma_buf_detach(hash_pool[session_id]-\u003ehash_dma_buf[hash_id],\n\t\t\t\t\t       hash_pool[session_id]-\u003eattach[hash_id]);\n```",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 48
+      },
+      "revId": "3549b2270a88f9078f862649067545112e19a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7825f9_7b9c8d42",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-11T10:16:21Z",
+      "side": 1,
+      "message": "(Caught by AI review, verified by me) Remove this call, as it is redundant. Or clear `hash_pool[session_id]-\u003eattach[hash_id]` here as well, so it does not enter the cleanup branch in `mvpu25_clear_hash()`.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 46
+      },
+      "revId": "3549b2270a88f9078f862649067545112e19a676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

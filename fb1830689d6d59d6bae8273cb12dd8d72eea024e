@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfeb66c_5ba476b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-09-11T14:15:37Z",
+      "side": 1,
+      "message": "Removing myself from the reviewers of this series due to a planned longer OOO. I\u0027ve asked the team for someone to take a look. (But overall I think this needs to wait for the next merge window.)",
+      "revId": "fb1830689d6d59d6bae8273cb12dd8d72eea024e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Let me create one using Gerrit, so the interface shows the revert.",
       "revId": "13dd0a40794b27f686ec2cf6bffe6fa9f07cf4f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b807f54b_77b97be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-14T09:09:55Z",
+      "side": 1,
+      "message": "See CL:8404688.",
+      "parentUuid": "f69f9e39_793a08c1",
+      "revId": "13dd0a40794b27f686ec2cf6bffe6fa9f07cf4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

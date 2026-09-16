@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96a4d26_014f5013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-09-16T11:54:18Z",
+      "side": 1,
+      "message": "The cherry-pick looks OK now, the diff of diffs is pretty much empty:\n```\ngit range-diff 6d8b0ef80ba8b22aa4eb2cfac37340fb9f75ca08^! db3ff15b9f2a4ba73d55eabe0c6b57a868823f04^!\n```\n\nThe next merge window starts in almost two weeks. It\u0027s not clear to me if it\u0027s necessary to wait with this change though.",
+      "revId": "6d8b0ef80ba8b22aa4eb2cfac37340fb9f75ca08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

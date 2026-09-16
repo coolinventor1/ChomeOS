@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b0c8b8_d3c26eaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-09-16T08:38:05Z",
+      "side": 1,
+      "message": "We probably don\u0027t care about the stale continuous rebase branch.",
+      "revId": "3d3ad0108220f614b409553b3778ab31ee4f0fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

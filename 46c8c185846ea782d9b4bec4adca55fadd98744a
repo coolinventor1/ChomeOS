@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a3718f_6185ee67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-09-16T01:06:32Z",
+      "side": 1,
+      "message": "CR+1 outside of merge window: new panel, no/low risk to other boards.",
+      "revId": "46c8c185846ea782d9b4bec4adca55fadd98744a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

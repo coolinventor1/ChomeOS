@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddd5833_6f176345",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-18T04:45:10Z",
+      "side": 1,
+      "message": "If you split the conditionals and make them independent, then you can drop the partial cleanup in `mvpu25_update_hash_pool()`. I think that would make the code more consistent.\n\nAlso I think you are checking the wrong thing in each conditional.\n\n```suggestion\n\t\tif (!IS_ERR_OR_NULL(hash_pool[session_id]-\u003esgt[hash_id]))\n\t\t\tdma_buf_unmap_attachment(hash_pool[session_id]-\u003eattach[hash_id],\n\t\t\t\t\t\t hash_pool[session_id]-\u003esgt[hash_id],\n\t\t\t\t\t\t DMA_BIDIRECTIONAL);\n\t\thash_pool[session_id]-\u003esgt[hash_id] \u003d NULL;\n\n\t\tif (!IS_ERR_OR_NULL(hash_pool[session_id]-\u003eattach[hash_id]))\n\t\t\tdma_buf_detach(hash_pool[session_id]-\u003ehash_dma_buf[hash_id],\n\t\t\t\t       hash_pool[session_id]-\u003eattach[hash_id]);\n\t\thash_pool[session_id]-\u003eattach[hash_id] \u003d NULL;\n```",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 3
+      },
+      "revId": "a344126670e84973816e0d9b01c30d08f798a6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64fe7b69_4274e328",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-09-18T04:45:10Z",
+      "side": 1,
+      "message": "And all the cleanup here can be dropped.",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 45
+      },
+      "revId": "a344126670e84973816e0d9b01c30d08f798a6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

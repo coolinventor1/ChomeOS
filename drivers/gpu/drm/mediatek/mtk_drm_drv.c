@@ -49,8 +49,7 @@ static int mtk_atomic_check(struct drm_device *dev, struct drm_atomic_state *sta
  * This function extends the standard atomic commit tail to wait for CMDQ
  * (GCE) completion. The standard drm_atomic_helper_wait_for_vblanks() only
  * waits for one vblank interrupt, but CMDQ may take more than 1 vblank to
- * complete hardware updates. We must wait for CMDQ callback before marking
- * hardware as done to prevent EBUSY errors on subsequent pageflips.
+ * complete hardware updates before cleaning up planes.
  */
 static void mtk_atomic_commit_tail(struct drm_atomic_state *state)
 {
@@ -65,6 +64,12 @@ static void mtk_atomic_commit_tail(struct drm_atomic_state *state)
 	drm_atomic_helper_commit_planes(dev, state,
 					DRM_PLANE_COMMIT_ACTIVE_ONLY);
 
+	/*
+	 * Unblock swap_state() for subsequent commits to preserve pipelining.
+	 * Overlapping nonblocking commits remain protected by flip_done (-EBUSY).
+	 */
+	drm_atomic_helper_commit_hw_done(state);
+
 	/* Wait for one vblank (standard behavior) */
 	drm_atomic_helper_wait_for_vblanks(dev, state);
 
@@ -78,14 +83,6 @@ static void mtk_atomic_commit_tail(struct drm_atomic_state *state)
 	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i)
 		mtk_crtc_atomic_commit_complete(crtc);
 #endif
-
-	/*
-	 * Mark hardware as done only after CMDQ completion.
-	 * This ensures subsequent operations won't see stale busy state.
-	 * Must be called before cleanup_planes as it's unsafe to touch
-	 * new_crtc_state after hw_done.
-	 */
-	drm_atomic_helper_commit_hw_done(state);
 
 	drm_atomic_helper_cleanup_planes(dev, state);
 }

@@ -162,6 +162,9 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 		return;
 	}
 
+	if (mtk_crtc->sec_cmdq_handle)
+		mtk_crtc_atomic_commit_complete(crtc);
+
 	/* This will be freed in ddp_cmdq_cb(), it doesn't need to be freed in this function */
 	cmdq_handle = kzalloc(sizeof(*cmdq_handle), GFP_KERNEL);
 	if (!cmdq_handle){
@@ -1063,6 +1066,11 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	unsigned long flags;
 
 	mutex_lock(&mtk_crtc->hw_lock);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	if (mtk_crtc->sec_on && mtk_crtc->sec_cmdq_handle)
+		mtk_crtc_atomic_commit_complete(crtc);
+#endif
 
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = true;

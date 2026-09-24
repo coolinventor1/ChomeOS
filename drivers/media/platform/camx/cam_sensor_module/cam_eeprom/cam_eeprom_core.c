@@ -870,6 +870,7 @@ rel_cmd_buf:
 static int32_t cam_eeprom_pkt_parse(struct cam_eeprom_ctrl_t *e_ctrl, void *arg)
 {
 	int32_t                         rc = 0;
+	int32_t                         ret;
 	struct cam_control             *ioctl_ctrl = NULL;
 	struct cam_config_dev_cmd       dev_config;
 	uintptr_t                        generic_pkt_addr;
@@ -987,7 +988,9 @@ static int32_t cam_eeprom_pkt_parse(struct cam_eeprom_ctrl_t *e_ctrl, void *arg)
 		}
 
 		rc = cam_eeprom_get_cal_data(e_ctrl, csl_packet_local);
-		rc = cam_eeprom_power_down(e_ctrl);
+		ret = cam_eeprom_power_down(e_ctrl);
+		if (!rc)
+			rc = ret;
 		e_ctrl->cam_eeprom_state = CAM_EEPROM_ACQUIRE;
 		cam_eeprom_free_cal_data(e_ctrl);
 		cam_eeprom_free_power_settings(power_info);

@@ -562,22 +562,27 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 	drm_dp_send_power_updown_phy(&mtk_dp->mgr, mtk_con->port, true);
 
 	/*
-	 * Set DSC passthrough/decompression before payload allocation.
-	 * Some hubs require these flags before they'll accept the payload.
-	 * mtk_dp_sink_dsc_enable_v2() in video_config handles ref-counting
-	 * and won't re-write if already set.
+	 * Set DSC flags before payload allocation; some hubs need them first.
+	 *
+	 * Skip DP_DECOMPRESSION_EN for the Synaptics-quirk upstream path
+	 * (dsc_aux = hub root AUX, passthrough_aux = NULL): writing the flag
+	 * to the physical hub causes it to reset the DP link.  The hub in
+	 * that topology decompresses transparently without it.
 	 */
 	if (mtk_dp->dsc_enable[mtk_con->encoder_id] &&
 	    drm_dp_sink_supports_dsc(mtk_con->dsc_dpcd)) {
 		if (mtk_con->port->passthrough_aux)
 			mtk_dp_set_dsc_decompression_flag_v2(mtk_con->port->passthrough_aux,
 							     DP_DSC_PASSTHROUGH_EN, true);
-		if (mtk_con->dsc_aux)
+		if (mtk_con->dsc_aux &&
+		    (mtk_con->dsc_aux == &mtk_con->port->aux || mtk_con->port->passthrough_aux))
 			mtk_dp_set_dsc_decompression_flag_v2(mtk_con->dsc_aux,
 							     DP_DECOMPRESSION_EN, true);
 		drm_dbg_kms(mtk_dp->drm_dev,
-			    "[DPTX] %s: DSC flags set before payload (passthrough:%d)\n",
-			    __func__, !!mtk_con->port->passthrough_aux);
+			    "[DPTX] %s: DSC set before payload (passthrough:%d, decompress:%d)\n",
+			    __func__, !!mtk_con->port->passthrough_aux,
+			    !!(mtk_con->dsc_aux == &mtk_con->port->aux ||
+			       mtk_con->port->passthrough_aux));
 	}
 
 	if (first_stream)

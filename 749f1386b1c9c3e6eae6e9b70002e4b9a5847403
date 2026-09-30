@@ -16,6 +16,24 @@
       "message": "There\u0027s no merge request for this change.",
       "revId": "749f1386b1c9c3e6eae6e9b70002e4b9a5847403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fb3f7f_e1e759ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316058
+      },
+      "writtenOn": "2026-09-30T03:19:58Z",
+      "side": 1,
+      "message": "I submit merge request in b:540261612",
+      "parentUuid": "ac7d5a7c_d0d70356",
+      "revId": "749f1386b1c9c3e6eae6e9b70002e4b9a5847403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

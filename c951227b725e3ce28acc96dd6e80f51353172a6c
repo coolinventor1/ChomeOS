@@ -16,6 +16,23 @@
       "message": "This M155 cherrypick was approved here: https://b.corp.google.com/issues/565135928#comment20\n\nThanks for reviewing!",
       "revId": "c951227b725e3ce28acc96dd6e80f51353172a6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbc8278_0515a0a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-09-30T03:35:59Z",
+      "side": 1,
+      "message": "Many thanks for handling the merge request.",
+      "revId": "c951227b725e3ce28acc96dd6e80f51353172a6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

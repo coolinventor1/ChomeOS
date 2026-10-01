@@ -46,6 +46,30 @@
       },
       "revId": "e481d740e5c6e7f059feea0ed842209f9c0f3528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f22df3_126c8d9e",
+        "filename": "net/packet/af_packet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4510,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-10-01T08:14:03Z",
+      "side": 1,
+      "message": "In that case, could you rebase this CL on the latest one?",
+      "parentUuid": "e5abc51d_9e826189",
+      "range": {
+        "startLine": 4510,
+        "startChar": 0,
+        "endLine": 4510,
+        "endChar": 0
+      },
+      "revId": "e481d740e5c6e7f059feea0ed842209f9c0f3528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

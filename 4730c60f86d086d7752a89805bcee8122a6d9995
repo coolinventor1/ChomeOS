@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e863e9ce_b01446e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-10-01T08:12:04Z",
+      "side": 1,
+      "message": "The old code already used encoder_id_to_con_id() + drm_atomic_get_mst_payload_state(). The actual change is removing the wrong payload_mask check in front of them. Also, the old check actually assumed vcpi \u003d\u003d encoder_id + 1, not vcpi \u003d\u003d encoder_id. Could you reword this?",
+      "revId": "4730c60f86d086d7752a89805bcee8122a6d9995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6915228e_b4fed535",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-10-01T08:12:04Z",
+      "side": 1,
+      "message": "The same encoder_id-vs-vcpi bug is still here. With a single 4K monitor on encoder 1 (vcpi\u003d1, payload_mask\u003d0x1), (payload_mask \u003e\u003e 1) \u0026 0x1 \u003d\u003d 0, so the HDCP timeslots are never programmed, and HDCP over MST will probably break on the same setup this CL fixes.\n\nSince the loop already skips connectors without an encoder via mst_con_with_encoder(), could you fix it here as well? Either drop the mask check and rely on drm_atomic_get_mst_payload_state() plus a payload-\u003evcpi check, or test the right bit:\n\n  payload-\u003evcpi \u0026\u0026 (mst_state-\u003epayload_mask \u0026 BIT(payload-\u003evcpi - 1))\n\nThen no code in the file reads payload_mask by encoder id.",
+      "revId": "4730c60f86d086d7752a89805bcee8122a6d9995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

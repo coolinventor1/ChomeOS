@@ -22,6 +22,30 @@
       },
       "revId": "e481d740e5c6e7f059feea0ed842209f9c0f3528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5abc51d_9e826189",
+        "filename": "net/packet/af_packet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4510,
+      "author": {
+        "id": 5052435
+      },
+      "writtenOn": "2026-10-01T07:13:08Z",
+      "side": 1,
+      "message": "Thanks for checking! This actually appears to be a false positive from Sashiko (likely because it analyzed the patch in isolation).\n\nIn Patch 1 of this series (BACKPORT: net/packet: defer vmalloc TX_RING free until skbs finish), free_pg_vec() was already updated to safely free this memory (kfree(vec-\u003edeferred); kfree(vec);). Since out_free_pgvec calls free_pg_vec(), the pointer is safely freed on the error path, and kfree(NULL) safely handles the case where the vec-\u003edeferred allocation itself is the thing that failed.",
+      "parentUuid": "83cb762a_ca91855c",
+      "range": {
+        "startLine": 4510,
+        "startChar": 0,
+        "endLine": 4510,
+        "endChar": 0
+      },
+      "revId": "e481d740e5c6e7f059feea0ed842209f9c0f3528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

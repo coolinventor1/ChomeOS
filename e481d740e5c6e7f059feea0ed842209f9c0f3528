@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cb762a_ca91855c",
+        "filename": "net/packet/af_packet.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4510,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-10-01T05:30:34Z",
+      "side": 1,
+      "message": "I think this is a bug in the original patch, but this seems introducing actual memory leak.:\n\nIf buffer allocation fails in the loop below (lines 4518-4521), `vec-\u003edeferred` is leaked because the cleanup path (`out_free_pgvec`) frees `pg_vec` and `vec`, but does not `kfree(vec-\u003edeferred)`. This is a memory leak. Consider adding `kfree(vec-\u003edeferred)` before `kfree(vec)` in the cleanup labels.\n\nThe same bug reported on original patch by Sashiko.\nhttps://lore.kernel.org/all/179004896529.2160803.14644876688990648036@kernel.org/",
+      "range": {
+        "startLine": 4510,
+        "startChar": 0,
+        "endLine": 4510,
+        "endChar": 0
+      },
+      "revId": "e481d740e5c6e7f059feea0ed842209f9c0f3528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

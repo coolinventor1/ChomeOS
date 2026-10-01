@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174634f5_9caf9d42",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-10-01T09:12:42Z",
+      "side": 1,
+      "message": "Not part of this CL, just something I noticed while reviewing the HDCP path; fine to look at in a follow-up.\n\nThe caller passes end_slot \u003d vc_start_slot + time_slots, which is exclusive (update_vcp_table() logs end_slot - 1 for the same range). GENMASK_ULL(end_slot, start_slot) includes end_slot, though, so the HDCP bitmap marks one slot more than the stream uses. Should this be GENMASK_ULL(end_slot - 1, start_slot)? Or does the HW use a different slot index here?\n\nAlso, the caller only rejects end_slot \u003e 64, so end_slot \u003d\u003d 64 gets through, and GENMASK_ULL(64, ...) is undefined behaviour.",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 80
+      },
+      "revId": "6827f6d4d2f450a110e37adf3f24845ac9327f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

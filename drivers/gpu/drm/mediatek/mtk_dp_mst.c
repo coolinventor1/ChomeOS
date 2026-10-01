@@ -278,15 +278,13 @@ static void mtk_dp_mst_hal_stream_enable(struct mtk_dp *mtk_dp, int encoder_id,
 
 	reg_offset_enc = DP_REG_OFFSET(encoder_id);
 
-	if ((payload_mask >> encoder_id) & 0x1) {
-		/*reg_dp_mst_en*/
-		WRITE_BYTE_MASK(mtk_dp, (REG_3308_DP_ENCODER1_P0 + reg_offset_enc),
-				1 << DP_MST_EN_DP_ENCODER1_P0_FLDMASK_POS,
-				DP_MST_EN_DP_ENCODER1_P0_FLDMASK);
+	/*reg_dp_mst_en*/
+	WRITE_BYTE_MASK(mtk_dp, (REG_3308_DP_ENCODER1_P0 + reg_offset_enc),
+			1 << DP_MST_EN_DP_ENCODER1_P0_FLDMASK_POS,
+			DP_MST_EN_DP_ENCODER1_P0_FLDMASK);
 
-		WRITE_BYTE_MASK(mtk_dp, REG_3930_DP_MST_DPTX,
-				0x1 << encoder_id, BIT(encoder_id));
-	}
+	WRITE_BYTE_MASK(mtk_dp, REG_3930_DP_MST_DPTX,
+			0x1 << encoder_id, BIT(encoder_id));
 
 	drm_dbg_kms(mtk_dp->drm_dev,
 		    "[DPTX] MST enable, payload_mask:0x%x, max_payloads:0x%x, REG(0x%x, 0x%x)\n",
@@ -434,7 +432,7 @@ static bool mtk_dp_mst_drv_first_stream_enable(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_id)
 {
-	int con_id = 0;
+	int con_id;
 	u16 start_slot, end_slot;
 	struct drm_dp_mst_atomic_payload *payload;
 	struct drm_dp_mst_topology_state *mst_state;
@@ -448,11 +446,8 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_i
 	if (mtk_dp_mst_drv_first_stream_enable(mtk_dp))
 		mtk_dp_mst_hal_reset_payload(mtk_dp);
 
-	if ((mst_state->payload_mask >> encoder_id) & 0x1) {
-		con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
-		if (con_id < 0)
-			return;
-
+	con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
+	if (con_id >= 0) {
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] %d\n", con_id);
 
 		payload = drm_atomic_get_mst_payload_state(mst_state,

@@ -34,6 +34,23 @@
       "parentUuid": "5a1a1e83_83678dcb",
       "revId": "9077a1d3b7a0dbfd48960b39b2d6710a89b8f19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fce854_a86f106f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492097
+      },
+      "writtenOn": "2026-10-05T18:56:13Z",
+      "side": 1,
+      "message": "Is this a backport? The logic appears to differ quite a bit from the original patch.",
+      "revId": "9077a1d3b7a0dbfd48960b39b2d6710a89b8f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

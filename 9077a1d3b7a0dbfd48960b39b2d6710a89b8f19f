@@ -51,6 +51,24 @@
       "message": "Is this a backport? The logic appears to differ quite a bit from the original patch.",
       "revId": "9077a1d3b7a0dbfd48960b39b2d6710a89b8f19f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82aebfdf_ad067907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5052435
+      },
+      "writtenOn": "2026-10-06T03:49:40Z",
+      "side": 1,
+      "message": "Yes, this is a backport to the 5.10 kernel (chromeos-5.10-arcvm). The logic appears different because the sk_buff zerocopy (ubuf_info) API in 5.10 differs significantly from newer mainline kernels.\n\nIn newer kernels, struct ubuf_info uses an operations pointer (struct ubuf_info_ops *ops) for the .complete function. In 5.10, it still uses a direct .callback function pointer, so I had to adapt the assignment. Additionally, I had to manually adapt the removal of the unused nouarg checks (e.g. adapting skb_zcopy_clear and not using newer helpers like skb_zcopy_init) to match the 5.10 skbuff.h layout. The functional intent of the original patch is fully preserved.",
+      "parentUuid": "f9fce854_a86f106f",
+      "revId": "9077a1d3b7a0dbfd48960b39b2d6710a89b8f19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

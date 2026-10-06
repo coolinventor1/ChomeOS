@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4443b5_52484e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-10-06T15:33:10Z",
+      "side": 1,
+      "message": "Why is this a BACKPORT change? I don\u0027t see any notable changes from upstream. Please add a CONFLICTS section with a description of the conflicts resolved. See crrev.com/c/8513897 as an example of a BACKPORT with a Conflicts section.\n\nNote: I\u0027d prefer an explanation of how the conflicts were resolved than simply a list of affected files, especially in this particular case in which there is exactly one file.",
+      "revId": "c50fa201f5b2f6ae9e70df42f9caacca5ca63e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

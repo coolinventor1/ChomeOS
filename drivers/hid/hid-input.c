@@ -2419,6 +2419,55 @@ static inline void hidinput_configure_usages(struct hid_input *hidinput,
 						 j);
 }
 
+#if IS_ENABLED(CONFIG_USB_HID_FIXED_TOUCHSCREEN_INTERNAL)
+/*
+ * CHROMIUM: Report touchscreens on non-removable USB ports as internal.
+ *
+ * ChromeOS classifies input devices by their evdev bus type: I2C and i8042
+ * devices are internal, USB devices are external. Many PCs running ChromeOS
+ * Flex (all-in-ones, kiosks, point-of-sale terminals, older touch laptops)
+ * connect the built-in touchscreen to an internal USB port, so it gets
+ * associated with an external monitor once one is plugged in (b/542521110).
+ *
+ * usbhid marks the HID device DEVICE_FIXED when the platform firmware (ACPI
+ * _UPC/_PLD) says that neither the device nor any hub above it can be unplugged
+ * by the user. Report the direct input devices (touchscreens and display pens)
+ * of such a device on BUS_I2C, so they are handled like the built-in
+ * touchscreen of a Chromebook. This must happen before the input device is
+ * registered so that EVIOCGID, sysfs, uevent and modalias all agree.
+ */
+static bool hid_fixed_usb_touchscreen_internal = true;
+module_param_named(fixed_usb_touchscreen_internal,
+		   hid_fixed_usb_touchscreen_internal, bool, 0644);
+MODULE_PARM_DESC(fixed_usb_touchscreen_internal,
+		 "Report touchscreens on non-removable USB ports as internal (BUS_I2C)");
+
+static void hidinput_report_fixed_usb_as_internal(struct hid_device *hid,
+						  struct hid_input *hidinput)
+{
+	struct input_dev *input = hidinput->input;
+
+	if (!hid_fixed_usb_touchscreen_internal)
+		return;
+
+	if (hid->bus != BUS_USB || hid->dev.removable != DEVICE_FIXED)
+		return;
+
+	if (!test_bit(INPUT_PROP_DIRECT, input->propbit) &&
+	    hidinput->application != HID_DG_TOUCHSCREEN)
+		return;
+
+	hid_info(hid, "%s: on a non-removable USB port, reporting as internal\n",
+		 input->name);
+	input->id.bustype = BUS_I2C;
+}
+#else
+static inline void hidinput_report_fixed_usb_as_internal(struct hid_device *hid,
+							 struct hid_input *hidinput)
+{
+}
+#endif
+
 /*
  * Register the input device; print a message.
  * Configure the input layer interface
@@ -2503,6 +2552,8 @@ int hidinput_connect(struct hid_device *hid, unsigned int force)
 			hidinput_cleanup_hidinput(hid, hidinput);
 			continue;
 		}
+
+		hidinput_report_fixed_usb_as_internal(hid, hidinput);
 
 		if (input_register_device(hidinput->input))
 			goto out_unwind;

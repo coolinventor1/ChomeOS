@@ -45,6 +45,27 @@ config USB_HIDDEV
 
 	  If unsure, say Y.
 
+config USB_HID_FIXED_TOUCHSCREEN_INTERNAL
+	bool "Report touchscreens on non-removable USB ports as internal"
+	depends on USB_HID
+	help
+	  CHROMIUM: ChromeOS classifies input devices by their evdev bus
+	  type: I2C devices are treated as built-in, USB devices as external.
+	  Some PCs (all-in-ones, kiosks, point-of-sale terminals, older touch
+	  laptops) connect their built-in touchscreen to an internal USB port,
+	  so it gets associated with an external monitor once one is plugged
+	  in.
+
+	  Say Y here to report the touchscreen and display pen input devices
+	  of a USB HID device on BUS_I2C when the platform firmware (ACPI
+	  _UPC/_PLD) or the hub descriptors state that the device and every
+	  hub between it and the root hub cannot be unplugged by the user.
+	  The detected state is shown in the "removable" sysfs attribute of
+	  the HID device. The behaviour can be turned off with the
+	  hid.fixed_usb_touchscreen_internal=0 kernel parameter.
+
+	  If unsure, say N.
+
 menu "USB HID Boot Protocol drivers"
 	depends on USB!=n && USB_HID!=y && EXPERT
 

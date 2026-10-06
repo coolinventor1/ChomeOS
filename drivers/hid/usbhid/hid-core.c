@@ -1360,6 +1360,47 @@ bool hid_is_usb(const struct hid_device *hdev)
 }
 EXPORT_SYMBOL_GPL(hid_is_usb);
 
+/*
+ * CHROMIUM: Work out whether the user can unplug @udev.
+ *
+ * usbcore already derives a "removable" state for every USB device from the
+ * platform firmware: the ACPI _UPC (connectable) and _PLD (user visible)
+ * objects of the upstream port give its connect_type, where "hard-wired" and
+ * "not used" mean DEVICE_FIXED and "hot-plug" means DEVICE_REMOVABLE. Without
+ * firmware data, the DeviceRemovable bitmap of a compound hub is used instead
+ * (see set_usb_port_removable()).
+ *
+ * A device is only permanently attached if it and every hub between it and the
+ * root hub are fixed, and the host controller itself is not behind a removable
+ * link such as a Thunderbolt dock. This keeps, for example, the touch
+ * controller of an external touch monitor external: it sits on a fixed port of
+ * the monitor's built-in hub, but that hub is on a hot-plug port.
+ */
+static enum device_removable usbhid_get_removable(struct usb_device *udev)
+{
+	enum device_removable removable = DEVICE_FIXED;
+	struct device *dev;
+
+	/* Root hubs have no parent; they are part of the host controller. */
+	for (; udev->parent; udev = udev->parent) {
+		switch (udev->dev.removable) {
+		case DEVICE_FIXED:
+			break;
+		case DEVICE_REMOVABLE:
+			return DEVICE_REMOVABLE;
+		default:
+			removable = DEVICE_REMOVABLE_UNKNOWN;
+			break;
+		}
+	}
+
+	for (dev = udev->bus->controller; dev; dev = dev->parent)
+		if (dev_is_removable(dev))
+			return DEVICE_REMOVABLE;
+
+	return removable;
+}
+
 static int usbhid_probe(struct usb_interface *intf, const struct usb_device_id *id)
 {
 	struct usb_host_interface *interface = intf->cur_altsetting;
@@ -1396,6 +1437,13 @@ static int usbhid_probe(struct usb_interface *intf, const struct usb_device_id *
 #endif
 	hid->dev.parent = &intf->dev;
 	device_set_node(&hid->dev, dev_fwnode(&intf->dev));
+	/*
+	 * CHROMIUM: Must be set before hid_add_device() so that the driver
+	 * core creates the "removable" sysfs attribute. hid-input uses it to
+	 * report touchscreens on non-removable ports as internal.
+	 */
+	if (IS_ENABLED(CONFIG_USB_HID_FIXED_TOUCHSCREEN_INTERNAL))
+		dev_set_removable(&hid->dev, usbhid_get_removable(dev));
 	hid->bus = BUS_USB;
 	hid->vendor = le16_to_cpu(dev->descriptor.idVendor);
 	hid->product = le16_to_cpu(dev->descriptor.idProduct);

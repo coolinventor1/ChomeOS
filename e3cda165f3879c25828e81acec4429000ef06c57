@@ -16,6 +16,23 @@
       "message": "This CL generally LGTM and should be prepared for upstream review",
       "revId": "e3cda165f3879c25828e81acec4429000ef06c57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c87b514_807a217c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2026-10-08T14:42:26Z",
+      "side": 1,
+      "message": "Make sure to format your commit message according to https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#commit-messages-summary-lines-chromium-upstream-fromlist-backport and https://www.chromium.org/chromium-os/chromiumos-design-docs/chromium-os-kernel/\n\nFor example: You should have a `CHROMIUM:` tag and a `Signed-off-by:` line.",
+      "revId": "e3cda165f3879c25828e81acec4429000ef06c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -978,7 +978,7 @@ int evdi_painter_connect_ioctl(struct drm_device *drm_dev, void *data,
 }
 
 int evdi_painter_grabpix_ioctl(struct drm_device *drm_dev, void *data,
-			       __always_unused struct drm_file *file)
+			       struct drm_file *file)
 {
 	struct evdi_device *evdi = drm_dev->dev_private;
 	struct evdi_painter *painter = evdi->painter;
@@ -1006,6 +1006,7 @@ int evdi_painter_grabpix_ioctl(struct drm_device *drm_dev, void *data,
 	if (!painter)
 		return -ENODEV;
 
+	if (painter && file != painter->drm_filp) return -EACCES;
 	painter_lock(painter);
 
 	if (painter->was_update_requested) {
@@ -1117,14 +1118,15 @@ err_painter:
 
 int evdi_painter_request_update_ioctl(struct drm_device *drm_dev,
 				      __always_unused void *data,
-				      __always_unused struct drm_file *file)
+				      struct drm_file *file)
 {
 	struct evdi_device *evdi = drm_dev->dev_private;
 	struct evdi_painter *painter = evdi->painter;
 	int result = 0;
 
 	if (painter) {
-		painter_lock(painter);
+		if (painter && file != painter->drm_filp) return -EACCES;
+	painter_lock(painter);
 
 		if (painter->was_update_requested) {
 			EVDI_WARN
@@ -1310,13 +1312,14 @@ bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *
 }
 
 int evdi_painter_ddcci_response_ioctl(struct drm_device *drm_dev, void *data,
-				__always_unused struct drm_file *file)
+				struct drm_file *file)
 {
 	struct evdi_device *evdi = drm_dev->dev_private;
 	struct evdi_painter *painter = evdi->painter;
 	struct drm_evdi_ddcci_response *cmd = data;
 	int result = 0;
 
+	if (painter && file != painter->drm_filp) return -EACCES;
 	painter_lock(painter);
 
 	// Truncate any read to 64 bytes
@@ -1348,11 +1351,13 @@ unlock:
 }
 
 int evdi_painter_enable_cursor_events_ioctl(struct drm_device *drm_dev, void *data,
-					__always_unused struct drm_file *file)
+					struct drm_file *file)
 {
 	struct evdi_device *evdi = drm_dev->dev_private;
 	struct drm_evdi_enable_cursor_events *cmd = data;
 
+	struct evdi_painter *painter = evdi->painter;
+	if (painter && file != painter->drm_filp) return -EACCES;
 	evdi->cursor_events_enabled = cmd->enable;
 
 	return 0;

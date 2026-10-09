@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310b3aa7_9a1f84cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-10-09T03:24:43Z",
+      "side": 1,
+      "message": "What\u0027s the rationale for including this change FROMLIST? It\u0027s to resolve a P2 Feature Request. I think we can wait until the change is accepted upstream and has any rework it may require.",
+      "revId": "9329c4e7d9af6eb3e3a6ca3751ff155e75f2a476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -863,6 +863,31 @@ static int cros_typec_handle_sop_prime_disc(struct cros_typec_data *typec, int p
 	/* Parse the PD identity data, even if only 0s were returned. */
 	cros_typec_parse_pd_identity(&port->c_identity, disc);
 
+	/* 
+	 * DYNAMIC UPDATE: If the cable was registered earlier during a VCONN swap loop 
+	 * with uninitialized data, update it now that valid VDOs are available.
+	 */
+	if (port->cable) {
+		if (disc->identity_count != 0 && port->c_identity.id_header != 0) {
+			dev_info(typec->dev, "Port %d: Updating late cable identity (0x%08x)\n",
+				 port_num, port->c_identity.id_header);
+
+			/* Update the identity in the Type-C subsystem class */
+			ret = typec_cable_set_identity(port->cable);
+			if (ret)
+				dev_warn(typec->dev, "Failed to set cable identity: %d\n", ret);
+
+			/* Notify userspace (typecd) of the property update */
+			kobject_uevent(&port->cable->dev.kobj, KOBJ_CHANGE);
+
+			/* Attempt to register plug altmodes if not done previously */
+			ret = cros_typec_register_altmodes(typec, port_num, false);
+			if (ret < 0)
+				dev_dbg(typec->dev, "No plug altmodes for port: %d\n", port_num);
+		}
+		return 0;
+	}
+
 	if (disc->identity_count != 0) {
 		cable_plug_type = VDO_TYPEC_CABLE_TYPE(port->c_identity.vdo[0]);
 		switch (cable_plug_type) {

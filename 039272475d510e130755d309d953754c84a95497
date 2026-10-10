@@ -16,6 +16,59 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8668423638676303217) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "039272475d510e130755d309d953754c84a95497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e98b6de_dd29e7a6",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3360,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-10-10T06:42:36Z",
+      "side": 1,
+      "message": "Here the global `ilits` pointer is used. This prevents multi-instance support and risks a race with device removal if \u0027ilits\u0027 or \u0027ilits-\u003echip\u0027 is torn down concurrently. \n\nConsider using per-device context which can be derived safely via \u0027container_of\u0027 on \u0027shid-\u003eops\u0027 -\u003e \u0027struct spi_hid_of_ilitek_config\u0027.",
+      "isAi": true,
+      "revId": "039272475d510e130755d309d953754c84a95497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2b421c_169f2058",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-10-10T06:42:36Z",
+      "side": 1,
+      "message": "Instead of this Ilitek specific solution, consider adding a firmware version to the `firmware_upload` APIs. Then this CL can be the implementation. \n\nThis will create a solution that will work for all drivers that use `firmware_upload` and implement the callback.",
+      "revId": "039272475d510e130755d309d953754c84a95497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65f2617_c1480f8e",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-10-10T06:42:36Z",
+      "side": 1,
+      "message": "Calling \u0027sysfs_create_file()\u0027 manually in probe races with userspace \u0027udev\u0027 rules because the device \u0027KOBJ_ADD\u0027 uevent is emitted before \u0027firmware_version\u0027 exists in sysfs. Prefer declaring \u0027ATTRIBUTE_GROUPS(ilitek)\u0027 and wiring \u0027.dev_groups \u003d ilitek_groups\u0027 in \u0027ilitek_spi_hid_ts_driver.driver\u0027 so the driver core creates and removes the sysfs attribute automatically (removing the need for \u0027sysfs_remove_file()\u0027 in \u0027ilitek_plat_remove()\u0027).",
+      "isAi": true,
+      "revId": "039272475d510e130755d309d953754c84a95497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

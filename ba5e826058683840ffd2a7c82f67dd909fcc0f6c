@@ -16,6 +16,23 @@
       "message": "R150 merge approval: b/543257218#comment27",
       "revId": "ba5e826058683840ffd2a7c82f67dd909fcc0f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "406e0dd9_92da5a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-10-12T03:17:16Z",
+      "side": 1,
+      "message": "dedede\u0027s `camera.EncodeAccelJPEG` on R150 CQ run have been failing in past month for unknown reason:\nhttps://cros-test-analytics.appspot.com/p/chromeos/search?filters\u003dboard%7Ededede+build%7ER150+test%7Ecamera.EncodeAccelJPEG\u0026exclude_acts\u003dfalse\u0026exclude_au\u003dfalse\u0026exclude_cts\u003dfalse\u0026exclude_retried\u003dfalse\u0026exclude_mobly_test_stage_results\u003dfalse\u0026exclude_non_configured_devices\u003dfalse\u0026exclude_non_critical\u003dfalse\u0026exclude_non_production\u003dfalse\u0026exclude_non_prod_builders\u003dfalse\u0026exclude_non_release\u003dfalse\u0026exclude_not_run\u003dfalse\u0026exclude_tauto_sub_test\u003dfalse\u0026exclude_non_account_results\u003dfalse\u0026startDate\u003d2026-09-15\u0026endDate\u003d2026-10-12\u0026rowAxes\u003dtest\u0026columnAxes\u003dbuild\u0026statusAggregation\u003dRAW\u0026union\u003dAND\u0026viewMode\u003dMatrix\u0026accountId\u003d1\n\nAnd dedede doesn\u0027t use MTK vcodec, so I\u0027ll bypass CQ on this.",
+      "revId": "ba5e826058683840ffd2a7c82f67dd909fcc0f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

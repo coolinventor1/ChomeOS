@@ -16,6 +16,23 @@
       "message": "Waiting on verification.",
       "revId": "55464f061022ff7a9a1f3712f7a7b2f18e6a2410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0aed316_9f72fb5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2026-10-13T07:46:10Z",
+      "side": 1,
+      "message": "@kenalba@google.com - Waiting on verification from? Can we land this?",
+      "revId": "55464f061022ff7a9a1f3712f7a7b2f18e6a2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,74 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8667977857664727569) is being automatically retried for the following reasons:\n- Some tests are now retryable:nissa-cq.hw.bvt-tast-cq, rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "237c9c2a2a34a3b18b2e8a3d184772c581b61f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2ea587_a9d7e9ae",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2026-10-14T19:30:31Z",
+      "side": 1,
+      "message": "Use `!blk_rq_is_passthrough(req)` instead of `!(req-\u003ecmd_flags \u0026 REQ_FAILFAST_DRIVER)`.\n\nIn real `dm-verity` transient panics, the failing read has `cmd_flags \u003d 0x80700` (`REQ_RAHEAD | REQ_FAILFAST_MASK`), because `blk_mq_bio_to_request()` (`block/blk-mq.c:2721`) sets `REQ_FAILFAST_MASK` (`REQ_FAILFAST_DEV | REQ_FAILFAST_TRANSPORT | REQ_FAILFAST_DRIVER`) on all `REQ_RAHEAD` requests, and `verity_end_io()` (`drivers/md/dm-verity-target.c:848`) panics on `REQ_RAHEAD` failures when FEC is not configured.",
+      "revId": "237c9c2a2a34a3b18b2e8a3d184772c581b61f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ced5da9_71c53678",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2026-10-14T19:30:31Z",
+      "side": 1,
+      "message": "Same here: use `!blk_rq_is_passthrough(rq)` instead of `!(rq-\u003ecmd_flags \u0026 REQ_FAILFAST_DRIVER)` so `REQ_RAHEAD` (`0x80700`) requests submitted while the controller is in `NVME_CTRL_RESETTING` / `NVME_CTRL_CONNECTING` return `BLK_STS_RESOURCE` instead of failing immediately and panicking `dm-verity`.",
+      "revId": "237c9c2a2a34a3b18b2e8a3d184772c581b61f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6831e2_446945ee",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2653,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2026-10-14T19:30:31Z",
+      "side": 1,
+      "message": "Ensure `pdev-\u003estate_saved` is set before calling `pci_restore_state(pdev)` (and also call `pci_save_state(to_pci_dev(dev))` in `nvme_resume()`):\n```c\nif (pdev-\u003esaved_config_space[0] !\u003d 0 \u0026\u0026\n    pdev-\u003esaved_config_space[0] !\u003d 0xffffffff)\n\tpdev-\u003estate_saved \u003d true;\npci_restore_state(pdev);\n```\n`pci_restore_state()` returns immediately if `!dev-\u003estate_saved` and sets `dev-\u003estate_saved \u003d false` when it finishes. After an S0ix resume on controllers that don\u0027t schedule a full reset in `nvme_resume()` (or on a second consecutive link drop), `pdev-\u003estate_saved` is `false`, making `pci_restore_state(pdev)` a no-op after `pci_bridge_secondary_bus_reset(bridge)`.",
+      "revId": "237c9c2a2a34a3b18b2e8a3d184772c581b61f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7855add3_66ebfc6c",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2026-10-14T19:30:31Z",
+      "side": 1,
+      "message": "Drop this `pci_save_state(pdev)` call here — `nvme_pci_enable()` already calls `pci_save_state(pdev)` at line 2722 after confirming `CSTS !\u003d -1` and allocating IRQ vectors. Calling `pci_save_state(pdev)` before checking `readl(dev-\u003ebar + NVME_REG_CSTS) \u003d\u003d -1` at line 2660 risks overwriting `saved_config_space` with all-zeros (`BAR0 \u003d 0`) if the bridge reset didn\u0027t bring the endpoint back yet.",
+      "revId": "237c9c2a2a34a3b18b2e8a3d184772c581b61f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

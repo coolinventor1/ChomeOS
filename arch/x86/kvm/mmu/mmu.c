@@ -4428,9 +4428,9 @@ static int direct_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 	}
 
 	r = direct_map(vcpu, fault);
+	kvm_set_page_accessed(fault->accessed_page);
 
 out_unlock:
-	kvm_set_page_accessed(fault->accessed_page);
 	write_unlock(&vcpu->kvm->mmu_lock);
 	return r;
 }
@@ -4504,9 +4504,9 @@ static int kvm_tdp_mmu_page_fault(struct kvm_vcpu *vcpu,
 		goto out_unlock;
 
 	r = kvm_tdp_mmu_map(vcpu, fault);
+	kvm_set_page_accessed(fault->accessed_page);
 
 out_unlock:
-	kvm_set_page_accessed(fault->accessed_page);
 	read_unlock(&vcpu->kvm->mmu_lock);
 	return r;
 }

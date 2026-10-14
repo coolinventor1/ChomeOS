@@ -10,6 +10,7 @@
 #include <linux/blk-mq.h>
 #include <linux/blk-mq-pci.h>
 #include <linux/blk-integrity.h>
+#include <linux/delay.h>
 #include <linux/dmi.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
@@ -1360,7 +1361,6 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req)
 		pci_name(pdev), csts, lnksta, (lnksta & PCI_EXP_LNKSTA_DLLLA) ? "Active" : "Down", lnkctl, l1sub, (int)pdev->current_state,
 		rp_dev ? pci_name(rp_dev) : "UNKNOWN", rp_lnksta, (rp_lnksta & PCI_EXP_LNKSTA_DLLLA) ? "Active" : "Down", rp_lnkctl, intel_ltssm, (intel_ltssm & 0x3F));
 
-	WARN_ON(1);
 	/*
 	 * Shutdown the device immediately if we see it is disconnected. This
 	 * unblocks PCIe error handling if the nvme driver is waiting in
@@ -1386,6 +1386,7 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req)
 	 */
 	if (nvme_should_reset(dev, csts)) {
 		nvme_warn_reset(dev, csts);
+		nvme_req(req)->flags |= NVME_REQ_CANCELLED;
 		goto disable;
 	}
 
@@ -2616,14 +2617,53 @@ static int nvme_pci_enable(struct nvme_dev *dev)
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
 	unsigned int flags = PCI_IRQ_ALL_TYPES;
 
+	if (pdev->error_state != pci_channel_io_normal)
+		pdev->error_state = pci_channel_io_normal;
+
 	if (pci_enable_device_mem(pdev))
 		return result;
 
 	pci_set_master(pdev);
 
 	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
-		result = -ENODEV;
-		goto disable;
+		u16 ep_lnksta = 0, rp_lnksta = 0;
+		struct pci_dev *bridge = pdev->bus ? pdev->bus->self : NULL;
+
+		pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &ep_lnksta);
+		if (bridge) {
+			int i;
+
+			pcie_capability_read_word(bridge, PCI_EXP_LNKSTA, &rp_lnksta);
+			dev_warn(dev->ctrl.device,
+				 "NVMe link/MMIO down (CSTS=0xffffffff, EP_LNKSTA=0x%04x, RP_LNKSTA=0x%04x); resetting bridge\n",
+				 ep_lnksta, rp_lnksta);
+			pci_bridge_secondary_bus_reset(bridge);
+			msleep(250);
+
+			pcie_capability_set_word(bridge, PCI_EXP_LNKCTL,
+						 PCI_EXP_LNKCTL_RL);
+			for (i = 0; i < 25; i++) {
+				msleep(20);
+				pcie_capability_read_word(bridge, PCI_EXP_LNKSTA, &rp_lnksta);
+				if ((rp_lnksta & PCI_EXP_LNKSTA_DLLLA) &&
+				    pci_device_is_present(pdev))
+					break;
+			}
+
+			pci_restore_state(pdev);
+			if (pci_reenable_device(pdev))
+				dev_warn(dev->ctrl.device, "Failed to re-enable PCI device after bridge reset\n");
+			pci_set_master(pdev);
+			pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &ep_lnksta);
+		}
+
+		if (readl(dev->bar + NVME_REG_CSTS) == -1) {
+			result = -ENODEV;
+			goto disable;
+		}
+		dev_info(dev->ctrl.device,
+			 "NVMe bridge reset recovered MMIO (CSTS=0x%x, EP_LNKSTA=0x%04x, RP_LNKSTA=0x%04x)\n",
+			 readl(dev->bar + NVME_REG_CSTS), ep_lnksta, rp_lnksta);
 	}
 
 	/*

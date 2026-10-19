@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ad90dc_284cd52c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-10-19T00:37:08Z",
+      "side": 1,
+      "message": "CR+2 outside of merge window: fix OOB array subscription.",
+      "revId": "0ceafe96e81a79237f2bed41eaa0a1492437075b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

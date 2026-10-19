@@ -351,6 +351,9 @@ static void mtk_vdec_worker(struct work_struct *work)
 		if (!bs_src->va) {
 			mtk_v4l2_vdec_err(ctx, "[%d] id=%d source buffer is NULL", ctx->id,
 					  vb2_src->index);
+			if (vb2_src->req_obj.req)
+				v4l2_ctrl_request_complete(vb2_src->req_obj.req,
+							   &ctx->ctrl_hdl);
 			v4l2_m2m_buf_done(vb2_v4l2_src, VB2_BUF_STATE_ERROR);
 			v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
 			return;

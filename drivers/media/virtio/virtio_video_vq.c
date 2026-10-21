@@ -70,6 +70,24 @@ void virtio_video_stream_id_put(struct virtio_video *vv, struct virtio_video_str
 	mutex_unlock(&vv->stream_idr_lock);
 }
 
+static void virtio_video_stream_release(struct kref *ref)
+{
+	struct virtio_video_stream *stream =
+		container_of(ref, struct virtio_video_stream, ref);
+
+	kfree(stream);
+}
+
+static void virtio_video_stream_get(struct virtio_video_stream *stream)
+{
+	kref_get(&stream->ref);
+}
+
+void virtio_video_stream_put(struct virtio_video_stream *stream)
+{
+	kref_put(&stream->ref, virtio_video_stream_release);
+}
+
 void virtio_video_cmd_ack(struct virtqueue *vq)
 {
 	struct virtio_video *vv = vq->vdev->priv;
@@ -118,6 +136,8 @@ static void free_vbuf(struct virtio_video *vv,
 	    vbuf->resp_size > MAX_INLINE_RESP_SIZE)
 		kfree(vbuf->resp_buf);
 	kfree(vbuf->data_buf);
+	if (vbuf->stream)
+		virtio_video_stream_put(vbuf->stream);
 	kmem_cache_free(vv->vbufs, vbuf);
 }
 
@@ -344,6 +364,26 @@ static int virtio_video_queue_cmd_buffer(struct virtio_video *vv,
 	spin_lock(&vv->commandq.qlock);
 	ret = virtio_video_queue_cmd_buffer_locked(vv, vbuf);
 	spin_unlock(&vv->commandq.qlock);
+
+	return ret;
+}
+
+static int
+virtio_video_queue_stream_cmd_buffer(struct virtio_video *vv,
+				     struct virtio_video_vbuffer *vbuf,
+				     struct virtio_video_stream *stream)
+{
+	int ret;
+
+	virtio_video_stream_get(stream);
+	vbuf->priv = stream;
+	vbuf->stream = stream;
+
+	ret = virtio_video_queue_cmd_buffer(vv, vbuf);
+	if (ret) {
+		vbuf->stream = NULL;
+		virtio_video_stream_put(stream);
+	}
 
 	return ret;
 }
@@ -616,9 +656,7 @@ int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->queue_type = cpu_to_le32(qtype);
 
-	vbuf->priv = stream;
-
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_stream_cmd_buffer(vv, vbuf, stream);
 }
 
 static void
@@ -733,9 +771,7 @@ int virtio_video_cmd_queue_clear(struct virtio_video *vv,
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->queue_type = cpu_to_le32(queue_type);
 
-	vbuf->priv = stream;
-
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_stream_cmd_buffer(vv, vbuf, stream);
 }
 
 static void
@@ -919,8 +955,7 @@ int virtio_video_cmd_get_params(struct virtio_video *vv,
 
 	format_info->is_updated = false;
 
-	vbuf->priv = stream;
-	ret = virtio_video_queue_cmd_buffer(vv, vbuf);
+	ret = virtio_video_queue_stream_cmd_buffer(vv, vbuf, stream);
 	if (ret)
 		return ret;
 
@@ -1158,8 +1193,7 @@ int virtio_video_cmd_get_control(struct virtio_video *vv,
 
 	stream->control.is_updated = false;
 
-	vbuf->priv = stream;
-	ret = virtio_video_queue_cmd_buffer(vv, vbuf);
+	ret = virtio_video_queue_stream_cmd_buffer(vv, vbuf, stream);
 	if (ret)
 		return ret;
 

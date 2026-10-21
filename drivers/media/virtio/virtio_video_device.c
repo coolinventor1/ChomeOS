@@ -1095,6 +1095,7 @@ static int virtio_video_device_open(struct file *file)
 	stream = kzalloc(sizeof(*stream), GFP_KERNEL);
 	if (!stream)
 		return -ENOMEM;
+	kref_init(&stream->ref);
 
 	get_task_comm(name, current);
 	format = virtio_video_v4l2_format_to_virtio(default_fmt->desc.format);
@@ -1231,7 +1232,7 @@ err_stream_get_params:
 	virtio_video_cmd_stream_destroy(vv, stream->stream_id);
 err_stream_create:
 	virtio_video_stream_id_put(vv, stream);
-	kfree(stream);
+	virtio_video_stream_put(stream);
 
 	return ret;
 }
@@ -1255,7 +1256,7 @@ static int virtio_video_device_release(struct file *file)
 	virtio_video_cmd_stream_destroy(vv, stream->stream_id);
 
 	v4l2_ctrl_handler_free(&stream->ctrl_handler);
-	kfree(stream);
+	virtio_video_stream_put(stream);
 
 	return 0;
 }

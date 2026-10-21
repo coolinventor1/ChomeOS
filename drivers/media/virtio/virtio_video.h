@@ -20,6 +20,7 @@
 #ifndef _VIRTIO_VIDEO_H
 #define _VIRTIO_VIDEO_H
 
+#include <linux/kref.h>
 #include <linux/virtio.h>
 #include <linux/virtio_ids.h>
 #include <linux/virtio_config.h>
@@ -101,6 +102,7 @@ struct video_control_info {
 
 struct virtio_video;
 struct virtio_video_vbuffer;
+struct virtio_video_stream;
 
 typedef void (*virtio_video_resp_cb)(struct virtio_video *vv,
 				     struct virtio_video_vbuffer *vbuf);
@@ -116,6 +118,7 @@ struct virtio_video_vbuffer {
 	int resp_size;
 
 	void *priv;
+	struct virtio_video_stream *stream;
 	virtio_video_resp_cb resp_cb;
 
 	struct list_head list;
@@ -195,6 +198,7 @@ enum video_stream_state {
 };
 
 struct virtio_video_stream {
+	struct kref ref;
 	uint32_t stream_id;
 	enum video_stream_state state;
 	struct video_device *video_dev;
@@ -322,6 +326,7 @@ void virtio_video_stream_id_get(struct virtio_video *vv,
 				struct virtio_video_stream *stream,
 				uint32_t *id);
 void virtio_video_stream_id_put(struct virtio_video *vv, struct virtio_video_stream *stream);
+void virtio_video_stream_put(struct virtio_video_stream *stream);
 void virtio_video_resource_id_get(struct virtio_video *vv, uint32_t *id);
 void virtio_video_resource_id_put(struct virtio_video *vv, uint32_t id);
 

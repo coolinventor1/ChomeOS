@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a02c3118_d7bd0020",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "I think these should be handled by the requester. For example, we don\u0027t need to retry a readahead request, because it was just a speculative optimization. If we see something (verity I guess) fail because of that request failing, I think that\u0027s a sign that the requester needs a fix.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da142ed0_6ff453fa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -14,6 +37,212 @@
       "writtenOn": "2026-10-23T04:44:38Z",
       "side": 1,
       "message": "I recognize this is a fix, but it\u0027s a downstream change and a bit too complex for me to be comfortable landing it out of band. So my recommendation is for this to go in when the merge window for M159 opens next week. (Ref: go/cros-kernel-merge-control)",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60a9730_fa0ff5ad",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "Why can we just un-cancel the request safely here? Wasn\u0027t it an explicit decision of the requester to cancel it?",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d35049c_8f347381",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "If we have a blk request that asks us not to request, shouldn\u0027t we honor that? I believe it\u0027s then on the requester to handle any failures gracefully on their own. Shouldn\u0027t we fix that instead?",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 25
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d300109e_57ddabb7",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "This needs some explanation. Could you add a comment explaining these special cases?",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4251eb48_17345c98",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "Why do we need these additional conditions? Shouldn\u0027t any request that is received in the resetting or connecting states be just handled like this?",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 39
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287f7915_c5a423dc",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b259f443_a692eef4",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2642,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "How about calling pci_dev_set_io_state()?",
+      "range": {
+        "startLine": 2641,
+        "startChar": 1,
+        "endLine": 2642,
+        "endChar": 44
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb809bcf_0fcefc69",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "Aren\u0027t we suppose to power cycle the bridge here, not the NVMe device itself?\n\nAlso, shouldn\u0027t we attempt this on the NVMe device too if there is no bridge?",
+      "range": {
+        "startLine": 2667,
+        "startChar": 0,
+        "endLine": 2669,
+        "endChar": 48
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0bf4b3_9b7f269f",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "What is this for? Also, those fields don\u0027t look like something that drivers should be directly playing with.",
+      "range": {
+        "startLine": 2673,
+        "startChar": 0,
+        "endLine": 2675,
+        "endChar": 29
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da19b143_0c96015a",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the exact PCI(e) bus behavior, but wouldn\u0027t the readl(dev-\u003ebar ...) below crash if we fail to reenable the device here?\n\nAlso the comment for that function says\n\n```\n * NOTE: This function is a backend of pci_default_resume() and is not supposed\n * to be called by normal code, write proper resume handler and use it instead.\n```\n\nso it doesn\u0027t sound like something that we should call here.",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac9bdef_2ad2fa36",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T06:28:32Z",
+      "side": 1,
+      "message": "Please move this to a helper function.",
+      "range": {
+        "startLine": 2656,
+        "startChar": 0,
+        "endLine": 2680,
+        "endChar": 63
+      },
       "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da142ed0_6ff453fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-23T04:44:38Z",
+      "side": 1,
+      "message": "I recognize this is a fix, but it\u0027s a downstream change and a bit too complex for me to be comfortable landing it out of band. So my recommendation is for this to go in when the merge window for M159 opens next week. (Ref: go/cros-kernel-merge-control)",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

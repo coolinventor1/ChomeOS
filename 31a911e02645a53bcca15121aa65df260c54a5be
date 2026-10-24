@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "524336a2_a0f3e41f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-10-24T01:20:36Z",
+      "side": 1,
+      "message": "Let\u0027s please split this  into three separate patches (in this order):\n1) Link recovery (should that go into the pci driver instead?)\n2) PCI state preservation and restoration \n3) I/O retry logic (which seems valuable from an upstream perspective)\n\nwhich should make this a bit more approachable/upstreamable.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a02c3118_d7bd0020",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

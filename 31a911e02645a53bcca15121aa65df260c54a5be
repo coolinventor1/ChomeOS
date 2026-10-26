@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d107a564_003d4616",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done. I split this into a 3-patch series in the requested order:\n1) PCIe link recovery in nvme-pci (https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8577237)\n2) PCI config state preservation across S0ix resume in nvme-pci (https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656638)\n3) I/O retry handling for cancelled non-passthrough requests in nvme-core (https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639)",
+      "parentUuid": "524336a2_a0f3e41f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a02c3118_d7bd0020",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-10-23T06:28:32Z",
       "side": 1,
       "message": "I think these should be handled by the requester. For example, we don\u0027t need to retry a readahead request, because it was just a speculative optimization. If we see something (verity I guess) fail because of that request failing, I think that\u0027s a sign that the requester needs a fix.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ebebe9_6cab33b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "+@jpmurphy@google.com\nI moved the REQ_RAHEAD / blk_noretry_request() handling into https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639 with detailed comments. On markarth, blk_mq_bio_to_request() sets REQ_FAILFAST_MASK on REQ_RAHEAD requests; when those requests are aborted during a transient NVMe reset, dm-verity (verity_end_io() when FEC is not configured) treats any bio error—even speculative readahead—as fatal and triggers a dm-verity transient failure panic.",
+      "parentUuid": "a02c3118_d7bd0020",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75b821a_52f69904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Ack, thank you Tomasz. I have split this into a 3-patch series and addressed the review feedback so it is ready when the M159 merge window opens today.",
+      "parentUuid": "da142ed0_6ff453fa",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60a9730_fa0ff5ad",
@@ -77,6 +143,24 @@
       "writtenOn": "2026-10-23T06:28:32Z",
       "side": 1,
       "message": "Why can we just un-cancel the request safely here? Wasn\u0027t it an explicit decision of the requester to cancel it?",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fea08f_a156c2f9",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "I moved this to https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639 and added a comment. NVME_REQ_CANCELLED is not set by the block-layer requester; it is an internal driver flag set only by nvme_cancel_request() (via nvme_cancel_tagset()) when the NVMe driver aborts in-flight requests to reset the controller. Clearing it in nvme_retry_req() ensures the flag does not remain set across retries.",
+      "parentUuid": "d60a9730_fa0ff5ad",
       "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb90cc7_46787f8d",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "+@jpmurphy@google.com\nI moved this to https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639. Standard filesystem reads do not set REQ_FAILFAST_*, so blk_noretry_request() is already false for normal I/O. This exception specifically targets in-flight REQ_RAHEAD requests (where blk_mq_bio_to_request() automatically adds REQ_FAILFAST_MASK) that were aborted by the driver itself (NVME_REQ_CANCELLED) during a non-terminal controller reset, preventing dm-verity from panicking on a transient link reset.",
+      "parentUuid": "1d35049c_8f347381",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 25
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d300109e_57ddabb7",
@@ -117,6 +225,24 @@
       "writtenOn": "2026-10-23T06:28:32Z",
       "side": 1,
       "message": "This needs some explanation. Could you add a comment explaining these special cases?",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb333bc9_8712f0bf",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done (I added an explanatory comment in https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639).",
+      "parentUuid": "d300109e_57ddabb7",
       "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "283c7a62_8c1bf19a",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "+@jpmurphy@google.com\nI moved this to https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639 with a comment. Upstream nvme_fail_nonready_command() checks !blk_noretry_request(rq) for all non-ready states, which causes REQ_RAHEAD requests submitted during the ~400ms reset window to fail immediately with BLK_STS_IOERR instead of requeuing with BLK_STS_RESOURCE. Checking (RESETTING || CONNECTING) \u0026\u0026 !blk_rq_is_passthrough(rq) allows block-layer readahead requests to requeue during reset while still failing passthrough/admin failfast commands immediately.",
+      "parentUuid": "4251eb48_17345c98",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 39
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "287f7915_c5a423dc",
@@ -161,6 +311,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7366b386_efd71ee3",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done. I removed this line since nvme_dev_disable() -\u003e nvme_cancel_tagset() already sets NVME_REQ_CANCELLED via nvme_cancel_request().",
+      "parentUuid": "287f7915_c5a423dc",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b259f443_a692eef4",
@@ -174,6 +342,30 @@
       "writtenOn": "2026-10-23T06:28:32Z",
       "side": 1,
       "message": "How about calling pci_dev_set_io_state()?",
+      "range": {
+        "startLine": 2641,
+        "startChar": 1,
+        "endLine": 2642,
+        "endChar": 44
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf5a31e_7d2ae08a",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2642,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "pci_dev_set_io_state() is defined in the internal drivers/pci/pci.h header rather than include/linux/pci.h, so it isn\u0027t accessible to endpoint drivers outside drivers/pci/. I added a comment explaining why pdev-\u003eerror_state is updated directly.",
+      "parentUuid": "b259f443_a692eef4",
       "range": {
         "startLine": 2641,
         "startChar": 1,
@@ -207,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed55eb6_274187f2",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done. I updated nvme_pci_recover_link() to power-cycle both the upstream bridge (when present) and the NVMe endpoint, and to also run the D3cold -\u003e D0 power cycle on the NVMe device when there is no upstream bridge.",
+      "parentUuid": "cb809bcf_0fcefc69",
+      "range": {
+        "startLine": 2667,
+        "startChar": 0,
+        "endLine": 2669,
+        "endChar": 48
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a0bf4b3_9b7f269f",
@@ -220,6 +436,30 @@
       "writtenOn": "2026-10-23T06:28:32Z",
       "side": 1,
       "message": "What is this for? Also, those fields don\u0027t look like something that drivers should be directly playing with.",
+      "range": {
+        "startLine": 2673,
+        "startChar": 0,
+        "endLine": 2675,
+        "endChar": 29
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850da74c_8a2350d1",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done. I removed the direct manipulation of pdev-\u003esaved_config_space and pdev-\u003estate_saved. Instead, I call pci_save_state() via standard PCI APIs (and in nvme_resume() in https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656638) so that the saved state remains valid across resets and S0ix resume.",
+      "parentUuid": "3a0bf4b3_9b7f269f",
       "range": {
         "startLine": 2673,
         "startChar": 0,
@@ -247,6 +487,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4085eb10_46387e91",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done. I replaced pci_reenable_device(pdev) with pci_disable_device(pdev) + pci_enable_device_mem(pdev) (and return -ENODEV if re-enabling fails before reading CSTS).\n\nRe-running the device enable path after link recovery is needed because the initial pci_enable_device_mem(pdev) at the start of nvme_pci_enable() runs while the link is still down (0xffff), which leaves pdev-\u003ecurrent_state as PCI_D3cold and causes subsequent MSI-X allocation in nvme_setup_irqs() to fail unless the device is re-enabled in D0 once the link is back up.",
+      "parentUuid": "da19b143_0c96015a",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ac9bdef_2ad2fa36",
@@ -260,6 +518,30 @@
       "writtenOn": "2026-10-23T06:28:32Z",
       "side": 1,
       "message": "Please move this to a helper function.",
+      "range": {
+        "startLine": 2656,
+        "startChar": 0,
+        "endLine": 2680,
+        "endChar": 63
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1b1491_dae57676",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2680,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-26T07:33:28Z",
+      "side": 1,
+      "message": "Done. I extracted the recovery logic into nvme_pci_recover_link().",
+      "parentUuid": "7ac9bdef_2ad2fa36",
       "range": {
         "startLine": 2656,
         "startChar": 0,

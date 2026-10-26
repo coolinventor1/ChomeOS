@@ -150,12 +150,25 @@ static inline unsigned long get_trans_granule(void)
 #define __TLBI_RANGE_NUM(pages, scale)	\
 	((((pages) >> (5 * (scale) + 1)) & TLBI_RANGE_MASK) - 1)
 
+<<<<<<< HEAD   (4e4377cd369feab676638318ab082efbd0d315eb FROMGIT: ipv4: validate checksum_start before completing che)
 #define __repeat_tlbi_sync(op, arg...)						\
 do {										\
 	if (!cpus_have_const_cap(ARM64_WORKAROUND_REPEAT_TLBI))	\
 		break;								\
 	__tlbi(op, ##arg);							\
 	dsb(ish);								\
+||||||| BASE   (computed base)
+=======
+#define __repeat_tlbi_sync(op, arg)						\
+do {										\
+	asm volatile(								\
+	ALTERNATIVE("nop\n			nop",				\
+		    "tlbi " #op ", %x0\n	dsb ish",			\
+		    ARM64_WORKAROUND_REPEAT_TLBI,				\
+		    CONFIG_ARM64_WORKAROUND_REPEAT_TLBI)			\
+	:									\
+	: "rZ" (arg));								\
+>>>>>>> BRANCH (222b41edc3a297e6b34d2a4c47084e3695e5d807 ANDROID: Initialize android12-5.10-2026-10)
 } while (0)
 
 /*

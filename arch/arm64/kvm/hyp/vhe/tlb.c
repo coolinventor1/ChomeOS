@@ -146,6 +146,7 @@ void __kvm_flush_vm_context(void)
 {
 	dsb(ishst);
 	__tlbi(alle1is);
+<<<<<<< HEAD   (4e4377cd369feab676638318ab082efbd0d315eb FROMGIT: ipv4: validate checksum_start before completing che)
 
 	/*
 	 * VIPT and PIPT caches are not affected by VMID, so no maintenance
@@ -159,5 +160,21 @@ void __kvm_flush_vm_context(void)
 	if (icache_is_vpipt())
 		asm volatile("ic ialluis");
 
+||||||| BASE   (computed base)
+
+	/*
+	 * VIPT and PIPT caches are not affected by VMID, so no maintenance
+	 * is necessary across a VMID rollover.
+	 *
+	 * VPIPT caches constrain lookup and maintenance to the active VMID,
+	 * so we need to invalidate lines with a stale VMID to avoid an ABA
+	 * race after multiple rollovers.
+	 *
+	 */
+	if (icache_is_vpipt())
+		asm volatile("ic ialluis");
+
+=======
+>>>>>>> BRANCH (222b41edc3a297e6b34d2a4c47084e3695e5d807 ANDROID: Initialize android12-5.10-2026-10)
 	__tlbi_sync_s1ish_hyp();
 }

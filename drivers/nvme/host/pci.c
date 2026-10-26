@@ -10,6 +10,7 @@
 #include <linux/blk-mq.h>
 #include <linux/blk-mq-pci.h>
 #include <linux/blk-integrity.h>
+#include <linux/delay.h>
 #include <linux/dmi.h>
 #include <linux/init.h>
 #include <linux/interrupt.h>
@@ -2610,11 +2611,92 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
 	return true;
 }
 
+static u16 nvme_pci_reset_bridge_and_wait(struct pci_dev *bridge,
+					  struct pci_dev *pdev)
+{
+	u16 rp_lnksta = 0;
+	int i;
+
+	pcie_capability_clear_word(bridge, PCI_EXP_LNKCTL, PCI_EXP_LNKCTL_LD);
+	pci_bridge_secondary_bus_reset(bridge);
+	msleep(250);
+	pcie_capability_clear_and_set_word(bridge, PCI_EXP_LNKCTL,
+					   PCI_EXP_LNKCTL_LD,
+					   PCI_EXP_LNKCTL_RL);
+	for (i = 0; i < 25; i++) {
+		msleep(20);
+		pcie_capability_read_word(bridge, PCI_EXP_LNKSTA, &rp_lnksta);
+		if ((rp_lnksta & PCI_EXP_LNKSTA_DLLLA) &&
+		    pci_device_is_present(pdev))
+			break;
+	}
+	return rp_lnksta;
+}
+
+static int nvme_pci_recover_link(struct nvme_dev *dev)
+{
+	struct pci_dev *pdev = to_pci_dev(dev->dev);
+	struct pci_dev *bridge = pci_upstream_bridge(pdev);
+	u16 ep_lnksta = 0, rp_lnksta = 0;
+	u32 csts;
+
+	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &ep_lnksta);
+	if (bridge) {
+		pcie_capability_read_word(bridge, PCI_EXP_LNKSTA, &rp_lnksta);
+		dev_warn(dev->ctrl.device,
+			 "NVMe link/MMIO down (CSTS=0xffffffff, EP_LNKSTA=0x%04x, RP_LNKSTA=0x%04x); resetting bridge\n",
+			 ep_lnksta, rp_lnksta);
+		rp_lnksta = nvme_pci_reset_bridge_and_wait(bridge, pdev);
+	}
+
+	if (!bridge || !(rp_lnksta & PCI_EXP_LNKSTA_DLLLA) ||
+	    !pci_device_is_present(pdev)) {
+		dev_warn(dev->ctrl.device,
+			 "NVMe link still down (RP_LNKSTA=0x%04x); cycling D3cold->D0\n",
+			 rp_lnksta);
+		if (bridge)
+			pci_platform_power_transition(bridge, PCI_D3cold);
+		pci_platform_power_transition(pdev, PCI_D3cold);
+		msleep(100);
+		if (bridge)
+			pci_platform_power_transition(bridge, PCI_D0);
+		pci_platform_power_transition(pdev, PCI_D0);
+		if (bridge)
+			rp_lnksta = nvme_pci_reset_bridge_and_wait(bridge, pdev);
+		else
+			msleep(250);
+	}
+
+	pci_restore_state(pdev);
+	pci_disable_device(pdev);
+	if (pci_enable_device_mem(pdev))
+		return -ENODEV;
+	pci_set_master(pdev);
+	pci_save_state(pdev);
+	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &ep_lnksta);
+
+	csts = readl(dev->bar + NVME_REG_CSTS);
+	if (csts == -1)
+		return -ENODEV;
+
+	dev_info(dev->ctrl.device,
+		 "NVMe bridge reset recovered MMIO (CSTS=0x%x, EP_LNKSTA=0x%04x, RP_LNKSTA=0x%04x)\n",
+		 csts, ep_lnksta, rp_lnksta);
+	return 0;
+}
+
 static int nvme_pci_enable(struct nvme_dev *dev)
 {
 	int result = -ENOMEM;
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
 	unsigned int flags = PCI_IRQ_ALL_TYPES;
+
+	/*
+	 * Clear any stale frozen channel state before re-enabling the device;
+	 * pci_dev_set_io_state() is internal to drivers/pci/pci.h.
+	 */
+	if (pdev->error_state != pci_channel_io_normal)
+		pdev->error_state = pci_channel_io_normal;
 
 	if (pci_enable_device_mem(pdev))
 		return result;
@@ -2622,8 +2704,9 @@ static int nvme_pci_enable(struct nvme_dev *dev)
 	pci_set_master(pdev);
 
 	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
-		result = -ENODEV;
-		goto disable;
+		result = nvme_pci_recover_link(dev);
+		if (result)
+			goto disable;
 	}
 
 	/*

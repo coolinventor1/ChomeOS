@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260e5a24_ab091255",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:04:30Z",
+      "side": 1,
+      "message": "Why?",
+      "revId": "2006b8eccad64d82601fde81e7813cc568a5605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c34654_483164d0",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:04:30Z",
+      "side": 1,
+      "message": "As per my comment in https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8577237/4..5/%2FCOMMIT_MSG#b21, I still think this is a dm-verity bug and it shouldn\u0027t require special handling here. Could we fix dm-verity please?",
+      "revId": "2006b8eccad64d82601fde81e7813cc568a5605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7370fa37_0cde9434",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:04:30Z",
+      "side": 1,
+      "message": "I suppose this is for handling the same special case as in nvme_decide_disposition()? If so, this also should be fixed in dm-verity, so that it doesn\u0027t consider failures of such requests as fatal.",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 715,
+        "endChar": 39
+      },
+      "revId": "2006b8eccad64d82601fde81e7813cc568a5605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

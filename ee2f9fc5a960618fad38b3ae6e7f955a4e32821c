@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f487c00_8713292d",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:36:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we first try resetting and/or power-cycling the NVMe device alone? It\u0027s a much less invasive procedure.\n\nAlso, is the upstream bridge only used for the NVMe device? If there are other devices connected via this bridge, wouldn\u0027t they break if we attempt this recovery? Can we somehow check with some API if our device is the only one on the downstream bus?\n\nAlthough, if an attempt to reset/power-cycle the NVMe device alone fails to recover the link, then it\u0027s probably safe to assume that the link was already broken for other devices on the downstream bus as well. So the initial NVMe-only recovery could work as a guardrail for avoiding breakage of other devices.",
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2177c14_43646e88",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:36:45Z",
+      "side": 1,
+      "message": "This still feels shady to me - pdev-\u003eerror_state is an internal field of the structure and the fact that pci_dev_set_io_state() is not exported to random drivers means that we shouldn\u0027t be touching it here. Is it really necessary? Any chance some existing PCI operations invoked in nvme_pci_recover_link() would already reset it?",
+      "range": {
+        "startLine": 2694,
+        "startChar": 0,
+        "endLine": 2699,
+        "endChar": 44
+      },
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

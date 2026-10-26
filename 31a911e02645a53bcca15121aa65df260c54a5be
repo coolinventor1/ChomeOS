@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d028326f_d1d1ff15",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:36:45Z",
+      "side": 1,
+      "message": "Hmm, okay. Please add a comment explaining this.",
+      "parentUuid": "30fea08f_a156c2f9",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d35049c_8f347381",
         "filename": "drivers/nvme/host/core.c",
         "patchSetId": 4
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "+@jpmurphy@google.com\nI moved this to https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639. Standard filesystem reads do not set REQ_FAILFAST_*, so blk_noretry_request() is already false for normal I/O. This exception specifically targets in-flight REQ_RAHEAD requests (where blk_mq_bio_to_request() automatically adds REQ_FAILFAST_MASK) that were aborted by the driver itself (NVME_REQ_CANCELLED) during a non-terminal controller reset, preventing dm-verity from panicking on a transient link reset.",
       "parentUuid": "1d35049c_8f347381",
+      "range": {
+        "startLine": 356,
+        "startChar": 6,
+        "endLine": 356,
+        "endChar": 25
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d132fb71_ce7f2cf1",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:36:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is resolved, but I\u0027ve added a comment in the new CL, so let\u0027s continue there.",
+      "parentUuid": "cfb90cc7_46787f8d",
       "range": {
         "startLine": 356,
         "startChar": 6,
@@ -284,6 +326,30 @@
       "side": 1,
       "message": "+@jpmurphy@google.com\nI moved this to https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639 with a comment. Upstream nvme_fail_nonready_command() checks !blk_noretry_request(rq) for all non-ready states, which causes REQ_RAHEAD requests submitted during the ~400ms reset window to fail immediately with BLK_STS_IOERR instead of requeuing with BLK_STS_RESOURCE. Checking (RESETTING || CONNECTING) \u0026\u0026 !blk_rq_is_passthrough(rq) allows block-layer readahead requests to requeue during reset while still failing passthrough/admin failfast commands immediately.",
       "parentUuid": "4251eb48_17345c98",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 39
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364b6466_3d772895",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T13:36:45Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t see how that\u0027s the case here. The original code would return `BLK_STS_RESOURCE` in both `RESETTING` and `CONNECTING` states already, but only if the request meets all the following conditions:\n\n a) is NOT a noretry request, AND\n b) its cmd_flags doesn\u0027t have the `REQ_NVME_MPATH` flag set.\n \nA noretry request is such by definition - we don\u0027t need the block driver to retry requests of which failures can be handled gracefully, and readahead requests are such, nothing bad happens if they don\u0027t complete. So I think you\u0027re just masking a dm-verity bug here.\n\nI don\u0027t know the meaning of the `REQ_NVME_MPATH` flag, though. @sarthakkukreti@google.com do you know?",
+      "parentUuid": "283c7a62_8c1bf19a",
       "range": {
         "startLine": 694,
         "startChar": 0,

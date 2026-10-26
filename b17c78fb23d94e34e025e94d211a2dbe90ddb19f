@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf4f54e_1b2a5ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-26T17:25:39Z",
+      "side": 1,
+      "message": "The name of the config is used in the overlay, so this will effectively break the build.\n\nThis needs to be tied into an atomic change with overlay update CLs using Cq-Depend.",
+      "revId": "b17c78fb23d94e34e025e94d211a2dbe90ddb19f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

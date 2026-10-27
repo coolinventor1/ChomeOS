@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a49b520_5990e4a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-27T09:58:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "489f1955_a83f6c17",
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da87838f_c42c40e0",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-10-27T07:18:43Z",
       "side": 1,
       "message": "This isn\u0027t enough. Please verify that the functionality is okay and there are no memory leaks.",
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab002c2_2e490804",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-27T09:58:02Z",
+      "side": 1,
+      "message": "Verified on rauru that ARCVM video decoding (`tast run \u003cDUT\u003e arc.VideoDecodeAccel.h264_vm` and `arc.VideoDecodeAccelVD.h264_vm`) passes with 0 errors and checked `/proc/slabinfo` across test runs to confirm no `virtio_video_vbuffer` or `virtio_video_stream` allocations leak after stream close. Updated the `TEST\u003d` lines in the commit message.",
+      "parentUuid": "da87838f_c42c40e0",
       "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5c643b_ded14ed5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-27T09:58:02Z",
+      "side": 1,
+      "message": "`drivers/media/virtio/` (`virtio-video`) is an out-of-tree FROMLIST driver (https://patchwork.linuxtv.org/patch/61717/) that was never merged into mainline Linux and has been superseded upstream by `virtio-media`, so there is no upstream equivalent.\nOpened b/578325623, added `UPSTREAM-TASK\u003db:578325623` to the commit message, and added `cros-kernel-upstream-debt-review@google.com` as reviewer.",
+      "parentUuid": "4b1a01e9_6fd46b46",
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0913904a_1b5eafc9",
@@ -122,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d03b48_c91bfd7b",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-27T09:58:02Z",
+      "side": 1,
+      "message": "Ack, thanks for catching this. Uploaded a separate follow-up CL in the relation chain (`CHROMIUM: media: virtio: initialize stream before stream_idr insertion`) that initializes `stream` fields, `stream-\u003eevent_mutex`, and `stream-\u003estream_id` before inserting `stream` into `vv-\u003estream_idr` via `virtio_video_stream_id_get()`.",
+      "parentUuid": "0913904a_1b5eafc9",
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ab25f5_0e916441",
@@ -136,6 +208,24 @@
       "side": 1,
       "message": "virtio_video_cmd_resource_queue() still queues the command buffer without retaining stream (or synchronizing against m2m_ctx teardown). If stop_streaming\u0027s virtio_video_cmd_queue_clear() times out during virtio_video_device_release(), v4l2_m2m_ctx_release() frees the vb2_queues and virtio_vb buffers and v4l2_fh_exit() exits stream-\u003efh while RESOURCE_QUEUE requests are still in flight. A subsequent virtio_video_cmd_resource_queue_cb() -\u003e virtio_video_buf_done() will dereference freed virtio_vb / vb2_queue / stream.",
       "isAi": true,
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d717c9cf_429656b2",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-27T09:58:02Z",
+      "side": 1,
+      "message": "Done in Patchset 3:\n1. Updated `virtio_video_cmd_resource_queue()` to retain `stream` via `virtio_video_queue_stream_cmd_buffer()`.\n2. Added `stream-\u003ecb_mutex` and `virtio_vb-\u003evbuf` to synchronize `virtio_video_cmd_resource_queue_cb()` with buffer/queue teardown so `virtio_video_buf_done()` is only called while `virtio_vb` is still attached.\n3. Updated `virtio_video_dec_stop_streaming()`, `virtio_video_enc_stop_streaming()`, and `virtio_video_buf_cleanup()` to detach any in-flight `vbuf` and complete queued buffers with `VB2_BUF_STATE_ERROR` even if `virtio_video_cmd_queue_clear()` fails or times out.\n4. Moved `v4l2_m2m_ctx_release()` before `v4l2_fh_del()` and `v4l2_fh_exit()` in `virtio_video_device_release()`.",
+      "parentUuid": "f7ab25f5_0e916441",
       "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

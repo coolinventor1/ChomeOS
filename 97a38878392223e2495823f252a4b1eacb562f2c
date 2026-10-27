@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "da87838f_c42c40e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-27T07:18:43Z",
+      "side": 1,
+      "message": "This isn\u0027t enough. Please verify that the functionality is okay and there are no memory leaks.",
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a785cc59_248ce2f9",
@@ -83,6 +100,42 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "504d8433_8c5b6561",
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0913904a_1b5eafc9",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-27T07:18:43Z",
+      "side": 1,
+      "message": "**Separate follow-up CL suggestion** Pre-existing bug on the err_stream_create path: virtio_video_stream_id_get() at line 1102 inserts stream into vv-\u003estream_idr before stream-\u003estream_id \u003d stream_id (line 1110) and mutex_init(\u0026stream-\u003eevent_mutex) (line 1114). If virtio_video_cmd_stream_create() fails, virtio_video_stream_id_put() locks an uninitialized event_mutex and calls idr_remove(\u0026vv-\u003estream_idr, 0), leaving the freed stream pointer in vv-\u003estream_idr under stream_id.",
+      "isAi": true,
+      "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ab25f5_0e916441",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-27T07:18:43Z",
+      "side": 1,
+      "message": "virtio_video_cmd_resource_queue() still queues the command buffer without retaining stream (or synchronizing against m2m_ctx teardown). If stop_streaming\u0027s virtio_video_cmd_queue_clear() times out during virtio_video_device_release(), v4l2_m2m_ctx_release() frees the vb2_queues and virtio_vb buffers and v4l2_fh_exit() exits stream-\u003efh while RESOURCE_QUEUE requests are still in flight. A subsequent virtio_video_cmd_resource_queue_cb() -\u003e virtio_video_buf_done() will dereference freed virtio_vb / vb2_queue / stream.",
+      "isAi": true,
       "revId": "97a38878392223e2495823f252a4b1eacb562f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

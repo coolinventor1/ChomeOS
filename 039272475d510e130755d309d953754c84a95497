@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2430ee2c_a4d710ed",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3360,
+      "author": {
+        "id": 4666615
+      },
+      "writtenOn": "2026-10-27T12:09:03Z",
+      "side": 1,
+      "message": "Done. Updated firmware_version_show() to derive the per-device struct ilitek_ts_hid_data context from dev_get_drvdata(dev) (shid-\u003eops -\u003e struct spi_hid_of_ilitek_config -\u003e struct ilitek_ts_hid_data) via container_of instead of using the global ilits pointer.",
+      "parentUuid": "3e98b6de_dd29e7a6",
+      "revId": "039272475d510e130755d309d953754c84a95497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca2b421c_169f2058",
@@ -49,6 +67,24 @@
       "writtenOn": "2026-10-10T06:42:36Z",
       "side": 1,
       "message": "Instead of this Ilitek specific solution, consider adding a firmware version to the `firmware_upload` APIs. Then this CL can be the implementation. \n\nThis will create a solution that will work for all drivers that use `firmware_upload` and implement the callback.",
+      "revId": "039272475d510e130755d309d953754c84a95497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9415e9b4_0e187895",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 4666615
+      },
+      "writtenOn": "2026-10-27T12:09:03Z",
+      "side": 1,
+      "message": "spi-hid-of-ilitek currently does not use the kernel\u0027s firmware_upload API (firmware_upload_register() / struct fw_upload_ops). Instead, it is a host-download driver that calls request_firmware() during probe/reset (ilitek_tdd_fw_hex_open()) to load /lib/firmware/ilitek_fff1.bin into the controller\u0027s IRAM, immediately calls release_firmware(), and then reads the active version over SPI (ili_ic_get_fw_ver()).\n\nSince request_firmware() is a one-shot helper without persistent registration or callbacks, I exposed firmware_version on the SPI device via .dev_groups \u003d ilitek_groups (similar to ilitek_ts_i2c.c and ili210x.c).\nHowever, I\u0027m happy to change this to use the firmware_upload approach if you prefer—please let me know if you\u0027d like me to go that route!",
+      "parentUuid": "ca2b421c_169f2058",
       "revId": "039272475d510e130755d309d953754c84a95497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -67,6 +103,24 @@
       "side": 1,
       "message": "Calling \u0027sysfs_create_file()\u0027 manually in probe races with userspace \u0027udev\u0027 rules because the device \u0027KOBJ_ADD\u0027 uevent is emitted before \u0027firmware_version\u0027 exists in sysfs. Prefer declaring \u0027ATTRIBUTE_GROUPS(ilitek)\u0027 and wiring \u0027.dev_groups \u003d ilitek_groups\u0027 in \u0027ilitek_spi_hid_ts_driver.driver\u0027 so the driver core creates and removes the sysfs attribute automatically (removing the need for \u0027sysfs_remove_file()\u0027 in \u0027ilitek_plat_remove()\u0027).",
       "isAi": true,
+      "revId": "039272475d510e130755d309d953754c84a95497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc43ad42_4b967c2f",
+        "filename": "drivers/hid/spi-hid/spi-hid-of-ilitek.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 4666615
+      },
+      "writtenOn": "2026-10-27T12:09:03Z",
+      "side": 1,
+      "message": "Done. Declared ATTRIBUTE_GROUPS(ilitek), wired .dev_groups \u003d ilitek_groups in ilitek_spi_hid_ts_driver.driver, and removed the manual sysfs_create_file() / sysfs_remove_file() calls.",
+      "parentUuid": "d65f2617_c1480f8e",
       "revId": "039272475d510e130755d309d953754c84a95497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

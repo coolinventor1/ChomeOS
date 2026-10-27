@@ -16,6 +16,24 @@
       "message": "This overlapping MMIO region seems wrong.",
       "revId": "ac5568130d8997d082def6aa24e06a2acbb687ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1121c1b_29ec1806",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-10-27T07:06:40Z",
+      "side": 1,
+      "message": "The overlap also happens on MT8196. According to MTK (b/534948627#comment9), it is expected. Fixing this will require a big refactor on the driver side.",
+      "parentUuid": "1d7e1c01_a8024d7d",
+      "revId": "ac5568130d8997d082def6aa24e06a2acbb687ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

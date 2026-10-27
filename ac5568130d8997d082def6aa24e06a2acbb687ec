@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7e1c01_a8024d7d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-10-27T07:00:38Z",
+      "side": 1,
+      "message": "This overlapping MMIO region seems wrong.",
+      "revId": "ac5568130d8997d082def6aa24e06a2acbb687ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

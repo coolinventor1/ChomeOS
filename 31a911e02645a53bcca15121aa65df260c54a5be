@@ -362,6 +362,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b206dac8_1cec94b5",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-10-27T02:30:07Z",
+      "side": 1,
+      "message": "mpath \u003d\u003d multi-path for NVMe devices to route requests to (not applicable for CrOS)\n\nI agree with Tomasz: its sort of upto the filesystem/block layer to decide whether to retry or not. For dm-verity the policy can be decided at the driver level.\n\nUpstream dm-verity seems to actually handle this, perhaps we can backport that patch? https://elixir.bootlin.com/linux/v7.3/source/drivers/md/dm-verity-target.c#L624",
+      "parentUuid": "364b6466_3d772895",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 39
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "287f7915_c5a423dc",
         "filename": "drivers/nvme/host/pci.c",
         "patchSetId": 4

@@ -179,6 +179,218 @@ static void ipu_psys_kcmd_free(struct ipu_psys_kcmd *kcmd)
 	kfree(kcmd);
 }
 
+/*
+ * Validate every program_manifest_offset/program_extension_offset hop that
+ * get_program_manifest()/ipu6_fw_psys_get_pgm_by_process() will later walk,
+ * against the actual pg_manifest allocation size. Rejects manifests that
+ * would otherwise cause an out-of-bounds kernel-heap read (and, via the DFM
+ * bitmap store, a write) driven entirely by attacker-chosen offsets.
+ */
+static bool ipu_psys_pg_manifest_is_valid(const struct ipu_fw_psys_pgm *manifest,
+					  size_t manifest_size)
+{
+	size_t offset;
+	const u8 *p;
+	unsigned int i;
+
+	if (manifest_size < sizeof(*manifest))
+		return false;
+
+	offset = manifest->program_manifest_offset;
+	p = (const u8 *)manifest + offset;
+
+	for (i = 0; i < manifest->program_count; i++) {
+		const struct ipu_fw_psys_program_manifest *pm =
+			(const struct ipu_fw_psys_program_manifest *)p;
+
+		/*
+		 * Bound the CURRENT entry's own header against what is left
+		 * in the manifest. Checking this per-iteration (rather than
+		 * once, before the loop) is required because offset advances
+		 * by the *previous* entry's own pm->size each time around.
+		 */
+		if (offset > manifest_size - sizeof(*pm))
+			return false;
+
+		if (pm->program_extension_offset) {
+			size_t ext_off = pm->program_extension_offset;
+
+			if (ext_off > manifest_size - offset ||
+			    sizeof(struct ipu6_fw_psys_program_manifest_ext) >
+			    manifest_size - offset - ext_off)
+				return false;
+		}
+
+		/*
+		 * pm->size must be at least sizeof(*pm) (otherwise the next
+		 * entry could overlap this one's own header) and must fit in
+		 * what remains of the manifest -- NOT additionally require
+		 * room for a next entry's header, which would wrongly reject
+		 * a valid manifest whose last program ends near manifest_size.
+		 */
+		if (pm->size < sizeof(*pm) || pm->size > manifest_size - offset)
+			return false;
+
+		offset += pm->size;
+		p += pm->size;
+	}
+
+	return true;
+}
+
+/* An [start, end) byte range written/read during process-group ingestion. */
+struct ipu_psys_pg_range {
+	size_t start;
+	size_t end;
+};
+
+/*
+ * Record a new range, rejecting it if it overlaps any range already
+ * recorded. Two attacker-controlled offsets that are made to overlap let one
+ * in-bounds write corrupt data a later step reads back as trusted (e.g. a
+ * process's own header, or another process/terminal's contents).
+ */
+static bool ipu_psys_pg_range_add(struct ipu_psys_pg_range *ranges,
+				  unsigned int *n, size_t start, size_t len)
+{
+	unsigned int i;
+
+	for (i = 0; i < *n; i++) {
+		if (start < ranges[i].end && ranges[i].start < start + len)
+			return false;
+	}
+
+	ranges[*n].start = start;
+	ranges[*n].end = start + len;
+	(*n)++;
+
+	return true;
+}
+
+/*
+ * Validate every process_offset_table[]/process_extension_offset/
+ * parent_offset/terminals_offset hop that
+ * ipu6_fw_psys_set_proc_dfm_bitmap()/set_proc_dev_chn()/set_process_ext_mem()/
+ * ipu_fw_psys_set_process_cell_id()/ipu_fw_psys_pg_get_terminal() will later
+ * write or index through, against the actual process-group allocation size.
+ * Rejects process groups that would otherwise let an attacker aim an
+ * out-of-bounds kernel-heap write via a user-controlled offset pair, write
+ * into the pg header itself, redirect the resource_bitmap write via a
+ * forged signed parent_offset, or overlap two offsets so an unrelated write
+ * corrupts data a later step trusts.
+ */
+static bool ipu_psys_pg_is_valid(const struct ipu_fw_psys_process_group *pg,
+				 size_t pg_size)
+{
+	const u16 *process_offset_table, *terminal_offset_table;
+	struct ipu_psys_pg_range *ranges;
+	unsigned int n_ranges = 0, max_ranges;
+	size_t table_bytes;
+	unsigned int i;
+	bool valid = false;
+
+	if (pg_size < sizeof(*pg) || sizeof(struct ipu_fw_psys_process) > pg_size)
+		return false;
+
+	max_ranges = 2 + (unsigned int)pg->process_count * 2 +
+		    pg->terminal_count;
+	ranges = kcalloc(max_ranges, sizeof(*ranges), GFP_KERNEL);
+	if (!ranges)
+		return false;
+
+	table_bytes = (size_t)pg->process_count * sizeof(u16);
+	if (table_bytes > pg_size - sizeof(*pg) ||
+	    pg->processes_offset < sizeof(*pg) ||
+	    pg->processes_offset > pg_size - table_bytes)
+		goto out;
+
+	if (!ipu_psys_pg_range_add(ranges, &n_ranges,
+				   pg->processes_offset, table_bytes))
+		goto out;
+
+	process_offset_table =
+		(const u16 *)((const u8 *)pg + pg->processes_offset);
+
+	for (i = 0; i < pg->process_count; i++) {
+		const struct ipu_fw_psys_process *process;
+		u16 off = process_offset_table[i];
+
+		if (off < sizeof(*pg) || off > pg_size - sizeof(*process))
+			goto out;
+
+		process = (const struct ipu_fw_psys_process *)
+			((const u8 *)pg + off);
+
+		/*
+		 * parent_offset must resolve to exactly the start of pg --
+		 * any other (attacker-chosen, signed) value would redirect
+		 * the resource_bitmap read-modify-write done by
+		 * ipu_fw_psys_set_process_cell_id()/clear_process_cell() to
+		 * an arbitrary address.
+		 */
+		if ((long)off + process->parent_offset != 0)
+			goto out;
+
+		if (!ipu_psys_pg_range_add(ranges, &n_ranges, off,
+					   sizeof(*process)))
+			goto out;
+
+		if (process->process_extension_offset) {
+			u16 ext_off = process->process_extension_offset;
+			size_t abs_off;
+
+			if (ext_off > pg_size - off)
+				goto out;
+
+			abs_off = (size_t)off + ext_off;
+			if (abs_off < sizeof(*pg) ||
+			    sizeof(struct ipu6_fw_psys_process_ext) >
+			    pg_size - abs_off)
+				goto out;
+
+			if (!ipu_psys_pg_range_add(ranges, &n_ranges, abs_off,
+						   sizeof(struct ipu6_fw_psys_process_ext)))
+				goto out;
+		}
+	}
+
+	table_bytes = (size_t)pg->terminal_count * sizeof(u16);
+	if (table_bytes > pg_size - sizeof(*pg) ||
+	    pg->terminals_offset < sizeof(*pg) ||
+	    pg->terminals_offset > pg_size - table_bytes)
+		goto out;
+
+	if (!ipu_psys_pg_range_add(ranges, &n_ranges,
+				   pg->terminals_offset, table_bytes))
+		goto out;
+
+	terminal_offset_table =
+		(const u16 *)((const u8 *)pg + pg->terminals_offset);
+
+	for (i = 0; i < pg->terminal_count; i++) {
+		u16 t_off = terminal_offset_table[i];
+
+		/*
+		 * Use the largest terminal variant as a conservative bound:
+		 * ipu_fw_psys_pg_get_terminal()'s callers dereference the
+		 * terminal as whichever concrete type terminal_type names,
+		 * without any further bounds check of their own.
+		 */
+		if (t_off < sizeof(*pg) ||
+		    t_off > pg_size - sizeof(struct ipu_fw_psys_data_terminal))
+			goto out;
+
+		if (!ipu_psys_pg_range_add(ranges, &n_ranges, t_off,
+					   sizeof(struct ipu_fw_psys_data_terminal)))
+			goto out;
+	}
+
+	valid = true;
+out:
+	kfree(ranges);
+	return valid;
+}
+
 static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 					       struct ipu_psys_fh *fh)
 {
@@ -232,6 +444,11 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 
 	memcpy(kcmd->kpg->pg, kcmd->pg_user, kcmd->kpg->pg_size);
 
+	if (!ipu_psys_pg_is_valid(kcmd->kpg->pg, kcmd->kpg->pg_size)) {
+		dev_err(dev, "invalid process group offsets\n");
+		goto error;
+	}
+
 	kcmd->pg_manifest = kzalloc(cmd->pg_manifest_size, GFP_KERNEL);
 	if (!kcmd->pg_manifest)
 		goto error;
@@ -240,6 +457,12 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 			     cmd->pg_manifest_size);
 	if (ret)
 		goto error;
+
+	if (!ipu_psys_pg_manifest_is_valid(kcmd->pg_manifest,
+					   cmd->pg_manifest_size)) {
+		dev_err(dev, "invalid pg_manifest offsets\n");
+		goto error;
+	}
 
 	kcmd->pg_manifest_size = cmd->pg_manifest_size;
 
@@ -583,6 +806,12 @@ static int ipu_psys_kcmd_send_to_ppg_start(struct ipu_psys_kcmd *kcmd)
 		mutex_unlock(&psys->mutex);
 		return -ENOMEM;
 	}
+	/*
+	 * Keep our own copy of queue_id: pg is DMA-shared with firmware
+	 * (DMA_BIDIRECTIONAL), so pg->base_queue_id must not be trusted as
+	 * the source of truth once resources need to be freed again.
+	 */
+	kppg->queue_id = queue_id;
 
 	/*
 	 * set token as start cmd will immediately be followed by a
@@ -627,7 +856,6 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 	struct ipu_psys_ppg *kppg;
 	struct ipu_psys_resource_pool *rpr;
 	unsigned long flags;
-	u8 id;
 	bool resche = true;
 
 	rpr = &psys->res_pool_running;
@@ -653,8 +881,8 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 		mutex_lock(&kppg->mutex);
 		if (kppg->state == PPG_STATE_STOPPED) {
 			dev_dbg(dev, "kppg 0x%p  stopped!\n", kppg);
-			id = ipu_fw_psys_ppg_get_base_queue_id(kcmd);
-			ipu_psys_free_cmd_queue_res(rpr, id);
+			/* queue_id is driver-owned; pg is DMA-shared with firmware. */
+			ipu_psys_free_cmd_queue_res(rpr, kppg->queue_id);
 			ipu_psys_kcmd_complete(kppg, kcmd, 0);
 			pm_runtime_put(dev);
 			resche = false;
@@ -908,7 +1136,6 @@ int ipu_psys_fh_deinit(struct ipu_psys_fh *fh)
 	struct ipu_psys_scheduler *sched = &fh->sched;
 	struct ipu_psys_resource_pool *rpr;
 	struct ipu_psys_resource_alloc *alloc;
-	u8 id;
 
 	mutex_lock(&fh->mutex);
 	if (!list_empty(&sched->ppgs)) {
@@ -919,16 +1146,15 @@ int ipu_psys_fh_deinit(struct ipu_psys_fh *fh)
 			if (!(kppg->state &
 			      (PPG_STATE_STOPPED |
 			       PPG_STATE_STOPPING))) {
-				struct ipu_psys_kcmd tmp = {
-					.kpg = kppg->kpg,
-				};
-
 				rpr = &psys->res_pool_running;
 				alloc = &kppg->kpg->resource_alloc;
-				id = ipu_fw_psys_ppg_get_base_queue_id(&tmp);
+				/*
+				 * queue_id is driver-owned; pg is DMA-shared
+				 * with firmware.
+				 */
 				ipu_psys_ppg_stop(kppg);
 				ipu_psys_free_resources(alloc, rpr);
-				ipu_psys_free_cmd_queue_res(rpr, id);
+				ipu_psys_free_cmd_queue_res(rpr, kppg->queue_id);
 				dev_dbg(dev, "s_change:%s %p %d -> %d\n",
 					__func__, kppg, kppg->state,
 					PPG_STATE_STOPPED);

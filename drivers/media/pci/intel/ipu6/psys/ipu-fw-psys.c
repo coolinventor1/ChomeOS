@@ -30,7 +30,11 @@ int ipu_fw_psys_pg_disown(struct ipu_psys_kcmd *kcmd)
 	}
 	psys_cmd->command = IPU_FW_PSYS_PROCESS_GROUP_CMD_START;
 	psys_cmd->msg = 0;
-	psys_cmd->context_handle = kcmd->kpg->pg->ipu_virtual_address;
+	/*
+	 * pg is DMA-shared with firmware; use the driver's own copy of the
+	 * IOVA instead of trusting a value firmware could have corrupted.
+	 */
+	psys_cmd->context_handle = (u32)kcmd->kpg->pg_dma_addr;
 	ipu6_send_put_token(kcmd->fh->psys->fwcom, 0);
 
 out:
@@ -53,7 +57,11 @@ int ipu_fw_psys_ppg_suspend(struct ipu_psys_kcmd *kcmd)
 	}
 	psys_cmd->command = IPU_FW_PSYS_PROCESS_GROUP_CMD_SUSPEND;
 	psys_cmd->msg = 0;
-	psys_cmd->context_handle = kcmd->kpg->pg->ipu_virtual_address;
+	/*
+	 * pg is DMA-shared with firmware; use the driver's own copy of the
+	 * IOVA instead of trusting a value firmware could have corrupted.
+	 */
+	psys_cmd->context_handle = (u32)kcmd->kpg->pg_dma_addr;
 	ipu6_send_put_token(kcmd->fh->psys->fwcom, 1);
 
 out:
@@ -75,7 +83,11 @@ int ipu_fw_psys_ppg_resume(struct ipu_psys_kcmd *kcmd)
 	}
 	psys_cmd->command = IPU_FW_PSYS_PROCESS_GROUP_CMD_RESUME;
 	psys_cmd->msg = 0;
-	psys_cmd->context_handle = kcmd->kpg->pg->ipu_virtual_address;
+	/*
+	 * pg is DMA-shared with firmware; use the driver's own copy of the
+	 * IOVA instead of trusting a value firmware could have corrupted.
+	 */
+	psys_cmd->context_handle = (u32)kcmd->kpg->pg_dma_addr;
 	ipu6_send_put_token(kcmd->fh->psys->fwcom, 0);
 
 out:
@@ -97,7 +109,11 @@ int ipu_fw_psys_pg_abort(struct ipu_psys_kcmd *kcmd)
 	}
 	psys_cmd->command = IPU_FW_PSYS_PROCESS_GROUP_CMD_STOP;
 	psys_cmd->msg = 0;
-	psys_cmd->context_handle = kcmd->kpg->pg->ipu_virtual_address;
+	/*
+	 * pg is DMA-shared with firmware; use the driver's own copy of the
+	 * IOVA instead of trusting a value firmware could have corrupted.
+	 */
+	psys_cmd->context_handle = (u32)kcmd->kpg->pg_dma_addr;
 	ipu6_send_put_token(kcmd->fh->psys->fwcom, 0);
 
 out:
@@ -326,7 +342,11 @@ ipu_fw_psys_ppg_create_buffer_set(struct ipu_psys_kcmd *kcmd,
 	 * Set base struct members
 	 */
 	buffer_set->ipu_virtual_address = 0;
-	buffer_set->process_group_handle = kcmd->kpg->pg->ipu_virtual_address;
+	/*
+	 * pg is DMA-shared with firmware; use the driver's own copy of the
+	 * IOVA instead of trusting a value firmware could have corrupted.
+	 */
+	buffer_set->process_group_handle = (u32)kcmd->kpg->pg_dma_addr;
 	buffer_set->frame_counter = frame_counter;
 	buffer_set->terminal_count = kcmd->kpg->pg->terminal_count;
 
@@ -375,11 +395,6 @@ int ipu_fw_psys_ppg_enqueue_bufs(struct ipu_psys_kcmd *kcmd)
 	ipu6_send_put_token(kcmd->fh->psys->fwcom, queue_id);
 
 	return ret;
-}
-
-u8 ipu_fw_psys_ppg_get_base_queue_id(struct ipu_psys_kcmd *kcmd)
-{
-	return kcmd->kpg->pg->base_queue_id;
 }
 
 void ipu_fw_psys_ppg_set_base_queue_id(struct ipu_psys_kcmd *kcmd, u8 queue_id)

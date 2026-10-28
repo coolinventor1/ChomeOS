@@ -56,6 +56,13 @@ struct ipu_psys_ppg {
 	enum ipu_psys_ppg_state state;
 	u32 pri_base;
 	int pri_dynamic;
+	/*
+	 * Driver-owned copy of pg->base_queue_id. pg is DMA-shared with
+	 * firmware (DMA_BIDIRECTIONAL), so it must not be trusted as the
+	 * source of truth for the queue index used to free cmd-queue
+	 * resources; use this field instead of re-reading pg->base_queue_id.
+	 */
+	u8 queue_id;
 };
 
 struct ipu_psys_buffer_set {

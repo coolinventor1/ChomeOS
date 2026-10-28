@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03545ab_dc0b643a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-10-28T15:05:02Z",
+      "side": 1,
+      "message": "I rebased it to resolve conflict so it needs CR again, thanks",
+      "revId": "b37c8d20944447a35c186020b778595d493e7e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

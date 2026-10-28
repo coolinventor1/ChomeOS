@@ -20,6 +20,60 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "722e35a3_121d2f17",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2026-10-28T21:16:57Z",
+      "side": 1,
+      "message": "In `nvme_pci_recover_link()`, after `pci_restore_state(pdev)`, `pci_disable_device(pdev)` + `pci_enable_device_mem(pdev)` + `pci_set_master(pdev)` are called. Please verify that `dev-\u003ebar` (mapped earlier via `ioremap`) remains valid across the secondary bus reset and D3cold-\u003eD0 transition if the bridge re-enumerates BAR windows.",
+      "isAi": true,
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b86ad1_1b10c01a",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2026-10-28T21:16:57Z",
+      "side": 1,
+      "message": "`csts` is `u32` (`readl()` returns unsigned 32-bit). Comparing `if (csts \u003d\u003d -1)` relies on implicit signed-to-unsigned promotion; please use `~0U` (or `PCI_POSSIBLE_ERROR(csts)`) per kernel coding style, and consider logging transient link-drop recovery with `dev_warn_ratelimited()`.",
+      "isAi": true,
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9c8f8c_bcee82d2",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2026-10-28T21:16:57Z",
+      "side": 1,
+      "message": "`csts` is `u32` (`readl()` returns unsigned 32-bit). Consider logging `csts` when `nvme_wait_ready()` times out so we can distinguish `0xffffffff` (PCIe link down) from `CSTS.CFS\u003d1` (Controller Fatal Status).",
+      "isAi": true,
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2177c14_43646e88",
         "filename": "drivers/nvme/host/pci.c",
         "patchSetId": 5

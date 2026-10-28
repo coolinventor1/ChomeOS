@@ -105,6 +105,7 @@ struct ivpu_device {
 	struct ivpu_pm_info *pm;
 
 	struct ivpu_mmu_context gctx;
+	struct mutex context_list_lock; /* Protects user context_xa */
 	struct xarray context_xa;
 	struct xa_limit context_xa_limit;
 

@@ -10,6 +10,7 @@
 #include "ivpu_hw.h"
 #include "ivpu_mmu.h"
 #include "ivpu_mmu_context.h"
+#include "ivpu_pm.h"
 
 #define IVPU_MMU_VPU_ADDRESS_MASK        GENMASK(47, 12)
 #define IVPU_MMU_PGD_INDEX_MASK          GENMASK(47, 39)
@@ -385,8 +386,10 @@ ivpu_mmu_context_unmap_sgt(struct ivpu_device *vdev, struct ivpu_mmu_context *ct
 	mutex_unlock(&ctx->lock);
 
 	ret = ivpu_mmu_invalidate_tlb(vdev, ctx->id);
-	if (ret)
-		ivpu_warn(vdev, "Failed to invalidate TLB for ctx %u: %d\n", ctx->id, ret);
+	if (ret) {
+		ivpu_err(vdev, "Failed to invalidate TLB for ctx %u: %d\n", ctx->id, ret);
+		ivpu_pm_schedule_recovery(vdev);
+	}
 }
 
 int
@@ -506,6 +509,16 @@ void ivpu_mmu_user_context_fini(struct ivpu_device *vdev, struct ivpu_mmu_contex
 {
 	drm_WARN_ON(&vdev->drm, !ctx->id);
 
-	ivpu_mmu_clear_pgtable(vdev, ctx->id);
+	if (ivpu_mmu_clear_pgtable(vdev, ctx->id)) {
+		ivpu_err(vdev, "Failed to clear page table for ctx %u, leaking page tables\n",
+			 ctx->id);
+		ivpu_pm_schedule_recovery(vdev);
+		mutex_destroy(&ctx->lock);
+		drm_mm_takedown(&ctx->mm);
+		ctx->pgtable.pgd_dma_ptr = NULL;
+		ctx->pgtable.pgd_dma = 0;
+		return;
+	}
+
 	ivpu_mmu_context_fini(vdev, ctx);
 }

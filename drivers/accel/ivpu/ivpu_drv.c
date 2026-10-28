@@ -6,6 +6,7 @@
 #include <linux/firmware.h>
 #include <linux/module.h>
 #include <linux/pci.h>
+#include <linux/pm_runtime.h>
 
 #include <drm/drm_accel.h>
 #include <drm/drm_file.h>
@@ -92,11 +93,18 @@ static void file_priv_release(struct kref *ref)
 
 	ivpu_dbg(vdev, FILE, "file_priv release: ctx %u\n", file_priv->ctx.id);
 
+	pm_runtime_get_sync(vdev->drm.dev);
+	down_read(&vdev->pm->reset_lock);
+	mutex_lock(&vdev->context_list_lock);
 	ivpu_cmdq_release_all(file_priv);
 	ivpu_bo_remove_all_bos_from_context(&file_priv->ctx);
 	ivpu_jsm_context_release(vdev, file_priv->ctx.id);
-	ivpu_mmu_user_context_fini(vdev, &file_priv->ctx);
 	drm_WARN_ON(&vdev->drm, xa_erase_irq(&vdev->context_xa, file_priv->ctx.id) != file_priv);
+	ivpu_mmu_user_context_fini(vdev, &file_priv->ctx);
+	mutex_unlock(&vdev->context_list_lock);
+	up_read(&vdev->pm->reset_lock);
+	pm_runtime_put_autosuspend(vdev->drm.dev);
+
 	mutex_destroy(&file_priv->lock);
 	kfree(file_priv);
 }
@@ -230,10 +238,17 @@ static int ivpu_open(struct drm_device *dev, struct drm_file *file)
 	void *old;
 	int ret;
 
+	ret = ivpu_rpm_get(vdev);
+	if (ret < 0)
+		return ret;
+
+	down_read(&vdev->pm->reset_lock);
+	mutex_lock(&vdev->context_list_lock);
+
 	ret = xa_alloc_irq(&vdev->context_xa, &ctx_id, NULL, vdev->context_xa_limit, GFP_KERNEL);
 	if (ret) {
 		ivpu_err(vdev, "Failed to allocate context id: %d\n", ret);
-		return ret;
+		goto err_unlock;
 	}
 
 	file_priv = kzalloc(sizeof(*file_priv), GFP_KERNEL);
@@ -261,6 +276,10 @@ static int ivpu_open(struct drm_device *dev, struct drm_file *file)
 	ivpu_dbg(vdev, FILE, "file_priv create: ctx %u process %s pid %d\n",
 		 ctx_id, current->comm, task_pid_nr(current));
 
+	mutex_unlock(&vdev->context_list_lock);
+	up_read(&vdev->pm->reset_lock);
+	ivpu_rpm_put(vdev);
+
 	file->driver_priv = file_priv;
 	return 0;
 
@@ -271,6 +290,10 @@ err_mutex_destroy:
 	kfree(file_priv);
 err_xa_erase:
 	xa_erase_irq(&vdev->context_xa, ctx_id);
+err_unlock:
+	mutex_unlock(&vdev->context_list_lock);
+	up_read(&vdev->pm->reset_lock);
+	ivpu_rpm_put(vdev);
 	return ret;
 }
 
@@ -518,6 +541,7 @@ static int ivpu_dev_init(struct ivpu_device *vdev)
 	vdev->context_xa_limit.min = IVPU_USER_CONTEXT_MIN_SSID;
 	vdev->context_xa_limit.max = IVPU_USER_CONTEXT_MAX_SSID;
 	atomic64_set(&vdev->unique_id_counter, 0);
+	drmm_mutex_init(&vdev->drm, &vdev->context_list_lock);
 	xa_init_flags(&vdev->context_xa, XA_FLAGS_ALLOC | XA_FLAGS_LOCK_IRQ);
 	xa_init_flags(&vdev->submitted_jobs_xa, XA_FLAGS_ALLOC1);
 	lockdep_set_class(&vdev->submitted_jobs_xa.xa_lock, &submitted_jobs_xa_lock_class_key);

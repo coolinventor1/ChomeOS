@@ -141,6 +141,7 @@ int ivpu_pm_suspend_cb(struct device *dev)
 	struct drm_device *drm = dev_get_drvdata(dev);
 	struct ivpu_device *vdev = to_ivpu_device(drm);
 	unsigned long timeout;
+	int ret;
 
 	ivpu_dbg(vdev, PM, "Suspend..\n");
 
@@ -153,8 +154,15 @@ int ivpu_pm_suspend_cb(struct device *dev)
 		}
 	}
 
-	ivpu_suspend(vdev);
+	down_write(&vdev->pm->reset_lock);
+	ret = ivpu_suspend(vdev);
+	if (ret) {
+		up_write(&vdev->pm->reset_lock);
+		return ret;
+	}
+
 	ivpu_pm_prepare_warm_boot(vdev);
+	up_write(&vdev->pm->reset_lock);
 
 	pci_save_state(to_pci_dev(dev));
 	pci_set_power_state(to_pci_dev(dev), PCI_D3hot);
@@ -200,9 +208,13 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev)
 		return -EAGAIN;
 	}
 
+	down_write(&vdev->pm->reset_lock);
 	ret = ivpu_suspend(vdev);
-	if (ret)
+	if (ret) {
 		ivpu_err(vdev, "Failed to set suspend VPU: %d\n", ret);
+		up_write(&vdev->pm->reset_lock);
+		return ret;
+	}
 
 	if (!vdev->pm->suspend_reschedule_counter) {
 		ivpu_warn(vdev, "VPU failed to enter idle, force suspended.\n");
@@ -210,6 +222,7 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev)
 	} else {
 		ivpu_pm_prepare_warm_boot(vdev);
 	}
+	up_write(&vdev->pm->reset_lock);
 
 	vdev->pm->suspend_reschedule_counter = PM_RESCHEDULE_LIMIT;
 
@@ -255,16 +268,21 @@ void ivpu_rpm_put(struct ivpu_device *vdev)
 void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
 {
 	struct ivpu_device *vdev = pci_get_drvdata(pdev);
+	int ret;
 
 	pm_runtime_get_sync(vdev->drm.dev);
+	down_write(&vdev->pm->reset_lock);
 
 	ivpu_dbg(vdev, PM, "Pre-reset..\n");
 	atomic_inc(&vdev->pm->reset_counter);
 	atomic_set(&vdev->pm->in_reset, 1);
 	ivpu_prepare_for_reset(vdev);
-	ivpu_hw_reset(vdev);
+	ret = ivpu_hw_reset(vdev);
+	if (ret) {
+		ivpu_err(vdev, "Failed to reset HW: %d\n", ret);
+		ivpu_hw_power_down(vdev);
+	}
 	ivpu_pm_prepare_cold_boot(vdev);
-	ivpu_jobs_abort_all(vdev);
 	ivpu_dbg(vdev, PM, "Pre-reset done.\n");
 }
 
@@ -277,6 +295,8 @@ void ivpu_pm_reset_done_cb(struct pci_dev *pdev)
 	ret = ivpu_resume(vdev);
 	if (ret)
 		ivpu_err(vdev, "Failed to set RESUME state: %d\n", ret);
+	up_write(&vdev->pm->reset_lock);
+	ivpu_jobs_abort_all(vdev);
 	atomic_set(&vdev->pm->in_reset, 0);
 	ivpu_dbg(vdev, PM, "Post-reset done.\n");
 
@@ -291,6 +311,7 @@ int ivpu_pm_init(struct ivpu_device *vdev)
 	pm->vdev = vdev;
 	pm->suspend_reschedule_counter = PM_RESCHEDULE_LIMIT;
 
+	init_rwsem(&pm->reset_lock);
 	atomic_set(&pm->in_reset, 0);
 	INIT_WORK(&pm->recovery_work, ivpu_pm_recovery_work);
 

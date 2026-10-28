@@ -6,6 +6,7 @@
 #include <linux/dma-buf.h>
 #include <linux/highmem.h>
 #include <linux/module.h>
+#include <linux/pm_runtime.h>
 #include <linux/set_memory.h>
 #include <linux/xarray.h>
 
@@ -19,6 +20,7 @@
 #include "ivpu_hw.h"
 #include "ivpu_mmu.h"
 #include "ivpu_mmu_context.h"
+#include "ivpu_pm.h"
 
 MODULE_IMPORT_NS(DMA_BUF);
 
@@ -417,8 +419,17 @@ static void ivpu_bo_free(struct drm_gem_object *obj)
 
 	vunmap(bo->kvaddr);
 
-	if (bo->ctx)
-		ivpu_bo_free_vpu_addr(bo);
+	if (bo->ctx) {
+		if (bo->ctx->id != IVPU_GLOBAL_CONTEXT_MMU_SSID) {
+			pm_runtime_get_sync(vdev->drm.dev);
+			down_read(&vdev->pm->reset_lock);
+			ivpu_bo_free_vpu_addr(bo);
+			up_read(&vdev->pm->reset_lock);
+			pm_runtime_put_autosuspend(vdev->drm.dev);
+		} else {
+			ivpu_bo_free_vpu_addr(bo);
+		}
+	}
 
 	if (bo->sgt)
 		ivpu_bo_unmap_and_free_pages(bo);

@@ -6,6 +6,7 @@
 #ifndef __IVPU_PM_H__
 #define __IVPU_PM_H__
 
+#include <linux/rwsem.h>
 #include <linux/types.h>
 
 struct ivpu_device;
@@ -13,6 +14,7 @@ struct ivpu_device;
 struct ivpu_pm_info {
 	struct ivpu_device *vdev;
 	struct work_struct recovery_work;
+	struct rw_semaphore reset_lock;
 	atomic_t in_reset;
 	atomic_t reset_counter;
 	bool is_warmboot;

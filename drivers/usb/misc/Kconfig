@@ -329,3 +329,14 @@ config USB4_HI_PCI
 	  analyze PCIe-based USB4 Host Interface structures and ring operations.
 
 	  If unsure, say N.
+
+config XHCI_CV_PCI
+	tristate "XHCI PCI-based Command Verifier Driver"
+	depends on PCI && m
+	help
+	  This option enables support for the USB4 Host Interface (HI) Command
+	  Verifier driver running over the PCI transport. It exposes a misc
+	  character device allowing user-space tools to test, simulate, and
+	  analyze PCIe-based USB4 Host Interface structures and ring operations.
+
+	  If unsure, say N.

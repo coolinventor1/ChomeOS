@@ -36,3 +36,6 @@ obj-$(CONFIG_USB_ONBOARD_HUB)		+= onboard_usb_hub.o
 
 obj-$(CONFIG_USB4_HI_PCI)		+= usb4-hi.o
 usb4-hi-y				:= usb4-hi-core.o usb4-hi-pci.o
+
+obj-$(XHCI_CV_PCI)			+= xhci-cv.o
+xhci-cv-y				:= xhcicv-core.o xhcicv-events.o xhcicv-ioctl.o xhcicv-pci.o

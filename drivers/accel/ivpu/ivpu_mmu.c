@@ -682,16 +682,25 @@ int ivpu_mmu_invalidate_tlb(struct ivpu_device *vdev, u16 ssid)
 	struct ivpu_mmu_info *mmu = vdev->mmu;
 	int ret = 0;
 
-	mutex_lock(&mmu->lock);
+	if (mutex_lock_interruptible(&mmu->lock))
+		return -ERESTARTSYS;
 	if (!mmu->on)
 		goto unlock;
 
 	ret = ivpu_mmu_cmdq_write_tlbi_nh_asid(vdev, ssid);
 	if (ret)
-		goto unlock;
+		goto err_disable;
 
 	ret = ivpu_mmu_cmdq_sync(vdev);
+	if (ret)
+		goto err_disable;
 unlock:
+	mutex_unlock(&mmu->lock);
+	return ret;
+
+err_disable:
+	ivpu_mmu_reg_write_cr0(vdev, 0);
+	mmu->on = false;
 	mutex_unlock(&mmu->lock);
 	return ret;
 }
@@ -706,6 +715,9 @@ static int ivpu_mmu_cd_add(struct ivpu_device *vdev, u32 ssid, u64 cd_dma)
 
 	if (ssid > IVPU_MMU_CDTAB_ENT_COUNT)
 		return -EINVAL;
+
+	if (mutex_lock_interruptible(&mmu->lock))
+		return -ERESTARTSYS;
 
 	entry = cdtab->base + (ssid * IVPU_MMU_CDTAB_ENT_SIZE);
 
@@ -744,16 +756,40 @@ static int ivpu_mmu_cd_add(struct ivpu_device *vdev, u32 ssid, u64 cd_dma)
 	ivpu_dbg(vdev, MMU, "CDTAB %s entry (SSID=%u, dma=%pad): 0x%llx, 0x%llx, 0x%llx, 0x%llx\n",
 		 cd_dma ? "write" : "clear", ssid, &cd_dma, cd[0], cd[1], cd[2], cd[3]);
 
-	mutex_lock(&mmu->lock);
-	if (!mmu->on)
+	if (!mmu->on) {
+		if (ssid != IVPU_GLOBAL_CONTEXT_MMU_SSID) {
+			ret = -EIO;
+			goto err_invalidate;
+		}
 		goto unlock;
+	}
 
 	ret = ivpu_mmu_cmdq_write_cfgi_all(vdev);
 	if (ret)
-		goto unlock;
+		goto err_invalidate;
+
+	if (cd_dma == 0) {
+		ret = ivpu_mmu_cmdq_write_tlbi_nh_asid(vdev, ssid);
+		if (ret)
+			goto err_invalidate;
+	}
 
 	ret = ivpu_mmu_cmdq_sync(vdev);
+	if (ret)
+		goto err_invalidate;
 unlock:
+	mutex_unlock(&mmu->lock);
+	return 0;
+
+err_invalidate:
+	if (cd_dma != 0) {
+		WRITE_ONCE(entry[0], 0);
+		if (!ivpu_is_force_snoop_enabled(vdev))
+			clflush_cache_range(entry, IVPU_MMU_CDTAB_ENT_SIZE);
+	} else {
+		ivpu_mmu_reg_write_cr0(vdev, 0);
+		mmu->on = false;
+	}
 	mutex_unlock(&mmu->lock);
 	return ret;
 }
@@ -866,7 +902,13 @@ void ivpu_mmu_disable(struct ivpu_device *vdev)
 	struct ivpu_mmu_info *mmu = vdev->mmu;
 
 	mutex_lock(&mmu->lock);
-	mmu->on = false;
+	if (mmu->on) {
+		ivpu_mmu_cmdq_write_cfgi_all(vdev);
+		ivpu_mmu_cmdq_write_tlbi_nsnh_all(vdev);
+		ivpu_mmu_cmdq_sync(vdev);
+		ivpu_mmu_reg_write_cr0(vdev, 0);
+		mmu->on = false;
+	}
 	mutex_unlock(&mmu->lock);
 }
 
@@ -970,7 +1012,7 @@ int ivpu_mmu_set_pgtable(struct ivpu_device *vdev, int ssid, struct ivpu_mmu_pgt
 	return ivpu_mmu_cd_add_user(vdev, ssid, pgtable->pgd_dma);
 }
 
-void ivpu_mmu_clear_pgtable(struct ivpu_device *vdev, int ssid)
+int ivpu_mmu_clear_pgtable(struct ivpu_device *vdev, int ssid)
 {
-	ivpu_mmu_cd_add_user(vdev, ssid, 0); /* 0 will clear CD entry */
+	return ivpu_mmu_cd_add_user(vdev, ssid, 0); /* 0 will clear CD entry */
 }

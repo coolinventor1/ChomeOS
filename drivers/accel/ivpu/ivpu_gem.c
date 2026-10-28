@@ -6,6 +6,7 @@
 #include <linux/dma-buf.h>
 #include <linux/highmem.h>
 #include <linux/module.h>
+#include <linux/pm_runtime.h>
 #include <linux/set_memory.h>
 #include <linux/xarray.h>
 
@@ -19,6 +20,7 @@
 #include "ivpu_hw.h"
 #include "ivpu_mmu.h"
 #include "ivpu_mmu_context.h"
+#include "ivpu_pm.h"
 
 static const struct drm_gem_object_funcs ivpu_gem_funcs;
 
@@ -235,8 +237,15 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
 {
 	struct ivpu_device *vdev = to_ivpu_device(obj->dev);
 	struct ivpu_bo *bo = to_ivpu_bo(obj);
+	bool is_user_bo;
 
 	ivpu_dbg_bo(vdev, bo, "free");
+
+	is_user_bo = bo->ctx && bo->ctx->id != IVPU_GLOBAL_CONTEXT_MMU_SSID;
+	if (is_user_bo) {
+		down_read(&vdev->pm->reset_lock);
+		pm_runtime_get_sync(vdev->drm.dev);
+	}
 
 	mutex_lock(&vdev->bo_list_lock);
 	list_del(&bo->bo_list_node);
@@ -248,6 +257,10 @@ static void ivpu_gem_bo_free(struct drm_gem_object *obj)
 
 	ivpu_bo_unbind_locked(bo);
 	mutex_unlock(&vdev->bo_list_lock);
+	if (is_user_bo) {
+		pm_runtime_put_autosuspend(vdev->drm.dev);
+		up_read(&vdev->pm->reset_lock);
+	}
 
 	drm_WARN_ON(&vdev->drm, bo->mmu_mapped);
 	drm_WARN_ON(&vdev->drm, bo->ctx);

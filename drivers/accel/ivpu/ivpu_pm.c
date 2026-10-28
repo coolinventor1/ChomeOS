@@ -126,7 +126,6 @@ static void ivpu_pm_reset_complete(struct ivpu_device *vdev)
 	int ret;
 
 	ivpu_pm_prepare_cold_boot(vdev);
-	ivpu_jobs_abort_all(vdev);
 	ivpu_ms_cleanup_all(vdev);
 
 	ret = ivpu_resume(vdev);
@@ -137,11 +136,12 @@ static void ivpu_pm_reset_complete(struct ivpu_device *vdev)
 		pm_runtime_set_active(vdev->drm.dev);
 	}
 
-	up_write(&vdev->pm->reset_lock);
-	atomic_set(&vdev->pm->reset_pending, 0);
-
 	pm_runtime_mark_last_busy(vdev->drm.dev);
 	pm_runtime_enable(vdev->drm.dev);
+
+	up_write(&vdev->pm->reset_lock);
+	ivpu_jobs_abort_all(vdev);
+	atomic_set(&vdev->pm->reset_pending, 0);
 }
 
 static void ivpu_pm_recovery_work(struct work_struct *work)
@@ -213,22 +213,32 @@ int ivpu_pm_suspend_cb(struct device *dev)
 	struct drm_device *drm = dev_get_drvdata(dev);
 	struct ivpu_device *vdev = to_ivpu_device(drm);
 	unsigned long timeout;
+	int ret;
 
 	ivpu_dbg(vdev, PM, "Suspend..\n");
+
+	down_write(&vdev->pm->reset_lock);
 
 	timeout = jiffies + msecs_to_jiffies(vdev->timeout.tdr);
 	while (!ivpu_hw_is_idle(vdev)) {
 		cond_resched();
 		if (time_after_eq(jiffies, timeout)) {
 			ivpu_err(vdev, "Failed to enter idle on system suspend\n");
+			up_write(&vdev->pm->reset_lock);
 			return -EBUSY;
 		}
 	}
 
 	ivpu_jsm_pwr_d0i3_enter(vdev);
 
-	ivpu_suspend(vdev);
+	ret = ivpu_suspend(vdev);
+	if (ret) {
+		up_write(&vdev->pm->reset_lock);
+		return ret;
+	}
+
 	ivpu_pm_prepare_warm_boot(vdev);
+	up_write(&vdev->pm->reset_lock);
 
 	ivpu_dbg(vdev, PM, "Suspend done.\n");
 
@@ -264,6 +274,7 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev)
 
 	ivpu_dbg(vdev, PM, "Runtime suspend..\n");
 
+	down_write(&vdev->pm->reset_lock);
 	ivpu_mmu_disable(vdev);
 
 	is_idle = ivpu_hw_is_idle(vdev) || vdev->pm->dct_active_percent;
@@ -275,8 +286,12 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev)
 		ivpu_err(vdev, "Failed to prepare for d0i3: %d\n", ret_d0i3);
 
 	ret = ivpu_suspend(vdev);
-	if (ret)
+	if (ret) {
 		ivpu_err(vdev, "Failed to suspend NPU: %d\n", ret);
+		ivpu_mmu_enable(vdev);
+		up_write(&vdev->pm->reset_lock);
+		return ret;
+	}
 
 	if (!is_idle || ret_d0i3) {
 		ivpu_err(vdev, "Forcing cold boot due to previous errors\n");
@@ -286,6 +301,7 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev)
 	} else {
 		ivpu_pm_prepare_warm_boot(vdev);
 	}
+	up_write(&vdev->pm->reset_lock);
 
 	ivpu_dbg(vdev, PM, "Runtime suspend done.\n");
 
@@ -338,7 +354,10 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
 
 	if (!pm_runtime_status_suspended(vdev->drm.dev)) {
 		ivpu_prepare_for_reset(vdev);
-		ivpu_hw_reset(vdev);
+		if (ivpu_hw_reset(vdev)) {
+			ivpu_err(vdev, "Failed to reset HW in pre-reset\n");
+			ivpu_hw_power_down(vdev);
+		}
 	}
 
 	ivpu_dbg(vdev, PM, "Pre-reset done.\n");

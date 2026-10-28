@@ -99,6 +99,7 @@ static void file_priv_release(struct kref *ref)
 	ivpu_dbg(vdev, FILE, "file_priv release: ctx %u bound %d\n",
 		 file_priv->ctx.id, (bool)file_priv->bound);
 
+	down_read(&vdev->pm->reset_lock);
 	pm_runtime_get_sync(vdev->drm.dev);
 	mutex_lock(&vdev->context_list_lock);
 	file_priv_unbind(vdev, file_priv);
@@ -106,6 +107,7 @@ static void file_priv_release(struct kref *ref)
 	xa_destroy(&file_priv->cmdq_xa);
 	mutex_unlock(&vdev->context_list_lock);
 	pm_runtime_put_autosuspend(vdev->drm.dev);
+	up_read(&vdev->pm->reset_lock);
 
 	mutex_destroy(&file_priv->ms_lock);
 	mutex_destroy(&file_priv->lock);
@@ -247,6 +249,11 @@ static int ivpu_open(struct drm_device *dev, struct drm_file *file)
 	mutex_init(&file_priv->lock);
 	mutex_init(&file_priv->ms_lock);
 
+	down_read(&vdev->pm->reset_lock);
+	ret = ivpu_rpm_get(vdev);
+	if (ret < 0)
+		goto err_unlock_reset;
+
 	mutex_lock(&vdev->context_list_lock);
 
 	ret = xa_alloc_irq(&vdev->context_xa, &ctx_id, file_priv,
@@ -268,6 +275,8 @@ static int ivpu_open(struct drm_device *dev, struct drm_file *file)
 	file_priv->cmdq_limit.max = IVPU_CMDQ_MAX_ID;
 
 	mutex_unlock(&vdev->context_list_lock);
+	ivpu_rpm_put(vdev);
+	up_read(&vdev->pm->reset_lock);
 	drm_dev_exit(idx);
 
 	file->driver_priv = file_priv;
@@ -281,6 +290,9 @@ err_xa_erase:
 	xa_erase_irq(&vdev->context_xa, ctx_id);
 err_unlock:
 	mutex_unlock(&vdev->context_list_lock);
+	ivpu_rpm_put(vdev);
+err_unlock_reset:
+	up_read(&vdev->pm->reset_lock);
 	mutex_destroy(&file_priv->ms_lock);
 	mutex_destroy(&file_priv->lock);
 	kfree(file_priv);
@@ -691,9 +703,6 @@ static void ivpu_dev_fini(struct ivpu_device *vdev)
 	ivpu_jobs_abort_all(vdev);
 	ivpu_pm_disable_recovery(vdev);
 	ivpu_pm_disable(vdev);
-	ivpu_prepare_for_reset(vdev);
-	ivpu_shutdown(vdev);
-
 	ivpu_ms_cleanup_all(vdev);
 	ivpu_job_done_consumer_fini(vdev);
 	ivpu_bo_unbind_all_user_contexts(vdev);
@@ -702,6 +711,9 @@ static void ivpu_dev_fini(struct ivpu_device *vdev)
 	ivpu_fw_fini(vdev);
 	ivpu_mmu_reserved_context_fini(vdev);
 	ivpu_mmu_global_context_fini(vdev);
+
+	ivpu_prepare_for_reset(vdev);
+	ivpu_shutdown(vdev);
 
 	drm_WARN_ON(&vdev->drm, !xa_empty(&vdev->db_xa));
 	xa_destroy(&vdev->db_xa);

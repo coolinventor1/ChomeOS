@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dca8c97_223008f0",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-10-29T08:30:09Z",
+      "side": 1,
+      "message": "What is this needed for? Upstream doesn\u0027t have this check. Would this field be ever non-zero for failed block requests?",
+      "range": {
+        "startLine": 829,
+        "startChar": 37,
+        "endLine": 829,
+        "endChar": 51
+      },
+      "revId": "d0dfd10a21653568efe11ef4f81e23683cd79c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

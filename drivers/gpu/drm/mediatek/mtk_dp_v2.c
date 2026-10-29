@@ -2717,17 +2717,15 @@ void mtk_dp_dsc_parse_pps_param_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_
 
 static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 			const enum dp_encoder_id encoder_id,
+			struct mtk_dp_con *mtk_con,
 			struct drm_dsc_config *vdsc_cfg,
 			u16 width, u16 hight,
 			u8 slice_count, u16 bpc, u16 compressed_bpp)
 {
 	int ret = 0;
-	int con_id;
 
-	con_id = encoder_id_to_con_id(mtk_dp, encoder_id,
-				      mtk_dp->mst_enable ? DRM_DP_MST : DRM_DP_SST);
-	if (con_id < 0)
-		return con_id;
+	if (mtk_dp->mst_enable && !mtk_con)
+		return -ENODEV;
 
 	vdsc_cfg->rc_model_size = DSC_RC_MODEL_SIZE_CONST;
 
@@ -2766,14 +2764,14 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 		(vdsc_cfg->rc_model_size - vdsc_cfg->initial_offset);
 
 	vdsc_cfg->dsc_version_major =
-		(mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_REV - DP_DSC_SUPPORT] &
+		(mtk_con->dsc_dpcd[DP_DSC_REV - DP_DSC_SUPPORT] &
 		DP_DSC_MAJOR_MASK) >> DP_DSC_MAJOR_SHIFT;
 	vdsc_cfg->dsc_version_minor =
-		min(2, (mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_REV - DP_DSC_SUPPORT] &
+		min(2, (mtk_con->dsc_dpcd[DP_DSC_REV - DP_DSC_SUPPORT] &
 		DP_DSC_MINOR_MASK) >> DP_DSC_MINOR_SHIFT);
 	if (vdsc_cfg->convert_rgb)
 		vdsc_cfg->convert_rgb =
-			mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_DEC_COLOR_FORMAT_CAP -
+			mtk_con->dsc_dpcd[DP_DSC_DEC_COLOR_FORMAT_CAP -
 			DP_DSC_SUPPORT] & DP_DSC_RGB;
 
 	vdsc_cfg->line_buf_depth = bpc + 1;
@@ -2781,7 +2779,7 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] line_buf_depth:%d\n", vdsc_cfg->line_buf_depth);
 
 	vdsc_cfg->block_pred_enable =
-		mtk_dp->mtk_con[con_id]->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
+		mtk_con->dsc_dpcd[DP_DSC_BLK_PREDICTION_SUPPORT - DP_DSC_SUPPORT] &
 		DP_DSC_BLK_PREDICTION_IS_SUPPORTED;
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] block_pred_enable:%d\n", vdsc_cfg->block_pred_enable);
@@ -2791,7 +2789,8 @@ static int mtk_dsc_compute_params_v2(struct mtk_dp *mtk_dp,
 	return 0;
 }
 
-void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+				  struct mtk_dp_con *mtk_con)
 {
 	struct drm_dsc_picture_parameter_set pps;
 	struct drm_dsc_config mtk_dsc_cfg;
@@ -2805,7 +2804,7 @@ void mtk_dp_dsc_check_prepare_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 	memset(&pps, 0x0, sizeof(pps));
 	memset(&mtk_dsc_cfg, 0x0, sizeof(mtk_dsc_cfg));
 
-	mtk_dsc_compute_params_v2(mtk_dp, encoder_id, &mtk_dsc_cfg,
+	mtk_dsc_compute_params_v2(mtk_dp, encoder_id, mtk_con, &mtk_dsc_cfg,
 				  mode->hdisplay, mode->vdisplay,
 				  slice_count, 8, 8);
 	drm_dsc_pps_payload_pack(&pps, &mtk_dsc_cfg);
@@ -4649,7 +4648,7 @@ static int mtk_dp_bridge_atomic_check_v2(struct drm_bridge *bridge,
 	if (mtk_dp->dsc_enable[id]) {
 		mtk_dp->info[id].format = DP_PIXELFORMAT_RGB;
 		mtk_dp->info[id].depth = DP_COLOR_DEPTH_8BIT;
-		mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
+		mtk_dp_dsc_check_prepare_v2(mtk_dp, id, NULL);
 		mtk_dp->prop_dsc_enable[id]->values[0] = 1;
 	}
 
@@ -5140,7 +5139,8 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts_v2(struct drm_bridge *bridge
 
 	if (mtk_dp->mst_enable) {
 		enum dp_encoder_id id = mtk_bridge->encoder_id;
-		int con_id = encoder_id_to_con_id(mtk_dp, id, DRM_DP_MST);
+		struct mtk_dp_con *mtk_con =
+			container_of(conn_state->connector, struct mtk_dp_con, connector);
 
 		bpp = 24;
 		mtk_dp_check_mode_v2(mtk_dp, mode, bpp, &dsc);
@@ -5149,12 +5149,13 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts_v2(struct drm_bridge *bridge
 		 * mtk_dp_check_mode_v2 only checks main link capacity.
 		 * Also check downstream port capacity: if uncompressed
 		 * PBN exceeds port->full_pbn, DSC is required.
+		 * Connector comes from the atomic state, not the
+		 * enable-time encoder latch.
 		 */
-		if (!dsc && con_id >= 0 && mtk_dp->mtk_con[con_id] &&
-		    mtk_dp->mtk_con[con_id]->port) {
+		if (!dsc && mtk_con && mtk_con->port) {
 			int uncomp_pbn = drm_dp_calc_pbn_mode(mode->clock, bpp << 4);
 
-			if (uncomp_pbn > (int)mtk_dp->mtk_con[con_id]->port->full_pbn)
+			if (uncomp_pbn > (int)mtk_con->port->full_pbn)
 				dsc = true;
 		}
 
@@ -5163,7 +5164,7 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts_v2(struct drm_bridge *bridge
 		if (dsc) {
 			mtk_dp->info[id].format = DP_PIXELFORMAT_RGB;
 			mtk_dp->info[id].depth = DP_COLOR_DEPTH_8BIT;
-			mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
+			mtk_dp_dsc_check_prepare_v2(mtk_dp, id, mtk_con);
 		}
 		if (mtk_dp->prop_dsc_enable[id])
 			mtk_dp->prop_dsc_enable[id]->values[0] = dsc ? 1 : 0;

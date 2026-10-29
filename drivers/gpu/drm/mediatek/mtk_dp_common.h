@@ -387,6 +387,19 @@ struct mtk_dp_con {
 	struct edid *edid;
 	enum drm_dp_mst_mode dp_mode;
 	bool video_enable;
+
+	/*
+	 * Stream configuration latched at atomic_enable from the commit's
+	 * connector state, so restarts of other streams read a stream's own
+	 * timing instead of the per-encoder slot shared between connectors.
+	 */
+	struct drm_display_mode stream_mode;
+	bool stream_dsc;
+	u8 stream_format;
+
+	/* EDID audio caps, copied into info[encoder_id] at enable */
+	int audio_sad_count;
+	bool audio_detect_monitor;
 };
 
 struct mtk_dp_bridge {

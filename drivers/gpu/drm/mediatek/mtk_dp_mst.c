@@ -1079,10 +1079,23 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	mtk_dp_mst_dump_stream_info(mtk_dp, id, con_id, __func__, __LINE__);
 
 	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
-		if (mst_con_with_encoder(mtk_dp->mtk_con[i]) && mtk_dp->mtk_con[i]->video_enable) {
+		struct mtk_dp_con *other = mtk_dp->mtk_con[i];
+
+		if (mst_con_with_encoder(other) && other->video_enable) {
+			/*
+			 * Reload each stream's own latched config: a TEST_ONLY
+			 * probe of another connector may have overwritten the
+			 * shared per-encoder mode[] slot meanwhile.
+			 */
+			if (other->encoder_id < DP_ENCODER_NUM) {
+				mtk_dp->mode[other->encoder_id] = other->stream_mode;
+				mtk_dp->dsc_enable[other->encoder_id] = other->stream_dsc;
+				mtk_dp->info[other->encoder_id].format = other->stream_format;
+			}
+
 			if (i != con_id)
 				re_enable[i] = true;
-			mtk_dp_mst_drv_stop(mtk_dp, state, mtk_dp->mtk_con[i]);
+			mtk_dp_mst_drv_stop(mtk_dp, state, other);
 		}
 	}
 
@@ -1095,8 +1108,32 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	 */
 	if (mtk_dp->training_info.cable_plug_in)
 		for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++)
-			if (mst_con_with_encoder(mtk_dp->mtk_con[i]) && re_enable[i])
-				mtk_dp_mst_drv_start(mtk_dp, mtk_dp->mtk_con[i]);
+			if (mst_con_with_encoder(mtk_dp->mtk_con[i]) && re_enable[i]) {
+				struct mtk_dp_con *other = mtk_dp->mtk_con[i];
+				struct drm_connector_state *new_conn_state;
+				struct drm_crtc_state *new_crtc_state;
+
+				/*
+				 * Skip streams this commit disables or modesets:
+				 * the DRM core will run their own disable/enable
+				 * path, restarting them here would race it.
+				 */
+				new_conn_state = drm_atomic_get_new_connector_state(state,
+										    &other->connector);
+				if (new_conn_state && new_conn_state->crtc) {
+					new_crtc_state = drm_atomic_get_new_crtc_state(state,
+										    new_conn_state->crtc);
+					if (new_crtc_state &&
+					    (new_crtc_state->mode_changed ||
+					     new_crtc_state->active_changed))
+						continue;
+				}
+
+				mtk_dp->mode[other->encoder_id] = other->stream_mode;
+				mtk_dp->dsc_enable[other->encoder_id] = other->stream_dsc;
+				mtk_dp->info[other->encoder_id].format = other->stream_format;
+				mtk_dp_mst_drv_start(mtk_dp, other);
+			}
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
@@ -1106,9 +1143,12 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 		mtk_dp_hdcp_enable(mtk_dp);
 }
 
+static struct drm_encoder *mtk_dp_mst_get_bridge_encoder(struct mtk_dp *mtk_dp, u8 idx);
+
 void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			      struct drm_atomic_state *state)
 {
+	struct mtk_dp_audio_cfg *audio_caps;
 	int con_id;
 
 	guard(mutex)(&mtk_dp->mst_mutex);
@@ -1119,6 +1159,36 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST enable, con_id:%d\n", id, con_id);
 	mtk_dp_mst_dump_stream_info(mtk_dp, id, con_id, __func__, __LINE__);
+
+	/*
+	 * Latch this connector's routing only now that the commit is final,
+	 * never during TEST_ONLY checks, and remember its own stream config
+	 * so restarts read this stream's timing rather than whichever
+	 * connector last wrote the shared per-encoder slot.
+	 */
+	{
+		struct mtk_dp_con *mtk_con = mtk_dp->mtk_con[con_id];
+		u8 j;
+
+		mtk_con->encoder = mtk_dp_mst_get_bridge_encoder(mtk_dp, id);
+		mtk_con->encoder_id = id;
+
+		for (j = 0; j < ARRAY_SIZE(mtk_dp->mtk_con); j++)
+			if (mtk_dp->mtk_con[j] && mtk_dp->mtk_con[j] != mtk_con &&
+			    mtk_dp->mtk_con[j]->dp_mode == DRM_DP_MST &&
+			    mtk_dp->mtk_con[j]->encoder_id == id)
+				mtk_dp->mtk_con[j]->encoder = NULL;
+
+		mtk_con->stream_mode = mtk_dp->mode[id];
+		mtk_con->stream_dsc = mtk_dp->dsc_enable[id];
+		mtk_con->stream_format = mtk_dp->info[id].format;
+		audio_caps = &mtk_dp->info[id].audio_cur_cfg;
+		audio_caps->sad_count = mtk_con->audio_sad_count;
+		audio_caps->detect_monitor = mtk_con->audio_detect_monitor;
+		drm_dbg_kms(mtk_dp->drm_dev,
+			    "[DPTX] connector[%d] latched encoder %d\n",
+			    mtk_dp_con_id(mtk_dp, mtk_con), id);
+	}
 
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] bridge[%d] MST cable_plug_in:%d, dp_ready:%d",
@@ -1147,6 +1217,7 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 {
 	struct drm_atomic_state *state = crtc_state->state;
 	struct drm_dp_mst_topology_state *mst_state;
+	struct mtk_dp_con *mtk_con;
 	int con_id;
 	int pbn_need = 0;
 	int pbn_allocated = 0;
@@ -1158,14 +1229,27 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 
 	guard(mutex)(&mtk_dp->mst_mutex);
 
-	con_id = encoder_id_to_con_id(mtk_dp, id, DRM_DP_MST);
+	/*
+	 * Check-time connectivity comes from the atomic state, not the
+	 * enable-time latch: a stream being enabled for the first time
+	 * has not latched its encoder yet.
+	 */
+	mtk_con = container_of(conn_state->connector, struct mtk_dp_con, connector);
+	con_id = mtk_dp_con_id(mtk_dp, mtk_con);
 	if (con_id < 0)
 		return con_id;
 
 	if (mtk_dp->data->mst_encoder_mode_valid) {
 		const struct drm_display_mode *mode = &crtc_state->adjusted_mode;
 
-		if (mtk_dp->data->mst_encoder_mode_valid(id, mode) != MODE_OK)
+		/*
+		 * Encoder 1 has dual-DSC-class hardware limits: reject
+		 * >3840 only when this stream actually lands on encoder 1.
+		 * Check-time visibility is per-bridge; on encoder 0 the
+		 * dual-DSC path can drive up to 5K.
+		 */
+		if (id != DP_ENCODER_ID_0 &&
+		    mtk_dp->data->mst_encoder_mode_valid(id, mode) != MODE_OK)
 			return -EINVAL;
 	}
 
@@ -1176,7 +1260,7 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	}
 
 	bpp = mtk_dp_color_get_bpp_v2(mtk_dp->info[id].format, mtk_dp->info[id].depth);
-	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_dp->mtk_con[con_id],
+	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_con,
 					&crtc_state->adjusted_mode, bpp, &dsc);
 	if (ret != MODE_OK) {
 		dev_err(mtk_dp->dev,
@@ -1193,7 +1277,7 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 						   pbn_need, mst_state->total_avail_slots);
 	pbn_allocated = slot_need * dfixed_trunc(mst_state->pbn_div);
 	slot_allocated = drm_dp_atomic_find_time_slots(state, &mtk_dp->mgr,
-						       mtk_dp->mtk_con[con_id]->port,
+						       mtk_con->port,
 						       pbn_allocated);
 	if (slot_allocated < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to find time slots:%d", slot_allocated);
@@ -1211,7 +1295,7 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 
 	mtk_dp->dsc_enable[id] = dsc;
 	if (mtk_dp->dsc_enable[id]) {
-		mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
+		mtk_dp_dsc_check_prepare_v2(mtk_dp, id, mtk_con);
 		mtk_dp->prop_dsc_enable[id]->values[0] = 1;
 	} else {
 		mtk_dp->prop_dsc_enable[id]->values[0] = 0;
@@ -1292,9 +1376,7 @@ static int mtk_dp_mst_connector_get_modes(struct drm_connector *connector)
 	struct mtk_dp_con *mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	struct mtk_dp *mtk_dp = mtk_con->mtk_dp;
 	const struct drm_edid *drm_edid;
-	struct mtk_dp_audio_cfg *audio_caps;
 	struct cea_sad *sads;
-	int encoder_id;
 	int ret;
 
 	if (drm_connector_is_unregistered(connector)) {
@@ -1307,12 +1389,12 @@ static int mtk_dp_mst_connector_get_modes(struct drm_connector *connector)
 	drm_edid_connector_update(connector, drm_edid);
 	ret = drm_edid_connector_add_modes(connector);
 
-	/* audio caps */
-	encoder_id = mtk_con->encoder_id;
-	audio_caps = &mtk_dp->info[encoder_id].audio_cur_cfg;
-	audio_caps->sad_count = drm_edid_to_sad(drm_edid_raw(drm_edid), &sads);
+	/* audio caps: stored per connector, copied to info[encoder_id] at enable.
+	 * encoder_id is only valid after a stream has latched its routing, so
+	 * writing it here could poison another connector's stream. */
+	mtk_con->audio_sad_count = drm_edid_to_sad(drm_edid_raw(drm_edid), &sads);
 	kfree(sads);
-	audio_caps->detect_monitor = drm_detect_monitor_audio(drm_edid_raw(drm_edid));
+	mtk_con->audio_detect_monitor = drm_detect_monitor_audio(drm_edid_raw(drm_edid));
 
 	drm_edid_free(drm_edid);
 
@@ -1333,11 +1415,11 @@ static enum drm_mode_status mtk_dp_mst_connector_mode_valid(struct drm_connector
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
 
-	if (mtk_dp->data->mst_encoder_mode_valid && mtk_con->encoder) {
-		mode_status = mtk_dp->data->mst_encoder_mode_valid(mtk_con->encoder_id, mode);
-		if (mode_status != MODE_OK)
-			return mode_status;
-	}
+	/*
+	 * Do not filter by the latched encoder here: a connector whose
+	 * routing is not established yet would silently lose its >3840
+	 * modes. The 5K limit is enforced per encoder in atomic_check.
+	 */
 
 	/* MST only support RGB 8bit now */
 	bpp = mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT);
@@ -1393,6 +1475,8 @@ enum drm_mode_status mtk_dp_mst_encoder_mode_valid_mt8196(u8 encoder_id,
 static struct drm_encoder *mtk_dp_mst_connector_atomic_best_encoder(struct drm_connector *connector,
 								    struct drm_atomic_state *state)
 {
+	struct drm_connector_state *conn_state =
+		drm_atomic_get_new_connector_state(state, connector);
 	struct mtk_dp_con *mtk_con;
 	struct mtk_dp *mtk_dp;
 	struct drm_encoder *enc;
@@ -1401,13 +1485,21 @@ static struct drm_encoder *mtk_dp_mst_connector_atomic_best_encoder(struct drm_c
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
 
+	/*
+	 * Routing already latched at enable: keep returning it so the DRM
+	 * core keeps the connector on the same encoder until it is disabled.
+	 */
 	if (mtk_con->encoder)
 		return mtk_con->encoder;
 
-	/* Fallback: use any available encoder */
+	/* Pure selection: the encoder must support the requested CRTC */
 	for (i = 0; i < DP_ENCODER_NUM; i++) {
 		enc = mtk_dp_mst_get_bridge_encoder(mtk_dp, i);
 		if (!enc)
+			continue;
+
+		if (conn_state->crtc &&
+		    !(enc->possible_crtcs & drm_crtc_mask(conn_state->crtc)))
 			continue;
 
 		if (!mtk_dp_mst_encoder_available(mtk_dp, i))
@@ -1417,8 +1509,6 @@ static struct drm_encoder *mtk_dp_mst_connector_atomic_best_encoder(struct drm_c
 			    "[DPTX] connector[%d] MST best encoder, assigned dp_intf[%d]\n",
 			    mtk_dp_con_id(mtk_dp, mtk_con), i);
 
-		mtk_con->encoder = enc;
-		mtk_con->encoder_id = i;
 		return enc;
 	}
 

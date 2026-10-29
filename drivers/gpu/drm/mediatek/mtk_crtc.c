@@ -171,7 +171,6 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 	struct cmdq_pkt *cmdq_handle;
 	struct cmdq_pkt *old_sec_handle;
 	struct cmdq_sec_data *sec_data;
-	unsigned long ret;
 
 	if (!mtk_crtc->sec_cmdq_client.chan) {
 		dev_err(crtc->dev->dev,
@@ -179,24 +178,26 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 		return;
 	}
 
+	mutex_lock(&mtk_crtc->hw_lock);
+
 	if (!mtk_crtc->sec_on) {
 		DRM_DEV_DEBUG_DRIVER(crtc->dev->dev,
 				     "crtc-%d is already disabled!\n", drm_crtc_index(crtc));
-		return;
+		goto unlock;
 	}
 
 	cmdq_handle = kzalloc(sizeof(*cmdq_handle), GFP_KERNEL);
 	if (!cmdq_handle) {
 		dev_err(crtc->dev->dev, "mtk_crtc %d failed to kzalloc secure cmdq packet\n",
 			drm_crtc_index(&mtk_crtc->base));
-		return;
+		goto unlock;
 	}
 
 	if (cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, cmdq_handle, PAGE_SIZE) < 0) {
 		dev_err(crtc->dev->dev, "mtk_crtc %d failed to create secure cmdq packet\n",
 			drm_crtc_index(&mtk_crtc->base));
 		kfree(cmdq_handle);
-		return;
+		goto unlock;
 	}
 	cmdq_handle->managed = true;
 	init_completion(&cmdq_handle->done);
@@ -205,7 +206,7 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 		dev_err(crtc->dev->dev, "mtk_crtc %d failed to create secure cmdq packet data\n",
 			drm_crtc_index(&mtk_crtc->base));
 		cmdq_pkt_put(cmdq_handle);
-		return;
+		goto unlock;
 	}
 	/* make sure this disable secure layer command won't be dropped */
 	sec_data = (struct cmdq_sec_data *)cmdq_handle->sec_data;
@@ -242,36 +243,32 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 	if (mbox_send_message(mtk_crtc->sec_cmdq_client.chan, cmdq_handle) < 0) {
 		cmdq_pkt_put(cmdq_handle); /* callback ref */
 		cmdq_pkt_put(cmdq_handle); /* drainer ref */
-		return;
+		goto unlock;
 	}
 	mbox_client_txdone(mtk_crtc->sec_cmdq_client.chan, 0);
 
-	/* Wait for sec state to be disabled by cmdq */
-	ret = wait_for_completion_timeout(&cmdq_handle->done, msecs_to_jiffies(500));
-	if (ret == 0) {
-		DRM_WARN("CRTC %d: secure CMDQ completion timeout after 500ms\n",
-			 drm_crtc_index(crtc));
-		/*
-		 * If timeout, flush to abort the pending command and ensure
-		 * callback won't be called after we free cmdq_handle.
-		 */
-		mbox_flush(mtk_crtc->sec_cmdq_client.chan, 2000);
-	}
+	/*
+	 * Wait for the disable packet to finish. No timeout or mbox_flush()
+	 * is needed here: the secure CMDQ mailbox ignores flush and enforces
+	 * its own 1000ms timeout that cancels the task in TEE and signals
+	 * completion.
+	 */
+	wait_for_completion(&cmdq_handle->done);
 	cmdq_pkt_put(cmdq_handle);
 
 	/*
 	 * CMDQ is sequential: the disable packet completing means all prior
 	 * content packets are also done; free sec_cmdq_handle safely here.
 	 */
-	mutex_lock(&mtk_crtc->hw_lock);
 	old_sec_handle = mtk_crtc->sec_cmdq_handle;
 	mtk_crtc->sec_cmdq_handle = NULL;
 	mtk_crtc->sec_on = false;
 	dev_dbg(crtc->dev->dev, "crtc-%d disable secure plane!\n", drm_crtc_index(crtc));
-	mutex_unlock(&mtk_crtc->hw_lock);
 
 	if (old_sec_handle)
 		cmdq_pkt_put(old_sec_handle);
+unlock:
+	mutex_unlock(&mtk_crtc->hw_lock);
 #endif
 }
 
@@ -1268,8 +1265,11 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank,
 
 		if (mbox_send_message(cmdq_client.chan, cmdq_handle) < 0) {
 			mtk_crtc->cmdq_vblank_cnt = 0;
-			if (cmdq_handle->managed)
-				cmdq_pkt_put(cmdq_handle);
+			if (cmdq_handle->managed) {
+				mtk_crtc->sec_cmdq_handle = NULL;
+				cmdq_pkt_put(cmdq_handle); /* callback ref */
+				cmdq_pkt_put(cmdq_handle); /* owner ref */
+			}
 			goto update_config_out;
 		}
 		mbox_client_txdone(cmdq_client.chan, 0);
@@ -1551,12 +1551,13 @@ static void mtk_crtc_wait_cmdq_done(struct mtk_crtc *mtk_crtc)
 	if (!pkt)
 		return;
 
-	if (!wait_for_completion_timeout(&pkt->done, msecs_to_jiffies(500)))
+	if (pkt->managed) {
+		wait_for_completion(&pkt->done);
+		cmdq_pkt_put(pkt);
+	} else if (!wait_for_completion_timeout(&pkt->done, msecs_to_jiffies(500))) {
 		DRM_WARN("CRTC %d: disable CMDQ timeout\n",
 			 drm_crtc_index(&mtk_crtc->base));
-
-	if (pkt->managed)
-		cmdq_pkt_put(pkt);
+	}
 }
 #endif
 

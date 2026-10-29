@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f368ec03_da16f664",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-10-29T08:31:04Z",
+      "side": 1,
+      "message": "We need take cb_mutex for these setups.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 0
+      },
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee87110_6129c183",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-10-29T08:31:04Z",
+      "side": 1,
+      "message": "This function sets `vbuf-\u003epriv \u003d virtio_vb` outside of `cb_mutex` protection. That is inconsistent to what `virtio_video_cmd_resource_queue_cb()` does. So there is a race window which leads to double `v4l2_m2m_buf_done()` call.",
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

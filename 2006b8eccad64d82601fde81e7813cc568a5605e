@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1ea201_ce749fdd",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:24:15Z",
+      "side": 1,
+      "message": "Dropped the drivers/nvme/host/core.c changes in favor of fixing dm-verity (drivers/md/dm-verity-target.c).",
+      "parentUuid": "260e5a24_ab091255",
+      "revId": "2006b8eccad64d82601fde81e7813cc568a5605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c34654_483164d0",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bc22f1_59c98185",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:24:15Z",
+      "side": 1,
+      "message": "Done. I dropped the drivers/nvme/host/core.c changes and updated this CL to fix verity_finish_io() in drivers/md/dm-verity-target.c so failed REQ_RAHEAD bios do not call verity_error() (unless v-\u003ehash_failed is set), matching upstream dm-verity behavior.",
+      "parentUuid": "70c34654_483164d0",
+      "revId": "2006b8eccad64d82601fde81e7813cc568a5605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7370fa37_0cde9434",
@@ -48,6 +84,30 @@
       "writtenOn": "2026-10-26T13:04:30Z",
       "side": 1,
       "message": "I suppose this is for handling the same special case as in nvme_decide_disposition()? If so, this also should be fixed in dm-verity, so that it doesn\u0027t consider failures of such requests as fatal.",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 715,
+        "endChar": 39
+      },
+      "revId": "2006b8eccad64d82601fde81e7813cc568a5605e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c181055_04994c83",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:24:15Z",
+      "side": 1,
+      "message": "Done. Dropped this change in drivers/nvme/host/core.c and fixed dm-verity in drivers/md/dm-verity-target.c instead.",
+      "parentUuid": "7370fa37_0cde9434",
       "range": {
         "startLine": 702,
         "startChar": 0,

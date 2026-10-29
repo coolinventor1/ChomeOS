@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7179634_8824c359",
+        "filename": "drivers/media/virtio/virtio_video_dec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. Set `*cleared \u003d false;` before calling `virtio_video_cmd_queue_clear()` in both `virtio_video_dec_stop_streaming()` and `virtio_video_enc_stop_streaming()`.",
+      "parentUuid": "06a1a5ab_89cd8262",
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7562e66c_537610dd",
@@ -37,6 +55,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50064f3_20ef3571",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. Switched to `vb2_get_buffer(vq, i)`.",
+      "parentUuid": "7562e66c_537610dd",
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bdd5cd6_2d1866b9",
@@ -51,6 +87,24 @@
       "side": 1,
       "message": "Two pre-existing teardown ordering issues in `virtio_video_device_release()` (can be addressed here or in a follow-up CL):\n\n1. `cancel_work_sync(\u0026stream-\u003ework)` at line 1289 runs before `v4l2_m2m_ctx_release(stream-\u003efh.m2m_ctx)` calls `v4l2_m2m_cancel_job()`. If `stream-\u003efh.m2m_ctx` was queued on `m2m_dev-\u003ejob_queue` (`TRANS_QUEUED`) or re-queued when `virtio_video_worker()` calls `v4l2_m2m_job_finish()`, `v4l2_m2m_try_run()` can schedule `\u0026stream-\u003ework` after `cancel_work_sync()` returns. Because `virtio_video_device_job_abort()` calls `v4l2_m2m_job_finish()` immediately without waiting for `stream-\u003ework` and `v4l2_m2m_ctx_release()` only holds `video_dev-\u003elock` (not `stream-\u003evq_mutex`), `virtio_video_worker()` can run concurrently with `virtio_video_queue_release_buffers()` and after `m2m_ctx` and `stream` are freed. (Note that `virtio_video_device_job_abort()` cannot simply call `cancel_work_sync(\u0026stream-\u003ework)` because `VIDIOC_STREAMOFF` calls `job_abort` while holding `stream-\u003evq_mutex`, which `virtio_video_worker()` acquires.)\n\n2. `virtio_video_stream_id_put(vv, stream)` at line 1290 removes `stream-\u003estream_id` from `vv-\u003estream_idr` before `v4l2_m2m_ctx_release()` (which sends `QUEUE_CLEAR` and waits up to 5s) and `virtio_video_cmd_stream_destroy(vv, stream-\u003estream_id)` (line 1299), allowing a concurrent `virtio_video_device_open()` to reallocate the same `stream_id` before `QUEUE_CLEAR` and `STREAM_DESTROY` are sent.",
       "isAi": true,
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea473a0f_177bc04d",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. Updated `virtio_video_device_release()` to:\n1. Call `v4l2_m2m_streamoff()` on both queues under `stream-\u003evq_mutex`, then unlock `stream-\u003evq_mutex` and call `cancel_work_sync(\u0026stream-\u003ework)`, and then call `v4l2_m2m_ctx_release()` under `stream-\u003evq_mutex`.\n2. Call `virtio_video_cmd_stream_destroy()` before `virtio_video_stream_id_put()`, followed by `v4l2_fh_del()` and `v4l2_fh_exit()`.",
+      "parentUuid": "6bdd5cd6_2d1866b9",
       "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -78,6 +132,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "283f8d97_48358ceb",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. `virtio_video_queue_stream_cmd_buffer()` now holds `stream-\u003ecb_mutex` while setting up `vbuf-\u003estream`, `vbuf-\u003epriv`, and `virtio_vb-\u003evbuf`.",
+      "parentUuid": "f368ec03_da16f664",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 0
+      },
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e6e7f95_65b56499",
@@ -92,6 +170,24 @@
       "side": 1,
       "message": "Holding `stream-\u003ecb_mutex` across `virtio_video_buf_done()` introduces a circular lock dependency (`event_mutex -\u003e vq_mutex -\u003e cb_mutex -\u003e event_mutex`):\n\n1. `virtio_video_encoder_cmd()` (`virtio_video_enc.c:339, 375`) acquires `stream-\u003eevent_mutex` and then `src_vq-\u003elock` (`stream-\u003evq_mutex`), and sleeps in `wait_event(vv-\u003ewq, vv-\u003ev4l2_m2m_src_queue_empty)` while holding `stream-\u003eevent_mutex`.\n2. `virtio_video_worker()`, `virtio_video_dec_buf_queue()`, `VIDIOC_STREAMOFF` (`virtio_video_queue_release_buffers()`), and `VIDIOC_REQBUFS` (`virtio_video_buf_cleanup()`) hold `stream-\u003evq_mutex` and acquire `stream-\u003ecb_mutex`.\n3. Here in `virtio_video_cmd_resource_queue_cb()`, `stream-\u003ecb_mutex` is held while calling `virtio_video_buf_done()`, which acquires `stream-\u003eevent_mutex` when `VIRTIO_VIDEO_BUFFER_FLAG_EOS` is set (`virtio_video_device.c:914`).\n\nIn addition to a 3-thread deadlock when `V4L2_ENC_CMD_STOP` runs concurrently with `virtio_video_worker()` / `STREAMOFF` and an EOS completion, a 2-thread deadlock can also occur if `virtio_video_cmd_stream_drain()` (`virtio_video_enc.c:383`) or `virtio_video_event_cb()` (`virtio_video_vq.c:397`) hits `-ENOSPC` in `virtio_video_queue_cmd_buffer_locked()` and sleeps on `vv-\u003ecommandq.ack_queue` while holding `stream-\u003eevent_mutex`, blocking `virtio_video_dequeue_cmd_func()`.\n\nNote that `stream-\u003ecb_mutex` cannot simply be dropped before `virtio_video_buf_done()`, because `cb_mutex` is what prevents `virtio_video_queue_release_buffers()` / `v4l2_m2m_ctx_release()` / `v4l2_fh_exit()` from completing and freeing `virtio_vb` and `stream-\u003efh` while `virtio_video_buf_done()` is still running. Instead, avoid acquiring `stream-\u003eevent_mutex` inside `virtio_video_buf_done()` (or avoid holding `stream-\u003eevent_mutex` across `src_vq-\u003elock`, `wait_event()`, and `virtio_video_cmd_stream_drain()` in `virtio_video_encoder_cmd()`).",
       "isAi": true,
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288bce13_8cf785a2",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. Removed `stream-\u003eevent_mutex` from `virtio_video_buf_done()` and `virtio_video_encoder_cmd()`, and updated `virtio_video_encoder_cmd()` to set `stream-\u003estate \u003d STREAM_STATE_DRAIN` before calling `virtio_video_cmd_stream_drain()` (restoring the previous state on error, matching `virtio_video_decoder_cmd()`).",
+      "parentUuid": "5e6e7f95_65b56499",
       "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +223,42 @@
       "side": 1,
       "message": "Two issues in the command submission / error path here and in `virtio_video_queue_stream_cmd_buffer()`:\n\n1. `virtio_vb-\u003evbuf \u003d vbuf` and `virtio_vb-\u003equeued \u003d true` are published under `stream-\u003ecb_mutex`, `cb_mutex` is unlocked, and then `virtio_video_queue_stream_cmd_buffer()` writes `vbuf-\u003epriv \u003d priv` (line 380) and `vbuf-\u003epriv \u003d NULL` on error (line 385) without holding `stream-\u003ecb_mutex`. If `virtio_video_queue_release_buffers()` or `virtio_video_buf_cleanup()` runs in that window, it locks `cb_mutex`, sees `virtio_vb-\u003evbuf !\u003d NULL`, clears `virtio_vb-\u003evbuf-\u003epriv \u003d NULL` and `virtio_vb-\u003evbuf \u003d NULL`, and completes the buffer with `VB2_BUF_STATE_ERROR`. `virtio_video_queue_stream_cmd_buffer()` can then overwrite `vbuf-\u003epriv \u003d virtio_vb` and submit `vbuf`, causing `virtio_video_cmd_resource_queue_cb()` to call `virtio_video_buf_done()` a second time on a completed or freed buffer. `vbuf-\u003epriv` and `vbuf-\u003estream` should be initialized before (or inside) the initial `cb_mutex` critical section before `virtio_vb-\u003evbuf` is visible, while keeping `virtio_video_queue_cmd_buffer()` outside `cb_mutex` (since `-ENOSPC` sleeps on `vv-\u003ecommandq.ack_queue`).\n\n2. If `virtio_video_queue_cmd_buffer()` returns an error in `virtio_video_queue_stream_cmd_buffer()`, `vbuf` was never queued to the virtqueue and is leaked because `free_vbuf(vv, vbuf)` is not called. Make sure `virtio_vb-\u003evbuf` is cleared under `stream-\u003ecb_mutex` before `free_vbuf()` frees `vbuf`.",
       "isAi": true,
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21db1195_dc87a7d5",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. Moved `vbuf-\u003epriv \u003d virtio_vb`, `virtio_vb-\u003evbuf \u003d vbuf`, and `virtio_vb-\u003equeued \u003d true` into the single `stream-\u003ecb_mutex` critical section inside `virtio_video_queue_stream_cmd_buffer()`.",
+      "parentUuid": "aee87110_6129c183",
+      "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98510229_3dad671a",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-10-29T11:05:52Z",
+      "side": 1,
+      "message": "Done. Consolidated the `stream-\u003ecb_mutex` critical section inside `virtio_video_queue_stream_cmd_buffer()` so `vbuf-\u003estream`, `vbuf-\u003epriv`, `virtio_vb-\u003evbuf`, and `virtio_vb-\u003equeued` are initialized under `stream-\u003ecb_mutex` before `virtio_video_queue_cmd_buffer()`, and on error `virtio_vb-\u003evbuf` and `vbuf-\u003epriv` are cleared under `stream-\u003ecb_mutex` before calling `free_vbuf(vv, vbuf)`.",
+      "parentUuid": "01c6837a_c670dbfc",
       "revId": "5c0d190ba1e0842950fc503e5ddadde55c3c7be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

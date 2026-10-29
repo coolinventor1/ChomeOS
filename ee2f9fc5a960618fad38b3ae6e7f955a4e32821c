@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8976429f_dc87260e",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:30Z",
+      "side": 1,
+      "message": "Done. I updated nvme_pci_recover_link() to first try power-cycling (D3cold -\u003e D0) and restoring only the NVMe endpoint via nvme_pci_restore_and_check() (checking pci_device_is_present(pdev) before calling pci_restore_state(pdev) so pdev-\u003estate_saved is preserved if the link is still down). Only if endpoint-only recovery fails do we fall back to resetting/power-cycling the upstream bridge.",
+      "parentUuid": "2f487c00_8713292d",
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722e35a3_121d2f17",
@@ -32,6 +50,24 @@
       "side": 1,
       "message": "In `nvme_pci_recover_link()`, after `pci_restore_state(pdev)`, `pci_disable_device(pdev)` + `pci_enable_device_mem(pdev)` + `pci_set_master(pdev)` are called. Please verify that `dev-\u003ebar` (mapped earlier via `ioremap`) remains valid across the secondary bus reset and D3cold-\u003eD0 transition if the bridge re-enumerates BAR windows.",
       "isAi": true,
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4b65d8_fdced51c",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:30Z",
+      "side": 1,
+      "message": "Verified: dev-\u003ebar is ioremap()-ed once in nvme_dev_map() from pci_resource_start(pdev, 0). Neither pci_bridge_secondary_bus_reset() nor pci_platform_power_transition() re-enumerates the bus or modifies pdev-\u003eresource[0].start or bridge memory windows; the reset only clears the endpoint\u0027s BAR0 register in config space, and pci_restore_state(pdev) restores the original BAR0 address matching dev-\u003ebar (same pattern as nvme_slot_reset()).",
+      "parentUuid": "722e35a3_121d2f17",
       "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +108,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29bcb291_93e4be94",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:30Z",
+      "side": 1,
+      "message": "Done. Switched to PCI_POSSIBLE_ERROR(csts) and dev_warn_ratelimited().",
+      "parentUuid": "62b86ad1_1b10c01a",
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8ceec0_66b58ca3",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:30Z",
+      "side": 1,
+      "message": "Done. Added logging of csts when nvme_pci_recover_link() fails.",
+      "parentUuid": "2b9c8f8c_bcee82d2",
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2177c14_43646e88",
@@ -85,6 +157,30 @@
       "writtenOn": "2026-10-26T13:36:45Z",
       "side": 1,
       "message": "This still feels shady to me - pdev-\u003eerror_state is an internal field of the structure and the fact that pci_dev_set_io_state() is not exported to random drivers means that we shouldn\u0027t be touching it here. Is it really necessary? Any chance some existing PCI operations invoked in nvme_pci_recover_link() would already reset it?",
+      "range": {
+        "startLine": 2694,
+        "startChar": 0,
+        "endLine": 2699,
+        "endChar": 44
+      },
+      "revId": "ee2f9fc5a960618fad38b3ae6e7f955a4e32821c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97dc818_73fdf0a7",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:30Z",
+      "side": 1,
+      "message": "Done. I removed the pdev-\u003eerror_state manipulation from nvme_pci_enable() and verified it is not needed (when AER is active, nvme_timeout() returns BLK_EH_RESET_TIMER and pcie_do_recovery() clears error_state; in the non-AER link-drop path, error_state remains pci_channel_io_normal).",
+      "parentUuid": "e2177c14_43646e88",
       "range": {
         "startLine": 2694,
         "startChar": 0,

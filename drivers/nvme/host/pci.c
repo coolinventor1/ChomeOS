@@ -1417,6 +1417,11 @@ static enum blk_eh_timer_return nvme_timeout(struct request *req)
 		nvme_change_ctrl_state(&dev->ctrl, NVME_CTRL_DELETING);
 		fallthrough;
 	case NVME_CTRL_DELETING:
+		/* Guard admin/IO queue teardown against concurrent tagset free */
+		if (!nvmeq->tags) {
+			nvme_req(req)->flags |= NVME_REQ_CANCELLED;
+			return BLK_EH_DONE;
+		}
 		dev_warn_ratelimited(dev->ctrl.device,
 			 "I/O %d QID %d timeout, disable controller\n",
 			 req->tag, nvmeq->qid);

@@ -183,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33c3b82_bcd57cc8",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:26Z",
+      "side": 1,
+      "message": "Dropped the drivers/nvme/host/core.c changes in https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639 and moved the fix to dm-verity (drivers/md/dm-verity-target.c) per your and Sarthak\u0027s feedback.",
+      "parentUuid": "d028326f_d1d1ff15",
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d35049c_8f347381",
@@ -374,6 +392,30 @@
       "side": 1,
       "message": "mpath \u003d\u003d multi-path for NVMe devices to route requests to (not applicable for CrOS)\n\nI agree with Tomasz: its sort of upto the filesystem/block layer to decide whether to retry or not. For dm-verity the policy can be decided at the driver level.\n\nUpstream dm-verity seems to actually handle this, perhaps we can backport that patch? https://elixir.bootlin.com/linux/v7.3/source/drivers/md/dm-verity-target.c#L624",
       "parentUuid": "364b6466_3d772895",
+      "range": {
+        "startLine": 694,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 39
+      },
+      "revId": "31a911e02645a53bcca15121aa65df260c54a5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f0c4f0_5094d4c3",
+        "filename": "drivers/nvme/host/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-10-29T06:22:26Z",
+      "side": 1,
+      "message": "Thanks Sarthak and Tomasz! I updated https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8656639 to drop the nvme-core changes and instead fix verity_finish_io() in drivers/md/dm-verity-target.c to ignore transient I/O errors on REQ_RAHEAD bios.",
+      "parentUuid": "b206dac8_1cec94b5",
       "range": {
         "startLine": 694,
         "startChar": 0,

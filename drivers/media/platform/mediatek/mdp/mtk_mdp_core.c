@@ -224,6 +224,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 
 	mutex_init(&mdp->lock);
 	mutex_init(&mdp->vpulock);
+	spin_lock_init(&mdp->ctx_lock);
 
 	/* Old dts had the components as child nodes */
 	node = of_get_next_child(dev->of_node, NULL);

@@ -707,6 +707,8 @@ static int ivpu_mmu_cd_add(struct ivpu_device *vdev, u32 ssid, u64 cd_dma)
 	if (ssid > IVPU_MMU_CDTAB_ENT_COUNT)
 		return -EINVAL;
 
+	mutex_lock(&mmu->lock);
+
 	entry = cdtab->base + (ssid * IVPU_MMU_CDTAB_ENT_SIZE);
 
 	if (cd_dma != 0) {
@@ -744,13 +746,21 @@ static int ivpu_mmu_cd_add(struct ivpu_device *vdev, u32 ssid, u64 cd_dma)
 	ivpu_dbg(vdev, MMU, "CDTAB %s entry (SSID=%u, dma=%pad): 0x%llx, 0x%llx, 0x%llx, 0x%llx\n",
 		 cd_dma ? "write" : "clear", ssid, &cd_dma, cd[0], cd[1], cd[2], cd[3]);
 
-	mutex_lock(&mmu->lock);
-	if (!mmu->on)
+	if (!mmu->on) {
+		if (!cd_dma)
+			ret = -EIO;
 		goto unlock;
+	}
 
 	ret = ivpu_mmu_cmdq_write_cfgi_all(vdev);
 	if (ret)
 		goto unlock;
+
+	if (!cd_dma) {
+		ret = ivpu_mmu_cmdq_write_tlbi_nh_asid(vdev, ssid);
+		if (ret)
+			goto unlock;
+	}
 
 	ret = ivpu_mmu_cmdq_sync(vdev);
 unlock:
@@ -779,7 +789,7 @@ static int ivpu_mmu_cd_add_user(struct ivpu_device *vdev, u32 ssid, dma_addr_t c
 	}
 
 	ret = ivpu_mmu_cd_add(vdev, ssid, cd_dma);
-	if (ret)
+	if (ret && ret != -EIO)
 		ivpu_err(vdev, "Failed to add CD entry SSID=%u: %d\n", ssid, ret);
 
 	return ret;
@@ -797,6 +807,8 @@ int ivpu_mmu_init(struct ivpu_device *vdev)
 	ret = drmm_mutex_init(&vdev->drm, &mmu->lock);
 	if (ret)
 		return ret;
+
+	INIT_LIST_HEAD(&mmu->deferred_pgtables);
 
 	ret = ivpu_mmu_structs_alloc(vdev);
 	if (ret)
@@ -970,7 +982,7 @@ int ivpu_mmu_set_pgtable(struct ivpu_device *vdev, int ssid, struct ivpu_mmu_pgt
 	return ivpu_mmu_cd_add_user(vdev, ssid, pgtable->pgd_dma);
 }
 
-void ivpu_mmu_clear_pgtable(struct ivpu_device *vdev, int ssid)
+int ivpu_mmu_clear_pgtable(struct ivpu_device *vdev, int ssid)
 {
-	ivpu_mmu_cd_add_user(vdev, ssid, 0); /* 0 will clear CD entry */
+	return ivpu_mmu_cd_add_user(vdev, ssid, 0); /* 0 will clear CD entry */
 }

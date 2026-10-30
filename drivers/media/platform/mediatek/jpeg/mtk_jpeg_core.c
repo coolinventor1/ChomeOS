@@ -11,6 +11,7 @@
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/kernel.h>
+#include <linux/math64.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
@@ -289,6 +290,21 @@ static int mtk_jpeg_try_fmt_mplane(struct v4l2_pix_format_mplane *pix_mp,
 			       MTK_JPEG_MIN_HEIGHT, MTK_JPEG_MAX_HEIGHT);
 	pix_mp->width = clamp(round_up(pix_mp->width, fmt->h_align),
 			      MTK_JPEG_MIN_WIDTH, MTK_JPEG_MAX_WIDTH);
+
+	/*
+	 * sizeimage is a u32 in the uAPI.  Width and height are each clamped
+	 * to 65535, so for the packed formats the plane size does not fit;
+	 * wrapping it would size the plane far below what the hardware is
+	 * programmed to walk.  Lower the height until every plane fits.
+	 */
+	for (i = 0; i < fmt->colplanes; i++) {
+		u32 stride = pix_mp->width * fmt->h_sample[i] / 4;
+		u64 max_h = div_u64((u64)U32_MAX * 4,
+				    stride * fmt->v_sample[i]);
+
+		if (pix_mp->height > max_h)
+			pix_mp->height = max_h;
+	}
 
 	for (i = 0; i < fmt->colplanes; i++) {
 		struct v4l2_plane_pix_format *pfmt = &pix_mp->plane_fmt[i];

@@ -681,14 +681,36 @@ static int mtk_jpeg_buf_prepare(struct vb2_buffer *vb)
 	struct mtk_jpeg_ctx *ctx = vb2_get_drv_priv(vb->vb2_queue);
 	struct mtk_jpeg_q_data *q_data = NULL;
 	struct v4l2_plane_pix_format plane_fmt = {};
+	bool enc_src;
 	int i;
 
 	q_data = mtk_jpeg_get_q_data(ctx, vb->vb2_queue->type);
 	if (!q_data)
 		return -EINVAL;
 
+	enc_src = ctx->jpeg->variant->cap_q_default_fourcc == V4L2_PIX_FMT_JPEG &&
+		  vb->vb2_queue->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+
 	for (i = 0; i < q_data->fmt->colplanes; i++) {
 		plane_fmt = q_data->pix_mp.plane_fmt[i];
+
+		/*
+		 * mtk_jpeg_set_enc_src() advances the source DMA base by
+		 * data_offset, but the encoder still programs a full-frame
+		 * read window, so a non-zero offset makes the hardware read
+		 * past the end of the plane.  This also rejects a plane that
+		 * is too small for the negotiated geometry.
+		 */
+		if (enc_src &&
+		    (u64)vb->planes[i].data_offset + plane_fmt.sizeimage >
+		    vb2_plane_size(vb, i)) {
+			v4l2_err(&ctx->jpeg->v4l2_dev,
+				 "plane %d too small for offset %u + sizeimage %u\n",
+				 i, vb->planes[i].data_offset,
+				 plane_fmt.sizeimage);
+			return -EINVAL;
+		}
+
 		if (ctx->enable_exif &&
 		    q_data->fmt->fourcc == V4L2_PIX_FMT_JPEG)
 			vb2_set_plane_payload(vb, i, plane_fmt.sizeimage +

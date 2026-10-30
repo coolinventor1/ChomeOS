@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981d9f0d_abade5d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-10-30T08:02:08Z",
+      "side": 1,
+      "message": "For this one (not MTK platform specific), I think we should also upload this to Arm\u0027s site to get merged in upstream",
+      "revId": "5f6d66ad6224ee9f174dfc388836b6d7e4ef71b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

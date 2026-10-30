@@ -99,6 +99,42 @@ static void ivpu_mmu_pgtables_free(struct ivpu_device *vdev, struct ivpu_mmu_pgt
 	ivpu_mmu_pgtable_free(vdev, pgtable->pgd_dma_ptr, pgtable->pgd_dma);
 }
 
+static void ivpu_mmu_pgtables_defer_free(struct ivpu_device *vdev,
+					 struct ivpu_mmu_pgtable *pgtable)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *deferred;
+
+	deferred = kmemdup(pgtable, sizeof(*pgtable), GFP_KERNEL);
+	memset(pgtable, 0, sizeof(*pgtable));
+	if (drm_WARN_ON(&vdev->drm, !deferred))
+		return;
+
+	mutex_lock(&mmu->lock);
+	list_add_tail(&deferred->node, &mmu->deferred_pgtables);
+	mutex_unlock(&mmu->lock);
+}
+
+void ivpu_mmu_pgtables_free_deferred(struct ivpu_device *vdev)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *pgtable, *tmp;
+	LIST_HEAD(free_list);
+
+	if (!mmu || !mmu->deferred_pgtables.next)
+		return;
+
+	mutex_lock(&mmu->lock);
+	list_splice_init(&mmu->deferred_pgtables, &free_list);
+	mutex_unlock(&mmu->lock);
+
+	list_for_each_entry_safe(pgtable, tmp, &free_list, node) {
+		list_del(&pgtable->node);
+		ivpu_mmu_pgtables_free(vdev, pgtable);
+		kfree(pgtable);
+	}
+}
+
 static u64*
 ivpu_mmu_ensure_pud(struct ivpu_device *vdev, struct ivpu_mmu_pgtable *pgtable, int pgd_idx)
 {
@@ -506,6 +542,15 @@ void ivpu_mmu_user_context_fini(struct ivpu_device *vdev, struct ivpu_mmu_contex
 {
 	drm_WARN_ON(&vdev->drm, !ctx->id);
 
-	ivpu_mmu_clear_pgtable(vdev, ctx->id);
+	if (ivpu_mmu_clear_pgtable(vdev, ctx->id)) {
+		if (drm_WARN_ON(&vdev->drm, !ctx->pgtable.pgd_dma_ptr))
+			return;
+
+		mutex_destroy(&ctx->lock);
+		ivpu_mmu_pgtables_defer_free(vdev, &ctx->pgtable);
+		drm_mm_takedown(&ctx->mm);
+		return;
+	}
+
 	ivpu_mmu_context_fini(vdev, ctx);
 }

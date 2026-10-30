@@ -301,6 +301,10 @@ static int mtk_mdp_try_crop(struct mtk_mdp_ctx *ctx, u32 type,
 		align_h = 1;
 		min_w = 64;
 		min_h = 32;
+		if (min_w > max_w)
+			min_w = max_w;
+		if (min_h > max_h)
+			min_h = max_h;
 	} else {
 		align_w = variant->pix_align->target_w;
 		align_h = variant->pix_align->target_h;

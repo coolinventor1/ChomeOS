@@ -338,7 +338,13 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
 
 	if (!pm_runtime_status_suspended(vdev->drm.dev)) {
 		ivpu_prepare_for_reset(vdev);
-		ivpu_hw_reset(vdev);
+		if (ivpu_hw_reset(vdev)) {
+			ivpu_err(vdev, "Failed to reset HW, powering down\n");
+			if (!ivpu_hw_power_down(vdev))
+				ivpu_mmu_pgtables_free_deferred(vdev);
+		} else {
+			ivpu_mmu_pgtables_free_deferred(vdev);
+		}
 	}
 
 	ivpu_dbg(vdev, PM, "Pre-reset done.\n");

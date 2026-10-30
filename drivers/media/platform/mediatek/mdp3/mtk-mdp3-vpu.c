@@ -87,6 +87,19 @@ static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 	 */
 	param = vpu->work;
 
+	mutex_lock(vpu->lock);
+	/*
+	 * A request that timed out is abandoned but the firmware may still
+	 * answer it, and that answer must not be taken for the reply to
+	 * whatever request is outstanding now.  Only the context named by the
+	 * transaction we are waiting for may consume the ack.
+	 */
+	if ((struct mdp_vpu_ctx *)(unsigned long)param->drv_data !=
+	    vpu->cur_ctx) {
+		mutex_unlock(vpu->lock);
+		return;
+	}
+
 	if (param->state) {
 		struct mdp_dev *mdp = vpu_to_mdp(vpu);
 
@@ -94,6 +107,7 @@ static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 	}
 	vpu->status = param->state;
 	complete(&vpu->ipi_acked);
+	mutex_unlock(vpu->lock);
 }
 
 int mdp_vpu_register(struct mdp_dev *mdp)
@@ -149,6 +163,12 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 		dev_dbg(&mdp->pdev->dev, "vpu scp is NULL");
 		return -EINVAL;
 	}
+	/*
+	 * Drop any leftover completion from a previous request so the wait
+	 * below can only be satisfied by the reply to this one.
+	 */
+	reinit_completion(&vpu->ipi_acked);
+
 	ret = scp_ipi_send(vpu->scp, id, buf, len, 2000);
 
 	if (ret) {
@@ -307,6 +327,7 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 	struct mdp_vpu_dev *vpu = ctx->vpu_dev;
 	struct mdp_dev *mdp = vpu_to_mdp(vpu);
 	struct img_sw_addr addr;
+	int ret;
 
 	if (!ctx->vpu_dev->work || !ctx->vpu_dev->work_addr) {
 		if (mdp_vpu_shared_mem_alloc(vpu)) {
@@ -323,6 +344,23 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 	memcpy((void *)ctx->vpu_dev->work, param, sizeof(*param));
 	addr.pa = ctx->vpu_dev->work_addr;
 	addr.va = (uintptr_t)ctx->vpu_dev->work;
-	return mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
-		&addr, sizeof(addr));
+
+	/*
+	 * Publish the context that owns the request about to be sent.
+	 * mdp_vpu_sendmsg() is synchronous and its callers are serialized, so
+	 * at most one FRAME request is outstanding at any time.
+	 */
+	mutex_lock(vpu->lock);
+	vpu->cur_ctx = ctx;
+	mutex_unlock(vpu->lock);
+
+	ret = mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
+			      &addr, sizeof(addr));
+
+	/* The request is over, whether it succeeded or timed out. */
+	mutex_lock(vpu->lock);
+	vpu->cur_ctx = NULL;
+	mutex_unlock(vpu->lock);
+
+	return ret;
 }

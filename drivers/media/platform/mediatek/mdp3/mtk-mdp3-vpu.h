@@ -47,6 +47,8 @@ struct mdp_config_pool {
 	struct img_config	configs[MDP_CONFIG_POOL_SIZE];
 };
 
+struct mdp_vpu_ctx;
+
 struct mdp_vpu_dev {
 	/* synchronization protect for accessing vpu working buffer info */
 	struct mutex		*lock;
@@ -57,6 +59,8 @@ struct mdp_vpu_dev {
 	size_t			work_size;
 	struct mdp_config_pool	*pool;
 	u32			status;
+	/* context owning the outstanding SCP_IPI_MDP_FRAME request, or NULL */
+	struct mdp_vpu_ctx	*cur_ctx;
 };
 
 struct mdp_vpu_ctx {

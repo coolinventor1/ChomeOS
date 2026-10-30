@@ -444,7 +444,24 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		dev_err(dev, "mdp_path_config error\n");
 		goto err_cmdq_data;
 	}
-	cmdq_pkt_finalize(&cmd->pkt);
+
+	/*
+	 * The amount of command buffer a configuration needs is decided by
+	 * the SCP, so the packet can run past the buffer that was allocated
+	 * and mapped for it; the appends report that, but the errors used to
+	 * be discarded.  Do not hand a packet we cannot map to the GCE.
+	 */
+	ret = cmdq_pkt_finalize(&cmd->pkt);
+	if (ret) {
+		dev_err(dev, "cmdq pkt finalize fail %d\n", ret);
+		goto err_cmdq_data;
+	}
+	if (cmd->pkt.cmd_buf_size > cmd->pkt.buf_size) {
+		dev_err(dev, "cmdq pkt %zu bytes exceeds buffer %zu\n",
+			cmd->pkt.cmd_buf_size, cmd->pkt.buf_size);
+		ret = -ENOSPC;
+		goto err_cmdq_data;
+	}
 
 	for (i = 0; i < param->config->num_components; i++)
 		memcpy(&comps[i], path->comps[i].comp,

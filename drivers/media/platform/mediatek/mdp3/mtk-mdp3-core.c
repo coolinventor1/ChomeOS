@@ -174,6 +174,7 @@ void mdp_video_device_release(struct video_device *vdev)
 
 	mdp_vpu_shared_mem_free(&mdp->vpu);
 	v4l2_m2m_release(mdp->m2m_dev);
+	video_device_release(mdp->m2m_vdev);
 	kfree(mdp);
 }
 
@@ -299,7 +300,13 @@ static int mdp_remove(struct platform_device *pdev)
 {
 	struct mdp_dev *mdp = platform_get_drvdata(pdev);
 
+	/*
+	 * Unregister the v4l2 device first: taking the video node down runs
+	 * mdp_video_device_release(), which frees mdp and would otherwise
+	 * leave v4l2_dev pointing at freed memory.
+	 */
 	v4l2_device_unregister(&mdp->v4l2_dev);
+	mdp_m2m_device_unregister(mdp);
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
 	return 0;

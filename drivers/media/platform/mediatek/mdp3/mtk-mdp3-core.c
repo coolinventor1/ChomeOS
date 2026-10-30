@@ -183,6 +183,7 @@ static int mdp_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mdp_dev *mdp;
 	struct platform_device *mm_pdev;
+	struct cmdq_client_reg mmsys_reg;
 	int ret, i;
 
 	mdp = kzalloc(sizeof(*mdp), GFP_KERNEL);
@@ -200,6 +201,18 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_return;
 	}
 	mdp->mdp_mmsys = &mm_pdev->dev;
+
+	/*
+	 * The MMSYS subsystem is the only one the pipeline's mux settings may
+	 * target; take its CMDQ subsystem identifier from the device tree
+	 * rather than from anything the SCP can influence.
+	 */
+	ret = cmdq_dev_get_client_reg(mdp->mdp_mmsys, &mmsys_reg, 0);
+	if (ret) {
+		dev_err(dev, "Failed to get MMSYS gce-client-reg %d\n", ret);
+		goto err_return;
+	}
+	mdp->mmsys_subsys = mmsys_reg.subsys;
 
 	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MUTEX);
 	if (WARN_ON(!mm_pdev)) {

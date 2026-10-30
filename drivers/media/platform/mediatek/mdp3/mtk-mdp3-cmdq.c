@@ -144,6 +144,32 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 	return 0;
 }
 
+/*
+ * The mux settings, including the subsystem each one targets, are produced
+ * by the SCP and arrive through shared memory, so they are no more
+ * trustworthy than any other data the firmware sends.  GCE writes are not
+ * arbitrated by the IOMMU, so relaying an unchecked (subsystem, offset)
+ * pair lets compromised firmware reach any register of any subsystem --
+ * the SMI and IOMMU controls in particular.  MDP muxes live in MMSYS, whose
+ * CMDQ subsystem the driver took from its own device tree node, so drop
+ * anything aimed elsewhere.
+ */
+static int mdp_mux_set_write(struct mdp_cmdq_cmd *cmd, struct mdp_path *path,
+			     const struct img_mux *set, u32 value)
+{
+	struct mdp_dev *mdp = path->mdp_dev;
+
+	if (set->subsys_id != mdp->mmsys_subsys) {
+		dev_err(&mdp->pdev->dev,
+			"Reject mux set for subsys %u ofst %#x\n",
+			set->subsys_id, set->reg);
+		return -EINVAL;
+	}
+
+	return cmdq_pkt_write_mask(&cmd->pkt, mdp->mmsys_subsys, set->reg,
+				   value, 0xFFFFFFFF);
+}
+
 static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 				  struct mdp_path *path, u32 count)
 {
@@ -161,8 +187,9 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		cmdq_pkt_write_mask(&cmd->pkt, set->subsys_id, set->reg,
-				    set->value, 0xFFFFFFFF);
+		ret = mdp_mux_set_write(cmd, path, set, set->value);
+		if (ret)
+			return ret;
 	}
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
@@ -196,8 +223,9 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Disable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		cmdq_pkt_write_mask(&cmd->pkt, set->subsys_id, set->reg,
-				    0, 0xFFFFFFFF);
+		ret = mdp_mux_set_write(cmd, path, set, 0);
+		if (ret)
+			return ret;
 	}
 
 	return 0;

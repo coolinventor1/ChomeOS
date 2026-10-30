@@ -219,6 +219,9 @@ int ivpu_hw_reset(struct ivpu_device *vdev)
 		ret = -EIO;
 	}
 
+	if (!ret)
+		ivpu_mmu_pgtables_free_deferred(vdev);
+
 	return ret;
 }
 
@@ -240,6 +243,9 @@ int ivpu_hw_power_down(struct ivpu_device *vdev)
 		ivpu_err(vdev, "Failed to enter D0I3\n");
 		ret = -EIO;
 	}
+
+	if (!ret)
+		ivpu_mmu_pgtables_free_deferred(vdev);
 
 	return ret;
 }

@@ -20,6 +20,7 @@ struct ivpu_mmu_pgtable {
 	u64		*pud_ptrs[IVPU_MMU_PGTABLE_ENTRIES];
 	u64		*pgd_dma_ptr;
 	dma_addr_t	pgd_dma;
+	struct list_head node;
 };
 
 struct ivpu_mmu_context {
@@ -38,6 +39,7 @@ int ivpu_mmu_reserved_context_init(struct ivpu_device *vdev);
 void ivpu_mmu_reserved_context_fini(struct ivpu_device *vdev);
 
 void ivpu_mmu_user_context_mark_invalid(struct ivpu_device *vdev, u32 ssid);
+void ivpu_mmu_pgtables_free_deferred(struct ivpu_device *vdev);
 
 int ivpu_mmu_context_insert_node(struct ivpu_mmu_context *ctx, const struct ivpu_addr_range *range,
 				 u64 size, struct drm_mm_node *node);

@@ -130,6 +130,42 @@ static void ivpu_mmu_pgtables_free(struct ivpu_device *vdev, struct ivpu_mmu_pgt
 	pgtable->pgd_dma = 0;
 }
 
+static void ivpu_mmu_pgtables_defer_free(struct ivpu_device *vdev,
+					 struct ivpu_mmu_pgtable *pgtable)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *deferred;
+
+	deferred = kmemdup(pgtable, sizeof(*pgtable), GFP_KERNEL);
+	memset(pgtable, 0, sizeof(*pgtable));
+	if (drm_WARN_ON(&vdev->drm, !deferred))
+		return;
+
+	mutex_lock(&mmu->lock);
+	list_add_tail(&deferred->node, &mmu->deferred_pgtables);
+	mutex_unlock(&mmu->lock);
+}
+
+void ivpu_mmu_pgtables_free_deferred(struct ivpu_device *vdev)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *pgtable, *tmp;
+	LIST_HEAD(free_list);
+
+	if (!mmu || !mmu->deferred_pgtables.next)
+		return;
+
+	mutex_lock(&mmu->lock);
+	list_splice_init(&mmu->deferred_pgtables, &free_list);
+	mutex_unlock(&mmu->lock);
+
+	list_for_each_entry_safe(pgtable, tmp, &free_list, node) {
+		list_del(&pgtable->node);
+		ivpu_mmu_pgtables_free(vdev, pgtable);
+		kfree(pgtable);
+	}
+}
+
 static u64*
 ivpu_mmu_ensure_pgd(struct ivpu_device *vdev, struct ivpu_mmu_pgtable *pgtable)
 {
@@ -580,13 +616,18 @@ void ivpu_mmu_context_init(struct ivpu_device *vdev, struct ivpu_mmu_context *ct
 
 void ivpu_mmu_context_fini(struct ivpu_device *vdev, struct ivpu_mmu_context *ctx)
 {
+	int ret = 0;
+
 	if (ctx->is_cd_valid) {
-		ivpu_mmu_cd_clear(vdev, ctx->id);
+		ret = ivpu_mmu_cd_clear(vdev, ctx->id);
 		ctx->is_cd_valid = false;
 	}
 
 	mutex_destroy(&ctx->lock);
-	ivpu_mmu_pgtables_free(vdev, &ctx->pgtable);
+	if (ret)
+		ivpu_mmu_pgtables_defer_free(vdev, &ctx->pgtable);
+	else
+		ivpu_mmu_pgtables_free(vdev, &ctx->pgtable);
 	drm_mm_takedown(&ctx->mm);
 }
 
@@ -627,7 +668,13 @@ unlock:
 
 void ivpu_mmu_reserved_context_fini(struct ivpu_device *vdev)
 {
-	ivpu_mmu_cd_clear(vdev, vdev->rctx.id);
+	if (ivpu_mmu_cd_clear(vdev, vdev->rctx.id)) {
+		mutex_destroy(&vdev->rctx.lock);
+		ivpu_mmu_pgtables_defer_free(vdev, &vdev->rctx.pgtable);
+		drm_mm_takedown(&vdev->rctx.mm);
+		return;
+	}
+
 	ivpu_mmu_context_fini(vdev, &vdev->rctx);
 }
 

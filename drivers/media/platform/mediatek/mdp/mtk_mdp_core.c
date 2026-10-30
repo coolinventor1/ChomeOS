@@ -121,10 +121,12 @@ static void mtk_mdp_wdt_worker(struct work_struct *work)
 
 	mtk_mdp_err("Watchdog timeout");
 
+	mutex_lock(&mdp->lock);
 	list_for_each_entry(ctx, &mdp->ctx_list, list) {
 		mtk_mdp_dbg(0, "[%d] Change as state error", ctx->id);
 		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_CTX_ERROR);
 	}
+	mutex_unlock(&mdp->lock);
 }
 
 static void mtk_mdp_reset_handler(void *priv)

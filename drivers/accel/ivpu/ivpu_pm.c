@@ -18,6 +18,7 @@
 #include "ivpu_job.h"
 #include "ivpu_jsm_msg.h"
 #include "ivpu_mmu.h"
+#include "ivpu_mmu_context.h"
 #include "ivpu_ms.h"
 #include "ivpu_pm.h"
 #include "ivpu_trace.h"
@@ -331,7 +332,8 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
 	pm_runtime_get_sync(vdev->drm.dev);
 	down_write(&vdev->pm->reset_lock);
 	ivpu_prepare_for_reset(vdev);
-	ivpu_hw_reset(vdev);
+	if (!ivpu_hw_reset(vdev))
+		ivpu_mmu_pgtables_free_deferred(vdev);
 	ivpu_pm_prepare_cold_boot(vdev);
 	ivpu_jobs_abort_all(vdev);
 	ivpu_ms_cleanup_all(vdev);

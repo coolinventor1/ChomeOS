@@ -42,8 +42,10 @@ static void mdp_vpu_ipi_handle_init_ack(void *data, unsigned int len,
 					void *priv)
 {
 	struct mdp_ipi_init_msg *msg = (struct mdp_ipi_init_msg *)data;
-	struct mdp_vpu_dev *vpu =
-		(struct mdp_vpu_dev *)(unsigned long)msg->drv_data;
+	struct mdp_vpu_dev *vpu = priv;
+
+	if (!vpu || len < sizeof(*msg))
+		return;
 
 	if (!vpu->work_size)
 		vpu->work_size = msg->work_size;
@@ -56,8 +58,10 @@ static void mdp_vpu_ipi_handle_deinit_ack(void *data, unsigned int len,
 					  void *priv)
 {
 	struct mdp_ipi_deinit_msg *msg = (struct mdp_ipi_deinit_msg *)data;
-	struct mdp_vpu_dev *vpu =
-		(struct mdp_vpu_dev *)(unsigned long)msg->drv_data;
+	struct mdp_vpu_dev *vpu = priv;
+
+	if (!vpu || len < sizeof(*msg))
+		return;
 
 	vpu->status = msg->status;
 	complete(&vpu->ipi_acked);
@@ -66,19 +70,30 @@ static void mdp_vpu_ipi_handle_deinit_ack(void *data, unsigned int len,
 static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 					 void *priv)
 {
-	struct img_sw_addr *addr = (struct img_sw_addr *)data;
-	struct img_ipi_frameparam *param =
-		(struct img_ipi_frameparam *)(unsigned long)addr->va;
-	struct mdp_vpu_ctx *ctx =
-		(struct mdp_vpu_ctx *)(unsigned long)param->drv_data;
+	struct mdp_vpu_dev *vpu = priv;
+	struct img_ipi_frameparam *param;
+
+	if (!vpu)
+		return;
+
+	/*
+	 * The message carries back nothing but a pointer to the frame
+	 * parameters, and the parameters carry a pointer to the vpu context.
+	 * Both are values the firmware is free to choose, so following either
+	 * one hands firmware-controlled data to the kernel as a pointer.  The
+	 * kernel's own copy of the parameters lives in the shared working
+	 * buffer, which the firmware updates in place, so read the result
+	 * from there.
+	 */
+	param = vpu->work;
 
 	if (param->state) {
-		struct mdp_dev *mdp = vpu_to_mdp(ctx->vpu_dev);
+		struct mdp_dev *mdp = vpu_to_mdp(vpu);
 
 		dev_err(&mdp->pdev->dev, "VPU MDP failure:%d\n", param->state);
 	}
-	ctx->vpu_dev->status = param->state;
-	complete(&ctx->vpu_dev->ipi_acked);
+	vpu->status = param->state;
+	complete(&vpu->ipi_acked);
 }
 
 int mdp_vpu_register(struct mdp_dev *mdp)
@@ -88,19 +103,19 @@ int mdp_vpu_register(struct mdp_dev *mdp)
 	struct device *dev = &mdp->pdev->dev;
 
 	err = scp_ipi_register(scp, SCP_IPI_MDP_INIT,
-			       mdp_vpu_ipi_handle_init_ack, NULL);
+			       mdp_vpu_ipi_handle_init_ack, &mdp->vpu);
 	if (err) {
 		dev_err(dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_init;
 	}
 	err = scp_ipi_register(scp, SCP_IPI_MDP_DEINIT,
-			       mdp_vpu_ipi_handle_deinit_ack, NULL);
+			       mdp_vpu_ipi_handle_deinit_ack, &mdp->vpu);
 	if (err) {
 		dev_err(dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_deinit;
 	}
 	err = scp_ipi_register(scp, SCP_IPI_MDP_FRAME,
-			       mdp_vpu_ipi_handle_frame_ack, NULL);
+			       mdp_vpu_ipi_handle_frame_ack, &mdp->vpu);
 	if (err) {
 		dev_err(dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_frame;

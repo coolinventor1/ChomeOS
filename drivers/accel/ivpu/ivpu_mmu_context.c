@@ -13,6 +13,7 @@
 #include "ivpu_hw.h"
 #include "ivpu_mmu.h"
 #include "ivpu_mmu_context.h"
+#include "ivpu_pm.h"
 
 #define IVPU_MMU_VPU_ADDRESS_MASK        GENMASK(47, 12)
 #define IVPU_MMU_PGD_INDEX_MASK          GENMASK(47, 39)
@@ -128,6 +129,45 @@ static void ivpu_mmu_pgtables_free(struct ivpu_device *vdev, struct ivpu_mmu_pgt
 	ivpu_pgtable_free_page(vdev, pgtable->pgd_dma_ptr, pgtable->pgd_dma);
 	pgtable->pgd_dma_ptr = NULL;
 	pgtable->pgd_dma = 0;
+}
+
+/*
+ * Queue page tables to be freed once the hardware is powered down or reset,
+ * as the MMU may still walk them if clearing the CD entry failed while active.
+ * If the device is already runtime-suspended (!mmu->on), this also defers
+ * freeing until the next power-down or reset.
+ */
+static void ivpu_mmu_pgtables_defer_free(struct ivpu_device *vdev,
+					 struct ivpu_mmu_pgtable *pgtable)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *deferred;
+
+	deferred = kvmemdup(pgtable, sizeof(*pgtable), GFP_KERNEL);
+	memset(pgtable, 0, sizeof(*pgtable));
+	if (!deferred)
+		return;
+
+	mutex_lock(&mmu->lock);
+	list_add_tail(&deferred->node, &mmu->deferred_pgtables);
+	mutex_unlock(&mmu->lock);
+}
+
+void ivpu_mmu_pgtables_free_deferred(struct ivpu_device *vdev)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *pgtable, *tmp;
+	LIST_HEAD(free_list);
+
+	mutex_lock(&mmu->lock);
+	list_splice_init(&mmu->deferred_pgtables, &free_list);
+	mutex_unlock(&mmu->lock);
+
+	list_for_each_entry_safe(pgtable, tmp, &free_list, node) {
+		list_del(&pgtable->node);
+		ivpu_mmu_pgtables_free(vdev, pgtable);
+		kvfree(pgtable);
+	}
 }
 
 static u64*
@@ -580,13 +620,26 @@ void ivpu_mmu_context_init(struct ivpu_device *vdev, struct ivpu_mmu_context *ct
 
 void ivpu_mmu_context_fini(struct ivpu_device *vdev, struct ivpu_mmu_context *ctx)
 {
+	int ret = 0;
+
 	if (ctx->is_cd_valid) {
-		ivpu_mmu_cd_clear(vdev, ctx->id);
+		ret = ivpu_mmu_cd_clear(vdev, ctx->id);
+		if (ret && ret != -EIO) {
+			ivpu_err(vdev, "Failed to clear CD entry SSID=%u: %d\n", ctx->id, ret);
+			ivpu_pm_trigger_recovery(vdev, "CD clear failed");
+		}
 		ctx->is_cd_valid = false;
 	}
 
 	mutex_destroy(&ctx->lock);
-	ivpu_mmu_pgtables_free(vdev, &ctx->pgtable);
+	/*
+	 * If clearing the CD entry failed, the MMU may still walk these page
+	 * tables until the hardware is powered off or reset, so defer freeing.
+	 */
+	if (ret)
+		ivpu_mmu_pgtables_defer_free(vdev, &ctx->pgtable);
+	else
+		ivpu_mmu_pgtables_free(vdev, &ctx->pgtable);
 	drm_mm_takedown(&ctx->mm);
 }
 
@@ -619,6 +672,7 @@ int ivpu_mmu_reserved_context_init(struct ivpu_device *vdev)
 		ivpu_err(vdev, "Failed to set context descriptor for reserved context\n");
 		goto unlock;
 	}
+	vdev->rctx.is_cd_valid = true;
 
 unlock:
 	mutex_unlock(&vdev->rctx.lock);
@@ -627,7 +681,6 @@ unlock:
 
 void ivpu_mmu_reserved_context_fini(struct ivpu_device *vdev)
 {
-	ivpu_mmu_cd_clear(vdev, vdev->rctx.id);
 	ivpu_mmu_context_fini(vdev, &vdev->rctx);
 }
 

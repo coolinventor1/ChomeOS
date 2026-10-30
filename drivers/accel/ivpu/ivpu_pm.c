@@ -16,6 +16,7 @@
 #include "ivpu_ipc.h"
 #include "ivpu_job.h"
 #include "ivpu_mmu.h"
+#include "ivpu_mmu_context.h"
 #include "ivpu_pm.h"
 
 static bool ivpu_disable_recovery;
@@ -262,7 +263,10 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
 	atomic_inc(&vdev->pm->reset_counter);
 	atomic_set(&vdev->pm->in_reset, 1);
 	ivpu_prepare_for_reset(vdev);
-	ivpu_hw_reset(vdev);
+	if (ivpu_hw_reset(vdev)) {
+		ivpu_err(vdev, "Failed to reset HW, powering down\n");
+		ivpu_hw_power_down(vdev);
+	}
 	ivpu_pm_prepare_cold_boot(vdev);
 	ivpu_jobs_abort_all(vdev);
 	ivpu_dbg(vdev, PM, "Pre-reset done.\n");

@@ -87,16 +87,28 @@ static inline bool ivpu_hw_is_idle(struct ivpu_device *vdev)
 
 static inline int ivpu_hw_power_down(struct ivpu_device *vdev)
 {
+	int ret;
+
 	ivpu_dbg(vdev, PM, "HW power down\n");
 
-	return vdev->hw->ops->power_down(vdev);
+	ret = vdev->hw->ops->power_down(vdev);
+	if (!ret)
+		ivpu_mmu_pgtables_free_deferred(vdev);
+
+	return ret;
 };
 
 static inline int ivpu_hw_reset(struct ivpu_device *vdev)
 {
+	int ret;
+
 	ivpu_dbg(vdev, PM, "HW reset\n");
 
-	return vdev->hw->ops->reset(vdev);
+	ret = vdev->hw->ops->reset(vdev);
+	if (!ret)
+		ivpu_mmu_pgtables_free_deferred(vdev);
+
+	return ret;
 };
 
 static inline void ivpu_hw_wdt_disable(struct ivpu_device *vdev)

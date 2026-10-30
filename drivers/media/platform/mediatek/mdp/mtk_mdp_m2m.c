@@ -1122,7 +1122,9 @@ static int mtk_mdp_m2m_open(struct file *file)
 		}
 	}
 
+	spin_lock_irq(&mdp->ctx_lock);
 	list_add(&ctx->list, &mdp->ctx_list);
+	spin_unlock_irq(&mdp->ctx_lock);
 	mutex_unlock(&mdp->lock);
 
 	/* Default format */
@@ -1167,7 +1169,9 @@ static int mtk_mdp_m2m_release(struct file *file)
 	v4l2_fh_exit(&ctx->fh);
 	mtk_mdp_vpu_deinit(&ctx->vpu);
 	mdp->ctx_num--;
+	spin_lock_irq(&mdp->ctx_lock);
 	list_del_init(&ctx->list);
+	spin_unlock_irq(&mdp->ctx_lock);
 
 	mtk_mdp_dbg(0, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
 

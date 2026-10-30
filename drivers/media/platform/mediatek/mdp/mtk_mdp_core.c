@@ -121,10 +121,17 @@ static void mtk_mdp_wdt_worker(struct work_struct *work)
 
 	mtk_mdp_err("Watchdog timeout");
 
+	/*
+	 * ctx_list is unlinked and the context freed by the release() path
+	 * under mdp->lock, so the walk has to hold the same lock; otherwise a
+	 * context closed while this worker runs is dereferenced after kfree().
+	 */
+	mutex_lock(&mdp->lock);
 	list_for_each_entry(ctx, &mdp->ctx_list, list) {
 		mtk_mdp_dbg(0, "[%d] Change as state error", ctx->id);
 		mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_CTX_ERROR);
 	}
+	mutex_unlock(&mdp->lock);
 }
 
 static void mtk_mdp_reset_handler(void *priv)

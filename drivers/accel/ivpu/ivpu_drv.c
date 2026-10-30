@@ -428,6 +428,8 @@ int ivpu_shutdown(struct ivpu_device *vdev)
 	ret = ivpu_hw_power_down(vdev);
 	if (ret)
 		ivpu_warn(vdev, "Failed to power down HW: %d\n", ret);
+	else
+		ivpu_mmu_pgtables_free_deferred(vdev);
 
 	pci_set_power_state(to_pci_dev(vdev->drm.dev), PCI_D3hot);
 
@@ -702,6 +704,7 @@ static void ivpu_dev_fini(struct ivpu_device *vdev)
 	ivpu_fw_fini(vdev);
 	ivpu_mmu_reserved_context_fini(vdev);
 	ivpu_mmu_global_context_fini(vdev);
+	ivpu_mmu_pgtables_free_deferred(vdev);
 
 	drm_WARN_ON(&vdev->drm, !xa_empty(&vdev->db_xa));
 	xa_destroy(&vdev->db_xa);

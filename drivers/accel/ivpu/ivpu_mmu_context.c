@@ -14,6 +14,7 @@
 #include "ivpu_hw.h"
 #include "ivpu_mmu.h"
 #include "ivpu_mmu_context.h"
+#include "ivpu_pm.h"
 
 #define IVPU_MMU_VPU_ADDRESS_MASK        GENMASK(47, 12)
 #define IVPU_MMU_PGD_INDEX_MASK          GENMASK(47, 39)
@@ -140,6 +141,45 @@ static void ivpu_mmu_pgtables_free(struct ivpu_device *vdev, struct ivpu_mmu_pgt
 	}
 
 	ivpu_pgtable_free_page(vdev, pgtable->pgd_dma_ptr, pgtable->pgd_dma);
+}
+
+/*
+ * Queue page tables to be freed once the hardware is powered down or reset,
+ * as the MMU may still walk them if clearing the CD entry failed while active.
+ * If the device is already runtime-suspended (!mmu->on), this also defers
+ * freeing until the next power-down or reset.
+ */
+static void ivpu_mmu_pgtables_defer_free(struct ivpu_device *vdev,
+					 struct ivpu_mmu_pgtable *pgtable)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *deferred;
+
+	deferred = kvmemdup(pgtable, sizeof(*pgtable), GFP_KERNEL);
+	memset(pgtable, 0, sizeof(*pgtable));
+	if (!deferred)
+		return;
+
+	mutex_lock(&mmu->lock);
+	list_add_tail(&deferred->node, &mmu->deferred_pgtables);
+	mutex_unlock(&mmu->lock);
+}
+
+void ivpu_mmu_pgtables_free_deferred(struct ivpu_device *vdev)
+{
+	struct ivpu_mmu_info *mmu = vdev->mmu;
+	struct ivpu_mmu_pgtable *pgtable, *tmp;
+	LIST_HEAD(free_list);
+
+	mutex_lock(&mmu->lock);
+	list_splice_init(&mmu->deferred_pgtables, &free_list);
+	mutex_unlock(&mmu->lock);
+
+	list_for_each_entry_safe(pgtable, tmp, &free_list, node) {
+		list_del(&pgtable->node);
+		ivpu_mmu_pgtables_free(vdev, pgtable);
+		kvfree(pgtable);
+	}
 }
 
 static u64*
@@ -631,8 +671,26 @@ err_context_fini:
 
 void ivpu_mmu_user_context_fini(struct ivpu_device *vdev, struct ivpu_mmu_context *ctx)
 {
+	int ret;
+
 	drm_WARN_ON(&vdev->drm, !ctx->id);
 
-	ivpu_mmu_clear_pgtable(vdev, ctx->id);
+	ret = ivpu_mmu_clear_pgtable(vdev, ctx->id);
+	if (ret) {
+		if (ret != -EIO)
+			ivpu_pm_trigger_recovery(vdev, "CD clear failed");
+		if (drm_WARN_ON(&vdev->drm, !ctx->pgtable.pgd_dma_ptr))
+			return;
+
+		/*
+		 * Defer freeing page tables as the MMU may still walk them
+		 * until the hardware is powered off or reset.
+		 */
+		mutex_destroy(&ctx->lock);
+		ivpu_mmu_pgtables_defer_free(vdev, &ctx->pgtable);
+		drm_mm_takedown(&ctx->mm);
+		return;
+	}
+
 	ivpu_mmu_context_fini(vdev, ctx);
 }

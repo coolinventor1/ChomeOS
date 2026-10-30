@@ -294,9 +294,19 @@ static int mtk_jpeg_try_fmt_mplane(struct v4l2_pix_format_mplane *pix_mp,
 		struct v4l2_plane_pix_format *pfmt = &pix_mp->plane_fmt[i];
 		u32 stride = pix_mp->width * fmt->h_sample[i] / 4;
 		u32 h = pix_mp->height * fmt->v_sample[i] / 4;
+		u64 sizeimage = (u64)stride * h;
+
+		/*
+		 * sizeimage is a u32 in the uAPI.  Width and height are each
+		 * clamped to 65535, so the product does not fit; wrapping it
+		 * here would size the plane far below what the hardware is
+		 * programmed to walk.
+		 */
+		if (sizeimage > U32_MAX)
+			return -EINVAL;
 
 		pfmt->bytesperline = stride;
-		pfmt->sizeimage = stride * h;
+		pfmt->sizeimage = sizeimage;
 	}
 	return 0;
 }

@@ -707,6 +707,8 @@ static int ivpu_mmu_cdtab_entry_set(struct ivpu_device *vdev, u32 ssid, u64 cd_d
 	if (ssid > IVPU_MMU_CDTAB_ENT_COUNT)
 		return -EINVAL;
 
+	mutex_lock(&mmu->lock);
+
 	entry = cdtab->base + (ssid * IVPU_MMU_CDTAB_ENT_SIZE);
 	drm_WARN_ON(&vdev->drm, (entry[0] & IVPU_MMU_CD_0_V) == valid);
 
@@ -743,20 +745,28 @@ static int ivpu_mmu_cdtab_entry_set(struct ivpu_device *vdev, u32 ssid, u64 cd_d
 	ivpu_dbg(vdev, MMU, "CDTAB set %s entry (SSID=%u, dma=%pad): 0x%llx, 0x%llx, 0x%llx, 0x%llx\n",
 		 valid ? "valid" : "invalid", ssid, &cd_dma, cd[0], cd[1], cd[2], cd[3]);
 
-	mutex_lock(&mmu->lock);
-	if (!mmu->on)
+	if (!mmu->on) {
+		if (!valid)
+			ret = -EIO;
 		goto unlock;
+	}
 
 	ret = ivpu_mmu_cmdq_write_cfgi_all(vdev);
 	if (ret)
 		goto err_invalidate;
+
+	if (!valid) {
+		ret = ivpu_mmu_cmdq_write_tlbi_nh_asid(vdev, ssid);
+		if (ret)
+			goto err_invalidate;
+	}
 
 	ret = ivpu_mmu_cmdq_sync(vdev);
 	if (ret)
 		goto err_invalidate;
 unlock:
 	mutex_unlock(&mmu->lock);
-	return 0;
+	return ret;
 
 err_invalidate:
 	WRITE_ONCE(entry[0], 0);
@@ -944,7 +954,7 @@ int ivpu_mmu_cd_set(struct ivpu_device *vdev, int ssid, struct ivpu_mmu_pgtable 
 	return ivpu_mmu_cdtab_entry_set(vdev, ssid, pgtable->pgd_dma, true);
 }
 
-void ivpu_mmu_cd_clear(struct ivpu_device *vdev, int ssid)
+int ivpu_mmu_cd_clear(struct ivpu_device *vdev, int ssid)
 {
-	ivpu_mmu_cdtab_entry_set(vdev, ssid, 0, false);
+	return ivpu_mmu_cdtab_entry_set(vdev, ssid, 0, false);
 }

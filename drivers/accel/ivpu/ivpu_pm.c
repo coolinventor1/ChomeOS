@@ -331,7 +331,13 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
 	pm_runtime_get_sync(vdev->drm.dev);
 	down_write(&vdev->pm->reset_lock);
 	ivpu_prepare_for_reset(vdev);
-	ivpu_hw_reset(vdev);
+	if (ivpu_hw_reset(vdev)) {
+		ivpu_err(vdev, "Failed to reset HW, powering down\n");
+		if (!ivpu_hw_power_down(vdev))
+			ivpu_mmu_pgtables_free_deferred(vdev);
+	} else {
+		ivpu_mmu_pgtables_free_deferred(vdev);
+	}
 	ivpu_pm_prepare_cold_boot(vdev);
 	ivpu_jobs_abort_all(vdev);
 	ivpu_ms_cleanup_all(vdev);

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a1ec83_9b2267ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-02T02:25:49Z",
+      "side": 1,
+      "message": "Just realized this is an upstream driver.  This should send to upstream community for reviews.",
+      "revId": "127a3d367139fe2cc3e79f58c23fefad657958fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb4facf_aae79532",
+        "filename": "drivers/accel/ivpu/ivpu_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-02T02:25:49Z",
+      "side": 1,
+      "message": "Does this really work?  ivpu_hw_power_down() calls ivpu_hw_reset() again.",
+      "revId": "127a3d367139fe2cc3e79f58c23fefad657958fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1616,6 +1616,16 @@ free_priv:
 	return ret;
 }
 
+static void xhci_sr_log_dequeue(struct xhci_hcd *xhci, struct urb *urb,
+			       int status)
+{
+	if (!usb_pipecontrol(urb->pipe))
+		return;
+	xhci_dbg(xhci, "USB_SR DEQUEUE urb=%p dev=%s slot=%u requested_status=%d actual=%u\n",
+		 urb, dev_name(&urb->dev->dev), urb->dev->slot_id,
+		 status, urb->actual_length);
+}
+
 /*
  * Remove the URB's TD from the endpoint ring.  This may cause the HC to stop
  * USB transfers, potentially stopping in the middle of a TRB buffer.  The HC
@@ -1664,6 +1674,7 @@ static int xhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
 	xhci = hcd_to_xhci(hcd);
 	spin_lock_irqsave(&xhci->lock, flags);
 
+	xhci_sr_log_dequeue(xhci, urb, status);
 	trace_xhci_urb_dequeue(urb);
 
 	/* Make sure the URB hasn't completed or been unlinked already */
@@ -3729,6 +3740,34 @@ void xhci_free_device_endpoint_resources(struct xhci_hcd *xhci,
 				xhci->num_active_eps);
 }
 
+static void xhci_sr_log_context(struct xhci_hcd *xhci,
+				struct xhci_virt_device *vdev,
+				const char *phase)
+{
+	struct xhci_slot_ctx *slot;
+	struct xhci_ep_ctx *ep;
+
+	slot = xhci_get_slot_ctx(xhci, vdev->out_ctx);
+	ep = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
+	xhci_dbg(xhci,
+		 "USB_SR CTX %s dev=%s slot=%u out_dma=%pad slot_words=%08x/%08x/%08x/%08x ep0=%08x/%08x/%016llx/%08x\n",
+		 phase, dev_name(&vdev->udev->dev), vdev->udev->slot_id,
+		 &vdev->out_ctx->dma, le32_to_cpu(slot->dev_info),
+		 le32_to_cpu(slot->dev_info2), le32_to_cpu(slot->tt_info),
+		 le32_to_cpu(slot->dev_state), le32_to_cpu(ep->ep_info),
+		 le32_to_cpu(ep->ep_info2), le64_to_cpu(ep->deq),
+		 le32_to_cpu(ep->tx_info));
+	slot = xhci_get_slot_ctx(xhci, vdev->in_ctx);
+	ep = xhci_get_ep_ctx(xhci, vdev->in_ctx, 0);
+	xhci_dbg(xhci,
+		 "USB_SR CTX %s dev=%s in_dma=%pad slot_words=%08x/%08x/%08x/%08x ep0=%08x/%08x/%016llx/%08x\n",
+		 phase, dev_name(&vdev->udev->dev), &vdev->in_ctx->dma,
+		 le32_to_cpu(slot->dev_info), le32_to_cpu(slot->dev_info2),
+		 le32_to_cpu(slot->tt_info), le32_to_cpu(slot->dev_state),
+		 le32_to_cpu(ep->ep_info), le32_to_cpu(ep->ep_info2),
+		 le64_to_cpu(ep->deq), le32_to_cpu(ep->tx_info));
+}
+
 /*
  * This submits a Reset Device Command, which will set the device state to 0,
  * set the device address to 0, and disable all the endpoints except the default
@@ -3817,6 +3856,7 @@ static int xhci_discover_or_reset_device(struct usb_hcd *hcd,
 	/* Attempt to submit the Reset Device command to the command ring */
 	spin_lock_irqsave(&xhci->lock, flags);
 
+	xhci_sr_log_context(xhci, virt_dev, "reset-before");
 	ret = xhci_queue_reset_device(xhci, reset_device_cmd, slot_id);
 	if (ret) {
 		xhci_dbg(xhci, "FIXME: allocate a command ring segment\n");
@@ -3833,6 +3873,9 @@ static int xhci_discover_or_reset_device(struct usb_hcd *hcd,
 	 * unless we tried to reset a slot ID that wasn't enabled,
 	 * or the device wasn't in the addressed or configured state.
 	 */
+	xhci_dbg(xhci, "USB_SR RESET dev=%s slot=%u completion=%u\n",
+		 dev_name(&udev->dev), slot_id, reset_device_cmd->status);
+	xhci_sr_log_context(xhci, virt_dev, "reset-after");
 	ret = reset_device_cmd->status;
 	switch (ret) {
 	case COMP_COMMAND_ABORTED:
@@ -3934,6 +3977,8 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
 
 	virt_dev = xhci->devs[udev->slot_id];
 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
+	xhci_dbg(xhci, "USB_SR SLOT free dev=%s slot=%u\n",
+		 dev_name(&udev->dev), udev->slot_id);
 	trace_xhci_free_dev(slot_ctx);
 
 	/* Stop any wayward timer functions (which may grab the lock) */
@@ -4091,6 +4136,8 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
 	}
 	vdev = xhci->devs[slot_id];
 	slot_ctx = xhci_get_slot_ctx(xhci, vdev->out_ctx);
+	xhci_dbg(xhci, "USB_SR SLOT alloc dev=%s slot=%u\n",
+		 dev_name(&udev->dev), udev->slot_id);
 	trace_xhci_alloc_dev(slot_ctx);
 
 	udev->slot_id = slot_id;
@@ -4210,6 +4257,11 @@ static int xhci_setup_device(struct usb_hcd *hcd, struct usb_device *udev,
 
 	trace_xhci_address_ctrl_ctx(ctrl_ctx);
 	spin_lock_irqsave(&xhci->lock, flags);
+	xhci_dbg(xhci, "USB_SR ADDRESS dev=%s slot=%u setup=%u timeout_ms=%u\n",
+		 dev_name(&udev->dev), udev->slot_id, setup, timeout_ms);
+	xhci_dbg(xhci, "USB_SR ADDRESS control add=%08x drop=%08x\n",
+		 le32_to_cpu(ctrl_ctx->add_flags), le32_to_cpu(ctrl_ctx->drop_flags));
+	xhci_sr_log_context(xhci, virt_dev, "address-before");
 	trace_xhci_setup_device(virt_dev);
 	ret = xhci_queue_address_device(xhci, command, virt_dev->in_ctx->dma,
 					udev->slot_id, setup);
@@ -4224,6 +4276,9 @@ static int xhci_setup_device(struct usb_hcd *hcd, struct usb_device *udev,
 
 	/* ctrl tx can take up to 5 sec; XXX: need more time for xHC? */
 	wait_for_completion(command->completion);
+	xhci_dbg(xhci, "USB_SR ADDRESS dev=%s slot=%u setup=%u completion=%u\n",
+		 dev_name(&udev->dev), udev->slot_id, setup, command->status);
+	xhci_sr_log_context(xhci, virt_dev, "address-after");
 
 	/* FIXME: From section 4.3.4: "Software shall be responsible for timing
 	 * the SetAddress() "recovery interval" required by USB and aborting the

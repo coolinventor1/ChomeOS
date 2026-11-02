@@ -721,6 +721,8 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 	int ret;
 
+	xhci_dbg(xhci, "USB_SR HOST suspend-enter state=%x wakeup=%u quirks=%llx\n",
+		 xhci->xhc_state, device_may_wakeup(dev), xhci->quirks);
 	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	del_timer_sync(&hcd->rh_timer);
@@ -728,11 +730,13 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	del_timer_sync(&xhci->shared_hcd->rh_timer);
 
 	ret = xhci_mtk_host_disable(mtk);
+	xhci_dbg(xhci, "USB_SR HOST disable-ret=%d\n", ret);
 	if (ret)
 		goto restart_poll_rh;
 
 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
 	usb_wakeup_set(mtk, true);
+	xhci_dbg(xhci, "USB_SR HOST suspend-done clocks=off\n");
 	return 0;
 
 restart_poll_rh:
@@ -751,12 +755,15 @@ static int __maybe_unused xhci_mtk_resume(struct device *dev)
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 	int ret;
 
+	xhci_dbg(xhci, "USB_SR HOST resume-enter state=%x\n", xhci->xhc_state);
 	usb_wakeup_set(mtk, false);
 	ret = clk_bulk_prepare_enable(BULK_CLKS_NUM, mtk->clks);
+	xhci_dbg(xhci, "USB_SR HOST clocks-enable-ret=%d\n", ret);
 	if (ret)
 		goto enable_wakeup;
 
 	ret = xhci_mtk_host_enable(mtk);
+	xhci_dbg(xhci, "USB_SR HOST enable-ret=%d state=%x\n", ret, xhci->xhc_state);
 	if (ret)
 		goto disable_clks;
 

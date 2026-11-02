@@ -979,7 +979,9 @@ static int hub_set_port_link_state(struct usb_hub *hub, int port1,
  */
 static void hub_port_logical_disconnect(struct usb_hub *hub, int port1)
 {
-	dev_dbg(&hub->ports[port1 - 1]->dev, "logical disconnect\n");
+	dev_dbg(&hub->ports[port1 - 1]->dev,
+		"USB_SR logical-disconnect caller=%pS\n",
+		__builtin_return_address(0));
 	hub_port_disable(hub, port1, 1);
 
 	/* FIXME let caller ask to power down the port:
@@ -1150,6 +1152,11 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 			dev_dbg(&port_dev->dev, "status %04x change %04x\n",
 					portstatus, portchange);
 
+		dev_dbg(&port_dev->dev,
+			"USB_SR activate type=%u status=%04x change=%04x child=%s\n",
+			type, portstatus, portchange,
+			udev ? dev_name(&udev->dev) : "none");
+
 		/*
 		 * After anything other than HUB_RESUME (i.e., initialization
 		 * or any sort of reset), every port should be disabled.
@@ -1257,6 +1264,9 @@ static void hub_activate(struct usb_hub *hub, enum hub_activation_type type)
 				set_bit(port1, hub->change_bits);
 
 		} else {
+			dev_dbg(&udev->dev,
+				"USB_SR disconnect-reason=power-session-lost persist=%u reset_resume=%u\n",
+				udev->persist_enabled, udev->reset_resume);
 			/* The power session is gone; tell hub_wq */
 			usb_set_device_state(udev, USB_STATE_NOTATTACHED);
 			set_bit(port1, hub->change_bits);
@@ -3674,12 +3684,16 @@ int usb_port_resume(struct usb_device *udev, pm_message_t msg)
 		status = wait_for_connected(udev, hub, &port1, &portchange,
 				&portstatus);
 
+	dev_dbg(&udev->dev,
+		"USB_SR port-resume status=%d portstatus=%04x portchange=%04x persist=%u reset_resume=%u state=%u\n",
+		status, portstatus, portchange, udev->persist_enabled,
+		udev->reset_resume, udev->state);
 	status = check_port_resume_type(udev,
 			hub, port1, status, portchange, portstatus);
 	if (status == 0)
 		status = finish_port_resume(udev);
 	if (status < 0) {
-		dev_dbg(&udev->dev, "can't resume, status %d\n", status);
+		dev_dbg(&udev->dev, "USB_SR disconnect-reason=resume-error ret=%d\n", status);
 		hub_port_logical_disconnect(hub, port1);
 	} else  {
 		/* Try to enable USB2 hardware LPM */
@@ -4811,11 +4825,19 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 			 */
 			for (operations = 0; operations < 3; ++operations) {
 				buf->bMaxPacketSize0 = 0;
+				dev_dbg(&udev->dev,
+					"USB_SR descriptor-submit retry=%d attempt=%d len=%u timeout_ms=%d slot=%u\n",
+					retries, operations, GET_DESCRIPTOR_BUFSIZE,
+					initial_descriptor_timeout, udev->slot_id);
 				r = usb_control_msg(udev, usb_rcvaddr0pipe(),
 					USB_REQ_GET_DESCRIPTOR, USB_DIR_IN,
 					USB_DT_DEVICE << 8, 0,
 					buf, GET_DESCRIPTOR_BUFSIZE,
 					initial_descriptor_timeout);
+				dev_dbg(&udev->dev,
+					"USB_SR descriptor-return retry=%d attempt=%d raw_ret=%d type=%u maxpacket=%u data=%18ph\n",
+					retries, operations, r, buf->bDescriptorType,
+					buf->bMaxPacketSize0, buf);
 				switch (buf->bMaxPacketSize0) {
 				case 8: case 16: case 32: case 64: case 255:
 					if (buf->bDescriptorType ==
@@ -5916,7 +5938,12 @@ static int usb_reset_and_verify_device(struct usb_device *udev)
 		/* ep0 maxpacket size may change; let the HCD know about it.
 		 * Other endpoints will be handled by re-enumeration. */
 		usb_ep0_reinit(udev);
+		dev_dbg(&udev->dev,
+			"USB_SR reset-verify attempt=%d slot=%u reset_resume=%u persist=%u\n",
+			i, udev->slot_id, udev->reset_resume, udev->persist_enabled);
 		ret = hub_port_init(parent_hub, udev, port1, i);
+		dev_dbg(&udev->dev, "USB_SR reset-verify init-ret=%d attempt=%d\n",
+			ret, i);
 		if (ret >= 0 || ret == -ENOTCONN || ret == -ENODEV)
 			break;
 	}
@@ -5927,7 +5954,7 @@ static int usb_reset_and_verify_device(struct usb_device *udev)
 
 	/* Device might have changed firmware (DFU or similar) */
 	if (descriptors_changed(udev, &descriptor, bos)) {
-		dev_info(&udev->dev, "device firmware changed\n");
+		dev_info(&udev->dev, "USB_SR disconnect-reason=descriptor-changed\n");
 		udev->descriptor = descriptor;	/* for disconnect() calls */
 		goto re_enumerate;
 	}
@@ -6022,6 +6049,9 @@ re_enumerate:
 	usb_release_bos_descriptor(udev);
 	udev->bos = bos;
 re_enumerate_no_bos:
+	dev_dbg(&udev->dev,
+		"USB_SR reset-verify re-enumerate ret=%d slot=%u\n",
+		ret, udev->slot_id);
 	/* LPM state doesn't matter when we're about to destroy the device. */
 	hub_port_logical_disconnect(parent_hub, port1);
 	return -ENODEV;

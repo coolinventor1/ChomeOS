@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2f0769_12c27848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-02T08:35:47Z",
+      "side": 1,
+      "message": "Nit: The old path was not tied to fd numbers either: mdw_mem_get() also resolved the fd with dma_buf_get() and matched on m-\u003edbuf, so \"regardless of fd numbers\" suggests a bug this change does not fix. The concrete reason to decouple from mdw_mem_get() is the next change, which makes it reject imported (belong_apu \u003d\u003d false) buffers; without this change, unmapping an imported DMA-BUF would then fail with no way to drop its invoke. Consider stating that directly.\n\n```suggestion\nmpriv-\u003einvokes_mtx. This avoids the drop-then-use pattern and decouples\nunmapping from mdw_mem_get(), which will be restricted to APU-owned\nbuffers; imported DMA-BUFs must still be unmappable.\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "3ee652698a999677443b87ad131f4ebc26dcc043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

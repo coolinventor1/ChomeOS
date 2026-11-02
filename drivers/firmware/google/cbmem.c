@@ -14,44 +14,57 @@
 #include <linux/kobject.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
-#include <linux/slab.h>
+#include <linux/string.h>
 #include <linux/sysfs.h>
 
 #include "coreboot_table.h"
 
-struct cbmem_entry {
-	char *mem_file_buf;
-	u32 size;
-};
-
-static struct cbmem_entry *to_cbmem_entry(struct kobject *kobj)
+static struct lb_cbmem_entry *to_cbmem_entry(struct kobject *kobj)
 {
-	return dev_get_drvdata(kobj_to_dev(kobj));
+	return &dev_to_coreboot_device(kobj_to_dev(kobj))->cbmem_entry;
+}
+
+static ssize_t mem_rw(struct kobject *kobj, char *buf, loff_t pos,
+		      size_t count, bool write)
+{
+	struct lb_cbmem_entry *entry = to_cbmem_entry(kobj);
+	void *mem;
+
+	if (pos < 0)
+		return -EINVAL;
+	if (pos >= entry->entry_size)
+		return write ? -EINVAL : 0;
+	if (!count)
+		return 0;
+	if (count > entry->entry_size - pos)
+		count = entry->entry_size - pos;
+
+	mem = memremap(entry->address + pos, count, MEMREMAP_WB);
+	if (!mem)
+		return -ENXIO;
+
+	if (write)
+		memcpy(mem, buf, count);
+	else
+		memcpy(buf, mem, count);
+
+	memunmap(mem);
+
+	return count;
 }
 
 static ssize_t mem_read(struct file *filp, struct kobject *kobj,
 			struct bin_attribute *bin_attr, char *buf, loff_t pos,
 			size_t count)
 {
-	struct cbmem_entry *entry = to_cbmem_entry(kobj);
-
-	return memory_read_from_buffer(buf, count, &pos, entry->mem_file_buf,
-				       entry->size);
+	return mem_rw(kobj, buf, pos, count, false);
 }
 
 static ssize_t mem_write(struct file *filp, struct kobject *kobj,
 			 struct bin_attribute *bin_attr, char *buf, loff_t pos,
 			 size_t count)
 {
-	struct cbmem_entry *entry = to_cbmem_entry(kobj);
-
-	if (pos < 0 || pos >= entry->size)
-		return -EINVAL;
-	if (count > entry->size - pos)
-		count = entry->size - pos;
-
-	memcpy(entry->mem_file_buf + pos, buf, count);
-	return count;
+	return mem_rw(kobj, buf, pos, count, true);
 }
 static BIN_ATTR_ADMIN_RW(mem, 0);
 
@@ -96,20 +109,8 @@ static const struct attribute_group *dev_groups[] = {
 
 static int cbmem_entry_probe(struct coreboot_device *dev)
 {
-	struct cbmem_entry *entry;
-
-	entry = devm_kzalloc(&dev->dev, sizeof(*entry), GFP_KERNEL);
-	if (!entry)
-		return -ENOMEM;
-
-	dev_set_drvdata(&dev->dev, entry);
-	entry->mem_file_buf = devm_memremap(&dev->dev, dev->cbmem_entry.address,
-					    dev->cbmem_entry.entry_size,
-					    MEMREMAP_WB);
-	if (IS_ERR(entry->mem_file_buf))
-		return PTR_ERR(entry->mem_file_buf);
-
-	entry->size = dev->cbmem_entry.entry_size;
+	if (!dev->cbmem_entry.entry_size)
+		return -EINVAL;
 
 	return 0;
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f705a9b6_5f4e3ff8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-03T09:00:18Z",
+      "side": 1,
+      "message": "Seems like you want to calculate addr as offset, so you should initialize it as 0.\n```suggestion\n\tunsigned int addr \u003d pending-\u003eis_secure ? 0 : pending-\u003eaddr;\n```\n\nOr maybe you can add a new member to `struct mtk_plane_pending_state` to store `pending-\u003eoffset`.",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 512,
+        "endChar": 35
+      },
+      "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107f48cb_a278b0ef",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-03T09:00:18Z",
+      "side": 1,
+      "message": "`pending-\u003eaddr` is a secure handle, it can not be used here.\n\nYou can use `addr` as offset directly.\nNote that the parameter is `u16`, it doesn\u0027t support negative offset.\n```suggestion\n\t\t\t\t  addr, \u0026ovl-\u003ecmdq_reg,\n```",
+      "range": {
+        "startLine": 583,
+        "startChar": 6,
+        "endLine": 583,
+        "endChar": 26
+      },
+      "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

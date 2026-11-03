@@ -69,6 +69,30 @@
       },
       "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8db3ea_d423c67c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-03T10:31:07Z",
+      "side": 1,
+      "message": "@jason-jh.lin@mediatek.corp-partner.google.com IIUC secure flow doesn\u0027t support flip, so we can only do `mtk_ddp_sec_write(cmdq_pkt, CMDQ_IWC_H_2_MVA, pending-\u003eaddr, 0, \u0026ovl-\u003ecmdq_reg, DISP_REG_OVL_ADDR(ovl, idx));` i.e. we don;t need this CL?",
+      "parentUuid": "434c8922_e5350cce",
+      "range": {
+        "startLine": 583,
+        "startChar": 6,
+        "endLine": 583,
+        "endChar": 26
+      },
+      "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

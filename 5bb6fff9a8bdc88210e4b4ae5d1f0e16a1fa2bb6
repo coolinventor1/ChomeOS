@@ -16,6 +16,25 @@
       "message": "I\u0027d prefer keeping dev_set_drvdata() and dev_get_drvdata()",
       "revId": "5bb6fff9a8bdc88210e4b4ae5d1f0e16a1fa2bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ededd7_e1821e64",
+        "filename": "drivers/firmware/google/cbmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1544412
+      },
+      "writtenOn": "2026-11-03T06:52:25Z",
+      "side": 0,
+      "message": "Done. `cbmem_entry_probe()` now does `dev_set_drvdata(\u0026dev-\u003edev, \u0026dev-\u003ecbmem_entry)`, and `to_cbmem_entry()` goes back to `dev_get_drvdata()`.",
+      "parentUuid": "a9e93a50_d2cbda20",
+      "isAi": true,
+      "revId": "5bb6fff9a8bdc88210e4b4ae5d1f0e16a1fa2bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

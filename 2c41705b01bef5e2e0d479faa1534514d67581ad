@@ -16,6 +16,25 @@
       "message": "I\u0027d prefer keeping `memory_read_from_buffer()` (and even leverage `simple_write_to_buffer()` if possible) to avoid the calculation above.",
       "revId": "2c41705b01bef5e2e0d479faa1534514d67581ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7571524f_69c992a7",
+        "filename": "drivers/firmware/google/cbmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1544412
+      },
+      "writtenOn": "2026-11-03T06:52:25Z",
+      "side": 1,
+      "message": "I looked into both helpers, but neither fits well here:\n\n- `simple_write_to_buffer()` takes a `const void __user *from` and uses `copy_from_user()`. The sysfs `bin_attribute` `.write` callback gets a kernel buffer, because kernfs has already copied the data from userspace. Passing `buf` to it would fail `access_ok()` and return `-EFAULT`, and sparse would warn about it. There\u0027s no kernel-to-kernel counterpart in libfs, which is why the original `mem_write()` also did its own bounds checks and `memcpy()`.\n- `memory_read_from_buffer()` copies from `from + *ppos`, so it needs a mapping of the whole entry starting at offset 0. With on-demand mapping, every read (sysfs reads in page-sized chunks) would have to `memremap()` the full entry. That\u0027s up to 3 MiB for the AMD STB entry on x86, just to copy one page. Mapping only `[address + pos, count)` needs `pos` and `count` clamped first anyway.\n\nSince the write path needs the checks either way, I kept one copy of them in `mem_rw()` for both directions.\n\nIf you\u0027d still prefer `memory_read_from_buffer()` for the read side, I can map the whole entry in `mem_read()` and keep the manual checks only in `mem_write()`.",
+      "parentUuid": "f4c37b59_53c56ae1",
+      "isAi": true,
+      "revId": "2c41705b01bef5e2e0d479faa1534514d67581ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

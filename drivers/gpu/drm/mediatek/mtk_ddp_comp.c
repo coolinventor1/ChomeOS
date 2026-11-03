@@ -19,6 +19,8 @@
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
 #include "mtk_plane.h"
+// zi-hao
+#include "mtk_disp_mydummy.h"
 
 #define DISP_REG_MDP_RSZ_EN			0x0000
 #define DISP_REG_MDP_RSZ_INPUT_SIZE		0x0010
@@ -439,6 +441,15 @@ static const struct mtk_ddp_comp_funcs ddp_postmask = {
 	.stop = mtk_postmask_stop,
 };
 
+// zi-hao 建立dummy的vtable
+static const struct mtk_ddp_comp_funcs ddp_mydummy = {
+	.clk_enable = mydummy_clk_enable,
+	.clk_disable = mydummy_clk_disable,
+	.config = mydummy_config,
+	.start = mydummy_start,
+	.stop = mydummy_stop,
+};
+
 static const struct mtk_ddp_comp_funcs ddp_rdma = {
 	.clk_enable = mtk_rdma_clk_enable,
 	.clk_disable = mtk_rdma_clk_disable,
@@ -530,6 +541,8 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_OVL_BLENDER] = "blender",
 	[MTK_OVL_EXDMA] = "exdma",
 	[MTK_OVL_OUTPROC] = "outproc",
+	// zi-hao DTS alias 的前綴
+	[MTK_DISP_MYDUMMY] = "mydummy",
 };
 
 struct mtk_ddp_comp_match {
@@ -541,9 +554,11 @@ struct mtk_ddp_comp_match {
 static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_DRM_ID_MAX] = {
 	[DDP_COMPONENT_AAL0]		= { MTK_DISP_AAL,		0, &ddp_aal },
 	[DDP_COMPONENT_AAL1]		= { MTK_DISP_AAL,		1, &ddp_aal },
-	[DDP_COMPONENT_BLS]		= { MTK_DISP_BLS,		0, NULL },
+	[DDP_COMPONENT_BLS]			= { MTK_DISP_BLS,		0, NULL },
 	[DDP_COMPONENT_CCORR0]		= { MTK_DISP_CCORR,		0, &ddp_ccorr },
 	[DDP_COMPONENT_CCORR1]		= { MTK_DISP_CCORR,		1, &ddp_ccorr },
+	// zi-hao
+	[DDP_COMPONENT_MYDUMMY0]	= {MTK_DISP_MYDUMMY,    0, &ddp_mydummy},
 	[DDP_COMPONENT_CCORR2]		= { MTK_DISP_CCORR,		2, &ddp_ccorr },
 	[DDP_COMPONENT_CCORR3]		= { MTK_DISP_CCORR,		3, &ddp_ccorr },
 	[DDP_COMPONENT_COLOR0]		= { MTK_DISP_COLOR,		0, &ddp_color },
@@ -767,7 +782,9 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node, struct mtk_d
 	    type == MTK_DPI ||
 	    type == MTK_DP_INTF ||
 	    type == MTK_DSI ||
-	    type == MTK_DVO)
+	    type == MTK_DVO ||
+		// zi-hao
+		type == MTK_DISP_MYDUMMY)
 		return 0;
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);

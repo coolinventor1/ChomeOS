@@ -32,6 +32,8 @@
 #include "mtk_disp_drv.h"
 #include "mtk_disp_pmqos.h"
 #include "mtk_drm_drv.h"
+// zi-hao
+#include "mtk_disp_mydummy.h"
 #include "mtk_gem.h"
 
 #define DRIVER_NAME "mediatek"
@@ -276,7 +278,8 @@ static const unsigned int mt8196_mtk_ddp_disp0_main[] = {
 	DDP_COMPONENT_MDP_RSZ0,
 	DDP_COMPONENT_TDSHP0,
 	DDP_COMPONENT_CCORR0,
-	DDP_COMPONENT_CCORR1,
+	// zi-hao 需要更改 include/linux/soc/mediatek/mtk-mmsys.h 的 enum mtk_ddp_comp_id
+	DDP_COMPONENT_MYDUMMY0,
 	DDP_COMPONENT_GAMMA0,
 	DDP_COMPONENT_POSTMASK0,
 	DDP_COMPONENT_DITHER0,
@@ -1073,6 +1076,9 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_CCORR },
 	{ .compatible = "mediatek,mt8196-disp-ccorr",
 	  .data = (void *)MTK_DISP_CCORR },
+	// zi-hao 需要更改 drivers/gpu/drm/mediatek/mtk_ddp_comp.h 的 enum mtk_ddp_comp_type
+	{ .compatible = "mediatek,mt8196-disp-mydummy",
+	  .data = (void*) MTK_DISP_MYDUMMY },
 	{ .compatible = "mediatek,mt2701-disp-color",
 	  .data = (void *)MTK_DISP_COLOR },
 	{ .compatible = "mediatek,mt8167-disp-color",
@@ -1652,7 +1658,9 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		    comp_type == MTK_DP_INTF ||
 		    comp_type == MTK_DPI ||
 		    comp_type == MTK_DSI ||
-		    comp_type == MTK_DVO) {
+		    comp_type == MTK_DVO ||
+			// zi-hao 需要更改 drivers/gpu/drm/mediatek/mtk_ddp_comp.h 的 enum mtk_ddp_comp_type
+			comp_type == MTK_DISP_MYDUMMY) {
 			dev_info(dev, "Adding component match for %pOF\n",
 				 node);
 			drm_of_component_match_add(dev, &match, component_compare_of,
@@ -1776,6 +1784,8 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_ethdr_driver,
 	&mtk_mdp_rdma_driver,
 	&mtk_padding_driver,
+	// zi-hao
+	&mtk_disp_mydummy_driver,
 	&mtk_dsc_driver,
 };
 

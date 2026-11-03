@@ -475,3 +475,13 @@
 &ufshci {
 	/delete-property/ mediatek,ufs-rtff-mtcmos;
 };
+
+&disp_ccorr1 {
+	compatible = "mediatek,mt8196-disp-mydummy";
+};
+
+/ {
+	aliases {
+		mydummy0 = &disp_ccorr1;
+	};
+};

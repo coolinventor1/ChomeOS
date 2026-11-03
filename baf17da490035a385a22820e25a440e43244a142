@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d083a7_d0460932",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_cmn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-03T09:37:54Z",
+      "side": 1,
+      "message": "This one predates this change, so a follow-up CL is fine: if kcalloc() fails here, `ret` is never set to an error.\n\n- On the first subcmd, `ret` is still the initial -EINVAL. the error code is wrong but at least it\u0027s an error.\n- On any later subcmd, `ret` is 0 from the previous subcmd\u0027s mdw_dev_validation(). The function frees the cmdbufs and then returns 0, so the caller treats it as success with no cmdbufs.\n\n```suggestion\n\t\tif (!acbs) {\n\t\t\tret \u003d -ENOMEM;\n\t\t\tgoto free_cmdbufs;\n\t\t}\n```",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "baf17da490035a385a22820e25a440e43244a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5846802_f3abdca7",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-03T09:37:54Z",
+      "side": 1,
+      "message": "Same issue as in mdw_cmd_cmn.c: a kcalloc() failure on any subcmd after the first returns 0 (success) after freeing the cmdbufs.\n\n```suggestion\n\t\tif (!acbs) {\n\t\t\tret \u003d -ENOMEM;\n\t\t\tgoto free_cmdbufs;\n\t\t}\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "baf17da490035a385a22820e25a440e43244a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

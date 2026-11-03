@@ -35,6 +35,24 @@
       "isAi": true,
       "revId": "2c41705b01bef5e2e0d479faa1534514d67581ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e08d607_6ba277ad",
+        "filename": "drivers/firmware/google/cbmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-03T06:56:23Z",
+      "side": 1,
+      "message": "Acknowledged, we can keep the current implementation.",
+      "parentUuid": "7571524f_69c992a7",
+      "revId": "2c41705b01bef5e2e0d479faa1534514d67581ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -142,6 +142,30 @@
       },
       "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd9e73c_5f1de7a1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-03T14:52:34Z",
+      "side": 1,
+      "message": "In practice, you can put the offset to be added to `addr` into the `u16 offset` parameter of the `mtk_ddp_sec_write()` function. In the secure world, we convert the secure handle (`pending-\u003eaddr`) to an actual address and then append the offset to that address. Afterward, instructions in the command buffer containing the secure handle will be replaced with that address. \n\nE,g.\n```\nu16 offset \u003d pending-\u003eoffset; // could be assigned from tk_plane_update_new_state()\n\n[snip]\n\n\tif (rotation \u0026 DRM_MODE_REFLECT_Y) {\n\t\tcon |\u003d OVL_CON_VIRT_FLIP;\n\t\toffset +\u003d (pending-\u003eheight - 1) * pending-\u003epitch;\n\t}\n\n\tif (rotation \u0026 DRM_MODE_REFLECT_X) {\n\t\tcon |\u003d OVL_CON_HORZ_FLIP;\n\t\toffset +\u003d pending-\u003epitch - 1;\n\t}\n\n[snip]\n\n\tmtk_ddp_sec_write(cmdq_pkt, CMDQ_IWC_H_2_MVA, pending-\u003eaddr,\n\t\t\t  offset, // \u003c--- you can put it here\n\t\t\t  \u0026ovl-\u003ecmdq_reg, DISP_REG_OVL_ADDR(ovl, idx));\n```\n\nThen, the flip and crop functions should work normally as a non-secure buffer.",
+      "parentUuid": "86d60db3_71cffc87",
+      "range": {
+        "startLine": 583,
+        "startChar": 6,
+        "endLine": 583,
+        "endChar": 26
+      },
+      "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c37b59_53c56ae1",
+        "filename": "drivers/firmware/google/cbmem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-03T05:55:45Z",
+      "side": 1,
+      "message": "I\u0027d prefer keeping `memory_read_from_buffer()` (and even leverage `simple_write_to_buffer()` if possible) to avoid the calculation above.",
+      "revId": "2c41705b01bef5e2e0d479faa1534514d67581ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

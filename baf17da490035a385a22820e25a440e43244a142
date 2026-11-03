@@ -27,6 +27,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2582a24f_e3f5429e",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_cmn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-03T10:04:20Z",
+      "side": 1,
+      "message": "Hmm... I\u0027ll check if we are missing any patches.",
+      "parentUuid": "b8d083a7_d0460932",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 9999
+      },
+      "revId": "baf17da490035a385a22820e25a440e43244a142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5846802_f3abdca7",
         "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
         "patchSetId": 2

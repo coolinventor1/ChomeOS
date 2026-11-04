@@ -16,6 +16,23 @@
       "message": "Hi, as replied in the issue.  I need more context to determine if this patch should land outside of merge window.",
       "revId": "3b570e714c13b1e0337cd04ab568e57f55b98d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb6f05b_1be879db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-04T06:02:06Z",
+      "side": 1,
+      "message": "Defer to @tfiga@chromium.org to decide if we should land this outside of merge window.\n\n\nHi Tomasz,\n\nSee b/532829334#comment15 for some more context.  It should affect both MTK and QC boards running with chromeos-6.6.",
+      "revId": "3b570e714c13b1e0337cd04ab568e57f55b98d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

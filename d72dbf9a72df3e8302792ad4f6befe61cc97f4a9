@@ -16,6 +16,25 @@
       "message": "Maybe mark this as BACKPORT: as seanbot is suggesting.",
       "revId": "d72dbf9a72df3e8302792ad4f6befe61cc97f4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625b84d0_62e062ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000116
+      },
+      "writtenOn": "2026-11-04T21:45:12Z",
+      "side": 1,
+      "message": "Done. Marked as BACKPORT: and documented the v6.6 conflict resolution in the commit message.",
+      "parentUuid": "7fbf91cd_80b09c0b",
+      "isAi": true,
+      "revId": "d72dbf9a72df3e8302792ad4f6befe61cc97f4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

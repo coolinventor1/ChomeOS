@@ -30,10 +30,27 @@ struct api_context {
 	int			status;
 };
 
+static void usb_sr_log_control(struct urb *urb, const char *phase,
+			      int result, int timeout)
+{
+	struct usb_ctrlrequest *setup;
+
+	if (!usb_pipecontrol(urb->pipe) || !urb->setup_packet)
+		return;
+	setup = (struct usb_ctrlrequest *)urb->setup_packet;
+	dev_info(&urb->dev->dev,
+		"USB_SR CTRL %s urb=%p slot=%u addr=%u type=%02x req=%02x value=%04x index=%04x len=%u actual=%u ret=%d timeout_ms=%d\n",
+		phase, urb, urb->dev->slot_id, urb->dev->devaddr,
+		setup->bRequestType, setup->bRequest, le16_to_cpu(setup->wValue),
+		le16_to_cpu(setup->wIndex), le16_to_cpu(setup->wLength),
+		urb->actual_length, result, timeout);
+}
+
 static void usb_api_blocking_completion(struct urb *urb)
 {
 	struct api_context *ctx = urb->context;
 
+	usb_sr_log_control(urb, "callback", urb->status, 0);
 	ctx->status = urb->status;
 	complete(&ctx->done);
 }
@@ -54,12 +71,14 @@ static int usb_start_wait_urb(struct urb *urb, int timeout, int *actual_length)
 	init_completion(&ctx.done);
 	urb->context = &ctx;
 	urb->actual_length = 0;
+	usb_sr_log_control(urb, "submit", 0, timeout);
 	retval = usb_submit_urb(urb, GFP_NOIO);
 	if (unlikely(retval))
 		goto out;
 
 	expire = timeout ? msecs_to_jiffies(timeout) : MAX_SCHEDULE_TIMEOUT;
 	if (!wait_for_completion_timeout(&ctx.done, expire)) {
+		usb_sr_log_control(urb, "wait-expired", 0, timeout);
 		usb_kill_urb(urb);
 		retval = (ctx.status == -ENOENT ? -ETIMEDOUT : ctx.status);
 
@@ -73,6 +92,7 @@ static int usb_start_wait_urb(struct urb *urb, int timeout, int *actual_length)
 	} else
 		retval = ctx.status;
 out:
+	usb_sr_log_control(urb, "return", retval, timeout);
 	if (actual_length)
 		*actual_length = urb->actual_length;
 

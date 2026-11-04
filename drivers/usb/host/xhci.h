@@ -1006,6 +1006,7 @@ struct xhci_interval_bw_table {
 #define EP_CTX_PER_DEV		31
 
 struct xhci_virt_device {
+	u64				sr_generation;
 	int				slot_id;
 	struct usb_device		*udev;
 	/*
@@ -1544,6 +1545,8 @@ struct xhci_segment {
 };
 
 struct xhci_td {
+	u64			sr_sequence;
+	u64			sr_generation;
 	struct list_head	td_list;
 	struct list_head	cancelled_td_list;
 	int			status;

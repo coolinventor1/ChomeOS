@@ -8,6 +8,7 @@
  * Some code borrowed from the Linux EHCI driver.
  */
 
+#include <linux/atomic.h>
 #include <linux/usb.h>
 #include <linux/pci.h>
 #include <linux/slab.h>
@@ -17,6 +18,8 @@
 #include "xhci.h"
 #include "xhci-trace.h"
 #include "xhci-debugfs.h"
+
+static atomic64_t xhci_sr_generation = ATOMIC64_INIT(0);
 
 /*
  * Allocates a generic ring segment from the ring pool, sets the dma address,
@@ -872,6 +875,10 @@ void xhci_free_virt_device(struct xhci_hcd *xhci, struct xhci_virt_device *dev,
 	if (slot_id == 0 || !dev)
 		return;
 
+	xhci_info(xhci, "USB_SR LIFE free slot=%d gen=%llu out=%pad\n",
+		 slot_id, dev->sr_generation,
+		 dev->out_ctx ? &dev->out_ctx->dma : NULL);
+
 	/* If device ctx array still points to _this_ device, clear it */
 	if (dev->out_ctx &&
 	    xhci->dcbaa->dev_context_ptrs[slot_id] == cpu_to_le64(dev->out_ctx->dma))
@@ -961,6 +968,20 @@ out:
 	xhci_free_virt_device(xhci, vdev, slot_id);
 }
 
+static void xhci_sr_log_alloc_conflict(struct xhci_hcd *xhci, int slot_id)
+{
+	struct xhci_virt_device *dev;
+
+	if (!slot_id)
+		return;
+	dev = xhci->devs[slot_id];
+	if (!dev)
+		return;
+	xhci_info(xhci, "USB_SR SLOT_CONFLICT slot=%d old_gen=%llu old_dev=%p dcbaa=%016llx\n",
+		  slot_id, dev->sr_generation, dev->udev,
+		  le64_to_cpu(xhci->dcbaa->dev_context_ptrs[slot_id]));
+}
+
 int xhci_alloc_virt_device(struct xhci_hcd *xhci, int slot_id,
 		struct usb_device *udev, gfp_t flags)
 {
@@ -969,6 +990,7 @@ int xhci_alloc_virt_device(struct xhci_hcd *xhci, int slot_id,
 
 	/* Slot ID 0 is reserved */
 	if (slot_id == 0 || xhci->devs[slot_id]) {
+		xhci_sr_log_alloc_conflict(xhci, slot_id);
 		xhci_warn(xhci, "Bad Slot ID %d\n", slot_id);
 		return 0;
 	}
@@ -1020,7 +1042,10 @@ int xhci_alloc_virt_device(struct xhci_hcd *xhci, int slot_id,
 
 	trace_xhci_alloc_virt_device(dev);
 
+	dev->sr_generation = atomic64_inc_return(&xhci_sr_generation);
 	xhci->devs[slot_id] = dev;
+	xhci_info(xhci, "USB_SR LIFE alloc slot=%d gen=%llu out=%pad\n",
+		 slot_id, dev->sr_generation, &dev->out_ctx->dma);
 
 	return 1;
 fail:

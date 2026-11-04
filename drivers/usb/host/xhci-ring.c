@@ -52,6 +52,7 @@
  *   endpoint rings; it generates events on the event ring for these.
  */
 
+#include <linux/atomic.h>
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
 #include <linux/dma-mapping.h>
@@ -344,6 +345,8 @@ static inline int room_on_ring(struct xhci_hcd *xhci, struct xhci_ring *ring,
 /* Ring the host controller doorbell after placing a command on the ring */
 void xhci_ring_cmd_db(struct xhci_hcd *xhci)
 {
+	xhci_info(xhci, "USB_SR CMD_DB attempt ring_state=%x xhc_state=%x\n",
+		 xhci->cmd_ring_state, xhci->xhc_state);
 	if (!(xhci->cmd_ring_state & CMD_RING_STATE_RUNNING))
 		return;
 
@@ -478,6 +481,13 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
 	struct xhci_virt_ep *ep = &xhci->devs[slot_id]->eps[ep_index];
 	unsigned int ep_state = ep->ep_state;
 
+	if (!ep_index)
+		xhci_info(xhci,
+			 "USB_SR DB attempt slot=%u gen=%llu ep_sw=%x blocked=%x\n",
+			 slot_id, xhci->devs[slot_id]->sr_generation, ep_state,
+			 ep_state & (EP_STOP_CMD_PENDING | SET_DEQ_PENDING |
+				     EP_HALTED | EP_CLEARING_TT));
+
 	/* Don't ring the doorbell for this endpoint if there are pending
 	 * cancellations because we don't want to interrupt processing.
 	 * We don't want to restart any stream rings if there's a set dequeue
@@ -491,6 +501,10 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
 	trace_xhci_ring_ep_doorbell(slot_id, DB_VALUE(ep_index, stream_id));
 
 	writel(DB_VALUE(ep_index, stream_id), db_addr);
+	if (!ep_index)
+		xhci_info(xhci, "USB_SR DB written slot=%u gen=%llu value=%x\n",
+			 slot_id, xhci->devs[slot_id]->sr_generation,
+			 DB_VALUE(ep_index, stream_id));
 	/* The CPU has better things to do at this point than wait for a
 	 * write-posting flush.  It'll get there soon enough.
 	 */
@@ -610,6 +624,55 @@ static u64 xhci_get_hw_deq(struct xhci_hcd *xhci, struct xhci_virt_device *vdev,
 	return le64_to_cpu(ep_ctx->deq);
 }
 
+static void xhci_sr_log_deq_input(struct xhci_hcd *xhci,
+		struct xhci_virt_ep *ep, struct xhci_td *td, u64 hw_dequeue)
+{
+	dma_addr_t first, last;
+
+	if (ep->ep_index || !td)
+		return;
+	first = xhci_trb_virt_to_dma(td->start_seg, td->first_trb);
+	last = xhci_trb_virt_to_dma(td->last_trb_seg, td->last_trb);
+	xhci_info(xhci,
+		  "USB_SR DEQ_INPUT slot=%d gen=%llu seq=%llu td_gen=%llu "
+		  "hw=%016llx hw_cycle=%u first=%pad last=%pad last_cycle=%u ep_sw=%x\n",
+		  ep->vdev->slot_id, ep->vdev->sr_generation,
+		  td->sr_sequence, td->sr_generation, hw_dequeue,
+		  (unsigned int)(hw_dequeue & 1), &first, &last,
+		  le32_to_cpu(td->last_trb->generic.field[3]) & TRB_CYCLE,
+		  ep->ep_state);
+}
+
+static void xhci_sr_log_deq_link(struct xhci_hcd *xhci,
+		struct xhci_virt_ep *ep, struct xhci_segment *seg,
+		union xhci_trb *trb, bool cycle_found, bool last_found, int cycle)
+{
+	dma_addr_t dma;
+
+	if (ep->ep_index || !trb_is_link(trb))
+		return;
+	dma = xhci_trb_virt_to_dma(seg, trb);
+	xhci_info(xhci,
+		  "USB_SR DEQ_LINK slot=%d gen=%llu dma=%pad flags=%08x "
+		  "hw_found=%u last_found=%u calculated_cycle=%u\n",
+		  ep->vdev->slot_id, ep->vdev->sr_generation, &dma,
+		  le32_to_cpu(trb->generic.field[3]), cycle_found, last_found, cycle);
+}
+
+static void xhci_sr_log_deq_output(struct xhci_hcd *xhci,
+		struct xhci_virt_ep *ep, struct xhci_dequeue_state *state)
+{
+	dma_addr_t dma;
+
+	if (ep->ep_index)
+		return;
+	dma = xhci_trb_virt_to_dma(state->new_deq_seg, state->new_deq_ptr);
+	xhci_info(xhci,
+		  "USB_SR DEQ_OUTPUT slot=%d gen=%llu dma=%pad cycle=%u stream=%u\n",
+		  ep->vdev->slot_id, ep->vdev->sr_generation, &dma,
+		  state->new_cycle_state, state->stream_id);
+}
+
 /*
  * Move the xHC's endpoint ring dequeue pointer past cur_td.
  * Record the new state of the xHC's endpoint ring dequeue segment,
@@ -673,6 +736,7 @@ void xhci_find_new_dequeue_state(struct xhci_hcd *xhci,
 			"Finding endpoint context");
 
 	hw_dequeue = xhci_get_hw_deq(xhci, dev, ep_index, stream_id);
+	xhci_sr_log_deq_input(xhci, ep, cur_td, hw_dequeue);
 	new_seg = ep_ring->deq_seg;
 	new_deq = ep_ring->dequeue;
 	state->new_cycle_state = hw_dequeue & 0x1;
@@ -698,6 +762,9 @@ void xhci_find_new_dequeue_state(struct xhci_hcd *xhci,
 		    link_trb_toggles_cycle(new_deq))
 			state->new_cycle_state ^= 0x1;
 
+		xhci_sr_log_deq_link(xhci, ep, new_seg, new_deq,
+				     cycle_found, td_last_trb_found,
+				     state->new_cycle_state);
 		next_trb(xhci, ep_ring, &new_seg, &new_deq);
 
 		/* Search wrapped around, bail out */
@@ -714,6 +781,7 @@ void xhci_find_new_dequeue_state(struct xhci_hcd *xhci,
 	state->new_deq_ptr = new_deq;
 
 done:
+	xhci_sr_log_deq_output(xhci, ep, state);
 	/* Don't update the ring cycle state for the producer (us). */
 	xhci_dbg_trace(xhci, trace_xhci_dbg_cancel_urb,
 			"Cycle state = 0x%x", state->new_cycle_state);
@@ -759,10 +827,31 @@ static void xhci_stop_watchdog_timer_in_irq(struct xhci_hcd *xhci,
 	del_timer(&ep->stop_cmd_timer);
 }
 
+static void xhci_sr_log_giveback(struct xhci_hcd *xhci, struct urb *urb,
+				 int status)
+{
+	if (!usb_pipecontrol(urb->pipe))
+		return;
+	xhci_info(xhci, "USB_SR GIVEBACK urb=%p dev=%s slot=%u ep=%u status=%d actual=%u len=%u\n",
+		 urb, dev_name(&urb->dev->dev), urb->dev->slot_id,
+		 usb_pipeendpoint(urb->pipe), status, urb->actual_length,
+		 urb->transfer_buffer_length);
+}
+
 /*
  * Must be called with xhci->lock held in interrupt context,
  * releases and re-acquires xhci->lock
  */
+static void xhci_sr_log_td_done(struct xhci_hcd *xhci,
+				struct xhci_td *td, int status)
+{
+	if (usb_pipetype(td->urb->pipe) != PIPE_CONTROL)
+		return;
+	xhci_info(xhci, "USB_SR TD_DONE seq=%llu gen=%llu urb=%p status=%d actual=%u\n",
+		 td->sr_sequence, td->sr_generation, td->urb, status,
+		 td->urb->actual_length);
+}
+
 static void xhci_giveback_urb_in_irq(struct xhci_hcd *xhci,
 				     struct xhci_td *cur_td, int status)
 {
@@ -777,9 +866,11 @@ static void xhci_giveback_urb_in_irq(struct xhci_hcd *xhci,
 				usb_amd_quirk_pll_enable();
 		}
 	}
+	xhci_sr_log_td_done(xhci, cur_td, status);
 	xhci_urb_free_priv(urb_priv);
 	usb_hcd_unlink_urb_from_ep(hcd, urb);
 	spin_unlock(&xhci->lock);
+	xhci_sr_log_giveback(xhci, urb, status);
 	trace_xhci_urb_giveback(urb);
 	usb_hcd_giveback_urb(hcd, urb, status);
 	spin_lock(&xhci->lock);
@@ -1191,6 +1282,26 @@ void xhci_stop_endpoint_command_watchdog(struct timer_list *t)
 			"xHCI host controller is dead.");
 }
 
+static void xhci_sr_log_set_deq(struct xhci_hcd *xhci,
+		struct xhci_virt_ep *ep, union xhci_trb *cmd, u32 cc)
+{
+	struct xhci_ep_ctx *ctx;
+	dma_addr_t queued;
+	u64 requested;
+
+	if (ep->ep_index)
+		return;
+	ctx = xhci_get_ep_ctx(xhci, ep->vdev->out_ctx, 0);
+	queued = xhci_trb_virt_to_dma(ep->queued_deq_seg, ep->queued_deq_ptr);
+	requested = le32_to_cpu(cmd->generic.field[0]) |
+		    ((u64)le32_to_cpu(cmd->generic.field[1]) << 32);
+	xhci_info(xhci,
+		  "USB_SR SET_DEQ_DONE slot=%d gen=%llu cc=%u requested=%016llx "
+		  "queued=%pad hw=%016llx ep_sw=%x\n",
+		  ep->vdev->slot_id, ep->vdev->sr_generation, cc,
+		  requested, &queued, le64_to_cpu(ctx->deq), ep->ep_state);
+}
+
 /*
  * When we get a completion for a Set Transfer Ring Dequeue Pointer command,
  * we need to clear the set deq pending flag in the endpoint ring state, so that
@@ -1226,6 +1337,7 @@ static void xhci_handle_cmd_set_deq(struct xhci_hcd *xhci, int slot_id,
 	slot_ctx = xhci_get_slot_ctx(xhci, ep->vdev->out_ctx);
 	trace_xhci_handle_cmd_set_deq(slot_ctx);
 	trace_xhci_handle_cmd_set_deq_ep(ep_ctx);
+	xhci_sr_log_set_deq(xhci, ep, trb, cmd_comp_code);
 
 	if (cmd_comp_code != COMP_SUCCESS) {
 		unsigned int ep_state;
@@ -1362,6 +1474,12 @@ static void xhci_handle_cmd_disable_slot(struct xhci_hcd *xhci, int slot_id,
 
 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
 	trace_xhci_handle_cmd_disable_slot(slot_ctx);
+	xhci_info(xhci,
+		  "USB_SR SLOT_DISABLE_DONE slot=%d gen=%llu cc=%u dcbaa=%016llx "
+		  "out=%pad detach=%u\n",
+		  slot_id, virt_dev->sr_generation, cmd_comp_code,
+		  le64_to_cpu(xhci->dcbaa->dev_context_ptrs[slot_id]),
+		  &virt_dev->out_ctx->dma, cmd_comp_code == COMP_SUCCESS);
 
 	if (xhci->quirks & XHCI_EP_LIMIT_QUIRK)
 		/* Delete default control endpoint resources */
@@ -1569,6 +1687,13 @@ static void handle_cmd_completion(struct xhci_hcd *xhci,
 	trace_xhci_handle_command(xhci->cmd_ring, &cmd_trb->generic);
 
 	cmd_comp_code = GET_COMP_CODE(le32_to_cpu(event->status));
+	xhci_info(xhci,
+		 "USB_SR CMD event_slot=%u cc=%u cmd_dma=%016llx event_flags=%08x cmd_words=%08x/%08x/%08x/%08x\n",
+		 slot_id, cmd_comp_code, cmd_dma, le32_to_cpu(event->flags),
+		 le32_to_cpu(cmd_trb->generic.field[0]),
+		 le32_to_cpu(cmd_trb->generic.field[1]),
+		 le32_to_cpu(cmd_trb->generic.field[2]),
+		 le32_to_cpu(cmd_trb->generic.field[3]));
 
 	/* If CMD ring stopped we own the trbs between enqueue and dequeue */
 	if (cmd_comp_code == COMP_COMMAND_RING_STOPPED) {
@@ -2407,6 +2532,152 @@ finish_td:
 	return finish_td(xhci, ep, ep_ring, td, trb_comp_code);
 }
 
+static atomic64_t xhci_sr_sequence = ATOMIC64_INIT(0);
+
+static bool xhci_sr_ring_contains(struct xhci_ring *ring, dma_addr_t dma)
+{
+	struct xhci_segment *seg = ring->first_seg;
+	unsigned int i;
+
+	if (dma & (sizeof(union xhci_trb) - 1))
+		return false;
+	for (i = 0; i < ring->num_segs; i++, seg = seg->next) {
+		if (dma >= seg->dma && dma < seg->dma + TRB_SEGMENT_SIZE)
+			return true;
+	}
+	return false;
+}
+
+static void xhci_sr_audit(struct xhci_hcd *xhci, unsigned int id,
+			  const char *phase)
+{
+	struct xhci_virt_device *vdev = xhci->devs[id];
+	struct xhci_ring *ring = vdev->eps[0].ring;
+	struct xhci_ep_ctx *ep = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
+	u64 dcbaa = le64_to_cpu(xhci->dcbaa->dev_context_ptrs[id]);
+	dma_addr_t enqueue = xhci_trb_virt_to_dma(ring->enq_seg, ring->enqueue);
+	dma_addr_t dequeue = xhci_trb_virt_to_dma(ring->deq_seg, ring->dequeue);
+
+	/* Snapshot checks only: hardware dequeue need not equal software dequeue. */
+	xhci_info(xhci,
+		 "USB_SR AUDIT %s slot=%u gen=%llu udev_slot=%u "
+		 "dcbaa=%016llx out=%pad dcbaa_match=%u "
+		 "enq=%pad deq=%pad cycle=%u hw_deq_in_ring=%u ep_sw=%x ep_hw=%08x/%08x/%016llx/%08x\n",
+		 phase, id, vdev->sr_generation, vdev->udev->slot_id,
+		 dcbaa, &vdev->out_ctx->dma, dcbaa == vdev->out_ctx->dma,
+		 &enqueue, &dequeue, ring->cycle_state,
+		 xhci_sr_ring_contains(ring, le64_to_cpu(ep->deq) & ~0xfULL),
+		 vdev->eps[0].ep_state,
+		 le32_to_cpu(ep->ep_info), le32_to_cpu(ep->ep_info2),
+		 le64_to_cpu(ep->deq), le32_to_cpu(ep->tx_info));
+}
+
+static void xhci_sr_log_td(struct xhci_hcd *xhci, struct xhci_td *td,
+			   const char *phase)
+{
+	struct xhci_segment *seg = td->start_seg;
+	union xhci_trb *trb = td->first_trb;
+	struct urb *urb = td->urb;
+	dma_addr_t dma;
+	unsigned int i;
+
+	xhci_info(xhci, "USB_SR TD %s urb=%p dev=%s slot=%u num_trbs=%u seq=%llu gen=%llu setup=%8ph\n",
+		 phase, urb, dev_name(&urb->dev->dev), urb->dev->slot_id,
+		 td->num_trbs, td->sr_sequence, td->sr_generation, urb->setup_packet);
+	/* Control TDs are short; include link TRBs when crossing a segment. */
+	for (i = 0; i < td->num_trbs + 2; i++) {
+		dma = xhci_trb_virt_to_dma(seg, trb);
+		xhci_info(xhci, "USB_SR TRB %s urb=%p dma=%pad words=%08x/%08x/%08x/%08x\n",
+			 phase, urb, &dma, le32_to_cpu(trb->generic.field[0]),
+			 le32_to_cpu(trb->generic.field[1]),
+			 le32_to_cpu(trb->generic.field[2]),
+			 le32_to_cpu(trb->generic.field[3]));
+		if (trb == td->last_trb)
+			break;
+		if (trb == &seg->trbs[TRBS_PER_SEGMENT - 1]) {
+			seg = seg->next;
+			trb = seg->trbs;
+		} else {
+			trb++;
+		}
+	}
+}
+
+static void xhci_sr_find_event_owner(struct xhci_hcd *xhci,
+				    struct xhci_transfer_event *event)
+{
+	struct xhci_virt_device *vdev;
+	struct xhci_ring *ring;
+	struct xhci_segment *seg;
+	struct xhci_td *td;
+	struct xhci_slot_ctx *slot;
+	struct xhci_ep_ctx *ep;
+	unsigned int id, i;
+	bool found = false;
+	dma_addr_t dma = le64_to_cpu(event->buffer);
+
+	if (le32_to_cpu(event->flags) & EVENT_DATA) {
+		xhci_warn(xhci, "USB_SR OWNER event-data: pointer is not TRB DMA\n");
+		return;
+	}
+	if (dma & (sizeof(union xhci_trb) - 1)) {
+		xhci_warn(xhci, "USB_SR OWNER unaligned event_ptr=%pad\n", &dma);
+		return;
+	}
+
+	for (id = 1; id < MAX_HC_SLOTS; id++) {
+		vdev = xhci->devs[id];
+		if (!vdev || !vdev->eps[0].ring)
+			continue;
+		ring = vdev->eps[0].ring;
+		seg = ring->first_seg;
+		for (i = 0; i < ring->num_segs; i++, seg = seg->next) {
+			if (dma < seg->dma || dma >= seg->dma + TRB_SEGMENT_SIZE)
+				continue;
+			found = true;
+			slot = xhci_get_slot_ctx(xhci, vdev->out_ctx);
+			ep = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
+			xhci_warn(xhci,
+				  "USB_SR OWNER candidate_slot=%u dev=%s event_ptr=%pad seg=%pad offset=%llu slot_state=%08x ep0=%08x deq=%016llx\n",
+				  id, dev_name(&vdev->udev->dev), &dma, &seg->dma,
+				  (unsigned long long)(dma - seg->dma),
+				  le32_to_cpu(slot->dev_state),
+				  le32_to_cpu(ep->ep_info), le64_to_cpu(ep->deq));
+			xhci_sr_audit(xhci, id, "invalid-event");
+			list_for_each_entry(td, &ring->td_list, td_list) {
+				if (!trb_in_td(xhci, td->start_seg, td->first_trb,
+					       td->last_trb, dma, false))
+					continue;
+				xhci_warn(xhci,
+					  "USB_SR MATCH slot=%u seq=%llu td_gen=%llu current_gen=%llu urb=%p\n",
+					  id, td->sr_sequence, td->sr_generation,
+					  vdev->sr_generation, td->urb);
+				xhci_sr_log_td(xhci, td, "owner-match");
+			}
+		}
+	}
+	if (!found)
+		xhci_warn(xhci, "USB_SR OWNER no-current-ep0-ring event_ptr=%pad\n", &dma);
+}
+
+static void xhci_sr_log_event(struct xhci_hcd *xhci,
+			      struct xhci_transfer_event *event)
+{
+	u32 flags = le32_to_cpu(event->flags);
+	dma_addr_t pointer = le64_to_cpu(event->buffer);
+	dma_addr_t event_dma;
+
+	if (TRB_TO_EP_ID(flags) != 1 && TRB_TO_SLOT_ID(flags))
+		return;
+	event_dma = xhci_trb_virt_to_dma(xhci->event_ring->deq_seg,
+				      xhci->event_ring->dequeue);
+	xhci_info(xhci,
+		 "USB_SR EVENT event_dma=%pad slot=%u ep_id=%u cc=%u residual=%u ptr=%pad flags=%08x\n",
+		 &event_dma, TRB_TO_SLOT_ID(flags), TRB_TO_EP_ID(flags),
+		 GET_COMP_CODE(le32_to_cpu(event->transfer_len)),
+		 le32_to_cpu(event->transfer_len) & 0xffffff, &pointer, flags);
+}
+
 /*
  * If this function returns an error condition, it means it got a Transfer
  * event with a corrupted Slot ID, Endpoint ID, or TRB DMA address.
@@ -2435,8 +2706,14 @@ static int handle_tx_event(struct xhci_hcd *xhci,
 	trb_comp_code = GET_COMP_CODE(le32_to_cpu(event->transfer_len));
 	ep_trb_dma = le64_to_cpu(event->buffer);
 
+	xhci_sr_log_event(xhci, event);
 	ep = xhci_get_virt_ep(xhci, slot_id, ep_index);
 	if (!ep) {
+		xhci_warn(xhci,
+			  "USB_SR DROP invalid-endpoint slot=%u ep_index=%d cc=%u ptr=%pad flags=%08x\n",
+			  slot_id, ep_index, trb_comp_code, &ep_trb_dma,
+			  le32_to_cpu(event->flags));
+		xhci_sr_find_event_owner(xhci, event);
 		xhci_err(xhci, "ERROR Invalid Transfer event\n");
 		goto err_out;
 	}
@@ -3218,6 +3495,19 @@ static void check_trb_math(struct urb *urb, int running_total)
 				urb->transfer_buffer_length);
 }
 
+static void xhci_sr_log_publish(struct xhci_hcd *xhci, int slot_id,
+		unsigned int ep_index, struct xhci_generic_trb *trb, int cycle)
+{
+	if (ep_index)
+		return;
+	xhci_info(xhci,
+		  "USB_SR PUBLISH slot=%d gen=%llu expected_cycle=%u "
+		  "setup=%08x/%08x/%08x/%08x\n",
+		  slot_id, xhci->devs[slot_id]->sr_generation, cycle,
+		  le32_to_cpu(trb->field[0]), le32_to_cpu(trb->field[1]),
+		  le32_to_cpu(trb->field[2]), le32_to_cpu(trb->field[3]));
+}
+
 static void giveback_first_trb(struct xhci_hcd *xhci, int slot_id,
 		unsigned int ep_index, unsigned int stream_id, int start_cycle,
 		struct xhci_generic_trb *start_trb)
@@ -3231,6 +3521,7 @@ static void giveback_first_trb(struct xhci_hcd *xhci, int slot_id,
 		start_trb->field[3] |= cpu_to_le32(start_cycle);
 	else
 		start_trb->field[3] &= cpu_to_le32(~TRB_CYCLE);
+	xhci_sr_log_publish(xhci, slot_id, ep_index, start_trb, start_cycle);
 	xhci_ring_ep_doorbell(xhci, slot_id, ep_index, stream_id);
 }
 
@@ -3601,6 +3892,8 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
 	urb_priv = urb->hcpriv;
 	td = &urb_priv->td[0];
 	td->num_trbs = num_trbs;
+	td->sr_sequence = atomic64_inc_return(&xhci_sr_sequence);
+	td->sr_generation = xhci->devs[slot_id]->sr_generation;
 
 	/*
 	 * Don't give the first TRB to the hardware (by toggling the cycle bit)
@@ -3688,6 +3981,8 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
 			/* Event on completion */
 			field | TRB_IOC | TRB_TYPE(TRB_STATUS) | ep_ring->cycle_state);
 
+	xhci_sr_audit(xhci, slot_id, "submit-before-doorbell");
+	xhci_sr_log_td(xhci, td, "submit-before-doorbell");
 	giveback_first_trb(xhci, slot_id, ep_index, 0,
 			start_cycle, start_trb);
 	return 0;
@@ -4171,6 +4466,11 @@ static int queue_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
 
 	list_add_tail(&cmd->cmd_list, &xhci->cmd_list);
 
+	xhci_info(xhci,
+		 "USB_SR CMD_SUBMIT dma=%016llx words=%08x/%08x/%08x/%08x\n",
+		 (unsigned long long)xhci_trb_virt_to_dma(xhci->cmd_ring->enq_seg,
+						       xhci->cmd_ring->enqueue),
+		 field1, field2, field3, field4 | xhci->cmd_ring->cycle_state);
 	queue_trb(xhci, xhci->cmd_ring, false, field1, field2, field3,
 			field4 | xhci->cmd_ring->cycle_state);
 	return 0;
@@ -4298,6 +4598,11 @@ void xhci_queue_new_dequeue_state(struct xhci_hcd *xhci,
 		lower_32_bits(addr) | trb_sct | deq_state->new_cycle_state,
 		upper_32_bits(addr), trb_stream_id,
 		trb_slot_id | trb_ep_index | type, false);
+	xhci_info(xhci,
+		  "USB_SR SET_DEQ_QUEUE slot=%u ep=%u gen=%llu dma=%pad "
+		  "cycle=%u stream=%u ret=%d ep_sw=%x\n",
+		  slot_id, ep_index, ep->vdev->sr_generation, &addr,
+		  deq_state->new_cycle_state, deq_state->stream_id, ret, ep->ep_state);
 	if (ret < 0) {
 		xhci_free_command(xhci, cmd);
 		return;

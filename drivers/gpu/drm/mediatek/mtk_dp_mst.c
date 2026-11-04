@@ -1787,13 +1787,22 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	mtk_dp->mtk_con[con_id] = mtk_con;
 	mutex_unlock(&mtk_dp->mst_mutex);
 
-	/* Attach only the first available encoder to this connector. */
-	encoder = mtk_dp_mst_connector_atomic_best_encoder(connector, NULL);
-	if (encoder) {
-		drm_connector_attach_encoder(connector, encoder);
+	/* Encoder resources are limited; only end-device ports get one. */
+	if (port->pdt == DP_PEER_DEVICE_SST_SINK ||
+	    port->pdt == DP_PEER_DEVICE_DP_LEGACY_CONV ||
+	    (port->pdt == DP_PEER_DEVICE_MST_BRANCHING && !port->mcs)) {
+		encoder = mtk_dp_mst_connector_atomic_best_encoder(connector, NULL);
+		if (encoder) {
+			drm_connector_attach_encoder(connector, encoder);
+			drm_dbg_kms(mtk_dp->drm_dev,
+				    "[DPTX] connector[%d] attached encoder[%d] pdt=%u mcs=%s\n",
+				    con_id, mtk_con->encoder_id, port->pdt,
+				    port->mcs ? "true" : "false");
+		}
+	} else {
 		drm_dbg_kms(mtk_dp->drm_dev,
-			    "[DPTX] connector[%d] attached encoder[%d]\n",
-			    con_id, mtk_con->encoder_id);
+			    "[DPTX] connector[%d] skip encoder attach pdt=%u mcs=%s\n",
+			    con_id, port->pdt, port->mcs ? "true" : "false");
 	}
 
 	if (mtk_con->connector.funcs->reset)

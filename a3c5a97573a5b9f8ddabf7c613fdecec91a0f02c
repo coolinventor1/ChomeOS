@@ -16,6 +16,24 @@
       "message": "[I usually review on mailing list directly if the patch is for upstream, but ...]\n\nI\u0027m not a big fan of mapping/unmapping for each read/write.  Wouldn\u0027t it introduce some overhead?\n\nDo we know if CBMEM_ID_AMD_STB is the only broken entries?  Can the driver just skip if it sees CBMEM_ID_AMD_STB?\n\nOr, do we know what entries are needed?  Let the driver only probe() them.",
       "revId": "a3c5a97573a5b9f8ddabf7c613fdecec91a0f02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6b7988_19ffb524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-04T06:30:41Z",
+      "side": 1,
+      "message": "+1 to Tzung-bi\u0027s comment, but also overall it\u0027s suspicious that there are 2 drivers that attempt to map and access the same memory at the same time. If the `amd_pmc` driver already manages the AMD_STB thing, then I suppose we shouldn\u0027t do that via cbmem anymore? But I don\u0027t know who could confirm that. I don\u0027t even know what that AMD STB thing is.",
+      "parentUuid": "bb2dd59a_9b840703",
+      "revId": "a3c5a97573a5b9f8ddabf7c613fdecec91a0f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

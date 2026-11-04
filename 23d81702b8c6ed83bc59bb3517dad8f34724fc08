@@ -16,6 +16,23 @@
       "message": "Hi Masami, could you review the patch?",
       "revId": "23d81702b8c6ed83bc59bb3517dad8f34724fc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edbf190_0b3a3765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-11-04T07:36:14Z",
+      "side": 1,
+      "message": "Good catch! LGTM.",
+      "revId": "23d81702b8c6ed83bc59bb3517dad8f34724fc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

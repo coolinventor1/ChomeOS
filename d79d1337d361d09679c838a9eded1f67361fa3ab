@@ -16,6 +16,24 @@
       "message": "Why does this change depend on FROMGIT changes even though it is already upstream?",
       "revId": "d79d1337d361d09679c838a9eded1f67361fa3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f1084e_544c4a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2026-11-04T12:07:09Z",
+      "side": 1,
+      "message": "This change doesn\u0027t really depend on the FROMGIT ones.\nI just sent them together.",
+      "parentUuid": "78931a4e_a3edc6d7",
+      "revId": "d79d1337d361d09679c838a9eded1f67361fa3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

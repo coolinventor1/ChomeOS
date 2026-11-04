@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9748454_f5cccb39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-04T02:03:32Z",
+      "side": 1,
+      "message": "Without `BUG\u003d` context, it\u0027s hard to determine if this fit requirements to land outside of merge window.",
+      "revId": "7962df58f8843860e40f674d87f177f8b5d085ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

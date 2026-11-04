@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026f055f_d23c6956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-04T08:44:55Z",
+      "side": 1,
+      "message": "@hiroh@chromium.org could someone from the video team review these changes for correctness? I\u0027m not familiar with the details of this driver and Jetski keeps finding new issues every patchset.",
+      "revId": "d5209680fada461093a34478c99ce6f2099441df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab30b85_4ffd0aa9",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-04T08:44:55Z",
+      "side": 1,
+      "message": "`v4l2_m2m_ctx_release(stream-\u003efh.m2m_ctx)` (line 1297) tears down both queues and calls `kfree(m2m_ctx)` before `virtio_video_cmd_stream_destroy()` (line 1301) and `virtio_video_stream_id_put()` (line 1302).\\n\\nWhile `virtio_video_cmd_stream_destroy()` is pending or before `virtio_video_stream_id_put()` removes `stream-\u003estream_id` from `vv-\u003estream_idr`, `virtio_video_event_cb()` (`virtio_video_vq.c:385-412`) can still look up `stream` in `vv-\u003estream_idr`:\\n- `VIRTIO_VIDEO_EVENT_ERROR` calls `v4l2_m2m_get_vq(stream-\u003efh.m2m_ctx, ...)` and `vb2_queue_error()` on the already-freed `m2m_ctx` (use-after-free).\\n- `VIRTIO_VIDEO_EVENT_DECODER_RESOLUTION_CHANGED` calls `virtio_video_update_params()`, stalling `vv-\u003eeventq.dequeue_work` for up to 5s waiting for a response on a stopped/destroying stream (even after `STREAM_DESTROY` was queued).\\n\\nPlease call `virtio_video_cmd_stream_destroy(vv, stream-\u003estream_id)` and `virtio_video_stream_id_put(vv, stream)` before `v4l2_m2m_ctx_release(stream-\u003efh.m2m_ctx)` (right after `v4l2_m2m_streamoff()` and `cancel_work_sync(\u0026stream-\u003ework)` finish). Because both queues are already stopped and `stream-\u003ework` has finished, no further host commands use `stream_id`, and `v4l2_m2m_ctx_release()` only performs guest-side cleanup while `stream-\u003efh.m2m_ctx` remains valid for as long as `stream` is reachable in `vv-\u003estream_idr`.",
+      "isAi": true,
+      "revId": "d5209680fada461093a34478c99ce6f2099441df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

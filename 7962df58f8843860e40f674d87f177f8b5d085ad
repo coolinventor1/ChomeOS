@@ -16,6 +16,24 @@
       "message": "Without `BUG\u003d` context, it\u0027s hard to determine if this fit requirements to land outside of merge window.",
       "revId": "7962df58f8843860e40f674d87f177f8b5d085ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e08828_4ca61443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-04T03:20:54Z",
+      "side": 1,
+      "message": "I guess this one is more of a style cleanup. There\u0027s no harm though. As stated in the commit message, the caller only checks for non-zero value, which is also why returning negative error code over `unsigned int` worked in the first place.",
+      "parentUuid": "a9748454_f5cccb39",
+      "revId": "7962df58f8843860e40f674d87f177f8b5d085ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

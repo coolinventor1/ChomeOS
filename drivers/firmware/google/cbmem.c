@@ -19,6 +19,12 @@
 
 #include "coreboot_table.h"
 
+/*
+ * AMD Smart Trace Buffer (STB) spill-to-DRAM buffer. coreboot allocates it in
+ * CBMEM and hands it to the SMU; amd_pmc maps it uncached and exposes it.
+ */
+#define CBMEM_ID_AMD_STB	0x5f425453
+
 struct cbmem_entry {
 	char *mem_file_buf;
 	u32 size;
@@ -97,6 +103,13 @@ static const struct attribute_group *dev_groups[] = {
 static int cbmem_entry_probe(struct coreboot_device *dev)
 {
 	struct cbmem_entry *entry;
+
+	/*
+	 * Mapping the STB write-back here would make x86 PAT reject the
+	 * uncached mapping that amd_pmc needs, so leave it to amd_pmc.
+	 */
+	if (dev->cbmem_entry.id == CBMEM_ID_AMD_STB)
+		return -ENODEV;
 
 	entry = devm_kzalloc(&dev->dev, sizeof(*entry), GFP_KERNEL);
 	if (!entry)

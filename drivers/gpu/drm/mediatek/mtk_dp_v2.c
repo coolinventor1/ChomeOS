@@ -79,8 +79,6 @@
 #define AUX_NO_REPLY_WAIT_TIME		3200
 #define AUX_WRITE_READ_WAIT_TIME	20 /* us */
 #define AUX_WAIT_REPLY_LP_CNT_NUM	20000
-#define ENABLE_DP_EF_MODE			0x1
-#define DP_AUX_SET_ENAHNCED_FRAME	0x80
 #define DP_CHECK_SINK_CAP_TIMEOUT_COUNT	0x3
 #define DP_PHY_REG_COUNT			6
 #define DP_TBC_BUF_READ_START_ADR_THRD	0x08
@@ -5430,7 +5428,7 @@ static enum dp_train_stage mtk_dp_training_flow_v2(struct mtk_dp *mtk_dp, u8 lin
 	temp[0] = link_rate;
 	temp[1] = lane_count;
 	if (dp_mode != DRM_DP_MST)
-		temp[1] |= DP_AUX_SET_ENAHNCED_FRAME;
+		temp[1] |= DP_LANE_COUNT_ENHANCED_FRAME_EN;
 	drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00100, temp, 0x2);
 
 	mtk_dp_ssc_check_v2(mtk_dp, &ssc_enable);

@@ -2022,7 +2022,12 @@ static void airoha_qdma_init_qos_stats(struct airoha_qdma *qdma)
 			       FIELD_PREP(CNTR_CHAN_MASK, i));
 		/* Tx-fwd transferred count */
 		airoha_qdma_wr(qdma, REG_CNTR_VAL((i << 1) + 1), 0);
+<<<<<<< HEAD   (68b6fcd42216f7e069923a9c602d705e98f59fcf CHROMIUM: config: Disable VFIO and VFIO_PCI)
 		airoha_qdma_wr(qdma, REG_CNTR_CFG((i << 1) + 1),
+||||||| BASE   (52a355b23cd2dd77b683ed1a1bbe2b7408bd9c74 Linux 6.12.100)
+=======
+		airoha_qdma_wr(qdma, REG_CNTR_CFG(i << 1),
+>>>>>>> BRANCH (833291ee77846538926c990bcb468f6f54e9af50 Linux 6.12.101)
 			       CNTR_EN_MASK | CNTR_ALL_QUEUE_EN_MASK |
 			       CNTR_ALL_DSCP_RING_EN_MASK |
 			       FIELD_PREP(CNTR_SRC_MASK, 1) |

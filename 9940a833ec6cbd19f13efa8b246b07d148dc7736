@@ -49,6 +49,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e01a4b_9ba971c4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-04T04:42:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03d5ea53_7983fc10",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 512,
+        "endChar": 35
+      },
+      "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "107f48cb_a278b0ef",
@@ -164,6 +188,31 @@
         "endLine": 583,
         "endChar": 26
       },
+      "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501bee70_52eba302",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-04T04:42:23Z",
+      "side": 1,
+      "message": "Thanks. Reworked to follow the AL change: `pending.addr` keeps the handle and `pending.offset` carries the crop offset. OVL adds the flip offset and passes the sum to `mtk_ddp_sec_write()`. The buffer offset is `u32` all the way to the TEE metadata; the `u16` is the register offset.\n\nHsin-Te: `mtk_plane_update_new_state()` no longer modifies `pending.addr`, so the handle stays intact.",
+      "parentUuid": "1cd9e73c_5f1de7a1",
+      "range": {
+        "startLine": 583,
+        "startChar": 6,
+        "endLine": 583,
+        "endChar": 26
+      },
+      "isAi": true,
       "revId": "9940a833ec6cbd19f13efa8b246b07d148dc7736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -34,6 +34,25 @@
       "parentUuid": "bb2dd59a_9b840703",
       "revId": "a3c5a97573a5b9f8ddabf7c613fdecec91a0f02c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf74817c_bc0b1ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544412
+      },
+      "writtenOn": "2026-11-04T06:52:57Z",
+      "side": 1,
+      "message": "Some background on why the sysfs path matters:\n\n- Android kernels, including Android desktop, are built without `CONFIG_DEVMEM`, so there is no `/dev/mem` at all and the `cbmem` utility can only read CBMEM through this driver. That\u0027s why the driver is enabled there (e.g. Sapphire loads `cbmem.ko` and `coreboot_table.ko`).\n- ChromeOS still has `/dev/mem`, with `STRICT_DEVMEM`. Since depthcharge started describing CBMEM on ARM as reserved-memory without no-map, CBMEM is System RAM there and `/dev/mem` refuses it, so ARM ChromeOS now needs this driver too. x86 ChromeOS is unaffected because CBMEM is still e820 reserved.\n\nOn AMD STB (the AMD Smart Trace Buffer, which coreboot places in CBMEM for `amd_pmc`): agreed that it looks odd for two drivers to map it. None of us here are AMD platform experts and there\u0027s no active AMD project to validate anything on, so we\u0027d rather leave the AMD side until a real AMD platform project needs it.\n\nFor now we\u0027ll take the smaller step and only enable `CONFIG_GOOGLE_CBMEM` on arm64 (crrev.com/c/8712060). I\u0027ll mark this CL WIP.",
+      "parentUuid": "df6b7988_19ffb524",
+      "isAi": true,
+      "revId": "a3c5a97573a5b9f8ddabf7c613fdecec91a0f02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

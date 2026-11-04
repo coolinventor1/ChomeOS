@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37951ee_4ab1fc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-04T03:41:12Z",
+      "side": 1,
+      "message": "Hi, as replied in the issue.  I need more context to determine if this patch should land outside of merge window.",
+      "revId": "3b570e714c13b1e0337cd04ab568e57f55b98d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

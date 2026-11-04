@@ -1732,7 +1732,7 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 {
 	struct mtk_dp_con *mtk_con;
 	struct drm_connector *connector;
-	struct drm_bridge *bridge;
+	struct drm_encoder *encoder;
 	struct mtk_dp *mtk_dp;
 	int con_id;
 	int ret;
@@ -1787,21 +1787,13 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	mtk_dp->mtk_con[con_id] = mtk_con;
 	mutex_unlock(&mtk_dp->mst_mutex);
 
-	for (i = 0; i < DP_ENCODER_NUM; i++) {
-		bridge = devm_drm_of_get_bridge(mtk_dp->dev, mtk_dp->dev->of_node, i, 0);
-		if (IS_ERR(bridge)) {
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] create con, fail to find bridge[%d, %d]", i, 0);
-			continue;
-		}
-
-		if (!bridge->encoder) {
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] create con, fail to find bridge encoder[%d, %d]", i, 0);
-			continue;
-		}
-
-		drm_connector_attach_encoder(connector, bridge->encoder);
+	/* Attach only the first available encoder to this connector. */
+	encoder = mtk_dp_mst_connector_atomic_best_encoder(connector, NULL);
+	if (encoder) {
+		drm_connector_attach_encoder(connector, encoder);
+		drm_dbg_kms(mtk_dp->drm_dev,
+			    "[DPTX] connector[%d] attached encoder[%d]\n",
+			    con_id, mtk_con->encoder_id);
 	}
 
 	if (mtk_con->connector.funcs->reset)

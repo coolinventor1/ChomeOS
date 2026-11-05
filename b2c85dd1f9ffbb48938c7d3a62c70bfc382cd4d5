@@ -16,6 +16,23 @@
       "message": "nit: The Sean Paul bot mentioned that tx.c also has a conflict, please update the commit message accordingly, thanks!",
       "revId": "b2c85dd1f9ffbb48938c7d3a62c70bfc382cd4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44609c1e_867667ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565700
+      },
+      "writtenOn": "2026-11-05T04:11:30Z",
+      "side": 1,
+      "message": "FYI, this CL is also merged in AL earlier arsp/9470199",
+      "revId": "b2c85dd1f9ffbb48938c7d3a62c70bfc382cd4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

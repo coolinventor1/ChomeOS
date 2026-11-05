@@ -1108,27 +1108,6 @@ static int sp_tx_aux_rd(struct anx7625_data *ctx, u8 len_cmd)
 	return (ret | wait_aux_op_finish(ctx));
 }
 
-static int sp_tx_get_edid_block(struct anx7625_data *ctx)
-{
-	int c = 0;
-	struct device *dev = ctx->dev;
-
-	sp_tx_aux_wr(ctx, 0x7e);
-	sp_tx_aux_rd(ctx, 0x01);
-	c = anx7625_reg_read(ctx, ctx->i2c.rx_p0_client, AP_AUX_BUFF_START);
-	if (c < 0) {
-		DRM_DEV_ERROR(dev, "IO error : access AUX BUFF.\n");
-		return -EIO;
-	}
-
-	DRM_DEV_DEBUG_DRIVER(dev, " EDID Block = %d\n", c + 1);
-
-	if (c > MAX_EDID_BLOCK)
-		c = 1;
-
-	return c;
-}
-
 static int edid_read(struct anx7625_data *ctx,
 		     u8 offset, u8 *pblock_buf)
 {
@@ -1209,17 +1188,16 @@ static int segments_edid_read(struct anx7625_data *ctx,
 	return ret;
 }
 
-static int sp_tx_edid_read(struct anx7625_data *ctx,
-			   u8 *pedid_blocks_buf)
+static int anx7625_get_edid_block(void *data, u8 *buf, unsigned int block,
+				  size_t len)
 {
-	u8 offset;
-	int edid_pos;
-	int count, blocks_num;
-	u8 pblock_buf[MAX_DPCD_BUFFER_SIZE];
-	u8 i, j;
-	int g_edid_break = 0;
+	struct anx7625_data *ctx = data;
+	u8 i, offset;
 	int ret;
 	struct device *dev = ctx->dev;
+
+	if (len > EDID_LENGTH)
+		return -EINVAL;
 
 	/* Address initial */
 	ret = anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
@@ -1233,85 +1211,36 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 		return -EIO;
 	}
 
-	blocks_num = sp_tx_get_edid_block(ctx);
-	if (blocks_num < 0)
-		return blocks_num;
+	DRM_DEV_DEBUG_DRIVER(dev, "Read EDID block %d, len %zu \n", block, len);
 
-	count = 0;
+	switch (block) {
+	case 0:
+	case 1:
+		for (i = 0; i < (len / MAX_DPCD_BUFFER_SIZE); i++) {
+			offset = i * MAX_DPCD_BUFFER_SIZE;
+			offset += block * EDID_LENGTH;
+			ret = edid_read(ctx, offset,
+					&buf[i * MAX_DPCD_BUFFER_SIZE]);
 
-	do {
-		switch (count) {
-		case 0:
-		case 1:
-			for (i = 0; i < 8; i++) {
-				offset = (i + count * 8) * MAX_DPCD_BUFFER_SIZE;
-				g_edid_break = edid_read(ctx, offset,
-							 pblock_buf);
-
-				if (g_edid_break < 0)
-					break;
-
-				memcpy(&pedid_blocks_buf[offset],
-				       pblock_buf,
-				       MAX_DPCD_BUFFER_SIZE);
-			}
-
-			break;
-		case 2:
-			offset = 0x00;
-
-			for (j = 0; j < 8; j++) {
-				edid_pos = (j + count * 8) *
-					MAX_DPCD_BUFFER_SIZE;
-
-				if (g_edid_break == 1)
-					break;
-
-				ret = segments_edid_read(ctx, count / 2,
-							 pblock_buf, offset);
-				if (ret < 0)
-					return ret;
-
-				memcpy(&pedid_blocks_buf[edid_pos],
-				       pblock_buf,
-				       MAX_DPCD_BUFFER_SIZE);
-				offset = offset + 0x10;
-			}
-
-			break;
-		case 3:
-			offset = 0x80;
-
-			for (j = 0; j < 8; j++) {
-				edid_pos = (j + count * 8) *
-					MAX_DPCD_BUFFER_SIZE;
-				if (g_edid_break == 1)
-					break;
-
-				ret = segments_edid_read(ctx, count / 2,
-							 pblock_buf, offset);
-				if (ret < 0)
-					return ret;
-
-				memcpy(&pedid_blocks_buf[edid_pos],
-				       pblock_buf,
-				       MAX_DPCD_BUFFER_SIZE);
-				offset = offset + 0x10;
-			}
-
-			break;
-		default:
-			break;
+			if (ret < 0)
+				return -EIO;
 		}
-
-		count++;
-
-	} while (blocks_num >= count);
-
-	/* Check edid data */
-	if (!drm_edid_is_valid((struct edid *)pedid_blocks_buf)) {
-		DRM_DEV_ERROR(dev, "WARNING! edid check fail!\n");
-		return -EINVAL;
+		break;
+	case 2:
+	case 3:
+		for (i = 0; i < (len / MAX_DPCD_BUFFER_SIZE); i++) {
+			offset = i * MAX_DPCD_BUFFER_SIZE;
+			offset += (block - 2) * EDID_LENGTH;
+			ret = segments_edid_read(ctx, block / 2,
+						 &buf[i * MAX_DPCD_BUFFER_SIZE],
+						 offset);
+			if (ret < 0)
+				return -EIO;
+		}
+		break;
+	default:
+		DRM_DEV_ERROR(dev, "Unsupport block %d!\n", block);
+		break;
 	}
 
 	/* Reset aux channel */
@@ -1321,7 +1250,7 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 		return ret;
 	}
 
-	return (blocks_num + 1);
+	return 0;
 }
 
 static void anx7625_power_on(struct anx7625_data *ctx)
@@ -1903,33 +1832,25 @@ static ssize_t anx7625_aux_transfer(struct drm_dp_aux *aux,
 	return ret;
 }
 
-static const struct drm_edid *anx7625_edid_read(struct anx7625_data *ctx)
+static const struct drm_edid *anx7625_edid_read(struct anx7625_data *ctx,
+						struct drm_connector *connector)
 {
 	struct device *dev = ctx->dev;
-	u8 *edid_buf;
-	int edid_num;
 
 	if (ctx->cached_drm_edid)
 		goto out;
 
-	edid_buf = kmalloc(FOUR_BLOCK_SIZE, GFP_KERNEL);
-	if (!edid_buf)
-		return NULL;
-
 	pm_runtime_get_sync(dev);
 	_anx7625_hpd_polling(ctx, 5000 * 100);
-	edid_num = sp_tx_edid_read(ctx, edid_buf);
+	ctx->cached_drm_edid = drm_edid_read_custom(connector,
+						    anx7625_get_edid_block,
+						    ctx);
 	pm_runtime_put_sync(dev);
 
-	if (edid_num < 1) {
-		DRM_DEV_ERROR(dev, "Fail to read EDID: %d\n", edid_num);
-		kfree(edid_buf);
+	if (!ctx->cached_drm_edid) {
+		DRM_DEV_ERROR(dev, "Fail to read EDID\n");
 		return NULL;
 	}
-
-	ctx->cached_drm_edid = drm_edid_alloc(edid_buf, FOUR_BLOCK_SIZE);
-	kfree(edid_buf);
-
 out:
 	return drm_edid_dup(ctx->cached_drm_edid);
 }
@@ -2854,7 +2775,7 @@ static const struct drm_edid *anx7625_bridge_edid_read(struct drm_bridge *bridge
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm bridge get edid\n");
 
-	return anx7625_edid_read(ctx);
+	return anx7625_edid_read(ctx, connector);
 }
 
 static const struct drm_bridge_funcs anx7625_bridge_funcs = {

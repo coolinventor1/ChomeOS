@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f552b8f_e44efa16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-05T03:41:53Z",
+      "side": 1,
+      "message": "+Tzungbi\n\nThis is affecting Navi users in the field (DUT can\u0027t shutdown properly).\n\nCan we get an exempt so this doesn\u0027t need to wait for another month?",
+      "revId": "1c8b3d0d5b0e7c043721cbe68804ad16a6ea9dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

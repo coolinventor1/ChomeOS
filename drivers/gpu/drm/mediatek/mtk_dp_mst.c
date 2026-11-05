@@ -285,6 +285,13 @@ static void mtk_dp_mst_hal_stream_enable(struct mtk_dp *mtk_dp, int encoder_id)
 		    READ_BYTE(mtk_dp, REG_3930_DP_MST_DPTX));
 }
 
+static void mtk_dp_mst_hal_stream_disable(struct mtk_dp *mtk_dp, int encoder_id)
+{
+	WRITE_BYTE_MASK(mtk_dp, REG_3930_DP_MST_DPTX, 0, BIT(encoder_id));
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] MST stream[%d] disable, REG(0x3930, 0x%x)\n",
+		    encoder_id, READ_BYTE(mtk_dp, REG_3930_DP_MST_DPTX));
+}
+
 static void mtk_dp_mst_hal_trigger_act(struct mtk_dp *mtk_dp)
 {
 	if (mtk_dp->training_info.link_rate < DP_LINK_RATE_UHBR10) {
@@ -737,10 +744,58 @@ static void mtk_dp_mst_drv_configure_stream(struct mtk_dp *mtk_dp,
 	mtk_dp_mst_drv_update_vcp_table(mtk_dp, state, encoder_id);
 }
 
+static bool mtk_dp_mst_drv_restore_stream(struct mtk_dp *mtk_dp,
+					  struct drm_atomic_state *state,
+					  struct mtk_dp_con *mtk_con)
+{
+	struct drm_dp_mst_topology_state *mst_state;
+	struct drm_dp_mst_atomic_payload *payload;
+	struct drm_connector_state *conn_state = mtk_con->connector.state;
+	struct drm_crtc_state *crtc_state;
+	struct drm_display_mode *mode;
+	enum dp_encoder_id id = mtk_con->encoder_id;
+
+	if (!conn_state || !conn_state->crtc || !conn_state->crtc->state)
+		return false;
+
+	mst_state = drm_atomic_get_new_mst_topology_state(state, &mtk_dp->mgr);
+	if (IS_ERR_OR_NULL(mst_state))
+		return false;
+
+	payload = drm_atomic_get_mst_payload_state(mst_state, mtk_con->port);
+	if (IS_ERR_OR_NULL(payload) || payload->delete || !payload->pbn)
+		return false;
+
+	/* Atomic checks also run for candidate modes and can overwrite these caches. */
+	crtc_state = conn_state->crtc->state;
+	mode = &crtc_state->adjusted_mode;
+	drm_mode_copy(&mtk_dp->mode[id], mode);
+
+	mtk_dp->dsc_enable[id] = payload->dsc_enabled;
+	mtk_dp->info[id].format = DP_PIXELFORMAT_RGB;
+	mtk_dp->info[id].depth = DP_COLOR_DEPTH_8BIT;
+	if (mtk_dp->dsc_enable[id])
+		mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
+
+	drm_dbg_kms(mtk_dp->drm_dev,
+		    "[DPTX] restore stream[%d] committed %dx%d@%d clk:%d dsc:%d payload_pbn:%d\n",
+		    id, mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode),
+		    mode->clock, mtk_dp->dsc_enable[id], payload->pbn);
+
+	return true;
+}
+
 static void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct drm_atomic_state *state,
 				 struct mtk_dp_con *mtk_con)
 {
 	int ret;
+
+	if (!mtk_dp_mst_drv_restore_stream(mtk_dp, state, mtk_con)) {
+		dev_err(mtk_dp->dev,
+			"[DPTX] no committed stream state for encoder %d\n",
+			mtk_con->encoder_id);
+		return;
+	}
 
 	/* update payload, after update vcpi */
 	ret = mtk_dp_mst_drv_update_payload(mtk_dp, state, mtk_con);
@@ -779,11 +834,17 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 		goto end;
 	}
 
-	drm_dp_remove_payload_part1(&mtk_dp->mgr, new_mst_state, new_payload);
-	mtk_dp_mst_hal_trigger_act(mtk_dp);
-	ret = drm_dp_check_act_status(&mtk_dp->mgr);
-	if (ret != 0)
-		dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
+	if (mtk_dp->training_info.cable_plug_in) {
+		drm_dp_remove_payload_part1(&mtk_dp->mgr, new_mst_state, new_payload);
+		mtk_dp_mst_hal_trigger_act(mtk_dp);
+		ret = drm_dp_check_act_status(&mtk_dp->mgr);
+		if (ret != 0)
+			dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
+	} else {
+		/* The branch is gone; release the local reservation without AUX/ACT. */
+		new_payload->payload_allocation_status =
+			DRM_DP_MST_PAYLOAD_ALLOCATION_LOCAL;
+	}
 
 	old_mst_state = drm_atomic_get_old_mst_topology_state(state, &mtk_dp->mgr);
 	if (IS_ERR_OR_NULL(old_mst_state)) {
@@ -800,9 +861,11 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 	drm_dp_remove_payload_part2(&mtk_dp->mgr, new_mst_state, old_payload, new_payload);
 
 end:
-	drm_dp_send_power_updown_phy(&mtk_dp->mgr, mtk_con->port, false);
+	if (mtk_dp->training_info.cable_plug_in)
+		drm_dp_send_power_updown_phy(&mtk_dp->mgr, mtk_con->port, false);
 
 	mtk_dp_video_disable_v2(mtk_dp, mtk_con->encoder_id);
+	mtk_dp_mst_hal_stream_disable(mtk_dp, mtk_con->encoder_id);
 
 	mtk_con->video_enable = false;
 	mtk_con->hdcp_slot_valid = false;
@@ -1304,6 +1367,7 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 {
 	struct drm_atomic_state *state = crtc_state->state;
 	struct drm_dp_mst_topology_state *mst_state;
+	struct drm_dp_mst_atomic_payload *payload;
 	struct drm_dp_mst_port *port;
 	struct mtk_dp_con *mtk_con;
 	int con_id;
@@ -1354,6 +1418,9 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	if (!mst_state->pbn_div.full)
 		mtk_dp_mst_drv_fill_timeslot_info(mtk_dp, mst_state);
 
+	/* MST streams use RGB 8bpc; probing bus formats does not set live state. */
+	mtk_dp->info[id].format = DP_PIXELFORMAT_RGB;
+	mtk_dp->info[id].depth = DP_COLOR_DEPTH_8BIT;
 	bpp = mtk_dp_color_get_bpp_v2(mtk_dp->info[id].format, mtk_dp->info[id].depth);
 	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_con,
 					&crtc_state->adjusted_mode, bpp, &dsc, mst_state);
@@ -1378,6 +1445,12 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 		ret = slot_allocated;
 		goto fail;
 	}
+	payload = drm_atomic_get_mst_payload_state(mst_state, port);
+	if (IS_ERR_OR_NULL(payload)) {
+		ret = -EINVAL;
+		goto fail;
+	}
+	payload->dsc_enabled = dsc;
 
 	/* drm_dp_mst_atomic_check() runs once per commit in mtk_atomic_check(). */
 	drm_mode_copy(&mtk_dp->mode[id], &crtc_state->adjusted_mode);
@@ -1787,7 +1860,7 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	mtk_dp->mtk_con[con_id] = mtk_con;
 	mutex_unlock(&mtk_dp->mst_mutex);
 
-	/* Encoder resources are limited; only end-device ports get one. */
+	/* Encoder resources are limited; only end-device ports reserve one. */
 	if (port->pdt == DP_PEER_DEVICE_SST_SINK ||
 	    port->pdt == DP_PEER_DEVICE_DP_LEGACY_CONV ||
 	    (port->pdt == DP_PEER_DEVICE_MST_BRANCHING && !port->mcs)) {
@@ -1800,8 +1873,14 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 				    port->mcs ? "true" : "false");
 		}
 	} else {
+		/* Empty ports can become sinks without recreating their connectors. */
+		for (i = 0; i < DP_ENCODER_NUM; i++) {
+			encoder = mtk_dp_mst_get_bridge_encoder(mtk_dp, i);
+			if (encoder)
+				drm_connector_attach_encoder(connector, encoder);
+		}
 		drm_dbg_kms(mtk_dp->drm_dev,
-			    "[DPTX] connector[%d] skip encoder attach pdt=%u mcs=%s\n",
+			    "[DPTX] connector[%d] deferred encoder selection pdt=%u mcs=%s\n",
 			    con_id, port->pdt, port->mcs ? "true" : "false");
 	}
 

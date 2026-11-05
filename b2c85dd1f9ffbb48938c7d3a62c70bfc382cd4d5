@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72003fc_6c805852",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-11-05T01:12:39Z",
+      "side": 1,
+      "message": "nit: The Sean Paul bot mentioned that tx.c also has a conflict, please update the commit message accordingly, thanks!",
+      "revId": "b2c85dd1f9ffbb48938c7d3a62c70bfc382cd4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

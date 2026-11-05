@@ -34,8 +34,14 @@
 &pci_rootport {
 	wifi@0,0 {
 		compatible = "qcom,ath10k";
+<<<<<<< HEAD   (85235093934144e2431bbca989becfe6d52d45c7 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
 		reg = <0x00010000 0x0 0x00000000 0x0 0x00000000>,
 		      <0x03010010 0x0 0x00000000 0x0 0x00200000>;
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+		reg = <0x00000000 0x0 0x00000000 0x0 0x00000000>,
+		      <0x03000010 0x0 0x00000000 0x0 0x00200000>;
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 		qcom,ath10k-calibration-variant = "GO_DUMO";
 	};
 };

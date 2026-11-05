@@ -825,7 +825,12 @@ static int qcom_swrm_compute_params(struct sdw_bus *bus)
 	struct qcom_swrm_port_config *pcfg;
 	struct sdw_slave *slave;
 	unsigned int m_port;
+<<<<<<< HEAD   (85235093934144e2431bbca989becfe6d52d45c7 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
 	int i = 1;
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+	int i = 0;
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 
 	list_for_each_entry(m_rt, &bus->m_rt_list, bus_node) {
 		list_for_each_entry(p_rt, &m_rt->port_list, port_node) {
@@ -846,7 +851,12 @@ static int qcom_swrm_compute_params(struct sdw_bus *bus)
 				m_port = slave->m_port_map[p_rt->num];
 				/* port config starts at offset 0 so -1 from actual port number */
 				if (m_port)
+<<<<<<< HEAD   (85235093934144e2431bbca989becfe6d52d45c7 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
 					pcfg = &ctrl->pconfig[m_port];
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+					pcfg = &ctrl->pconfig[m_port - 1];
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 				else
 					pcfg = &ctrl->pconfig[i];
 				p_rt->transport_params.port_num = p_rt->num;
@@ -936,7 +946,12 @@ static int qcom_swrm_stream_alloc_ports(struct qcom_swrm_ctrl *ctrl,
 				else
 					pn = find_first_zero_bit(port_mask, maxport);
 
+<<<<<<< HEAD   (85235093934144e2431bbca989becfe6d52d45c7 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
 				if (pn > maxport) {
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+				if (pn >= maxport) {
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 					dev_err(ctrl->dev, "All ports busy\n");
 					ret = -EBUSY;
 					goto err;

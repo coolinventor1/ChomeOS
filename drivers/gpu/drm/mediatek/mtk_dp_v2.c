@@ -4721,7 +4721,9 @@ static void mtk_dp_bridge_atomic_disable_v2(struct drm_bridge *bridge,
 	struct drm_atomic_state *state = old_state->base.state;
 	int con_id;
 
-	if (mtk_dp->mst_enable) {
+	/* Keep tearing down an MST encoder after HPD loss clears mst_enable. */
+	if (mtk_dp->mst_enable ||
+	    encoder_id_to_con_id(mtk_dp, id, DRM_DP_MST) >= 0) {
 		mtk_dp_mst_atomic_disable(mtk_dp, id, state);
 		return;
 	}
@@ -5218,15 +5220,7 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts_v2(struct drm_bridge *bridge
 				dsc = true;
 		}
 
-		drm_mode_copy(&mtk_dp->mode[id], mode);
-		mtk_dp->dsc_enable[id] = dsc;
-		if (dsc) {
-			mtk_dp->info[id].format = DP_PIXELFORMAT_RGB;
-			mtk_dp->info[id].depth = DP_COLOR_DEPTH_8BIT;
-			mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
-		}
-		if (mtk_dp->prop_dsc_enable[id])
-			mtk_dp->prop_dsc_enable[id]->values[0] = dsc ? 1 : 0;
+		/* Format probing must not replace the mode of a running stream. */
 		drm_dbg_kms(mtk_dp->drm_dev,
 			    "[DPTX] get_input_bus_fmts MST: encoder_id:%d, dsc:%d, mode:%dx%d@%d\n",
 			    id, dsc, mode->hdisplay, mode->vdisplay,
@@ -6269,8 +6263,6 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_DISCON\n");
 			mtk_dp_hotplug_uevent_v2(mtk_dp);
 			mtk_dp_disconnect_release_v2(mtk_dp);
-			/* Keep ESI dispatch on the SST path until .detect re-enables MST. */
-			mtk_dp->mst_enable = false;
 
 			/* Wait until the encoder CRTC is disabled. Bridges outlive MST connectors. */
 			timeout = jiffies + msecs_to_jiffies(2000);
@@ -6307,6 +6299,9 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 				dev_err(mtk_dp->dev,
 					"[DPTX] encoder[%d] crtc is not disabled in HPD low\n", i);
 			}
+
+			/* Preserve MST bridge teardown until the active CRTCs are disabled. */
+			mtk_dp->mst_enable = false;
 		} else {
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
 
@@ -6337,7 +6332,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 		 * when the link is unsuccessful (removed or unstable),
 		 * returning IRQ_NONE will prevent further processing
 		 */
-		if (mtk_dp->mst_enable) {
+		if (mtk_dp->mst_enable && mtk_dp->training_info.cable_plug_in) {
 			if (!mtk_dp_mst_hpd_event_handler(mtk_dp))
 				return IRQ_NONE;
 		} else if (!mtk_dp_hpd_event_handler_v2(mtk_dp))

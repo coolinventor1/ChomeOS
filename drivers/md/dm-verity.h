@@ -59,8 +59,14 @@ struct dm_verity {
 	unsigned int digest_size;	/* digest size for the current hash algorithm */
 	unsigned int ahash_reqsize;/* the size of temporary space for crypto */
 	enum verity_mode mode;	/* mode for handling verification errors */
+<<<<<<< HEAD   (b9a3c1ba3d7e88d5840482c8d6ef0da4ed8884ad CHROMIUM: rtc: mt6685: Add BBPU alarm status reset and shutd)
 	unsigned int corrupted_errs;/* Number of errors for corrupted blocks */
 	int error_behavior;	/* selects error behavior on io errors */
+||||||| BASE   (a1153c0deb44f75190f07677c0c6d61efd887246 Linux 6.6.147)
+	unsigned int corrupted_errs;/* Number of errors for corrupted blocks */
+=======
+	atomic_t corrupted_errs;/* Number of errors for corrupted blocks */
+>>>>>>> BRANCH (aa0e49877a2e61e9f4ca10e039727a34f59e9964 Linux 6.6.148)
 
 	struct workqueue_struct *verify_wq;
 

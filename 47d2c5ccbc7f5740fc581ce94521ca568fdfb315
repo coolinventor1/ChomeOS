@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b490c9ca_505c77c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-06T07:54:18Z",
+      "side": 1,
+      "message": "Please explain what problems are being solved, not what changes are being made.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "47d2c5ccbc7f5740fc581ce94521ca568fdfb315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6b3fb3_e4e92aee",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-06T07:54:18Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this allow a new open operation to reclaim the stream ID before the host side destroys the stream previously associated with that ID?\n\nAlso, what if virtio_video_cmd_stream_destroy() times out?",
+      "range": {
+        "startLine": 1251,
+        "startChar": 0,
+        "endLine": 1252,
+        "endChar": 56
+      },
+      "revId": "47d2c5ccbc7f5740fc581ce94521ca568fdfb315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1603,7 +1603,12 @@ struct pci_device_id;
 
 int rtw89_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id);
 void rtw89_pci_remove(struct pci_dev *pdev);
+<<<<<<< HEAD   (42e055823c1dbf91f518406fa38d6b5b8475e73e CHROMIUM: Merge tag 'v6.12.111' into chromeos-6.12)
 void rtw89_pci_basic_cfg(struct rtw89_dev *rtwdev, bool resume);
+||||||| BASE   (e2acc2211022246c77740d5df08265cc27eedcc5 Linux 6.12.111)
+=======
+void rtw89_pci_shutdown(struct pci_dev *pdev);
+>>>>>>> BRANCH (7aba70ab2e8d8ab3cd45abcaa15e1119a00dc42a Linux 6.12.112)
 void rtw89_pci_ops_reset(struct rtw89_dev *rtwdev);
 int rtw89_pci_ltr_set(struct rtw89_dev *rtwdev, bool en);
 int rtw89_pci_ltr_set_v1(struct rtw89_dev *rtwdev, bool en);

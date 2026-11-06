@@ -772,10 +772,17 @@ int virtio_video_reqbufs(struct file *file, void *priv,
 	struct virtio_video_device *vvd = video_drvdata(file);
 	struct virtio_video *vv = vvd->vv;
 	struct video_format_info *params;
-	uint32_t queue_type = to_virtio_queue_type(vq->type);
-	uint32_t mem_type = to_virtio_mem_type(rb->memory);
+	uint32_t queue_type;
+	uint32_t mem_type;
+	unsigned int i;
 	int ret;
 
+	if (vb2_verify_memory_type(vq, rb->memory, rb->type) ||
+	    vb2_is_streaming(vq) ||
+	    (vq->waiting_in_dqbuf && rb->count))
+		return v4l2_m2m_reqbufs(file, m2m_ctx, rb);
+
+	mem_type = to_virtio_mem_type(rb->memory);
 	/* Check that the host supports the requested memory type */
 	if ((mem_type == VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES &&
 	     !virtio_has_feature(vv->vdev,
@@ -785,24 +792,49 @@ int virtio_video_reqbufs(struct file *file, void *priv,
 				 VIRTIO_VIDEO_F_RESOURCE_VIRTIO_OBJECT)))
 		return -EINVAL;
 
-	if (rb->count == 0) {
-		virtio_video_queue_free(vvd->vv, stream, vq->type);
-	} else {
-		/*
-		 * The memory type of the queue has been set, inform the host.
-		 * This needs to be done before calling v4l2_m2m_reqbufs() as it may
-		 * start creating host resources immediately, and we need the memory
-		 * type to be the correct one when that happens.
-		 */
-		if (queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
-			params = &stream->in_info;
-		else
-			params = &stream->out_info;
-		params->resource_type = mem_type;
-		ret = virtio_video_cmd_set_params(vv, stream, params, queue_type);
+	for (i = 0; i < vq->num_buffers; i++) {
+		if (vq->bufs[i] &&
+		    vq->bufs[i]->state == VB2_BUF_STATE_PREPARING)
+			return -EAGAIN;
+	}
+
+	/*
+	 * Synchronously destroy existing host resources before vb2 frees guest
+	 * buffer memory or reallocates a non-zero buffer count.
+	 */
+	if (vq->num_buffers != 0) {
+		struct v4l2_requestbuffers rb_free = *rb;
+
+		ret = virtio_video_queue_free(vv, stream, vq->type);
+		if (ret && ret != -ENODEV)
+			return ret;
+
+		if (rb->count == 0)
+			return v4l2_m2m_reqbufs(file, m2m_ctx, rb);
+
+		rb_free.count = 0;
+		ret = v4l2_m2m_reqbufs(file, m2m_ctx, &rb_free);
 		if (ret)
 			return ret;
+	} else if (rb->count == 0) {
+		return v4l2_m2m_reqbufs(file, m2m_ctx, rb);
 	}
+
+	/*
+	 * The memory type of the queue has been set, inform the host.
+	 * This needs to be done before calling v4l2_m2m_reqbufs() as it may
+	 * start creating host resources immediately, and we need the memory
+	 * type to be the correct one when that happens.
+	 */
+	queue_type = to_virtio_queue_type(vq->type);
+	if (queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
+		params = &stream->in_info;
+	else
+		params = &stream->out_info;
+	params->resource_type = mem_type;
+	ret = virtio_video_cmd_set_params(vv, stream, params, queue_type);
+	if (ret)
+		return ret;
 
 	return v4l2_m2m_reqbufs(file, m2m_ctx, rb);
 }

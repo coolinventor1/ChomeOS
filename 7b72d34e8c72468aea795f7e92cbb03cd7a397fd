@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bbfb4f_93af85db",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-06T08:30:52Z",
+      "side": 1,
+      "message": "```suggestion\nstatic void mtk_dp_mst_drv_unprepare_internal(struct mtk_dp *mtk_dp, bool disable_mst)\n```",
+      "range": {
+        "startLine": 960,
+        "startChar": 45,
+        "endLine": 961,
+        "endChar": 29
+      },
+      "revId": "7b72d34e8c72468aea795f7e92cbb03cd7a397fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b880ee_20d5c71b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-06T08:30:52Z",
+      "side": 1,
+      "message": "```suggestion\n\tslots \u003d mtk_dp_mst_drv_find_vcpi_slots(mtk_dp, dfixed_trunc(pbn_div),\n\t\t\t\t\t       need_pbn, total_avail_slots);\n```",
+      "range": {
+        "startLine": 1073,
+        "startChar": 39,
+        "endLine": 1074,
+        "endChar": 42
+      },
+      "revId": "7b72d34e8c72468aea795f7e92cbb03cd7a397fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

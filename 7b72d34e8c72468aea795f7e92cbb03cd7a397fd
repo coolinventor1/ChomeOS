@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3149778d_0c7b801f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-06T08:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2633df0_fb693330",
+      "range": {
+        "startLine": 960,
+        "startChar": 45,
+        "endLine": 961,
+        "endChar": 29
+      },
+      "revId": "7b72d34e8c72468aea795f7e92cbb03cd7a397fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b880ee_20d5c71b",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Thanks, Jason. I removed the extra tab and aligned the continuation as suggested; I applied the same alignment to the DSC path too.",
       "parentUuid": "97b880ee_20d5c71b",
+      "range": {
+        "startLine": 1073,
+        "startChar": 39,
+        "endLine": 1074,
+        "endChar": 42
+      },
+      "revId": "7b72d34e8c72468aea795f7e92cbb03cd7a397fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fdab596_b7717caf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-06T08:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "510e9d6d_d2b50074",
       "range": {
         "startLine": 1073,
         "startChar": 39,

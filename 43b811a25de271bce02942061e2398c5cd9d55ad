@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83234d98_87876a02",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-06T08:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e0acec_0eeeeff7",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 0
+      },
+      "revId": "43b811a25de271bce02942061e2398c5cd9d55ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71bd8605_fa470173",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Thanks, Jason. The continued parameters now align with the opening parenthesis as you suggested.",
       "parentUuid": "71bd8605_fa470173",
+      "range": {
+        "startLine": 1020,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 57
+      },
+      "revId": "43b811a25de271bce02942061e2398c5cd9d55ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8b0085_f5ea09df",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-06T08:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f564a24_b866198a",
       "range": {
         "startLine": 1020,
         "startChar": 0,

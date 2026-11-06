@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d5e9a5_e6f9e732",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-06T08:40:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we just return an error in this case, without calling v4l2_m2m_reqbufs() at all?",
+      "revId": "641366ae2e542f2afff74bf2d52c1a3e1858ac36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c140f9_a8310b92",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-06T08:40:42Z",
+      "side": 1,
+      "message": "We should fix the driver to avoid creating the resources immediately when v4l2_m2m_reqbufs() gets called, and then we can call v4l2_m2m_reqbufs() first in this function to validate the operation, and only then perform the necessary sequence of host operations.",
+      "range": {
+        "startLine": 823,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 4
+      },
+      "revId": "641366ae2e542f2afff74bf2d52c1a3e1858ac36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

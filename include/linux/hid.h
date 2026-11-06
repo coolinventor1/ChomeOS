@@ -619,9 +619,14 @@ struct hid_device {							/* device report descriptor */
 	__s32 battery_max;
 	__s32 battery_report_type;
 	__s32 battery_report_id;
+<<<<<<< HEAD   (6b1068ef95e4752e9b85049bad2600087f0576a7 CHROMIUM: Merge tag 'v5.10.268' into chromeos-5.10)
 	__u64 battery_serial_number;
 	__u64 battery_new_serial_number;				/* gather entire updated 64-bit SN here for end of report */
 	char battery_serial_number_str[17];				/* Space for max 16 hex digits */
+||||||| BASE   (38a5e4f139eb1933f8837e7e2a841810d90cd44c Linux 5.10.268)
+=======
+	__s32 battery_report_offset;					/* bit offset of the capacity field within its report */
+>>>>>>> BRANCH (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
 	enum hid_battery_status battery_status;
 	bool battery_avoid_query;
 	bool battery_state_changed;					/* a battery field has been changed within the current report */

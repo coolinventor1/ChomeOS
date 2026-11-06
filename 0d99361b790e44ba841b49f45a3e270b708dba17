@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1949ae0e_4d480c26",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-06T07:57:25Z",
+      "side": 1,
+      "message": "We should check here if the vbuf given to us is indeed a sync request, e.g. if it uses the virtio_video_sync_cb callback, to catch driver bugs.",
+      "revId": "0d99361b790e44ba841b49f45a3e270b708dba17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8186ed_523138f6",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-06T07:57:25Z",
+      "side": 1,
+      "message": "Would it make sense to add a _sync helper that always uses the virtio_video_sync_cb callback for the request?",
+      "revId": "0d99361b790e44ba841b49f45a3e270b708dba17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

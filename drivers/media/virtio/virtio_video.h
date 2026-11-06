@@ -213,6 +213,8 @@ struct virtio_video_buffer {
 	struct v4l2_m2m_buffer v4l2_m2m_vb;
 	uint32_t resource_id;
 	bool queued;
+	struct virtio_video_vbuffer *vbuf;
+	bool cb_running;
 
 	/* Only for virtio object buffer */
 	uuid_t uuid;
@@ -385,6 +387,9 @@ int virtio_video_queue_setup(struct vb2_queue *vq, unsigned int *num_buffers,
 int virtio_video_buf_prepare(struct vb2_buffer *vb);
 int virtio_video_buf_init(struct vb2_buffer *vb);
 void virtio_video_buf_cleanup(struct vb2_buffer *vb);
+void virtio_video_cb_cancel_buf(struct virtio_video *vv,
+				struct virtio_video_buffer *virtio_vb);
+void virtio_video_stop_vq(struct vb2_queue *vq);
 int virtio_video_querycap(struct file *file, void *fh,
 			  struct v4l2_capability *cap);
 int virtio_video_enum_framesizes(struct file *file, void *fh,

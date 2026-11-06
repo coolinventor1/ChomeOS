@@ -175,11 +175,21 @@ static void virtio_video_deatch_vbufs(struct virtio_video *vv)
 
 	INIT_LIST_HEAD(&detach_list);
 
+	spin_lock(&vv->eventq.qlock);
 	detach_vbufs(vv->eventq.vq, &detach_list);
-	detach_vbufs(vv->commandq.vq, &detach_list);
+	spin_unlock(&vv->eventq.qlock);
 
-	if (list_empty(&detach_list))
-		return;
+	spin_lock(&vv->commandq.qlock);
+	detach_vbufs(vv->commandq.vq, &detach_list);
+	list_for_each_entry(entry, &detach_list, list) {
+		if (entry->priv) {
+			struct virtio_video_buffer *virtio_vb = entry->priv;
+
+			virtio_vb->vbuf = NULL;
+			entry->priv = NULL;
+		}
+	}
+	spin_unlock(&vv->commandq.qlock);
 
 	list_for_each_entry_safe(entry, tmp, &detach_list, list) {
 		list_del(&entry->list);
@@ -672,17 +682,41 @@ int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 	return ret;
 }
 
+void virtio_video_cb_cancel_buf(struct virtio_video *vv,
+				struct virtio_video_buffer *virtio_vb)
+{
+	spin_lock(&vv->commandq.qlock);
+	if (virtio_vb->vbuf) {
+		virtio_vb->vbuf->priv = NULL;
+		virtio_vb->vbuf = NULL;
+	}
+	spin_unlock(&vv->commandq.qlock);
+
+	wait_event(vv->commandq.ack_queue, !READ_ONCE(virtio_vb->cb_running));
+}
+
 static void
 virtio_video_cmd_resource_queue_cb(struct virtio_video *vv,
 				   struct virtio_video_vbuffer *vbuf)
 {
 	uint32_t stream_id, flags, bytesused, queue_type;
 	uint64_t timestamp;
-	struct virtio_video_buffer *virtio_vb = vbuf->priv;
+	struct virtio_video_buffer *virtio_vb;
 	struct virtio_video_resource_queue *req =
 		(struct virtio_video_resource_queue *)vbuf->buf;
 	struct virtio_video_resource_queue_resp *resp =
 		(struct virtio_video_resource_queue_resp *)vbuf->resp_buf;
+
+	spin_lock(&vv->commandq.qlock);
+	virtio_vb = vbuf->priv;
+	if (!virtio_vb) {
+		spin_unlock(&vv->commandq.qlock);
+		return;
+	}
+	virtio_vb->vbuf = NULL;
+	vbuf->priv = NULL;
+	WRITE_ONCE(virtio_vb->cb_running, true);
+	spin_unlock(&vv->commandq.qlock);
 
 	queue_type = le32_to_cpu(req->queue_type);
 
@@ -696,6 +730,11 @@ virtio_video_cmd_resource_queue_cb(struct virtio_video *vv,
 		timestamp);
 
 	virtio_video_buf_done(virtio_vb, flags, timestamp, bytesused);
+
+	spin_lock(&vv->commandq.qlock);
+	WRITE_ONCE(virtio_vb->cb_running, false);
+	spin_unlock(&vv->commandq.qlock);
+	wake_up_all(&vv->commandq.ack_queue);
 }
 
 int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
@@ -709,6 +748,8 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	struct virtio_video_resource_queue_resp *resp_p;
 	struct virtio_video_vbuffer *vbuf;
 	size_t resp_size = sizeof(struct virtio_video_resource_queue_resp);
+
+	virtio_video_cb_cancel_buf(vv, virtio_vb);
 
 	req_p = virtio_video_alloc_req_resp(vv,
 					    &virtio_video_cmd_resource_queue_cb,
@@ -741,13 +782,24 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	resp_p = (struct virtio_video_resource_queue_resp *)vbuf->resp_buf;
 	memset(resp_p, 0, sizeof(*resp_p));
 
-	vbuf->priv = virtio_vb;
-
 	trace_virtio_video_resource_queue(stream_id,
 		virtio_vb->resource_id, data_size, num_data_size, queue_type,
 		virtio_vb->v4l2_m2m_vb.vb.vb2_buf.timestamp);
 
-	ret = virtio_video_queue_cmd_buffer(vv, vbuf);
+	trace_virtio_video_cmd(&req_p->hdr);
+	v4l2_dbg(1, *vv->debug, &vv->v4l2_dev,
+		 "cmd: %-30s (0x%x)",
+		 virtio_video_cmd_type_name(le32_to_cpu(req_p->hdr.type)),
+		 le32_to_cpu(req_p->hdr.type));
+
+	spin_lock(&vv->commandq.qlock);
+	ret = virtio_video_queue_cmd_buffer_locked(vv, vbuf);
+	if (!ret) {
+		virtio_vb->vbuf = vbuf;
+		vbuf->priv = virtio_vb;
+	}
+	spin_unlock(&vv->commandq.qlock);
+
 	virtio_video_put_vbuf(vbuf);
 	return ret;
 }

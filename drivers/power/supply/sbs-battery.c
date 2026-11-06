@@ -211,6 +211,11 @@ struct sbs_info {
 	u32				flags;
 	int				technology;
 	char				strings[NR_STRING_BUFFERS][I2C_SMBUS_BLOCK_MAX + 1];
+<<<<<<< HEAD   (35e90c853f7e74ad0e7e6cfdebb533cf71cfcda0 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+	char				serial[5];
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 };
 
 static char *sbs_get_string_buf(struct sbs_info *chip,
@@ -225,6 +230,20 @@ static char *sbs_get_string_buf(struct sbs_info *chip,
 	return ERR_PTR(-EINVAL);
 }
 
+<<<<<<< HEAD   (35e90c853f7e74ad0e7e6cfdebb533cf71cfcda0 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+static void sbs_invalidate_cached_props(struct sbs_info *chip)
+{
+	int i = 0;
+
+	chip->technology = -1;
+
+	for (i = 0; i < NR_STRING_BUFFERS; i++)
+		chip->strings[i][0] = 0;
+}
+
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 static bool force_load;
 
 static int sbs_read_word_data(struct i2c_client *client, u8 address);
@@ -262,6 +281,7 @@ static int sbs_update_presence(struct sbs_info *chip, bool is_present)
 		chip->is_present = false;
 		/* Disable PEC when no device is present */
 		client->flags &= ~I2C_CLIENT_PEC;
+		sbs_invalidate_cached_props(chip);
 		return 0;
 	}
 
@@ -803,18 +823,18 @@ static int sbs_get_battery_capacity(struct i2c_client *client,
 	return 0;
 }
 
-static char sbs_serial[5];
 static int sbs_get_battery_serial_number(struct i2c_client *client,
 	union power_supply_propval *val)
 {
+	struct sbs_info *chip = i2c_get_clientdata(client);
 	int ret;
 
 	ret = sbs_read_word_data(client, sbs_data[REG_SERIAL_NUMBER].addr);
 	if (ret < 0)
 		return ret;
 
-	sprintf(sbs_serial, "%04x", ret);
-	val->strval = sbs_serial;
+	sprintf(chip->serial, "%04x", ret);
+	val->strval = chip->serial;
 
 	return 0;
 }
@@ -824,8 +844,19 @@ static int sbs_get_chemistry(struct sbs_info *chip,
 {
 	const char *chemistry;
 
+<<<<<<< HEAD   (35e90c853f7e74ad0e7e6cfdebb533cf71cfcda0 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
 	if (chip->technology >= POWER_SUPPLY_TECHNOLOGY_UNKNOWN)
 		return chip->technology;
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+	ret = sbs_get_property_index(client, psp);
+	if (ret < 0)
+		return ret;
+=======
+	if (chip->technology != -1) {
+		val->intval = chip->technology;
+		return 0;
+	}
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 
 	chemistry = sbs_get_constant_string(chip, POWER_SUPPLY_PROP_TECHNOLOGY);
 
@@ -1120,7 +1151,12 @@ static int sbs_probe(struct i2c_client *client)
 	psy_cfg.of_node = client->dev.of_node;
 	psy_cfg.drv_data = chip;
 	chip->last_state = POWER_SUPPLY_STATUS_UNKNOWN;
+<<<<<<< HEAD   (35e90c853f7e74ad0e7e6cfdebb533cf71cfcda0 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
 	chip->technology = -1;
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+	sbs_invalidate_cached_props(chip);
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 	mutex_init(&chip->mode_lock);
 
 	/* use pdata if available, fall back to DT properties,

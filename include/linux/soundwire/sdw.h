@@ -674,6 +674,11 @@ struct sdw_slave {
 	struct list_head node;
 	struct completion port_ready[SDW_MAX_PORTS];
 	unsigned int m_port_map[SDW_MAX_PORTS];
+<<<<<<< HEAD   (35e90c853f7e74ad0e7e6cfdebb533cf71cfcda0 CHROMIUM: Merge tag 'v5.10.269' into chromeos-5.10)
+||||||| BASE   (be0af8204173441616d0775a54a95ca612a84ba8 Linux 5.10.269)
+=======
+	enum sdw_clk_stop_mode curr_clk_stop_mode;
+>>>>>>> BRANCH (1797d8bf8d0c2e74defad605d14e3553d43a3caf Linux 5.10.270)
 	u16 dev_num;
 	u16 dev_num_sticky;
 	bool probed;

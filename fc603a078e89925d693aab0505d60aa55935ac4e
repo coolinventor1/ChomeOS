@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4714148b_6ef038bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-09T08:00:15Z",
+      "side": 1,
+      "message": "The subject and commit message are placeholder test text and are missing the required ChromeOS prefix (`CHROMIUM:`, `FROMLIST:`, or `UPSTREAM:`) and `BUG\u003d`/`TEST\u003d` footers.\n\nAlso, please consider sending this to Linux mailing this for review, and we can backport it as FROMLIST.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "fc603a078e89925d693aab0505d60aa55935ac4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d90510_0a874e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-09T08:00:15Z",
+      "side": 1,
+      "message": "The code itself is generally okay.",
+      "revId": "fc603a078e89925d693aab0505d60aa55935ac4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bce76ce_5fe16603",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-09T08:00:15Z",
+      "side": 1,
+      "message": "nit: this can fit into one line (100-column width)\n\n```suggestion\n\nstatic int anx7625_get_edid_block(void *data, u8 *buf, unsigned int block, size_t len)\n```",
+      "range": {
+        "startLine": 1190,
+        "startChar": 0,
+        "endLine": 1192,
+        "endChar": 17
+      },
+      "revId": "fc603a078e89925d693aab0505d60aa55935ac4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "078dced6_fe38e9f8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-09T08:00:15Z",
+      "side": 1,
+      "message": "nit: `%u` for unsigned int.\n\n```suggestion\n\tDRM_DEV_DEBUG_DRIVER(dev, \"Read EDID block %u, len %zu \\n\", block, len);\n```",
+      "range": {
+        "startLine": 1214,
+        "startChar": 44,
+        "endLine": 1214,
+        "endChar": 46
+      },
+      "revId": "fc603a078e89925d693aab0505d60aa55935ac4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399d4f5b_55c42973",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-09T08:00:15Z",
+      "side": 1,
+      "message": "When `block \u003e 3`, breaking out of the `switch` causes `anx7625_get_edid_block()` to return `0` without writing to `buf`. `drm_edid_read_custom()` treats `0` as a successful read and parses uninitialized buffer memory. Return `-EINVAL` instead.\n\n```suggestion\n\tdefault:\n\t\tDRM_DEV_ERROR(dev, \"Unsupported block %d!\\n\", block);\n\t\treturn -EINVAL;\n```",
+      "range": {
+        "startLine": 1241,
+        "startChar": 0,
+        "endLine": 1243,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "fc603a078e89925d693aab0505d60aa55935ac4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

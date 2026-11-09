@@ -10,6 +10,7 @@
 #include <linux/fs.h>
 #include <linux/mm.h>
 #include <linux/pagemap.h>
+#include <linux/pagewalk.h>
 #include <linux/rmap.h>
 #include <linux/tracepoint-defs.h>
 
@@ -1231,6 +1232,7 @@ struct vma_prepare {
 	struct vm_area_struct *remove2;
 };
 
+<<<<<<< HEAD   (1c9ee2d6e372dee94c4dd7060f2c56a3e673c3f6 CHROMIUM: Merge tag 'v6.6.152' into chromeos-6.6)
 #ifdef CONFIG_64BIT
 static inline int can_do_mseal(unsigned long flags)
 {
@@ -1293,4 +1295,12 @@ static inline bool can_modify_vma_madv(struct vm_area_struct *vma, int behavior)
 }
 
 #endif
+||||||| BASE   (c610b395b0a512dbf32dd0c38897404a7c0011bd Linux 6.6.152)
+=======
+/* pagewalk.c */
+int walk_page_range_debug(struct mm_struct *mm, unsigned long start,
+			  unsigned long end, const struct mm_walk_ops *ops,
+			  pgd_t *pgd, void *private);
+
+>>>>>>> BRANCH (dc6160265ffc795a1832bc1424f58291d152c7bb Linux 6.6.153)
 #endif	/* __MM_INTERNAL_H */

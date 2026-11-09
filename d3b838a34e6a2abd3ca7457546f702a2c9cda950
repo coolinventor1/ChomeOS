@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0fe8a9_21c197b4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Losing some patch?\n\n```suggestion\n\t/* Serialises mtk_dp_mst_claim_encoder(); not @mst_mutex, see there. */\n\tstruct mutex mst_encoder_lock;\n\tstruct mutex training_mutex;\n```",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 29
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbfc811_4ba36b69",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 47
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e41261f_ebb595ea",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 2
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f8d352_f4550592",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 825,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 1
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f4815d_395c286b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Need sync this patch:\nhttps://arsp-review.googlesource.com/c/kernel-desktop/private/desktop-google/+/9380741",
+      "range": {
+        "startLine": 1149,
+        "startChar": 15,
+        "endLine": 1149,
+        "endChar": 25
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acfa3ad_2e652ad9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 1,
+        "endLine": 1534,
+        "endChar": 34
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b0a0a4_eea7a17a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 1786,
+        "startChar": 0,
+        "endLine": 1790,
+        "endChar": 34
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4185484_4dcb04f0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Naming is not align to ALOS?\n```suggestion\nvoid mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp);\nvoid mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp);\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51cc279_6ac60918",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4095,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tfsleep(100000);\n```",
+      "range": {
+        "startLine": 4095,
+        "startChar": 2,
+        "endLine": 4095,
+        "endChar": 14
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1773a22_ac097ea7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6561,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-09T03:26:13Z",
+      "side": 1,
+      "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 6561,
+        "startChar": 0,
+        "endLine": 6561,
+        "endChar": 70
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

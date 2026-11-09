@@ -16,6 +16,23 @@
       "message": "chromeos/config/chromeos/arm64/common.config",
       "revId": "e4c9dee188f86a806f5dfecee47c49466e673da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b617dced_a7a03e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5307495
+      },
+      "writtenOn": "2026-11-09T14:15:12Z",
+      "side": 1,
+      "message": "chromeos/config/chromeos/arm64/common.config",
+      "revId": "e4c9dee188f86a806f5dfecee47c49466e673da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

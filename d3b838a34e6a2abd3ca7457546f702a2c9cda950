@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89caaf2b_02fbfbf6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "Restored both fields in PS5. mst_encoder_lock serializes encoder claims, and training_mutex serializes link training; both are initialized during probe.",
+      "parentUuid": "bc0fe8a9_21c197b4",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 29
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbfc811_4ba36b69",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-11-09T03:26:13Z",
       "side": 1,
       "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 47
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3acd82_353934a0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "This CROS-specific rollback helper restores local and remote payload allocation state when a payload update fails partway through. It is required for safe error handling in the ChromeOS 6.6 MST flow and is included in PS5, so it remains in this consolidated backport CL.",
+      "parentUuid": "7bbfc811_4ba36b69",
       "range": {
         "startLine": 520,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7ecc6d_4ad08146",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "This payload sequence handles ACT verification, FEC detection, and rollback around the ChromeOS 6.6 MST payload calls. It is port glue needed for the feature to work on CROS and is included in PS5, so it remains in this consolidated backport CL.",
+      "parentUuid": "1e41261f_ebb595ea",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 2
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f8d352_f4550592",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-11-09T03:26:13Z",
       "side": 1,
       "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 825,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 1
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ec73b7_077a2dc4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "This prepare/resume path initializes MST state and slot information for the CROS driver lifecycle. It is required to enable and resume MST on this target and is included in PS5, so it remains in the consolidated backport CL.",
+      "parentUuid": "18f8d352_f4550592",
       "range": {
         "startLine": 825,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0ea0f95_e2c2709f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "PS5 syncs the merged 9380741 cleanup: the fixed mtk_con[] array is removed, and MST connectors are found through DRM connector-list helpers.",
+      "parentUuid": "e3f4815d_395c286b",
+      "range": {
+        "startLine": 1149,
+        "startChar": 15,
+        "endLine": 1149,
+        "endChar": 25
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5acfa3ad_2e652ad9",
@@ -129,6 +249,30 @@
       "writtenOn": "2026-11-09T03:26:13Z",
       "side": 1,
       "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 1,
+        "endLine": 1534,
+        "endChar": 34
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95ccb2b_7a0436e0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "This mst_mutex guard protects shared MST topology and slot state while mode_valid computes bandwidth and slots. It is CROS-specific serialization needed by this driver\u0027s concurrent hotplug/modeset paths and is included in PS5, so it stays with the backport.",
+      "parentUuid": "5acfa3ad_2e652ad9",
       "range": {
         "startLine": 1531,
         "startChar": 1,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e7a321_3bb535c7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "Resolved by the connector cleanup in PS5: the fixed mtk_con[] registration is gone, and connector lookup uses the DRM connector list instead.",
+      "parentUuid": "54b0a0a4_eea7a17a",
+      "range": {
+        "startLine": 1786,
+        "startChar": 0,
+        "endLine": 1790,
+        "endChar": 34
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4185484_4dcb04f0",
@@ -175,6 +343,30 @@
       "writtenOn": "2026-11-09T03:26:13Z",
       "side": 1,
       "message": "Naming is not align to ALOS?\n```suggestion\nvoid mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp);\nvoid mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp);\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31db55d2_521d7227",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "In PS5 the helpers use the suggested names mtk_dp_mst_drv_video_mute_all() and mtk_dp_mst_drv_audio_mute_all(). They are file-local static helpers, so they do not need declarations in this header.",
+      "parentUuid": "f4185484_4dcb04f0",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cce82c_b0caac05",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4095,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "Updated the 100 ms wait to fsleep(100000) in PS5 as suggested. The build was not rerun after this one-line review fix.",
+      "parentUuid": "d51cc279_6ac60918",
+      "range": {
+        "startLine": 4095,
+        "startChar": 2,
+        "endLine": 4095,
+        "endChar": 14
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1773a22_ac097ea7",
@@ -221,6 +437,30 @@
       "writtenOn": "2026-11-09T03:26:13Z",
       "side": 1,
       "message": "Doesn\u0027t find this on ALOS. Should it separate into another patch?",
+      "range": {
+        "startLine": 6561,
+        "startChar": 0,
+        "endLine": 6561,
+        "endChar": 70
+      },
+      "revId": "d3b838a34e6a2abd3ca7457546f702a2c9cda950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2604cbae_94b0e4af",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6561,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-09T17:12:41Z",
+      "side": 1,
+      "message": "PS5 powers down the DP link in the CROS suspend path before MST topology suspend. The ALOS suspend path differs; this integration is required for the ChromeOS driver lifecycle and remains in the consolidated backport CL.",
+      "parentUuid": "a1773a22_ac097ea7",
       "range": {
         "startLine": 6561,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d27f04_6af0e1c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496163
+      },
+      "writtenOn": "2026-11-10T16:54:42Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed the original 6.12 so I\u0027m marking also cherry-picks so you don\u0027t need to waste your time (even though this one is very easy 😊)",
+      "revId": "ed1d26f565aef1fe5e8b962dd0a890a94c24012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -316,7 +316,71 @@ void virtio_video_buf_cleanup(struct vb2_buffer *vb)
 	struct virtio_video_device *vvd = to_virtio_vd(stream->video_dev);
 	struct virtio_video *vv = vvd->vv;
 
+	virtio_video_cb_cancel_buf(vv, virtio_vb);
 	virtio_video_resource_id_put(vv, virtio_vb->resource_id);
+}
+
+void virtio_video_stop_streaming(struct vb2_queue *vq)
+{
+	int ret, queue_type;
+	unsigned int i;
+	bool is_v4l2_output = V4L2_TYPE_IS_OUTPUT(vq->type);
+	struct virtio_video_stream *stream = vb2_get_drv_priv(vq);
+	struct virtio_video_device *vvd = to_virtio_vd(stream->video_dev);
+	struct virtio_video *vv = vvd->vv;
+	struct vb2_v4l2_buffer *v4l2_vb;
+
+	/*
+	 * vq->lock (&stream->vq_mutex, shared by both queues and m2m_ctx) is
+	 * held by the caller, serializing against concurrent QBUF ioctls and
+	 * virtio_video_worker.
+	 */
+	lockdep_assert_held(vq->lock);
+
+	if (is_v4l2_output)
+		queue_type = VIRTIO_VIDEO_QUEUE_TYPE_INPUT;
+	else
+		queue_type = VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT;
+
+	ret = virtio_video_cmd_queue_clear(vv, stream, queue_type);
+	if (ret)
+		v4l2_err(&vv->v4l2_dev, "failed to clear queue\n");
+
+	for (;;) {
+		if (is_v4l2_output)
+			v4l2_vb = v4l2_m2m_src_buf_remove(stream->fh.m2m_ctx);
+		else
+			v4l2_vb = v4l2_m2m_dst_buf_remove(stream->fh.m2m_ctx);
+		if (!v4l2_vb)
+			break;
+		v4l2_m2m_buf_done(v4l2_vb, VB2_BUF_STATE_ERROR);
+	}
+
+	if (is_v4l2_output) {
+		vv->v4l2_m2m_src_queue_empty = true;
+		wake_up(&vv->wq);
+	}
+
+	/*
+	 * Cancel or wait for any in-flight RESOURCE_QUEUE callbacks and return
+	 * stranded queued buffers to vb2 even if QUEUE_CLEAR timed out or the
+	 * host omitted a buffer response.
+	 */
+	for (i = 0; i < vq->num_buffers; i++) {
+		struct vb2_buffer *vb = vq->bufs[i];
+		struct virtio_video_buffer *virtio_vb;
+
+		if (!vb)
+			continue;
+
+		virtio_vb = to_virtio_vb(vb);
+		virtio_video_cb_cancel_buf(vv, virtio_vb);
+		if (virtio_vb->queued) {
+			virtio_vb->queued = false;
+			v4l2_m2m_buf_done(to_vb2_v4l2_buffer(vb),
+					  VB2_BUF_STATE_ERROR);
+		}
+	}
 }
 
 int virtio_video_querycap(struct file *file, void *fh,

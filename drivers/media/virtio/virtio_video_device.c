@@ -152,8 +152,6 @@ static int virtio_video_buf_init_guest_pages(struct vb2_buffer *vb)
 	struct virtio_video_device *vvd = to_virtio_vd(stream->video_dev);
 	struct virtio_video *vv = vvd->vv;
 
-	virtio_video_resource_id_get(vv, &resource_id);
-
 	if (vv->supp_non_contig) {
 		for (i = 0; i < vb->num_planes; i++) {
 			sgt[i] = vb2_dma_sg_plane_desc(vb, i);
@@ -195,6 +193,8 @@ static int virtio_video_buf_init_guest_pages(struct vb2_buffer *vb)
 			pr_debug("\t%03i: addr=%llx length=%u\n", i,
 					ents[i].addr, ents[i].length);
 	}
+
+	virtio_video_resource_id_get(vv, &resource_id);
 
 	ret = virtio_video_cmd_resource_create_page(
 		vv, stream->stream_id, resource_id,
@@ -248,7 +248,12 @@ int virtio_video_buf_init(struct vb2_buffer *vb)
 
 	switch (mem_type) {
 	case VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES:
-		return virtio_video_buf_init_guest_pages(vb);
+		/*
+		 * Host resources for guest pages are created in
+		 * virtio_video_reqbufs() after updating the queue
+		 * resource_type via VIRTIO_VIDEO_CMD_SET_PARAMS_EXT.
+		 */
+		return 0;
 	case VIRTIO_VIDEO_MEM_TYPE_VIRTIO_OBJECT:
 		return virtio_video_buf_init_virtio_object(vb);
 	default:
@@ -317,7 +322,10 @@ void virtio_video_buf_cleanup(struct vb2_buffer *vb)
 	struct virtio_video *vv = vvd->vv;
 
 	virtio_video_cb_cancel_buf(vv, virtio_vb);
-	virtio_video_resource_id_put(vv, virtio_vb->resource_id);
+	if (virtio_vb->resource_id) {
+		virtio_video_resource_id_put(vv, virtio_vb->resource_id);
+		virtio_vb->resource_id = 0;
+	}
 }
 
 void virtio_video_stop_streaming(struct vb2_queue *vq)
@@ -780,10 +788,18 @@ int virtio_video_reqbufs(struct file *file, void *priv,
 	struct virtio_video_device *vvd = video_drvdata(file);
 	struct virtio_video *vv = vvd->vv;
 	struct video_format_info *params;
-	uint32_t queue_type = to_virtio_queue_type(vq->type);
-	uint32_t mem_type = to_virtio_mem_type(rb->memory);
+	struct v4l2_requestbuffers rb_free;
+	uint32_t prev_resource_type;
+	uint32_t queue_type;
+	uint32_t mem_type;
+	unsigned int i;
 	int ret;
 
+	ret = vb2_verify_memory_type(vq, rb->memory, rb->type);
+	if (ret)
+		return ret;
+
+	mem_type = to_virtio_mem_type(rb->memory);
 	/* Check that the host supports the requested memory type */
 	if ((mem_type == VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES &&
 	     !virtio_has_feature(vv->vdev,
@@ -793,26 +809,54 @@ int virtio_video_reqbufs(struct file *file, void *priv,
 				 VIRTIO_VIDEO_F_RESOURCE_VIRTIO_OBJECT)))
 		return -EINVAL;
 
-	if (rb->count == 0) {
-		virtio_video_queue_free(vvd->vv, stream, vq->type);
-	} else {
-		/*
-		 * The memory type of the queue has been set, inform the host.
-		 * This needs to be done before calling v4l2_m2m_reqbufs() as it may
-		 * start creating host resources immediately, and we need the memory
-		 * type to be the correct one when that happens.
-		 */
-		if (queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
-			params = &stream->in_info;
-		else
-			params = &stream->out_info;
-		params->resource_type = mem_type;
-		ret = virtio_video_cmd_set_params(vv, stream, params, queue_type);
-		if (ret)
+	if (vb2_is_streaming(vq) || (vq->waiting_in_dqbuf && rb->count))
+		return -EBUSY;
+
+	/*
+	 * Synchronously destroy existing host resources before
+	 * v4l2_m2m_reqbufs() frees guest buffer memory.
+	 */
+	if (vq->num_buffers != 0) {
+		ret = virtio_video_queue_free(vv, stream, vq->type);
+		if (ret && ret != -ENODEV)
 			return ret;
 	}
 
-	return v4l2_m2m_reqbufs(file, m2m_ctx, rb);
+	ret = v4l2_m2m_reqbufs(file, m2m_ctx, rb);
+	if (ret || !vq->num_buffers)
+		return ret;
+
+	queue_type = to_virtio_queue_type(vq->type);
+	if (queue_type == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
+		params = &stream->in_info;
+	else
+		params = &stream->out_info;
+	prev_resource_type = params->resource_type;
+	params->resource_type = mem_type;
+	ret = virtio_video_cmd_set_params(vv, stream, params, queue_type);
+	if (ret) {
+		params->resource_type = prev_resource_type;
+		goto err_free_bufs;
+	}
+
+	if (mem_type == VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES) {
+		for (i = 0; i < vq->num_buffers; i++) {
+			ret = virtio_video_buf_init_guest_pages(vq->bufs[i]);
+			if (ret)
+				goto err_destroy_resources;
+		}
+	}
+
+	return 0;
+
+err_destroy_resources:
+	if (i > 0)
+		virtio_video_queue_free(vv, stream, vq->type);
+err_free_bufs:
+	rb_free = *rb;
+	rb_free.count = 0;
+	v4l2_m2m_reqbufs(file, m2m_ctx, &rb_free);
+	return ret;
 }
 
 int virtio_video_subscribe_event(struct v4l2_fh *fh,

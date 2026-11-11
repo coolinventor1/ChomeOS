@@ -18,6 +18,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a6fbe6_9bdc8c5c",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T04:48:34Z",
+      "side": 1,
+      "message": "Done. Return the validation/-EBUSY errors directly without calling v4l2_m2m_reqbufs().",
+      "parentUuid": "80d5e9a5_e6f9e732",
+      "isAi": true,
+      "revId": "641366ae2e542f2afff74bf2d52c1a3e1858ac36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c140f9_a8310b92",
@@ -37,6 +56,31 @@
         "endLine": 828,
         "endChar": 4
       },
+      "revId": "641366ae2e542f2afff74bf2d52c1a3e1858ac36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025406fa_db88de9f",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T04:48:34Z",
+      "side": 1,
+      "message": "Done. Deferred guest-page host resource creation out of .buf_init into virtio_video_reqbufs() after v4l2_m2m_reqbufs() and VIRTIO_VIDEO_CMD_SET_PARAMS_EXT succeed (keeping RESOURCE_DESTROY_ALL beforehand when vq-\u003enum_buffers !\u003d 0 so old guest pages are destroyed on the host before vb2 frees them), and removed .vidioc_create_bufs.",
+      "parentUuid": "50c140f9_a8310b92",
+      "range": {
+        "startLine": 823,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 4
+      },
+      "isAi": true,
       "revId": "641366ae2e542f2afff74bf2d52c1a3e1858ac36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

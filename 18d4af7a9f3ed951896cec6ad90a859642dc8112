@@ -106,6 +106,23 @@
       "parentUuid": "70e858a9_ffef72ea",
       "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52dd36c6_703a2b20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T08:53:23Z",
+      "side": 1,
+      "message": "Should this series be abandoned, since the already landed FROMLIST CL is exactly the same as upstream, as we discussed here?",
+      "revId": "18d4af7a9f3ed951896cec6ad90a859642dc8112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

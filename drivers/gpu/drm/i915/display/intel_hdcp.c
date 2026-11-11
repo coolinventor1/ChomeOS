@@ -100,8 +100,23 @@ intel_hdcp_required_content_stream(struct intel_atomic_state *state,
 		if (conn_dig_port != dig_port)
 			continue;
 
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 		data->streams[data->k].stream_id =
 			intel_conn_to_vcpi(state, connector);
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+		if (!enforce_type0 && !dig_port->hdcp_mst_type1_capable)
+			enforce_type0 = true;
+
+		data->streams[data->k].stream_id = intel_conn_to_vcpi(connector);
+=======
+		if (!enforce_type0 && !dig_port->hdcp_mst_type1_capable)
+			enforce_type0 = true;
+
+		if (drm_WARN_ON(&i915->drm, data->k >= INTEL_NUM_PIPES(i915)))
+			return -EINVAL;
+
+		data->streams[data->k].stream_id = intel_conn_to_vcpi(connector);
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 		data->k++;
 
 		/* if there is only one active stream */
@@ -110,7 +125,7 @@ intel_hdcp_required_content_stream(struct intel_atomic_state *state,
 	}
 	drm_connector_list_iter_end(&conn_iter);
 
-	if (drm_WARN_ON(&i915->drm, data->k > INTEL_NUM_PIPES(i915) || data->k == 0))
+	if (drm_WARN_ON(&i915->drm, !data->k))
 		return -EINVAL;
 
 	/*
@@ -1668,8 +1683,14 @@ out:
 static
 int hdcp2_authenticate_repeater_topology(struct intel_connector *connector)
 {
+	struct intel_display *display = &to_i915(connector->base.dev)->display;
 	struct intel_digital_port *dig_port = intel_attached_dig_port(connector);
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	struct drm_i915_private *i915 = to_i915(connector->base.dev);
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+	struct drm_i915_private *dev_priv = to_i915(connector->base.dev);
+=======
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 	struct intel_hdcp *hdcp = &connector->hdcp;
 	union {
 		struct hdcp2_rep_send_receiverid_list recvid_list;
@@ -1689,7 +1710,13 @@ int hdcp2_authenticate_repeater_topology(struct intel_connector *connector)
 
 	if (HDCP_2_2_MAX_CASCADE_EXCEEDED(rx_info[1]) ||
 	    HDCP_2_2_MAX_DEVS_EXCEEDED(rx_info[1])) {
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 		drm_dbg_kms(&i915->drm, "Topology Max Size Exceeded\n");
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+		drm_dbg_kms(&dev_priv->drm, "Topology Max Size Exceeded\n");
+=======
+		drm_dbg_kms(display->drm, "Topology Max Size Exceeded\n");
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 		return -EINVAL;
 	}
 
@@ -1712,23 +1739,52 @@ int hdcp2_authenticate_repeater_topology(struct intel_connector *connector)
 		drm_hdcp_be24_to_cpu((const u8 *)msgs.recvid_list.seq_num_v);
 
 	if (!hdcp->hdcp2_encrypted && seq_num_v) {
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 		drm_dbg_kms(&i915->drm,
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+		drm_dbg_kms(&dev_priv->drm,
+=======
+		drm_dbg_kms(display->drm,
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 			    "Non zero Seq_num_v at first RecvId_List msg\n");
 		return -EINVAL;
 	}
 
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	if (seq_num_v < hdcp->seq_num_v) {
 		/* Roll over of the seq_num_v from repeater. Reauthenticate. */
 		drm_dbg_kms(&i915->drm, "Seq_num_v roll over.\n");
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+	if (seq_num_v < hdcp->seq_num_v) {
+		/* Roll over of the seq_num_v from repeater. Reauthenticate. */
+		drm_dbg_kms(&dev_priv->drm, "Seq_num_v roll over.\n");
+=======
+	if (hdcp->hdcp2_encrypted && seq_num_v <= hdcp->seq_num_v) {
+		/* Reauthenticate on Seq_num_v repeat or rollover */
+		drm_dbg_kms(display->drm, "Seq_num_v %s\n",
+			    seq_num_v == hdcp->seq_num_v ? "repeat" : "rollover");
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 		return -EINVAL;
 	}
 
 	device_cnt = (HDCP_2_2_DEV_COUNT_HI(rx_info[0]) << 4 |
 		      HDCP_2_2_DEV_COUNT_LO(rx_info[1]));
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	if (drm_hdcp_check_ksvs_revoked(&i915->drm,
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+	if (drm_hdcp_check_ksvs_revoked(&dev_priv->drm,
+=======
+	if (drm_hdcp_check_ksvs_revoked(display->drm,
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 					msgs.recvid_list.receiver_ids,
 					device_cnt) > 0) {
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 		drm_err(&i915->drm, "Revoked receiver ID(s) is in list\n");
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+		drm_err(&dev_priv->drm, "Revoked receiver ID(s) is in list\n");
+=======
+		drm_err(display->drm, "Revoked receiver ID(s) is in list\n");
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 		return -EPERM;
 	}
 

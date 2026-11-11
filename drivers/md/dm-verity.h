@@ -59,8 +59,14 @@ struct dm_verity {
 	unsigned int digest_size;	/* digest size for the current hash algorithm */
 	unsigned int ahash_reqsize;/* the size of temporary space for crypto */
 	enum verity_mode mode;	/* mode for handling verification errors */
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	unsigned int corrupted_errs;/* Number of errors for corrupted blocks */
 	int error_behavior;	/* selects error behavior on io errors */
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+	unsigned int corrupted_errs;/* Number of errors for corrupted blocks */
+=======
+	atomic_t corrupted_errs;/* Number of errors for corrupted blocks */
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 
 	struct workqueue_struct *verify_wq;
 

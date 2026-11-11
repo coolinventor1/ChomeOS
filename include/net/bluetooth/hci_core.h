@@ -244,6 +244,7 @@ struct adv_info {
 	bool	periodic;
 	__u8	mesh;
 	__u8	instance;
+	__u8	handle;
 	__u32	flags;
 	__u16	timeout;
 	__u16	remaining_time;
@@ -475,7 +476,16 @@ struct hci_dev {
 	unsigned int	sco_pkts;
 	unsigned int	le_pkts;
 	unsigned int	iso_pkts;
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	unsigned int	wbs_pkt_len;
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+
+	__u16		block_len;
+	__u16		block_mtu;
+	__u16		num_blocks;
+	__u16		block_cnt;
+=======
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 
 	unsigned long	acl_last_tx;
 	unsigned long	sco_last_tx;
@@ -547,6 +557,7 @@ struct hci_dev {
 	struct hci_conn_hash	conn_hash;
 
 	struct list_head	mesh_pending;
+	struct mutex		mgmt_pending_lock;
 	struct list_head	mgmt_pending;
 	struct list_head	reject_list;
 	struct list_head	accept_list;

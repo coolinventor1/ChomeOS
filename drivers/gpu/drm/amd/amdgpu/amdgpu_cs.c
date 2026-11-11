@@ -1156,6 +1156,7 @@ static int amdgpu_cs_vm_handling(struct amdgpu_cs_parser *p)
 		job->vm_pd_addr = amdgpu_gmc_pd_addr(vm->root.bo);
 	}
 
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	if (adev->debug_vm) {
 		/* Invalidate all BOs to test for userspace bugs */
 		amdgpu_bo_list_for_each_entry(e, p->bo_list) {
@@ -1169,6 +1170,22 @@ static int amdgpu_cs_vm_handling(struct amdgpu_cs_parser *p)
 		}
 	}
 
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+	if (amdgpu_vm_debug) {
+		/* Invalidate all BOs to test for userspace bugs */
+		amdgpu_bo_list_for_each_entry(e, p->bo_list) {
+			struct amdgpu_bo *bo = ttm_to_amdgpu_bo(e->tv.bo);
+
+			/* ignore duplicates */
+			if (!bo)
+				continue;
+
+			amdgpu_vm_bo_invalidate(adev, bo, false);
+		}
+	}
+
+=======
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 	return 0;
 }
 
@@ -1357,10 +1374,18 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
 /* Cleanup the parser structure */
 static void amdgpu_cs_parser_fini(struct amdgpu_cs_parser *parser)
 {
+<<<<<<< HEAD   (a0eb0e51be5a6487384a83d58440e21b0718b990 CHROMIUM: Merge tag 'v6.1.183' into chromeos-6.1)
 	unsigned int i;
 
 	amdgpu_sync_free(&parser->sync);
 	drm_exec_fini(&parser->exec);
+||||||| BASE   (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
+	unsigned i;
+=======
+	struct amdgpu_device *adev = parser->adev;
+	struct amdgpu_bo_list_entry *e;
+	unsigned i;
+>>>>>>> BRANCH (05208478041ccec1b348d25e1df5c4013608590e Linux 6.1.184)
 
 	for (i = 0; i < parser->num_post_deps; i++) {
 		drm_syncobj_put(parser->post_deps[i].syncobj);
@@ -1372,8 +1397,21 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs_parser *parser)
 
 	if (parser->ctx)
 		amdgpu_ctx_put(parser->ctx);
-	if (parser->bo_list)
+	if (parser->bo_list) {
+		if (amdgpu_vm_debug) {
+			/* Invalidate all BOs to test for userspace bugs */
+			amdgpu_bo_list_for_each_entry(e, parser->bo_list) {
+				struct amdgpu_bo *bo = ttm_to_amdgpu_bo(e->tv.bo);
+
+				/* ignore duplicates */
+				if (!bo)
+					continue;
+
+				amdgpu_vm_bo_invalidate(adev, bo, false);
+			}
+		}
 		amdgpu_bo_list_put(parser->bo_list);
+	}
 
 	for (i = 0; i < parser->nchunks; i++)
 		kvfree(parser->chunks[i].kdata);

@@ -2191,6 +2191,9 @@ static union kvm_mmu_page_role kvm_mmu_child_role(u64 *sptep, bool direct,
 	role.direct = direct;
 	role.passthrough = 0;
 
+	WARN_ON_ONCE(role.invalid);
+	role.invalid = 0;
+
 	/*
 	 * If the guest has 4-byte PTEs then that means it's using 32-bit,
 	 * 2-level, non-PAE paging. KVM shadows such guests with PAE paging
@@ -4235,6 +4238,15 @@ static bool is_page_fault_stale(struct kvm_vcpu *vcpu,
 static int direct_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault)
 {
 	bool is_tdp_mmu_fault = is_tdp_mmu(vcpu->arch.mmu);
+<<<<<<< HEAD   (88c63297495295b0a0203081c53a86f0033dc35b CHROMIUM: Merge tag 'v6.1.182' into chromeos-6.1)
+||||||| BASE   (e4f7d8be268ecf717f94ee2e242afa79ddeacaed Linux 6.1.182)
+
+	unsigned long mmu_seq;
+	kvm_pfn_t orig_pfn;
+=======
+
+	kvm_pfn_t orig_pfn;
+>>>>>>> BRANCH (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
 	int r;
 
 	fault->gfn = fault->addr >> PAGE_SHIFT;
@@ -4258,6 +4270,24 @@ static int direct_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 	if (r != RET_PF_CONTINUE)
 		return r;
 
+<<<<<<< HEAD   (88c63297495295b0a0203081c53a86f0033dc35b CHROMIUM: Merge tag 'v6.1.182' into chromeos-6.1)
+||||||| BASE   (e4f7d8be268ecf717f94ee2e242afa79ddeacaed Linux 6.1.182)
+	orig_pfn = fault->pfn;
+
+	r = RET_PF_RETRY;
+
+	if (is_tdp_mmu_fault)
+		read_lock(&vcpu->kvm->mmu_lock);
+	else
+		write_lock(&vcpu->kvm->mmu_lock);
+
+	if (is_page_fault_stale(vcpu, fault, mmu_seq))
+		goto out_unlock;
+
+=======
+	orig_pfn = fault->pfn;
+
+>>>>>>> BRANCH (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
 	if (is_tdp_mmu_fault) {
 		r = RET_PF_RETRY;
 		read_lock(&vcpu->kvm->mmu_lock);
@@ -4266,14 +4296,23 @@ static int direct_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 			r = kvm_tdp_mmu_map(vcpu, fault);
 
 		read_unlock(&vcpu->kvm->mmu_lock);
+<<<<<<< HEAD   (88c63297495295b0a0203081c53a86f0033dc35b CHROMIUM: Merge tag 'v6.1.182' into chromeos-6.1)
 		if (fault->page)
 			put_page(fault->page);
+||||||| BASE   (e4f7d8be268ecf717f94ee2e242afa79ddeacaed Linux 6.1.182)
+=======
+		kvm_release_pfn_clean(orig_pfn);
+>>>>>>> BRANCH (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
 		return r;
 	}
 
+<<<<<<< HEAD   (88c63297495295b0a0203081c53a86f0033dc35b CHROMIUM: Merge tag 'v6.1.182' into chromeos-6.1)
 	if (is_page_fault_stale(vcpu, fault))
 		goto out_unlock;
 
+||||||| BASE   (e4f7d8be268ecf717f94ee2e242afa79ddeacaed Linux 6.1.182)
+=======
+>>>>>>> BRANCH (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
 	write_lock(&vcpu->kvm->mmu_lock);
 
 	r = make_mmu_pages_available(vcpu);
@@ -4289,8 +4328,17 @@ static int direct_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 
 out_unlock:
 	write_unlock(&vcpu->kvm->mmu_lock);
+<<<<<<< HEAD   (88c63297495295b0a0203081c53a86f0033dc35b CHROMIUM: Merge tag 'v6.1.182' into chromeos-6.1)
 	if (fault->page)
 		put_page(fault->page);
+||||||| BASE   (e4f7d8be268ecf717f94ee2e242afa79ddeacaed Linux 6.1.182)
+		read_unlock(&vcpu->kvm->mmu_lock);
+	else
+		write_unlock(&vcpu->kvm->mmu_lock);
+	kvm_release_pfn_clean(orig_pfn);
+=======
+	kvm_release_pfn_clean(orig_pfn);
+>>>>>>> BRANCH (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
 	return r;
 }
 
@@ -6637,7 +6685,9 @@ static struct shrinker mmu_shrinker = {
 static void mmu_destroy_caches(void)
 {
 	kmem_cache_destroy(pte_list_desc_cache);
+	pte_list_desc_cache = NULL;
 	kmem_cache_destroy(mmu_page_header_cache);
+	mmu_page_header_cache = NULL;
 }
 
 static int get_nx_huge_pages(char *buffer, const struct kernel_param *kp)

@@ -864,6 +864,15 @@ static int FNAME(page_fault)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 			walker.pte_access &= ~ACC_EXEC_MASK;
 	}
 
+<<<<<<< HEAD   (88c63297495295b0a0203081c53a86f0033dc35b CHROMIUM: Merge tag 'v6.1.182' into chromeos-6.1)
+||||||| BASE   (e4f7d8be268ecf717f94ee2e242afa79ddeacaed Linux 6.1.182)
+	orig_pfn = fault->pfn;
+
+	r = RET_PF_RETRY;
+=======
+	orig_pfn = fault->pfn;
+
+>>>>>>> BRANCH (7e6e670547210424443261b2d54d2acfff85a37c Linux 6.1.183)
 	write_lock(&vcpu->kvm->mmu_lock);
 
 	r = make_mmu_pages_available(vcpu);

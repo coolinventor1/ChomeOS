@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9a0651_332308ee",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T10:16:17Z",
+      "side": 1,
+      "message": "Goto should be only used to jump to the error path, and not to skip labels. All the labels need to be always executed from the one jumped to, top to bottom, in order. As a workaround, we can call virtio_video_destroy_stream() directly at the error site and jump straight to err_stream_id.",
+      "revId": "a22efc97c4b5dbaad9c8e5ecd5683dd225ca1b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

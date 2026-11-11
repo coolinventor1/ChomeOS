@@ -24,6 +24,31 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6830902a_aeb08d2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T04:48:18Z",
+      "side": 1,
+      "message": "Done. Rewrote the commit message to explain the races and lifetime bugs being solved.",
+      "parentUuid": "b490c9ca_505c77c5",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "isAi": true,
+      "revId": "47d2c5ccbc7f5740fc581ce94521ca568fdfb315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6b3fb3_e4e92aee",
@@ -43,6 +68,31 @@
         "endLine": 1252,
         "endChar": 56
       },
+      "revId": "47d2c5ccbc7f5740fc581ce94521ca568fdfb315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be09bc0_c6ea303b",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T04:48:18Z",
+      "side": 1,
+      "message": "Done. Split teardown into virtio_video_stream_id_deactivate() (replacing the stream_idr entry with NULL under stream_idr_lock + event_mutex) before virtio_video_cmd_stream_destroy(), and only call virtio_video_stream_id_put() if STREAM_DESTROY succeeds (or returns -ENODEV when vq_ready is false).\n\nIf STREAM_DESTROY times out, the NULL reservation stays in stream_idr until idr_destroy() on driver remove, preventing subsequent open() calls from reclaiming stream_id. If the delayed STREAM_DESTROY response arrives later, commandq.dequeue_work runs virtio_video_sync_cb() on vbuf-\u003edone and drops the last kref on vbuf without touching the freed stream, while any late eventq buffers for stream_id see NULL in stream_idr and are requeued. Note that v4l2_m2m_ctx_release() still frees MMAP guest pages after the 5s timeout, so a stalled host that has not yet processed STREAM_DESTROY could still hold GPA mappings until the delayed command executes.",
+      "parentUuid": "0d6b3fb3_e4e92aee",
+      "range": {
+        "startLine": 1251,
+        "startChar": 0,
+        "endLine": 1252,
+        "endChar": 56
+      },
+      "isAi": true,
       "revId": "47d2c5ccbc7f5740fc581ce94521ca568fdfb315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

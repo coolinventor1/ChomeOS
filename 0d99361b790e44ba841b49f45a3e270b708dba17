@@ -18,6 +18,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f2ccaa_2d5fbeed",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T04:48:04Z",
+      "side": 1,
+      "message": "Done. Added WARN_ON(vbuf-\u003eresp_cb !\u003d virtio_video_sync_cb) returning -EINVAL in virtio_video_queue_cmd_sync().",
+      "parentUuid": "1949ae0e_4d480c26",
+      "isAi": true,
+      "revId": "0d99361b790e44ba841b49f45a3e270b708dba17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db8186ed_523138f6",
@@ -31,6 +50,25 @@
       "writtenOn": "2026-11-06T07:57:25Z",
       "side": 1,
       "message": "Would it make sense to add a _sync helper that always uses the virtio_video_sync_cb callback for the request?",
+      "revId": "0d99361b790e44ba841b49f45a3e270b708dba17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0481b839_637a428e",
+        "filename": "drivers/media/virtio/virtio_video_vq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-11T04:48:04Z",
+      "side": 1,
+      "message": "Done. Added virtio_video_alloc_req_resp_sync() and switched all synchronous command callers to it.",
+      "parentUuid": "db8186ed_523138f6",
+      "isAi": true,
       "revId": "0d99361b790e44ba841b49f45a3e270b708dba17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -12,6 +12,9 @@ void mtk_dp_mst_drv_init(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_deinit(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_prepare(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_unprepare(struct mtk_dp *mtk_dp);
+void mtk_dp_mst_drv_resume(struct mtk_dp *mtk_dp);
+void mtk_dp_mst_drv_suspend(struct mtk_dp *mtk_dp);
+void mtk_dp_mst_drv_update_timeslot_info(struct mtk_dp *mtk_dp);
 int mtk_dp_mst_drv_calculate_pbn(struct mtk_dp *mtk_dp,
 				 struct drm_display_mode *mode, u8 bpp, bool dsc);
 int mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
@@ -33,4 +36,3 @@ struct mtk_dp_con *mtk_dp_mst_con_find(struct mtk_dp *mtk_dp,
 				       struct drm_connector_list_iter *iter,
 				       enum dp_encoder_id encoder_id);
 #endif
-

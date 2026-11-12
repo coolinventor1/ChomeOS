@@ -771,6 +771,24 @@ static void mtk_dp_hdcp2x_prepare_streams(struct mtk_hdcp_info *hdcp_info)
 		hdcp_info->hdcp2_info.hdcp_tx.stream_manage.streams[0].stream_type =
 			mtk_dp->con_state[DP_SST_ENCODER_PORT].content_type;
 	} else {
+		drm_connector_list_iter_begin(mtk_dp->drm_dev, &conn_iter);
+		drm_for_each_connector_iter(connector, &conn_iter) {
+			struct mtk_dp_con *mtk_con;
+
+			if (!mtk_dp_mst_is_mst_con(mtk_dp, connector))
+				continue;
+
+			mtk_con = container_of(connector, struct mtk_dp_con, connector);
+			if (!mtk_dp_con_encoder(mtk_con) || !mtk_con->video_enable)
+				continue;
+
+			if (WARN_ON_ONCE(j >= HDCP_2_2_MAX_CONTENT_STREAMS_CNT))
+				break;
+
+			hdcp_info->hdcp2_info.hdcp_tx.stream_manage.streams[j].stream_id = j;
+			hdcp_info->hdcp2_info.hdcp_tx.stream_manage.streams[j].stream_type =
+				mtk_dp->con_state[mtk_con->encoder_id].content_type;
+			j++;
 		}
 		drm_connector_list_iter_end(&conn_iter);
 		hdcp_info->hdcp2_info.hdcp_tx.k = j;

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50403c8_577e0ea9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T12:22:27Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: drm/mediatek: Sync ALOS MST changes\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "072b56b87c132cfbbc35bad6f7ef8d55fdf486c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457b0563_944c0e0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T12:22:27Z",
+      "side": 1,
+      "message": "```suggestion\n(cherry picked from arsp/4784311)\n(cherry picked from arsp/4792210)\n(cherry picked from arsp/4806650)\n(cherry picked from arsp/4810830)\n(cherry picked from arsp/4824768)\n(cherry picked from arsp/4836607)\n(cherry picked from arsp/4847209)\n(cherry picked from arsp/4877926)\n(cherry picked from arsp/4883048)\n(cherry picked from arsp/4883049)\n(cherry picked from arsp/4891118)\n(cherry picked from arsp/4958492)\n(cherry picked from arsp/7062922)\n(cherry picked from arsp/8397231)\n(cherry picked from arsp/8452945)\n(cherry picked from arsp/8538137)\n(cherry picked from arsp/9235091)\n(cherry picked from arsp/9380739)\n(cherry picked from arsp/9380740)\n(cherry picked from arsp/9380741)\n(cherry picked from arsp/9381359)\n(cherry picked from arsp/9381360)\n(cherry picked from arsp/9496113)\n(cherry picked from arsp/9496114)\n(cherry picked from arsp/9774050)\n(cherry picked from arsp/9773836)\n(cherry pickedfrom arsp/9692645)\n(cherry picked from arsp/9780854)\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "072b56b87c132cfbbc35bad6f7ef8d55fdf486c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1cd92f_658af29d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T12:22:27Z",
+      "side": 1,
+      "message": "```suggestion\nTest: DP MST with 40AY dock works normally on Navi ChromeOS\n\nSigned-off-by: Hank Liou \u003chank.liou@mediatek.corp-partner.google.com\u003e\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "072b56b87c132cfbbc35bad6f7ef8d55fdf486c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

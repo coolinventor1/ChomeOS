@@ -19,6 +19,7 @@ void mtk_dp_mask_v2(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask);
 void mtk_dp_write_byte_v2(struct mtk_dp *mtk_dp, u32 addr, u8 val, u32 mask);
 void mtk_dp_video_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
 void mtk_dp_video_disable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
+			     struct mtk_dp_con *mtk_con);
 void mtk_dp_audio_pg_enable_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			       int channel, int fs, u8 enable);
 void mtk_dp_audio_config_v2(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
@@ -89,6 +90,8 @@ static inline int encoder_id_to_con_id(struct mtk_dp *mtk_dp,
 	dev_err(mtk_dp->dev, "[DPTX] fail to find the connector id by the encoder id\n");
 	return -ENODEV;
 }
+void mtk_dp_con_init_link_bad_work(struct mtk_dp_con *mtk_con);
+void mtk_dp_con_cancel_link_bad_work(struct mtk_dp_con *mtk_con);
 
 static inline bool mtk_dp_timing_alignment_valid(struct mtk_dp *mtk_dp, struct drm_display_mode *mode)
 {
@@ -110,6 +113,5 @@ static inline bool mtk_dp_timing_alignment_valid(struct mtk_dp *mtk_dp, struct d
 
 static inline bool mst_con_with_encoder(struct mtk_dp_con *mtk_con)
 {
-	return mtk_con && mtk_con->encoder && mtk_con->dp_mode == DRM_DP_MST;
 }
 #endif

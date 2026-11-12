@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db9c766_1a96610e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T02:19:43Z",
+      "side": 1,
+      "message": "Not align to ALOS, separate to another patch.",
+      "range": {
+        "startLine": 992,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 0
+      },
+      "revId": "f2e02a4bda275aa3e63ca586462da312d8d7a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a222ab_29ae6873",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T02:19:43Z",
+      "side": 1,
+      "message": "Also sync these patches:\nhttps://arsp-review.googlesource.com/c/kernel-desktop/private/desktop-google/+/9774050\nhttps://arsp-review.googlesource.com/c/kernel-desktop/private/desktop-google/+/9773836\nhttps://arsp-review.googlesource.com/c/kernel-desktop/private/desktop-google/+/9692645\nhttps://arsp-review.googlesource.com/c/kernel-desktop/private/desktop-google/+/9780854",
+      "range": {
+        "startLine": 1285,
+        "startChar": 2,
+        "endLine": 1294,
+        "endChar": 3
+      },
+      "revId": "f2e02a4bda275aa3e63ca586462da312d8d7a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66574648_f6cd9d75",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T02:19:43Z",
+      "side": 1,
+      "message": "Align to ALOS?\n```\nvoid mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp);\nvoid mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp);\n```\nOr separate it to another patch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "f2e02a4bda275aa3e63ca586462da312d8d7a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

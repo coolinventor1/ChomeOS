@@ -1676,8 +1676,18 @@ void mt7615_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
 		dev_kfree_skb(skb);
 		break;
 	case PKT_TYPE_TXRX_NOTIFY:
+<<<<<<< HEAD   (16ea2274ea7856c91afbec4b121e363239c74e3f CHROMIUM: Merge tag 'v5.15.215' into chromeos-5.15)
 		mt7615_mac_tx_free(dev, skb->data, skb->len);
 		dev_kfree_skb(skb);
+||||||| BASE   (aabd761612dbeb7d40750d485da219d11433718a Linux 5.15.215)
+		mt7615_mac_tx_free(dev, skb);
+=======
+		if (!mt76_is_mmio(mdev)) {
+			dev_kfree_skb(skb);
+			break;
+		}
+		mt7615_mac_tx_free(dev, skb);
+>>>>>>> BRANCH (0eb903b5b519d037c723d47a58c5d4f20eed7342 Linux 5.15.216)
 		break;
 	case PKT_TYPE_RX_EVENT:
 		mt7615_mcu_rx_event(dev, skb);

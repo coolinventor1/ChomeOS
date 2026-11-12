@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b72cb3_9c1db0f7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-12T09:18:06Z",
+      "side": 1,
+      "message": "Thank you. The CROS unprepare/suspend wrappers and their internal helper have been moved to the companion adaptation CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8800550. They are separate from the source-only ALOS backport.",
+      "parentUuid": "0db9c766_1a96610e",
+      "range": {
+        "startLine": 992,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 0
+      },
+      "revId": "f2e02a4bda275aa3e63ca586462da312d8d7a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a222ab_29ae6873",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "727b7955_b9687d88",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-12T09:18:06Z",
+      "side": 1,
+      "message": "Thanks for the references. The merged versions of arsp/9774050, arsp/9773836, arsp/9692645 and arsp/9780854 are included. We use Paul\u0027s MST-state handling, lane-count restoration, old-connector teardown and payload_added own-disable cleanup. CROS API adjustments are in the companion adaptation CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8800550. The complete two-CL tree passed the kernel build and DUT regression tests.",
+      "parentUuid": "f7a222ab_29ae6873",
+      "range": {
+        "startLine": 1285,
+        "startChar": 2,
+        "endLine": 1294,
+        "endChar": 3
+      },
+      "revId": "f2e02a4bda275aa3e63ca586462da312d8d7a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66574648_f6cd9d75",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-11-12T02:19:43Z",
       "side": 1,
       "message": "Align to ALOS?\n```\nvoid mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp);\nvoid mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp);\n```\nOr separate it to another patch.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "f2e02a4bda275aa3e63ca586462da312d8d7a53a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e68f54a_31d5fcb2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-12T09:18:06Z",
+      "side": 1,
+      "message": "Thank you. We took the separation option: the CROS resume/suspend declarations and implementations are in the companion adaptation CL: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8800550. Their semantics are retained, and the source-only CL contains the directly ported ALOS code.",
+      "parentUuid": "66574648_f6cd9d75",
       "range": {
         "startLine": 15,
         "startChar": 0,

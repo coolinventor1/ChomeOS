@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8e0e64_8a89e1e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T12:25:19Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: drm/mediatek: Preserve MST streams on hotplug\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "58462a6187b67072679a0fe1394295b8878119fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f18f26_c9a89cdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T12:25:19Z",
+      "side": 1,
+      "message": "72 chars per line.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 167
+      },
+      "revId": "58462a6187b67072679a0fe1394295b8878119fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769d105c_e2c7a9f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-12T12:25:19Z",
+      "side": 1,
+      "message": "```suggestion\nBug: 549396488\nTest: Navi ChromeOS: 1080p, 4K, and 5K (5120x2160) displays\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 59
+      },
+      "revId": "58462a6187b67072679a0fe1394295b8878119fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

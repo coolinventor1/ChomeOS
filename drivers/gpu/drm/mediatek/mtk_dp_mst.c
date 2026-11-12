@@ -27,12 +27,18 @@ static void mtk_dp_mst_hal_enc_enable(struct mtk_dp *mtk_dp, const enum dp_encod
 				const u8 enable)
 {
 	u32 reg_offset_enc = DP_REG_OFFSET(id);
+	u8 lane_num;
 
-	/* encoder to MST Tx must set 4lane, set 2 */
-	if (enable)
-		WRITE_BYTE_MASK(mtk_dp, (REG_3000_DP_ENCODER0_P0 + reg_offset_enc),
-				2 << LANE_NUM_DP_ENCODER0_P0_FLDMASK_POS,
-				LANE_NUM_DP_ENCODER0_P0_FLDMASK);
+	/*
+	 * encoder to MST Tx must set 4lane, set 2. Without MST the encoder
+	 * goes back to the lane count of the trained link: link training
+	 * programmed it before MST overrode it here, and nothing writes it
+	 * again until the next training.
+	 */
+	lane_num = enable ? 2 : mtk_dp->training_info.link_lane_count >> 1;
+	WRITE_BYTE_MASK(mtk_dp, (REG_3000_DP_ENCODER0_P0 + reg_offset_enc),
+			lane_num << LANE_NUM_DP_ENCODER0_P0_FLDMASK_POS,
+			LANE_NUM_DP_ENCODER0_P0_FLDMASK);
 
 	WRITE_BYTE_MASK(mtk_dp, (REG_3308_DP_ENCODER1_P0 + reg_offset_enc),
 			((enable > 0) ? 0x01 : 0x00) << DP_MST_EN_DP_ENCODER1_P0_FLDMASK_POS,
@@ -403,26 +409,28 @@ static void mtk_dp_mst_drv_stream_enable(struct mtk_dp *mtk_dp, int encoder_id)
 
 static bool mtk_dp_mst_drv_first_stream_enable(struct mtk_dp *mtk_dp)
 {
-	int video_enable_count = 0;
-	u8 i;
+	struct drm_connector_list_iter conn_iter;
+	struct drm_connector *connector;
+	bool first = true;
 
-	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++)
-		if (mtk_dp->mtk_con[i] && mtk_dp->mtk_con[i]->video_enable)
-			video_enable_count++;
+	if (mtk_dp->sst_con && mtk_dp->sst_con->video_enable)
+		return false;
 
-	return video_enable_count == 0;
+
+	return first;
 }
 
-static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_id)
+static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp,
+					    struct drm_atomic_state *state,
+					    struct mtk_dp_con *mtk_con)
 {
-	int con_id;
+	int encoder_id = mtk_con->encoder_id;
 	u16 start_slot, end_slot;
 	struct drm_dp_mst_atomic_payload *payload;
 	struct drm_dp_mst_topology_state *mst_state;
 
-	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
+	mst_state = drm_atomic_get_new_mst_topology_state(state, &mtk_dp->mgr);
 	if (IS_ERR_OR_NULL(mst_state)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
 		return;
 	}
 
@@ -432,6 +440,7 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_i
 	con_id = encoder_id_to_con_id(mtk_dp, encoder_id, DRM_DP_MST);
 	if (con_id >= 0) {
 		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] %d\n", con_id);
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] connector[%s]\n", mtk_con->connector.name);
 
 		payload = drm_atomic_get_mst_payload_state(mst_state,
 					mtk_dp->mtk_con[con_id]->port);
@@ -440,8 +449,6 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp, int encoder_i
 			return;
 		}
 
-		start_slot = payload->vc_start_slot;
-		end_slot = start_slot + payload->time_slots;
 
 		mtk_dp_mst_hal_set_mtp_size(mtk_dp, encoder_id, payload->time_slots);
 
@@ -482,7 +489,7 @@ static void mtk_dp_mst_drv_wait_fec_detected(struct mtk_dp *mtk_dp, bool enabled
 	int status;
 	int err;
 
-	if (!drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap))
+	if (!drm_dp_sink_supports_fec(mtk_dp->sst_con->fec_cap))
 		return;
 
 	mtk_dp_fec_enable_v2(mtk_dp);
@@ -501,7 +508,6 @@ static void mtk_dp_mst_drv_wait_fec_detected(struct mtk_dp *mtk_dp, bool enabled
 		dev_err(mtk_dp->dev, "[DPTX] fail to read FEC detected status:%d\n", status);
 }
 
-static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_con *mtk_con)
 {
 	struct drm_dp_mst_topology_state *mst_state;
 	bool first_stream = mtk_dp_mst_drv_first_stream_enable(mtk_dp);
@@ -511,13 +517,10 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
 	if (IS_ERR_OR_NULL(mst_state)) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
+	if (mtk_dp->mst_probed_rate == mtk_dp->training_info.link_rate &&
+	    mtk_dp->mst_probed_lane_count == mtk_dp->training_info.link_lane_count)
 		return;
-	}
 
-	payload = drm_atomic_get_mst_payload_state(mst_state, mtk_con->port);
-	if (IS_ERR_OR_NULL(payload)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst payload state!\n");
-		return;
 	}
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] first_stream:%d\n", first_stream);
@@ -530,6 +533,7 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 				if (ret == 1)
 					break;
 				usleep_range(1000, 2000);
+				fsleep(1000);
 			}
 
 			if (ret != 1)
@@ -559,12 +563,16 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 	}
 
 	if (first_stream)
-		drm_dp_mst_topology_queue_probe(&mtk_dp->mgr);
 
 	ret = drm_dp_add_payload_part1(&mtk_dp->mgr, mst_state, payload);
+	/*
+	 * part1 accounts the payload in mgr->payload_count and
+	 * mgr->next_start_slot before it can fail, so it must be paired with
+	 * drm_dp_remove_payload_part2() even when video is never enabled.
+	 */
+	mtk_con->payload_added = true;
 	if (ret < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to add payload part1! ret:%d\n", ret);
-		return;
 	}
 
 	mtk_dp_mst_hal_trigger_act(mtk_dp);
@@ -575,11 +583,9 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp, struct mtk_dp_c
 	if (first_stream)
 		mtk_dp_mst_drv_wait_fec_detected(mtk_dp, true);
 
-	ret = drm_dp_add_payload_part2(&mtk_dp->mgr,
-			drm_atomic_get_mst_payload_state(mst_state, mtk_con->port));
+	ret = drm_dp_add_payload_part2(&mtk_dp->mgr, payload);
 	if (ret < 0) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to add payload part2! ret:%d\n", ret);
-		return;
 	}
 }
 
@@ -656,29 +662,26 @@ int mtk_dp_mst_drv_calculate_pbn(struct mtk_dp *mtk_dp,
 	return need_pbn;
 }
 
-static void mtk_dp_mst_drv_configure_stream(struct mtk_dp *mtk_dp, int encoder_id)
+static void mtk_dp_mst_drv_configure_stream(struct mtk_dp *mtk_dp,
+					    struct drm_atomic_state *state,
+					    struct mtk_dp_con *mtk_con)
 {
-	mtk_dp_mst_drv_stream_enable(mtk_dp, encoder_id);
 
-	mtk_dp_mst_drv_update_vcp_table(mtk_dp, encoder_id);
+	mtk_dp_mst_drv_update_vcp_table(mtk_dp, state, mtk_con);
 }
 
-static void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_dp_con *mtk_con)
 {
 	/* update payload, after update vcpi */
-	mtk_dp_mst_drv_update_payload(mtk_dp, mtk_con);
 
 	/* configure vcpi for DPTX HW*/
-	mtk_dp_mst_drv_configure_stream(mtk_dp, mtk_con->encoder_id);
+	mtk_dp_mst_drv_configure_stream(mtk_dp, state, mtk_con);
 
 	mtk_con->video_enable = true;
 }
 
 static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
-			 struct drm_atomic_state *state, struct mtk_dp_con *mtk_con)
+				 struct drm_atomic_state *state, struct mtk_dp_con *mtk_con)
 {
-	struct drm_dp_mst_atomic_payload *payload;
-	struct drm_dp_mst_topology_state *mst_state;
 	struct drm_dp_mst_topology_state *old_mst_state;
 	struct drm_dp_mst_topology_state *new_mst_state;
 	const struct drm_dp_mst_atomic_payload *old_payload;
@@ -687,15 +690,9 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] MST stop\n");
 
-	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
-	if (IS_ERR_OR_NULL(mst_state)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
 		goto end;
 	}
 
-	payload = drm_atomic_get_mst_payload_state(mst_state, mtk_con->port);
-	if (IS_ERR_OR_NULL(payload)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst payload state!\n");
 		goto end;
 	}
 
@@ -708,8 +705,6 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 	}
 
 	old_mst_state = drm_atomic_get_old_mst_topology_state(state, &mtk_dp->mgr);
-	if (!old_mst_state) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get old mst state!1\n");
 		goto end;
 	}
 
@@ -726,13 +721,15 @@ static void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp,
 		dev_err(mtk_dp->dev, "[DPTX] fail to check act status!");
 
 	drm_dp_remove_payload_part2(&mtk_dp->mgr, new_mst_state, old_payload, new_payload);
+	mtk_con->payload_added = false;
 
 end:
 	drm_dp_send_power_updown_phy(&mtk_dp->mgr, mtk_con->port, false);
 
-	mtk_dp_video_disable_v2(mtk_dp, mtk_con->encoder_id);
+	mtk_dp_video_disable_v2(mtk_dp, mtk_con->encoder_id, mtk_con);
 
 	mtk_con->video_enable = false;
+	mtk_con->hdcp_slot_valid = false;
 }
 
 void mtk_dp_mst_drv_prepare(struct mtk_dp *mtk_dp)
@@ -779,6 +776,8 @@ void mtk_dp_mst_drv_prepare(struct mtk_dp *mtk_dp)
 	link_coding = mtk_dp->training_info.link_rate >= DP_LINK_RATE_UHBR10 ?
 		DP_CAP_ANSI_128B132B : DP_CAP_ANSI_8B10B;
 	drm_dp_mst_update_slots(mst_state, link_coding);
+		mtk_dp_mst_drv_fill_timeslot_info(mtk_dp, mst_state);
+	}
 
 	mtk_dp_mst_hal_tx_enable(mtk_dp, true);
 	mtk_dp_mst_hal_mst_config(mtk_dp);
@@ -800,6 +799,8 @@ void mtk_dp_mst_drv_unprepare(struct mtk_dp *mtk_dp)
 
 	mtk_dp_mst_hal_tx_enable(mtk_dp, false);
 	mtk_dp_mst_hal_hdcp_enable(mtk_dp, false);
+	mtk_dp->mst_probed_rate = 0;
+	mtk_dp->mst_probed_lane_count = 0;
 
 	drm_dp_mst_topology_mgr_set_mst(&mtk_dp->mgr, false);
 
@@ -824,14 +825,13 @@ static u8 mtk_dp_mst_drv_get_sink_count(struct mtk_dp *mtk_dp)
 }
 
 static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
-								struct mtk_dp_con *mtk_con,
-								struct drm_display_mode *mode,
-								int bpp, bool *dsc)
 {
-	struct drm_dp_mst_topology_state *mst_state;
+	fixed20_12 pbn_div;
+	int total_avail_slots;
 	int slots = 0;
 	int need_pbn = 0;
 	int valid_pbn = 0;
+	int total_pbn;
 	int pbn_allocated;
 	enum drm_mode_status ret = MODE_CLOCK_HIGH;
 	u8 sink_count;
@@ -853,6 +853,11 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 	if (IS_ERR(mst_state)) {
 		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
 		return ret;
+	if (mst_state && mst_state->pbn_div.full) {
+		pbn_div = mst_state->pbn_div;
+		total_avail_slots = mst_state->total_avail_slots;
+	} else {
+		mtk_dp_mst_drv_calc_link_bw(mtk_dp, &pbn_div, &total_avail_slots);
 	}
 
 	*dsc = false;
@@ -863,6 +868,7 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 		return ret;
 	}
 
+	total_pbn = dfixed_trunc(pbn_div) * total_avail_slots;
 	/*
 	 * Use the full link bandwidth for mode validation instead of
 	 * dividing evenly by sink_count. The actual slot allocation is
@@ -887,8 +893,6 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 		/* DSC only support RGB 8bit now */
 		need_pbn = mtk_dp_mst_drv_calculate_pbn(mtk_dp, mode,
 			mtk_dp_color_get_bpp_v2(DP_PIXELFORMAT_RGB, DP_COLOR_DEPTH_8BIT), true);
-		slots = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp, dfixed_trunc(mst_state->pbn_div),
-						       need_pbn, mst_state->total_avail_slots);
 
 		/* compressed stream must fit both first hop and port bandwidth */
 		pbn_allocated = slots * dfixed_trunc(mst_state->pbn_div);
@@ -999,38 +1003,36 @@ static void mtk_dp_mst_drv_read_port_dsc_caps(struct mtk_dp *mtk_dp, struct mtk_
 
 void mtk_dp_mst_drv_set_hdcp_setting(struct mtk_dp *mtk_dp)
 {
-	u8 i;
+	struct drm_connector_list_iter conn_iter;
+	struct drm_connector *connector;
 	u16 start_slot, end_slot;
-	struct drm_dp_mst_atomic_payload *payload;
-	struct drm_dp_mst_topology_state *mst_state;
 
 	mtk_dp_mst_hal_hdcp_enable(mtk_dp, true);
 
-	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
-	if (IS_ERR_OR_NULL(mst_state)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
-		return;
-	}
+	drm_connector_list_iter_begin(mtk_dp->drm_dev, &conn_iter);
+	drm_for_each_connector_iter(connector, &conn_iter) {
+		struct mtk_dp_con *mtk_con;
 
-	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
-		if (!mst_con_with_encoder(mtk_dp->mtk_con[i]))
+		if (!mtk_dp_mst_is_mst_con(mtk_dp, connector))
+			continue;
+
 			continue;
 
 		payload = drm_atomic_get_mst_payload_state(mst_state, mtk_dp->mtk_con[i]->port);
 		if (IS_ERR_OR_NULL(payload) || !payload->vcpi)
 			continue;
+		}
 
-		start_slot = payload->vc_start_slot;
-		end_slot = start_slot + payload->time_slots;
+		start_slot = mtk_con->hdcp_start_slot;
+		end_slot = mtk_con->hdcp_end_slot;
 
-		/* reg_vc_payload_timeslot */
-		if ((start_slot > 64) || (end_slot > 64))
 			dev_err(mtk_dp->dev,
 				"[DPTX] Invalid slot region, start_slot %d, end_slot %d\n",
 				start_slot, end_slot);
 		else
 			mtk_dp_mst_hal_hdcp_set_timeslot(mtk_dp, start_slot, end_slot);
 	}
+	drm_connector_list_iter_end(&conn_iter);
 
 	mtk_dp_mst_hal_hdcp_trigger_act(mtk_dp);
 }
@@ -1064,20 +1066,36 @@ static void mtk_dp_mst_dump_stream_info(struct mtk_dp *mtk_dp, enum dp_encoder_i
 void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			       struct drm_atomic_state *state)
 {
-	bool re_enable[DP_CONNECTOR_NUM] = {false};
+	struct drm_connector_list_iter target_iter, conn_iter;
+	struct drm_connector *connector;
+	struct mtk_dp_con *target, *mtk_con;
 	bool need_hdcp = false;
-	int con_id;
-	u8 i;
+	bool mst_active;
 
 	guard(mutex)(&mtk_dp->mst_mutex);
+	mst_active = mtk_dp->training_info.cable_plug_in && mtk_dp->mgr.mst_state;
 
-	con_id = encoder_id_to_con_id(mtk_dp, id, DRM_DP_MST);
-	if (con_id < 0)
-		return;
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST disable", id);
 	mtk_dp_mst_dump_stream_info(mtk_dp, id, con_id, __func__, __LINE__);
 
+		if (mtk_con != target && !mst_active)
+			continue;
+
+		/*
+		 * A stream whose part1 ran but which never came up is stopped
+		 * only as the target. As a peer it would go through part2 with
+		 * delete == false and lose payload_added, and its own later
+		 * disable, the one with delete == true that drops the port
+		 * reference, would then skip it.
+		 */
+		if (mst_con_with_encoder(mtk_con) && mtk_con->port &&
+		    (mtk_con->video_enable ||
+		     (mtk_con == target && mtk_con->payload_added))) {
+			/* Only restart streams that were actually up. */
+			mtk_con->mst_restart = mtk_con->video_enable && mtk_con != target;
+			mtk_dp_mst_drv_stop(mtk_dp, state, mtk_con, mst_active);
+		}
 	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
 		if (mst_con_with_encoder(mtk_dp->mtk_con[i]) && mtk_dp->mtk_con[i]->video_enable) {
 			if (i != con_id)
@@ -1085,6 +1103,7 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			mtk_dp_mst_drv_stop(mtk_dp, state, mtk_dp->mtk_con[i]);
 		}
 	}
+	drm_connector_list_iter_end(&conn_iter);
 
 	/*
 	 * In a multi-channel enabled scenario, if one of the
@@ -1093,6 +1112,7 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	 * the other channels is required to make the necessary
 	 * adjustments to the hardware.
 	 */
+	if (mst_active) {
 	if (mtk_dp->training_info.cable_plug_in)
 		for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++)
 			if (mst_con_with_encoder(mtk_dp->mtk_con[i]) && re_enable[i])
@@ -1100,22 +1120,18 @@ void mtk_dp_mst_atomic_disable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
-	mtk_dp_hdcp_disable(mtk_dp);
 	need_hdcp = mtk_dp_hdcp_need_hdcp(mtk_dp);
-	if (need_hdcp)
-		mtk_dp_hdcp_enable(mtk_dp);
 }
 
 void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			      struct drm_atomic_state *state)
 {
-	int con_id;
+	struct drm_connector_list_iter conn_iter;
+	struct mtk_dp_con *mtk_con;
+	bool started = false;
 
 	guard(mutex)(&mtk_dp->mst_mutex);
 
-	con_id = encoder_id_to_con_id(mtk_dp, id, DRM_DP_MST);
-	if (con_id < 0)
-		return;
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] bridge[%d] MST enable, con_id:%d\n", id, con_id);
 	mtk_dp_mst_dump_stream_info(mtk_dp, id, con_id, __func__, __LINE__);
@@ -1123,10 +1139,15 @@ void mtk_dp_mst_atomic_enable(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready) {
 		dev_err(mtk_dp->dev, "[DPTX] bridge[%d] MST cable_plug_in:%d, dp_ready:%d",
 			id, mtk_dp->training_info.cable_plug_in, mtk_dp->dp_ready);
-		return;
+		goto out;
 	}
 
-	mtk_dp_mst_drv_start(mtk_dp, mtk_dp->mtk_con[con_id]);
+	mtk_dp_mst_drv_start(mtk_dp, state, mtk_con);
+	started = true;
+out:
+	drm_connector_list_iter_end(&conn_iter);
+	if (!started)
+		return;
 
 	mtk_dp_audio_update_plugged_status_v2(mtk_dp);
 
@@ -1147,7 +1168,6 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 {
 	struct drm_atomic_state *state = crtc_state->state;
 	struct drm_dp_mst_topology_state *mst_state;
-	int con_id;
 	int pbn_need = 0;
 	int pbn_allocated = 0;
 	int slot_need = 0;
@@ -1169,15 +1189,16 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			return -EINVAL;
 	}
 
-	mst_state = to_drm_dp_mst_topology_state(mtk_dp->mgr.base.state);
+	mst_state = drm_atomic_get_mst_topology_state(state, &mtk_dp->mgr);
 	if (IS_ERR(mst_state)) {
-		dev_err(mtk_dp->dev, "[DPTX] fail to get mst topology state!\n");
 		return PTR_ERR(mst_state);
 	}
 
 	bpp = mtk_dp_color_get_bpp_v2(mtk_dp->info[id].format, mtk_dp->info[id].depth);
 	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_dp->mtk_con[con_id],
 					&crtc_state->adjusted_mode, bpp, &dsc);
+	ret = mtk_dp_mst_drv_check_mode(mtk_dp, mtk_con,
+					&crtc_state->adjusted_mode, bpp, &dsc, mst_state);
 	if (ret != MODE_OK) {
 		dev_err(mtk_dp->dev,
 			"[DPTX] bridge[%d] mode check failed, status:%d\n", id, ret);
@@ -1250,7 +1271,6 @@ static void mtk_dp_mst_connector_early_unregister(struct drm_connector *connecto
 	struct mtk_dp_con *mtk_con = container_of(connector, struct mtk_dp_con, connector);
 
 	drm_dbg_kms(mtk_con->mtk_dp->drm_dev,
-		    "[DPTX] connector[%d] MST early unregister\n", mtk_dp_con_id(mtk_con->mtk_dp, mtk_con));
 
 	drm_dp_mst_connector_early_unregister(connector, mtk_con->port);
 }
@@ -1268,13 +1288,14 @@ static void mtk_dp_mst_connector_destroy(struct drm_connector *connector)
 
 	drm_connector_cleanup(connector);
 
-	if (mtk_con->port)
+	if (mtk_con->port) {
 		drm_dp_mst_put_port_malloc(mtk_con->port);
+		mtk_con->port = NULL;
+	}
 
 	mutex_destroy(&mtk_con->edid_lock);
 
 	kfree(mtk_con);
-	mtk_dp->mtk_con[id] = NULL;
 }
 
 static const struct drm_connector_funcs mtk_dp_mst_connector_funcs = {
@@ -1297,7 +1318,7 @@ static int mtk_dp_mst_connector_get_modes(struct drm_connector *connector)
 	int encoder_id;
 	int ret;
 
-	if (drm_connector_is_unregistered(connector)) {
+	if (drm_connector_is_unregistered(connector) || !mtk_con->port) {
 		drm_edid_connector_update(connector, NULL);
 		return drm_edid_connector_add_modes(connector);
 	}
@@ -1346,6 +1367,8 @@ static enum drm_mode_status mtk_dp_mst_connector_mode_valid(struct drm_connector
 	drm_dbg_kms(mtk_dp->drm_dev,
 		    "[DPTX] connector[%d] MST mode valid, status:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d\n",
 		    mtk_dp_con_id(mtk_dp, mtk_con), mode_status, dsc,
+		    "[DPTX] connector[%s] MST mode valid, status:%d, dsc:%d, Htt:%d, Vtt:%d, Hact:%d, Vact:%d, fps:%d, clk:%d\n",
+		    mtk_con->connector.name, mode_status, dsc,
 		    mode->htotal, mode->vtotal,
 		    mode->hdisplay, mode->vdisplay,
 		    drm_mode_vrefresh(mode), mode->clock);
@@ -1355,7 +1378,9 @@ static enum drm_mode_status mtk_dp_mst_connector_mode_valid(struct drm_connector
 
 static bool mtk_dp_mst_encoder_available(struct mtk_dp *mtk_dp, u8 encoder_idx)
 {
-	u8 i;
+	struct drm_connector_list_iter conn_iter;
+	struct drm_connector *connector;
+	bool in_use = false;
 
 	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_con); i++) {
 		if (mtk_dp->mtk_con[i] &&
@@ -1364,6 +1389,7 @@ static bool mtk_dp_mst_encoder_available(struct mtk_dp *mtk_dp, u8 encoder_idx)
 		    mtk_dp->mtk_con[i]->encoder)
 			return false;
 	}
+	drm_connector_list_iter_end(&conn_iter);
 
 	return true;
 }
@@ -1401,8 +1427,6 @@ static struct drm_encoder *mtk_dp_mst_connector_atomic_best_encoder(struct drm_c
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
 
-	if (mtk_con->encoder)
-		return mtk_con->encoder;
 
 	/* Fallback: use any available encoder */
 	for (i = 0; i < DP_ENCODER_NUM; i++) {
@@ -1431,11 +1455,10 @@ static int mtk_dp_mst_connector_atomic_check(struct drm_connector *connector,
 			struct drm_atomic_state *state)
 {
 	struct mtk_dp_con *mtk_con = container_of(connector, struct mtk_dp_con, connector);
+	struct mtk_dp *mtk_dp = mtk_con->mtk_dp;
+	struct drm_dp_mst_topology_state *mst_state;
 
-	drm_dbg_kms(mtk_con->mtk_dp->drm_dev,
-		    "[DPTX] connector[%d] MST atomic check\n", mtk_dp_con_id(mtk_con->mtk_dp, mtk_con));
 
-	return drm_dp_atomic_release_time_slots(state, &mtk_con->mtk_dp->mgr, mtk_con->port);
 }
 
 static int mtk_dp_mst_connector_detect(struct drm_connector *connector,
@@ -1445,11 +1468,9 @@ static int mtk_dp_mst_connector_detect(struct drm_connector *connector,
 	struct mtk_dp *mtk_dp = mtk_con->mtk_dp;
 	int ret;
 
-	ret = drm_dp_mst_detect_port(connector, ctx, &mtk_dp->mgr,
-			mtk_con->port);
 
 	drm_dbg_kms(mtk_dp->drm_dev,
-		    "[DPTX] connector[%d] MST detect:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), ret);
+		    "[DPTX] connector[%s] MST detect:%d\n", mtk_con->connector.name, ret);
 
 	return ret;
 }
@@ -1518,9 +1539,8 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 {
 	struct mtk_dp_con *mtk_con;
 	struct drm_connector *connector;
-	struct drm_bridge *bridge;
+	struct drm_encoder *encoder;
 	struct mtk_dp *mtk_dp;
-	int con_id;
 	int ret;
 	u8 i;
 
@@ -1544,9 +1564,11 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 
 	mtk_dp->mtk_con[con_id] = mtk_con;
 	mtk_dp->mtk_con[con_id]->dp_mode = DRM_DP_MST;
+	mtk_con->dp_mode = DRM_DP_MST;
 	mtk_con->mtk_dp = mtk_dp;
 	mtk_con->port = port;
 	mutex_init(&mtk_con->edid_lock);
+	mtk_dp_con_init_link_bad_work(mtk_con);
 	drm_dp_mst_get_port_malloc(port);
 
 	mtk_con->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
@@ -1560,25 +1582,12 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 			DRM_MODE_CONNECTOR_DisplayPort);
 	if (ret) {
 		dev_err(mtk_dp->dev, "[DPTX] create con, fail to init connector!\n");
-		goto end;
 	}
 	drm_connector_helper_add(connector, &mtk_dp_mst_connector_helper_funcs);
 
-	for (i = 0; i < DP_ENCODER_NUM; i++) {
-		bridge = devm_drm_of_get_bridge(mtk_dp->dev, mtk_dp->dev->of_node, i, 0);
-		if (IS_ERR(bridge)) {
 			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] create con, fail to find bridge[%d, %d]", i, 0);
-			continue;
 		}
-
-		if (!bridge->encoder) {
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] create con, fail to find bridge encoder[%d, %d]", i, 0);
-			continue;
 		}
-
-		drm_connector_attach_encoder(connector, bridge->encoder);
 	}
 
 	if (mtk_con->connector.funcs->reset)
@@ -1590,12 +1599,13 @@ static struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr
 	if (ret) {
 		drm_dbg_kms(mtk_dp->drm_dev,
 			    "[DPTX] create con, fail to register connector:%d\n", ret);
-		goto end;
 	}
 
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] create con, create MST connector[%d]\n", con_id);
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] create con, create MST connector[%s]\n",
+		    connector->name);
 
 	return connector;
+}
 
 end:
 	drm_dp_mst_put_port_malloc(port);
@@ -1606,6 +1616,7 @@ end:
 
 static const struct drm_dp_mst_topology_cbs mtk_mst_topology_cbs = {
 	.add_connector = mtk_dp_add_connector,
+	.poll_hpd_irq = mtk_dp_mst_poll_hpd_irq,
 };
 
 void mtk_dp_mst_drv_init(struct mtk_dp *mtk_dp)

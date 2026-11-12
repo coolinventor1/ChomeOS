@@ -28,5 +28,9 @@ int mtk_dp_mst_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 			    struct drm_connector_state *conn_state);
 enum drm_mode_status mtk_dp_mst_encoder_mode_valid_mt8196(u8 encoder_id,
 							  const struct drm_display_mode *mode);
+bool mtk_dp_mst_is_mst_con(struct mtk_dp *mtk_dp, struct drm_connector *connector);
+struct mtk_dp_con *mtk_dp_mst_con_find(struct mtk_dp *mtk_dp,
+				       struct drm_connector_list_iter *iter,
+				       enum dp_encoder_id encoder_id);
 #endif
 

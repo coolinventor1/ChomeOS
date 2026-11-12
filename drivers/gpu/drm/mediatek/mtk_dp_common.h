@@ -21,9 +21,7 @@
 #define SUPPORT_YUV422		1
 
 #define DP_ENCODER_NUM		2
-#define DP_CONNECTOR_NUM	16
 #define DP_PAYLOAD_MAX		8
-#define DP_FIRST_CON		0
 #define DP_SST_ENCODER_PORT	0
 #define DP_ENCODER_ENDPOINT	0
 
@@ -376,6 +374,9 @@ struct mtk_dp_con {
 	u8 fec_cap;
 	u8 dsc_hblank_expansion_quirk:1;
 	u8 dsc_decompression_enabled:1;
+	u16 hdcp_start_slot;
+	u16 hdcp_end_slot;
+	bool hdcp_slot_valid;
 
 	/*
 	 * @edid is read by the connector probe and dropped by the HPD event
@@ -387,6 +388,12 @@ struct mtk_dp_con {
 	struct edid *edid;
 	enum drm_dp_mst_mode dp_mode;
 	bool video_enable;
+	/*
+	 * drm_dp_add_payload_part1() has run for this connector and
+	 * drm_dp_remove_payload_part2() has not, whether or not the stream
+	 * came up. Under mst_mutex.
+	 */
+	bool payload_added;
 };
 
 struct mtk_dp_bridge {
@@ -461,7 +468,6 @@ struct mtk_dp {
 	bool mst_start;
 	u8 mst_enable_count;
 	struct drm_dp_mst_topology_mgr mgr;
-	struct mtk_dp_con *mtk_con[DP_CONNECTOR_NUM];
 	struct mtk_dp_bridge *mtk_bridge[DP_ENCODER_NUM];
 
 	/* For audio */

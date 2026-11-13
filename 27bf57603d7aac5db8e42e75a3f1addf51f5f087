@@ -16,6 +16,24 @@
       "message": "I\u0027ve had a quick look at the file\u0027s history upstream, and apparently this approach was already tried and reverted in commits [51b12f7764fa8](https://github.com/torvalds/linux/commit/51b12f7764fa8bb464cbd0f7bbd3a408d21ade16) and [649c6059d2371](https://github.com/torvalds/linux/commit/649c6059d2371), respectively.\n\nOrdering the operations the way this CL proposes breaks JEDEC specification for eMMC. This is a hint that the problem stated in the commit message is probably misdiagnosed, i.e. something different happens.",
       "revId": "27bf57603d7aac5db8e42e75a3f1addf51f5f087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "395dc691_411eab74",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-11-13T13:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f53ec2d_c1e9c544",
+      "revId": "27bf57603d7aac5db8e42e75a3f1addf51f5f087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

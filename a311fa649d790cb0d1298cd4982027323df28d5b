@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0210db6_493ab0be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T06:50:40Z",
+      "side": 1,
+      "message": "Please test MST instead of just build pass",
+      "revId": "a311fa649d790cb0d1298cd4982027323df28d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d58125_4588e1c8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T06:50:40Z",
+      "side": 1,
+      "message": "This CL does not compile on its own, so it cannot land as a separate commit: it breaks bisection for the whole MediaTek DRM driver, and \"Build and use both changes together\" in the description is not something the tree can enforce.\n\nThe split looks like it was done per line (lines that match ALOS here, everything else in crrev.com/c/8800550) instead of per logical change. Some examples from this patchset:\n\n- Here: the `for` loop was removed but its closing `}` is kept, and `drm_connector_list_iter_end()` is called for an iterator that is never started.\n- `mtk_dp_v2.h:21`: the old `mtk_dp_video_disable_v2()` prototype is kept and is followed by a dangling `struct mtk_dp_con *mtk_con);`.\n- `mtk_dp_mst.c:511`: the `mtk_dp_mst_drv_update_payload()` signature was deleted, leaving a function body without a header.\n\nSeparating the non-ALOS parts (as requested in the earlier threads) is fine, but every commit still has to build and work by itself. Please restructure this as a series of self-contained commits, ideally one per ARSP change or per logical group (connector array removal, payload/timeslot fixes, HDCP, suspend/resume, ...), with the CROS-specific fixups folded into the commit they belong to and explained in that commit message.",
+      "revId": "a311fa649d790cb0d1298cd4982027323df28d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

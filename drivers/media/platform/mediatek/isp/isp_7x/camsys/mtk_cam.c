@@ -279,6 +279,7 @@ static void mtk_cam_del_req_from_running(struct mtk_cam_ctx *ctx,
 	list_del(&req->list);
 	ctx->cam->running_job_count--;
 	spin_unlock(&ctx->cam->running_job_lock);
+	media_request_put(&req->req);
 }
 
 static void mtk_cam_req_works_clean(struct mtk_cam_request_stream_data *s_data)
@@ -550,6 +551,7 @@ void mtk_cam_dev_req_clean_pending(struct mtk_cam_device *cam, int pipe_id,
 		if (!(req->pipe_used & cam->streaming_pipe)) {
 			/* the last pipe */
 			list_del(&req->list);
+			media_request_put(&req->req);
 			dev_info(cam->dev,
 				 "%s:%s:pipe(%d) remove req from pending list\n",
 				 __func__, req->req.debug_str, pipe_id);
@@ -765,6 +767,7 @@ STOP_SCAN:
 			list_del(&req->list);
 			cam->running_job_count--;
 			spin_unlock(&cam->running_job_lock);
+			media_request_put(&req->req);
 		} else {
 			dev_info(cam->dev,
 				 "%s:%s:pipe(%d):seq(%d): skip remove req from running list\n",
@@ -1734,6 +1737,11 @@ static struct media_request *mtk_cam_req_alloc(struct media_device *mdev)
 	struct mtk_cam_request *cam_req;
 
 	cam_req = vzalloc(sizeof(*cam_req));
+	if (!cam_req)
+		return NULL;
+
+	INIT_LIST_HEAD(&cam_req->list);
+	INIT_LIST_HEAD(&cam_req->cleanup_list);
 	spin_lock_init(&cam_req->done_status_lock);
 	mutex_init(&cam_req->fs.op_lock);
 
@@ -1742,7 +1750,39 @@ static struct media_request *mtk_cam_req_alloc(struct media_device *mdev)
 
 static void mtk_cam_req_free(struct media_request *req)
 {
+	struct mtk_cam_device *cam;
 	struct mtk_cam_request *cam_req = to_mtk_cam_req(req);
+	struct mtk_cam_request *pos, *tmp;
+
+	cam = dev_get_drvdata(req->mdev->dev);
+	if (cam) {
+		/*
+		 * defensive unlink by pointer: the list head must not be
+		 * dereferenced directly (INIT_LIST_HEAD'd at alloc, but
+		 * list_del poisons a de-queued node). With the queue-time
+		 * media_request_get() a linked request cannot reach its
+		 * release op, so no reference is dropped here.
+		 */
+		spin_lock(&cam->pending_job_lock);
+		list_for_each_entry_safe(pos, tmp, &cam->pending_job_list, list) {
+			if (pos == cam_req) {
+				list_del_init(&pos->list);
+				break;
+			}
+		}
+		spin_unlock(&cam->pending_job_lock);
+
+		spin_lock(&cam->running_job_lock);
+		list_for_each_entry_safe(pos, tmp, &cam->running_job_list, list) {
+			if (pos == cam_req) {
+				list_del_init(&pos->list);
+				/* keep the throttle counter consistent with the list */
+				cam->running_job_count--;
+				break;
+			}
+		}
+		spin_unlock(&cam->running_job_lock);
+	}
 
 	vfree(cam_req);
 }
@@ -1862,6 +1902,7 @@ static void mtk_cam_req_queue(struct media_request *req)
 	 * pending_job_list.
 	 */
 	atomic_set(&cam_req->state, MTK_CAM_REQ_STATE_PENDING);
+	media_request_get(&cam_req->req);
 	list_add_tail(&cam_req->list, &cam->pending_job_list);
 	spin_unlock(&cam->pending_job_lock);
 	mutex_lock(&cam->queue_lock);

@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbe0d06_54e1d57a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T10:27:27Z",
+      "side": 1,
+      "message": "`mtk_dp_mst_hal_stream_disable()` is not in ARSP. I don\u0027t think this is a part of backporting.",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d07d0e3_46587f4d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T10:27:27Z",
+      "side": 1,
+      "message": "`mtk_dp_mst_drv_restore_stream()` is not in ARSP. I don\u0027t think this is a part of backporting.",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3defc49_74694f13",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T10:27:27Z",
+      "side": 1,
+      "message": "Please remove test code",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df5bc8a_d89d959c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 5325,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T10:27:27Z",
+      "side": 1,
+      "message": "Remove the test code",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abb454f_ff9aeb48",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 7702,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T10:27:27Z",
+      "side": 1,
+      "message": "This enables LTTPR handling, including non-transparent link training, for every MT8196 DP output. That changes link training for SST as well. Please test SST",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27083416_f839877f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-13T10:27:27Z",
+      "side": 1,
+      "message": "`drm_dp_mst_atomic_setup_commit()` and the `drm_dp_mst_atomic_wait_for_dependencies()` call above are not in ARSP. I don\u0027t think this is a part of backporting.",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

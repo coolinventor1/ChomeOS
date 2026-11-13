@@ -106,10 +106,13 @@ mtk_imgsys_pipe_get_running_job(struct mtk_imgsys_pipe *pipe, int id)
 	struct mtk_imgsys_request *req;
 	unsigned long flag;
 
+	/* pop under the lock: the job must have exactly one completer */
 	spin_lock_irqsave(&pipe->running_job_lock, flag);
 	list_for_each_entry(req,
 			    &pipe->pipe_job_running_list, list) {
 		if (req->id == id) {
+			list_del_init(&req->list);
+			pipe->num_jobs--;
 			spin_unlock_irqrestore(&pipe->running_job_lock, flag);
 			return req;
 		}

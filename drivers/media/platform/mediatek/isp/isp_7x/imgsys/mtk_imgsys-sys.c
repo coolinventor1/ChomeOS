@@ -142,6 +142,7 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 	struct req_frameparam *iparam = &req->img_fparam.frameparam;
 	enum vb2_buffer_state vbf_state;
 
+	/* the lookup pops under running_job_lock: release the flush barrier only after the completion tail */
 	if (!mtk_imgsys_pipe_get_running_job(pipe, req->id))
 		goto out;
 
@@ -150,14 +151,12 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 	else
 		vbf_state = VB2_BUF_STATE_ERROR;
 
-	atomic_dec(&imgsys_dev->num_composing);
-
 	mtk_imgsys_hw_working_buf_free(imgsys_dev, req->working_buf);
 	req->working_buf = NULL;
-	mtk_imgsys_pipe_remove_job(req);
 	if (vbf_state == VB2_BUF_STATE_DONE)
 		mtk_imgsys_pipe_job_finish(req, vbf_state);
 
+	atomic_dec(&imgsys_dev->num_composing);
 	wake_up(&imgsys_dev->flushing_waitq);
 	dev_dbg(imgsys_dev->dev,
 		"%s:%s:(reqfd-%d) job id(%d), frame_no(%d) finished\n",

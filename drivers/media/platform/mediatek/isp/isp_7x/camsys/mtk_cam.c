@@ -717,7 +717,7 @@ STOP_SCAN:
 		other_pipes = 0;
 		done_status = req->done_status;
 		if (need_clean_req)
-			other_pipes = ctx->streaming_pipe & ~(1 << pipe_id);
+			other_pipes = req->pipe_used & ~(1 << pipe_id);
 		spin_unlock(&req->done_status_lock);
 
 		/**
@@ -737,7 +737,7 @@ STOP_SCAN:
 				 * if done_status is marked, it means the work
 				 * is running or complete
 				 */
-				if (flush_work(&s_data->frame_done_work.work))
+				if (flush_work(&s_data_pipe->frame_done_work.work))
 					dev_info(cam->dev,
 						 "%s:%s:pipe(%d):seq(%d): flush pipe(%d) frame_done_work\n",
 						 __func__, req->req.debug_str,
@@ -1553,6 +1553,7 @@ static void mtk_cam_req_s_data_init(struct mtk_cam_request *req,
 	mtk_cam_req_work_init(&req_stream_data->seninf_s_fmt_work, req_stream_data);
 	mtk_cam_req_work_init(&req_stream_data->frame_work, req_stream_data);
 	mtk_cam_req_work_init(&req_stream_data->frame_done_work, req_stream_data);
+	INIT_WORK(&req_stream_data->frame_done_work.work, mtk_cam_frame_done_work);
 	mtk_cam_req_work_init(&req_stream_data->meta1_done_work, req_stream_data);
 	/**
 	 * clean the param structs since we support req reinit.

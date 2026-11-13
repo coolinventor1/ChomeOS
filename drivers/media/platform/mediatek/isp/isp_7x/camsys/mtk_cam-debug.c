@@ -846,6 +846,7 @@ static void mtk_cam_debug_dump_work(struct work_struct *work)
 					    dbg_work->desc);
 	if (ret < 0) {
 		atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		media_request_put(&mtk_cam_s_data_get_req(s_data)->req);
 		return;
 	}
 
@@ -854,6 +855,8 @@ static void mtk_cam_debug_dump_work(struct work_struct *work)
 
 	event.u.frame_sync.frame_sequence = dump_param.sequence;
 	v4l2_event_queue(ctx->pipe->subdev.devnode, &event);
+	/* matches the media_request_get() in mtk_cam_req_dump() */
+	media_request_put(&mtk_cam_s_data_get_req(s_data)->req);
 }
 
 static void mtk_cam_exception_work(struct work_struct *work)
@@ -874,6 +877,7 @@ static void mtk_cam_exception_work(struct work_struct *work)
 		dev_info(ctx->cam->dev,
 			 "%s:ctx(%d):used_raw(0x%x):exception dump canceled\n",
 			 __func__, ctx->stream_id, ctx->used_raw_dev);
+		media_request_put(&req->req);
 		return;
 	}
 
@@ -882,6 +886,7 @@ static void mtk_cam_exception_work(struct work_struct *work)
 
 	if (ret < 0) {
 		atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		media_request_put(&req->req);
 		return;
 	}
 
@@ -896,6 +901,8 @@ static void mtk_cam_exception_work(struct work_struct *work)
 	WARN_ON(1);
 
 	atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+	/* matches the media_request_get() in mtk_cam_req_dump() */
+	media_request_put(&req->req);
 }
 
 static bool
@@ -953,6 +960,7 @@ static void mtk_cam_exceptoin_detect_work(struct work_struct *work)
 				 "%s: skip dump work for stream off ctx:%d\n",
 				 __func__, ctx->stream_id);
 		}
+		media_request_put(&req->req);
 		return;
 	}
 
@@ -960,6 +968,7 @@ static void mtk_cam_exceptoin_detect_work(struct work_struct *work)
 		dev_info(ctx->cam->dev,
 			 "%s:ctx(%d):used_raw(0x%x):exception dump canceled\n",
 			 __func__, ctx->stream_id, ctx->used_raw_dev);
+		media_request_put(&req->req);
 		return;
 	}
 
@@ -973,13 +982,17 @@ static void mtk_cam_exceptoin_detect_work(struct work_struct *work)
 			 __func__);
 	}
 
+	/* transfer our ref to mtk_cam_exception_work(), which puts it on every path */
+	media_request_get(&req->req);
 	mtk_cam_exception_work(work);
+	media_request_put(&req->req);
 }
 
 int mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,
 		     unsigned int dump_flag, char *desc, bool smi_dump)
 {
 	struct mtk_cam_ctx *ctx = mtk_cam_s_data_get_ctx(s_data);
+	struct mtk_cam_request *req = mtk_cam_s_data_get_req(s_data);
 	struct mtk_cam_req_dbg_work *dbg_work;
 	void (*work_func)(struct work_struct *work);
 	struct workqueue_struct *wq;
@@ -1015,16 +1028,29 @@ int mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,
 		return false;
 	}
 
-	if (atomic_read(&dbg_work->state) != MTK_CAM_REQ_DBGWORK_S_INIT)
+	/* claim S_INIT->S_PREPARED atomically: a teardown cannot then miss us and free the request */
+	if (atomic_cmpxchg(&dbg_work->state,
+			   MTK_CAM_REQ_DBGWORK_S_INIT,
+			   MTK_CAM_REQ_DBGWORK_S_PREPARED) !=
+	    MTK_CAM_REQ_DBGWORK_S_INIT)
 		return false;
 
 	INIT_WORK(&dbg_work->work, work_func);
 	dbg_work->s_data = s_data;
 	dbg_work->dump_flags = dump_flag;
 	dbg_work->smi_dump = smi_dump;
-	atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_PREPARED);
 	snprintf(dbg_work->desc, MTK_CAM_DEBUG_DUMP_DESC_SIZE - 1, desc);
+	/* hold the request across resolve->queue */
+	media_request_get(&req->req);
+	/* teardown may have claimed us for cancel meanwhile */
+	if (atomic_read(&dbg_work->state) != MTK_CAM_REQ_DBGWORK_S_PREPARED) {
+		atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		media_request_put(&req->req);
+		return false;
+	}
 	if (!queue_work(wq, &dbg_work->work)) {
+		atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_INIT);
+		media_request_put(&req->req);
 		dev_dbg(ctx->cam->dev,
 			"%s: seq(%d) failed, debug work is already in queue\n",
 			__func__, s_data->frame_seq_no);
@@ -1205,44 +1231,52 @@ void mtk_cam_req_dbg_works_clean(struct mtk_cam_request_stream_data *s_data)
 {
 	struct mtk_cam_ctx *ctx = mtk_cam_s_data_get_ctx(s_data);
 	char *dbg_str = mtk_cam_s_data_get_dbg_str(s_data);
-	int state;
 	u64 start, cost;
 
 	/* clean seninf dump work */
 	atomic_set(&s_data->seninf_dump_state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 
 	/* clean execption dump work */
-	state = atomic_read(&s_data->dbg_exception_work.state);
-	if (state != MTK_CAM_REQ_DBGWORK_S_INIT &&
-	    state != MTK_CAM_REQ_DBGWORK_S_FINISHED) {
-		atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_CANCEL);
+	if (atomic_cmpxchg(&s_data->dbg_exception_work.state,
+			   MTK_CAM_REQ_DBGWORK_S_PREPARED,
+			   MTK_CAM_REQ_DBGWORK_S_CANCEL) ==
+	    MTK_CAM_REQ_DBGWORK_S_PREPARED) {
 		mtk_cam_debug_wakeup(&ctx->cam->debug_exception_waitq);
 		start = ktime_get_boottime_ns();
 		cancel_work_sync(&s_data->dbg_exception_work.work);
 		cost = ktime_get_boottime_ns() - start;
 
 		dev_info(ctx->cam->dev,
-			 "%s:ctx(%d):%s:seq(%d): cancel dbg_exception_work(%d), wait: %llu ns\n",
+			 "%s:ctx(%d):%s:seq(%d): cancel dbg_exception_work, wait: %llu ns\n",
 			 __func__, ctx->stream_id, dbg_str,
-			 s_data->frame_seq_no, state, cost);
+			 s_data->frame_seq_no, cost);
 		atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 	} else {
 		mtk_cam_debug_wakeup(&ctx->cam->debug_exception_waitq);
-		atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		/* a concurrently-completed PREPARED work is not ours to stamp */
+		atomic_cmpxchg(&s_data->dbg_exception_work.state,
+			       MTK_CAM_REQ_DBGWORK_S_INIT,
+			       MTK_CAM_REQ_DBGWORK_S_FINISHED);
 	}
 
 	/* clean debug dump work */
-	state = atomic_read(&s_data->dbg_work.state);
-	if (state != MTK_CAM_REQ_DBGWORK_S_INIT &&
-	    state != MTK_CAM_REQ_DBGWORK_S_FINISHED) {
+	if (atomic_cmpxchg(&s_data->dbg_work.state,
+			   MTK_CAM_REQ_DBGWORK_S_PREPARED,
+			   MTK_CAM_REQ_DBGWORK_S_CANCEL) ==
+	    MTK_CAM_REQ_DBGWORK_S_PREPARED) {
 		start = ktime_get_boottime_ns();
 		cancel_work_sync(&s_data->dbg_work.work);
 		cost = ktime_get_boottime_ns() - start;
 		dev_info(ctx->cam->dev,
-			 "%s:ctx(%d):%s:seq(%d): cancel dbg_work(%d), wait: %llu ns\n",
-			  __func__, ctx->stream_id, dbg_str,
-			 s_data->frame_seq_no, state, cost);
+			 "%s:ctx(%d):%s:seq(%d): cancel dbg_work, wait: %llu ns\n",
+			 __func__, ctx->stream_id, dbg_str,
+			 s_data->frame_seq_no, cost);
 		atomic_set(&s_data->dbg_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+	} else {
+		/* armer that claimed S_INIT->S_PREPARED keeps the work */
+		atomic_cmpxchg(&s_data->dbg_work.state,
+			       MTK_CAM_REQ_DBGWORK_S_INIT,
+			       MTK_CAM_REQ_DBGWORK_S_FINISHED);
 	}
 }
 

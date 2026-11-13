@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75ba1ce_191bd699",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-13T09:34:50Z",
+      "side": 1,
+      "message": "Done. I tested DP MST on the DUT with two 4K displays, and both worked normally.",
+      "parentUuid": "e0210db6_493ab0be",
+      "revId": "a311fa649d790cb0d1298cd4982027323df28d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d58125_4588e1c8",

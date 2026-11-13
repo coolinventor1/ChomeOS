@@ -1733,6 +1733,9 @@ static struct media_request *mtk_cam_req_alloc(struct media_device *mdev)
 	struct mtk_cam_request *cam_req;
 
 	cam_req = vzalloc(sizeof(*cam_req));
+	/* req_free() tests list_empty(); a zeroed list_head reads as non-empty */
+	INIT_LIST_HEAD(&cam_req->list);
+	INIT_LIST_HEAD(&cam_req->cleanup_list);
 	spin_lock_init(&cam_req->done_status_lock);
 	mutex_init(&cam_req->fs.op_lock);
 
@@ -1741,7 +1744,33 @@ static struct media_request *mtk_cam_req_alloc(struct media_device *mdev)
 
 static void mtk_cam_req_free(struct media_request *req)
 {
+	struct mtk_cam_device *cam;
 	struct mtk_cam_request *cam_req = to_mtk_cam_req(req);
+	struct mtk_cam_request *pos, *tmp;
+
+	cam = dev_get_drvdata(req->mdev->dev);
+	if (cam) {
+		/* defensive unlink by pointer: list heads here are zeroed/poisoned, not dereferenceable */
+		spin_lock(&cam->pending_job_lock);
+		list_for_each_entry_safe(pos, tmp, &cam->pending_job_list, list) {
+			if (pos == cam_req) {
+				list_del_init(&pos->list);
+				break;
+			}
+		}
+		spin_unlock(&cam->pending_job_lock);
+
+		spin_lock(&cam->running_job_lock);
+		list_for_each_entry_safe(pos, tmp, &cam->running_job_list, list) {
+			if (pos == cam_req) {
+				list_del_init(&pos->list);
+				/* keep the throttle counter consistent with the list */
+				cam->running_job_count--;
+				break;
+			}
+		}
+		spin_unlock(&cam->running_job_lock);
+	}
 
 	vfree(cam_req);
 }

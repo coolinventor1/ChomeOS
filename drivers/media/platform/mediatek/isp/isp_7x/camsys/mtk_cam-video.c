@@ -1047,8 +1047,7 @@ static void mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 				aligned_width = ALIGN(width, 64);
 				stride = aligned_width * info->bit_r_num / info->bit_r_den;
 
-				if (stride > plane->bytesperline)
-					plane->bytesperline = stride;
+				plane->bytesperline = stride;
 				plane->sizeimage = stride * height;
 				plane->sizeimage += stride * height / 2;
 				plane->sizeimage += ALIGN((aligned_width / 64), 8) * height;
@@ -1059,8 +1058,7 @@ static void mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 				aligned_width = ALIGN(width, 64);
 				stride = aligned_width * info->bit_r_num / info->bit_r_den;
 
-				if (stride > plane->bytesperline)
-					plane->bytesperline = stride;
+				plane->bytesperline = stride;
 				plane->sizeimage = stride * height;
 				plane->sizeimage += ALIGN((aligned_width / 64), 8) * height;
 				plane->sizeimage += sizeof(struct ufbc_buffer_header);
@@ -1070,27 +1068,15 @@ static void mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 					* info->bit_r_num, info->bit_r_den), bus_size);
 				stride = aligned_width * info->bpp[0];
 
-				if (stride > plane->bytesperline)
-					plane->bytesperline = stride;
+				plane->bytesperline = stride;
 
 				for (i = 0; i < info->comp_planes; i++) {
 					unsigned int hdiv = (i == 0) ? 1 : info->hdiv;
 					unsigned int vdiv = (i == 0) ? 1 : info->vdiv;
 
-					if (plane->bytesperline > stride &&
-					    is_fullg_rb(pixelformat)) {
-						plane->sizeimage +=
-							DIV_ROUND_UP(plane->bytesperline, hdiv)
-							* DIV_ROUND_UP(height, vdiv);
-					} else if (plane->bytesperline > stride &&
-						   !is_fullg_rb(pixelformat)) {
-						plane->sizeimage += plane->bytesperline
-							* DIV_ROUND_UP(height, vdiv);
-					} else {
-						plane->sizeimage += info->bpp[i]
-							* DIV_ROUND_UP(aligned_width, hdiv)
-							* DIV_ROUND_UP(height, vdiv);
-					}
+					plane->sizeimage += info->bpp[i]
+						* DIV_ROUND_UP(aligned_width, hdiv)
+						* DIV_ROUND_UP(height, vdiv);
 				}
 			}
 			pr_debug("%s stride %d sizeimage %d\n", __func__,
@@ -1110,8 +1096,8 @@ static void mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 		if (info->mem_planes == 1) {
 			aligned_width = ALIGN(width, bus_size);
 			stride = aligned_width * info->bpp[0];
-			if (stride > plane->bytesperline)
-				plane->bytesperline = stride;
+			/* Always adopt driver stride so sizeimage matches DMA geometry. */
+			plane->bytesperline = stride;
 
 			for (i = 0; i < info->comp_planes; i++) {
 				unsigned int hdiv = (i == 0) ? 1 : info->hdiv;
@@ -1368,9 +1354,8 @@ static void cal_image_pix_mp(unsigned int node_id,
 	case MTKCAM_IPI_IMG_FMT_FG_BAYER14:
 		stride = mtk_cam_dmao_xsize(width, ipi_fmt, pixel_mode);
 		for (i = 0; i < mp->num_planes; i++) {
-			if (stride > mp->plane_fmt[i].bytesperline)
-				mp->plane_fmt[i].bytesperline = stride;
-			mp->plane_fmt[i].sizeimage = mp->plane_fmt[i].bytesperline * height;
+			mp->plane_fmt[i].bytesperline = stride;
+			mp->plane_fmt[i].sizeimage = stride * height;
 		}
 	break;
 	case MTKCAM_IPI_IMG_FMT_YUYV:

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd933849_6bd5bfec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-13T03:33:06Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "457e214c_784059db",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "4b2f0ba323e2dd4c4d992af2ac51c41a1954bd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f592591_56060217",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-11-12T12:22:38Z",
       "side": 1,
       "message": "```suggestion\nTest: DP MST with 40AY dock works normally on Navi ChromeOS\n\nSigned-off-by: Hank Liou \u003chank.liou@mediatek.corp-partner.google.com\u003e\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 69
+      },
+      "revId": "4b2f0ba323e2dd4c4d992af2ac51c41a1954bd45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fcccd6_e6c3e77e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-13T03:33:06Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "0f592591_56060217",
       "range": {
         "startLine": 24,
         "startChar": 0,

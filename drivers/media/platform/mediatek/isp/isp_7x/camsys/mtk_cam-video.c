@@ -270,6 +270,8 @@ fail_stop_ctx:
 	ctx->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	cam->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	mtk_cam_dev_req_cleanup(ctx, node->uid.pipe_id, VB2_BUF_STATE_QUEUED);
+	if (ctx->streaming_node_cnt)
+		goto fail_return_buffer;
 	mtk_cam_stop_ctx(ctx, node);
 fail_return_buffer:
 	mtk_cam_release_all_buffer(cam);

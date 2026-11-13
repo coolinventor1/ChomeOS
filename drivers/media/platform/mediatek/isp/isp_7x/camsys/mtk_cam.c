@@ -673,27 +673,49 @@ STOP_SCAN:
 		}
 		atomic_set(&s_data->frame_done_work.is_queued, 1);
 
-		if (atomic_read(&s_data->dbg_exception_work.state) ==
-			MTK_CAM_REQ_DBGWORK_S_PREPARED) {
-			atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_CANCEL);
+		/* retire the dbg work via cmpxchg only: a concurrent armer that claimed PREPARED keeps the work */
+		if (atomic_cmpxchg(&s_data->dbg_exception_work.state,
+				   MTK_CAM_REQ_DBGWORK_S_PREPARED,
+				   MTK_CAM_REQ_DBGWORK_S_CANCEL) ==
+		    MTK_CAM_REQ_DBGWORK_S_PREPARED) {
 			mtk_cam_debug_wakeup(&ctx->cam->debug_exception_waitq);
 			cancel_work_sync(&s_data->dbg_exception_work.work);
 			dev_info(cam->dev,
 				 "%s:%s:pipe(%d):seq(%d): cancel dbg_exception_work\n",
 				 __func__, req->req.debug_str, pipe_id,
 				 s_data->frame_seq_no);
+			atomic_set(&s_data->dbg_exception_work.state,
+				   MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		} else if (atomic_cmpxchg(&s_data->dbg_exception_work.state,
+					  MTK_CAM_REQ_DBGWORK_S_INIT,
+					  MTK_CAM_REQ_DBGWORK_S_FINISHED) !=
+			   MTK_CAM_REQ_DBGWORK_S_INIT) {
+			dev_info(cam->dev,
+				 "%s:%s:pipe(%d):seq(%d): dbg_exception_work concurrently armed, keep it\n",
+				 __func__, req->req.debug_str, pipe_id,
+				 s_data->frame_seq_no);
 		}
-		atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 
-		if (atomic_read(&s_data->dbg_work.state) ==
-			MTK_CAM_REQ_DBGWORK_S_PREPARED) {
+		if (atomic_cmpxchg(&s_data->dbg_work.state,
+				   MTK_CAM_REQ_DBGWORK_S_PREPARED,
+				   MTK_CAM_REQ_DBGWORK_S_CANCEL) ==
+		    MTK_CAM_REQ_DBGWORK_S_PREPARED) {
 			cancel_work_sync(&s_data->dbg_work.work);
 			dev_info(cam->dev,
 				 "%s:%s:pipe(%d):seq(%d): cancel dbg_work\n",
 				 __func__, req->req.debug_str, pipe_id,
 				 s_data->frame_seq_no);
+			atomic_set(&s_data->dbg_work.state,
+				   MTK_CAM_REQ_DBGWORK_S_FINISHED);
+		} else if (atomic_cmpxchg(&s_data->dbg_work.state,
+					  MTK_CAM_REQ_DBGWORK_S_INIT,
+					  MTK_CAM_REQ_DBGWORK_S_FINISHED) !=
+			   MTK_CAM_REQ_DBGWORK_S_INIT) {
+			dev_info(cam->dev,
+				 "%s:%s:pipe(%d):seq(%d): dbg_work concurrently armed, keep it\n",
+				 __func__, req->req.debug_str, pipe_id,
+				 s_data->frame_seq_no);
 		}
-		atomic_set(&s_data->dbg_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 
 		spin_lock(&req->done_status_lock);
 		dev_dbg(cam->dev,

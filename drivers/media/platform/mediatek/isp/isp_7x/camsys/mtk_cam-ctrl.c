@@ -225,8 +225,39 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 
 	/* EnQ this request's state element to state_list (STATE:READY) */
 	spin_lock(&sensor_ctrl->camsys_state_lock);
-	list_add_tail(&s_data->state.state_element,
-		      &sensor_ctrl->camsys_state_list);
+	if (s_data->state.estate != E_STATE_READY) {
+		spin_unlock(&sensor_ctrl->camsys_state_lock);
+		dev_info(sensor_ctrl->ctx->cam->dev,
+			 "%s:seq(%d) state(%d) already handled, skip\n",
+			 __func__, s_data->frame_seq_no, s_data->state.estate);
+		return;
+	}
+	{
+		/*
+		 * link each state_element once: match by pointer,
+		 * list_empty() is unreliable (never INIT'd)
+		 */
+		struct mtk_camsys_ctrl_state *pos;
+		bool linked = false;
+
+		list_for_each_entry(pos, &sensor_ctrl->camsys_state_list,
+				    state_element) {
+			if (pos == &s_data->state) {
+				linked = true;
+				break;
+			}
+		}
+		if (!linked) {
+			list_add_tail(&s_data->state.state_element,
+				      &sensor_ctrl->camsys_state_list);
+		} else {
+			spin_unlock(&sensor_ctrl->camsys_state_lock);
+			dev_info(sensor_ctrl->ctx->cam->dev,
+				 "%s:seq(%d) state_element already linked, skip\n",
+				 __func__, s_data->frame_seq_no);
+			return;
+		}
+	}
 	atomic_set(&sensor_ctrl->sensor_request_seq_no, s_data->frame_seq_no);
 	spin_unlock(&sensor_ctrl->camsys_state_lock);
 

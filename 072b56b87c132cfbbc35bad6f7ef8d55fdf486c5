@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bab7c2_0082d5d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-13T03:32:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e50403c8_577e0ea9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "072b56b87c132cfbbc35bad6f7ef8d55fdf486c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "457b0563_944c0e0b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc9aad5_1290f45b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-13T03:32:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "457b0563_944c0e0b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "072b56b87c132cfbbc35bad6f7ef8d55fdf486c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a1cd92f_658af29d",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-11-12T12:22:27Z",
       "side": 1,
       "message": "```suggestion\nTest: DP MST with 40AY dock works normally on Navi ChromeOS\n\nSigned-off-by: Hank Liou \u003chank.liou@mediatek.corp-partner.google.com\u003e\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "072b56b87c132cfbbc35bad6f7ef8d55fdf486c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b083942_aee0fe07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-13T03:32:36Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4a1cd92f_658af29d",
       "range": {
         "startLine": 52,
         "startChar": 0,

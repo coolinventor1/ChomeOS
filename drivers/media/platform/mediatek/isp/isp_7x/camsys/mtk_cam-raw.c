@@ -327,6 +327,9 @@ static int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 		pipeline->res_config.raw_path = 0;
 		pipeline->res_config.hwn_limit_min = 1;
 		pipeline->res_config.raw_feature = res_user->raw_res.feature;
+		/* feature_active is frozen at stream-on (same gate as the FEATURE ctrl below) */
+		if (media_entity_is_streaming(&pipeline->subdev.entity))
+			return -EBUSY;
 		pipeline->feature_pending = res_user->raw_res.feature;
 		pipeline->feature_active = res_user->raw_res.feature;
 	}
@@ -665,6 +668,14 @@ static int mtk_cam_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 			 pipeline->sensor_mode_update);
 		break;
 	case V4L2_CID_MTK_CAM_FEATURE:
+		/* feature_active is frozen at stream-on: a mid-stream change double-links one state_element */
+		if (media_entity_is_streaming(&pipeline->subdev.entity)) {
+			dev_info(dev,
+				 "%s:pipe(%d):reject feature change while streaming\n",
+				 __func__, pipeline->id);
+			ret = -EBUSY;
+			break;
+		}
 		pipeline->feature_pending = *ctrl->p_new.p_s64;
 
 		dev_dbg(dev,

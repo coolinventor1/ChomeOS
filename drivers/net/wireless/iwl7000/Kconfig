@@ -43,7 +43,7 @@ config IWL7000_TRACING
 	depends on EVENT_TRACING
 
 config IWL7000_TESTMODE
-	def_bool y
+	def_bool n
 	depends on IWL7000
 	depends on NL80211_TESTMODE
 

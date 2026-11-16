@@ -16,6 +16,24 @@
       "message": "I think only the error codes mentioned in the commit message, associated with premature switching to 52 MHz and thus making the host controller fail to sample the response, should have this deferred handling. `__mmc_switch` can also fail in other ways and I believe they should be handled as they used to.\n\nI\u0027m also not a fan of removing `MMC_CMD_RETRIES` but I see how retrying cmd6 with mismatched card vs controllers speeds can corrupt the card state. Please check why the retry parameter was added in the first place (my assumption is that it resolves some bug) and clarify in the commit message the trade-off associated with removing the retries altogether.",
       "revId": "67d787b148acd2f7541d295ed009101d60f58eae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c817cf_dbf24b5c",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-16T11:27:10Z",
+      "side": 0,
+      "message": "Done in PS3:\n\n1) Restricted the deferred busy-polling path to only -EILSEQ and -ETIMEDOUT; any other error from __mmc_switch() fails immediately as before.\n2) Checked git history: the retries parameter was added to __mmc_switch() specifically so callers where retrying CMD6 is undesirable (originally eMMC sanitize) can pass 0 instead of the previously hardcoded MMC_CMD_RETRIES. Documented this background and the trade-off of retries \u003d 0 in the commit message.",
+      "parentUuid": "d0181b8c_be79242d",
+      "revId": "67d787b148acd2f7541d295ed009101d60f58eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

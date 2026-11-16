@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e552cf_bbfcaf12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-11-16T13:18:18Z",
+      "side": 1,
+      "message": "LGTM. My only comment is that I think it makes sense to upstream this patch.",
+      "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

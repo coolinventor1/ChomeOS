@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c295f2_765d5dc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:32Z",
+      "side": 1,
+      "message": "Nit: Generation 2\u0027s buffers are still active when the callback resumes. Completing the job early is what lets userspace dequeue and unmap them while DMA is still in flight.\n\n```suggestion\nthe preempted callback then completes an in-flight generation-2\nhardware job early, letting userspace unmap its buffers during DMA.\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a086738_0162a7f7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:32Z",
+      "side": 1,
+      "message": "Matching only the 16-bit `id` here can pop the wrong request when the sequence wraps while an earlier request is stuck on `pipe_job_running_list` (for example after `working_buf` exhaustion). `mtk_imgsys_notify()` then completes its own `req` while leaving `req-\u003elist` linked on `pipe_job_running_list`, causing a use-after-free when `req` is freed. Reading `req-\u003eid` in `mtk_imgsys_notify()` also sees generation 2\u0027s ID if `req` was recycled across a flush timeout.\n\nPass the dispatched `swfrminfo_cb-\u003ehandle` into `mtk_imgsys_notify()`, update `mtk_imgsys-dev.h`, and match both `target` and `id`:\n\n```c\nstruct mtk_imgsys_request *\nmtk_imgsys_pipe_get_running_job(struct mtk_imgsys_pipe *pipe,\n\t\t\t\tstruct mtk_imgsys_request *target, int id)\n{\n\t...\n\tlist_for_each_entry(req, \u0026pipe-\u003epipe_job_running_list, list) {\n\t\tif (req \u003d\u003d target \u0026\u0026 req-\u003eid \u003d\u003d id) {\n\t\t\tlist_del_init(\u0026req-\u003elist);\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f6313e_89a30d0a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:32Z",
+      "side": 1,
+      "message": "Nit: This line is 110 columns and exceeds the 100-column limit. Wrap it as a standard multi-line comment.\n\n```suggestion\n\t/*\n\t * The lookup pops under running_job_lock; release the flush barrier\n\t * only after the completion tail.\n\t */\n```",
+      "isAi": true,
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2062c918_73faadfa",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:32Z",
+      "side": 1,
+      "message": "`atomic_dec()` is unordered (a relaxed `stadd` on arm64), and `mtk_imgsys_hw_flush_pipe_jobs()` reads `num_composing` with a relaxed `atomic_read()`. If `wait_event_timeout()` takes its lockless fast path when `num_composing` hits 0, the CPU or compiler can reorder this decrement ahead of `req-\u003eworking_buf \u003d NULL` and the buffer completion stores above.\n\nPair `atomic_dec_return_release()` here (waking only at zero) with `atomic_read_acquire()` in `mtk_imgsys_hw_flush_pipe_jobs()`:\n\n```c\n\tif (!atomic_dec_return_release(\u0026imgsys_dev-\u003enum_composing))\n\t\twake_up(\u0026imgsys_dev-\u003eflushing_waitq);\n```",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

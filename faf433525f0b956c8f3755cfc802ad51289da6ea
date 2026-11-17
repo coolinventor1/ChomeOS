@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5e0944_713b502f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:23Z",
+      "side": 1,
+      "message": "Nit: This unreferenced window isn\u0027t just a few instructions. `mtk_cam_debug_detect_dequeue_failed()` logs up to six `dev_info()` messages and reads 20 MMIO registers in a preemptible IRQ thread before calling `mtk_cam_req_dump()`, and `raw_irq_handle_tg_grab_err()` runs `mtk_cam_debug_seninf_dump()` first.\n\nUpdate this paragraph to describe the actual window, or acquire the request reference before dropping `running_job_lock`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "faf433525f0b956c8f3755cfc802ad51289da6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94834b5_bd0666f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:23Z",
+      "side": 1,
+      "message": "`b:568447434` tracks the wrong `flush_work()` target in `mtk_cam_dev_req_cleanup()` (CL 8814357). Point `BUG\u003d` to `b:568447317` for this `mtk_cam_req_dump()` race.\n\n```suggestion\nBUG\u003db:568447317\n```",
+      "isAi": true,
+      "revId": "faf433525f0b956c8f3755cfc802ad51289da6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111e7ef1_9bbb7710",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:23Z",
+      "side": 1,
+      "message": "Marking `state` as `S_FINISHED` inside the worker (here and at lines 848, 888, 903, and 952) makes cleanup miss `S_PREPARED` and skip `cancel_work_sync()` while the worker is still running. If userspace then reinitializes and requeues the completed request, `mtk_cam_req_dump()` can run `INIT_WORK()` on the still-executing `work_struct`.\n\nLeave `state` as `S_PREPARED` in the workers and set `S_FINISHED` only in cleanup after `cancel_work_sync()` returns.",
+      "range": {
+        "startLine": 854,
+        "startChar": 0,
+        "endLine": 859,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "faf433525f0b956c8f3755cfc802ad51289da6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4187eac0_771b2271",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:23Z",
+      "side": 1,
+      "message": "Publishing `S_PREPARED` before `INIT_WORK()`, `media_request_get()`, and `queue_work()` leaves two race windows open. Cleanup can see `S_PREPARED` and call `cancel_work_sync()` before line 1038, hitting `WARN_ON(!work-\u003efunc)` on a zeroed request and freeing the request before line 1044 takes a reference. Cleanup can also finish `cancel_work_sync()` between the `S_PREPARED` recheck at line 1046 and `queue_work()` at line 1051, leaving the work queued after teardown.\n\nGuard `dbg_work` with a spinlock initialized in `mtk_cam_req_alloc()`. Hold that lock across the `S_INIT` check, `INIT_WORK()`, field setup, `media_request_get()`, `queue_work()`, and setting `S_PREPARED`.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "faf433525f0b956c8f3755cfc802ad51289da6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93b1485_db5bcfa2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-debug.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:23Z",
+      "side": 1,
+      "message": "When `cancel_work_sync()` steals a pending work item before it starts, it returns `true` and the callback never runs. Neither this function nor `mtk_cam_dev_req_cleanup()` drops the request reference taken in `mtk_cam_req_dump()`, so every cancelled pending dump leaks the `mtk_cam_request` allocation.\n\nPut `\u0026req-\u003ereq` whenever `cancel_work_sync()` returns `true` for `dbg_exception_work` or `dbg_work` in both cleanup functions:\n\n```c\nif (cancel_work_sync(\u0026s_data-\u003edbg_work.work))\n\tmedia_request_put(\u0026req-\u003ereq);\n```",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1268,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "faf433525f0b956c8f3755cfc802ad51289da6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9becba78_be0dec74",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:23Z",
+      "side": 1,
+      "message": "If `mtk_cam_req_dump()` arms the work between the two `atomic_cmpxchg()` calls (here and in `mtk_cam_req_dbg_works_clean()`), cleanup leaves the work running without calling `cancel_work_sync()`. Pinning `req-\u003ereq` doesn\u0027t keep the dump inputs valid: on `VIDIOC_STREAMOFF`, `mtk_cam_stop_ctx()` frees `ctx-\u003ebuf_pool.working_buf_va` while `s_data-\u003eworking_buf` stays non-NULL, so the dump worker copies from freed DMA memory. Completing the request also lets `MEDIA_REQUEST_IOC_REINIT` requeue it, reset `state` to `S_INIT`, and run `INIT_WORK()` on a pending `work_struct`.\n\nDon\u0027t let dump work outlive cleanup. Under the `dbg_work` spinlock, transition `S_INIT` to `S_FINISHED` or `S_PREPARED` to `S_CANCEL`, then always run `cancel_work_sync()` when cancelling.",
+      "range": {
+        "startLine": 689,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "faf433525f0b956c8f3755cfc802ad51289da6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

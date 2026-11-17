@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433cfca3_f3aee06a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2026-11-17T16:36:58Z",
+      "side": 1,
+      "message": "If we go with a kernel quirk (which seems correct to me), we should try to submit upstream first.",
+      "revId": "e66d539594c677b9780381cccd0bbe47334f8ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e582d1da_2430ffaa",
+        "filename": "drivers/usb/core/usb-acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2026-11-17T16:36:58Z",
+      "side": 1,
+      "message": "could add `dmi_id-\u003edriver_data` to this check in case a future entry neglects to add `.driver_data`.",
+      "revId": "e66d539594c677b9780381cccd0bbe47334f8ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

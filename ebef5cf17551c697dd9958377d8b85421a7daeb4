@@ -1,0 +1,81 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd0b122_1e6864a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:36:38Z",
+      "side": 1,
+      "message": "Line 17 links the wrong Buganizer issue (`b:568447382` tracks the stride out-of-bounds write fixed in the next patch). Point `BUG\u003d` to `b:568447434`, which tracks this `frame_done_work` flush race.\n\n```suggestion\nBUG\u003db:568447434\n```",
+      "isAi": true,
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab568dd_407adff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:36:38Z",
+      "side": 1,
+      "message": "Raw LLM suggestion, please check if they apply.",
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff11b2b_23ba15f1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:36:38Z",
+      "side": 1,
+      "message": "Line 708 marks the request for deletion once all pipes in `req-\u003epipe_used` are done, even across separate contexts. Because line 720 masks `other_pipes` with `ctx-\u003estreaming_pipe`, `other_pipes` is zero when the sibling pipe runs in another context, so this flush still doesn\u0027t run before the request is released.\n\nMask `other_pipes` with `req-\u003epipe_used` at line 720 instead:\n\n```c\nif (need_clean_req)\n\tother_pipes \u003d req-\u003epipe_used \u0026 ~(1 \u003c\u003c pipe_id);\n```",
+      "isAi": true,
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a3884d_91c64845",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:36:38Z",
+      "side": 1,
+      "message": "Cleanup also sets `done_status` at line 707, even when the sibling pipe stopped before enqueue ran `INIT_WORK()` at line 2691. On a fresh request, `frame_done_work.work.func` is still `NULL`, so `flush_work()` triggers `WARN_ON(!work-\u003efunc)` in `__flush_work()`.\n\nInitialize the work item upfront in `mtk_cam_req_s_data_init()` (line 1555) instead of deferring `INIT_WORK()` to `mtk_cam_dev_req_enqueue()`:\n\n```c\nmtk_cam_req_work_init(\u0026req_stream_data-\u003eframe_done_work, req_stream_data);\nINIT_WORK(\u0026req_stream_data-\u003eframe_done_work.work, mtk_cam_frame_done_work);\n```",
+      "range": {
+        "startLine": 736,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

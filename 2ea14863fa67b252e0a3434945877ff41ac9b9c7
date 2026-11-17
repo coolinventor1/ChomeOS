@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9e1965_2886adc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2026-11-17T08:30:38Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, I want to backport this commit (along with its prerequisite and follow-up commits, matching the chromeos-6.12 series from b/446466086) to the chromeos-6.6 and chromeos-6.1 branches. Could you take a look at the CL chains?\n\nI\u0027m new to CrOS kernel backports beyond what\u0027s documented in the Kernel Stability merge-control guide (http://go/cros-kernel-merge-control), so please feel free to let me know if I\u0027m doing anything wrong or missed any steps.\n\nThanks.",
+      "revId": "2ea14863fa67b252e0a3434945877ff41ac9b9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

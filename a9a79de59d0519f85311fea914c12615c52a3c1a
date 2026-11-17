@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461cb8a3_29c3d730",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:18Z",
+      "side": 1,
+      "message": "Nit: With `INIT_LIST_HEAD()` in `mtk_cam_req_alloc()`, a never-queued request no longer has zeroed list heads; only a dequeued request is poisoned by `list_del()`. Also avoid referencing \"report\u0027s option A\", which isn\u0027t visible in git history, and update this paragraph to match the reworked lifecycle fix.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "a9a79de59d0519f85311fea914c12615c52a3c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3ffc34_a01f872b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:18Z",
+      "side": 1,
+      "message": "If `vzalloc()` returns `NULL`, `INIT_LIST_HEAD()` immediately dereferences a null pointer instead of letting `media_request_alloc()` return `-ENOMEM`. Also, the comment is stale because `mtk_cam_req_free()` walks the job lists by pointer and doesn\u0027t call `list_empty()`.\n\n```suggestion\n\tcam_req \u003d vzalloc(sizeof(*cam_req));\n\tif (!cam_req)\n\t\treturn NULL;\n\n\tINIT_LIST_HEAD(\u0026cam_req-\u003elist);\n\tINIT_LIST_HEAD(\u0026cam_req-\u003ecleanup_list);\n```",
+      "range": {
+        "startLine": 1735,
+        "startChar": 0,
+        "endLine": 1738,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "a9a79de59d0519f85311fea914c12615c52a3c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e6392a_d84144be",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-17T14:37:18Z",
+      "side": 1,
+      "message": "Unlinking only in `mtk_cam_req_free()` doesn\u0027t close the use-after-free when `request_fd` stays open after a non-streaming video queue is canceled. Canceling the video queue unbinds the buffers and marks the request complete while `request_fd` keeps `kref` nonzero, leaving the request on `pending_job_list`:\n\n1. `mtk_cam_dev_req_try_queue()` and `mtk_cam_dev_req_clean_pending()` move entries onto stack-local lists and drop `pending_job_lock`. A concurrent `close(request_fd)` misses both global lists and frees `cam_req` while it\u0027s still in use.\n2. A later `STREAMON` promotes that request onto `running_job_list`, links its `s_data` onto `camsys_state_list`, and queues `frame_work`. Closing `request_fd` then unlinks only `running_job_list` and calls `vfree(cam_req)` while those state entries and workers still access it, and leaks `running_s_data_cnt`.\n3. Calling `MEDIA_REQUEST_IOC_REINIT` and `MEDIA_REQUEST_IOC_QUEUE` on `request_fd` double-adds the still-linked node to `pending_job_list` once another request sits behind it.\n\nHold a `media_request_get()` reference from `mtk_cam_req_queue()` until each terminal unlink finishes touching the request, and unlink canceled pending requests in `mtk_cam_vb2_request_complete()`.",
+      "range": {
+        "startLine": 1752,
+        "startChar": 0,
+        "endLine": 1773,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "a9a79de59d0519f85311fea914c12615c52a3c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

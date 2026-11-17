@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b6e312_0cd2aeae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-17T04:48:28Z",
+      "side": 1,
+      "message": "How was it verified?",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85e552cf_bbfcaf12",
@@ -14,6 +37,24 @@
       "writtenOn": "2026-11-16T13:18:18Z",
       "side": 1,
       "message": "LGTM. My only comment is that I think it makes sense to upstream this patch.",
+      "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12d7fce_8d41ad76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-17T04:48:28Z",
+      "side": 1,
+      "message": "Yeah, looking at the bug, it seems we\u0027re quite confident that this fixes the problem, so please upstream this change. (We can land it as FROMLIST, but we need at least it to be send for upstream review.)",
+      "parentUuid": "85e552cf_bbfcaf12",
       "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

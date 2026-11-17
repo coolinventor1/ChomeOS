@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e7c64b_eae612dc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-17T13:23:55Z",
+      "side": 1,
+      "message": "Thanks. I moved mtk_dp_mst_hal_stream_disable() and its call site into the separate CROS adaptation CL 8819917. The source-only ALOS backport no longer contains this helper.",
+      "parentUuid": "cdbe0d06_54e1d57a",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d07d0e3_46587f4d",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-13T10:27:27Z",
       "side": 1,
       "message": "`mtk_dp_mst_drv_restore_stream()` is not in ARSP. I don\u0027t think this is a part of backporting.",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7562eaf_507319b4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-17T13:23:55Z",
+      "side": 1,
+      "message": "Thanks. I moved mtk_dp_mst_drv_restore_stream() and its call site into the separate CROS adaptation CL 8819917. The source-only ALOS backport no longer contains this helper.",
+      "parentUuid": "9d07d0e3_46587f4d",
       "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7da81c_1a4fdae2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-17T13:23:55Z",
+      "side": 1,
+      "message": "Removed the forced 3440x1440@100 mode from MST mode enumeration.",
+      "parentUuid": "a3defc49_74694f13",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8df5bc8a_d89d959c",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-11-13T10:27:27Z",
       "side": 1,
       "message": "Remove the test code",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061377a9_18616ece",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 5325,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-17T13:23:55Z",
+      "side": 1,
+      "message": "Removed the forced 3440x1440@100 mode from SST mode enumeration.",
+      "parentUuid": "8df5bc8a_d89d959c",
       "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bcd5d5_ac666b62",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 7702,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-17T13:23:55Z",
+      "side": 1,
+      "message": "Tested SST on Navi Rev2 with the P40WD-40. On the right-side Type-C port, 3840x2160@60 was selectable and displayed normally. The two Type-C ports have different display capabilities by hardware design; the earlier 4K30-only result came from the other port. MT8196 .support_lttpr remains false, so LTTPR training was not exercised.",
+      "parentUuid": "8abb454f_ff9aeb48",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27083416_f839877f",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-11-13T10:27:27Z",
       "side": 1,
       "message": "`drm_dp_mst_atomic_setup_commit()` and the `drm_dp_mst_atomic_wait_for_dependencies()` call above are not in ARSP. I don\u0027t think this is a part of backporting.",
+      "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71358eb_b0c73120",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-17T13:23:55Z",
+      "side": 1,
+      "message": "Moved drm_dp_mst_atomic_setup_commit() and drm_dp_mst_atomic_wait_for_dependencies() into the separate CROS adaptation CL 8819917. The source-only ALOS backport does not contain these hooks.",
+      "parentUuid": "27083416_f839877f",
       "revId": "d7b87d76dda1f4e3d527ae3e10d924e0a0cb5e8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

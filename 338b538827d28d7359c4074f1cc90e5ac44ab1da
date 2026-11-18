@@ -16,6 +16,25 @@
       "message": "This should be a separate patch too.",
       "revId": "338b538827d28d7359c4074f1cc90e5ac44ab1da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e92552_30df9140",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 0,
+      "message": "Done. Split out into https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8795063.",
+      "parentUuid": "0e4bdf1d_159bc445",
+      "isAi": true,
+      "revId": "338b538827d28d7359c4074f1cc90e5ac44ab1da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

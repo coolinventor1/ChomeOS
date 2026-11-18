@@ -24,6 +24,31 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f70b5e0_6a3bb374",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Split out .vidioc_create_bufs removal into https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8795064.",
+      "parentUuid": "e448622e_dc91cbb6",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "isAi": true,
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5be7ed8_940d8827",
@@ -37,6 +62,25 @@
       "writtenOn": "2026-11-11T10:16:28Z",
       "side": 1,
       "message": "Is this function guaranteed to always succeed?",
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda2a734_b8acf06a",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "No — idr_alloc(..., GFP_NOWAIT) can fail with -ENOMEM (if idr_preload(GFP_KERNEL) failed under memory pressure) or -ENOSPC. Addressed in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8795063 by returning negative errors from virtio_video_resource_id_get() and propagating them in buffer initialization.",
+      "parentUuid": "a5be7ed8_940d8827",
+      "isAi": true,
       "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +108,31 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22196e2d_982e6d3c",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Removed virtio_video_reqbufs() and switched .vidioc_reqbufs to v4l2_m2m_ioctl_reqbufs.",
+      "parentUuid": "40d6ba4d_3cf3a1ca",
+      "range": {
+        "startLine": 798,
+        "startChar": 0,
+        "endLine": 800,
+        "endChar": 13
+      },
+      "isAi": true,
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "736260bd_a7b9e91b",
@@ -83,6 +152,31 @@
         "endLine": 810,
         "endChar": 17
       },
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70354dd4_f71aba59",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Added virtio_video_io_modes() to populate vq-\u003eio_modes from negotiated VIRTIO_VIDEO_F_RESOURCE_GUEST_PAGES / VIRTIO_VIDEO_F_RESOURCE_VIRTIO_OBJECT features (and rejected devices supporting neither in probe).",
+      "parentUuid": "736260bd_a7b9e91b",
+      "range": {
+        "startLine": 803,
+        "startChar": 0,
+        "endLine": 810,
+        "endChar": 17
+      },
+      "isAi": true,
       "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +204,31 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c3e00d_7bf0ca16",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Removed virtio_video_reqbufs() and switched .vidioc_reqbufs to v4l2_m2m_ioctl_reqbufs.",
+      "parentUuid": "963f52e1_b1f511af",
+      "range": {
+        "startLine": 812,
+        "startChar": 0,
+        "endLine": 813,
+        "endChar": 16
+      },
+      "isAi": true,
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c56e2b93_02d2fb81",
@@ -129,6 +248,31 @@
         "endLine": 823,
         "endChar": 2
       },
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e4d73a_bb79bf3d",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Since virtio-video only provides queue-wide VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL, tracked active host resources per queue and sent VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL in virtio_video_buf_cleanup() when the last initialized resource on the queue is cleaned up (skipping if STREAM_DESTROY already destroyed the stream on the host).",
+      "parentUuid": "c56e2b93_02d2fb81",
+      "range": {
+        "startLine": 815,
+        "startChar": 0,
+        "endLine": 823,
+        "endChar": 2
+      },
+      "isAi": true,
       "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +300,31 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1117cb_0632f574",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Moved the VIRTIO_VIDEO_CMD_SET_PARAMS_EXT resource_type update into virtio_video_queue_setup() when initializing an empty queue.",
+      "parentUuid": "38679d04_290cf103",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 0
+      },
+      "isAi": true,
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abe15be_9d45bece",
@@ -175,6 +344,31 @@
         "endLine": 848,
         "endChar": 2
       },
+      "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c89919_d75f2549",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:16:01Z",
+      "side": 1,
+      "message": "Done. Restored guest-page host resource creation in virtio_video_buf_init() now that virtio_video_queue_setup() updates resource_type beforehand.",
+      "parentUuid": "5abe15be_9d45bece",
+      "range": {
+        "startLine": 841,
+        "startChar": 0,
+        "endLine": 848,
+        "endChar": 2
+      },
+      "isAi": true,
       "revId": "dc4f7dc75873db90976a6fc0a484e93a9d8de785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

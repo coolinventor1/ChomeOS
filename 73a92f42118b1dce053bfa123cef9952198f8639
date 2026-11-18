@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "46959d7a_3e22ba0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-18T06:47:55Z",
+      "side": 1,
+      "message": "Initially PS3 was only build-tested on chromeos-6.1 based on the MMC_DUMP crash log analysis. Following your comment, I tested this on hardware on both chromeos-6.1 and chromeos-5.10.\n\nTest method:\nSince compliant lab eMMC cards don\u0027t hit the premature 52 MHz R1b race on demand, I used fault injection in mmc_select_hs400(): __mmc_switch(..., EXT_CSD_HS_TIMING, EXT_CSD_TIMING_HS, ...) was called with poll_busy \u003d false so the real CMD6 is still sent to the physical card (switching the card into 52 MHz HS mode), and then err was forced to -EILSEQ (-84) or -ETIMEDOUT (-110) to simulate the 200 MHz host failing to sample the R1b response.\n\n1. On chromeos-6.1 (dedede / galtic-rev3, SanDisk DA4064):\nBecause dedede defaults to HS400ES, I masked out EXT_CSD_CARD_TYPE_HS400ES in mmc_select_card_type() to force non-ES HS400, traced mmc_select_hs400() via ftrace, and injected -84 on post-boot transitions:\n- Without CL: failed on first runtime resume (\"mmc1: switch to high-speed from hs200 failed, err:-84\"), leaving mmc1 stuck at 200 MHz HS200 (timing spec: 9) followed by CQE recovery loop and -EIO / RO remount.\n- With CL: passed 25/25 suspend_stress_test iterations (129 mmc_select_hs400 calls in ftrace), recovering via mmc_poll_for_busy() at 52 MHz and staying in timing spec: 10 (mmc HS400, 285 MB/s direct dd read) with 0 errors.\n\n2. On chromeos-5.10 (coral / babymega-rev3, Hynix hB8aP\u003e, native non-ES HS400):\nUsed a runtime module_param to inject -110 and -84 after CMD6 without needing any HS400ES changes:\n- Without CL: failed on first resume (\"mmc1: switch to high-speed from hs200 failed, err:-110\", \"cache flush error -74\"), stuck in timing spec: 9 (mmc HS200) and remounted RO.\n- With CL: passed 25/25 suspend_stress_test iterations under both -110 and -84 injection, staying in timing spec: 10 (mmc HS400) with 0 errors.\n\nAlso, while checking lab devices and Crash data, 6.1 eMMC boards (dedede/nissa) default to HS400ES (mmc_select_hs400es) and don\u0027t call mmc_select_hs400() in production, whereas 5.10 has ~31k dm_verity_transient reports and all the \"switch to high-speed from hs200 failed\" logs in b/405124991 are on chromeos-5.10 (coral).\n\nI will send this patch upstream to linux-mmc next and upload the FROMLIST backport to chromeos-5.10 instead of landing on 6.1 (unless you\u0027d still like this 6.1 CL landed as well).",
+      "parentUuid": "26b6e312_0cd2aeae",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85e552cf_bbfcaf12",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

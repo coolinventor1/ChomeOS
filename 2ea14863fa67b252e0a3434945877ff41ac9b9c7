@@ -34,6 +34,24 @@
       "parentUuid": "de9e1965_2886adc8",
       "revId": "2ea14863fa67b252e0a3434945877ff41ac9b9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6480ee79_f7487604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2026-11-18T02:58:15Z",
+      "side": 1,
+      "message": "Yes, we can wait. The issue is not critical on the production. And the test has a mitigation (retry).",
+      "parentUuid": "dd3f73dc_e1c35aa0",
+      "revId": "2ea14863fa67b252e0a3434945877ff41ac9b9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

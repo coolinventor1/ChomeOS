@@ -16,6 +16,25 @@
       "message": "Goto should be only used to jump to the error path, and not to skip labels. All the labels need to be always executed from the one jumped to, top to bottom, in order. As a workaround, we can call virtio_video_destroy_stream() directly at the error site and jump straight to err_stream_id.",
       "revId": "a22efc97c4b5dbaad9c8e5ecd5683dd225ca1b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93144f9d_8b88f696",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-18T15:15:46Z",
+      "side": 1,
+      "message": "Done. Called virtio_video_stream_id_put() directly on virtio_video_cmd_stream_create() failure and jumped to err_stream_id, removing err_stream_create: so all cleanup labels fall through strictly top-to-bottom.",
+      "parentUuid": "1a9a0651_332308ee",
+      "isAi": true,
+      "revId": "a22efc97c4b5dbaad9c8e5ecd5683dd225ca1b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

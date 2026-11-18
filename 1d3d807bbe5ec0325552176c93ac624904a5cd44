@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be661219_8fee3953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001852
+      },
+      "writtenOn": "2026-11-18T05:06:34Z",
+      "side": 1,
+      "message": "Is there an upstream submission planned for this and the parent CL? If so, a link in the commit message would help whoever rebases this driver next.",
+      "revId": "1d3d807bbe5ec0325552176c93ac624904a5cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f08f05_413c17d0",
+        "filename": "drivers/accel/ivpu/ivpu_mmu_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1001852
+      },
+      "writtenOn": "2026-11-18T05:06:34Z",
+      "side": 1,
+      "message": "Should this path get the same treatment? A failed TLBI here leaves stale writable entries for pages we just marked read-only, and we return 0.",
+      "range": {
+        "startLine": 445,
+        "startChar": 5,
+        "endLine": 445,
+        "endChar": 8
+      },
+      "revId": "1d3d807bbe5ec0325552176c93ac624904a5cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

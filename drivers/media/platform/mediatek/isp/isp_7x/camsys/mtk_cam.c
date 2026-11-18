@@ -1857,6 +1857,8 @@ static void mtk_cam_req_queue(struct media_request *req)
 	cam_req->pipe_used = mtk_cam_req_get_pipe_used(req);
 	cam_req->ctx_used = 0; /* will update after stream on */
 	mtk_cam_fs_reset(&cam_req->fs);
+	/* a reused request must not look dispatched to a racing STREAMON */
+	atomic_set(&cam_req->state, MTK_CAM_REQ_STATE_PENDING);
 
 	/* update frame_params's dma_bufs in mtk_cam_vb2_buf_queue */
 	vb2_request_queue(req);

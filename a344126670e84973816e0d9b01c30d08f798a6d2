@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2002a6da_ba331aa9",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-11-18T03:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ddd5833_6f176345",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 3
+      },
+      "revId": "a344126670e84973816e0d9b01c30d08f798a6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64fe7b69_4274e328",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-09-18T04:45:10Z",
       "side": 1,
       "message": "And all the cleanup here can be dropped.",
+      "range": {
+        "startLine": 641,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 45
+      },
+      "revId": "a344126670e84973816e0d9b01c30d08f798a6d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d7e7c2_604e8db9",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 4847556
+      },
+      "writtenOn": "2026-11-18T03:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fe7b69_4274e328",
       "range": {
         "startLine": 641,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7b9647_d2cfbf9f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-18T08:19:07Z",
+      "side": 1,
+      "message": "`payload-\u003edsc_enabled` is not in ARSP, and its only reader is `mtk_dp_mst_drv_restore_stream()`, which moved to crrev.com/c/8819917. Please move this and the payload lookup above there too.",
+      "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

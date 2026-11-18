@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfce6652_89612a1a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-18T08:20:39Z",
+      "side": 1,
+      "message": "`drm_dp_mst_atomic_check()` in `mtk_atomic_check()` is guarded by `IS_ENABLED(CONFIG_DRM_MEDIATEK_DP)`, but this hook and the `drm_dp_mst_atomic_wait_for_dependencies()` call above are not. With `CONFIG_DRM_MEDIATEK_DP` disabled, `mtk_drm_drv.o` still references both, and `DRM_MEDIATEK` does not select `DRM_DISPLAY_DP_HELPER`. Please guard them the same way.",
+      "revId": "d8d68c1cb79262c588fbbd8de9e41b602e9cb65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

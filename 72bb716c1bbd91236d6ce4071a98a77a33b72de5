@@ -16,6 +16,24 @@
       "message": "I think it could make sense to send this patch to LKML once we sort out the details. @tfiga@chromium.org thoughts?",
       "revId": "72bb716c1bbd91236d6ce4071a98a77a33b72de5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8849b674_e05d728e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-18T08:46:52Z",
+      "side": 1,
+      "message": "Ack, requested my @chromium.org account for git send-email and will send this to linux-mmc/LKML and update to FROMLIST as soon as it is provisioned.",
+      "parentUuid": "c7d80bd8_f578a037",
+      "revId": "72bb716c1bbd91236d6ce4071a98a77a33b72de5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

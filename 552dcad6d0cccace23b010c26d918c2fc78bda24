@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "536d80c7_8d90a326",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-18T15:01:02Z",
+      "side": 1,
+      "message": "Use ChromeOS `BUG\u003db:\u003cid\u003e` and `TEST\u003d\u003cdetails\u003e` trailers instead of `Bug:` and `Test:`, and remove the blank lines between trailers so the trailer block stays contiguous.\n\n```suggestion\nBUG\u003db:549396488\nTEST\u003dStandalone arm64 MediaTek DRM directory build\n     (LLVM clang, defconfig)\nTEST\u003dNavi ChromeOS with 40AY and two 4K MST displays\n     (validated on the combined pre-split candidate)\nSigned-off-by: Hank Liou \u003chank.liou@mediatek.corp-partner.google.com\u003e\nChange-Id: Ie7e0c846f65e654c4ad3f420b68c556c239ddd59\n```",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "552dcad6d0cccace23b010c26d918c2fc78bda24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06dea15a_730fb6ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-18T15:01:02Z",
+      "side": 1,
+      "message": "Reading `mtk_con-\u003econnector.state` and `conn_state-\u003ecrtc-\u003estate` in `commit_tail` without modeset locks can race with concurrent page flips on an untouched peer CRTC, which swap `crtc-\u003estate` and free the old `drm_crtc_state` while `adjusted_mode` is being copied. Cache the committed mode on `mtk_con` under `mst_mutex` from `drm_atomic_get_new_crtc_state()` when enabling the stream, and restore `mtk_dp-\u003emode[id]` from that cached copy when restarting a peer.",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "552dcad6d0cccace23b010c26d918c2fc78bda24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

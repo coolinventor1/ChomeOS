@@ -58,23 +58,100 @@ unsigned int mtk_cam_dmao_xsize(int w, unsigned int ipi_fmt, int pixel_mode_shif
 	return ALIGN(bytes, bus_size);
 }
 
-static void mtk_cam_release_all_buffer(struct mtk_cam_device *cam)
+/* return only this queue's buffers on the DMA lists; other streams stay live */
+static void mtk_cam_return_dma_buffers(struct vb2_queue *vq,
+				       struct mtk_cam_device *cam,
+				       enum vb2_buffer_state state)
 {
 	struct mtk_cam_buffer *buf, *tmp;
 
 	spin_lock(&cam->dma_pending_lock);
 	list_for_each_entry_safe(buf, tmp, &cam->dma_pending, list) {
+		if (buf->vbb.vb2_buf.vb2_queue != vq)
+			continue;
 		list_del(&buf->list);
-		vb2_buffer_done(&buf->vbb.vb2_buf, VB2_BUF_STATE_ERROR);
+		vb2_buffer_done(&buf->vbb.vb2_buf, state);
 	}
 	spin_unlock(&cam->dma_pending_lock);
 
 	spin_lock(&cam->dma_processing_lock);
 	list_for_each_entry_safe(buf, tmp, &cam->dma_processing, list) {
+		if (buf->vbb.vb2_buf.vb2_queue != vq)
+			continue;
 		list_del(&buf->list);
-		vb2_buffer_done(&buf->vbb.vb2_buf, VB2_BUF_STATE_ERROR);
+		cam->dma_processing_count--;
+		vb2_buffer_done(&buf->vbb.vb2_buf, state);
 	}
 	spin_unlock(&cam->dma_processing_lock);
+}
+
+/* undo what mtk_cam_vb2_buf_queue() wrote into the frame params */
+static void mtk_cam_s_data_drop_meta(struct mtk_cam_request_stream_data *s_data,
+				     struct mtk_cam_video_device *node)
+{
+	struct mtkcam_ipi_frame_param *frame_param = &s_data->frame_params;
+
+	switch (node->desc.dma_port) {
+	case MTKCAM_IPI_RAW_META_STATS_CFG:
+		memset(&frame_param->meta_inputs[node->desc.id - MTK_RAW_SINK_NUM],
+		       0, sizeof(frame_param->meta_inputs[0]));
+		break;
+	case MTKCAM_IPI_RAW_META_STATS_0:
+	case MTKCAM_IPI_RAW_META_STATS_1:
+	case MTKCAM_IPI_RAW_META_STATS_2:
+		memset(&frame_param->meta_outputs[node->desc.id - MTK_RAW_META_OUT_BEGIN],
+		       0, sizeof(frame_param->meta_outputs[0]));
+		break;
+	default:
+		break;
+	}
+}
+
+static void mtk_cam_return_failed_queue_buffer(struct vb2_queue *vq,
+					       struct mtk_cam_device *cam)
+{
+	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vq);
+	struct mtk_cam_request_stream_data *s_data;
+	struct mtk_cam_request *req, *pos;
+	struct mtk_cam_buffer *buf;
+	struct vb2_buffer *vb;
+	unsigned int i;
+	bool claimed;
+
+	if (!vq->uses_requests) {
+		mtk_cam_return_dma_buffers(vq, cam, VB2_BUF_STATE_QUEUED);
+		return;
+	}
+
+	/* request-mode buffers bypass the DMA lists */
+	for (i = 0; i < vq->max_num_buffers; i++) {
+		vb = vb2_get_buffer(vq, i);
+		if (!vb || vb->state != VB2_BUF_STATE_ACTIVE)
+			continue;
+
+		buf = mtk_cam_vb2_buf_to_dev_buf(vb);
+		req = vb->request ? to_mtk_cam_req(vb->request) : NULL;
+		s_data = req ? mtk_cam_req_get_s_data(req, node->uid.pipe_id, 0) : NULL;
+		if (!s_data) {
+			vb2_buffer_done(vb, VB2_BUF_STATE_QUEUED);
+			continue;
+		}
+
+		/* try_queue() dispatches pending requests under this lock */
+		spin_lock(&cam->pending_job_lock);
+		list_for_each_entry(pos, &cam->pending_job_list, list) {
+			if (pos == req) {
+				mtk_cam_s_data_drop_meta(s_data, node);
+				break;
+			}
+		}
+		/* a dispatched request's done path may race to return it */
+		claimed = mtk_cam_s_data_claim_vbuf(s_data, node->desc.id, buf);
+		spin_unlock(&cam->pending_job_lock);
+
+		if (claimed)
+			vb2_buffer_done(vb, VB2_BUF_STATE_QUEUED);
+	}
 }
 
 static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
@@ -256,23 +333,26 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 
 	ret = mtk_cam_ctx_stream_on(ctx, node);
 	if (ret)
-		goto fail_destroy_session;
+		goto fail_stop_ctx;
 
 	mtk_cam_buf_try_queue(ctx);
 
 	return 0;
 
-fail_destroy_session:
-	if (ctx->session_created)
-		isp_composer_destroy_session(ctx);
 fail_stop_ctx:
 	ctx->streaming_node_cnt--;
+	/* siblings share the pipe ID; keep pipe state until the last node */
+	if (ctx->streaming_node_cnt)
+		goto fail_return_buffer;
+
 	ctx->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	cam->streaming_pipe &= ~(1 << node->uid.pipe_id);
+	if (ctx->session_created)
+		isp_composer_destroy_session(ctx);
 	mtk_cam_dev_req_cleanup(ctx, node->uid.pipe_id, VB2_BUF_STATE_QUEUED);
 	mtk_cam_stop_ctx(ctx, node);
 fail_return_buffer:
-	mtk_cam_release_all_buffer(cam);
+	mtk_cam_return_failed_queue_buffer(vq, cam);
 	/* relese bufs by request */
 	return ret;
 }
@@ -305,8 +385,8 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 		mtk_cam_dev_req_cleanup(ctx, node->uid.pipe_id, VB2_BUF_STATE_ERROR);
 	}
 
-	/* all bufs of node should be return by per requests */
-	mtk_cam_release_all_buffer(ctx->cam);
+	/* request bufs were returned per request; return this queue's own */
+	mtk_cam_return_dma_buffers(vq, cam, VB2_BUF_STATE_ERROR);
 
 	/* NOTE: take multi-pipelines case into consideration */
 	cam->streaming_pipe &= ~(1 << node->uid.pipe_id);

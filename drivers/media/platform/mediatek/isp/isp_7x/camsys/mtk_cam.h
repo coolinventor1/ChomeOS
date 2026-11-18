@@ -573,6 +573,24 @@ mtk_cam_s_data_reset_vbuf(struct mtk_cam_request_stream_data *s_data, int node_i
 		s_data->bufs[idx] = NULL;
 }
 
+/* Claim a request buffer; only the caller that gets it may complete it. */
+static inline struct mtk_cam_buffer *
+mtk_cam_s_data_take_vbuf(struct mtk_cam_request_stream_data *s_data, int node_id)
+{
+	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
+
+	return idx >= 0 ? xchg(&s_data->bufs[idx], NULL) : NULL;
+}
+
+static inline bool
+mtk_cam_s_data_claim_vbuf(struct mtk_cam_request_stream_data *s_data,
+			  int node_id, struct mtk_cam_buffer *buf)
+{
+	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
+
+	return idx >= 0 && cmpxchg(&s_data->bufs[idx], buf, NULL) == buf;
+}
+
 static inline void
 mtk_cam_s_data_set_wbuf(struct mtk_cam_request_stream_data *s_data,
 			struct mtk_cam_working_buf_entry *buf_entry)

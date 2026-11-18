@@ -1243,8 +1243,9 @@ void mtk_cam_meta1_done_work(struct work_struct *work)
 	/* Update the timestamp for the buffer*/
 	mtk_cam_s_data_update_timestamp(buf, s_data_ctx);
 
-	/* clean the stream data for req reinit case */
-	mtk_cam_s_data_reset_vbuf(s_data, MTK_RAW_META_OUT_1);
+	/* claim it (also cleans it for req reinit); skip if already returned */
+	if (mtk_cam_s_data_take_vbuf(s_data, MTK_RAW_META_OUT_1) != buf)
+		return;
 
 	/* Let user get the buffer */
 	if (unreliable)

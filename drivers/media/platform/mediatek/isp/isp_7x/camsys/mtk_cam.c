@@ -132,12 +132,11 @@ static void mtk_cam_req_return_pipe_buffers(struct mtk_cam_request *req,
 
 	for (i = buf_start; i < buf_end; i++) {
 		/* make sure do not touch req/s_data after vb2_buffe_done */
-		buf = mtk_cam_s_data_get_vbuf(s_data_pipe, i);
+		/* claiming also cleans the stream data for req reinit case */
+		buf = mtk_cam_s_data_take_vbuf(s_data_pipe, i);
 		if (!buf)
 			continue;
 		buf_ret[buf_ret_cnt++] = buf;
-		/* clean the stream data for req reinit case */
-		mtk_cam_s_data_reset_vbuf(s_data_pipe, i);
 	}
 
 	/* clean the req_stream_data being used right after request reinit */

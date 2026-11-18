@@ -3,6 +3,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddd58898_db156354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-18T14:25:55Z",
+      "side": 1,
+      "message": "Wrap commit message lines at 72 columns (lines 9, 11, 13, and 44-46 exceed the limit). Also, line 9 calls this a self-contained backport while line 11 defers stream restore, stream-bit teardown, and MST commit dependency hooks to a follow-up CL, so clarify that runtime MST support depends on that stacked change.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be7b9647_d2cfbf9f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
         "patchSetId": 10
@@ -32,6 +56,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "be7b9647_d2cfbf9f",
+      "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffab361_ee527a6a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-18T14:25:55Z",
+      "side": 1,
+      "message": "`CONFIG_DRM_MEDIATEK` doesn\u0027t select `DRM_DISPLAY_HELPER` in `Kconfig`. When `CONFIG_DRM_MEDIATEK\u003dy` and `CONFIG_DRM_MEDIATEK_DP\u003dm`, `IS_ENABLED(CONFIG_DRM_MEDIATEK_DP)` is true while `drm_dp_mst_atomic_check()` lives in a module, causing a `vmlinux` link error. Select `DRM_DISPLAY_HELPER` and `DRM_DISPLAY_DP_HELPER` when `DRM_MEDIATEK_DP !\u003d n`, or guard this call with `IS_REACHABLE(CONFIG_DRM_DISPLAY_HELPER) \u0026\u0026 IS_ENABLED(CONFIG_DRM_DISPLAY_DP_HELPER)`.",
+      "isAi": true,
       "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

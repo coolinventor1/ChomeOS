@@ -81,6 +81,24 @@
       "parentUuid": "85e552cf_bbfcaf12",
       "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f044e29_336c21dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-18T07:26:10Z",
+      "side": 1,
+      "message": "I have submitted a go/chromium-account request for SMTP access; once provisioned I will send the patch to linux-mmc and upload the FROMLIST backport to chromeos-5.10.",
+      "parentUuid": "f12d7fce_8d41ad76",
+      "revId": "73a92f42118b1dce053bfa123cef9952198f8639",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

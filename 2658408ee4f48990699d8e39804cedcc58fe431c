@@ -34,6 +34,24 @@
       "parentUuid": "bfce7e25_da08a571",
       "revId": "2658408ee4f48990699d8e39804cedcc58fe431c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04189532_21a81dc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2026-11-19T06:50:38Z",
+      "side": 1,
+      "message": "Good catch, thanks! `rex` ships on `chromeos-6.6` (which already carries the upstream IPC4 fixes `a653820700b8`, `c1876fc33c59`, `ebcfdbe4add9`, and `3ad673e7139c`), while the shipping `chromeos-6.1` boards either do not use SOF (`asurada`) or run SOF IPC3 (`geralt` and `dedede`). As discussed on b/568447654, since no production `chromeos-6.1` device uses SOF IPC4, we are abandoning this 6-CL `chromeos-6.1` stack (crrev.com/c/8828872 through crrev.com/c/8828877).",
+      "parentUuid": "bfce7e25_da08a571",
+      "revId": "2658408ee4f48990699d8e39804cedcc58fe431c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

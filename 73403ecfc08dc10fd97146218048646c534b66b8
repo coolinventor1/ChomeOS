@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c02d5e_6d317abf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-19T02:43:47Z",
+      "side": 1,
+      "message": "Done. The message is wrapped at 72 columns, \"self-contained\" is removed, and it now states that MST runtime support relies on the stacked follow-up CL.",
+      "parentUuid": "ddd58898_db156354",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9999
+      },
+      "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be7b9647_d2cfbf9f",

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd44e422_baa81cf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-19T17:09:07Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Technical debt: This patch is not fully upstream. Please open a tracking bug here: go/cros-kerne...\n\nThis patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.",
+      "revId": "cee36b8ffafbf92cc9aa80aa327851517a889b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb027bcf_f117994f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-19T17:09:07Z",
+      "side": 1,
+      "message": "What happens if we keep passing MMC_CMD_RETRIES there?",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "cee36b8ffafbf92cc9aa80aa327851517a889b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7511e31a_af7599a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-19T17:09:07Z",
+      "side": 1,
+      "message": "I think we could actually land this if you file an UPSTREAM-TASK bug (see the other comment) and put it in your work queue.",
+      "revId": "cee36b8ffafbf92cc9aa80aa327851517a889b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

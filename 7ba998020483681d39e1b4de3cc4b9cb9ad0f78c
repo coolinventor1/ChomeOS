@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccaa6568_81d7ff0a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-19T07:46:04Z",
+      "side": 1,
+      "message": "IIUC, I think `IS_ENABLED(CONFIG_DRM_MEDIATEK_DP)` is unnecessary.\n\nBoth `drm_dp_mst_atomic_wait_for_dependencies()` and `drm_dp_mst_atomic_setup_commit()` are scoped by a for loop for mst_mgr:\n```\nfor_each_oldnew_mst_mgr_in_state {\n\t...\n}\n```\nand\n```\nfor_each_new_mst_mgr_in_state(state, mgr, mst_state, i) {\n\t...\n}\n```\n\nSo you will have a no-op without mst_mgr in these 2 functions.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "7ba998020483681d39e1b4de3cc4b9cb9ad0f78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

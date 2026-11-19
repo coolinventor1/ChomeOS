@@ -22,6 +22,30 @@
       },
       "revId": "7ba998020483681d39e1b4de3cc4b9cb9ad0f78c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec7a42b_dda35c69",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-19T08:21:11Z",
+      "side": 1,
+      "message": "The guard is needed, but for linking, not for runtime: with `CONFIG_DRM_MEDIATEK_DP\u003dn` the DP helper may not be built, and `drm_dp_mst_helper.h` has no stubs.\n\n`if (IS_ENABLED())` only avoids the link error because the compiler drops the `if (0)` branch, which the C standard does not guarantee. Maybe we should use `#if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP)` instead. Same for `drm_dp_mst_atomic_check()` in `mtk_atomic_check()` in crrev.com/c/8751564.",
+      "parentUuid": "ccaa6568_81d7ff0a",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 2
+      },
+      "revId": "7ba998020483681d39e1b4de3cc4b9cb9ad0f78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -595,12 +595,43 @@ static inline void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
 	kbuf->sgt = NULL;
 }
 
+void ipu_psys_kbuf_get_kcmd_ref(struct ipu_psys_kbuffer *kbuf)
+{
+	if (kbuf)
+		atomic_inc(&kbuf->kcmd_refcount);
+}
+
+void ipu_psys_kbuf_put_kcmd_ref(struct ipu_psys_kbuffer *kbuf)
+{
+	if (!kbuf)
+		return;
+
+	if (!atomic_dec_and_test(&kbuf->kcmd_refcount))
+		return;
+
+	if (!kbuf->pending_free)
+		return;
+
+	/* Last queued/running command referencing this buffer is gone */
+	kbuf->pending_free = false;
+	ipu_psys_kbuf_unmap(kbuf);
+	if (!kbuf->userptr)
+		kfree(kbuf);
+}
+
 static void __ipu_psys_unmapbuf(struct ipu_psys_fh *fh,
 				struct ipu_psys_kbuffer *kbuf)
 {
-	/* From now on it is not safe to use this kbuffer */
-	ipu_psys_kbuf_unmap(kbuf);
+	/* From now on it is not safe to use this kbuffer from this fh */
 	ipu_buffer_del(fh, kbuf);
+
+	if (atomic_read(&kbuf->kcmd_refcount)) {
+		/* A queued/running command still references this mapping. */
+		kbuf->pending_free = true;
+		return;
+	}
+
+	ipu_psys_kbuf_unmap(kbuf);
 	if (!kbuf->userptr)
 		kfree(kbuf);
 }

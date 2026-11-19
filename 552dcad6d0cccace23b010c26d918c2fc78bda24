@@ -47,6 +47,30 @@
       "isAi": true,
       "revId": "552dcad6d0cccace23b010c26d918c2fc78bda24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae1ba67_24a4ee01",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-19T02:43:51Z",
+      "side": 1,
+      "message": "Thank you for the review. The committed mode is now cached in `mtk_con` under `mst_mutex`, taken from `drm_atomic_get_new_crtc_state()` when the stream is enabled. A peer restart restores `mtk_dp-\u003emode[id]` from this copy, so `crtc-\u003estate` is no longer read. The cache is cleared when the connector is disabled.",
+      "parentUuid": "06dea15a_730fb6ec",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 9999
+      },
+      "revId": "552dcad6d0cccace23b010c26d918c2fc78bda24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Use `BUG\u003db:...` and `TEST\u003d...` trailers instead of Android\u0027s `Bug:` and `Test:`.",
       "revId": "9c1011bb2a9902f0612f5fd8b716cdcf6b11492a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717ccdb9_38f188fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-19T02:43:37Z",
+      "side": 1,
+      "message": "Done. The commit message now uses the `BUG\u003db:` and `TEST\u003d` trailers.",
+      "parentUuid": "1af0a3bc_a25b789e",
+      "revId": "9c1011bb2a9902f0612f5fd8b716cdcf6b11492a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

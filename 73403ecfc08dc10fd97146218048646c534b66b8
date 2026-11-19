@@ -76,6 +76,24 @@
       "isAi": true,
       "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a59952d_ec5641c2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-19T02:43:42Z",
+      "side": 1,
+      "message": "Thank you for the review. `DRM_MEDIATEK` now selects `DRM_DISPLAY_HELPER` and `DRM_DISPLAY_DP_HELPER` when `DRM_MEDIATEK_DP !\u003d n`, so the DP MST helpers are built in whenever `mtk_drm_drv.c` can call them.",
+      "parentUuid": "6ffab361_ee527a6a",
+      "revId": "73403ecfc08dc10fd97146218048646c534b66b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

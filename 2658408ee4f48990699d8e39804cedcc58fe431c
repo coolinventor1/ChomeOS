@@ -16,6 +16,24 @@
       "message": "Hmm, rex uses the 6.6 kernel (ref: go/cros-kernel-versions). Could you make sure that nothing regresses on the boards that use this code in the 6.1 kernel?",
       "revId": "2658408ee4f48990699d8e39804cedcc58fe431c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d801ed5_1c5e224c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2026-11-19T06:46:39Z",
+      "side": 1,
+      "message": "As discussed in the issue (b/568447654#comment8), no boards running 6.1 kernel actually use IPC4, so abandoning the fix to prevent unexpected errors.",
+      "parentUuid": "bfce7e25_da08a571",
+      "revId": "2658408ee4f48990699d8e39804cedcc58fe431c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

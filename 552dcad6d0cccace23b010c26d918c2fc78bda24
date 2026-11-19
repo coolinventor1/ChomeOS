@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47af73a3_4dfc1845",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4848439
+      },
+      "writtenOn": "2026-11-19T02:43:55Z",
+      "side": 1,
+      "message": "Done. The commit message now uses `BUG\u003db:` and `TEST\u003d`, and the trailer block is contiguous.",
+      "parentUuid": "536d80c7_8d90a326",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 9999
+      },
+      "revId": "552dcad6d0cccace23b010c26d918c2fc78bda24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06dea15a_730fb6ec",

@@ -21,6 +21,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "386e2c8c_91387f8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-19T08:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd0b122_1e6864a3",
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fab568dd_407adff4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -74,6 +92,48 @@
         "endChar": 9999
       },
       "isAi": true,
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82678cd7_c1c89ed2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-19T08:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29a3884d_91c64845",
+      "range": {
+        "startLine": 736,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 9999
+      },
+      "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874b59a9_287725d8",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-19T08:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff11b2b_23ba15f1",
       "revId": "ebef5cf17551c697dd9958377d8b85421a7daeb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

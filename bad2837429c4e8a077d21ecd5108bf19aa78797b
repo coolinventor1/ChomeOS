@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db401c09_bc3a1212",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-20T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c295f2_765d5dc7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 9999
+      },
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a086738_0162a7f7",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f433b5_d4148bdd",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-20T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a086738_0162a7f7",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 9999
+      },
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f6313e_89a30d0a",
@@ -63,6 +111,24 @@
       "side": 1,
       "message": "Nit: This line is 110 columns and exceeds the 100-column limit. Wrap it as a standard multi-line comment.\n\n```suggestion\n\t/*\n\t * The lookup pops under running_job_lock; release the flush barrier\n\t * only after the completion tail.\n\t */\n```",
       "isAi": true,
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b48248c_fd90585f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-20T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f6313e_89a30d0a",
       "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +153,30 @@
         "endChar": 9999
       },
       "isAi": true,
+      "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3810a121_eb1ac785",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-20T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2062c918_73faadfa",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 9999
+      },
       "revId": "bad2837429c4e8a077d21ecd5108bf19aa78797b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

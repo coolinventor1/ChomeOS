@@ -85,7 +85,8 @@
 
 #define ATH10K_MAX_RETRY_COUNT 30
 
-#define ATH10K_RECOVERY_TIMEOUT_HZ			(20 * HZ)
+/* Keep well under the 25s suspend watchdog some platforms configure. */
+#define ATH10K_RECOVERY_TIMEOUT_HZ			(10 * HZ)
 
 struct ath10k;
 

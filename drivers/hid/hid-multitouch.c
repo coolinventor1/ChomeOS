@@ -194,6 +194,7 @@ static LIST_HEAD(mt_devices_with_lid_handler);
 static void mt_post_parse_default_settings(struct mt_device *td,
 					   struct mt_application *app);
 static void mt_post_parse(struct mt_device *td, struct mt_application *app);
+static void mt_release_contacts(struct hid_device *hid);
 
 /* classes of device behavior */
 #define MT_CLS_DEFAULT				0x0001
@@ -1762,8 +1763,25 @@ static void mt_report(struct hid_device *hid, struct hid_report *report)
 	if (rdata && rdata->is_mt_collection)
 		return mt_touch_report(hid, rdata);
 
-	if (field && field->hidinput && field->hidinput->input)
-		input_sync(field->hidinput->input);
+	if (field && field->hidinput && field->hidinput->input) {
+		struct input_dev *input = field->hidinput->input;
+
+		if ((field->application == HID_DG_PEN ||
+		     field->hidinput->application == HID_DG_STYLUS) &&
+		    (td->mtclass.quirks & MT_QUIRK_STICKY_FINGERS) &&
+		    td->active_slots &&
+		    !bitmap_empty(td->active_slots, td->maxcontacts) &&
+		    (test_bit(BTN_TOOL_PEN, input->key) ||
+		     test_bit(BTN_TOOL_RUBBER, input->key) ||
+		     test_bit(BTN_TOUCH, input->key)) &&
+		    !test_and_set_bit_lock(MT_IO_FLAGS_RUNNING,
+					   &td->mt_io_flags)) {
+			del_timer(&td->release_timer);
+			mt_release_contacts(hid);
+			clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
+		}
+		input_sync(input);
+	}
 }
 
 static bool mt_need_to_apply_feature(struct hid_device *hdev,

@@ -16,6 +16,24 @@
       "message": "Actually wait - the bug listed in the BUG\u003d tag is for trogdor that runs the 6.6 kernel. Why are you adding this to 6.1?",
       "revId": "66f5e829528a364897c4bcb7665dd426c9ccbc79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b0b576_dbb2de3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-20T06:36:31Z",
+      "side": 1,
+      "message": "Discussed on b/405124991 (now moved to the Storage component). Abandoning this 6.1 CL and continuing on chromeos-5.10 (https://crrev.com/c/8844237).",
+      "parentUuid": "495fcee4_43a380f4",
+      "revId": "66f5e829528a364897c4bcb7665dd426c9ccbc79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

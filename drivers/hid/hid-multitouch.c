@@ -90,6 +90,7 @@ enum latency_mode {
 };
 
 #define MT_IO_FLAGS_RUNNING		0
+#define MT_IO_FLAGS_ACTIVE_SLOTS	1
 
 static const bool mtrue = true;		/* default for true */
 static const bool mfalse;		/* default for false */
@@ -125,6 +126,7 @@ struct mt_application {
 
 	unsigned long *pending_palm_slots;	/* slots where we reported palm
 						 * and need to release */
+	unsigned long *seen_slots;		/* slots reported in frame */
 
 	__u8 num_received;	/* how many contacts we received */
 	__u8 num_expected;	/* expected last contact index */
@@ -191,6 +193,7 @@ static LIST_HEAD(mt_devices_with_lid_handler);
 static void mt_post_parse_default_settings(struct mt_device *td,
 					   struct mt_application *app);
 static void mt_post_parse(struct mt_device *td, struct mt_application *app);
+static void mt_release_contacts(struct hid_device *hid);
 
 /* classes of device behavior */
 #define MT_CLS_DEFAULT				0x0001
@@ -1168,12 +1171,31 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 		}
 	}
 
+	if (app->num_expected > 0 &&
+	    (app->quirks & MT_QUIRK_STICKY_FINGERS) &&
+	    (app->quirks & MT_QUIRK_CONTACT_CNT_ACCURATE) &&
+	    input->mt) {
+		int slotnum;
+
+		for_each_set_bit(slotnum, td->active_slots, td->maxcontacts) {
+			if (test_bit(slotnum, app->seen_slots) ||
+			    test_bit(slotnum, app->pending_palm_slots) ||
+			    !input_mt_is_active(&input->mt->slots[slotnum]))
+				continue;
+
+			input_mt_slot(input, slotnum);
+			input_mt_report_slot_inactive(input);
+			clear_bit(slotnum, td->active_slots);
+		}
+	}
+
 	input_mt_sync_frame(input);
 	input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
 	input_sync(input);
 
 	mt_release_pending_palms(td, app, input);
 
+	bitmap_zero(app->seen_slots, td->maxcontacts);
 	app->num_received = 0;
 	app->left_button_state = 0;
 	if (td->is_haptic_touchpad)
@@ -1254,6 +1276,8 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 		    input_mt_is_used(mt, i_slot))
 			return -EAGAIN;
 	}
+
+	set_bit(slotnum, app->seen_slots);
 
 	if (quirks & MT_QUIRK_CONFIDENCE)
 		confidence_state = *slot->confidence_state;
@@ -1356,6 +1380,7 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 		input_event(input, EV_ABS, ABS_MT_TOUCH_MINOR, minor);
 
 		set_bit(slotnum, td->active_slots);
+		set_bit(MT_IO_FLAGS_ACTIVE_SLOTS, &td->mt_io_flags);
 	} else {
 		clear_bit(slotnum, td->active_slots);
 	}
@@ -1492,10 +1517,11 @@ static void mt_touch_report(struct hid_device *hid,
 	 * defect.
 	 */
 	if (app->quirks & MT_QUIRK_STICKY_FINGERS) {
-		if (!bitmap_empty(td->active_slots, td->maxcontacts))
+		if (test_and_clear_bit(MT_IO_FLAGS_ACTIVE_SLOTS,
+				       &td->mt_io_flags))
 			mod_timer(&td->release_timer,
 				  jiffies + msecs_to_jiffies(100));
-		else
+		else if (bitmap_empty(td->active_slots, td->maxcontacts))
 			del_timer(&td->release_timer);
 	}
 
@@ -1549,6 +1575,13 @@ static int mt_touch_input_configured(struct hid_device *hdev,
 					       sizeof(long),
 					       GFP_KERNEL);
 	if (!app->pending_palm_slots)
+		return -ENOMEM;
+
+	app->seen_slots = devm_kcalloc(&hi->input->dev,
+				       BITS_TO_LONGS(td->maxcontacts),
+				       sizeof(long),
+				       GFP_KERNEL);
+	if (!app->seen_slots)
 		return -ENOMEM;
 
 	ret = input_mt_init_slots(input, td->maxcontacts, app->mt_flags);
@@ -1715,8 +1748,25 @@ static void mt_report(struct hid_device *hid, struct hid_report *report)
 	if (rdata && rdata->is_mt_collection)
 		return mt_touch_report(hid, rdata);
 
-	if (field && field->hidinput && field->hidinput->input)
-		input_sync(field->hidinput->input);
+	if (field && field->hidinput && field->hidinput->input) {
+		struct input_dev *input = field->hidinput->input;
+
+		if ((field->application == HID_DG_PEN ||
+		     field->hidinput->application == HID_DG_STYLUS) &&
+		    (td->mtclass.quirks & MT_QUIRK_STICKY_FINGERS) &&
+		    td->active_slots &&
+		    !bitmap_empty(td->active_slots, td->maxcontacts) &&
+		    (test_bit(BTN_TOOL_PEN, input->key) ||
+		     test_bit(BTN_TOOL_RUBBER, input->key) ||
+		     test_bit(BTN_TOUCH, input->key)) &&
+		    !test_and_set_bit_lock(MT_IO_FLAGS_RUNNING,
+					   &td->mt_io_flags)) {
+			del_timer(&td->release_timer);
+			mt_release_contacts(hid);
+			clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
+		}
+		input_sync(input);
+	}
 }
 
 static bool mt_need_to_apply_feature(struct hid_device *hdev,
@@ -1975,7 +2025,10 @@ static void mt_release_contacts(struct hid_device *hid)
 
 	list_for_each_entry(application, &td->applications, list) {
 		application->num_received = 0;
+		if (application->seen_slots)
+			bitmap_zero(application->seen_slots, td->maxcontacts);
 	}
+	clear_bit(MT_IO_FLAGS_ACTIVE_SLOTS, &td->mt_io_flags);
 }
 
 static void mt_expired_timeout(struct timer_list *t)
@@ -2680,3 +2733,7 @@ static void __exit hid_mt_exit(void)
 	hid_unregister_driver(&mt_driver);
 }
 module_exit(hid_mt_exit);
+
+#if IS_ENABLED(CONFIG_HID_KUNIT_TEST)
+#include "hid-multitouch-test.c"
+#endif

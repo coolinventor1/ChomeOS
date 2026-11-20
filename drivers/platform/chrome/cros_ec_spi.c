@@ -243,7 +243,6 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 	ptr = ec_dev->din + todo;
 	dev_dbg(ec_dev->dev, "need %d, got %d bytes from preamble\n",
 		need_len, todo);
-	need_len -= todo;
 
 	/* If the entire response struct wasn't read, get the rest of it. */
 	if (todo < sizeof(*response)) {
@@ -259,6 +258,14 @@ static int cros_ec_spi_receive_packet(struct cros_ec_device *ec_dev,
 	/* Abort if data_len is too large. */
 	if (response->data_len > ec_dev->din_size)
 		return -EMSGSIZE;
+
+	/*
+	 * The header tells how many bytes of data the EC is sending. Read only
+	 * those, not everything the caller has room for: the EC has nothing
+	 * to send after its data, so the rest would be padding.
+	 */
+	need_len = min_t(int, need_len, sizeof(*response) + response->data_len);
+	need_len -= ptr - ec_dev->din;
 
 	/* Receive data until we have it all */
 	while (need_len > 0) {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1093fb91_b3d575f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2026-11-20T14:41:04Z",
+      "side": 1,
+      "message": "Apologies, need re-review as I had added a comment when I needed to delete a line according to checkconfig.",
+      "revId": "8d6f087642c08b7c7f0b3011ee45bf5f543d1fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

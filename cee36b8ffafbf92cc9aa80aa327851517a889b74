@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a4f719_4e15fe76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-20T03:55:44Z",
+      "side": 1,
+      "message": "Done — added UPSTREAM-TASK\u003db:588093446 and cros-kernel-upstream-debt-review@google.com.",
+      "parentUuid": "dd44e422_baa81cf8",
+      "revId": "cee36b8ffafbf92cc9aa80aa327851517a889b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb027bcf_f117994f",
@@ -31,6 +49,30 @@
       "writtenOn": "2026-11-19T17:09:07Z",
       "side": 1,
       "message": "What happens if we keep passing MMC_CMD_RETRIES there?",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "cee36b8ffafbf92cc9aa80aa327851517a889b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba6463b_7b794d55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-20T03:55:44Z",
+      "side": 1,
+      "message": "If we keep MMC_CMD_RETRIES (3 retries), mmc_wait_for_cmd() retries CMD6 three more times at 200 MHz before mmc_select_hs400() has a chance to lower the clock to 52 MHz,\n\n1. Since the card already switched to 52 MHz HS on the first attempt, those 3 retries at 200 MHz (~4x the card\u0027s 52 MHz HS limit) cannot succeed and just add up to 3 extra R1b timeouts.\n2. Sending CMD6 repeatedly at 200 MHz while the card is already in 52 MHz HS busy (prg) state violates the eMMC spec and risks the card mis-sampling the command or setting R1_SWITCH_ERROR / R1_COM_CRC_ERROR / R1_ILLEGAL_COMMAND in its status register, which can then make our subsequent mmc_switch_status() check fail.",
+      "parentUuid": "fb027bcf_f117994f",
       "range": {
         "startLine": 26,
         "startChar": 17,

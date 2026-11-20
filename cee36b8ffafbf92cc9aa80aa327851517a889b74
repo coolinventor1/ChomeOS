@@ -85,6 +85,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0aff87f6_76387eb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-20T05:47:57Z",
+      "side": 1,
+      "message": "Makes sense, thanks.",
+      "parentUuid": "bba6463b_7b794d55",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "cee36b8ffafbf92cc9aa80aa327851517a889b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7511e31a_af7599a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff35a12d_26427a2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-20T06:30:31Z",
+      "side": 1,
+      "message": "Hint: If you use the same Change-Id for corresponding CLs on multiple kernel branches (such as https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8657699), they will show as cherry picks in Gerrit.",
+      "revId": "05968a50f233376ca9708e2864a7a8e4736c7ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

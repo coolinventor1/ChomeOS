@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522afc11_71c3782b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-11-23T21:48:47Z",
+      "side": 1,
+      "message": "Thanks for adding the \"conflicts\" section! One last thing: seems this just landed upstream, so please replace this link with https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d130eb5fc5904b2b9f237e08295629e4279b3da76 and remove \"FROMGIT:\" the commit title so that it is \"BACKPORT:\" only",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "c0adbc9f364ed98b3a969f3ca5e7f8e50112aa73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6aa226_7875a6d7",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/d3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2494,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-11-23T22:08:17Z",
+      "side": 1,
+      "message": "AI suggested comment:\n\n\n\u003e Two quick things on this backport:\n\n\u003e Returning early on data-\u003enum_mlo_link_keys makes the MLO key handling below (lines 2522–2531) dead code. If iwlmvm still supports MLO keys on 6.6, we should check len \u003c expected_len after len \u003c sizeof(*data) instead of rejecting num_mlo_link_keys; otherwise, please drop the dead block.\n\n\u003e iwl_mvm_parse_wowlan_info_notif_v4() (lines 2543–2547) has the same underread (data-\u003enum_mlo_link_keys read before checking len \u003c sizeof(*data)) — should we fix it here too?\n\n\nSince this path is for Wake on WiFi which isn\u0027t enabled on ChromeOS, I don\u0027t think this has a material difference for us, but thought I\u0027d point this out before landing this CL upstream.",
+      "revId": "b7052952137d11363e0514db8305e3529d221710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f1edcd_62f9a791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-23T07:01:30Z",
+      "side": 1,
+      "message": "Updated to upstream v2 before submitting to fix an issue flagged during upstream review:\n\nSince mmc_select_hs400() runs right after HS200 tuning enables host-\u003ecan_retune, an expected -EILSEQ on CMD6 (or a retried CMD13 while polling) sets host-\u003eneed_retune via mmc_request_done(). On resume/reset that triggers mmc_execute_tuning() in 52 MHz HS mode, and on boot/retune it leaves need_retune pending after returning to HS400.\n\nv2 temporarily sets host-\u003eretune_crc_disable across the HS200-\u003eHS __mmc_switch() and fallback mmc_poll_for_busy(). Could you please re-review?",
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

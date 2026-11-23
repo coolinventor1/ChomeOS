@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597b83bb_1f8924ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2026-11-23T11:33:43Z",
+      "side": 1,
+      "message": "This code is upstream\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/media/pci/intel/ipu6/ipu6-fw-com.c#n359\n\nPlease send there for review and pick as FROMGIT or FROMLIST",
+      "revId": "099f5ff9d57ea42843b91f078a7e26cd3e72c3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

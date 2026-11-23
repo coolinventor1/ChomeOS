@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc14f68b_1be85dd3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-debug.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-23T07:51:57Z",
+      "side": 1,
+      "message": "Queueing while `state` is still `S_INIT` races with `mtk_cam_exceptoin_is_job_done()`, which reads `state` locklessly, treats `S_INIT` as done, and skips the dump.\n\nSet `S_PREPARED` under `dbg_work-\u003elock` before `queue_work()`, and restore `S_INIT` on failure:\n\n```suggestion\n\tatomic_set(\u0026dbg_work-\u003estate, MTK_CAM_REQ_DBGWORK_S_PREPARED);\n\tmedia_request_get(\u0026req-\u003ereq);\n\tif (!queue_work(wq, \u0026dbg_work-\u003ework)) {\n\t\tatomic_set(\u0026dbg_work-\u003estate, MTK_CAM_REQ_DBGWORK_S_INIT);\n\t\tspin_unlock(\u0026dbg_work-\u003elock);\n\t\tmedia_request_put(\u0026req-\u003ereq);\n\t\tdev_dbg(ctx-\u003ecam-\u003edev,\n\t\t\t\"%s: seq(%d) failed, debug work is already in queue\\n\",\n\t\t\t__func__, s_data-\u003eframe_seq_no);\n\t\treturn false;\n\t}\n\tspin_unlock(\u0026dbg_work-\u003elock);\n```",
+      "range": {
+        "startLine": 1039,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "84b31cc5322b4f61e53d145accf9b7d9b79ad367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99b180e_aa3032b0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-23T07:51:57Z",
+      "side": 1,
+      "message": "Entering the `else` branch for `S_FINISHED` breaks unarmed works. Frame completion marks an unarmed work `S_FINISHED` without calling `INIT_WORK()`; if streamoff cleanup visits it next (or vice versa), it calls `cancel_work_sync()` on a zeroed `work_struct` and hits `WARN_ON(!work-\u003efunc)`.\n\nSkip cancellation when `state \u003d\u003d S_FINISHED` in both cleanup functions:\n\n```c\nspin_lock(\u0026w-\u003elock);\nstate \u003d atomic_read(\u0026w-\u003estate);\nif (state \u003d\u003d MTK_CAM_REQ_DBGWORK_S_INIT) {\n\tatomic_set(\u0026w-\u003estate, MTK_CAM_REQ_DBGWORK_S_FINISHED);\n\tspin_unlock(\u0026w-\u003elock);\n} else if (state \u003d\u003d MTK_CAM_REQ_DBGWORK_S_FINISHED) {\n\tspin_unlock(\u0026w-\u003elock);\n} else {\n\tatomic_set(\u0026w-\u003estate, MTK_CAM_REQ_DBGWORK_S_CANCEL);\n\tspin_unlock(\u0026w-\u003elock);\n\t/* wake waitq if exception work, cancel_work_sync + put ref, then finish */\n}\n```",
+      "isAi": true,
+      "revId": "84b31cc5322b4f61e53d145accf9b7d9b79ad367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

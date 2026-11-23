@@ -1718,6 +1718,36 @@ got: %x\n",
 	return rdesc;
 }
 
+static void mt_release_touch_on_pen(struct hid_device *hid,
+				    struct hid_field *field,
+				    struct input_dev *input)
+{
+	struct mt_device *td = hid_get_drvdata(hid);
+
+	if (field->application != HID_DG_PEN &&
+	    field->hidinput->application != HID_DG_STYLUS)
+		return;
+
+	if (!(td->mtclass.quirks & MT_QUIRK_STICKY_FINGERS) ||
+	    !td->active_slots ||
+	    bitmap_empty(td->active_slots, td->maxcontacts))
+		return;
+
+	if (!test_bit(BTN_TOOL_PEN, input->key) &&
+	    !test_bit(BTN_TOOL_RUBBER, input->key) &&
+	    !test_bit(BTN_TOUCH, input->key))
+		return;
+
+	if (test_and_set_bit_lock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags))
+		return;
+
+	if (!bitmap_empty(td->active_slots, td->maxcontacts)) {
+		del_timer(&td->release_timer);
+		mt_release_contacts(hid, false);
+	}
+	clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
+}
+
 static void mt_report(struct hid_device *hid, struct hid_report *report)
 {
 	struct mt_device *td = hid_get_drvdata(hid);
@@ -1731,8 +1761,12 @@ static void mt_report(struct hid_device *hid, struct hid_report *report)
 	if (rdata && rdata->is_mt_collection)
 		return mt_touch_report(hid, rdata);
 
-	if (field && field->hidinput && field->hidinput->input)
-		input_sync(field->hidinput->input);
+	if (field && field->hidinput && field->hidinput->input) {
+		struct input_dev *input = field->hidinput->input;
+
+		mt_release_touch_on_pen(hid, field, input);
+		input_sync(input);
+	}
 }
 
 static bool mt_need_to_apply_feature(struct hid_device *hdev,

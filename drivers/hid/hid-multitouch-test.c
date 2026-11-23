@@ -241,6 +241,9 @@ struct mt_test_contact {
 #define MT_FLAG_INRANGE		BIT(1)
 #define MT_FLAG_CONFIDENCE	BIT(2)
 
+#define PEN_FLAG_TIP		BIT(0)
+#define PEN_FLAG_INRANGE	BIT(4)
+
 static void mt_test_pack_contact(u8 *dst, const struct mt_test_contact *c)
 {
 	dst[0] = c->flags;
@@ -268,6 +271,20 @@ static void mt_test_send_touch(struct mt_test_fixture *fix,
 	pkt[17] = scantime & 0xff;
 	pkt[18] = scantime >> 8;
 	pkt[19] = contact_count;
+
+	hid_input_report(fix->hdev, HID_INPUT_REPORT, pkt, sizeof(pkt), 1);
+}
+
+static void mt_test_send_pen(struct mt_test_fixture *fix,
+			     u8 flags, u16 x, u16 y, u16 pressure)
+{
+	u8 pkt[8] = {
+		3,
+		flags,
+		x & 0xff, x >> 8,
+		y & 0xff, y >> 8,
+		pressure & 0xff, pressure >> 8,
+	};
 
 	hid_input_report(fix->hdev, HID_INPUT_REPORT, pkt, sizeof(pkt), 1);
 }
@@ -379,6 +396,68 @@ static void hid_test_multitouch_omitted_secondary_slot_expires(struct kunit *tes
 	KUNIT_EXPECT_TRUE(test, test_bit(BTN_TOUCH, fix->touch_input->key));
 }
 
+static void hid_test_multitouch_pen_releases_touch_slots(struct kunit *test)
+{
+	struct mt_test_fixture *fix = test->priv;
+	struct input_mt *mt = fix->touch_input->mt;
+	struct mt_test_contact f0_down = {
+		.flags = MT_FLAG_TIP | MT_FLAG_INRANGE | MT_FLAG_CONFIDENCE,
+		.id = 0, .x = 120, .y = 240, .w = 18, .h = 18,
+	};
+	struct mt_test_contact f1_down = {
+		.flags = MT_FLAG_TIP | MT_FLAG_INRANGE | MT_FLAG_CONFIDENCE,
+		.id = 1, .x = 640, .y = 480, .w = 22, .h = 22,
+	};
+	struct mt_test_contact f2_down = {
+		.flags = MT_FLAG_TIP | MT_FLAG_INRANGE | MT_FLAG_CONFIDENCE,
+		.id = 2, .x = 800, .y = 700, .w = 24, .h = 24,
+	};
+	int touch_release_syn_idx = -1;
+	int stylus_first_syn_idx = -1;
+	unsigned int i;
+
+	/*
+	 * Three contacts touch down across a two-packet frame (slots 0, 1 in
+	 * packet 1 with ContactCount=3; secondary slot 2 in continuation
+	 * packet 2 with ContactCount=0).
+	 */
+	mt_test_send_touch(fix, &f0_down, &f1_down, 100, 3);
+	mt_test_send_touch(fix, &f2_down, NULL, 100, 0);
+	KUNIT_ASSERT_TRUE(test, input_mt_is_active(&mt->slots[0]));
+	KUNIT_ASSERT_TRUE(test, input_mt_is_active(&mt->slots[1]));
+	KUNIT_ASSERT_TRUE(test, input_mt_is_active(&mt->slots[2]));
+
+	/*
+	 * Start a new multi-packet touch frame (ContactCount=3), then let USI
+	 * stylus proximity preempt packet 2 within the 100 ms sticky-finger
+	 * window. All lingering touch slots must be released before pen sync.
+	 */
+	mt_test_send_touch(fix, &f0_down, &f1_down, 200, 3);
+	fix->num_events = 0;
+
+	mt_test_send_pen(fix, PEN_FLAG_INRANGE, 700, 500, 0);
+	mt_test_send_pen(fix, PEN_FLAG_INRANGE | PEN_FLAG_TIP, 710, 510, 1024);
+
+	KUNIT_EXPECT_FALSE(test, input_mt_is_active(&mt->slots[0]));
+	KUNIT_EXPECT_FALSE(test, input_mt_is_active(&mt->slots[1]));
+	KUNIT_EXPECT_FALSE(test, input_mt_is_active(&mt->slots[2]));
+	KUNIT_EXPECT_FALSE(test, test_bit(BTN_TOUCH, fix->touch_input->key));
+	KUNIT_EXPECT_TRUE(test, test_bit(BTN_TOOL_PEN, fix->stylus_input->key));
+	KUNIT_EXPECT_TRUE(test, test_bit(BTN_TOUCH, fix->stylus_input->key));
+
+	for (i = 0; i < fix->num_events; i++) {
+		if (fix->events[i].type != EV_SYN ||
+		    fix->events[i].code != SYN_REPORT)
+			continue;
+		if (!fix->events[i].is_stylus && touch_release_syn_idx < 0)
+			touch_release_syn_idx = i;
+		if (fix->events[i].is_stylus && stylus_first_syn_idx < 0)
+			stylus_first_syn_idx = i;
+	}
+	KUNIT_EXPECT_GE(test, touch_release_syn_idx, 0);
+	KUNIT_EXPECT_GT(test, stylus_first_syn_idx, touch_release_syn_idx);
+}
+
 static void hid_test_multitouch_palm_confidence_liftoff(struct kunit *test)
 {
 	struct mt_test_fixture *fix = test->priv;
@@ -446,6 +525,7 @@ static void hid_test_multitouch_idle_zero_cc_expires(struct kunit *test)
 
 static struct kunit_case hid_multitouch_test_cases[] = {
 	KUNIT_CASE(hid_test_multitouch_omitted_secondary_slot_expires),
+	KUNIT_CASE(hid_test_multitouch_pen_releases_touch_slots),
 	KUNIT_CASE(hid_test_multitouch_palm_confidence_liftoff),
 	KUNIT_CASE(hid_test_multitouch_idle_zero_cc_expires),
 	{}

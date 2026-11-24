@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0edd16_bbfbca19",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-24T06:23:06Z",
+      "side": 1,
+      "message": "Pre-existing: `vzalloc()` returns `NULL` on allocation failure, so the lock initializers and the new `INIT_WORK()` loops below dereference `NULL`. Return `NULL` on failure so the caller reports `-ENOMEM`.\n\n```suggestion\n\tcam_req \u003d vzalloc(sizeof(*cam_req));\n\tif (!cam_req)\n\t\treturn NULL;\n\n\tspin_lock_init(\u0026cam_req-\u003edone_status_lock);\n```",
+      "range": {
+        "startLine": 1737,
+        "startChar": 0,
+        "endLine": 1738,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "b3e231717e8214897c0ee8a7d4a9b52c2bb68b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

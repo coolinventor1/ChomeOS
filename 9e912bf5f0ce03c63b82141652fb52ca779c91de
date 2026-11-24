@@ -16,6 +16,23 @@
       "message": "Cherry-picking the verified 3-CL NVMe recovery / dm-verity series from chromeos-6.6 to chromeos-5.15. Since merging on 6.6 we have seen 0 crashes on post-fix 6.6 builds, while chromeos-5.15 currently has ~12.1k identical NVMe verity_transient_error_panic crashes (e.g. http://crash/76917d7888400000 on hatch/akemi). Compiled cleanly on hatch (chromeos-kernel-5_15).",
       "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32319a64_102ffdd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T07:03:51Z",
+      "side": 1,
+      "message": "The series looks good to me, but let\u0027s wait for the next merge window.",
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

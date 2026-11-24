@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a44ed86_b296b795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T03:58:59Z",
+      "side": 1,
+      "message": "Approving a simple change to enable an additional driver for external peripherals - no effect on devices that don\u0027t use it.",
+      "revId": "414f40110a77f3634e54cb89a8aac018d2f4a45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "321e4a69_1e69031e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-24T05:53:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0eb7ccb1_b345026f",
+      "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c55b0324_c1d421fe",
@@ -31,6 +49,41 @@
       "writtenOn": "2026-11-24T05:35:00Z",
       "side": 1,
       "message": "Also, let\u0027s wait with landing this until the next merge window (next week).",
+      "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43bb23f6_d6db67e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-24T05:53:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c55b0324_c1d421fe",
+      "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f0a197_adb7c615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-24T05:53:48Z",
+      "side": 1,
+      "message": "Re-uploaded with matching Change-Id from crrev.com/c/8844237:https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8849186",
       "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

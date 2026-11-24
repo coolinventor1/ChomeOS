@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ca9d7a_ead389cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e79de85_453a6f64",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 9999
+      },
+      "revId": "460de01205d5ec9e8a8ba8c83e5a0870cd1bb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "851370d4_7e38d578",
@@ -39,6 +63,24 @@
       "side": 1,
       "message": "Dropping the reference here releases it before `mtk_cam_dequeue_req_frame()` finishes using `req`. Once buffer return wakes userspace on a closed request fd, the trailing `debug_str` log (or earlier if this pipe has no buffers) becomes a use-after-free.\n\nDefer the put to the end of `mtk_cam_dequeue_req_frame()` via a local array, matching `mtk_cam_dev_req_cleanup()`:\n\n```c\n\tif (del_req) {\n\t\tmtk_cam_del_req_from_running(ctx, req, pipe_id);\n\t\tputs[put_cnt++] \u003d req;\n\t\tdequeue_cnt++;\n\t}\n\t...\n\tfor (i \u003d 0; i \u003c put_cnt; i++)\n\t\tmedia_request_put(\u0026puts[i]-\u003ereq);\n```",
       "isAi": true,
+      "revId": "460de01205d5ec9e8a8ba8c83e5a0870cd1bb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54e9ada_cf5ce733",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "851370d4_7e38d578",
       "revId": "460de01205d5ec9e8a8ba8c83e5a0870cd1bb427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -61,6 +103,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8250b3_66d31ce0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d90534_b7b356c9",
+      "revId": "460de01205d5ec9e8a8ba8c83e5a0870cd1bb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4cff58f_278e2165",
@@ -75,6 +135,24 @@
       "side": 1,
       "message": "When `media_request_alloc()` fails early, it calls `req_free()` before setting `req-\u003emdev`, so dereferencing `req-\u003emdev-\u003edev` crashes. Guard both pointers before reading driver data:\n\n```suggestion\n\tcam \u003d (req-\u003emdev \u0026\u0026 req-\u003emdev-\u003edev) ?\n\t\tdev_get_drvdata(req-\u003emdev-\u003edev) : NULL;\n```",
       "isAi": true,
+      "revId": "460de01205d5ec9e8a8ba8c83e5a0870cd1bb427",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bb0087_27441d2f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1775,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cff58f_278e2165",
       "revId": "460de01205d5ec9e8a8ba8c83e5a0870cd1bb427",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

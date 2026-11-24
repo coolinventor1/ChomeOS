@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea1288c_611c8793",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c2ba6e_aadd556c",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 9999
+      },
+      "revId": "cc640c25a92308f8dbc05cea83a62fa1a8cc4aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ac1a961_46456d4b",
@@ -39,6 +63,24 @@
       "side": 1,
       "message": "Re-running `INIT_WORK()` on every queue wipes the worker pool ID while the previous done handler can still be unwinding after returning buffers, breaking `flush_work()`. The old `INIT_WORK()` at line 2692 also still runs after the request is on `running_job_list`.\n\nInitialize `frame_done_work.work` once in `mtk_cam_req_alloc()` and remove both lines:\n\n```c\nfor (i \u003d 0; i \u003c ARRAY_SIZE(cam_req-\u003ep_data); i++)\n\tfor (j \u003d 0; j \u003c ARRAY_SIZE(cam_req-\u003ep_data[i].s_data); j++)\n\t\tINIT_WORK(\u0026cam_req-\u003ep_data[i].s_data[j].frame_done_work.work,\n\t\t\t  mtk_cam_frame_done_work);\n```",
       "isAi": true,
+      "revId": "cc640c25a92308f8dbc05cea83a62fa1a8cc4aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ebce01_d542ebf2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ac1a961_46456d4b",
       "revId": "cc640c25a92308f8dbc05cea83a62fa1a8cc4aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

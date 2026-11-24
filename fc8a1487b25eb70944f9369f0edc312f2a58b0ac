@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "324cba26_108b3485",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-24T07:25:55Z",
+      "side": 1,
+      "message": "```suggestion\nBACKPORT: ASoC: codecs: ES8326: issue about capture pop\n```",
+      "revId": "fc8a1487b25eb70944f9369f0edc312f2a58b0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

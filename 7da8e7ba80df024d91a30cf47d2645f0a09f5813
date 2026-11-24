@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb7ccb1_b345026f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T05:35:00Z",
+      "side": 1,
+      "message": "Please use the same Change-Id for cherry picks of the same patch across different branches (so that Gerrit shows them as such).",
+      "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55b0324_c1d421fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T05:35:00Z",
+      "side": 1,
+      "message": "Also, let\u0027s wait with landing this until the next merge window (next week).",
+      "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

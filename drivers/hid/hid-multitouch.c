@@ -172,6 +172,9 @@ struct mt_device {
 	unsigned long *active_slots;	/* bitmap of slots with an active
 					 * contact, sized for maxcontacts
 					 */
+	unsigned long *slot_expires;	/* per-slot jiffies timeout for sticky
+					 * fingers, sized for maxcontacts
+					 */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 maxcontacts;
 	bool is_buttonpad;	/* is this device a button pad? */
@@ -192,6 +195,8 @@ static LIST_HEAD(mt_devices_with_lid_handler);
 static void mt_post_parse_default_settings(struct mt_device *td,
 					   struct mt_application *app);
 static void mt_post_parse(struct mt_device *td, struct mt_application *app);
+static void mt_update_release_timer(struct mt_device *td);
+static void mt_release_contacts(struct hid_device *hid, bool only_expired);
 
 /* classes of device behavior */
 #define MT_CLS_DEFAULT				0x0001
@@ -1368,6 +1373,7 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 		input_event(input, EV_ABS, ABS_MT_TOUCH_MINOR, minor);
 
 		set_bit(slotnum, td->active_slots);
+		td->slot_expires[slotnum] = jiffies + msecs_to_jiffies(100);
 	} else {
 		clear_bit(slotnum, td->active_slots);
 	}
@@ -1504,11 +1510,11 @@ static void mt_touch_report(struct hid_device *hid,
 	 * defect.
 	 */
 	if (app->quirks & MT_QUIRK_STICKY_FINGERS) {
-		if (!bitmap_empty(td->active_slots, td->maxcontacts))
-			mod_timer(&td->release_timer,
-				  jiffies + msecs_to_jiffies(100));
+		if (!app->num_received &&
+		    !bitmap_empty(td->active_slots, td->maxcontacts))
+			mt_release_contacts(hid, true);
 		else
-			del_timer(&td->release_timer);
+			mt_update_release_timer(td);
 	}
 
 	clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
@@ -1553,6 +1559,15 @@ static int mt_touch_input_configured(struct hid_device *hdev,
 						sizeof(long),
 						GFP_KERNEL);
 		if (!td->active_slots)
+			return -ENOMEM;
+	}
+
+	if (!td->slot_expires) {
+		td->slot_expires = devm_kcalloc(&td->hdev->dev,
+						td->maxcontacts,
+						sizeof(*td->slot_expires),
+						GFP_KERNEL);
+		if (!td->slot_expires)
 			return -ENOMEM;
 	}
 
@@ -1965,31 +1980,71 @@ static void mt_fix_const_fields(struct hid_device *hdev, unsigned int usage)
 	}
 }
 
-static void mt_release_contacts(struct hid_device *hid)
+static void mt_update_release_timer(struct mt_device *td)
+{
+	unsigned long next_expire = 0;
+	bool have_next = false;
+	unsigned int i;
+
+	for_each_set_bit(i, td->active_slots, td->maxcontacts) {
+		if (!have_next || time_before(td->slot_expires[i], next_expire)) {
+			next_expire = td->slot_expires[i];
+			have_next = true;
+		}
+	}
+
+	if (have_next)
+		mod_timer(&td->release_timer, next_expire);
+	else
+		del_timer(&td->release_timer);
+}
+
+static void mt_release_contacts(struct hid_device *hid, bool only_expired)
 {
 	struct hid_input *hidinput;
 	struct mt_application *application;
 	struct mt_device *td = hid_get_drvdata(hid);
+	unsigned long now = jiffies;
+	int i;
+
+	if (!td->active_slots || !td->slot_expires)
+		return;
 
 	list_for_each_entry(hidinput, &hid->inputs, list) {
 		struct input_dev *input_dev = hidinput->input;
 		struct input_mt *mt = input_dev->mt;
-		int i;
+		bool need_sync = false;
 
 		if (mt) {
 			for (i = 0; i < mt->num_slots; i++) {
+				if (only_expired &&
+				    (!test_bit(i, td->active_slots) ||
+				     time_before(now, td->slot_expires[i])))
+					continue;
+
 				input_mt_slot(input_dev, i);
 				input_mt_report_slot_inactive(input_dev);
-				clear_bit(i, td->active_slots);
+				need_sync = true;
 			}
-			input_mt_sync_frame(input_dev);
-			input_sync(input_dev);
+			if (need_sync) {
+				input_mt_sync_frame(input_dev);
+				input_sync(input_dev);
+			}
 		}
 	}
 
-	list_for_each_entry(application, &td->applications, list) {
-		application->num_received = 0;
+	for_each_set_bit(i, td->active_slots, td->maxcontacts) {
+		if (!only_expired || time_after_eq(now, td->slot_expires[i]))
+			clear_bit(i, td->active_slots);
 	}
+
+	if (!only_expired || bitmap_empty(td->active_slots, td->maxcontacts)) {
+		list_for_each_entry(application, &td->applications, list)
+			application->num_received = 0;
+	}
+
+	if (only_expired)
+		mt_update_release_timer(td);
 }
 
 static void mt_expired_timeout(struct timer_list *t)
@@ -2004,7 +2059,7 @@ static void mt_expired_timeout(struct timer_list *t)
 	if (test_and_set_bit_lock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags))
 		return;
 	if (!bitmap_empty(td->active_slots, td->maxcontacts))
-		mt_release_contacts(hdev);
+		mt_release_contacts(hdev, true);
 	clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
 }
 
@@ -2137,7 +2192,7 @@ static int mt_reset_resume(struct hid_device *hdev)
 	struct mt_device *td = hid_get_drvdata(hdev);
 	struct hid_haptic_device *haptic = td->haptic;
 
-	mt_release_contacts(hdev);
+	mt_release_contacts(hdev, false);
 
 	mutex_lock(&td->mode_mutex);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
@@ -2181,7 +2236,7 @@ static int mt_reset(struct hid_device *hdev)
 	if (td->mtclass.quirks & MT_QUIRK_SKIP_RESET)
 		return 0;
 
-	mt_release_contacts(hdev);
+	mt_release_contacts(hdev, false);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 
 	if (td->is_haptic_touchpad)

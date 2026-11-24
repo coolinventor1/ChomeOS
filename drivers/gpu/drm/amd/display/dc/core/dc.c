@@ -256,6 +256,8 @@ static bool create_links(
 			goto failed_alloc;
 		}
 
+		mutex_init(&link->remote_sinks_lock);
+
 		link->link_index = dc->link_count;
 		dc->links[dc->link_count] = link;
 		dc->link_count++;

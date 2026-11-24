@@ -31,6 +31,7 @@
 
 #include <linux/export.h>
 #include <linux/moduleparam.h>
+#include <linux/spinlock.h>
 
 #include <drm/drm_bridge.h>
 #include <drm/drm_client.h>
@@ -261,10 +262,18 @@ static bool drm_kms_helper_enable_hpd(struct drm_device *dev)
 	return poll;
 }
 
+/*
+ * Protects output_poll_work scheduling and poll state transitions against
+ * concurrent drm_kms_helper_poll_disable() and drm_kms_helper_poll_fini().
+ */
+static DEFINE_SPINLOCK(poll_work_lock);
+
 #define DRM_OUTPUT_POLL_PERIOD (10*HZ)
 static void reschedule_output_poll_work(struct drm_device *dev)
 {
 	unsigned long delay = DRM_OUTPUT_POLL_PERIOD;
+
+	lockdep_assert_held(&poll_work_lock);
 
 	if (dev->mode_config.delayed_event)
 		/*
@@ -302,15 +311,23 @@ static void reschedule_output_poll_work(struct drm_device *dev)
  */
 void drm_kms_helper_poll_enable(struct drm_device *dev)
 {
-	if (drm_WARN_ON_ONCE(dev, !dev->mode_config.poll_enabled) ||
-	    !drm_kms_helper_poll || dev->mode_config.poll_running)
+	unsigned long flags;
+	bool poll;
+
+	if (drm_WARN_ON_ONCE(dev, !READ_ONCE(dev->mode_config.poll_enabled)) ||
+	    !drm_kms_helper_poll || READ_ONCE(dev->mode_config.poll_running))
 		return;
 
-	if (drm_kms_helper_enable_hpd(dev) ||
-	    dev->mode_config.delayed_event)
-		reschedule_output_poll_work(dev);
+	poll = drm_kms_helper_enable_hpd(dev);
 
-	dev->mode_config.poll_running = true;
+	spin_lock_irqsave(&poll_work_lock, flags);
+	if (dev->mode_config.poll_enabled) {
+		if (poll || dev->mode_config.delayed_event)
+			reschedule_output_poll_work(dev);
+
+		WRITE_ONCE(dev->mode_config.poll_running, true);
+	}
+	spin_unlock_irqrestore(&poll_work_lock, flags);
 }
 EXPORT_SYMBOL(drm_kms_helper_poll_enable);
 
@@ -332,8 +349,12 @@ EXPORT_SYMBOL(drm_kms_helper_poll_enable);
  */
 void drm_kms_helper_poll_reschedule(struct drm_device *dev)
 {
-	if (dev->mode_config.poll_running)
+	unsigned long flags;
+
+	spin_lock_irqsave(&poll_work_lock, flags);
+	if (dev->mode_config.poll_enabled && dev->mode_config.poll_running)
 		reschedule_output_poll_work(dev);
+	spin_unlock_irqrestore(&poll_work_lock, flags);
 }
 EXPORT_SYMBOL(drm_kms_helper_poll_reschedule);
 
@@ -610,6 +631,8 @@ retry:
 	 * check here, and if anything changed start the hotplug code.
 	 */
 	if (old_status != connector->status) {
+		unsigned long flags;
+
 		DRM_DEBUG_KMS("[CONNECTOR:%d:%s] status updated from %s to %s\n",
 			      connector->base.id,
 			      connector->name,
@@ -623,17 +646,19 @@ retry:
 		 * disable itself again.
 		 */
 		dev->mode_config.delayed_event = true;
+		spin_lock_irqsave(&poll_work_lock, flags);
 		if (dev->mode_config.poll_enabled)
 			mod_delayed_work(system_wq,
 					 &dev->mode_config.output_poll_work,
 					 0);
+		spin_unlock_irqrestore(&poll_work_lock, flags);
 	}
 
 	/*
 	 * Re-enable polling in case the global poll config changed but polling
 	 * is still initialized.
 	 */
-	if (dev->mode_config.poll_enabled)
+	if (READ_ONCE(dev->mode_config.poll_enabled))
 		drm_kms_helper_poll_enable(dev);
 
 	if (connector->status == connector_status_disconnected) {
@@ -767,16 +792,21 @@ static void output_poll_execute(struct work_struct *work)
 	bool repoll = false, changed;
 	u64 old_epoch_counter;
 
-	if (!dev->mode_config.poll_enabled)
+	if (!READ_ONCE(dev->mode_config.poll_enabled))
 		return;
 
 	/* Pick up any changes detected by the probe functions. */
 	changed = dev->mode_config.delayed_event;
 	dev->mode_config.delayed_event = false;
 
-	if (!drm_kms_helper_poll && dev->mode_config.poll_running) {
+	if (!drm_kms_helper_poll && READ_ONCE(dev->mode_config.poll_running)) {
+		unsigned long flags;
+
 		drm_kms_helper_disable_hpd(dev);
-		dev->mode_config.poll_running = false;
+
+		spin_lock_irqsave(&poll_work_lock, flags);
+		WRITE_ONCE(dev->mode_config.poll_running, false);
+		spin_unlock_irqrestore(&poll_work_lock, flags);
 		goto out;
 	}
 
@@ -851,8 +881,15 @@ out:
 	if (changed)
 		drm_kms_helper_hotplug_event(dev);
 
-	if (repoll)
-		schedule_delayed_work(delayed_work, DRM_OUTPUT_POLL_PERIOD);
+	if (repoll) {
+		unsigned long flags;
+
+		spin_lock_irqsave(&poll_work_lock, flags);
+		if (dev->mode_config.poll_enabled)
+			schedule_delayed_work(delayed_work,
+					      DRM_OUTPUT_POLL_PERIOD);
+		spin_unlock_irqrestore(&poll_work_lock, flags);
+	}
 }
 
 /**
@@ -875,6 +912,20 @@ bool drm_kms_helper_is_poll_worker(void)
 }
 EXPORT_SYMBOL(drm_kms_helper_is_poll_worker);
 
+static void __drm_kms_helper_poll_disable(struct drm_device *dev)
+{
+	unsigned long flags;
+
+	if (READ_ONCE(dev->mode_config.poll_running))
+		drm_kms_helper_disable_hpd(dev);
+
+	cancel_delayed_work_sync(&dev->mode_config.output_poll_work);
+
+	spin_lock_irqsave(&poll_work_lock, flags);
+	WRITE_ONCE(dev->mode_config.poll_running, false);
+	spin_unlock_irqrestore(&poll_work_lock, flags);
+}
+
 /**
  * drm_kms_helper_poll_disable - disable output polling
  * @dev: drm_device
@@ -894,15 +945,10 @@ EXPORT_SYMBOL(drm_kms_helper_is_poll_worker);
  */
 void drm_kms_helper_poll_disable(struct drm_device *dev)
 {
-	if (drm_WARN_ON(dev, !dev->mode_config.poll_enabled))
+	if (drm_WARN_ON(dev, !READ_ONCE(dev->mode_config.poll_enabled)))
 		return;
 
-	if (dev->mode_config.poll_running)
-		drm_kms_helper_disable_hpd(dev);
-
-	cancel_delayed_work_sync(&dev->mode_config.output_poll_work);
-
-	dev->mode_config.poll_running = false;
+	__drm_kms_helper_poll_disable(dev);
 }
 EXPORT_SYMBOL(drm_kms_helper_poll_disable);
 
@@ -927,8 +973,13 @@ EXPORT_SYMBOL(drm_kms_helper_poll_disable);
  */
 void drm_kms_helper_poll_init(struct drm_device *dev)
 {
+	unsigned long flags;
+
 	INIT_DELAYED_WORK(&dev->mode_config.output_poll_work, output_poll_execute);
-	dev->mode_config.poll_enabled = true;
+
+	spin_lock_irqsave(&poll_work_lock, flags);
+	WRITE_ONCE(dev->mode_config.poll_enabled, true);
+	spin_unlock_irqrestore(&poll_work_lock, flags);
 
 	drm_kms_helper_poll_enable(dev);
 }
@@ -940,12 +991,23 @@ EXPORT_SYMBOL(drm_kms_helper_poll_init);
  */
 void drm_kms_helper_poll_fini(struct drm_device *dev)
 {
-	if (!dev->mode_config.poll_enabled)
+	unsigned long flags;
+	bool poll_enabled;
+
+	if (!READ_ONCE(dev->mode_config.poll_enabled))
 		return;
 
-	drm_kms_helper_poll_disable(dev);
+	mutex_lock(&dev->mode_config.mutex);
+	spin_lock_irqsave(&poll_work_lock, flags);
+	poll_enabled = dev->mode_config.poll_enabled;
+	WRITE_ONCE(dev->mode_config.poll_enabled, false);
+	spin_unlock_irqrestore(&poll_work_lock, flags);
+	mutex_unlock(&dev->mode_config.mutex);
 
-	dev->mode_config.poll_enabled = false;
+	if (!poll_enabled)
+		return;
+
+	__drm_kms_helper_poll_disable(dev);
 }
 EXPORT_SYMBOL(drm_kms_helper_poll_fini);
 
@@ -1062,7 +1124,7 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 	struct drm_connector_list_iter conn_iter;
 	int changed = 0;
 
-	if (!dev->mode_config.poll_enabled)
+	if (!READ_ONCE(dev->mode_config.poll_enabled))
 		return false;
 
 	mutex_lock(&dev->mode_config.mutex);

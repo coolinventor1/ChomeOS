@@ -516,10 +516,14 @@ static void update_config(void *handle, struct cp_psp_stream_config *config)
 	display->index = aconnector->base.index;
 	display->state = MOD_HDCP_DISPLAY_ACTIVE;
 
+	mutex_lock(&aconnector->dc_link->remote_sinks_lock);
 	if (aconnector->dc_sink)
 		sink = aconnector->dc_sink;
 	else if (aconnector->dc_em_sink)
 		sink = aconnector->dc_em_sink;
+	if (sink)
+		dc_sink_retain(sink);
+	mutex_unlock(&aconnector->dc_link->remote_sinks_lock);
 
 	if (sink)
 		link->mode = mod_hdcp_signal_type_to_operation_mode(sink->sink_signal);
@@ -533,8 +537,10 @@ static void update_config(void *handle, struct cp_psp_stream_config *config)
 	link->dio_output_id = config->dio_output_idx;
 	link->phy_idx = config->phy_idx;
 
-	if (sink)
+	if (sink) {
 		link_is_hdcp14 = dc_link_is_hdcp14(aconnector->dc_link, sink->sink_signal);
+		dc_sink_release(sink);
+	}
 	link->hdcp_supported_informational = link_is_hdcp14;
 	link->dp.rev = aconnector->dc_link->dpcd_caps.dpcd_rev.raw;
 	link->dp.assr_enabled = config->assr_enabled;

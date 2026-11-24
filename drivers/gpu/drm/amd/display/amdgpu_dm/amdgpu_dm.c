@@ -478,6 +478,7 @@ static void dm_pflip_high_irq(void *interrupt_params)
 
 	/* Fixed refresh rate, or VRR scanout position outside front-porch? */
 	if (!vrr_active ||
+	    !amdgpu_crtc->dm_irq_params.stream ||
 	    !dc_stream_get_scanoutpos(amdgpu_crtc->dm_irq_params.stream, &v_blank_start,
 				      &v_blank_end, &hpos, &vpos) ||
 	    (vpos < v_blank_start)) {
@@ -575,18 +576,19 @@ static void dm_vupdate_high_irq(void *interrupt_params)
 			amdgpu_dm_crtc_handle_vblank(acrtc);
 
 			/* BTR processing for pre-DCE12 ASICs */
-			if (acrtc->dm_irq_params.stream &&
-			    adev->family < AMDGPU_FAMILY_AI) {
+			if (adev->family < AMDGPU_FAMILY_AI) {
 				spin_lock_irqsave(&adev_to_drm(adev)->event_lock, flags);
-				mod_freesync_handle_v_update(
-				    adev->dm.freesync_module,
-				    acrtc->dm_irq_params.stream,
-				    &acrtc->dm_irq_params.vrr_params);
+				if (acrtc->dm_irq_params.stream) {
+					mod_freesync_handle_v_update(
+					    adev->dm.freesync_module,
+					    acrtc->dm_irq_params.stream,
+					    &acrtc->dm_irq_params.vrr_params);
 
-				dc_stream_adjust_vmin_vmax(
-				    adev->dm.dc,
-				    acrtc->dm_irq_params.stream,
-				    &acrtc->dm_irq_params.vrr_params.adjust);
+					dc_stream_adjust_vmin_vmax(
+					    adev->dm.dc,
+					    acrtc->dm_irq_params.stream,
+					    &acrtc->dm_irq_params.vrr_params.adjust);
+				}
 				spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
 			}
 		}
@@ -624,18 +626,34 @@ static void dm_crtc_high_irq(void *interrupt_params)
 			spin_unlock_irqrestore(&acrtc->wb_conn->job_lock, flags);
 
 			if (job) {
+				struct dc_stream_state *stream;
 				unsigned int v_total, refresh_hz;
-				struct dc_stream_state *stream = acrtc->dm_irq_params.stream;
 
-				v_total = stream->adjust.v_total_max ?
-					  stream->adjust.v_total_max : stream->timing.v_total;
-				refresh_hz = div_u64((uint64_t) stream->timing.pix_clk_100hz *
-					     100LL, (v_total * stream->timing.h_total));
-				mdelay(1000 / refresh_hz);
+				spin_lock_irqsave(&adev_to_drm(adev)->event_lock, flags);
+				stream = acrtc->dm_irq_params.stream;
+				if (stream)
+					dc_stream_retain(stream);
+				spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
 
-				drm_writeback_signal_completion(acrtc->wb_conn, 0);
-				dc_stream_fc_disable_writeback(adev->dm.dc,
-							       acrtc->dm_irq_params.stream, 0);
+				if (stream) {
+					u64 pix_clk_hz =
+						(u64)stream->timing.pix_clk_100hz * 100ULL;
+
+					v_total = stream->adjust.v_total_max ?
+						  stream->adjust.v_total_max :
+						  stream->timing.v_total;
+					refresh_hz = div_u64(pix_clk_hz,
+							     v_total * stream->timing.h_total);
+					if (refresh_hz)
+						mdelay(1000 / refresh_hz);
+
+					drm_writeback_signal_completion(acrtc->wb_conn, 0);
+					dc_stream_fc_disable_writeback(adev->dm.dc, stream, 0);
+					dc_stream_release(stream);
+				} else {
+					drm_writeback_signal_completion(acrtc->wb_conn,
+									-ECANCELED);
+				}
 			}
 		} else
 			spin_unlock_irqrestore(&acrtc->wb_conn->job_lock, flags);
@@ -9640,6 +9658,7 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_state *state,
 	struct drm_connector_state *old_con_state;
 	struct drm_connector *connector;
 	bool mode_set_reset_required = false;
+	unsigned long flags;
 	u32 i;
 	struct dc_commit_streams_params params = {dc_state->streams, dc_state->stream_count};
 	bool set_backlight_level = false;
@@ -9674,14 +9693,22 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_state *state,
 	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
 				      new_crtc_state, i) {
 		struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
-
-		dm_old_crtc_state = to_dm_crtc_state(old_crtc_state);
+		struct dc_stream_state *stream;
 
 		if (old_crtc_state->active &&
 		    (!new_crtc_state->active ||
 		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
 			manage_dm_interrupts(adev, acrtc, NULL);
-			dc_stream_release(dm_old_crtc_state->stream);
+
+			spin_lock_irqsave(&dev->event_lock, flags);
+			spin_lock(&dev->vblank_time_lock);
+			stream = acrtc->dm_irq_params.stream;
+			acrtc->dm_irq_params.stream = NULL;
+			spin_unlock(&dev->vblank_time_lock);
+			spin_unlock_irqrestore(&dev->event_lock, flags);
+
+			if (stream)
+				dc_stream_release(stream);
 		}
 	}
 
@@ -10238,11 +10265,23 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_state *state)
 		spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
 #endif
 
-		if (new_crtc_state->active &&
+		if (new_crtc_state->active && dm_new_crtc_state->stream &&
 		    (!old_crtc_state->active ||
 		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
+			struct dc_stream_state *stream;
+
 			dc_stream_retain(dm_new_crtc_state->stream);
+
+			spin_lock_irqsave(&dev->event_lock, flags);
+			spin_lock(&dev->vblank_time_lock);
+			stream = acrtc->dm_irq_params.stream;
 			acrtc->dm_irq_params.stream = dm_new_crtc_state->stream;
+			spin_unlock(&dev->vblank_time_lock);
+			spin_unlock_irqrestore(&dev->event_lock, flags);
+
+			if (stream)
+				dc_stream_release(stream);
+
 			manage_dm_interrupts(adev, acrtc, dm_new_crtc_state);
 		}
 		/* Handle vrr on->off / off->on transitions */

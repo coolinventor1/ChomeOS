@@ -78,6 +78,7 @@ MODULE_LICENSE("GPL");
 #define MT_QUIRK_FORCE_MULTI_INPUT	BIT(20)
 #define MT_QUIRK_DISABLE_WAKEUP		BIT(21)
 #define MT_QUIRK_ORIENTATION_INVERT	BIT(22)
+#define MT_QUIRK_RELEASE_TOUCH_ON_PEN	BIT(23)
 
 #define MT_INPUTMODE_TOUCHSCREEN	0x02
 #define MT_INPUTMODE_TOUCHPAD		0x03
@@ -194,6 +195,7 @@ static LIST_HEAD(mt_devices_with_lid_handler);
 static void mt_post_parse_default_settings(struct mt_device *td,
 					   struct mt_application *app);
 static void mt_post_parse(struct mt_device *td, struct mt_application *app);
+static void mt_release_contacts(struct hid_device *hid, bool only_expired);
 
 /* classes of device behavior */
 #define MT_CLS_DEFAULT				0x0001
@@ -216,6 +218,7 @@ static void mt_post_parse(struct mt_device *td, struct mt_application *app);
 #define MT_CLS_WIN_8_DISABLE_WAKEUP		0x0016
 #define MT_CLS_WIN_8_NO_STICKY_FINGERS		0x0017
 #define MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU	0x0018
+#define MT_CLS_WIN_8_RELEASE_TOUCH_ON_PEN	0x0019
 
 /* vendor specific classes */
 #define MT_CLS_3M				0x0101
@@ -332,6 +335,15 @@ static const struct mt_class mt_classes[] = {
 			MT_QUIRK_HOVERING |
 			MT_QUIRK_CONTACT_CNT_ACCURATE |
 			MT_QUIRK_WIN8_PTP_BUTTONS,
+		.export_all_inputs = true },
+	{ .name = MT_CLS_WIN_8_RELEASE_TOUCH_ON_PEN,
+		.quirks = MT_QUIRK_ALWAYS_VALID |
+			MT_QUIRK_IGNORE_DUPLICATES |
+			MT_QUIRK_HOVERING |
+			MT_QUIRK_CONTACT_CNT_ACCURATE |
+			MT_QUIRK_STICKY_FINGERS |
+			MT_QUIRK_WIN8_PTP_BUTTONS |
+			MT_QUIRK_RELEASE_TOUCH_ON_PEN,
 		.export_all_inputs = true },
 
 	/*
@@ -995,7 +1007,8 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 			if ((cls->name == MT_CLS_WIN_8 ||
 			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
 			     cls->name == MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU ||
-			     cls->name == MT_CLS_WIN_8_DISABLE_WAKEUP) &&
+			     cls->name == MT_CLS_WIN_8_DISABLE_WAKEUP ||
+			     cls->name == MT_CLS_WIN_8_RELEASE_TOUCH_ON_PEN) &&
 				(field->application == HID_DG_TOUCHPAD ||
 				 field->application == HID_DG_TOUCHSCREEN))
 				app->quirks |= MT_QUIRK_CONFIDENCE;
@@ -1732,6 +1745,34 @@ got: %x\n",
 	return rdesc;
 }
 
+static void mt_release_touch_on_pen(struct hid_device *hid,
+				    struct hid_field *field,
+				    struct input_dev *input)
+{
+	struct mt_device *td = hid_get_drvdata(hid);
+
+	if (!(td->mtclass.quirks & MT_QUIRK_RELEASE_TOUCH_ON_PEN) ||
+	    !td->active_slots ||
+	    bitmap_empty(td->active_slots, td->maxcontacts))
+		return;
+
+	if (field->hidinput->application != HID_DG_PEN &&
+	    field->hidinput->application != HID_DG_STYLUS)
+		return;
+
+	if (!test_bit(BTN_TOOL_PEN, input->key) &&
+	    !test_bit(BTN_TOOL_RUBBER, input->key) &&
+	    !test_bit(BTN_TOUCH, input->key))
+		return;
+
+	if (test_and_set_bit_lock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags))
+		return;
+
+	if (!bitmap_empty(td->active_slots, td->maxcontacts))
+		mt_release_contacts(hid, false);
+	clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
+}
+
 static void mt_report(struct hid_device *hid, struct hid_report *report)
 {
 	struct mt_device *td = hid_get_drvdata(hid);
@@ -1745,8 +1786,12 @@ static void mt_report(struct hid_device *hid, struct hid_report *report)
 	if (rdata && rdata->is_mt_collection)
 		return mt_touch_report(hid, rdata);
 
-	if (field && field->hidinput && field->hidinput->input)
-		input_sync(field->hidinput->input);
+	if (field && field->hidinput && field->hidinput->input) {
+		struct input_dev *input = field->hidinput->input;
+
+		mt_release_touch_on_pen(hid, field, input);
+		input_sync(input);
+	}
 }
 
 static bool mt_need_to_apply_feature(struct hid_device *hdev,
@@ -2417,6 +2462,10 @@ static const struct hid_device_id mt_devices[] = {
 	{ .driver_data = MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU,
 		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
 			USB_VENDOR_ID_ELAN, 0x32ae) },
+
+	{ .driver_data = MT_CLS_WIN_8_RELEASE_TOUCH_ON_PEN,
+		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
+			   USB_VENDOR_ID_ELAN, 0x40fb) },
 
 	/* Elitegroup panel */
 	{ .driver_data = MT_CLS_SERIAL,

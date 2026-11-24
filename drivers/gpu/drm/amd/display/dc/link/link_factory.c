@@ -398,6 +398,8 @@ static void link_destruct(struct dc_link *link)
 
 	for (i = 0; i < link->sink_count; ++i)
 		dc_sink_release(link->remote_sinks[i]);
+
+	mutex_destroy(&link->remote_sinks_lock);
 }
 
 static enum channel_id get_ddc_line(struct dc_link *link)
@@ -826,12 +828,15 @@ struct dc_link *link_create(const struct link_init_data *init_params)
 	if (NULL == link)
 		goto alloc_fail;
 
+	mutex_init(&link->remote_sinks_lock);
+
 	if (false == link_construct(link, init_params))
 		goto construct_fail;
 
 	return link;
 
 construct_fail:
+	mutex_destroy(&link->remote_sinks_lock);
 	kfree(link);
 
 alloc_fail:

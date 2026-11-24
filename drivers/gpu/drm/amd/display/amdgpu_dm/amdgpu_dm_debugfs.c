@@ -3353,14 +3353,26 @@ static int crc_win_update_set(void *data, u64 val)
 	struct drm_crtc *crtc = data;
 	struct amdgpu_crtc *acrtc;
 	struct amdgpu_device *adev = drm_to_adev(crtc->dev);
+	struct dc_stream_state *stream;
+	unsigned long flags;
 
 	if (val) {
 		acrtc = to_amdgpu_crtc(crtc);
+
+		spin_lock_irqsave(&adev_to_drm(adev)->event_lock, flags);
+		stream = acrtc->dm_irq_params.stream;
+		if (stream)
+			dc_stream_retain(stream);
+		spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
+
+		if (!stream)
+			return 0;
+
 		mutex_lock(&adev->dm.dc_lock);
 		/* PSR may write to OTG CRC window control register,
 		 * so close it before starting secure_display.
 		 */
-		amdgpu_dm_psr_disable(acrtc->dm_irq_params.stream);
+		amdgpu_dm_psr_disable(stream);
 
 		spin_lock_irq(&adev_to_drm(adev)->event_lock);
 
@@ -3370,6 +3382,8 @@ static int crc_win_update_set(void *data, u64 val)
 
 		spin_unlock_irq(&adev_to_drm(adev)->event_lock);
 		mutex_unlock(&adev->dm.dc_lock);
+
+		dc_stream_release(stream);
 	}
 
 	return 0;

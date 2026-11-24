@@ -781,6 +781,18 @@ config HID_MULTITOUCH
 	  To compile this driver as a module, choose M here: the
 	  module will be called hid-multitouch.
 
+config HID_MULTITOUCH_KUNIT_TEST
+	tristate "KUnit tests for HID Multitouch panels" if !KUNIT_ALL_TESTS
+	depends on HID_MULTITOUCH && KUNIT
+	default KUNIT_ALL_TESTS
+	help
+	  This builds KUnit regression tests for the HID multitouch driver,
+	  covering per-slot sticky-finger expiration and combo pen touch
+	  release. This option is not useful for distributions or general
+	  kernels, but only for kernel developers working on HID multitouch.
+
+	  If unsure, say N.
+
 config MULTITOUCH_HAPTIC
 	bool "Simple haptic multitouch support"
 	depends on HID_MULTITOUCH

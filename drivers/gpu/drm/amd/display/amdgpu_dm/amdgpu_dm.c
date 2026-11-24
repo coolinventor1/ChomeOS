@@ -399,6 +399,7 @@ static void dm_pflip_high_irq(void *interrupt_params)
 
 	/* Fixed refresh rate, or VRR scanout position outside front-porch? */
 	if (!vrr_active ||
+	    !amdgpu_crtc->dm_irq_params.stream ||
 	    !dc_stream_get_scanoutpos(amdgpu_crtc->dm_irq_params.stream, &v_blank_start,
 				      &v_blank_end, &hpos, &vpos) ||
 	    (vpos < v_blank_start)) {
@@ -496,18 +497,19 @@ static void dm_vupdate_high_irq(void *interrupt_params)
 			drm_crtc_handle_vblank(&acrtc->base);
 
 			/* BTR processing for pre-DCE12 ASICs */
-			if (acrtc->dm_irq_params.stream &&
-			    adev->family < AMDGPU_FAMILY_AI) {
+			if (adev->family < AMDGPU_FAMILY_AI) {
 				spin_lock_irqsave(&adev_to_drm(adev)->event_lock, flags);
-				mod_freesync_handle_v_update(
-				    adev->dm.freesync_module,
-				    acrtc->dm_irq_params.stream,
-				    &acrtc->dm_irq_params.vrr_params);
+				if (acrtc->dm_irq_params.stream) {
+					mod_freesync_handle_v_update(
+					    adev->dm.freesync_module,
+					    acrtc->dm_irq_params.stream,
+					    &acrtc->dm_irq_params.vrr_params);
 
-				dc_stream_adjust_vmin_vmax(
-				    adev->dm.dc,
-				    acrtc->dm_irq_params.stream,
-				    &acrtc->dm_irq_params.vrr_params.adjust);
+					dc_stream_adjust_vmin_vmax(
+					    adev->dm.dc,
+					    acrtc->dm_irq_params.stream,
+					    &acrtc->dm_irq_params.vrr_params.adjust);
+				}
 				spin_unlock_irqrestore(&adev_to_drm(adev)->event_lock, flags);
 			}
 		}
@@ -6085,6 +6087,13 @@ finish:
 
 static void amdgpu_dm_crtc_destroy(struct drm_crtc *crtc)
 {
+	struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
+
+	if (acrtc->dm_irq_params.stream) {
+		dc_stream_release(acrtc->dm_irq_params.stream);
+		acrtc->dm_irq_params.stream = NULL;
+	}
+
 	drm_crtc_cleanup(crtc);
 	kfree(crtc);
 }
@@ -6183,16 +6192,16 @@ static inline int dm_set_vblank(struct drm_crtc *crtc, bool enable)
 	enum dc_irq_source irq_source;
 	struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
 	struct amdgpu_device *adev = drm_to_adev(crtc->dev);
-	struct dm_crtc_state *acrtc_state = to_dm_crtc_state(crtc->state);
 #if defined(CONFIG_DRM_AMD_DC_DCN)
 	struct amdgpu_display_manager *dm = &adev->dm;
 	struct vblank_control_work *work;
+	struct dc_stream_state *stream;
 #endif
 	int rc = 0;
 
 	if (enable) {
 		/* vblank irq on -> Only need vupdate irq in vrr mode */
-		if (amdgpu_dm_vrr_active(acrtc_state))
+		if (amdgpu_dm_vrr_active_irq(acrtc))
 			rc = dm_set_vupdate_irq(crtc, true);
 	} else {
 		/* vblank irq off -> vupdate irq off */
@@ -6221,9 +6230,10 @@ static inline int dm_set_vblank(struct drm_crtc *crtc, bool enable)
 		work->acrtc = acrtc;
 		work->enable = enable;
 
-		if (acrtc_state->stream) {
-			dc_stream_retain(acrtc_state->stream);
-			work->stream = acrtc_state->stream;
+		stream = acrtc->dm_irq_params.stream;
+		if (stream) {
+			dc_stream_retain(stream);
+			work->stream = stream;
 		}
 
 		queue_work(dm->vblank_control_workqueue, &work->work);
@@ -9156,17 +9166,25 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_state *state)
 		dc_resource_state_copy_construct_current(dm->dc, dc_state);
 	}
 
-	for_each_oldnew_crtc_in_state (state, crtc, old_crtc_state,
-				       new_crtc_state, i) {
+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
+				      new_crtc_state, i) {
 		struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
-
-		dm_old_crtc_state = to_dm_crtc_state(old_crtc_state);
+		struct dc_stream_state *stream;
 
 		if (old_crtc_state->active &&
 		    (!new_crtc_state->active ||
 		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
 			manage_dm_interrupts(adev, acrtc, false);
-			dc_stream_release(dm_old_crtc_state->stream);
+
+			spin_lock_irqsave(&dev->event_lock, flags);
+			spin_lock(&dev->vblank_time_lock);
+			stream = acrtc->dm_irq_params.stream;
+			acrtc->dm_irq_params.stream = NULL;
+			spin_unlock(&dev->vblank_time_lock);
+			spin_unlock_irqrestore(&dev->event_lock, flags);
+
+			if (stream)
+				dc_stream_release(stream);
 		}
 	}
 
@@ -9447,11 +9465,23 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_state *state)
 #endif
 		dm_new_crtc_state = to_dm_crtc_state(new_crtc_state);
 
-		if (new_crtc_state->active &&
+		if (new_crtc_state->active && dm_new_crtc_state->stream &&
 		    (!old_crtc_state->active ||
 		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
+			struct dc_stream_state *stream;
+
 			dc_stream_retain(dm_new_crtc_state->stream);
+
+			spin_lock_irqsave(&dev->event_lock, flags);
+			spin_lock(&dev->vblank_time_lock);
+			stream = acrtc->dm_irq_params.stream;
 			acrtc->dm_irq_params.stream = dm_new_crtc_state->stream;
+			spin_unlock(&dev->vblank_time_lock);
+			spin_unlock_irqrestore(&dev->event_lock, flags);
+
+			if (stream)
+				dc_stream_release(stream);
+
 			manage_dm_interrupts(adev, acrtc, true);
 
 #ifdef CONFIG_DEBUG_FS

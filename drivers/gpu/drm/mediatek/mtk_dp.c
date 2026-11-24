@@ -49,6 +49,8 @@
 #define MTK_DP_HDE 2
 #define MTK_DP_PIX_PER_ADDR 2
 #define MTK_DP_AUX_WAIT_REPLY_COUNT 20
+#define MTK_DP_AUX_RECV_DONE (AUX_RX_AUX_RECV_COMPLETE_IRQ_AUX_TX_P0 | \
+			      AUX_RX_EDID_RECV_COMPLETE_IRQ_AUX_TX_P0)
 #define MTK_DP_TBC_BUF_READ_START_ADDR 0x8
 #define MTK_DP_TRAIN_VOLTAGE_LEVEL_RETRY 5
 #define MTK_DP_TRAIN_DOWNSCALE_RETRY 10
@@ -950,7 +952,12 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		}
 
 		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
-		if (aux_irq_status & AUX_RX_AUX_RECV_COMPLETE_IRQ_AUX_TX_P0)
+		/*
+		 * I2C_NACK and I2C_DEFER replies only raise the EDID receive-complete
+		 * status, AUX_NACK and AUX_DEFER replies only raise the AUX one, and
+		 * ACK replies raise both, so accept either.
+		 */
+		if (aux_irq_status & MTK_DP_AUX_RECV_DONE)
 			return 0;
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0)

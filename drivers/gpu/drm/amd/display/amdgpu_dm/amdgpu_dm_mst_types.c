@@ -148,11 +148,19 @@ dm_dp_mst_connector_destroy(struct drm_connector *connector)
 {
 	struct amdgpu_dm_connector *aconnector =
 		to_amdgpu_dm_connector(connector);
+	struct dc_link *dc_link = aconnector->dc_link;
+	struct dc_sink *dc_sink = NULL;
 
-	if (aconnector->dc_sink) {
-		dc_link_remove_remote_sink(aconnector->dc_link,
-					   aconnector->dc_sink);
-		dc_sink_release(aconnector->dc_sink);
+	if (dc_link) {
+		mutex_lock(&dc_link->remote_sinks_lock);
+		dc_sink = aconnector->dc_sink;
+		aconnector->dc_sink = NULL;
+		mutex_unlock(&dc_link->remote_sinks_lock);
+	}
+
+	if (dc_sink) {
+		dc_link_remove_remote_sink(dc_link, dc_sink);
+		dc_sink_release(dc_sink);
 	}
 
 	kfree(aconnector->edid);
@@ -186,8 +194,8 @@ static inline void
 amdgpu_dm_mst_reset_mst_connector_setting(struct amdgpu_dm_connector *aconnector)
 {
 	aconnector->edid = NULL;
-	aconnector->dsc_aux = NULL;
-	aconnector->mst_output_port->passthrough_aux = NULL;
+	WRITE_ONCE(aconnector->dsc_aux, NULL);
+	WRITE_ONCE(aconnector->mst_output_port->passthrough_aux, NULL);
 	aconnector->mst_local_bw = 0;
 	aconnector->vc_full_pbn = 0;
 }
@@ -200,7 +208,7 @@ amdgpu_dm_mst_connector_early_unregister(struct drm_connector *connector)
 	struct drm_dp_mst_port *port = aconnector->mst_output_port;
 	struct amdgpu_dm_connector *root = aconnector->mst_root;
 	struct dc_link *dc_link = aconnector->dc_link;
-	struct dc_sink *dc_sink = aconnector->dc_sink;
+	struct dc_sink *dc_sink;
 
 	drm_dp_mst_connector_early_unregister(connector, port);
 
@@ -209,17 +217,23 @@ amdgpu_dm_mst_connector_early_unregister(struct drm_connector *connector)
 	 * no longer in the mst topology
 	 */
 	drm_modeset_lock(&root->mst_mgr.base.lock, NULL);
+	mutex_lock(&dc_link->remote_sinks_lock);
+	dc_sink = aconnector->dc_sink;
 	if (dc_sink) {
-		if (dc_link->sink_count)
-			dc_link_remove_remote_sink(dc_link, dc_sink);
+		aconnector->dc_sink = NULL;
+		amdgpu_dm_mst_reset_mst_connector_setting(aconnector);
+	}
+	aconnector->mst_unregistered = true;
+	mutex_unlock(&dc_link->remote_sinks_lock);
+
+	if (dc_sink) {
+		dc_link_remove_remote_sink(dc_link, dc_sink);
 
 		drm_dbg_dp(connector->dev,
 			   "DM_MST: remove remote sink 0x%p, %d remaining\n",
-			   dc_sink, dc_link->sink_count);
+			   dc_sink, READ_ONCE(dc_link->sink_count));
 
 		dc_sink_release(dc_sink);
-		aconnector->dc_sink = NULL;
-		amdgpu_dm_mst_reset_mst_connector_setting(aconnector);
 	}
 
 	aconnector->mst_status = MST_STATUS_DEFAULT;
@@ -264,15 +278,16 @@ static bool is_synaptics_cascaded_panamera(struct dc_link *link, struct drm_dp_m
 	return false;
 }
 
-static bool validate_dsc_caps_on_connector(struct amdgpu_dm_connector *aconnector)
+static bool validate_dsc_caps_on_connector(struct amdgpu_dm_connector *aconnector,
+					   struct dc_sink *dc_sink)
 {
-	struct dc_sink *dc_sink = aconnector->dc_sink;
 	struct drm_dp_mst_port *port = aconnector->mst_output_port;
+	struct drm_dp_aux *dsc_aux;
 	u8 dsc_caps[16] = { 0 };
 	u8 dsc_branch_dec_caps_raw[3] = { 0 };	// DSC branch decoder caps 0xA0 ~ 0xA2
 	u8 *dsc_branch_dec_caps = NULL;
 
-	aconnector->dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
+	dsc_aux = drm_dp_mst_dsc_aux_for_port(port);
 
 	/*
 	 * drm_dp_mst_dsc_aux_for_port() will return NULL for certain configs
@@ -283,21 +298,26 @@ static bool validate_dsc_caps_on_connector(struct amdgpu_dm_connector *aconnecto
 	 * Workaround: explicitly check the use case above and use the mst dock's aux as dsc_aux
 	 *
 	 */
-	if (!aconnector->dsc_aux && !port->parent->port_parent &&
+	if (!dsc_aux && !port->parent->port_parent &&
 	    needs_dsc_aux_workaround(aconnector->dc_link))
-		aconnector->dsc_aux = &aconnector->mst_root->dm_dp_aux.aux;
+		dsc_aux = &aconnector->mst_root->dm_dp_aux.aux;
 
 	/* synaptics cascaded MST hub case */
 	if (is_synaptics_cascaded_panamera(aconnector->dc_link, port))
-		aconnector->dsc_aux = port->mgr->aux;
+		dsc_aux = port->mgr->aux;
 
-	if (!aconnector->dsc_aux)
+	mutex_lock(&aconnector->dc_link->remote_sinks_lock);
+	if (!aconnector->mst_unregistered)
+		WRITE_ONCE(aconnector->dsc_aux, dsc_aux);
+	mutex_unlock(&aconnector->dc_link->remote_sinks_lock);
+
+	if (!dsc_aux)
 		return false;
 
-	if (drm_dp_dpcd_read(aconnector->dsc_aux, DP_DSC_SUPPORT, dsc_caps, 16) < 0)
+	if (drm_dp_dpcd_read(dsc_aux, DP_DSC_SUPPORT, dsc_caps, 16) < 0)
 		return false;
 
-	if (drm_dp_dpcd_read(aconnector->dsc_aux,
+	if (drm_dp_dpcd_read(dsc_aux,
 			DP_DSC_BRANCH_OVERALL_THROUGHPUT_0, dsc_branch_dec_caps_raw, 3) == 3)
 		dsc_branch_dec_caps = dsc_branch_dec_caps_raw;
 
@@ -312,12 +332,13 @@ static bool validate_dsc_caps_on_connector(struct amdgpu_dm_connector *aconnecto
 
 static bool retrieve_downstream_port_device(struct amdgpu_dm_connector *aconnector)
 {
+	struct drm_dp_aux *dsc_aux = READ_ONCE(aconnector->dsc_aux);
 	union dp_downstream_port_present ds_port_present;
 
-	if (!aconnector->dsc_aux)
+	if (!dsc_aux)
 		return false;
 
-	if (drm_dp_dpcd_read(aconnector->dsc_aux, DP_DOWNSTREAMPORT_PRESENT, &ds_port_present, 1) < 0) {
+	if (drm_dp_dpcd_read(dsc_aux, DP_DOWNSTREAMPORT_PRESENT, &ds_port_present, 1) < 0) {
 		DRM_INFO("Failed to read downstream_port_present 0x05 from DFP of branch device\n");
 		return false;
 	}
@@ -332,17 +353,35 @@ static bool retrieve_downstream_port_device(struct amdgpu_dm_connector *aconnect
 static int dm_dp_mst_get_modes(struct drm_connector *connector)
 {
 	struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
+	struct dc_link *dc_link;
+	struct dc_sink *dc_sink;
+	struct edid *edid;
+	bool need_sink;
 	int ret = 0;
 
 	if (!aconnector)
 		return drm_add_edid_modes(connector, NULL);
 
-	if (!aconnector->edid) {
-		struct edid *edid;
+	dc_link = aconnector->dc_link;
 
-		edid = drm_dp_mst_get_edid(connector, &aconnector->mst_root->mst_mgr, aconnector->mst_output_port);
+	mutex_lock(&dc_link->remote_sinks_lock);
+	if (aconnector->mst_unregistered) {
+		mutex_unlock(&dc_link->remote_sinks_lock);
+		return 0;
+	}
+	edid = aconnector->edid;
+	mutex_unlock(&dc_link->remote_sinks_lock);
+
+	if (!edid) {
+		edid = drm_dp_mst_get_edid(connector,
+					   &aconnector->mst_root->mst_mgr,
+					   aconnector->mst_output_port);
 
 		if (!edid) {
+			struct dc_sink_init_data init_params = {
+				.link = dc_link,
+				.sink_signal = SIGNAL_TYPE_DISPLAY_PORT_MST };
+
 			amdgpu_dm_set_mst_status(&aconnector->mst_status,
 			MST_REMOTE_EDID, false);
 
@@ -351,54 +390,83 @@ static int dm_dp_mst_get_modes(struct drm_connector *connector)
 				NULL);
 
 			DRM_DEBUG_KMS("Can't get EDID of %s. Add default remote sink.", connector->name);
-			if (!aconnector->dc_sink) {
-				struct dc_sink *dc_sink;
-				struct dc_sink_init_data init_params = {
-					.link = aconnector->dc_link,
-					.sink_signal = SIGNAL_TYPE_DISPLAY_PORT_MST };
 
-				dc_sink = dc_link_add_remote_sink(
-					aconnector->dc_link,
-					NULL,
-					0,
-					&init_params);
-
-				if (!dc_sink) {
-					DRM_ERROR("Unable to add a remote sink\n");
-					return 0;
-				}
-
-				drm_dbg_dp(connector->dev,
-					   "DM_MST: add remote sink 0x%p, %d remaining\n",
-					   dc_sink,
-					   aconnector->dc_link->sink_count);
-
-				dc_sink->priv = aconnector;
-				aconnector->dc_sink = dc_sink;
+			mutex_lock(&dc_link->remote_sinks_lock);
+			if (aconnector->mst_unregistered || aconnector->dc_sink) {
+				mutex_unlock(&dc_link->remote_sinks_lock);
+				return ret;
 			}
+			mutex_unlock(&dc_link->remote_sinks_lock);
+
+			dc_sink = dc_link_add_remote_sink(
+				dc_link,
+				NULL,
+				0,
+				&init_params);
+
+			if (!dc_sink) {
+				DRM_ERROR("Unable to add a remote sink\n");
+				return 0;
+			}
+
+			drm_dbg_dp(connector->dev,
+				   "DM_MST: add remote sink 0x%p, %d remaining\n",
+				   dc_sink, READ_ONCE(dc_link->sink_count));
+
+			dc_sink->priv = aconnector;
+
+			mutex_lock(&dc_link->remote_sinks_lock);
+			if (aconnector->mst_unregistered) {
+				mutex_unlock(&dc_link->remote_sinks_lock);
+				dc_link_remove_remote_sink(dc_link, dc_sink);
+				dc_sink_release(dc_sink);
+				return 0;
+			}
+			aconnector->dc_sink = dc_sink;
+			mutex_unlock(&dc_link->remote_sinks_lock);
 
 			return ret;
 		}
 
+		mutex_lock(&dc_link->remote_sinks_lock);
+		if (aconnector->mst_unregistered) {
+			mutex_unlock(&dc_link->remote_sinks_lock);
+			kfree(edid);
+			return 0;
+		}
 		aconnector->edid = edid;
+		mutex_unlock(&dc_link->remote_sinks_lock);
+
 		amdgpu_dm_set_mst_status(&aconnector->mst_status,
 			MST_REMOTE_EDID, true);
 	}
 
-	if (aconnector->dc_sink && aconnector->dc_sink->sink_signal == SIGNAL_TYPE_VIRTUAL) {
-		dc_sink_release(aconnector->dc_sink);
+	mutex_lock(&dc_link->remote_sinks_lock);
+	if (aconnector->mst_unregistered) {
+		mutex_unlock(&dc_link->remote_sinks_lock);
+		return 0;
+	}
+	dc_sink = NULL;
+	if (aconnector->dc_sink &&
+	    aconnector->dc_sink->sink_signal == SIGNAL_TYPE_VIRTUAL) {
+		dc_sink = aconnector->dc_sink;
 		aconnector->dc_sink = NULL;
 	}
+	need_sink = !aconnector->dc_sink;
+	mutex_unlock(&dc_link->remote_sinks_lock);
 
-	if (!aconnector->dc_sink) {
-		struct dc_sink *dc_sink;
+	if (dc_sink)
+		dc_sink_release(dc_sink);
+
+	if (need_sink) {
 		struct dc_sink_init_data init_params = {
-				.link = aconnector->dc_link,
+				.link = dc_link,
 				.sink_signal = SIGNAL_TYPE_DISPLAY_PORT_MST };
+
 		dc_sink = dc_link_add_remote_sink(
-			aconnector->dc_link,
-			(uint8_t *)aconnector->edid,
-			(aconnector->edid->extensions + 1) * EDID_LENGTH,
+			dc_link,
+			(uint8_t *)edid,
+			(edid->extensions + 1) * EDID_LENGTH,
 			&init_params);
 
 		if (!dc_sink) {
@@ -408,11 +476,21 @@ static int dm_dp_mst_get_modes(struct drm_connector *connector)
 
 		drm_dbg_dp(connector->dev,
 			   "DM_MST: add remote sink 0x%p, %d remaining\n",
-			   dc_sink, aconnector->dc_link->sink_count);
+			   dc_sink, READ_ONCE(dc_link->sink_count));
 
 		dc_sink->priv = aconnector;
+
+		mutex_lock(&dc_link->remote_sinks_lock);
+		if (aconnector->mst_unregistered) {
+			mutex_unlock(&dc_link->remote_sinks_lock);
+			dc_link_remove_remote_sink(dc_link, dc_sink);
+			dc_sink_release(dc_sink);
+			return 0;
+		}
 		/* dc_link_add_remote_sink returns a new reference */
 		aconnector->dc_sink = dc_sink;
+		dc_sink_retain(dc_sink);
+		mutex_unlock(&dc_link->remote_sinks_lock);
 
 		/* when display is unplugged from mst hub, connctor will be
 		 * destroyed within dm_dp_mst_connector_destroy. connector
@@ -422,14 +500,14 @@ static int dm_dp_mst_get_modes(struct drm_connector *connector)
 		 * plugged back with same display index, its hdcp properties
 		 * will be retrieved from hdcp_work within dm_dp_mst_get_modes
 		 */
-		if (aconnector->dc_sink && connector->state) {
+		if (connector->state) {
 			struct drm_device *dev = connector->dev;
 			struct amdgpu_device *adev = drm_to_adev(dev);
 
 			if (adev->dm.hdcp_workqueue) {
 				struct hdcp_workqueue *hdcp_work = adev->dm.hdcp_workqueue;
 				struct hdcp_workqueue *hdcp_w =
-					&hdcp_work[aconnector->dc_link->link_index];
+					&hdcp_work[dc_link->link_index];
 
 				connector->state->hdcp_content_type =
 				hdcp_w->hdcp_content_type[connector->index];
@@ -438,26 +516,24 @@ static int dm_dp_mst_get_modes(struct drm_connector *connector)
 			}
 		}
 
-		if (aconnector->dc_sink) {
-			amdgpu_dm_update_freesync_caps(
-					connector, aconnector->edid);
+		amdgpu_dm_update_freesync_caps(connector, edid);
 
 #if defined(CONFIG_DRM_AMD_DC_FP)
-			if (!validate_dsc_caps_on_connector(aconnector))
-				memset(&aconnector->dc_sink->dsc_caps,
-				       0, sizeof(aconnector->dc_sink->dsc_caps));
+		if (!validate_dsc_caps_on_connector(aconnector, dc_sink))
+			memset(&dc_sink->dsc_caps,
+			       0, sizeof(dc_sink->dsc_caps));
 #endif
 
-			if (!retrieve_downstream_port_device(aconnector))
-				memset(&aconnector->mst_downstream_port_present,
-					0, sizeof(aconnector->mst_downstream_port_present));
-		}
+		if (!retrieve_downstream_port_device(aconnector))
+			memset(&aconnector->mst_downstream_port_present,
+				0, sizeof(aconnector->mst_downstream_port_present));
+
+		dc_sink_release(dc_sink);
 	}
 
-	drm_connector_update_edid_property(
-					&aconnector->base, aconnector->edid);
+	drm_connector_update_edid_property(&aconnector->base, edid);
 
-	ret = drm_add_edid_modes(connector, aconnector->edid);
+	ret = drm_add_edid_modes(connector, edid);
 
 	return ret;
 }
@@ -524,22 +600,32 @@ dm_dp_mst_detect(struct drm_connector *connector,
 	/*
 	 * Release dc_sink for connector which unplug event is notified by CSN msg
 	 */
-	if (connection_status == connector_status_disconnected && aconnector->dc_sink) {
-		if (aconnector->dc_link->sink_count)
-			dc_link_remove_remote_sink(aconnector->dc_link, aconnector->dc_sink);
+	if (connection_status == connector_status_disconnected) {
+		struct dc_link *dc_link = aconnector->dc_link;
+		struct dc_sink *dc_sink;
 
-		drm_dbg_dp(connector->dev,
-			   "DM_MST: remove remote sink 0x%p, %d remaining\n",
-			   aconnector->dc_link,
-			   aconnector->dc_link->sink_count);
+		mutex_lock(&dc_link->remote_sinks_lock);
+		dc_sink = aconnector->dc_sink;
+		if (dc_sink) {
+			aconnector->dc_sink = NULL;
+			amdgpu_dm_mst_reset_mst_connector_setting(aconnector);
+		}
+		mutex_unlock(&dc_link->remote_sinks_lock);
 
-		dc_sink_release(aconnector->dc_sink);
-		aconnector->dc_sink = NULL;
-		amdgpu_dm_mst_reset_mst_connector_setting(aconnector);
+		if (dc_sink) {
+			dc_link_remove_remote_sink(dc_link, dc_sink);
 
-		amdgpu_dm_set_mst_status(&aconnector->mst_status,
-			MST_REMOTE_EDID | MST_ALLOCATE_NEW_PAYLOAD | MST_CLEAR_ALLOCATED_PAYLOAD,
-			false);
+			drm_dbg_dp(connector->dev,
+				   "DM_MST: remove remote sink 0x%p, %d remaining\n",
+				   dc_sink, READ_ONCE(dc_link->sink_count));
+
+			dc_sink_release(dc_sink);
+
+			amdgpu_dm_set_mst_status(&aconnector->mst_status,
+				MST_REMOTE_EDID | MST_ALLOCATE_NEW_PAYLOAD |
+				MST_CLEAR_ALLOCATED_PAYLOAD,
+				false);
+		}
 	}
 
 	return connection_status;
@@ -1469,10 +1555,10 @@ int compute_mst_dsc_configs_for_state(struct drm_atomic_state *state,
 		DRM_DEBUG_DRIVER("%s: MST_DSC compute mst dsc configs for stream 0x%p, aconnector 0x%p\n",
 				__func__, stream, aconnector);
 
-		if (!aconnector || !aconnector->dc_sink || !aconnector->mst_output_port)
+		if (!aconnector || !stream->sink || !aconnector->mst_output_port)
 			continue;
 
-		if (!aconnector->dc_sink->dsc_caps.dsc_dec_caps.is_dsc_supported)
+		if (!stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported)
 			continue;
 
 		if (computed_streams[i])
@@ -1537,10 +1623,10 @@ static int pre_compute_mst_dsc_configs_for_state(struct drm_atomic_state *state,
 		DRM_DEBUG_DRIVER("MST_DSC pre compute mst dsc configs for #%d stream 0x%p, aconnector 0x%p\n",
 					i, stream, aconnector);
 
-		if (!aconnector || !aconnector->dc_sink || !aconnector->mst_output_port)
+		if (!aconnector || !stream->sink || !aconnector->mst_output_port)
 			continue;
 
-		if (!aconnector->dc_sink->dsc_caps.dsc_dec_caps.is_dsc_supported)
+		if (!stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported)
 			continue;
 
 		if (computed_streams[i])
@@ -1914,12 +2000,12 @@ enum dc_status dm_dp_mst_is_port_support_mode(
 		case PIXEL_ENCODING_RGB:
 		case PIXEL_ENCODING_YCBCR444:
 			branch_max_throughput_mps =
-				aconnector->dc_sink->dsc_caps.dsc_dec_caps.branch_overall_throughput_0_mps;
+				stream->sink->dsc_caps.dsc_dec_caps.branch_overall_throughput_0_mps;
 			break;
 		case PIXEL_ENCODING_YCBCR422:
 		case PIXEL_ENCODING_YCBCR420:
 			branch_max_throughput_mps =
-				aconnector->dc_sink->dsc_caps.dsc_dec_caps.branch_overall_throughput_1_mps;
+				stream->sink->dsc_caps.dsc_dec_caps.branch_overall_throughput_1_mps;
 			break;
 		default:
 			break;

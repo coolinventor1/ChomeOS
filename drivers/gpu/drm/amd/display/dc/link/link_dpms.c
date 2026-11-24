@@ -2254,9 +2254,10 @@ static bool allocate_usb4_bandwidth_for_stream(struct dc_stream_state *stream, i
 		return false;
 
 	if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
-		int sink_index = 0;
+		int sink_index = -1;
 		int i = 0;
 
+		mutex_lock(&link->remote_sinks_lock);
 		for (i = 0; i < link->sink_count; i++) {
 			if (link->remote_sinks[i] == NULL)
 				continue;
@@ -2267,7 +2268,9 @@ static bool allocate_usb4_bandwidth_for_stream(struct dc_stream_state *stream, i
 				sink_index = i;
 		}
 
-		link->dpia_bw_alloc_config.remote_sink_req_bw[sink_index] = bw;
+		if (sink_index >= 0)
+			link->dpia_bw_alloc_config.remote_sink_req_bw[sink_index] = bw;
+		mutex_unlock(&link->remote_sinks_lock);
 	}
 
 	/* get dp overhead for dp tunneling */
@@ -2294,6 +2297,7 @@ static bool allocate_usb4_bandwidth_for_stream(struct dc_stream_state *stream, i
 	if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
 		int i = 0;
 
+		mutex_lock(&link->remote_sinks_lock);
 		for (i = 0; i < link->sink_count; i++) {
 			if (link->remote_sinks[i] == NULL)
 				continue;
@@ -2301,6 +2305,7 @@ static bool allocate_usb4_bandwidth_for_stream(struct dc_stream_state *stream, i
 					(const char *)(&link->remote_sinks[i]->edid_caps.display_name[0]),
 					link->dpia_bw_alloc_config.remote_sink_req_bw[i]);
 		}
+		mutex_unlock(&link->remote_sinks_lock);
 	}
 
 	return true;

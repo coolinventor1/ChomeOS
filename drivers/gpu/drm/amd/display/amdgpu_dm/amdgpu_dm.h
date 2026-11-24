@@ -696,6 +696,7 @@ struct amdgpu_dm_connector {
 	struct amdgpu_dm_dp_aux dm_dp_aux;
 	struct drm_dp_mst_port *mst_output_port;
 	struct amdgpu_dm_connector *mst_root;
+	bool mst_unregistered;
 	struct drm_dp_aux *dsc_aux;
 	uint32_t mst_local_bw;
 	uint16_t vc_full_pbn;

@@ -5967,13 +5967,16 @@ create_stream_for_sink(struct amdgpu_dm_connector *aconnector,
 
 	drm_connector = &aconnector->base;
 
-	if (!aconnector->dc_sink) {
+	mutex_lock(&aconnector->dc_link->remote_sinks_lock);
+	sink = aconnector->dc_sink;
+	if (sink)
+		dc_sink_retain(sink);
+	mutex_unlock(&aconnector->dc_link->remote_sinks_lock);
+
+	if (!sink) {
 		sink = create_fake_sink(aconnector);
 		if (!sink)
 			return stream;
-	} else {
-		sink = aconnector->dc_sink;
-		dc_sink_retain(sink);
 	}
 
 	stream = dc_create_stream_for_sink(sink);
@@ -6069,9 +6072,9 @@ create_stream_for_sink(struct amdgpu_dm_connector *aconnector,
 		// before building vsc info packet
 		//
 		stream->use_vsc_sdp_for_colorimetry = false;
-		if (aconnector->dc_sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
+		if (sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
 			stream->use_vsc_sdp_for_colorimetry =
-				aconnector->dc_sink->is_vsc_sdp_colorimetry_supported;
+				sink->is_vsc_sdp_colorimetry_supported;
 		} else {
 			if (stream->link->dpcd_caps.dprx_feature.bits.VSC_SDP_COLORIMETRY_SUPPORTED)
 				stream->use_vsc_sdp_for_colorimetry = true;
@@ -11140,6 +11143,7 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
 	struct amdgpu_dm_connector *amdgpu_dm_connector =
 			to_amdgpu_dm_connector(connector);
 	struct dm_connector_state *dm_con_state = NULL;
+	struct dc_sink *sink = NULL;
 
 	struct drm_device *dev = connector->dev;
 	struct amdgpu_device *adev = drm_to_adev(dev);
@@ -11163,16 +11167,27 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
 
 	dm_con_state = to_dm_connector_state(connector->state);
 
-	if (!amdgpu_dm_connector->dc_sink) {
+	if (amdgpu_dm_connector->dc_link) {
+		mutex_lock(&amdgpu_dm_connector->dc_link->remote_sinks_lock);
+		sink = amdgpu_dm_connector->dc_sink;
+		if (sink)
+			dc_sink_retain(sink);
+		mutex_unlock(&amdgpu_dm_connector->dc_link->remote_sinks_lock);
+	} else {
+		sink = amdgpu_dm_connector->dc_sink;
+		if (sink)
+			dc_sink_retain(sink);
+	}
+
+	if (!sink) {
 		DRM_ERROR("dc_sink NULL, could not add free_sync module.\n");
 		goto update;
 	}
 	if (!adev->dm.freesync_module)
 		goto update;
 
-
-	if (amdgpu_dm_connector->dc_sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT
-		|| amdgpu_dm_connector->dc_sink->sink_signal == SIGNAL_TYPE_EDP) {
+	if (sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT ||
+	    sink->sink_signal == SIGNAL_TYPE_EDP) {
 		bool edid_check_required = false;
 
 		if (edid) {
@@ -11219,7 +11234,7 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
 				freesync_capable = true;
 			}
 		}
-	} else if (edid && amdgpu_dm_connector->dc_sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A) {
+	} else if (edid && sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A) {
 		i = parse_hdmi_amd_vsdb(amdgpu_dm_connector, edid, &vsdb_info);
 		if (i >= 0 && vsdb_info.freesync_supported) {
 			timing  = &edid->detailed_timings[i];
@@ -11242,6 +11257,9 @@ update:
 	if (connector->vrr_capable_property)
 		drm_connector_set_vrr_capable_property(connector,
 						       freesync_capable);
+
+	if (sink)
+		dc_sink_release(sink);
 }
 
 void amdgpu_dm_trigger_timing_sync(struct drm_device *dev)

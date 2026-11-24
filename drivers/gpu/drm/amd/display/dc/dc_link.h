@@ -26,6 +26,8 @@
 #ifndef DC_LINK_H_
 #define DC_LINK_H_
 
+#include <linux/mutex.h>
+
 #include "dc.h"
 #include "dc_types.h"
 #include "grph_object_defs.h"
@@ -90,6 +92,7 @@ struct psr_settings {
 struct dc_link {
 	struct dc_sink *remote_sinks[MAX_SINKS_PER_LINK];
 	unsigned int sink_count;
+	struct mutex remote_sinks_lock;
 	struct dc_sink *local_sink;
 	unsigned int link_index;
 	enum dc_connection_type type;

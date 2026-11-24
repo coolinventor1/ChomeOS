@@ -727,9 +727,14 @@ bool dm_helpers_dp_write_dsc_enable(
 		return false;
 
 	if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
-		aconnector = (struct amdgpu_dm_connector *)stream->dm_stream_context;
+		struct drm_dp_aux *dsc_aux;
 
-		if (!aconnector->dsc_aux)
+		aconnector = (struct amdgpu_dm_connector *)stream->dm_stream_context;
+		if (!aconnector)
+			return false;
+
+		dsc_aux = READ_ONCE(aconnector->dsc_aux);
+		if (!dsc_aux)
 			return false;
 
 #if defined(CONFIG_DRM_AMD_DC_DCN)
@@ -737,10 +742,10 @@ bool dm_helpers_dp_write_dsc_enable(
 		if (needs_dsc_aux_workaround(aconnector->dc_link) &&
 		    (aconnector->mst_downstream_port_present.byte & 0x7) != 0x3)
 			return write_dsc_enable_synaptics_non_virtual_dpcd_mst(
-				aconnector->dsc_aux, stream, enable_dsc);
+				dsc_aux, stream, enable_dsc);
 #endif
 
-		ret = drm_dp_dpcd_write(aconnector->dsc_aux, DP_DSC_ENABLE, &enable_dsc, 1);
+		ret = drm_dp_dpcd_write(dsc_aux, DP_DSC_ENABLE, &enable_dsc, 1);
 		DC_LOG_DC("Send DSC %s to MST RX\n", enable_dsc ? "enable" : "disable");
 	}
 

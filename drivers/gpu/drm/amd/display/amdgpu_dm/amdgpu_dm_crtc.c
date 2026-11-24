@@ -143,14 +143,14 @@ static inline int dm_set_vblank(struct drm_crtc *crtc, bool enable)
 	enum dc_irq_source irq_source;
 	struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
 	struct amdgpu_device *adev = drm_to_adev(crtc->dev);
-	struct dm_crtc_state *acrtc_state = to_dm_crtc_state(crtc->state);
 	struct amdgpu_display_manager *dm = &adev->dm;
 	struct vblank_control_work *work;
+	struct dc_stream_state *stream;
 	int rc = 0;
 
 	if (enable) {
 		/* vblank irq on -> Only need vupdate irq in vrr mode */
-		if (amdgpu_dm_vrr_active(acrtc_state))
+		if (amdgpu_dm_vrr_active_irq(acrtc))
 			rc = dm_set_vupdate_irq(crtc, true);
 	} else {
 		/* vblank irq off -> vupdate irq off */
@@ -178,9 +178,10 @@ static inline int dm_set_vblank(struct drm_crtc *crtc, bool enable)
 		work->acrtc = acrtc;
 		work->enable = enable;
 
-		if (acrtc_state->stream) {
-			dc_stream_retain(acrtc_state->stream);
-			work->stream = acrtc_state->stream;
+		stream = acrtc->dm_irq_params.stream;
+		if (stream) {
+			dc_stream_retain(stream);
+			work->stream = stream;
 		}
 
 		queue_work(dm->vblank_control_workqueue, &work->work);
@@ -251,6 +252,13 @@ static struct drm_crtc_state *dm_crtc_duplicate_state(struct drm_crtc *crtc)
 
 static void amdgpu_dm_crtc_destroy(struct drm_crtc *crtc)
 {
+	struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
+
+	if (acrtc->dm_irq_params.stream) {
+		dc_stream_release(acrtc->dm_irq_params.stream);
+		acrtc->dm_irq_params.stream = NULL;
+	}
+
 	drm_crtc_cleanup(crtc);
 	kfree(crtc);
 }

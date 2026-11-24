@@ -363,6 +363,7 @@ int amdgpu_dm_crtc_set_crc_source(struct drm_crtc *crtc, const char *src_name)
 
 	spin_lock_irq(&drm_dev->event_lock);
 	acrtc->dm_irq_params.crc_src = source;
+	acrtc->dm_irq_params.crc_skip_count = 0;
 	spin_unlock_irq(&drm_dev->event_lock);
 
 	/* Reset crc_skipped on dm state */
@@ -386,7 +387,6 @@ cleanup:
  */
 void amdgpu_dm_crtc_handle_crc_irq(struct drm_crtc *crtc)
 {
-	struct dm_crtc_state *crtc_state;
 	struct dc_stream_state *stream_state;
 	struct drm_device *drm_dev = NULL;
 	enum amdgpu_dm_pipe_crc_source cur_crc_src;
@@ -397,18 +397,18 @@ void amdgpu_dm_crtc_handle_crc_irq(struct drm_crtc *crtc)
 	if (crtc == NULL)
 		return;
 
-	crtc_state = to_dm_crtc_state(crtc->state);
-	stream_state = crtc_state->stream;
 	acrtc = to_amdgpu_crtc(crtc);
 	drm_dev = crtc->dev;
 
 	spin_lock_irqsave(&drm_dev->event_lock, flags);
 	cur_crc_src = acrtc->dm_irq_params.crc_src;
-	spin_unlock_irqrestore(&drm_dev->event_lock, flags);
+	stream_state = acrtc->dm_irq_params.stream;
 
 	/* Early return if CRC capture is not enabled. */
-	if (!amdgpu_dm_is_valid_crc_source(cur_crc_src))
+	if (!amdgpu_dm_is_valid_crc_source(cur_crc_src) || !stream_state) {
+		spin_unlock_irqrestore(&drm_dev->event_lock, flags);
 		return;
+	}
 
 	/*
 	 * Since flipping and crc enablement happen asynchronously, we - more
@@ -416,19 +416,26 @@ void amdgpu_dm_crtc_handle_crc_irq(struct drm_crtc *crtc)
 	 * Probably because hw isn't ready yet. For added security, skip the
 	 * first two CRC values.
 	 */
-	if (crtc_state->crc_skip_count < 2) {
-		crtc_state->crc_skip_count += 1;
+	if (acrtc->dm_irq_params.crc_skip_count < 2) {
+		acrtc->dm_irq_params.crc_skip_count += 1;
+		spin_unlock_irqrestore(&drm_dev->event_lock, flags);
 		return;
 	}
 
-	if (dm_is_crc_source_crtc(cur_crc_src)) {
-		if (!dc_stream_get_crc(stream_state->ctx->dc, stream_state,
-				       &crcs[0], &crcs[1], &crcs[2]))
-			return;
-
-		drm_crtc_add_crc_entry(crtc, true,
-				       drm_crtc_accurate_vblank_count(crtc), crcs);
+	if (!dm_is_crc_source_crtc(cur_crc_src)) {
+		spin_unlock_irqrestore(&drm_dev->event_lock, flags);
+		return;
 	}
+
+	if (!dc_stream_get_crc(stream_state->ctx->dc, stream_state,
+			       &crcs[0], &crcs[1], &crcs[2])) {
+		spin_unlock_irqrestore(&drm_dev->event_lock, flags);
+		return;
+	}
+	spin_unlock_irqrestore(&drm_dev->event_lock, flags);
+
+	drm_crtc_add_crc_entry(crtc, true,
+			       drm_crtc_accurate_vblank_count(crtc), crcs);
 }
 
 #if defined(CONFIG_DRM_AMD_SECURE_DISPLAY)
@@ -458,11 +465,12 @@ void amdgpu_dm_crtc_handle_crc_window_irq(struct drm_crtc *crtc)
 	spin_lock_irqsave(&drm_dev->event_lock, flags1);
 	stream_state = acrtc->dm_irq_params.stream;
 	cur_crc_src = acrtc->dm_irq_params.crc_src;
-	timing_out = &stream_state->timing;
 
 	/* Early return if CRC capture is not enabled. */
-	if (!amdgpu_dm_is_valid_crc_source(cur_crc_src))
+	if (!stream_state || !amdgpu_dm_is_valid_crc_source(cur_crc_src))
 		goto cleanup;
+
+	timing_out = &stream_state->timing;
 
 	if (dm_is_crc_source_crtc(cur_crc_src)) {
 		if (acrtc->dm_irq_params.crc_window.activated) {
@@ -514,7 +522,7 @@ void amdgpu_dm_crtc_handle_crc_window_irq(struct drm_crtc *crtc)
 					acrtc->dm_irq_params.crc_window.skip_frame_cnt = 0;
 			} else {
 				if (acrtc->dm_irq_params.crc_window.skip_frame_cnt == 0) {
-					if (adev->dm.crc_rd_wrk) {
+					if (adev->dm.crc_rd_wrk && stream_state->link) {
 						crc_rd_wrk = adev->dm.crc_rd_wrk;
 						spin_lock_irqsave(&crc_rd_wrk->crc_rd_work_lock, flags2);
 						crc_rd_wrk->phy_inst =

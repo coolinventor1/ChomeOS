@@ -33,6 +33,23 @@
       "message": "Adding Sean and Jing directly, since they were assigned to the sibling CL: https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8845180",
       "revId": "fd72a0c6a552ed5267523ba358d57efcb8cf2786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2eadd7_40f74526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T03:58:25Z",
+      "side": 1,
+      "message": "Approving a simple change to enable an additional driver for external peripherals - no effect on devices that don\u0027t use it.",
+      "revId": "fd72a0c6a552ed5267523ba358d57efcb8cf2786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

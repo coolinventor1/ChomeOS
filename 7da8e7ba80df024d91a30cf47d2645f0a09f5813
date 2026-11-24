@@ -86,6 +86,23 @@
       "message": "Re-uploaded with matching Change-Id from crrev.com/c/8844237:https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8849186",
       "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247d808b_52f01654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-24T05:54:38Z",
+      "side": 1,
+      "message": "Re-uploaded with matching Change-Id from crrev.com/c/8844237:https://chromium-review.git.corp.google.com/c/chromiumos/third_party/kernel/+/8849186",
+      "revId": "7da8e7ba80df024d91a30cf47d2645f0a09f5813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

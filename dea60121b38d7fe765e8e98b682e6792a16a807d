@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aa9d8d_00aa24a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-24T05:56:08Z",
+      "side": 1,
+      "message": "Re-uploaded with the same Change-Id as crrev.com/c/8844237 (replaces crrev.com/c/8844098). Will hold off on landing until next week\u0027s merge window.",
+      "revId": "dea60121b38d7fe765e8e98b682e6792a16a807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -23,6 +23,30 @@
       "isAi": true,
       "revId": "b3e231717e8214897c0ee8a7d4a9b52c2bb68b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7a40b6_c5c74278",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T08:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a0edd16_bbfbca19",
+      "range": {
+        "startLine": 1737,
+        "startChar": 0,
+        "endLine": 1738,
+        "endChar": 9999
+      },
+      "revId": "b3e231717e8214897c0ee8a7d4a9b52c2bb68b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -290,8 +290,8 @@ static inline int amdgpu_dm_crtc_set_vblank(struct drm_crtc *crtc, bool enable)
 {
 	struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
 	struct amdgpu_device *adev = drm_to_adev(crtc->dev);
-	struct dm_crtc_state *acrtc_state = to_dm_crtc_state(crtc->state);
 	struct amdgpu_display_manager *dm = &adev->dm;
+	struct dc_stream_state *stream = acrtc->dm_irq_params.stream;
 	struct vblank_control_work *work;
 	int irq_type;
 	int rc = 0;
@@ -308,10 +308,15 @@ static inline int amdgpu_dm_crtc_set_vblank(struct drm_crtc *crtc, bool enable)
 	if (enable) {
 		struct dc *dc = adev->dm.dc;
 		struct drm_vblank_crtc *vblank = drm_crtc_vblank_crtc(crtc);
-		struct psr_settings *psr = &acrtc_state->stream->link->psr_settings;
-		struct replay_settings *pr = &acrtc_state->stream->link->replay_settings;
-		bool sr_supported = (psr->psr_version != DC_PSR_VERSION_UNSUPPORTED) ||
-								pr->config.replay_supported;
+		bool sr_supported = false;
+
+		if (stream && stream->link) {
+			struct psr_settings *psr = &stream->link->psr_settings;
+			struct replay_settings *pr = &stream->link->replay_settings;
+
+			sr_supported = (psr->psr_version != DC_PSR_VERSION_UNSUPPORTED) ||
+				       pr->config.replay_supported;
+		}
 
 		/*
 		 * IPS & self-refresh feature can cause vblank counter resets between
@@ -326,7 +331,7 @@ static inline int amdgpu_dm_crtc_set_vblank(struct drm_crtc *crtc, bool enable)
 			drm_crtc_vblank_restore(crtc);
 
 		/* vblank irq on -> Only need vupdate irq in vrr mode */
-		if (amdgpu_dm_crtc_vrr_active(acrtc_state))
+		if (amdgpu_dm_crtc_vrr_active_irq(acrtc))
 			rc = amdgpu_dm_crtc_set_vupdate_irq(crtc, true);
 	} else {
 		/* vblank irq off -> vupdate irq off */
@@ -396,9 +401,9 @@ static inline int amdgpu_dm_crtc_set_vblank(struct drm_crtc *crtc, bool enable)
 		work->acrtc = acrtc;
 		work->enable = enable;
 
-		if (acrtc_state->stream) {
-			dc_stream_retain(acrtc_state->stream);
-			work->stream = acrtc_state->stream;
+		if (stream) {
+			dc_stream_retain(stream);
+			work->stream = stream;
 		}
 
 		queue_work(dm->vblank_control_workqueue, &work->work);
@@ -471,6 +476,13 @@ static struct drm_crtc_state *amdgpu_dm_crtc_duplicate_state(struct drm_crtc *cr
 
 static void amdgpu_dm_crtc_destroy(struct drm_crtc *crtc)
 {
+	struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
+
+	if (acrtc->dm_irq_params.stream) {
+		dc_stream_release(acrtc->dm_irq_params.stream);
+		acrtc->dm_irq_params.stream = NULL;
+	}
+
 	drm_crtc_cleanup(crtc);
 	kfree(crtc);
 }

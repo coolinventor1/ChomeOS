@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1853c7_0cc4d10c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-debug.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc14f68b_1be85dd3",
+      "range": {
+        "startLine": 1039,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 9999
+      },
+      "revId": "84b31cc5322b4f61e53d145accf9b7d9b79ad367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99b180e_aa3032b0",
@@ -39,6 +63,24 @@
       "side": 1,
       "message": "Entering the `else` branch for `S_FINISHED` breaks unarmed works. Frame completion marks an unarmed work `S_FINISHED` without calling `INIT_WORK()`; if streamoff cleanup visits it next (or vice versa), it calls `cancel_work_sync()` on a zeroed `work_struct` and hits `WARN_ON(!work-\u003efunc)`.\n\nSkip cancellation when `state \u003d\u003d S_FINISHED` in both cleanup functions:\n\n```c\nspin_lock(\u0026w-\u003elock);\nstate \u003d atomic_read(\u0026w-\u003estate);\nif (state \u003d\u003d MTK_CAM_REQ_DBGWORK_S_INIT) {\n\tatomic_set(\u0026w-\u003estate, MTK_CAM_REQ_DBGWORK_S_FINISHED);\n\tspin_unlock(\u0026w-\u003elock);\n} else if (state \u003d\u003d MTK_CAM_REQ_DBGWORK_S_FINISHED) {\n\tspin_unlock(\u0026w-\u003elock);\n} else {\n\tatomic_set(\u0026w-\u003estate, MTK_CAM_REQ_DBGWORK_S_CANCEL);\n\tspin_unlock(\u0026w-\u003elock);\n\t/* wake waitq if exception work, cancel_work_sync + put ref, then finish */\n}\n```",
       "isAi": true,
+      "revId": "84b31cc5322b4f61e53d145accf9b7d9b79ad367",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b68049a_e52c2b51",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 5291756
+      },
+      "writtenOn": "2026-11-24T02:43:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99b180e_aa3032b0",
       "revId": "84b31cc5322b4f61e53d145accf9b7d9b79ad367",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

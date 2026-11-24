@@ -265,7 +265,7 @@ int evdi_gem_vmap(struct evdi_gem_object *obj)
 	if (evdi_drm_gem_object_use_import_attach(&obj->base)) {
 		struct iosys_map map = IOSYS_MAP_INIT_VADDR(NULL);
 
-		ret = dma_buf_vmap(obj->base.import_attach->dmabuf, &map);
+		ret = dma_buf_vmap_unlocked(obj->base.import_attach->dmabuf, &map);
 		if (ret)
 			return -ENOMEM;
 		obj->vmapping = map.vaddr;
@@ -293,7 +293,7 @@ void evdi_gem_vunmap(struct evdi_gem_object *obj)
 		else
 			iosys_map_set_vaddr(&map, obj->vmapping);
 
-		dma_buf_vunmap(obj->base.import_attach->dmabuf, &map);
+		dma_buf_vunmap_unlocked(obj->base.import_attach->dmabuf, &map);
 
 		obj->vmapping = NULL;
 		return;

@@ -16,6 +16,24 @@
       "message": "Would it make sense for this to wait for for the next merge window (the week of Nov 30th)?\n\nhttps://developers.google.com/chromeos/software/kernel-branch-merge-control",
       "revId": "5981401460054a473d718c037d8931925b798d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c869a4e_faef0c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2026-11-24T14:20:55Z",
+      "side": 1,
+      "message": "Sure, makes sense. In the mean time, I will get the revert series for rest of the kernel versions as well",
+      "parentUuid": "d2f87396_251398f5",
+      "revId": "5981401460054a473d718c037d8931925b798d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

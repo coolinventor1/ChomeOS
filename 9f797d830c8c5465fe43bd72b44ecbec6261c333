@@ -16,6 +16,23 @@
       "message": "Cherry-picking the verified 3-CL NVMe recovery / dm-verity series from chromeos-6.6 to chromeos-6.12. Since merging on 6.6 we have seen 0 crashes on post-fix 6.6 builds, while chromeos-6.12 currently has ~28.2k identical NVMe verity_transient_error_panic crashes (e.g. http://crash/7459f57888400000 on volteer/lindar). Compiled cleanly on volteer (chromeos-kernel-6_12).",
       "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2454e8f4_a558f16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T07:04:03Z",
+      "side": 1,
+      "message": "The series looks good to me, but let\u0027s wait for the next merge window.",
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

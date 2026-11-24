@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9691a3_0d6123e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T05:39:15Z",
+      "side": 1,
+      "message": "How is this Verified+1 if the TEST\u003d says None?",
+      "revId": "64449e7ef93ab99e5f7d69eeb566afa938af4cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

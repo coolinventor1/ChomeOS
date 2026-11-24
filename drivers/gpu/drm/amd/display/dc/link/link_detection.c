@@ -1370,7 +1370,9 @@ const struct dc_link_status *link_get_status(const struct dc_link *link)
 
 static bool link_add_remote_sink_helper(struct dc_link *dc_link, struct dc_sink *sink)
 {
+	mutex_lock(&dc_link->remote_sinks_lock);
 	if (dc_link->sink_count >= MAX_SINKS_PER_LINK) {
+		mutex_unlock(&dc_link->remote_sinks_lock);
 		BREAK_TO_DEBUGGER();
 		return false;
 	}
@@ -1379,6 +1381,7 @@ static bool link_add_remote_sink_helper(struct dc_link *dc_link, struct dc_sink 
 
 	dc_link->remote_sinks[dc_link->sink_count] = sink;
 	dc_link->sink_count++;
+	mutex_unlock(&dc_link->remote_sinks_lock);
 
 	return true;
 }
@@ -1444,15 +1447,17 @@ fail_add_sink:
 void link_remove_remote_sink(struct dc_link *link, struct dc_sink *sink)
 {
 	int i;
+	bool found = false;
 
+	mutex_lock(&link->remote_sinks_lock);
 	if (!link->sink_count) {
+		mutex_unlock(&link->remote_sinks_lock);
 		BREAK_TO_DEBUGGER();
 		return;
 	}
 
 	for (i = 0; i < link->sink_count; i++) {
 		if (link->remote_sinks[i] == sink) {
-			dc_sink_release(sink);
 			link->remote_sinks[i] = NULL;
 
 			/* shrink array to remove empty place */
@@ -1462,7 +1467,12 @@ void link_remove_remote_sink(struct dc_link *link, struct dc_sink *sink)
 			}
 			link->remote_sinks[i] = NULL;
 			link->sink_count--;
-			return;
+			found = true;
+			break;
 		}
 	}
+	mutex_unlock(&link->remote_sinks_lock);
+
+	if (found)
+		dc_sink_release(sink);
 }

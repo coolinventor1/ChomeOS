@@ -1162,15 +1162,29 @@ static int hdcp_sink_capability_show(struct seq_file *m, void *data)
 {
 	struct drm_connector *connector = m->private;
 	struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
+	enum signal_type sink_signal;
+	struct dc_sink *sink;
 	bool hdcp_cap, hdcp2_cap;
 
 	if (connector->status != connector_status_connected)
 		return -ENODEV;
 
+	if (!aconnector->dc_link)
+		return -ENODEV;
+
+	mutex_lock(&aconnector->dc_link->remote_sinks_lock);
+	sink = aconnector->dc_sink ? aconnector->dc_sink : aconnector->dc_em_sink;
+	if (!sink) {
+		mutex_unlock(&aconnector->dc_link->remote_sinks_lock);
+		return -ENODEV;
+	}
+	sink_signal = sink->sink_signal;
+	mutex_unlock(&aconnector->dc_link->remote_sinks_lock);
+
 	seq_printf(m, "%s:%d HDCP version: ", connector->name, connector->base.id);
 
-	hdcp_cap = dc_link_is_hdcp14(aconnector->dc_link, aconnector->dc_sink->sink_signal);
-	hdcp2_cap = dc_link_is_hdcp22(aconnector->dc_link, aconnector->dc_sink->sink_signal);
+	hdcp_cap = dc_link_is_hdcp14(aconnector->dc_link, sink_signal);
+	hdcp2_cap = dc_link_is_hdcp22(aconnector->dc_link, sink_signal);
 
 
 	if (hdcp_cap)

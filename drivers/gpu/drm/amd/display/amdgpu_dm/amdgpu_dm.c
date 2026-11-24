@@ -6052,13 +6052,16 @@ create_stream_for_sink(struct amdgpu_dm_connector *aconnector,
 
 	drm_connector = &aconnector->base;
 
-	if (!aconnector->dc_sink) {
+	mutex_lock(&aconnector->dc_link->remote_sinks_lock);
+	sink = aconnector->dc_sink;
+	if (sink)
+		dc_sink_retain(sink);
+	mutex_unlock(&aconnector->dc_link->remote_sinks_lock);
+
+	if (!sink) {
 		sink = create_fake_sink(aconnector);
 		if (!sink)
 			return stream;
-	} else {
-		sink = aconnector->dc_sink;
-		dc_sink_retain(sink);
 	}
 
 	stream = dc_create_stream_for_sink(sink);
@@ -6159,8 +6162,8 @@ create_stream_for_sink(struct amdgpu_dm_connector *aconnector,
 		const struct dc_edid_caps *edid_caps;
 		unsigned int disable_colorimetry = 0;
 
-		if (aconnector->dc_sink) {
-			edid_caps = &aconnector->dc_sink->edid_caps;
+		if (sink->sink_signal != SIGNAL_TYPE_VIRTUAL) {
+			edid_caps = &sink->edid_caps;
 			disable_colorimetry = edid_caps->panel_patch.disable_colorimetry;
 		}
 
@@ -8733,7 +8736,6 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_state *state)
 	for_each_oldnew_connector_in_state(state, connector, old_con_state, new_con_state, i) {
 		struct dm_connector_state *dm_new_con_state = to_dm_connector_state(new_con_state);
 		struct amdgpu_crtc *acrtc = to_amdgpu_crtc(dm_new_con_state->base.crtc);
-		struct amdgpu_dm_connector *aconnector = to_amdgpu_dm_connector(connector);
 
 		if (!adev->dm.hdcp_workqueue)
 			continue;
@@ -8748,20 +8750,24 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_state *state)
 		pr_debug("[HDCP_DM] state protection old: %x new: %x\n",
 			old_con_state->content_protection, new_con_state->content_protection);
 
-		if (aconnector->dc_sink) {
-			if (aconnector->dc_sink->sink_signal != SIGNAL_TYPE_VIRTUAL &&
-				aconnector->dc_sink->sink_signal != SIGNAL_TYPE_NONE) {
-				pr_debug("[HDCP_DM] pipe_ctx dispname=%s\n",
-				aconnector->dc_sink->edid_caps.display_name);
-			}
-		}
-
 		new_crtc_state = NULL;
 		old_crtc_state = NULL;
 
 		if (acrtc) {
 			new_crtc_state = drm_atomic_get_new_crtc_state(state, &acrtc->base);
 			old_crtc_state = drm_atomic_get_old_crtc_state(state, &acrtc->base);
+		}
+
+		dm_new_crtc_state = new_crtc_state ? to_dm_crtc_state(new_crtc_state) : NULL;
+		if (dm_new_crtc_state && dm_new_crtc_state->stream &&
+		    dm_new_crtc_state->stream->sink) {
+			struct dc_sink *sink = dm_new_crtc_state->stream->sink;
+
+			if (sink->sink_signal != SIGNAL_TYPE_VIRTUAL &&
+			    sink->sink_signal != SIGNAL_TYPE_NONE) {
+				pr_debug("[HDCP_DM] pipe_ctx dispname=%s\n",
+					 sink->edid_caps.display_name);
+			}
 		}
 
 		if (old_crtc_state)
@@ -10856,7 +10862,7 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
 	struct amdgpu_dm_connector *amdgpu_dm_connector =
 			to_amdgpu_dm_connector(connector);
 	struct dm_connector_state *dm_con_state = NULL;
-	struct dc_sink *sink;
+	struct dc_sink *sink = NULL;
 
 	struct drm_device *dev = connector->dev;
 	struct amdgpu_device *adev = drm_to_adev(dev);
@@ -10869,9 +10875,21 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
 		goto update;
 	}
 
-	sink = amdgpu_dm_connector->dc_sink ?
-		amdgpu_dm_connector->dc_sink :
-		amdgpu_dm_connector->dc_em_sink;
+	if (amdgpu_dm_connector->dc_link) {
+		mutex_lock(&amdgpu_dm_connector->dc_link->remote_sinks_lock);
+		sink = amdgpu_dm_connector->dc_sink ?
+			amdgpu_dm_connector->dc_sink :
+			amdgpu_dm_connector->dc_em_sink;
+		if (sink)
+			dc_sink_retain(sink);
+		mutex_unlock(&amdgpu_dm_connector->dc_link->remote_sinks_lock);
+	} else {
+		sink = amdgpu_dm_connector->dc_sink ?
+			amdgpu_dm_connector->dc_sink :
+			amdgpu_dm_connector->dc_em_sink;
+		if (sink)
+			dc_sink_retain(sink);
+	}
 
 	if (!edid || !sink) {
 		dm_con_state = to_dm_connector_state(connector->state);
@@ -11012,6 +11030,9 @@ update:
 	if (connector->vrr_capable_property)
 		drm_connector_set_vrr_capable_property(connector,
 						       freesync_capable);
+
+	if (sink)
+		dc_sink_release(sink);
 }
 
 void amdgpu_dm_trigger_timing_sync(struct drm_device *dev)

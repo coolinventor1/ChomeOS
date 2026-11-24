@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f3d9d8_2b2c396c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-24T05:37:59Z",
+      "side": 1,
+      "message": "Please describe the merge conflicts in the commit message. (Between the cherry picked from line and the BUG tag.)",
+      "revId": "20a0bfe5df4b954c94c6e56e1e8f044fc603c270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -95,6 +95,8 @@ struct mtk_dp {
 	struct device *codec_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+	/* serialize HDCP state (flags, TEE client, cp_irq thread) accesses */
+	struct mutex hdcp_mutex;
 };
 
 u64 mtk_dp_get_system_time(void);
@@ -102,5 +104,6 @@ u64 mtk_dp_get_time_diff(u64 pre_time);
 u32 mtk_dp_read(struct mtk_dp *mtk_dp, u32 offset);
 int mtk_dp_update_bits(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask);
 void mtk_dp_authentication(struct mtk_hdcp_info *hdcp_info);
+void mtk_dp_hdcp_disable(struct mtk_hdcp_info *hdcp_info);
 
 #endif /* _MTK_DP_H_ */

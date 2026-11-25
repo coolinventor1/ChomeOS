@@ -6,6 +6,8 @@
 #include "mtk_dp_hdcp2.h"
 #include "mtk_dp_reg.h"
 #include "mtk_dp.h"
+#include <linux/kthread.h>
+#include <linux/mutex.h>
 
 u8 t_rtx[HDCP_2_2_RTX_LEN] = {
 	0x18, 0xfa, 0xe4, 0x20, 0x6a, 0xfb, 0x51, 0x49
@@ -468,14 +470,26 @@ static int dp_tx_hdcp2_cp_irq_kthread(void *data)
 	init_waitqueue_head(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_queue);
 	while (!kthread_should_stop()) {
 		wait_event_interruptible(mtk_dp->hdcp_info.hdcp2_info.cp_irq_queue,
-					 atomic_read(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_num));
+					 atomic_read(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_num) ||
+					 kthread_should_stop());
 
 		atomic_set(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_num, 0);
 
-		dp_tx_hdcp2_set_start_auth(&mtk_dp->hdcp_info, false);
-		mtk_dp_authentication(&mtk_dp->hdcp_info);
+		guard(mutex)(&mtk_dp->hdcp_mutex);
 
-		break;
+		/*
+		 * The disable path stops this thread with kthread_stop() after
+		 * clearing cp_irq_thread; wait again instead of servicing the
+		 * CP_IRQ. This thread must never exit on its own: the task is
+		 * only ever freed by kthread_stop(), and it is only ever
+		 * kthread_stop()ed while the registered pointer still
+		 * references it.
+		 */
+		if (mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread != current)
+			continue;
+
+		mtk_dp_hdcp_disable(&mtk_dp->hdcp_info);
+		mtk_dp_authentication(&mtk_dp->hdcp_info);
 	}
 
 	return 0;
@@ -800,15 +814,29 @@ int dp_tx_hdcp2_fsm(struct mtk_hdcp_info *hdcp_info)
 		/* HDCP2_MS_A5F5 */
 		/* HDCP_2_2_AUTH_DONE */
 		if (hdcp_info->hdcp2_info.hdcp_handler.sub_state == HDCP_2_2_AUTH_DONE) {
+			struct task_struct *cp_irq_thread;
+
 			DPTXHDCPMSG("2.x: Authentication done!\n");
 			hdcp_info->auth_status = AUTH_PASS;
 			hdcp_info->hdcp2_info.retry_count = 0;
 			dp_tx_hdcp2_set_state(hdcp_info, HDCP2_MS_A5F5, HDCP_2_2_NULL_MSG);
 			dp_tx_hdcp2_enable_auth(hdcp_info, true);
 
-			hdcp_info->hdcp2_info.cp_irq_thread =
-				kthread_run(dp_tx_hdcp2_cp_irq_kthread,
-					    (void *)mtk_dp, "mtk_hdcp2_cp_irq_task");
+			cp_irq_thread = kthread_run(dp_tx_hdcp2_cp_irq_kthread,
+						    (void *)mtk_dp,
+						    "mtk_hdcp2_cp_irq_task");
+			if (IS_ERR(cp_irq_thread)) {
+				pr_err("2.x: failed to create cp_irq kthread\n");
+			} else if (!hdcp_info->hdcp2_info.cp_irq_thread) {
+				hdcp_info->hdcp2_info.cp_irq_thread = cp_irq_thread;
+			} else {
+				/*
+				 * A previous authentication attempt already
+				 * created the (still parked) thread; stop the
+				 * spare one so it cannot leak.
+				 */
+				kthread_stop(cp_irq_thread);
+			}
 		}
 		break;
 

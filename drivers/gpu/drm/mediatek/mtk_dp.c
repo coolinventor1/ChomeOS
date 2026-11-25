@@ -1992,6 +1992,28 @@ static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 	mtk_dp_digital_sw_reset(mtk_dp);
 }
 
+/*
+ * Tear down HDCP after the TEE client has been released, or when disabling
+ * content protection. Caller must hold mtk_dp->hdcp_mutex (except for the
+ * tee_hdcp_enable_encrypt()/tee_hdcp1x_soft_rst() calls guarded against a
+ * dangling g_dp_tee_priv).
+ */
+void mtk_dp_hdcp_disable(struct mtk_hdcp_info *hdcp_info)
+{
+	if (hdcp_info->hdcp2_info.enable) {
+		dp_tx_hdcp2_set_start_auth(hdcp_info, false);
+	} else if (hdcp_info->hdcp1x_info.enable) {
+		dp_tx_hdcp1x_set_start_auth(hdcp_info, false);
+	} else {
+		/*
+		 * Neither pipeline is enabled but the TEE client may still be
+		 * alive: release it so a later re-auth cannot operate on a
+		 * stale client.
+		 */
+		tee_remove_device(hdcp_info);
+	}
+}
+
 void mtk_dp_check_hdcp_version(struct mtk_dp *mtk_dp, bool only_hdcp1x)
 {
 	if (!only_hdcp1x && dp_tx_hdcp2_support(&mtk_dp->hdcp_info))
@@ -2000,13 +2022,26 @@ void mtk_dp_check_hdcp_version(struct mtk_dp *mtk_dp, bool only_hdcp1x)
 	if (dp_tx_hdcp1x_support(&mtk_dp->hdcp_info))
 		return;
 
-	if (tee_add_device(&mtk_dp->hdcp_info, HDCP_NONE) != RET_SUCCESS)
+	if (tee_add_device(&mtk_dp->hdcp_info, HDCP_NONE) != RET_SUCCESS) {
+		/*
+		 * Keep the enable flags in sync with the TEE client state:
+		 * dp_tx_hdcp2_support()/dp_tx_hdcp1x_support() above clear
+		 * their own flags on failure, but on this fallback path
+		 * hdcp2_info.enable may still be set from an earlier probe.
+		 * Leaving it set while the client is gone would make a later
+		 * disable commit dereference a freed TEE client.
+		 */
+		mtk_dp->hdcp_info.hdcp2_info.enable = false;
+		mtk_dp->hdcp_info.hdcp1x_info.enable = false;
 		mtk_dp->hdcp_info.auth_status = AUTH_FAIL;
+	}
 }
 
 static void mtk_dp_check_sink_esi(struct mtk_dp *mtk_dp)
 {
 	u8 clear_cp_irq = BIT(2);
+
+	guard(mutex)(&mtk_dp->hdcp_mutex);
 
 	if (mtk_dp->hdcp_info.hdcp2_info.enable) {
 		dp_tx_hdcp2_irq(&mtk_dp->hdcp_info);
@@ -2044,6 +2079,8 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return;
+
+	guard(mutex)(&mtk_dp->hdcp_mutex);
 
 	if (mtk_dp->hdcp_info.auth_status == AUTH_PREPARE) {
 		mtk_dp_check_hdcp_version(mtk_dp, false);
@@ -2098,6 +2135,8 @@ static void mtk_dp_hdcp_prop_work(struct work_struct *work)
 
 	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
 
+	guard(mutex)(&mtk_dp->hdcp_mutex);
+
 	if (mtk_dp->hdcp_info.content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
 		mtk_dp->hdcp_info.content_protection =
 		(mtk_dp->hdcp_info.auth_status == AUTH_PASS) ? DRM_MODE_CONTENT_PROTECTION_ENABLED :
@@ -2118,10 +2157,13 @@ static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector
 {
 	unsigned int hdcp_content_type = state->hdcp_content_type;
 	unsigned int content_protection = state->content_protection;
+	struct task_struct *cp_irq_thread = NULL;
 
 	dev_dbg(mtk_dp->dev, "CP type and protection, atomic: %d, %d, driver:%d, %d\n",
 		hdcp_content_type, content_protection,
 		mtk_dp->hdcp_info.hdcp_content_type, mtk_dp->hdcp_info.content_protection);
+
+	mutex_lock(&mtk_dp->hdcp_mutex);
 
 	if ((content_protection == DRM_MODE_CONTENT_PROTECTION_UNDESIRED &&
 	     mtk_dp->hdcp_info.content_protection == DRM_MODE_CONTENT_PROTECTION_ENABLED) ||
@@ -2131,9 +2173,11 @@ static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector
 
 		dev_dbg(mtk_dp->dev, "disable HDCP\n");
 		if (mtk_dp->hdcp_info.hdcp2_info.enable) {
-			if (mtk_dp->hdcp_info.auth_status == AUTH_PASS)
-				kthread_stop(mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread);
-			dp_tx_hdcp2_set_start_auth(&mtk_dp->hdcp_info, false);
+			if (mtk_dp->hdcp_info.auth_status == AUTH_PASS) {
+				cp_irq_thread = mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread;
+				mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread = NULL;
+			}
+			mtk_dp_hdcp_disable(&mtk_dp->hdcp_info);
 		} else if (mtk_dp->hdcp_info.hdcp1x_info.enable) {
 			dp_tx_hdcp1x_set_start_auth(&mtk_dp->hdcp_info, false);
 		}
@@ -2142,9 +2186,20 @@ static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector
 						   mtk_dp->hdcp_info.content_protection);
 	}
 
+	mutex_unlock(&mtk_dp->hdcp_mutex);
+
+	/*
+	 * Stop the CP_IRQ kthread outside of hdcp_mutex: the thread itself
+	 * takes hdcp_mutex to serialize against the HDCP worker, so stopping
+	 * it with the mutex held would deadlock.
+	 */
+	if (cp_irq_thread)
+		kthread_stop(cp_irq_thread);
+
 	if (content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED ||
 	    (hdcp_content_type != mtk_dp->hdcp_info.hdcp_content_type &&
 		 content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)) {
+		mutex_lock(&mtk_dp->hdcp_mutex);
 		mtk_dp->hdcp_info.content_protection = content_protection;
 		mtk_dp->hdcp_info.hdcp_content_type = hdcp_content_type;
 		mtk_dp->hdcp_info.hdcp2_info.stream_id_type = hdcp_content_type;
@@ -2157,6 +2212,7 @@ static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector
 			queue_delayed_work(mtk_dp->hdcp_workqueue,
 					   &mtk_dp->prop_work, msecs_to_jiffies(2000));
 		}
+		mutex_unlock(&mtk_dp->hdcp_mutex);
 	}
 }
 
@@ -2568,7 +2624,15 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 			   DP_PWR_STATE_BANDGAP_TPLL_LANE,
 			   DP_PWR_STATE_MASK);
-	connector_state = drm_atomic_get_connector_state(old_state->base.state, mtk_dp->conn);
+	/*
+	 * The commit tail may run asynchronously after the ioctl returned,
+	 * so the state's acquire_ctx may be gone; only use the non-locking
+	 * getters here.
+	 */
+	connector_state = drm_atomic_get_new_connector_state(old_state->base.state,
+							     mtk_dp->conn);
+	if (!connector_state)
+		connector_state = mtk_dp->conn->state;
 
 	mtk_dp_aux_panel_poweron(mtk_dp, true);
 
@@ -2618,15 +2682,27 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_state)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+	struct task_struct *cp_irq_thread = NULL;
+
+	mutex_lock(&mtk_dp->hdcp_mutex);
 
 	if (mtk_dp->hdcp_info.hdcp2_info.enable) {
-		if (mtk_dp->hdcp_info.auth_status == AUTH_PASS)
-			kthread_stop(mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread);
-		dp_tx_hdcp2_set_start_auth(&mtk_dp->hdcp_info, false);
+		if (mtk_dp->hdcp_info.auth_status == AUTH_PASS) {
+			cp_irq_thread = mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread;
+			mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread = NULL;
+		}
+		mtk_dp_hdcp_disable(&mtk_dp->hdcp_info);
 	} else if (mtk_dp->hdcp_info.hdcp1x_info.enable) {
 		dp_tx_hdcp1x_set_start_auth(&mtk_dp->hdcp_info, false);
 	}
 
+	mutex_unlock(&mtk_dp->hdcp_mutex);
+
+	/* Stop the CP_IRQ kthread outside of hdcp_mutex to avoid deadlock. */
+	if (cp_irq_thread)
+		kthread_stop(cp_irq_thread);
+
+	mutex_lock(&mtk_dp->hdcp_mutex);
 	if (mtk_dp->hdcp_info.content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
 		mtk_dp->hdcp_info.content_protection = DRM_MODE_CONTENT_PROTECTION_DESIRED;
 		dev_info(mtk_dp->dev, "update CP, content protection: %d\n",
@@ -2634,6 +2710,7 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 		drm_hdcp_update_content_protection(mtk_dp->conn,
 						   mtk_dp->hdcp_info.content_protection);
 	}
+	mutex_unlock(&mtk_dp->hdcp_mutex);
 
 	mtk_dp->enabled = false;
 	mtk_dp_update_plugged_status(mtk_dp);
@@ -2963,6 +3040,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	mtk_dp->dev = dev;
 	mtk_dp->data = (struct mtk_dp_data *)of_device_get_match_data(dev);
+	mutex_init(&mtk_dp->hdcp_mutex);
 
 	ret = mtk_dp_dt_parse(mtk_dp, pdev);
 	if (ret)
@@ -3086,6 +3164,23 @@ static int mtk_dp_probe(struct platform_device *pdev)
 static void mtk_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
+	struct task_struct *cp_irq_thread = NULL;
+
+	/* Tear down async HDCP users before the devm-allocated mtk_dp goes away. */
+	mutex_lock(&mtk_dp->hdcp_mutex);
+	cp_irq_thread = mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread;
+	mtk_dp->hdcp_info.hdcp2_info.cp_irq_thread = NULL;
+	mtk_dp->hdcp_info.hdcp2_info.enable = false;
+	mtk_dp->hdcp_info.hdcp1x_info.enable = false;
+	mutex_unlock(&mtk_dp->hdcp_mutex);
+	if (cp_irq_thread)
+		kthread_stop(cp_irq_thread);
+	cancel_delayed_work_sync(&mtk_dp->prop_work);
+	if (mtk_dp->hdcp_workqueue) {
+		cancel_work_sync(&mtk_dp->hdcp_work);
+		destroy_workqueue(mtk_dp->hdcp_workqueue);
+		mtk_dp->hdcp_workqueue = NULL;
+	}
 
 	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);

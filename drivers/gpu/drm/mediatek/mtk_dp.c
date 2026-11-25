@@ -2830,6 +2830,15 @@ static void mtk_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
 
+	/*
+	 * Quiesce the HPD IRQ (and its thread) before cancelling the debounce
+	 * timer: the IRQ is devm-managed and stays live until after remove,
+	 * so an HPD fall could re-arm the timer after it was cancelled and
+	 * fire it on the freed struct mtk_dp.
+	 */
+	if (mtk_dp->data->bridge_type != DRM_MODE_CONNECTOR_eDP)
+		disable_irq(mtk_dp->irq);
+
 	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
 	if (mtk_dp->data->bridge_type != DRM_MODE_CONNECTOR_eDP)

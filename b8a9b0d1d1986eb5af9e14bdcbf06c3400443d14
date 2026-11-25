@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec9cad7_1d068ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2026-11-25T12:16:48Z",
+      "side": 1,
+      "message": "if this is a cherry-pick https://crrev.com/c/8855313 please abandon this cl, wait for the other cl to land and then cherry-pick it.\n\nThe reason is that this way they will share the same change-id and gerrit will be able to match them as cherry-picks. You will also don\u0027t have to fix the code in two different places and benefit from the rubber-stamper bot.",
+      "revId": "b8a9b0d1d1986eb5af9e14bdcbf06c3400443d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

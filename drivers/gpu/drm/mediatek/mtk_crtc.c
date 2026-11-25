@@ -848,23 +848,48 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		if (!cmdq_handle) {
 			DRM_ERROR("mtk_crtc %d failed to kzalloc secure cmdq packet\n",
 				  drm_crtc_index(&mtk_crtc->base));
-			return;
+			goto flush_failed;
 		}
 		if (mtk_drm_cmdq_pkt_create(&mtk_crtc->sec_cmdq_client,
 					    cmdq_handle, PAGE_SIZE) < 0) {
 			DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet\n",
 				  drm_crtc_index(&mtk_crtc->base));
-			return;
+			goto flush_failed;
 		}
 		if (cmdq_sec_pkt_alloc_sec_data(cmdq_handle) < 0) {
 			DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet data\n",
 				  drm_crtc_index(&mtk_crtc->base));
-			return;
+			goto flush_failed;
 		}
 
 		cmdq_client = mtk_crtc->sec_cmdq_client;
 	} else if (mtk_crtc->cmdq_client.chan) {
-		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
+		if (mbox_flush(mtk_crtc->cmdq_client.chan, 2000)) {
+			/*
+			 * The GCE thread is still busy executing the current
+			 * packet. Rewriting it now would let the hardware
+			 * fetch a torn instruction stream, so drop this update
+			 * and keep the pending flags for the next commit.
+			 */
+			DRM_ERROR("mtk_crtc %d flush mbox failed\n",
+				  drm_crtc_index(&mtk_crtc->base));
+			for (i = 0; i < mtk_crtc->layer_nr; i++) {
+				struct drm_plane *plane = &mtk_crtc->planes[i];
+				struct mtk_plane_state *plane_state;
+
+				plane_state = to_mtk_plane_state(plane->state);
+				if (plane_state->pending.config) {
+					plane_state->pending.config = false;
+					plane_state->pending.dirty = true;
+				} else if (plane_state->pending.async_config) {
+					plane_state->pending.async_config = false;
+					plane_state->pending.async_dirty = true;
+				}
+			}
+			mtk_crtc->pending_planes = false;
+			mtk_crtc->pending_async_planes = false;
+			goto flush_failed;
+		}
 		mtk_crtc->cmdq_handle.cmd_buf_size = 0;
 
 		cmdq_client =  mtk_crtc->cmdq_client;
@@ -894,6 +919,9 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		mbox_send_message(cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(cmdq_client.chan, 0);
 	}
+#endif
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+flush_failed:
 #endif
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = false;

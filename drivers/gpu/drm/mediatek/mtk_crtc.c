@@ -792,8 +792,9 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	struct cmdq_client cmdq_client;
-	struct cmdq_pkt *cmdq_handle;
+	struct mbox_chan *chan = NULL;
+	struct cmdq_pkt *cmdq_handle = NULL;
+	int ret;
 #endif
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
@@ -806,6 +807,28 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = true;
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	/*
+	 * Get a writable packet before touching any pending state, or drop the update: the
+	 * planes stay dirty and no vblank event is armed for a config that never reaches HW.
+	 */
+	if (mtk_crtc->sec_on) {
+		cmdq_handle = mtk_crtc_create_sec_pkt(mtk_crtc);
+		if (!cmdq_handle)
+			goto update_config_out;
+		chan = mtk_crtc->sec_cmdq_client.chan;
+	} else if (mtk_crtc->cmdq_client.chan) {
+		ret = mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
+		if (ret) {
+			DRM_ERROR("mtk_crtc %d flush mbox failed: %d\n", drm_crtc_index(crtc), ret);
+			goto update_config_out;
+		}
+		mtk_crtc->cmdq_handle.cmd_buf_size = 0;
+		cmdq_handle = &mtk_crtc->cmdq_handle;
+		chan = mtk_crtc->cmdq_client.chan;
+	}
+#endif
 
 	if (needs_vblank)
 		mtk_crtc->pending_needs_vblank = true;
@@ -836,42 +859,14 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		mtk_mutex_release(mtk_crtc->mutex);
 	}
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	if (mtk_crtc->sec_on) {
-		cmdq_handle = kzalloc(sizeof(*cmdq_handle), GFP_KERNEL);
-		if (!cmdq_handle) {
-			DRM_ERROR("mtk_crtc %d failed to kzalloc secure cmdq packet\n",
-				  drm_crtc_index(&mtk_crtc->base));
-			return;
-		}
-		if (mtk_drm_cmdq_pkt_create(&mtk_crtc->sec_cmdq_client,
-					    cmdq_handle, PAGE_SIZE) < 0) {
-			DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet\n",
-				  drm_crtc_index(&mtk_crtc->base));
-			return;
-		}
-		if (cmdq_sec_pkt_alloc_sec_data(cmdq_handle) < 0) {
-			DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet data\n",
-				  drm_crtc_index(&mtk_crtc->base));
-			return;
-		}
-
-		cmdq_client = mtk_crtc->sec_cmdq_client;
-	} else if (mtk_crtc->cmdq_client.chan) {
-		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
-		mtk_crtc->cmdq_handle.cmd_buf_size = 0;
-
-		cmdq_client =  mtk_crtc->cmdq_client;
-		cmdq_handle = &mtk_crtc->cmdq_handle;
-	}
-
-	if (cmdq_client.chan) {
+	if (chan) {
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
 		if (mtk_crtc->sec_on)
 			cmdq_sec_insert_backup_cookie(cmdq_handle);
 		cmdq_pkt_finalize(cmdq_handle);
-		dma_sync_single_for_device(cmdq_client.chan->mbox->dev,
+		dma_sync_single_for_device(chan->mbox->dev,
 					   cmdq_handle->pa_base,
 					   cmdq_handle->cmd_buf_size,
 					   DMA_TO_DEVICE);
@@ -884,9 +879,11 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
-		mbox_send_message(cmdq_client.chan, cmdq_handle);
-		mbox_client_txdone(cmdq_client.chan, 0);
+		mbox_send_message(chan, cmdq_handle);
+		mbox_client_txdone(chan, 0);
 	}
+
+update_config_out:
 #endif
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	mtk_crtc->config_updating = false;

@@ -16,6 +16,24 @@
       "message": "This code is upstream\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/media/pci/intel/ipu6/ipu6-fw-com.c#n359\n\nPlease send there for review and pick as FROMGIT or FROMLIST",
       "revId": "099f5ff9d57ea42843b91f078a7e26cd3e72c3f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e8f369_cb1e1177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077845
+      },
+      "writtenOn": "2026-11-25T06:54:36Z",
+      "side": 1,
+      "message": "Agreed — this patch has already been sent upstream for review on the linux-media list (separate from this CL): \"CHROMIUM: media: ipu6: fw-com: fix send-queue write-index double-fetch\" → sent as a plain upstream patch, currently under review by Sakari Ailus. Once it\u0027s accepted/merged upstream, I\u0027ll convert this CL to FROMGIT (cherry-pick of the upstream SHA) or FROMLIST with the LKML link, rather than carrying it here as a standalone CHROMIUM patch. Will follow up on this CL once the upstream thread resolves.",
+      "parentUuid": "597b83bb_1f8924ce",
+      "revId": "099f5ff9d57ea42843b91f078a7e26cd3e72c3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,31 @@
       },
       "revId": "ce4e0857de7fcaff603e7ed0b46b76916f4e356a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1bfb6c_88217ee6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-25T08:48:12Z",
+      "side": 1,
+      "message": "Agreed, but the change grows quite a bit if we want to describe all connected devices, and especially the ports are connected differently on Rauru, Hylia, and Navi, which needs a careful review.\n\nHere\u0027s a proposed update in PS2:\n\n- **Hylia** (2 Type-C + 2 Type-A):\n  - Port 1: USB-C0, Port 2: USB-C1 (shares SS port@1 with anx7625), Port 3: USB-A0, Port 4: USB-A1, Port 5: BT\n- **Navi** (2 Type-C + 1 Type-A):\n  - Port 1: USB-C1, Port 2: USB-C0 (shares SS port@1 with anx7625), Port 3: USB-A0, Port 4: unused, Port 5: BT\n- **Rauru (rev0)** (2 Type-C + 2 Type-A):\n  - Port 1: USB-A0, Port 2: USB-C1, Port 3: USB-C0, Port 4: USB-A1, Port 5: BT\n\nLLM also verified on Hylia that without this, external USB 2.0 devices behind the hub get marked `removable\u003dfixed` (`CROS_USB_LOCATION\u003dinternal`), and with PS2 they now report `hotplug` / `removable` / `external` cleanly.",
+      "parentUuid": "ff1721db_2398bbfd",
+      "range": {
+        "startLine": 1379,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 3
+      },
+      "isAi": true,
+      "revId": "ce4e0857de7fcaff603e7ed0b46b76916f4e356a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

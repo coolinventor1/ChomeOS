@@ -190,6 +190,7 @@ struct mtk_dp {
 	u8 connector_eld[MAX_ELD_BYTES];
 	bool need_debounce;
 	struct timer_list debounce_timer;
+	int irq;
 };
 
 enum mtk_dp_sdp_type {
@@ -2982,6 +2983,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	mtk_dp_aux_init(mtk_dp);
 
+	mtk_dp->irq = irq_num;
 	ret = devm_request_threaded_irq(dev, irq_num, mtk_dp_hpd_event,
 					mtk_dp_hpd_event_thread,
 					IRQ_TYPE_LEVEL_HIGH, dev_name(dev),
@@ -3048,6 +3050,14 @@ static int mtk_dp_probe(struct platform_device *pdev)
 static int mtk_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
+
+	/*
+	 * Quiesce the HPD IRQ (and its thread) before cancelling the debounce
+	 * timer: the IRQ is devm-managed and stays live until after remove,
+	 * so an HPD fall could re-arm the timer after it was cancelled and
+	 * fire it on the freed struct mtk_dp.
+	 */
+	disable_irq(mtk_dp->irq);
 
 	platform_device_unregister(mtk_dp->phy_dev);
 

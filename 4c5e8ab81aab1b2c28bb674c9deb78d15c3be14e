@@ -68,6 +68,24 @@
       "parentUuid": "701bb285_a2c373ad",
       "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e8ab27_45c9234b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-11-25T15:43:32Z",
+      "side": 1,
+      "message": "\u003e Re-applying those few config writes on resume is safe even if the values were already kept, and makes sure they are restored if lost.\n\nSure, agreed.",
+      "parentUuid": "37bdccc9_316d65f5",
+      "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -47,6 +47,30 @@
       "isAi": true,
       "revId": "ce4e0857de7fcaff603e7ed0b46b76916f4e356a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2668a868_373741b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-25T08:51:31Z",
+      "side": 1,
+      "message": "If size is a concern, I suggest adding more CLs on top of this one, and keep this one a pure move.",
+      "parentUuid": "7a1bfb6c_88217ee6",
+      "range": {
+        "startLine": 1379,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 3
+      },
+      "revId": "ce4e0857de7fcaff603e7ed0b46b76916f4e356a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

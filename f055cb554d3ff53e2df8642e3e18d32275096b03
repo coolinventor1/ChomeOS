@@ -16,6 +16,24 @@
       "message": "nit: you can remove this and close the upstream task since the patches have already landed upstream.",
       "revId": "f055cb554d3ff53e2df8642e3e18d32275096b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de88c98_5350252d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4672132
+      },
+      "writtenOn": "2026-11-25T02:54:47Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "5d379bae_75c34f42",
+      "revId": "f055cb554d3ff53e2df8642e3e18d32275096b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

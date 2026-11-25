@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1721db_2398bbfd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-25T06:20:52Z",
+      "side": 1,
+      "message": "Please also add the other hub and all ports under the hub. If any directly connected device or OF graph connection under a hub (including root hub) is present, then the kernel will treat any missing ports / devices as the port is unused. Not sure what the implication is but I think it\u0027s not too good. At least in sysfs it will show up as unused, and LLM also mentioned that it will not look for companion ports / hubs.",
+      "range": {
+        "startLine": 1379,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 3
+      },
+      "revId": "ce4e0857de7fcaff603e7ed0b46b76916f4e356a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

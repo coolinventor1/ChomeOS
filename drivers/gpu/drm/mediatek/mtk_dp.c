@@ -123,6 +123,7 @@ struct mtk_dp {
 	struct phy *phy;
 	struct regmap *regs;
 	struct timer_list debounce_timer;
+	int irq;
 
 	/* For audio */
 	bool audio_enable;
@@ -2526,6 +2527,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	spin_lock_init(&mtk_dp->irq_thread_lock);
 
+	mtk_dp->irq = irq_num;
 	ret = devm_request_threaded_irq(dev, irq_num, mtk_dp_hpd_event,
 					mtk_dp_hpd_event_thread,
 					IRQ_TYPE_LEVEL_HIGH, dev_name(dev),
@@ -2586,6 +2588,14 @@ static int mtk_dp_probe(struct platform_device *pdev)
 static void mtk_dp_remove(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp = platform_get_drvdata(pdev);
+
+	/*
+	 * Quiesce the HPD IRQ (and its thread) before cancelling the debounce
+	 * timer: the IRQ is devm-managed and stays live until after remove,
+	 * so an HPD fall could re-arm the timer after it was cancelled and
+	 * fire it on the freed struct mtk_dp.
+	 */
+	disable_irq(mtk_dp->irq);
 
 	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);

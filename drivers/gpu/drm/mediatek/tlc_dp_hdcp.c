@@ -119,7 +119,6 @@ int tee_add_device(struct mtk_hdcp_info *hdcp_info, u32 version)
 
 	dp_tee_priv = kzalloc(sizeof(*dp_tee_priv), GFP_KERNEL);
 	if (!dp_tee_priv) {
-		kfree(dp_tee_priv);
 		TLCERR("%s: tee_alloc_memory failed\n", __func__);
 		return -ENOMEM;
 	}
@@ -129,9 +128,11 @@ int tee_add_device(struct mtk_hdcp_info *hdcp_info, u32 version)
 	dp_tee_priv->ctx = tee_client_open_context(NULL, dp_tee_match, NULL, NULL);
 	if (IS_ERR(dp_tee_priv->ctx)) {
 		if (PTR_ERR(dp_tee_priv->ctx) == -ENOENT) {
+			hdcp_info->g_dp_tee_priv = NULL;
 			kfree(dp_tee_priv);
 			return -EPROBE_DEFER;
 		}
+		hdcp_info->g_dp_tee_priv = NULL;
 		kfree(dp_tee_priv);
 		TLCERR("%s: tee_client_open_context failed\n", __func__);
 		return PTR_ERR(dp_tee_priv->ctx);
@@ -145,7 +146,7 @@ int tee_add_device(struct mtk_hdcp_info *hdcp_info, u32 version)
 
 	rc = tee_client_open_session(dp_tee_priv->ctx, &sess_arg, NULL);
 	if (rc < 0 || sess_arg.ret != 0) {
-		kfree(dp_tee_priv);
+		hdcp_info->g_dp_tee_priv = NULL;
 		TLCERR("tee_client_open_session failed, err=%x\n", sess_arg.ret);
 		rc = -EINVAL;
 		goto out_tee_session;
@@ -156,7 +157,7 @@ int tee_add_device(struct mtk_hdcp_info *hdcp_info, u32 version)
 	dp_tee_priv->shm = tee_shm_alloc_kernel_buf(dp_tee_priv->ctx, MAX_COMMAND_SIZE
 	 + MAX_RESPONSE_SIZE);
 	if (IS_ERR(dp_tee_priv->shm)) {
-		kfree(dp_tee_priv);
+		hdcp_info->g_dp_tee_priv = NULL;
 		TLCERR("%s: tee_shm_alloc_kernel_buf failed\n", __func__);
 		rc = -ENOMEM;
 		goto out_shm_alloc;
@@ -187,6 +188,8 @@ out_shm_alloc:
 out_tee_session:
 	tee_client_close_context(dp_tee_priv->ctx);
 
+	kfree(dp_tee_priv);
+
 	return rc;
 }
 
@@ -194,12 +197,15 @@ void tee_remove_device(struct mtk_hdcp_info *hdcp_info)
 {
 	int rc;
 	struct dp_tee_private *dp_tee_priv = hdcp_info->g_dp_tee_priv;
-	struct tci_t *tci = (struct tci_t *)dp_tee_priv->shm->kaddr;
+	struct tci_t *tci;
 
-	if (!hdcp_info->g_init)
+	if (!hdcp_info->g_init || !dp_tee_priv)
 		return;
 
+	tci = (struct tci_t *)dp_tee_priv->shm->kaddr;
+
 	hdcp_info->g_init = false;
+	hdcp_info->g_dp_tee_priv = NULL;
 	memset(tci, 0, TCI_LENGTH);
 	tci->command_id = CMD_DEVICE_REMOVE;
 	rc = dp_tee_op_send(dp_tee_priv, TCI_LENGTH, CMD_DEVICE_REMOVE);
@@ -262,7 +268,12 @@ int tee_hdcp_enable_encrypt(struct mtk_hdcp_info *hdcp_info, bool enable, u8 ver
 {
 	int rc;
 	struct dp_tee_private *dp_tee_priv = hdcp_info->g_dp_tee_priv;
-	struct tci_t *tci = (struct tci_t *)dp_tee_priv->shm->kaddr;
+	struct tci_t *tci;
+
+	if (!dp_tee_priv)
+		return -ENODEV;
+
+	tci = (struct tci_t *)dp_tee_priv->shm->kaddr;
 
 	/* Copy parameters */
 	tci->command_id = CMD_ENABLE_ENCRYPT;
@@ -288,7 +299,12 @@ int tee_hdcp1x_soft_rst(struct mtk_hdcp_info *hdcp_info)
 {
 	int rc;
 	struct dp_tee_private *dp_tee_priv = hdcp_info->g_dp_tee_priv;
-	struct tci_t *tci = (struct tci_t *)dp_tee_priv->shm->kaddr;
+	struct tci_t *tci;
+
+	if (!dp_tee_priv)
+		return -ENODEV;
+
+	tci = (struct tci_t *)dp_tee_priv->shm->kaddr;
 
 	/* Copy parameters */
 	tci->command_id = CMD_WRITE_VAL;

@@ -166,6 +166,32 @@ static void mtk_drm_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 	kfree(pkt->va_base);
 	kfree(pkt->sec_data);
 }
+
+static struct cmdq_pkt *mtk_crtc_create_sec_pkt(struct mtk_crtc *mtk_crtc)
+{
+	struct cmdq_pkt *pkt;
+
+	pkt = kzalloc(sizeof(*pkt), GFP_KERNEL);
+	if (!pkt)
+		goto err;
+
+	if (mtk_drm_cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, pkt, PAGE_SIZE) < 0)
+		goto err_free_pkt;
+
+	if (cmdq_sec_pkt_alloc_sec_data(pkt) < 0)
+		goto err_destroy_pkt;
+
+	return pkt;
+
+err_destroy_pkt:
+	mtk_drm_cmdq_pkt_destroy(pkt);
+err_free_pkt:
+	kfree(pkt);
+err:
+	DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet\n",
+		  drm_crtc_index(&mtk_crtc->base));
+	return NULL;
+}
 #endif
 
 void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
@@ -175,6 +201,7 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 	struct mtk_ddp_comp *ddp_first_comp;
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct cmdq_pkt *cmdq_handle;
+	int ret;
 
 	mutex_lock(&mtk_crtc->hw_lock);
 
@@ -188,22 +215,9 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 		goto err;
 	}
 
-	cmdq_handle = kzalloc(sizeof(*cmdq_handle), GFP_KERNEL);
-	if (!cmdq_handle){
-		DRM_ERROR("mtk_crtc %d failed to kzalloc secure cmdq packet\n",
-			  drm_crtc_index(&mtk_crtc->base));
-		return;
-	}
-	if (mtk_drm_cmdq_pkt_create(&mtk_crtc->sec_cmdq_client, cmdq_handle, PAGE_SIZE) < 0) {
-		DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet\n",
-			  drm_crtc_index(&mtk_crtc->base));
-		return;
-	}
-	if (cmdq_sec_pkt_alloc_sec_data(cmdq_handle) < 0) {
-		DRM_ERROR("mtk_crtc %d failed to create secure cmdq packet data\n",
-			  drm_crtc_index(&mtk_crtc->base));
-		return;
-	}
+	cmdq_handle = mtk_crtc_create_sec_pkt(mtk_crtc);
+	if (!cmdq_handle)
+		goto err;
 
 	/*
 	 * Secure path only support DL mode, so we just wait
@@ -233,7 +247,15 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 				   DMA_TO_DEVICE);
 
 	mtk_crtc->sec_cmdq_working = true;
-	mbox_send_message(mtk_crtc->sec_cmdq_client.chan, cmdq_handle);
+	ret = mbox_send_message(mtk_crtc->sec_cmdq_client.chan, cmdq_handle);
+	if (ret < 0) {
+		DRM_ERROR("mtk_crtc %d failed to send secure cmdq packet: %d\n",
+			  drm_crtc_index(crtc), ret);
+		mtk_crtc->sec_cmdq_working = false;
+		mtk_drm_cmdq_pkt_destroy(cmdq_handle);
+		kfree(cmdq_handle);
+		goto err;
+	}
 	mbox_client_txdone(mtk_crtc->sec_cmdq_client.chan, 0);
 
 	// Wait for sec state to be disabled by cmdq
@@ -285,8 +307,8 @@ static void mtk_crtc_plane_switch_sec_state(struct drm_crtc *crtc,
 	if (plane_num == 0)
 		return;
 
-	/* If only the cursor is updated, not switching secure state */
-	if (plane_num == 1 && cursor_update)
+	/* If only a non-secure cursor is updated, not switching secure state */
+	if (plane_num == 1 && cursor_update && !sec_on)
 		return;
 
 	if (!sec_on) {
@@ -463,28 +485,28 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 }
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
-static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
+static void ddp_cmdq_cb_work(struct mtk_crtc *mtk_crtc, void *mssg, bool is_secure)
 {
 	struct cmdq_cb_data *data = mssg;
-	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
-	struct mtk_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 	struct mtk_crtc_state *state;
 	unsigned int i;
 	unsigned long flags;
-	bool is_secure = (data->pkt && data->pkt->sec_data);
+
+	/* Only one-shot secure packets are owned by the callback */
+	if (is_secure) {
+		mtk_drm_cmdq_pkt_destroy(data->pkt);
+		kfree(data->pkt);
+	}
 
 	if (data->sta < 0) {
 		if (is_secure) {
-			mtk_drm_cmdq_pkt_destroy(data->pkt);
-			kfree(data->pkt);
+			spin_lock_irqsave(&mtk_crtc->config_lock, flags);
+			mtk_crtc->sec_cmdq_working = false;
+			spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
+			wake_up(&mtk_crtc->sec_cb_blocking_queue);
 		}
 		return;
 	}
-
-	if (!is_secure)
-		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
-	else
-		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -525,17 +547,29 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		wake_up(&mtk_crtc->sec_cb_blocking_queue);
 	}
 
-	if (is_secure) {
-		mtk_drm_cmdq_pkt_destroy(data->pkt);
-		kfree(data->pkt);
-	}
-
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
 ddp_cmdq_cb_out:
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
+}
+
+/* Resolve mtk_crtc from the channel, never from the packet's sec_data */
+static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
+{
+	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
+	struct mtk_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
+
+	ddp_cmdq_cb_work(mtk_crtc, mssg, false);
+}
+
+static void ddp_sec_cmdq_cb(struct mbox_client *cl, void *mssg)
+{
+	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
+	struct mtk_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, sec_cmdq_client);
+
+	ddp_cmdq_cb_work(mtk_crtc, mssg, true);
 }
 #endif
 
@@ -1008,8 +1042,18 @@ static int mtk_crtc_verify_crc_source(struct drm_crtc *crtc, const char *src,
 int mtk_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
 			 struct mtk_plane_state *state)
 {
+	struct drm_framebuffer *fb = state->base.fb;
 	unsigned int local_layer;
 	struct mtk_ddp_comp *comp;
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	bool has_sec_chan = !!to_mtk_crtc(crtc)->sec_cmdq_client.chan;
+#else
+	bool has_sec_chan = false;
+#endif
+
+	/* A secure fb can only be programmed through the secure GCE channel */
+	if (fb && mtk_plane_fb_is_secure(fb) && !has_sec_chan)
+		return -EINVAL;
 
 	comp = mtk_ddp_comp_for_plane(crtc, plane, &local_layer);
 	if (comp)
@@ -1431,7 +1475,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, const unsigned int *path,
 		mtk_crtc->sec_cmdq_client.client.dev = mtk_crtc->mmsys_dev;
 		mtk_crtc->sec_cmdq_client.client.tx_block = false;
 		mtk_crtc->sec_cmdq_client.client.knows_txdone = true;
-		mtk_crtc->sec_cmdq_client.client.rx_callback = ddp_cmdq_cb;
+		mtk_crtc->sec_cmdq_client.client.rx_callback = ddp_sec_cmdq_cb;
 		mtk_crtc->sec_cmdq_client.chan =
 				mbox_request_channel(&mtk_crtc->sec_cmdq_client.client, i + 1);
 		if (IS_ERR(mtk_crtc->sec_cmdq_client.chan)) {

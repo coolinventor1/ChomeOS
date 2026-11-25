@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5cacdc_d76fa354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-11-25T05:19:22Z",
+      "side": 1,
+      "message": "Would it make sense for this to wait for for the next merge window (the week of Nov 30th)?\n\nhttps://developers.google.com/chromeos/software/kernel-branch-merge-control",
+      "revId": "894e46df79712b91586f6bc78b7072cc6443b217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

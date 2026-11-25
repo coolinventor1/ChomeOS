@@ -16,6 +16,23 @@
       "message": "- CL 1 (LPM ordering + restore gl9763e_hw_setting() on resume) is a pure bug fix with no power trade-offs.\n- CL 2 (disable .allow_runtime_pm and D3cold) changes active-idle power policy: on taniks-rev3, S0ix sleep residency is preserved (SLP_S0 8.65s/10s vs 8.92s stock) and organic PCIe AER Replay Timer Timeouts drop to 0 across 1,000 stress cycles (stock hits Timeout+ in 500 cycles across all D3hot configs), but screen-on active idle stays at PC3 instead of PC6/PC8 since Alder Lake requires endpoint D3hot for PC6/PC8.\n\nKeeping them separate CL1\u00262, while CL 2 can be , tuned, or reverted independently if needed. PTAL..",
       "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701bb285_a2c373ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3498113
+      },
+      "writtenOn": "2026-11-25T11:37:01Z",
+      "side": 1,
+      "message": "Looks good.\n\nI haven\u0027t checked GL9763E datasheet for persistence of register values through a suspend/resume sequence to understand if `gl9763e_hw_setting()` needs to be reapplied but I trust you did.\n\nI had a look at the mainline and the implementation contains the same flaw you fixed here. What do you think about sending the patch to LKML?",
+      "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

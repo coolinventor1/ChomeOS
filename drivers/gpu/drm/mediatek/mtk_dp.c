@@ -2000,8 +2000,16 @@ void mtk_dp_check_hdcp_version(struct mtk_dp *mtk_dp, bool only_hdcp1x)
 	if (dp_tx_hdcp1x_support(&mtk_dp->hdcp_info))
 		return;
 
-	if (tee_add_device(&mtk_dp->hdcp_info, HDCP_NONE) != RET_SUCCESS)
+	if (tee_add_device(&mtk_dp->hdcp_info, HDCP_NONE) != RET_SUCCESS) {
+		/*
+		 * The TEE client is gone. Clear both enable flags, as the
+		 * hdcp1x/hdcp2 support probes do on their own add failures,
+		 * so that no enable-gated path calls into the TEE helpers.
+		 */
+		mtk_dp->hdcp_info.hdcp1x_info.enable = false;
+		mtk_dp->hdcp_info.hdcp2_info.enable = false;
 		mtk_dp->hdcp_info.auth_status = AUTH_FAIL;
+	}
 }
 
 static void mtk_dp_check_sink_esi(struct mtk_dp *mtk_dp)

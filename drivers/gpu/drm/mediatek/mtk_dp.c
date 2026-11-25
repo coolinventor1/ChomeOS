@@ -2016,12 +2016,14 @@ static void mtk_dp_check_sink_esi(struct mtk_dp *mtk_dp)
 {
 	u8 clear_cp_irq = BIT(2);
 
+	mutex_lock(&mtk_dp->hdcp_mutex);
 	if (mtk_dp->hdcp_info.hdcp2_info.enable) {
 		dp_tx_hdcp2_irq(&mtk_dp->hdcp_info);
 		drm_dp_dpcd_write(&mtk_dp->aux,
 				  DP_DEVICE_SERVICE_IRQ_VECTOR, &clear_cp_irq, 0x1);
 	}
 	/*hdcp 1.x do not need irq*/
+	mutex_unlock(&mtk_dp->hdcp_mutex);
 }
 
 static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
@@ -2052,6 +2054,8 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return;
+
+	mutex_lock(&mtk_dp->hdcp_mutex);
 
 	if (mtk_dp->hdcp_info.auth_status == AUTH_PREPARE) {
 		mtk_dp_check_hdcp_version(mtk_dp, false);
@@ -2085,7 +2089,22 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 		if (mtk_dp->hdcp_info.hdcp1x_info.enable &&
 		    mtk_dp->hdcp_info.hdcp_content_type != DRM_MODE_HDCP_CONTENT_TYPE1)
 			dp_tx_hdcp1x_fsm(&mtk_dp->hdcp_info);
+
+		/*
+		 * Drop the lock between FSM steps. The FSM waits for flags
+		 * such as read_h_prime, which the HPD IRQ thread sets under
+		 * this lock when the sink raises CP_IRQ; holding the lock for
+		 * the whole run would make every such wait time out.
+		 * Authentication can also take seconds, and disable paths
+		 * should not wait for all of it. The loop condition is
+		 * re-checked under the lock, so hdcp_work stops once HDCP has
+		 * been turned off.
+		 */
+		mutex_unlock(&mtk_dp->hdcp_mutex);
+		mutex_lock(&mtk_dp->hdcp_mutex);
 	}
+
+	mutex_unlock(&mtk_dp->hdcp_mutex);
 }
 
 static void mtk_dp_hdcp_prop_work(struct work_struct *work)
@@ -2105,6 +2124,7 @@ static void mtk_dp_hdcp_prop_work(struct work_struct *work)
 	drm_dev = mtk_dp->conn->dev;
 
 	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
+	mutex_lock(&mtk_dp->hdcp_mutex);
 
 	if (mtk_dp->hdcp_info.content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
 		mtk_dp->hdcp_info.content_protection =
@@ -2119,6 +2139,7 @@ static void mtk_dp_hdcp_prop_work(struct work_struct *work)
 		 mtk_dp->hdcp_info.content_protection, mtk_dp->hdcp_info.auth_status);
 	drm_hdcp_update_content_protection(mtk_dp->conn, mtk_dp->hdcp_info.content_protection);
 
+	mutex_unlock(&mtk_dp->hdcp_mutex);
 	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
 }
 
@@ -2168,6 +2189,8 @@ static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector
 void mtk_dp_authentication(struct mtk_hdcp_info *hdcp_info)
 {
 	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
+
+	lockdep_assert_held(&mtk_dp->hdcp_mutex);
 
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return;
@@ -2608,8 +2631,10 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	dev_info(mtk_dp->dev, "hdcp_content_type:%d, content protection: %d",
 		 connector_state->hdcp_content_type, connector_state->content_protection);
 	if (connector_state->content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+		mutex_lock(&mtk_dp->hdcp_mutex);
 		mtk_dp->hdcp_info.hdcp_content_type = connector_state->hdcp_content_type;
 		mtk_dp_authentication(&mtk_dp->hdcp_info);
+		mutex_unlock(&mtk_dp->hdcp_mutex);
 	}
 
 	return;
@@ -2624,6 +2649,7 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 
+	mutex_lock(&mtk_dp->hdcp_mutex);
 	if (mtk_dp->hdcp_info.hdcp2_info.enable)
 		dp_tx_hdcp2_set_start_auth(&mtk_dp->hdcp_info, false);
 	else if (mtk_dp->hdcp_info.hdcp1x_info.enable)
@@ -2636,6 +2662,7 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 		drm_hdcp_update_content_protection(mtk_dp->conn,
 						   mtk_dp->hdcp_info.content_protection);
 	}
+	mutex_unlock(&mtk_dp->hdcp_mutex);
 
 	mtk_dp->enabled = false;
 	mtk_dp_update_plugged_status(mtk_dp);
@@ -2780,7 +2807,9 @@ static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 
 	drm_display_mode_to_videomode(&crtc_state->adjusted_mode, &mtk_dp->info.vm);
 
+	mutex_lock(&mtk_dp->hdcp_mutex);
 	mtk_dp_hdcp_atomic_check(mtk_dp, conn_state);
+	mutex_unlock(&mtk_dp->hdcp_mutex);
 
 	return 0;
 }
@@ -2963,6 +2992,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	if (!mtk_dp)
 		return -ENOMEM;
 
+	mutex_init(&mtk_dp->hdcp_mutex);
 	mtk_dp->dev = dev;
 	mtk_dp->data = (struct mtk_dp_data *)of_device_get_match_data(dev);
 

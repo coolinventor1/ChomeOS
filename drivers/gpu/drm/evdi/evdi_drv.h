@@ -58,6 +58,7 @@ struct evdi_gem_object {
 	struct drm_gem_object base;
 	struct page **pages;
 	void *vmapping;
+	struct mutex vmapping_lock;
 	struct sg_table *sg;
 	struct dma_resv *resv;
 	struct dma_resv _resv;
@@ -113,8 +114,7 @@ struct drm_gem_object *evdi_gem_prime_import(struct drm_device *dev,
 					     struct dma_buf *dma_buf);
 struct dma_buf *evdi_gem_prime_export(struct drm_gem_object *obj, int flags);
 
-int evdi_gem_vmap(struct evdi_gem_object *obj);
-void evdi_gem_vunmap(struct evdi_gem_object *obj);
+int evdi_gem_ensure_vmap(struct evdi_gem_object *obj);
 int evdi_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma);
 vm_fault_t evdi_gem_fault(struct vm_fault *vmf);
 void evdi_stats_init(struct evdi_device *evdi);

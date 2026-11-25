@@ -942,17 +942,10 @@ int evdi_painter_grabpix_ioctl(struct drm_device *drm_dev, void *data,
 	}
 
 	fb = &efb->base;
-	if (!efb->obj->vmapping) {
-		if (evdi_gem_vmap(efb->obj) == -ENOMEM) {
-			EVDI_ERROR("Failed to map scanout buffer\n");
-			err = -EFAULT;
-			goto unlock;
-		}
-		if (!efb->obj->vmapping) {
-			EVDI_ERROR("Inexistent vmapping\n");
-			err = -EFAULT;
-			goto unlock;
-		}
+	if (evdi_gem_ensure_vmap(efb->obj)) {
+		EVDI_ERROR("Failed to map scanout buffer\n");
+		err = -EFAULT;
+		goto unlock;
 	}
 
 	if (cmd->buf_width != fb->width ||

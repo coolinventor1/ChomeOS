@@ -48,6 +48,7 @@ struct evdi_gem_object *evdi_gem_alloc_object(struct drm_device *dev,
 
 	dma_resv_init(&obj->_resv);
 	obj->resv = &obj->_resv;
+	mutex_init(&obj->vmapping_lock);
 
 	return obj;
 }
@@ -68,6 +69,7 @@ evdi_gem_create(struct drm_file *file,
 
 	ret = drm_gem_handle_create(file, &obj->base, &handle);
 	if (ret) {
+		mutex_destroy(&obj->vmapping_lock);
 		drm_gem_object_release(&obj->base);
 		kfree(obj);
 		return ret;
@@ -184,29 +186,34 @@ static void evdi_gem_put_pages(struct evdi_gem_object *obj)
 	obj->pages = NULL;
 }
 
-int evdi_gem_vmap(struct evdi_gem_object *obj)
+int evdi_gem_ensure_vmap(struct evdi_gem_object *obj)
 {
 	int page_count = obj->base.size / PAGE_SIZE;
-	int ret;
+	int ret = 0;
+
+	mutex_lock(&obj->vmapping_lock);
+	if (obj->vmapping)
+		goto unlock;
 
 	if (obj->base.import_attach) {
 		obj->vmapping = dma_buf_vmap(obj->base.import_attach->dmabuf);
-		if (!obj->vmapping)
-			return -ENOMEM;
-		return 0;
+	} else {
+		ret = evdi_gem_get_pages(obj);
+		if (ret)
+			goto unlock;
+
+		obj->vmapping = vmap(obj->pages, page_count, 0, PAGE_KERNEL);
 	}
 
-	ret = evdi_gem_get_pages(obj);
-	if (ret)
-		return ret;
-
-	obj->vmapping = vmap(obj->pages, page_count, 0, PAGE_KERNEL);
 	if (!obj->vmapping)
-		return -ENOMEM;
-	return 0;
+		ret = -ENOMEM;
+
+unlock:
+	mutex_unlock(&obj->vmapping_lock);
+	return ret;
 }
 
-void evdi_gem_vunmap(struct evdi_gem_object *obj)
+static void evdi_gem_vunmap(struct evdi_gem_object *obj)
 {
 	if (obj->base.import_attach) {
 		dma_buf_vunmap(obj->base.import_attach->dmabuf, obj->vmapping);
@@ -242,6 +249,7 @@ void evdi_gem_free_object(struct drm_gem_object *gem_obj)
 
 	dma_resv_init(&obj->_resv);
 	obj->resv = NULL;
+	mutex_destroy(&obj->vmapping_lock);
 	drm_gem_object_release(&obj->base);
 	kfree(obj);
 }

@@ -329,7 +329,7 @@ static int evdifb_create(struct drm_fb_helper *helper,
 	if (!obj)
 		goto out;
 
-	ret = evdi_gem_vmap(obj);
+	ret = evdi_gem_ensure_vmap(obj);
 	if (ret) {
 		DRM_ERROR("failed to vmap fb\n");
 		goto out_gfree;

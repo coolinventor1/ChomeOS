@@ -117,6 +117,10 @@ static int mtk_plane_atomic_async_check(struct drm_plane *plane,
 	if (!plane->state->fb)
 		return -EINVAL;
 
+	/* Async updates skip atomic_begin, which switches the secure state */
+	if (new_plane_state->fb && mtk_plane_fb_is_secure(new_plane_state->fb))
+		return -EINVAL;
+
 	ret = mtk_crtc_plane_check(new_plane_state->crtc, plane,
 				   to_mtk_plane_state(new_plane_state));
 	if (ret)

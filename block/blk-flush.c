@@ -323,6 +323,7 @@ static void blk_kick_flush(struct request_queue *q, struct blk_flush_queue *fq,
 	 */
 	flush_rq->mq_ctx = first_rq->mq_ctx;
 	flush_rq->mq_hctx = first_rq->mq_hctx;
+	flush_rq->alloc_pid = first_rq->alloc_pid;
 
 	if (!q->elevator) {
 		flush_rq->tag = first_rq->tag;

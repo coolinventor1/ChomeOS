@@ -50,6 +50,24 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8664163568478813873) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bdccc9_316d65f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-11-25T15:39:14Z",
+      "side": 1,
+      "message": "Thanks for the review. Sure, I\u0027ll send this patch upstream to linux-mmc/LKML as well (and add the UPSTREAM-TASK bug / FROMLIST link once posted).\n\nAbout gl9763e_hw_setting(): if the controller goes through D3cold or a reset during suspend, those vendor PCI registers and the AER timeout mask can get cleared (similar to MSI, which sdhci_pci_gli_resume() already sets up again). Re-applying those few config writes on resume is safe even if the values were already kept, and makes sure they are restored if lost.",
+      "parentUuid": "701bb285_a2c373ad",
+      "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

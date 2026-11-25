@@ -94,7 +94,7 @@ static void blk_stall_watchdog(struct work_struct *work)
 
 		pr_warn("blk: queue stall on %s: %u inflight, %u stalled (threshold %u ms)\n",
 			disk_name, info.nr_inflight, info.nr_stalled,
-			blk_stall_warn_timeout(q));
+			jiffies_to_msecs(blk_stall_warn_timeout(q)));
 	}
 	blk_queue_exit(q);
 

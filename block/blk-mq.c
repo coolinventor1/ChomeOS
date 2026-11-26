@@ -4596,6 +4596,12 @@ void blk_mq_exit_queue(struct request_queue *q)
 {
 	struct blk_mq_tag_set *set = q->tag_set;
 
+	/*
+	 * A disk released without having been added skips del_gendisk(), so
+	 * the stall watchdog can still be armed when we get here.
+	 */
+	cancel_delayed_work_sync(&q->stall_work);
+
 	/* Checks hctx->flags & BLK_MQ_F_TAG_QUEUE_SHARED. */
 	blk_mq_exit_hw_queues(q, set, set->nr_hw_queues);
 	/* May clear BLK_MQ_F_TAG_QUEUE_SHARED in hctx->flags. */

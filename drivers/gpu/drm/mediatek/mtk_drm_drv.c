@@ -19,6 +19,7 @@
 #include <drm/drm_drv.h>
 #include <drm/drm_fb_helper.h>
 #include <drm/drm_fourcc.h>
+#include <drm/drm_framebuffer.h>
 #include <drm/drm_gem.h>
 #include <drm/drm_gem_dma_helper.h>
 #include <drm/drm_gem_framebuffer_helper.h>
@@ -49,11 +50,26 @@ mtk_drm_mode_fb_create(struct drm_device *dev,
 		       const struct drm_mode_fb_cmd2 *cmd)
 {
 	const struct drm_format_info *info = drm_get_format_info(dev, cmd);
+	struct drm_framebuffer *fb;
+	u64 afbc_size;
 
 	if (info->num_planes != 1)
 		return ERR_PTR(-EINVAL);
 
-	return drm_gem_fb_create(dev, file, cmd);
+	fb = drm_gem_fb_create(dev, file, cmd);
+	if (IS_ERR(fb) || fb->modifier == DRM_FORMAT_MOD_LINEAR)
+		return fb;
+
+	/* drm_gem_fb_create() only checks the linear size */
+	afbc_size = mtk_plane_afbc_fb_size(fb);
+	if (fb->obj[0]->size < afbc_size) {
+		drm_dbg_kms(dev, "AFBC fb needs %llu bytes, object has %zu\n", afbc_size,
+			    fb->obj[0]->size);
+		drm_framebuffer_put(fb);
+		return ERR_PTR(-EINVAL);
+	}
+
+	return fb;
 }
 
 static const struct drm_mode_config_funcs mtk_drm_mode_config_funcs = {

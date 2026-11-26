@@ -749,14 +749,10 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 
 	if (data->sta < 0) {
-		/*
-		 * Keep the count only for a packet aborted by mbox_flush(), so
-		 * that mtk_crtc_update_config() skips clearing the vblank event
-		 * in the next packet. Any other failure leaves the event state
-		 * unknown, so the next packet must clear it.
-		 */
-		if (data->sta != -ECONNABORTED)
+		spin_lock_irqsave(&mtk_crtc->config_lock, flags);
+		if (data->pkt == mtk_crtc->last_pkt)
 			mtk_crtc->cmdq_vblank_cnt = 0;
+		spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 		/* Unblock waiter immediately; don't stall for 500ms timeout. */
 		complete_all(&data->pkt->done);
 		if (data->pkt->managed)
@@ -856,19 +852,15 @@ ddp_cmdq_cb_out:
  * return before the last callback runs. Wait for that callback too, because
  * ddp_cmdq_cb() cannot tell it from the callback of the next packet.
  */
-static int mtk_crtc_flush_cmdq(struct mtk_crtc *mtk_crtc)
+static void mtk_crtc_flush_cmdq(struct mtk_crtc *mtk_crtc)
 {
-	int ret;
-
 	lockdep_assert_held(&mtk_crtc->hw_lock);
 
-	ret = mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
+	mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
 	if (!wait_for_completion_timeout(&mtk_crtc->cmdq_handle.done,
 					 msecs_to_jiffies(500)))
 		DRM_WARN("CRTC %d: CMDQ callback timeout\n",
 			 drm_crtc_index(&mtk_crtc->base));
-
-	return ret;
 }
 #endif
 
@@ -1173,7 +1165,6 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank,
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_client cmdq_client;
 	struct cmdq_pkt *cmdq_handle;
-	bool pkt_aborted = false;
 #endif
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
@@ -1185,8 +1176,7 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank,
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (mtk_crtc->cmdq_client.chan) {
-		if (!mtk_crtc_flush_cmdq(mtk_crtc))
-			pkt_aborted = !mtk_crtc->sec_on && mtk_crtc->cmdq_vblank_cnt > 0;
+		mtk_crtc_flush_cmdq(mtk_crtc);
 		mtk_crtc->cmdq_vblank_cnt = 0;
 	}
 #endif
@@ -1295,8 +1285,7 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank,
 	}
 
 	if (cmdq_client.chan && cmdq_handle) {
-		if (!pkt_aborted)
-			cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
+		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
 
 		if (crtc->state->color_mgmt_changed)
@@ -1318,11 +1307,10 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank,
 		 * so it's timeout after 3 vblank interrupt.
 		 * If it fail to execute in next 3 vblank, timeout happen.
 		 */
-		mtk_crtc->cmdq_vblank_cnt = 3;
-
 		spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 		mtk_crtc->config_updating = false;
 		mtk_crtc->last_pkt = cmdq_handle;
+		mtk_crtc->cmdq_vblank_cnt = 3;
 		spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
 		if (cmdq_handle->managed)

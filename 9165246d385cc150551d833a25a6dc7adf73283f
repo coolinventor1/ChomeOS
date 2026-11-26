@@ -52,6 +52,24 @@
       "parentUuid": "73ea5016_7a93d3e5",
       "revId": "9165246d385cc150551d833a25a6dc7adf73283f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328f41e6_5e069dc9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6315.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-26T06:31:06Z",
+      "side": 1,
+      "message": "In upstream the whole PMIC tree is directly in the `voltorb` .dtsi file, not a separate PMIC .dtsi file, so there is no sharing.",
+      "parentUuid": "502cf782_a20b02ec",
+      "revId": "9165246d385cc150551d833a25a6dc7adf73283f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

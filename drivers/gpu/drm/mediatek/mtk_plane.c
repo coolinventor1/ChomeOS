@@ -150,7 +150,7 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	dma_addr_t addr;
 	dma_addr_t hdr_addr = 0;
 	unsigned int hdr_pitch = 0;
-	int offset;
+	u64 offset;
 
 	gem = fb->obj[0];
 	mtk_gem = to_mtk_gem_obj(gem);
@@ -160,14 +160,8 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	modifier = fb->modifier;
 
 	if (modifier == DRM_FORMAT_MOD_LINEAR) {
-		/*
-		 * Using dma_addr_t variable to calculate with multiplier of different types,
-		 * for example: addr += (new_state->src.x1 >> 16) * fb->format->cpp[0];
-		 * may cause coverity issue with unintentional overflow.
-		 */
-		offset = (new_state->src.x1 >> 16) * fb->format->cpp[0];
-		addr += offset;
-		offset = (new_state->src.y1 >> 16) * pitch;
+		offset = (u64)(new_state->src.x1 >> 16) * fb->format->cpp[0] +
+			 (u64)(new_state->src.y1 >> 16) * pitch;
 		addr += offset;
 	} else {
 		int width_in_blocks = ALIGN(fb->width, AFBC_DATA_BLOCK_WIDTH)
@@ -257,6 +251,37 @@ static const struct drm_plane_funcs mtk_plane_funcs = {
 	.format_mod_supported = mtk_plane_format_mod_supported,
 };
 
+/*
+ * The core fb size check does not cover the REFLECT_X rewind to the end of the first row
+ * (addr += pitch - 1) in mtk_ovl_layer_config(). AFBC is bounded in mtk_drm_mode_fb_create().
+ */
+static int mtk_plane_check_scanout(struct drm_plane_state *state)
+{
+	struct drm_framebuffer *fb = state->fb;
+	u64 cpp = fb->format->cpp[0];
+	u64 pitch = fb->pitches[0];
+	u64 width = drm_rect_width(&state->dst);
+	u64 height = drm_rect_height(&state->dst);
+	u64 end;
+
+	if (!state->visible || fb->modifier != DRM_FORMAT_MOD_LINEAR)
+		return 0;
+
+	end = (state->src.x1 >> 16) * cpp + (state->src.y1 >> 16) * pitch;
+	if (state->rotation & DRM_MODE_REFLECT_X)
+		end += height * pitch;
+	else
+		end += (height - 1) * pitch + width * cpp;
+
+	if (end > fb->obj[0]->size) {
+		drm_dbg_kms(fb->dev, "[PLANE:%d:%s] scanout end %llu exceeds object size %zu\n",
+			    state->plane->base.id, state->plane->name, end, fb->obj[0]->size);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static int mtk_plane_atomic_check(struct drm_plane *plane,
 				  struct drm_atomic_state *state)
 {
@@ -282,11 +307,12 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	if (IS_ERR(crtc_state))
 		return PTR_ERR(crtc_state);
 
-	return drm_atomic_helper_check_plane_state(new_plane_state,
-						   crtc_state,
-						   DRM_PLANE_NO_SCALING,
-						   DRM_PLANE_NO_SCALING,
-						   true, true);
+	ret = drm_atomic_helper_check_plane_state(new_plane_state, crtc_state, DRM_PLANE_NO_SCALING,
+						  DRM_PLANE_NO_SCALING, true, true);
+	if (ret)
+		return ret;
+
+	return mtk_plane_check_scanout(new_plane_state);
 }
 
 static void mtk_plane_atomic_disable(struct drm_plane *plane,

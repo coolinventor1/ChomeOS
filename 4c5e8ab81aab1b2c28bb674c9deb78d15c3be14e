@@ -104,6 +104,23 @@
       "parentUuid": "a1e8ab27_45c9234b",
       "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55925d26_1785dd5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-26T07:41:31Z",
+      "side": 1,
+      "message": "LGTM, but let\u0027s land this when the merge window opens.",
+      "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

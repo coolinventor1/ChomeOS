@@ -1459,6 +1459,13 @@ static int gli_probe_slot_gl9763e(struct sdhci_pci_slot *slot)
 	struct sdhci_host *host = slot->host;
 	u32 value;
 
+	/*
+	 * Prevent GL9763E from entering D3cold during system suspend where
+	 * link/controller wake can leave the rootfs eMMC bridge inaccessible
+	 * (0xffffffff MMIO reads).
+	 */
+	pci_d3cold_disable(pdev);
+
 	host->mmc->caps |= MMC_CAP_8_BIT_DATA |
 			   MMC_CAP_1_8V_DDR |
 			   MMC_CAP_NONREMOVABLE;

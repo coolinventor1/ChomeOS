@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf41b5d7_cdad4026",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-26T06:58:38Z",
+      "side": 1,
+      "message": "Ugh, maybe also fix or remove the labels on the USB C ports. Otherwise currently one of them says \"right\".",
+      "revId": "8e3f9b000e0881316a24d5c8fd83c31dc97f71cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

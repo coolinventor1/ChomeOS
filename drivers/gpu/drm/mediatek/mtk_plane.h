@@ -48,6 +48,7 @@ to_mtk_plane_state(struct drm_plane_state *state)
 }
 
 bool mtk_plane_fb_is_secure(struct drm_framebuffer *fb);
+u64 mtk_plane_afbc_fb_size(const struct drm_framebuffer *fb);
 int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		   unsigned long possible_crtcs, enum drm_plane_type type,
 		   unsigned int supported_rotations, bool supported_afbc,

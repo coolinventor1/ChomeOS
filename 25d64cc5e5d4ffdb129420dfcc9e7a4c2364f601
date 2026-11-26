@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e5df51_23adc138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-26T02:48:12Z",
+      "side": 1,
+      "message": "The commit subject is missing a CrOS kernel prefix, which repo upload and presubmit checks expect. Since this fixes a `chromeos-6.1`-only HDCP addition (`598569941044`), use `CHROMIUM:`.\n\n```suggestion\nCHROMIUM: drm/mediatek: avoid stale acquire context in DP enable\n```",
+      "isAi": true,
+      "revId": "25d64cc5e5d4ffdb129420dfcc9e7a4c2364f601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f092a24_669063a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-26T02:48:12Z",
+      "side": 1,
+      "message": "Wrap messages to 72-column width.",
+      "revId": "25d64cc5e5d4ffdb129420dfcc9e7a4c2364f601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18adee23_edb5fe81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-26T02:48:12Z",
+      "side": 1,
+      "message": "missing `BUG\u003db:`",
+      "revId": "25d64cc5e5d4ffdb129420dfcc9e7a4c2364f601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ceceb0_5013a077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-26T02:48:12Z",
+      "side": 1,
+      "message": "missing `Signed-off-by:` tag",
+      "revId": "25d64cc5e5d4ffdb129420dfcc9e7a4c2364f601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

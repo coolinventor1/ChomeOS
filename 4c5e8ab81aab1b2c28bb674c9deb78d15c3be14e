@@ -86,6 +86,24 @@
       "parentUuid": "37bdccc9_316d65f5",
       "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7585a277_aec6b838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-26T05:03:01Z",
+      "side": 1,
+      "message": "I think this needs a review from someone familiar with the GL9763E chip. @sarthakkukreti@google.com would there be someone in the Storage Team to help?\n(And a big +1 for sending this for upstream review.)",
+      "parentUuid": "a1e8ab27_45c9234b",
+      "revId": "4c5e8ab81aab1b2c28bb674c9deb78d15c3be14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

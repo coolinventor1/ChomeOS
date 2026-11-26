@@ -5221,7 +5221,6 @@ static void ath10k_stop(struct ieee80211_hw *hw)
 	cancel_delayed_work_sync(&ar->recovery_check_work);
 
 	/* Works are cancelled; clear stale recovery state for next start. */
-	atomic_set(&ar->fail_cont_count, 0);
 	atomic_set(&ar->pending_recovery, 0);
 }
 
@@ -7979,21 +7978,19 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 
 	mutex_lock(&ar->conf_mutex);
 
-	/* If device failed to restart it will be in a different state, e.g.
+	/* Cancel the monitor first so it cannot wedge a recovered device. */
+	cancel_delayed_work_sync(&ar->recovery_check_work);
+	atomic_set(&ar->pending_recovery, 0);
+
+	/*
+	 * If device failed to restart it will be in a different state, e.g.
 	 * ATH10K_STATE_WEDGED
 	 */
 	if (ar->state == ATH10K_STATE_RESTARTED) {
 		ath10k_info(ar, "device successfully recovered\n");
 		ar->state = ATH10K_STATE_ON;
 		ieee80211_wake_queues(ar->hw);
-
-		/* Cancel the monitor first so it cannot bump the count after reset. */
-		cancel_delayed_work_sync(&ar->recovery_check_work);
-
-		/* Clear recovery state. */
 		complete(&ar->driver_recovery);
-		atomic_set(&ar->fail_cont_count, 0);
-		atomic_set(&ar->pending_recovery, 0);
 	}
 
 	mutex_unlock(&ar->conf_mutex);

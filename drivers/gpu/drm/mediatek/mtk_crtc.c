@@ -61,6 +61,7 @@ struct mtk_crtc {
 	struct cmdq_client		sec_cmdq_client;
 	bool				sec_cmdq_working;
 	wait_queue_head_t		sec_cb_blocking_queue;
+	bool				sec_pkt_pending;
 #endif
 
 	struct device			*mmsys_dev;
@@ -130,6 +131,13 @@ static void mtk_drm_finish_page_flip(struct mtk_crtc *mtk_crtc)
 }
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
+/*
+ * The secure mailbox times out each task after 1000 ms, but the timer
+ * starts late and restarts when an earlier task completes. Allow 3x so
+ * that only a stuck mailbox hits this.
+ */
+#define MTK_CRTC_SEC_CMDQ_TIMEOUT_MS	3000
+
 static int mtk_drm_cmdq_pkt_create(struct cmdq_client *client, struct cmdq_pkt *pkt,
 				   size_t size)
 {
@@ -170,6 +178,18 @@ static void mtk_drm_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 static struct cmdq_pkt *mtk_crtc_create_sec_pkt(struct mtk_crtc *mtk_crtc)
 {
 	struct cmdq_pkt *pkt;
+
+	/*
+	 * Keep one secure packet in flight: the secure thread rejects packets beyond
+	 * CMDQ_MAX_TASK_IN_SECURE_THREAD, and cmdq_vblank_cnt waiters expect the latest one.
+	 */
+	if (!wait_event_timeout(mtk_crtc->sec_cb_blocking_queue,
+				!READ_ONCE(mtk_crtc->sec_pkt_pending),
+				msecs_to_jiffies(MTK_CRTC_SEC_CMDQ_TIMEOUT_MS))) {
+		DRM_ERROR("mtk_crtc %d secure cmdq packet stalled\n",
+			  drm_crtc_index(&mtk_crtc->base));
+		return NULL;
+	}
 
 	pkt = kzalloc(sizeof(*pkt), GFP_KERNEL);
 	if (!pkt)
@@ -247,10 +267,12 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 				   DMA_TO_DEVICE);
 
 	mtk_crtc->sec_cmdq_working = true;
+	WRITE_ONCE(mtk_crtc->sec_pkt_pending, true);
 	ret = mbox_send_message(mtk_crtc->sec_cmdq_client.chan, cmdq_handle);
 	if (ret < 0) {
 		DRM_ERROR("mtk_crtc %d failed to send secure cmdq packet: %d\n",
 			  drm_crtc_index(crtc), ret);
+		WRITE_ONCE(mtk_crtc->sec_pkt_pending, false);
 		mtk_crtc->sec_cmdq_working = false;
 		mtk_drm_cmdq_pkt_destroy(cmdq_handle);
 		kfree(cmdq_handle);
@@ -261,7 +283,7 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 	// Wait for sec state to be disabled by cmdq
 	wait_event_timeout(mtk_crtc->sec_cb_blocking_queue,
 			   !mtk_crtc->sec_cmdq_working,
-			   msecs_to_jiffies(500));
+			   msecs_to_jiffies(MTK_CRTC_SEC_CMDQ_TIMEOUT_MS));
 
 	mtk_crtc->sec_on = false;
 	pr_debug("crtc-%d disable secure plane!\n", drm_crtc_index(crtc));
@@ -496,6 +518,8 @@ static void ddp_cmdq_cb_work(struct mtk_crtc *mtk_crtc, void *mssg, bool is_secu
 	if (is_secure) {
 		mtk_drm_cmdq_pkt_destroy(data->pkt);
 		kfree(data->pkt);
+		WRITE_ONCE(mtk_crtc->sec_pkt_pending, false);
+		wake_up(&mtk_crtc->sec_cb_blocking_queue);
 	}
 
 	if (data->sta < 0) {
@@ -879,8 +903,20 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
-		mbox_send_message(chan, cmdq_handle);
-		mbox_client_txdone(chan, 0);
+		if (mtk_crtc->sec_on)
+			WRITE_ONCE(mtk_crtc->sec_pkt_pending, true);
+		ret = mbox_send_message(chan, cmdq_handle);
+		if (ret < 0) {
+			DRM_ERROR("mtk_crtc %d failed to send cmdq packet: %d\n",
+				  drm_crtc_index(crtc), ret);
+			if (mtk_crtc->sec_on) {
+				WRITE_ONCE(mtk_crtc->sec_pkt_pending, false);
+				mtk_drm_cmdq_pkt_destroy(cmdq_handle);
+				kfree(cmdq_handle);
+			}
+		} else {
+			mbox_client_txdone(chan, 0);
+		}
 	}
 
 update_config_out:

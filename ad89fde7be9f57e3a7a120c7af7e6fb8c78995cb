@@ -16,6 +16,24 @@
       "message": "Note that USB compatible strings should have the leading zeroes stripped. Please add another CL to fix this.",
       "revId": "ad89fde7be9f57e3a7a120c7af7e6fb8c78995cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15fbc377_57491f19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-26T06:33:20Z",
+      "side": 1,
+      "message": "Done in a follow-up CL.",
+      "parentUuid": "f6bce645_9b18d437",
+      "revId": "ad89fde7be9f57e3a7a120c7af7e6fb8c78995cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

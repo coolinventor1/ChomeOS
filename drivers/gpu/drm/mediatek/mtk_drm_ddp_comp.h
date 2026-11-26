@@ -60,6 +60,7 @@ struct mtk_ddp_comp_funcs {
 	void (*enable_vblank)(struct device *dev);
 	void (*disable_vblank)(struct device *dev);
 	unsigned int (*supported_rotations)(struct device *dev);
+	bool (*supported_afbc)(struct device *dev);
 	unsigned int (*layer_nr)(struct device *dev);
 	int (*layer_check)(struct device *dev,
 			   unsigned int idx,
@@ -154,6 +155,15 @@ unsigned int mtk_ddp_comp_supported_rotations(struct mtk_ddp_comp *comp)
 		return comp->funcs->supported_rotations(comp->dev);
 
 	return 0;
+}
+
+static inline
+bool mtk_ddp_comp_supported_afbc(struct mtk_ddp_comp *comp)
+{
+	if (comp->funcs && comp->funcs->supported_afbc)
+		return comp->funcs->supported_afbc(comp->dev);
+
+	return false;
 }
 
 static inline unsigned int mtk_ddp_comp_layer_nr(struct mtk_ddp_comp *comp)

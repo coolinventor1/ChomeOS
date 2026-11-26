@@ -47,6 +47,18 @@ config IWL7000_TESTMODE
 	depends on IWL7000
 	depends on NL80211_TESTMODE
 
+config IWL7000_TESTMODE_KUNIT_TEST
+	bool "Enable IWL7000 testmode KUnit tests" if !KUNIT_ALL_TESTS
+	depends on KUNIT && IWL7000_TESTMODE
+	default KUNIT_ALL_TESTS
+	help
+	  Enable KUnit unit tests covering the iwl7000 testmode generic
+	  netlink operation flags and register-access request validation
+	  helpers. These tests execute when the iwlwifi module is loaded
+	  in a KUnit-enabled kernel.
+
+	  If unsure, say N.
+
 config IWL7000_XVT
 	tristate "Enable IWL7000 XVT (production test) code"
 	depends on 64BIT

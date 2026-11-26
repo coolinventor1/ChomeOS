@@ -4,7 +4,10 @@
  * Copyright (C) 2013-2014 Intel Mobile Communications GmbH
  * Copyright (C) 2016-2017 Intel Deutschland GmbH
  */
+#include <linux/align.h>
 #include <linux/export.h>
+#include <linux/limits.h>
+#include <linux/overflow.h>
 #include <net/genetlink.h>
 #include "iwl-drv.h"
 #include "iwl-io.h"
@@ -58,8 +61,11 @@ static int iwl_tm_validate_reg_ops(struct iwl_tm_data *data_in)
 		return -EINVAL;
 
 	request = (struct iwl_tm_regs_request *)(data_in->data);
-	request_size = sizeof(struct iwl_tm_regs_request) +
-		       request->num * sizeof(struct iwl_tm_reg_op);
+	if (request->num > (U32_MAX - sizeof(*request)) /
+			   sizeof(struct iwl_tm_reg_op))
+		return -EINVAL;
+
+	request_size = struct_size(request, reg_ops, request->num);
 	if (data_in->len < request_size)
 		return -EINVAL;
 
@@ -67,21 +73,18 @@ static int iwl_tm_validate_reg_ops(struct iwl_tm_data *data_in)
 	 * Calculate result size - result is returned only for read ops
 	 * Also, verifying inputs
 	 */
-	for (idx = 0;  idx < request->num; idx++) {
+	for (idx = 0; idx < request->num; idx++) {
 		if (request->reg_ops[idx].op_type >= IWL_TM_REG_OP_MAX)
 			return -EINVAL;
 
 		/*
-		* Allow access only to FH/CSR/HBUS in direct mode.
-		* Since we don't have the upper bounds for the CSR
-		* and HBUS segments, we will use only the upper
-		* bound of FH for sanity check.
-		*/
-		if (!IS_AL_ADDR(request->reg_ops[idx].address)) {
-			if (request->reg_ops[idx].address >=
-			    FH_MEM_UPPER_BOUND)
-				return -EINVAL;
-		}
+		 * Allow 32-bit aligned access only to FH/CSR/HBUS in direct
+		 * mode. Since we don't have the upper bounds for the CSR and
+		 * HBUS segments, use the upper bound of FH for sanity check.
+		 */
+		if (request->reg_ops[idx].address >= FH_MEM_UPPER_BOUND ||
+		    !IS_ALIGNED(request->reg_ops[idx].address, sizeof(u32)))
+			return -EINVAL;
 	}
 
 	return 0;
@@ -485,7 +488,10 @@ enum iwl_tm_gnl_cmd_attr_t {
 /* TM GNL family definition */
 static struct genl_family iwl_tm_gnl_family;
 static const struct genl_multicast_group iwl_tm_gnl_mcgrps[] = {
-	{ .name = IWL_TM_GNL_MC_GRP_NAME, },
+	{
+		.name = IWL_TM_GNL_MC_GRP_NAME,
+		.flags = GENL_MCAST_CAP_NET_ADMIN,
+	},
 };
 
 /* TM GNL bus policy */
@@ -1065,21 +1071,21 @@ static int iwl_tm_gnl_cmd_subscribe(struct sk_buff *skb, struct genl_info *info)
  */
 static const struct genl_ops iwl_tm_gnl_ops[] = {
 	{
-	  .cmd = IWL_TM_GNL_CMD_EXECUTE,
+		.cmd = IWL_TM_GNL_CMD_EXECUTE,
 #if LINUX_VERSION_IS_GEQ(5,2,0)
-	  .validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
+		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
 #endif
-
-	  .doit = iwl_tm_gnl_cmd_do,
-	  .dumpit = iwl_tm_gnl_dump,
-	  .done = iwl_tm_gnl_done,
+		.flags = GENL_ADMIN_PERM,
+		.doit = iwl_tm_gnl_cmd_do,
+		.dumpit = iwl_tm_gnl_dump,
+		.done = iwl_tm_gnl_done,
 	},
 	{
 		.cmd = IWL_TM_GNL_CMD_SUBSCRIBE_EVENTS,
 #if LINUX_VERSION_IS_GEQ(5,2,0)
 		.validate = GENL_DONT_VALIDATE_STRICT | GENL_DONT_VALIDATE_DUMP,
 #endif
-
+		.flags = GENL_ADMIN_PERM,
 		.doit = iwl_tm_gnl_cmd_subscribe,
 	},
 };
@@ -1234,3 +1240,7 @@ void iwl_tm_gnl_send_rx(struct iwl_trans *trans, struct iwl_rx_cmd_buffer *rxb)
 			    (void *)pkt, length, GFP_ATOMIC);
 }
 IWL_EXPORT_SYMBOL(iwl_tm_gnl_send_rx);
+
+#if IS_ENABLED(CONFIG_IWL7000_TESTMODE_KUNIT_TEST)
+#include "iwl-tm-gnl-kunit.c"
+#endif

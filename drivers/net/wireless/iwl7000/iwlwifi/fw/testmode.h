@@ -77,10 +77,6 @@ void iwl_tm_set_fw_ver(struct iwl_trans *trans, u32 fw_major_ver,
 int iwl_tm_execute_cmd(struct iwl_testmode *testmode, u32 cmd,
 		       struct iwl_tm_data *data_in,
 		       struct iwl_tm_data *data_out);
-
-#define ADDR_IN_AL_MSK (0x80000000)
-#define GET_AL_ADDR(ofs) (ofs & ~(ADDR_IN_AL_MSK))
-#define IS_AL_ADDR(ofs) (!!(ofs & (ADDR_IN_AL_MSK)))
 #endif
 
 #endif /* __IWL_TESTMODE_H__ */

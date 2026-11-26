@@ -4,9 +4,13 @@
  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
  * Copyright (C) 2023 Intel Corporation
  */
+#include <linux/align.h>
+#include <linux/limits.h>
+#include <linux/overflow.h>
 #include "iwl-trans.h"
 #include "iwl-tm-infc.h"
 #include "iwl-drv.h"
+#include "iwl-fh.h"
 #include "iwl-prph.h"
 #include "iwl-io.h"
 
@@ -100,19 +104,36 @@ static int iwl_tm_reg_ops(struct iwl_testmode *testmode,
 	u32 idx, read_idx;
 	bool is_grab_nic_access_required = true;
 
+	if (!request || data_in->len < sizeof(*request))
+		return -EINVAL;
+
+	if (request->num > (U32_MAX - sizeof(*request)) /
+			   sizeof(struct iwl_tm_reg_op))
+		return -EINVAL;
+
+	if (data_in->len < struct_size(request, reg_ops, request->num))
+		return -EINVAL;
+
 	/* Calculate result size (result is returned only for read ops) */
 	for (idx = 0, read_idx = 0; idx < request->num; idx++) {
-		if (request->reg_ops[idx].op_type == IWL_TM_REG_OP_READ)
-			read_idx++;
-		/* check if there is an operation that it is not */
-		/* in the CSR range (0x00000000 - 0x000003FF)    */
-		/* and not in the AL range			 */
 		cur_op = &request->reg_ops[idx];
-		if (IS_AL_ADDR(cur_op->address) || cur_op->address < HBUS_BASE)
+		if (cur_op->op_type >= IWL_TM_REG_OP_MAX ||
+		    cur_op->address >= FH_MEM_UPPER_BOUND ||
+		    !IS_ALIGNED(cur_op->address, sizeof(u32)))
+			return -EINVAL;
+
+		if (cur_op->op_type == IWL_TM_REG_OP_READ)
+			read_idx++;
+		/* check if there is an operation in the CSR range */
+		if (cur_op->address < HBUS_BASE)
 			is_grab_nic_access_required = false;
 	}
-	result_size = sizeof(struct iwl_tm_regs_request) +
-		      read_idx * sizeof(struct iwl_tm_reg_op);
+
+	if (read_idx > (U32_MAX - sizeof(*result)) /
+		       sizeof(struct iwl_tm_reg_op))
+		return -EINVAL;
+
+	result_size = struct_size(result, reg_ops, read_idx);
 
 	result = kzalloc(result_size, GFP_KERNEL);
 	if (!result)

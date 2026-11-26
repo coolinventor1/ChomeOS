@@ -34,6 +34,24 @@
       "parentUuid": "3566c612_cddaf6cc",
       "revId": "9165246d385cc150551d833a25a6dc7adf73283f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502cf782_a20b02ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6315.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-26T06:28:13Z",
+      "side": 1,
+      "message": "Yes. Just raise this up since this patch is FROMGIT",
+      "parentUuid": "73ea5016_7a93d3e5",
+      "revId": "9165246d385cc150551d833a25a6dc7adf73283f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -221,6 +221,35 @@ static const struct drm_plane_funcs mtk_plane_funcs = {
 	.format_mod_supported = mtk_plane_format_mod_supported,
 };
 
+/*
+ * The core fb size check misses the REFLECT_X rewind to the end of the first row
+ * (addr_offset += pitch - 1) in mtk_ovl_layer_config(), which ends the window a pitch later.
+ */
+static int mtk_plane_check_reflect_x(struct drm_plane_state *state)
+{
+	struct drm_framebuffer *fb = state->fb;
+	unsigned int rotation = state->rotation;
+	u64 pitch = fb->pitches[0];
+	u64 end;
+
+	/* As in mtk_ovl_layer_config(), ROTATE_180 is REFLECT_X | REFLECT_Y */
+	if (rotation & DRM_MODE_ROTATE_180)
+		rotation ^= DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y;
+
+	if (!state->visible || !(rotation & DRM_MODE_REFLECT_X))
+		return 0;
+
+	end = (state->src.x1 >> 16) * (u64)fb->format->cpp[0] +
+	      ((state->src.y1 >> 16) + (u64)drm_rect_height(&state->dst)) * pitch;
+	if (end > fb->obj[0]->size) {
+		drm_dbg_kms(fb->dev, "[PLANE:%d:%s] scanout end %llu exceeds object size %zu\n",
+			    state->plane->base.id, state->plane->name, end, fb->obj[0]->size);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static int mtk_plane_atomic_check(struct drm_plane *plane,
 				  struct drm_atomic_state *state)
 {
@@ -246,11 +275,15 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	if (IS_ERR(crtc_state))
 		return PTR_ERR(crtc_state);
 
-	return drm_atomic_helper_check_plane_state(new_plane_state,
-						   crtc_state,
-						   DRM_PLANE_NO_SCALING,
-						   DRM_PLANE_NO_SCALING,
-						   true, true);
+	ret = drm_atomic_helper_check_plane_state(new_plane_state,
+						  crtc_state,
+						  DRM_PLANE_NO_SCALING,
+						  DRM_PLANE_NO_SCALING,
+						  true, true);
+	if (ret)
+		return ret;
+
+	return mtk_plane_check_reflect_x(new_plane_state);
 }
 
 static void mtk_plane_atomic_disable(struct drm_plane *plane,

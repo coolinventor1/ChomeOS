@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8664178542529023409) is being automatically retried for the following reasons:\n- Some tests are now retryable:rauru-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "4207a0fba508a7b6cad88be292a4d3fd45c6dd63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0964222c_275e6a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-11-26T05:20:37Z",
+      "side": 1,
+      "message": "So you say that:\n\n\u003e upstream commit 78e2baf3d96e (\"net: add TIME_WAIT logic to\n    sk_to_full_sk()\") is not present in 5.10\n\nbut the entire premise of this change seems to be that\n\n\u003e commit 78e2baf3d96e (\"net: add TIME_WAIT logic to sk_to_full_sk()\")\nupdated the full socket lookup to return NULL for TIME_WAIT sockets.\n\nDoes this change really fix anything?",
+      "revId": "4207a0fba508a7b6cad88be292a4d3fd45c6dd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

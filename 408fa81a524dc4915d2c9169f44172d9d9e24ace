@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2d4071d_c996d2fe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-27T05:25:39Z",
+      "side": 1,
+      "message": "Non-blocking, existing behaviour (the old kthread did the same): this turns encryption off and queues a new authentication, but nothing updates the `Content Protection` property. It stays `ENABLED` while the link is unencrypted during re-authentication, and stays `ENABLED` for good if re-authentication fails, because `prop_work` is only queued from `mtk_dp_hdcp_atomic_check()` and userspace has no reason to request protection again. The property documentation in `drm_connector.c` expects `ENABLED` to go back to `DESIRED` when authentication is terminated.\n\nQueuing `prop_work` here is not enough on its own: it would drop the property to `DESIRED`, and nothing would raise it back to `ENABLED` once re-authentication passes. A proper fix probably needs `hdcp_work` to queue `prop_work` whenever it reaches `AUTH_PASS` or `AUTH_FAIL`, which would also cover a first authentication that takes longer than the 2 s `prop_work` delay.\n\nFine as a follow-up CL",
+      "range": {
+        "startLine": 1021,
+        "startChar": 0,
+        "endLine": 1022,
+        "endChar": 36
+      },
+      "revId": "408fa81a524dc4915d2c9169f44172d9d9e24ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96267dd1_bad4acc2",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 1

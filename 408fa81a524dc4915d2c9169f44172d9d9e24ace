@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96267dd1_bad4acc2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-27T04:00:28Z",
+      "side": 1,
+      "message": "When HDCP 2.x fails without falling back to 1.x, `hdcp_work` exits with `hdcp2_info.enable` still true and `auth_status` set to `AUTH_FAIL`, or `AUTH_PREPARE` while a retry is queued. Taking this `else` branch in either state overwrites `auth_status` to `AUTH_INIT`: from `AUTH_FAIL` it leaves HDCP stuck because `mtk_dp_hdcp_atomic_check()` only retries from `AUTH_FAIL` or `AUTH_ZERO`, and from `AUTH_PREPARE` it makes `hdcp_work` skip version probing and run the FSM against the old TEE session. Restrict this branch to `AUTH_INIT` so it only restarts an active FSM run.\n\n```suggestion\n\t\t} else if (hdcp_info-\u003eauth_status \u003d\u003d AUTH_INIT) {\n```",
+      "isAi": true,
+      "revId": "408fa81a524dc4915d2c9169f44172d9d9e24ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

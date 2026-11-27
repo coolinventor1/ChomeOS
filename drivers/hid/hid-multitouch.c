@@ -169,8 +169,8 @@ struct mt_device {
 	struct hid_haptic_device *haptic;	/* haptic related configuration */
 	struct hid_device *hdev;	/* hid_device we're attached to */
 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_RUNNING) */
-	unsigned long *active_slots;	/* bitmap of slots with an active
-					 * contact, sized for maxcontacts
+	unsigned long *slot_expires;	/* per-slot sticky-finger deadline in
+					 * jiffies, 0 if the slot is inactive
 					 */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 maxcontacts;
@@ -1148,7 +1148,7 @@ static void mt_release_pending_palms(struct mt_device *td,
 
 	for_each_set_bit(slotnum, app->pending_palm_slots, td->maxcontacts) {
 		clear_bit(slotnum, app->pending_palm_slots);
-		clear_bit(slotnum, td->active_slots);
+		td->slot_expires[slotnum] = 0;
 
 		input_mt_slot(input, slotnum);
 		input_mt_report_slot_inactive(input);
@@ -1159,6 +1159,34 @@ static void mt_release_pending_palms(struct mt_device *td,
 	if (need_sync) {
 		input_mt_sync_frame(input);
 		input_sync(input);
+	}
+}
+
+static bool mt_have_active_slots(struct mt_device *td)
+{
+	return memchr_inv(td->slot_expires, 0,
+			  td->maxcontacts * sizeof(*td->slot_expires));
+}
+
+/*
+ * Release slots whose liftoff was omitted by the firmware while other
+ * contacts keep the device reporting, so release_timer never fires.
+ */
+static void mt_release_expired_slots(struct mt_device *td,
+				     struct input_dev *input)
+{
+	unsigned long now = jiffies;
+	int slotnum;
+
+	for (slotnum = 0; slotnum < td->maxcontacts; slotnum++) {
+		unsigned long expires = td->slot_expires[slotnum];
+
+		if (!expires || time_before(now, expires))
+			continue;
+
+		td->slot_expires[slotnum] = 0;
+		input_mt_slot(input, slotnum);
+		input_mt_report_slot_inactive(input);
 	}
 }
 
@@ -1179,6 +1207,9 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 				    app->left_button_state);
 		}
 	}
+
+	if (app->quirks & MT_QUIRK_STICKY_FINGERS)
+		mt_release_expired_slots(td, input);
 
 	input_mt_sync_frame(input);
 	input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
@@ -1367,9 +1398,10 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 		input_event(input, EV_ABS, ABS_MT_TOUCH_MAJOR, major);
 		input_event(input, EV_ABS, ABS_MT_TOUCH_MINOR, minor);
 
-		set_bit(slotnum, td->active_slots);
+		td->slot_expires[slotnum] =
+			(jiffies + msecs_to_jiffies(100)) ?: 1;
 	} else {
-		clear_bit(slotnum, td->active_slots);
+		td->slot_expires[slotnum] = 0;
 	}
 
 	return 0;
@@ -1504,7 +1536,7 @@ static void mt_touch_report(struct hid_device *hid,
 	 * defect.
 	 */
 	if (app->quirks & MT_QUIRK_STICKY_FINGERS) {
-		if (!bitmap_empty(td->active_slots, td->maxcontacts))
+		if (mt_have_active_slots(td))
 			mod_timer(&td->release_timer,
 				  jiffies + msecs_to_jiffies(100));
 		else
@@ -1547,12 +1579,12 @@ static int mt_touch_input_configured(struct hid_device *hdev,
 	if (td->is_buttonpad)
 		__set_bit(INPUT_PROP_BUTTONPAD, input->propbit);
 
-	if (!td->active_slots) {
-		td->active_slots = devm_kcalloc(&td->hdev->dev,
-						BITS_TO_LONGS(td->maxcontacts),
-						sizeof(long),
+	if (!td->slot_expires) {
+		td->slot_expires = devm_kcalloc(&td->hdev->dev,
+						td->maxcontacts,
+						sizeof(*td->slot_expires),
 						GFP_KERNEL);
-		if (!td->active_slots)
+		if (!td->slot_expires)
 			return -ENOMEM;
 	}
 
@@ -1980,7 +2012,7 @@ static void mt_release_contacts(struct hid_device *hid)
 			for (i = 0; i < mt->num_slots; i++) {
 				input_mt_slot(input_dev, i);
 				input_mt_report_slot_inactive(input_dev);
-				clear_bit(i, td->active_slots);
+				td->slot_expires[i] = 0;
 			}
 			input_mt_sync_frame(input_dev);
 			input_sync(input_dev);
@@ -2003,7 +2035,7 @@ static void mt_expired_timeout(struct timer_list *t)
 	 */
 	if (test_and_set_bit_lock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags))
 		return;
-	if (!bitmap_empty(td->active_slots, td->maxcontacts))
+	if (mt_have_active_slots(td))
 		mt_release_contacts(hdev);
 	clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
 }

@@ -33,10 +33,15 @@ int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root)
 
 void mdw_dbg_deinit(void)
 {
+	debugfs_remove_recursive(mdw_dbg_root);
+	mdw_dbg_root = NULL;
 	mdw_dbg_mdev = NULL;
 }
 
 int mdw_check_log_level(int mask)
 {
+	if (!mdw_dbg_mdev)
+		return 0;
+
 	return mdw_dbg_mdev->mdw_klog & mask;
 }

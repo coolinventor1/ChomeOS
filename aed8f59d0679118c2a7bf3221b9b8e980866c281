@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8c68fb_193a67d4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-27T03:37:15Z",
+      "side": 1,
+      "message": "`mtk_crtc_atomic_begin()` has already taken a vblank reference and moved the commit\u0027s event into `mtk_crtc-\u003eevent`, and `drm_atomic_helper_commit_tail_rpm()` still cleans up old framebuffers after one vblank via `drm_atomic_helper_wait_for_vblanks()`. Skipping `pending_needs_vblank` on `goto update_config_err` (flush or secure-packet allocation failure) leaves that event unsent and `commit-\u003eflip_done` unsignaled, so subsequent nonblocking commits fail with `-EBUSY` and the next blocking commit stalls for the 10-second `flip_done` timeout (a later async update passes `needs_vblank \u003d false` and won\u0027t drain it). The next `mtk_crtc_atomic_begin()` then overwrites `mtk_crtc-\u003eevent` without sending it or calling `drm_crtc_vblank_put()`, leaking the vblank refcount, the event, and its `drm_crtc_commit` reference (and CRTC disable only drains `crtc-\u003estate-\u003eevent`).\n\nIf a stall isn\u0027t wanted on a transient failure, still set `mtk_crtc-\u003epending_needs_vblank \u003d true` when `needs_vblank` is true (under `config_lock` at `update_config_err`). If withholding the event is intentional, drain any stale `mtk_crtc-\u003eevent` via `mtk_crtc_finish_page_flip()` before overwriting it in `mtk_crtc_atomic_begin()` and during CRTC disable so those references don\u0027t leak.",
+      "range": {
+        "startLine": 896,
+        "startChar": 0,
+        "endLine": 899,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "aed8f59d0679118c2a7bf3221b9b8e980866c281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d92ccd_466b4987",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-27T03:37:15Z",
+      "side": 1,
+      "message": "Calling `drm_flip_work_queue()` inside `spin_lock_irqsave(\u0026mtk_crtc-\u003econfig_lock, flags)` forces a `GFP_ATOMIC` allocation, which is much more likely to fail when this error path is entered from `-ENOMEM` in `cmdq_pkt_create()` or `cmdq_sec_pkt_alloc_sec_data()`. On allocation failure, `drm_flip_work_queue()` drops the extra reference immediately, letting the caller free `old_fb` while OVL still scans it out. Once `last_pkt` is cleared under `config_lock`, `ddp_cmdq_cb_work()` cannot commit `fb_put_work` and `hw_lock` still serializes against other updates and CRTC disable, so queueing `old_fb` after unlocking `config_lock` is safe and allows `GFP_KERNEL`.\n\n```suggestion\n#if IS_REACHABLE(CONFIG_MTK_CMDQ)\n\t/* No packet carries this update, so no earlier one may complete it. */\n\tmtk_crtc-\u003elast_pkt \u003d NULL;\n#endif\n\tspin_unlock_irqrestore(\u0026mtk_crtc-\u003econfig_lock, flags);\n\n#if IS_REACHABLE(CONFIG_MTK_CMDQ)\n\t/*\n\t * A dropped update keeps old_fb, which the OVL still scans out, for a\n\t * later packet to release.\n\t */\n\tif (old_fb \u0026\u0026 mtk_crtc-\u003ecmdq_client.chan) {\n\t\tdrm_framebuffer_get(old_fb);\n\t\tdrm_flip_work_queue(\u0026mtk_crtc-\u003efb_put_work, old_fb);\n\t\tmtk_crtc-\u003epending_fb_put \u003d true;\n\t\told_fb \u003d NULL;\n\t}\n```",
+      "range": {
+        "startLine": 1043,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "aed8f59d0679118c2a7bf3221b9b8e980866c281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d122d576_dca7c338",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-11-27T06:44:08Z",
+      "side": 1,
+      "message": "Thanks for pointing out the behavioral difference.\n\nAbout the HDCP testing: we are not able to run it in our environment — the lab DUT\u0027s test image has no optee/tee.bin, so OP-TEE fails to load at boot (Direct firmware load for optee/tee.bin failed with error -2) and the HDCP TA is unavailable. Every authentication attempt ends in HDCP TA has some error and Content Protection stays at DESIRED, never reaching ENABLED, so the three cases you listed cannot be reproduced here. The sink itself is fine (BCAPS reports HDCP 1.x capable); it is purely the missing TEE environment, and we do not currently have a DUT with a signed TEE image available.\n\n\n\nWhat we could validate: enabling DP-1 with Content Protection\u003dDesired in a single NONBLOCK|ALLOW_MODESET atomic commit (the auth-from-enable path). The commit succeeds, the driver enters the HDCP flow (dp start HDCP work) and fails only at the TA step; no panic, no wedged modeset, and all display regression cases (hotplug enable, modeset cycles, dual-display) pass.\n\n\n\nSo the three cases would need an HDCP-capable environment we don\u0027t have. One additional note: both this patch and a v6.6-style rework (caching the connector state in atomic_check) read the new state\u0027s content_protection/hdcp_content_type here, so the behavior change is identical either way. If you consider reading the new state here correct, PS3 already matches the intended behavior; otherwise we can follow up with the v6.6-style structure. We\u0027re fine with either approach — please let us know which you\u0027d prefer.",
+      "parentUuid": "7d2b24d0_9858890f",
+      "revId": "072cac6caf0a59c49c6b39cdaa14ac6385cec8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a372676c_209a0323",

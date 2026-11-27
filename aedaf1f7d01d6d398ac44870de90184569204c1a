@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5317c3d_230f4b18",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3015,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-27T10:40:49Z",
+      "side": 1,
+      "message": "Now that `audio_pdev` is tracked, could we also unregister it on the two probe error paths after `mtk_dp_register_audio_driver()` (this one and the `IS_ERR(mtk_dp-\u003ephy)` branch just below)? Both return with the `hdmi-audio-codec` child still registered, and because `mtk_dp` is `devm_kzalloc()`\u0027d, a failed probe frees it just like unbind does. `hdmi_codec_pdata.data` is then left dangling and gets dereferenced in `mtk_dp_audio_hook_plugged_cb()` when the sound card binds or tears down.\n\nThese paths are unlikely to be hit in practice, but it is the same lifetime bug this CL is fixing, and `platform_device_unregister()` already ignores NULL so the eDP case needs no special handling.",
+      "revId": "aedaf1f7d01d6d398ac44870de90184569204c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191c8483_972f1a26",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3051,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-27T10:40:49Z",
+      "side": 1,
+      "message": "`drm_bridge_remove()` only takes the bridge off the global `bridge_list`, so this covers the `of_drm_find_bridge()` / `drm_bridge_add()` half of the bug. The bridge is still attached to the DPI encoder after unbind, though: `mtk_dpi_bridge_attach()` linked it into `encoder-\u003ebridge_chain`, and `drm_bridge_connector_init()` cached it as `bridge_detect` / `bridge_edid` / `bridge_hpd`. `mtk_dp` is not a component and has no device link to `mtk_dpi` (5.10 defaults to permissive `fw_devlink`), so as far as I can tell nothing tears down the DRM side first.\n\nSo after unbinding `1c600000.dp_tx`, the next connector probe (e.g. reading the DP connector\u0027s `status` file under `/sys/class/drm/`) or modeset still ends up in `drm_bridge_connector_detect()` → `detect-\u003efuncs-\u003edetect(detect)` on the freed `struct mtk_dp`. That is the same \"indirect call through freed `bridge-\u003efuncs`\" primitive the bug describes, and it doesn\u0027t even need a rebind.\n\nI don\u0027t think a bridge can be safely detached from a live encoder on 5.10, so to really close the root-unbind trigger, how about also setting `.suppress_bind_attrs \u003d true` in `mtk_dp_driver.driver`?",
+      "revId": "aedaf1f7d01d6d398ac44870de90184569204c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

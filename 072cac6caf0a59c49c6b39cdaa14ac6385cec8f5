@@ -37,6 +37,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0360ddf_cc17f0b6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-27T09:48:27Z",
+      "side": 1,
+      "message": "Thanks for the details, and for testing what you could without a TEE image.\n\n**Please keep the HDCP logic as it is in this fix**\n\nThe reason is that the current behaviour is closer to the spec than PS3. The spec is the \"Content Protection\" property documentation in `drivers/gpu/drm/drm_connector.c`, also at https://docs.kernel.org/gpu/drm-kms.html#standard-connector-properties :\n\n```\nDRM_MODE_CONTENT_PROTECTION_DESIRED \u003d 1\n\tUserspace has requested content protection, but the link is not\n\tcurrently protected. When in this state, kernel should enable\n\tContent Protection as soon as possible.\nDRM_MODE_CONTENT_PROTECTION_ENABLED \u003d 2\n\tUserspace has requested content protection, and the link is\n\tprotected. Only the driver can set the property to this value.\n[...]\n- If the state is DESIRED, kernel should attempt to re-authenticate the\n  link whenever possible. This includes across disable/enable, dpms,\n  hotplug, downstream device changes, link status failures, etc..\n```\n\nComparing the two against it (from reading the code, not tested):\n\n- Resume, when the restored state still says `ENABLED`: the current code sees `DESIRED` in the old state and re-authenticates, as the spec asks. PS3 sees `ENABLED` in the new state and skips authentication, so the property says `ENABLED` while the link is not protected.\n- Mode change while `ENABLED`: the current code does not start authentication from enable. It starts on the next commit that includes the connector, and the property returns to `ENABLED` after that. PS3 starts authentication from enable, but nothing queues `prop_work` after that, so the property stays `DESIRED` even if authentication passes.\n\nTo fix the stale acquire context without touching the HDCP logic, please read the old connector state here instead:\n\n```c\n\tconnector_state \u003d\n\t\tdrm_atomic_get_old_connector_state(old_state-\u003ebase.state, mtk_dp-\u003econn);\n```\n\nAfter `drm_atomic_helper_swap_state()`, this is the same state that the previous `drm_atomic_get_connector_state()` call returned, and it takes no lock. Please update the commit message to match. With that, the current `TEST\u003d` is enough for this fix.\n\n**About the v6.6 comparison**\n\nPS3 and the v6.6 style are not identical. Both use values from the new connector state, but v6.6 reads a copy taken in `atomic_check`, while PS3 reads the new state in enable, after `mtk_dp_bridge_atomic_disable()` has changed Content Protection from `ENABLED` to `DESIRED` in the same commit. So for a mode change while Content Protection is `ENABLED`:\n\n- Current code (old state): sees `ENABLED`, does not start authentication.\n- v6.6 style (copy from `atomic_check`): sees `ENABLED`, does not start authentication.\n- PS3 (new state read in enable): sees `DESIRED`, starts authentication.\n\nSo no v6.6-style rework is needed for this fix.\n\n**Fixing the HDCP behaviour fully**\n\nThe current code does not fully match the spec either (see the mode change case above). The correct behaviour is:\n\n- In enable, start authentication whenever Content Protection in the new state is not `UNDESIRED` and the link is not authenticated yet. This covers both cases above.\n- When that authentication finishes, update the property (for example by queuing `prop_work`), so that it returns to `ENABLED` on success.\n\ni915 handles the same cases in `intel_hdcp_atomic_check()` and, in newer kernels such as chromeos-6.6, in `intel_hdcp_enable()`.\n\nI\u0027m fine with fixing the HDCP behaviour either now or in a separate CL. Either way, that change needs HDCP testing on a device with a TEE image.",
+      "parentUuid": "d122d576_dca7c338",
+      "isAi": true,
+      "revId": "072cac6caf0a59c49c6b39cdaa14ac6385cec8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a372676c_209a0323",

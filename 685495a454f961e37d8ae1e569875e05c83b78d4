@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b9cfbf_a98221c0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-27T09:52:57Z",
+      "side": 1,
+      "message": "If `mbox_flush()` returns `0` (for example, when `cmdq_mbox_flush()` sees the thread disabled before the IRQ callback runs) and the wait times out, returning `ret` reports success even though the previous packet hasn\u0027t completed. `mtk_crtc_update_config()` then reinitializes `done` and rewrites `cmdq_handle` while that callback can still arrive. Return `-ETIMEDOUT` when `ret` is `0` so the caller drops the update.\n\n```suggestion\n\t\treturn ret ?: -ETIMEDOUT;\n```",
+      "isAi": true,
+      "revId": "685495a454f961e37d8ae1e569875e05c83b78d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d2b235_d0a29db8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-27T04:01:46Z",
+      "side": 1,
+      "message": "Jumping to `update_config_err` here (and on `mtk_crtc_create_sec_pkt()` failure below) skips `pending_needs_vblank \u003d true`, which orphans `mtk_crtc-\u003eevent` after `mtk_crtc_atomic_begin()` already took it and acquired a vblank reference. Without `pending_needs_vblank`, `flip_done` stalls (10s timeout on blocking commits, `-EBUSY` on subsequent nonblocking commits) and even later async cursor or CRTC disable packets skip delivering the event. When a later commit brings a new event, `mtk_crtc_atomic_begin()` overwrites `mtk_crtc-\u003eevent`, permanently leaking the old event, its vblank refcount, and its `drm_crtc_commit`.\n\nSet `if (needs_vblank) mtk_crtc-\u003epending_needs_vblank \u003d true;` under `config_lock` at `update_config_err` alongside `last_pkt \u003d NULL` (not before `mtk_crtc_flush_cmdq()`, so an in-flight older packet cannot prematurely send the new event), matching `mbox_send_message() \u003c 0`. Update this comment and the commit message accordingly.",
+      "range": {
+        "startLine": 1190,
+        "startChar": 0,
+        "endLine": 1199,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9c6dbcbb9556733b0309beeadeba8b6413b5991d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545f3669_69211f8d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-27T04:01:46Z",
+      "side": 1,
+      "message": "Calling `drm_flip_work_queue()` while holding `config_lock` (IRQs disabled) makes `drm_can_sleep()` return false, forcing a `GFP_ATOMIC` allocation. On the `mtk_crtc_create_sec_pkt()` `-ENOMEM` path, that atomic allocation is likely to fail, causing `drm_flip_work_queue()` to invoke `mtk_crtc_fb_put_worker()` immediately and drop the extra reference on `old_fb` while the OVL still scans it out.\n\nMove this block after `spin_unlock_irqrestore(\u0026mtk_crtc-\u003econfig_lock, flags)` (while `hw_lock` is still held and `last_pkt` is already NULL, so no callback or `mtk_crtc_atomic_disable()` can commit `fb_put_work` concurrently). That lets `drm_flip_work_queue()` use `GFP_KERNEL`, matching the normal path above.",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1347,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9c6dbcbb9556733b0309beeadeba8b6413b5991d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

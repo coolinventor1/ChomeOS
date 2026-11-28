@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326101ce_0415c022",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-28T07:35:38Z",
+      "side": 1,
+      "message": "Nit: Because `register_rpmsg_driver()` now runs below this call, `mdw_dev` is always `NULL` here. That makes the `mdw_ver \u003c 4` check in `ext/mdw_ext.c` unreachable and leaves this argument misleading, though it is harmless on MT8196 (version 5). Consider passing `NULL` explicitly or dropping the unused parameter from `mdw_ext_init()`.",
+      "isAi": true,
+      "revId": "7715fa4f36c5479d67a13f686c98cca6b9eeee48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

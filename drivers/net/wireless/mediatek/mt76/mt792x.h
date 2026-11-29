@@ -80,6 +80,35 @@ enum mt792x_reg_power_type {
 	MT_AP_VLP,
 };
 
+<<<<<<< HEAD   (93cbff2ac33dbe5409e500b184e0932eae3cddcd FROMLIST: mmc: cqhci: Log error IRQ details and card R1 stat)
+||||||| BASE   (2c5562820416d78da15b8ae442a52f4a8c17ae9c CHROMIUM: drm/mediatek: Keep CROS MST stream state coherent)
+enum mt792x_mlo_pm_state {
+	MT792x_MLO_LINK_DISASSOC,
+	MT792x_MLO_LINK_ASSOC,
+	MT792x_MLO_CHANGED_PS_PENDING,
+	MT792x_MLO_CHANGED_PS,
+};
+
+=======
+enum mt792x_mlo_pm_state {
+	MT792x_MLO_LINK_DISASSOC,
+	MT792x_MLO_LINK_ASSOC,
+	MT792x_MLO_CHANGED_PS_PENDING,
+	MT792x_MLO_CHANGED_PS,
+};
+
+/* FW ENUM_CHANNEL_WIDTH_T, which differs from CMD_CBW_* */
+enum mt792x_fw_chan_width {
+	MT792x_CW_20_40MHZ,
+	MT792x_CW_80MHZ,
+	MT792x_CW_160MHZ,
+	MT792x_CW_80P80MHZ,
+	MT792x_CW_5MHZ,
+	MT792x_CW_10MHZ,
+	MT792x_CW_320MHZ,
+};
+
+>>>>>>> CHANGE (1f46ab9d6beb8c1206da293f95b13250adb30f0a FROMLIST: wifi: mt76: mt792x: factor out FW channel width ma)
 DECLARE_EWMA(avg_signal, 10, 8)
 
 struct mt792x_link_sta {
@@ -371,6 +400,13 @@ void mt792x_set_tsf(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 		    u64 timestamp);
 void mt792x_tx_worker(struct mt76_worker *w);
 void mt792x_roc_timer(struct timer_list *timer);
+<<<<<<< HEAD   (93cbff2ac33dbe5409e500b184e0932eae3cddcd FROMLIST: mmc: cqhci: Log error IRQ details and card R1 stat)
+||||||| BASE   (2c5562820416d78da15b8ae442a52f4a8c17ae9c CHROMIUM: drm/mediatek: Keep CROS MST stream state coherent)
+void mt792x_csa_timer(struct timer_list *timer);
+=======
+u8 mt792x_chandef_to_cw(const struct cfg80211_chan_def *chandef);
+void mt792x_csa_timer(struct timer_list *timer);
+>>>>>>> CHANGE (1f46ab9d6beb8c1206da293f95b13250adb30f0a FROMLIST: wifi: mt76: mt792x: factor out FW channel width ma)
 void mt792x_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 		  u32 queues, bool drop);
 int mt792x_assign_vif_chanctx(struct ieee80211_hw *hw,

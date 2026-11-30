@@ -2,8 +2,11 @@
 //
 // Copyright (c) 2018 MediaTek Inc.
 
+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+
 #include <linux/bitops.h>
 #include <linux/clk-provider.h>
+#include <linux/debugfs.h>
 #include <linux/dma-mapping.h>
 #include <linux/errno.h>
 #include <linux/interrupt.h>
@@ -13,6 +16,11 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/ratelimit.h>
+#include <linux/seq_file.h>
+#include <linux/timer.h>
+#include <linux/workqueue.h>
+#include <linux/mailbox_client.h>
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
@@ -67,6 +75,17 @@
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
 
+/* packet dump: limits per dumped thread, and bits of cmdq_dump.flags */
+#define CMDQ_DUMP_MAX_TASKS		8
+#define CMDQ_DUMP_MAX_INSTS		1024
+#define CMDQ_DUMP_MAX_THREADS		32
+#define CMDQ_DUMP_NAME_LEN		32
+#define CMDQ_DUMP_LINE_LEN		256
+#define CMDQ_DUMP_RATELIMIT_INTERVAL	(5 * HZ)
+#define CMDQ_DUMP_RATELIMIT_BURST	3
+#define CMDQ_DUMP_SNAP_BUSY		0
+#define CMDQ_DUMP_EXITING		1
+
 #define CMDQ_THR_IDX(thread, cmdq)	(((thread)->base - (cmdq)->base - CMDQ_THR_BASE) \
 					 / CMDQ_THR_SIZE)
 
@@ -92,9 +111,9 @@ static inline u32 cmdq_reg_shift_addr(u32 addr, const struct gce_plat *pdata)
 	return ((addr + pdata->mminfra_offset) >> pdata->shift);
 }
 
-static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
+static inline dma_addr_t cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
 {
-	return ((addr << pdata->shift) - pdata->mminfra_offset);
+	return ((dma_addr_t)addr << pdata->shift) - pdata->mminfra_offset;
 }
 
 static void cmdq_vm_toggle(struct cmdq *cmdq, bool enable)
@@ -166,6 +185,777 @@ bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr)
 	return (addr >= cmdq->pdata->mminfra_offset);
 }
 EXPORT_SYMBOL(cmdq_addr_need_offset);
+
+/*
+ * Packet dump
+ *
+ * The thread registers and the packets of a GCE thread are copied under the
+ * channel lock and printed as raw 64-bit instructions after the lock is
+ * released. Nothing here suspends, resets or aborts a thread.
+ *
+ * Everything is off until the "enable" parameter is set. Then a dump is
+ * taken when:
+ *  - debugfs is read (cmdq/<gce>/{summary,dump,threadN}),
+ *  - a thread raises an instruction error IRQ (error_dump),
+ *  - the head task of a thread makes no progress for stall_ms.
+ */
+static bool cmdq_dump_enable;
+module_param_named(enable, cmdq_dump_enable, bool, 0644);
+MODULE_PARM_DESC(enable, "Enable GCE packet dump: debugfs, error and stall dumps (default: N)");
+
+static unsigned int cmdq_stall_ms = 3000;
+module_param_named(stall_ms, cmdq_stall_ms, uint, 0644);
+MODULE_PARM_DESC(stall_ms,
+		 "Dump a GCE thread whose head task makes no progress for this many ms (0: off)");
+
+static bool cmdq_error_dump = true;
+module_param_named(error_dump, cmdq_error_dump, bool, 0644);
+MODULE_PARM_DESC(error_dump, "Dump a GCE thread that raises an instruction error IRQ");
+
+/* Stall threshold in ms, 0 if stall detection is off */
+static unsigned int cmdq_stall_threshold(void)
+{
+	return READ_ONCE(cmdq_dump_enable) ? READ_ONCE(cmdq_stall_ms) : 0;
+}
+
+enum cmdq_dump_reason {
+	CMDQ_DUMP_MANUAL,
+	CMDQ_DUMP_ERROR,
+	CMDQ_DUMP_STALL,
+};
+
+struct cmdq_dump_regs {
+	u32 enable;
+	u32 status;
+	u32 pc;
+	u32 end;
+	u32 wait;
+};
+
+/* One-line state of a GCE thread */
+struct cmdq_dump_brief {
+	u32			idx;
+	bool			list_read;	/* task list read under its lock */
+	bool			regs_valid;	/* GCE was powered, regs were read */
+	u32			task_nr;
+	struct cmdq_dump_regs	regs;
+	char			client[CMDQ_DUMP_NAME_LEN];
+};
+
+struct cmdq_dump_task {
+	dma_addr_t		pa;
+	size_t			size;
+	u32			inst_first;	/* index into cmdq_dump_snap.inst */
+	u32			inst_nr;	/* recorded instructions */
+	bool			loop;
+};
+
+/* Copy of a GCE thread and its packets */
+struct cmdq_dump_snap {
+	enum cmdq_dump_reason	reason;
+	u32			reason_arg;	/* irq flag or stalled ms */
+	u32			dropped;	/* error dumps dropped before */
+	struct cmdq_dump_brief	thr;
+	u32			task_nr;	/* recorded tasks */
+	struct cmdq_dump_task	task[CMDQ_DUMP_MAX_TASKS];
+	u32			inst_nr;
+	u64			inst[CMDQ_DUMP_MAX_INSTS];
+	u32			other_nr;
+	struct cmdq_dump_brief	other[CMDQ_DUMP_MAX_THREADS];
+};
+
+struct cmdq_dump_thread {
+	struct cmdq		*cmdq;
+	struct cmdq_thread	*thread;
+	struct timer_list	stall_timer;
+	unsigned long		stall_start;	/* protected by chan->lock */
+	bool			stall_reported;	/* protected by chan->lock */
+};
+
+struct cmdq_dump {
+	struct cmdq		*cmdq;
+	char			name[CMDQ_DUMP_NAME_LEN];
+	struct dentry		*dir;
+	struct work_struct	work;		/* prints @snap */
+	unsigned long		flags;
+	/*
+	 * Separate limits, so stall reports from a low stall_ms cannot use up
+	 * the budget of error dumps, which happen only once and are not retried.
+	 */
+	struct ratelimit_state	rs_error;
+	struct ratelimit_state	rs_stall;
+	atomic_t		dropped;
+	struct cmdq_dump_snap	snap;		/* for automatic dumps */
+	struct cmdq_dump_thread	thr[];
+};
+
+static struct dentry *cmdq_dbg_root;
+static DEFINE_MUTEX(cmdq_dbg_root_lock);
+
+/* Print one line to debugfs if @s is set, or to the kernel log */
+static __printf(2, 3) void cmdq_dump_out(struct seq_file *s, const char *fmt, ...)
+{
+	struct va_format vaf;
+	va_list args;
+
+	va_start(args, fmt);
+	if (s) {
+		seq_vprintf(s, fmt, args);
+		seq_putc(s, '\n');
+	} else {
+		vaf.fmt = fmt;
+		vaf.va = &args;
+		pr_info("%pV\n", &vaf);
+	}
+	va_end(args);
+}
+
+static bool cmdq_dump_pm_get(struct cmdq *cmdq)
+{
+	if (!IS_ENABLED(CONFIG_PM))
+		return true;
+
+	/* Never power up the GCE, only read it while someone keeps it on */
+	if (READ_ONCE(cmdq->suspended))
+		return false;
+
+	return pm_runtime_get_if_in_use(cmdq->mbox.dev) > 0;
+}
+
+static void cmdq_dump_pm_put(struct cmdq *cmdq)
+{
+	if (IS_ENABLED(CONFIG_PM))
+		pm_runtime_put_autosuspend(cmdq->mbox.dev);
+}
+
+static bool cmdq_dump_read_regs(struct cmdq *cmdq, struct cmdq_thread *thread,
+				struct cmdq_dump_regs *regs)
+{
+	if (!cmdq_dump_pm_get(cmdq))
+		return false;
+
+	regs->enable = readl(thread->base + CMDQ_THR_ENABLE_TASK);
+	regs->status = readl(thread->base + CMDQ_THR_CURR_STATUS);
+	regs->pc = readl(thread->base + CMDQ_THR_CURR_ADDR);
+	regs->end = readl(thread->base + CMDQ_THR_END_ADDR);
+	regs->wait = readl(thread->base + CMDQ_THR_WAIT_TOKEN);
+
+	cmdq_dump_pm_put(cmdq);
+	return true;
+}
+
+/*
+ * A packet that never completes: pkt->loop is set, or its last instruction
+ * is an absolute jump back into itself (e.g. the DRM CRC packet).
+ */
+static bool cmdq_task_is_loop(struct cmdq *cmdq, struct cmdq_task *task)
+{
+	struct cmdq_pkt *pkt = task->pkt;
+	dma_addr_t start = task->pa_base, end = start + pkt->cmd_buf_size;
+	dma_addr_t target;
+	u64 inst;
+
+	if (pkt->loop)
+		return true;
+
+	if (!pkt->va_base || pkt->cmd_buf_size < CMDQ_INST_SIZE)
+		return false;
+
+	inst = ((u64 *)pkt->va_base)[CMDQ_NUM_CMD(pkt) - 1];
+	if (upper_32_bits(inst) != CMDQ_JUMP_BY_PA)
+		return false;
+
+	/* the jump target may or may not include mminfra_offset */
+	target = cmdq_reg_revert_addr(lower_32_bits(inst), cmdq->pdata);
+	if (target >= start && target < end)
+		return true;
+
+	target = (dma_addr_t)lower_32_bits(inst) << cmdq->pdata->shift;
+	return target >= start && target < end;
+}
+
+/* Caller holds thread->chan->lock */
+static void cmdq_dump_client_name(struct cmdq_thread *thread, char *buf,
+				  size_t len)
+{
+	struct mbox_client *cl = thread->chan->cl;
+
+	strscpy(buf, cl && cl->dev ? dev_name(cl->dev) : "-", len);
+}
+
+/* Caller holds thread->chan->lock */
+static void cmdq_dump_snapshot(struct cmdq *cmdq, struct cmdq_thread *thread,
+			       struct cmdq_dump_snap *snap)
+{
+	struct cmdq_task *task;
+
+	memset(&snap->thr, 0, sizeof(snap->thr));
+	snap->thr.idx = thread - cmdq->thread;
+	snap->thr.list_read = true;
+	cmdq_dump_client_name(thread, snap->thr.client, sizeof(snap->thr.client));
+	snap->thr.regs_valid = cmdq_dump_read_regs(cmdq, thread, &snap->thr.regs);
+	snap->task_nr = 0;
+	snap->inst_nr = 0;
+	snap->other_nr = 0;
+
+	list_for_each_entry(task, &thread->task_busy_list, list_entry) {
+		struct cmdq_dump_task *t;
+		size_t n;
+
+		snap->thr.task_nr++;
+		if (snap->task_nr >= CMDQ_DUMP_MAX_TASKS)
+			continue;
+
+		t = &snap->task[snap->task_nr++];
+		t->pa = task->pa_base;
+		t->size = task->pkt->cmd_buf_size;
+		t->loop = cmdq_task_is_loop(cmdq, task);
+		t->inst_first = snap->inst_nr;
+
+		n = min_t(size_t, t->size / CMDQ_INST_SIZE,
+			  CMDQ_DUMP_MAX_INSTS - snap->inst_nr);
+		if (!task->pkt->va_base)
+			n = 0;
+		if (n)
+			memcpy(&snap->inst[snap->inst_nr], task->pkt->va_base,
+			       n * CMDQ_INST_SIZE);
+		t->inst_nr = n;
+		snap->inst_nr += n;
+	}
+}
+
+/*
+ * Called with the channel lock of @self held, so the locks of the other
+ * threads are only tried to avoid a deadlock.
+ */
+static void cmdq_dump_collect_others(struct cmdq *cmdq,
+				     struct cmdq_thread *self,
+				     struct cmdq_dump_snap *snap)
+{
+	u32 i;
+
+	snap->other_nr = 0;
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		struct cmdq_thread *thread = &cmdq->thread[i];
+		struct cmdq_dump_brief *b;
+		unsigned long flags;
+
+		if (snap->other_nr >= CMDQ_DUMP_MAX_THREADS)
+			break;
+		if (thread == self || !thread->chan ||
+		    CMDQ_IS_SECURE_THREAD(i, cmdq))
+			continue;
+
+		b = &snap->other[snap->other_nr];
+		memset(b, 0, sizeof(*b));
+		b->idx = i;
+		if (spin_trylock_irqsave(&thread->chan->lock, flags)) {
+			b->list_read = true;
+			b->task_nr = list_count_nodes(&thread->task_busy_list);
+			cmdq_dump_client_name(thread, b->client,
+					      sizeof(b->client));
+			spin_unlock_irqrestore(&thread->chan->lock, flags);
+			if (!b->task_nr)
+				continue;
+		} else {
+			strscpy(b->client, "?", sizeof(b->client));
+		}
+
+		b->regs_valid = cmdq_dump_read_regs(cmdq, thread, &b->regs);
+		if (!b->list_read &&
+		    !(b->regs_valid && (b->regs.enable & CMDQ_THR_ENABLED)))
+			continue;
+
+		snap->other_nr++;
+	}
+}
+
+static void cmdq_dump_format_brief(struct cmdq *cmdq,
+				   const struct cmdq_dump_brief *b,
+				   char *buf, size_t len)
+{
+	int n;
+
+	n = scnprintf(buf, len, "client:%s tasks:", b->client);
+	if (b->list_read)
+		n += scnprintf(buf + n, len - n, "%u", b->task_nr);
+	else
+		n += scnprintf(buf + n, len - n, "?");
+
+	if (b->regs_valid) {
+		dma_addr_t pc = cmdq_reg_revert_addr(b->regs.pc, cmdq->pdata);
+		dma_addr_t end = cmdq_reg_revert_addr(b->regs.end, cmdq->pdata);
+
+		scnprintf(buf + n, len - n,
+			  " enable:%#x status:%#x pc:%pad(raw:%#010x) end:%pad(raw:%#010x) wait_token:%#010x",
+			  b->regs.enable, b->regs.status, &pc, b->regs.pc,
+			  &end, b->regs.end, b->regs.wait);
+	} else if (!b->list_read || b->task_nr) {
+		scnprintf(buf + n, len - n, " regs:not-read(GCE not powered)");
+	}
+}
+
+static void cmdq_dump_print_snap(struct cmdq *cmdq,
+				 const struct cmdq_dump_snap *snap,
+				 struct seq_file *s)
+{
+	const struct cmdq_dump_brief *thr = &snap->thr;
+	const char *name = cmdq->dump->name;
+	char *line;
+	dma_addr_t pc = 0;
+	bool pc_found = false;
+	u32 idx = thr->idx;
+	u32 i, j;
+
+	switch (snap->reason) {
+	case CMDQ_DUMP_ERROR:
+		cmdq_dump_out(s, "%s thr%u: ===== dump begin: instruction error irq_flag:%#x =====",
+			      name, idx, snap->reason_arg);
+		break;
+	case CMDQ_DUMP_STALL:
+		cmdq_dump_out(s, "%s thr%u: ===== dump begin: no progress for %u ms =====",
+			      name, idx, snap->reason_arg);
+		break;
+	default:
+		cmdq_dump_out(s, "%s thr%u: ===== dump begin: debugfs =====",
+			      name, idx);
+		break;
+	}
+
+	line = kmalloc(CMDQ_DUMP_LINE_LEN, GFP_KERNEL);
+	if (line) {
+		cmdq_dump_format_brief(cmdq, thr, line, CMDQ_DUMP_LINE_LEN);
+		cmdq_dump_out(s, "%s thr%u: %s", name, idx, line);
+	}
+	cmdq_dump_out(s, "%s thr%u: shift:%u mminfra_offset:%pad",
+		      name, idx, cmdq->pdata->shift, &cmdq->pdata->mminfra_offset);
+
+	if (thr->regs_valid)
+		pc = cmdq_reg_revert_addr(thr->regs.pc, cmdq->pdata);
+
+	for (i = 0; i < snap->task_nr; i++) {
+		const struct cmdq_dump_task *t = &snap->task[i];
+		size_t total = t->size / CMDQ_INST_SIZE;
+
+		cmdq_dump_out(s, "%s thr%u: task[%u] pa:%pad size:%zu inst:%zu%s",
+			      name, idx, i, &t->pa, t->size, total,
+			      t->loop ? " loop" : "");
+
+		for (j = 0; j < t->inst_nr; j++) {
+			dma_addr_t pa = t->pa + (dma_addr_t)j * CMDQ_INST_SIZE;
+			bool cur = thr->regs_valid && pa == pc;
+
+			pc_found |= cur;
+			cmdq_dump_out(s, "%s thr%u: %s[%03u] pa:%pad inst:%#018llx",
+				      name, idx, cur ? ">>" : "  ", j, &pa,
+				      snap->inst[t->inst_first + j]);
+		}
+
+		if (t->inst_nr < total)
+			cmdq_dump_out(s, "%s thr%u: task[%u] truncated: %u/%zu inst recorded",
+				      name, idx, i, t->inst_nr, total);
+	}
+
+	if (snap->task_nr < thr->task_nr)
+		cmdq_dump_out(s, "%s thr%u: %u more task(s) not recorded",
+			      name, idx, thr->task_nr - snap->task_nr);
+	if (thr->regs_valid && thr->task_nr && !pc_found)
+		cmdq_dump_out(s, "%s thr%u: pc is not on any recorded instruction",
+			      name, idx);
+
+	for (i = 0; line && i < snap->other_nr; i++) {
+		cmdq_dump_format_brief(cmdq, &snap->other[i], line,
+				       CMDQ_DUMP_LINE_LEN);
+		cmdq_dump_out(s, "%s thr%u: other thr%u %s",
+			      name, idx, snap->other[i].idx, line);
+	}
+
+	if (snap->dropped)
+		cmdq_dump_out(s, "%s thr%u: %u error dump(s) dropped before this one",
+			      name, idx, snap->dropped);
+
+	cmdq_dump_out(s, "%s thr%u: ===== dump end =====", name, idx);
+	kfree(line);
+}
+
+static void cmdq_dump_work_fn(struct work_struct *work)
+{
+	struct cmdq_dump *dump = container_of(work, struct cmdq_dump, work);
+
+	cmdq_dump_print_snap(dump->cmdq, &dump->snap, NULL);
+	clear_bit_unlock(CMDQ_DUMP_SNAP_BUSY, &dump->flags);
+}
+
+/*
+ * Copy @thread into the shared snapshot and print it from a worker, so it
+ * can be used in IRQ and timer context. Caller holds thread->chan->lock.
+ * Returns false if the dump was dropped (busy or rate limited).
+ */
+static bool cmdq_dump_auto(struct cmdq *cmdq, struct cmdq_thread *thread,
+			   enum cmdq_dump_reason reason, u32 arg)
+{
+	struct cmdq_dump *dump = cmdq->dump;
+	struct cmdq_dump_snap *snap;
+	struct ratelimit_state *rs;
+
+	if (!dump || !READ_ONCE(cmdq_dump_enable) ||
+	    test_bit(CMDQ_DUMP_EXITING, &dump->flags))
+		return false;
+
+	if (test_and_set_bit_lock(CMDQ_DUMP_SNAP_BUSY, &dump->flags))
+		return false;
+
+	rs = reason == CMDQ_DUMP_ERROR ? &dump->rs_error : &dump->rs_stall;
+	if (!__ratelimit(rs)) {
+		clear_bit_unlock(CMDQ_DUMP_SNAP_BUSY, &dump->flags);
+		return false;
+	}
+
+	snap = &dump->snap;
+	snap->reason = reason;
+	snap->reason_arg = arg;
+	snap->dropped = atomic_xchg(&dump->dropped, 0);
+	cmdq_dump_snapshot(cmdq, thread, snap);
+	cmdq_dump_collect_others(cmdq, thread, snap);
+	schedule_work(&dump->work);
+
+	return true;
+}
+
+/* Caller holds thread->chan->lock */
+static void cmdq_dump_error(struct cmdq *cmdq, struct cmdq_thread *thread,
+			    u32 irq_flag)
+{
+	if (!cmdq->dump || !READ_ONCE(cmdq_dump_enable) ||
+	    !READ_ONCE(cmdq_error_dump))
+		return;
+
+	if (!cmdq_dump_auto(cmdq, thread, CMDQ_DUMP_ERROR, irq_flag))
+		atomic_inc(&cmdq->dump->dropped);
+}
+
+/*
+ * Re-arm the stall timer after the head task of @thread changed, or stop it
+ * if the thread became idle. Caller holds thread->chan->lock.
+ */
+static void cmdq_stall_update(struct cmdq *cmdq, struct cmdq_thread *thread)
+{
+	unsigned int ms = cmdq_stall_threshold();
+	struct cmdq_dump_thread *dt;
+	struct cmdq_task *task;
+
+	if (!cmdq->dump)
+		return;
+
+	dt = &cmdq->dump->thr[thread - cmdq->thread];
+	task = list_first_entry_or_null(&thread->task_busy_list,
+					struct cmdq_task, list_entry);
+	if (!ms || !task || cmdq_task_is_loop(cmdq, task)) {
+		timer_delete(&dt->stall_timer);
+		return;
+	}
+
+	dt->stall_start = jiffies;
+	dt->stall_reported = false;
+	mod_timer(&dt->stall_timer, dt->stall_start + msecs_to_jiffies(ms));
+}
+
+static void cmdq_stall_timeout(struct timer_list *t)
+{
+	struct cmdq_dump_thread *dt = from_timer(dt, t, stall_timer);
+	unsigned int ms = cmdq_stall_threshold();
+	struct cmdq_thread *thread = dt->thread;
+	struct cmdq_task *task;
+	unsigned long flags, expire;
+
+	if (!thread->chan)
+		return;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+	task = list_first_entry_or_null(&thread->task_busy_list,
+					struct cmdq_task, list_entry);
+	if (!ms || !task || dt->stall_reported ||
+	    cmdq_task_is_loop(dt->cmdq, task))
+		goto unlock;
+
+	/* stall_ms may have been raised after the timer was armed */
+	expire = dt->stall_start + msecs_to_jiffies(ms);
+	if (time_before(jiffies, expire)) {
+		mod_timer(&dt->stall_timer, expire);
+		goto unlock;
+	}
+
+	if (cmdq_dump_auto(dt->cmdq, thread, CMDQ_DUMP_STALL,
+			   jiffies_to_msecs(jiffies - dt->stall_start)))
+		dt->stall_reported = true;
+	else
+		mod_timer(&dt->stall_timer, jiffies + HZ);
+
+unlock:
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+}
+
+static void cmdq_stall_stop_all(struct cmdq *cmdq)
+{
+	u32 i;
+
+	if (!cmdq->dump)
+		return;
+
+	for (i = 0; i < cmdq->pdata->thread_nr; i++)
+		timer_delete_sync(&cmdq->dump->thr[i].stall_timer);
+}
+
+static void cmdq_stall_restart_all(struct cmdq *cmdq)
+{
+	u32 i;
+
+	if (!cmdq->dump)
+		return;
+
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		struct cmdq_thread *thread = &cmdq->thread[i];
+		unsigned long flags;
+
+		if (!thread->chan)
+			continue;
+
+		spin_lock_irqsave(&thread->chan->lock, flags);
+		cmdq_stall_update(cmdq, thread);
+		spin_unlock_irqrestore(&thread->chan->lock, flags);
+	}
+}
+
+/* debugfs only prints a hint while the dump is disabled */
+static bool cmdq_dbg_disabled(struct cmdq *cmdq, struct seq_file *s)
+{
+	if (READ_ONCE(cmdq_dump_enable))
+		return false;
+
+	seq_printf(s, "%s: packet dump disabled, echo Y > /sys/module/%s/parameters/enable\n",
+		   cmdq->dump->name, KBUILD_MODNAME);
+	return true;
+}
+
+/* Returns false if @thread is idle */
+static bool cmdq_dbg_snapshot(struct cmdq *cmdq, struct cmdq_thread *thread,
+			      struct cmdq_dump_snap *snap)
+{
+	unsigned long flags;
+	bool busy;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+	busy = !list_empty(&thread->task_busy_list);
+	if (busy) {
+		snap->reason = CMDQ_DUMP_MANUAL;
+		snap->reason_arg = 0;
+		snap->dropped = 0;
+		cmdq_dump_snapshot(cmdq, thread, snap);
+	}
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+
+	return busy;
+}
+
+static int cmdq_dbg_summary_show(struct seq_file *s, void *unused)
+{
+	struct cmdq *cmdq = s->private;
+	struct cmdq_dump *dump = cmdq->dump;
+	char *line;
+	u32 i;
+
+	if (cmdq_dbg_disabled(cmdq, s))
+		return 0;
+
+	line = kmalloc(CMDQ_DUMP_LINE_LEN, GFP_KERNEL);
+	if (!line)
+		return -ENOMEM;
+
+	seq_printf(s, "%s: threads:%u shift:%u mminfra_offset:%pad stall_ms:%u error_dump:%d dropped:%d\n",
+		   dump->name, cmdq->pdata->thread_nr, cmdq->pdata->shift,
+		   &cmdq->pdata->mminfra_offset, READ_ONCE(cmdq_stall_ms),
+		   READ_ONCE(cmdq_error_dump), atomic_read(&dump->dropped));
+
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		struct cmdq_thread *thread = &cmdq->thread[i];
+		struct cmdq_dump_brief b = { .idx = i, .list_read = true };
+		unsigned long flags;
+
+		if (!thread->chan)
+			continue;
+
+		spin_lock_irqsave(&thread->chan->lock, flags);
+		b.task_nr = list_count_nodes(&thread->task_busy_list);
+		cmdq_dump_client_name(thread, b.client, sizeof(b.client));
+		spin_unlock_irqrestore(&thread->chan->lock, flags);
+
+		if (CMDQ_IS_SECURE_THREAD(i, cmdq)) {
+			seq_printf(s, "%s thr%u: client:%s secure, not dumped\n",
+				   dump->name, i, b.client);
+			continue;
+		}
+
+		if (b.task_nr)
+			b.regs_valid = cmdq_dump_read_regs(cmdq, thread, &b.regs);
+		cmdq_dump_format_brief(cmdq, &b, line, CMDQ_DUMP_LINE_LEN);
+		seq_printf(s, "%s thr%u: %s\n", dump->name, i, line);
+	}
+
+	kfree(line);
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(cmdq_dbg_summary);
+
+static int cmdq_dbg_dump_show(struct seq_file *s, void *unused)
+{
+	struct cmdq *cmdq = s->private;
+	struct cmdq_dump_snap *snap;
+	u32 i, busy = 0;
+
+	if (cmdq_dbg_disabled(cmdq, s))
+		return 0;
+
+	snap = kvzalloc(sizeof(*snap), GFP_KERNEL);
+	if (!snap)
+		return -ENOMEM;
+
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		struct cmdq_thread *thread = &cmdq->thread[i];
+
+		if (!thread->chan || CMDQ_IS_SECURE_THREAD(i, cmdq))
+			continue;
+
+		if (cmdq_dbg_snapshot(cmdq, thread, snap)) {
+			cmdq_dump_print_snap(cmdq, snap, s);
+			busy++;
+		}
+	}
+
+	if (!busy)
+		seq_printf(s, "%s: no busy thread\n", cmdq->dump->name);
+
+	kvfree(snap);
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(cmdq_dbg_dump);
+
+static int cmdq_dbg_thread_show(struct seq_file *s, void *unused)
+{
+	struct cmdq_dump_thread *dt = s->private;
+	struct cmdq *cmdq = dt->cmdq;
+	struct cmdq_thread *thread = dt->thread;
+	u32 idx = thread - cmdq->thread;
+	struct cmdq_dump_snap *snap;
+
+	if (cmdq_dbg_disabled(cmdq, s))
+		return 0;
+
+	if (!thread->chan) {
+		seq_printf(s, "%s thr%u: not requested by any client\n",
+			   cmdq->dump->name, idx);
+		return 0;
+	}
+
+	snap = kvzalloc(sizeof(*snap), GFP_KERNEL);
+	if (!snap)
+		return -ENOMEM;
+
+	if (cmdq_dbg_snapshot(cmdq, thread, snap))
+		cmdq_dump_print_snap(cmdq, snap, s);
+	else
+		seq_printf(s, "%s thr%u: idle\n", cmdq->dump->name, idx);
+
+	kvfree(snap);
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(cmdq_dbg_thread);
+
+static void cmdq_dump_debugfs_init(struct cmdq *cmdq)
+{
+	struct cmdq_dump *dump = cmdq->dump;
+	char name[16];
+	u32 i;
+
+	mutex_lock(&cmdq_dbg_root_lock);
+	if (!cmdq_dbg_root)
+		cmdq_dbg_root = debugfs_create_dir("cmdq", NULL);
+	mutex_unlock(&cmdq_dbg_root_lock);
+
+	dump->dir = debugfs_create_dir(dump->name, cmdq_dbg_root);
+	debugfs_create_file("summary", 0444, dump->dir, cmdq,
+			    &cmdq_dbg_summary_fops);
+	debugfs_create_file("dump", 0444, dump->dir, cmdq, &cmdq_dbg_dump_fops);
+
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		if (CMDQ_IS_SECURE_THREAD(i, cmdq))
+			continue;
+
+		snprintf(name, sizeof(name), "thread%u", i);
+		debugfs_create_file(name, 0444, dump->dir, &dump->thr[i],
+				    &cmdq_dbg_thread_fops);
+	}
+}
+
+static void cmdq_dump_exit(void *data)
+{
+	struct cmdq *cmdq = data;
+	struct cmdq_dump *dump = cmdq->dump;
+	u32 i;
+
+	set_bit(CMDQ_DUMP_EXITING, &dump->flags);
+	debugfs_remove_recursive(dump->dir);
+	for (i = 0; i < cmdq->pdata->thread_nr; i++)
+		timer_shutdown_sync(&dump->thr[i].stall_timer);
+	cancel_work_sync(&dump->work);
+}
+
+static void cmdq_dump_init(struct cmdq *cmdq)
+{
+	struct device *dev = cmdq->mbox.dev;
+	struct cmdq_dump *dump;
+	int id;
+	u32 i;
+
+	dump = devm_kzalloc(dev, struct_size(dump, thr, cmdq->pdata->thread_nr),
+			    GFP_KERNEL);
+	if (!dump)
+		return;
+
+	dump->cmdq = cmdq;
+	id = of_alias_get_id(dev->of_node, "gce");
+	if (id >= 0)
+		snprintf(dump->name, sizeof(dump->name), "gce%d", id);
+	else
+		strscpy(dump->name, dev_name(dev), sizeof(dump->name));
+
+	INIT_WORK(&dump->work, cmdq_dump_work_fn);
+	atomic_set(&dump->dropped, 0);
+	ratelimit_state_init(&dump->rs_error, CMDQ_DUMP_RATELIMIT_INTERVAL,
+			     CMDQ_DUMP_RATELIMIT_BURST);
+	ratelimit_set_flags(&dump->rs_error, RATELIMIT_MSG_ON_RELEASE);
+	ratelimit_state_init(&dump->rs_stall, CMDQ_DUMP_RATELIMIT_INTERVAL,
+			     CMDQ_DUMP_RATELIMIT_BURST);
+	ratelimit_set_flags(&dump->rs_stall, RATELIMIT_MSG_ON_RELEASE);
+
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		dump->thr[i].cmdq = cmdq;
+		dump->thr[i].thread = &cmdq->thread[i];
+		timer_setup(&dump->thr[i].stall_timer, cmdq_stall_timeout, 0);
+	}
+
+	/*
+	 * Registered after the devm allocation of @dump and before the IRQ and
+	 * the mailbox controller, so it runs after both are gone and before
+	 * @dump is freed, also when the probe fails later.
+	 */
+	cmdq->dump = dump;
+	if (devm_add_action_or_reset(dev, cmdq_dump_exit, cmdq)) {
+		cmdq->dump = NULL;
+		return;
+	}
+
+	cmdq_dump_debugfs_init(cmdq);
+}
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -291,7 +1081,7 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
 static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 				    struct cmdq_thread *thread)
 {
-	struct cmdq_task *task, *tmp, *curr_task = NULL;
+	struct cmdq_task *task, *tmp, *curr_task = NULL, *first;
 	u32 curr_pa, irq_flag, task_end_pa;
 	bool err;
 
@@ -314,6 +1104,10 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	else
 		return;
 
+	/* snapshot before the tasks are completed and the thread is changed */
+	if (err)
+		cmdq_dump_error(cmdq, thread, irq_flag);
+
 	curr_pa = cmdq_reg_shift_addr(readl(thread->base + CMDQ_THR_CURR_ADDR), cmdq->pdata);
 
 	task = list_first_entry_or_null(&thread->task_busy_list,
@@ -326,6 +1120,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 		mbox_chan_received_data(task->thread->chan, &data);
 		return;
 	}
+	first = task;
 
 	list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
 				 list_entry) {
@@ -348,6 +1143,11 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list))
 		cmdq_thread_disable(cmdq, thread);
+
+	/* the head task changed: the thread made progress */
+	if (list_first_entry_or_null(&thread->task_busy_list,
+				     struct cmdq_task, list_entry) != first)
+		cmdq_stall_update(cmdq, thread);
 }
 
 static irqreturn_t cmdq_irq_handler(int irq, void *dev)
@@ -417,6 +1217,9 @@ static int cmdq_suspend(struct device *dev)
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
+	/* the stall timer must not read the GCE while it is powered off */
+	cmdq_stall_stop_all(cmdq);
+
 	return pm_runtime_force_suspend(dev);
 }
 
@@ -426,6 +1229,7 @@ static int cmdq_resume(struct device *dev)
 
 	WARN_ON(pm_runtime_force_resume(dev));
 	cmdq->suspended = false;
+	cmdq_stall_restart_all(cmdq);
 
 	return 0;
 }
@@ -511,6 +1315,10 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	}
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
 
+	/* first task of an idle thread: start watching it */
+	if (list_is_singular(&thread->task_busy_list))
+		cmdq_stall_update(cmdq, thread);
+
 	pm_runtime_mark_last_busy(cmdq->mbox.dev);
 
 	return 0;
@@ -563,6 +1371,7 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+	cmdq_stall_update(cmdq, thread);
 
 done:
 	/*
@@ -639,6 +1448,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+	cmdq_stall_update(cmdq, thread);
 
 out:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
@@ -779,6 +1589,7 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cmdq);
 
+	cmdq_dump_init(cmdq);
 	cmdq_init(cmdq);
 
 	err = devm_request_irq(dev, cmdq->irq, cmdq_irq_handler, IRQF_SHARED,
@@ -951,6 +1762,7 @@ static int __init cmdq_drv_init(void)
 static void __exit cmdq_drv_exit(void)
 {
 	platform_driver_unregister(&cmdq_drv);
+	debugfs_remove_recursive(cmdq_dbg_root);
 }
 
 subsys_initcall(cmdq_drv_init);

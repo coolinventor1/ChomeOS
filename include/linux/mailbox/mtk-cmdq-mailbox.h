@@ -99,6 +99,8 @@ struct cmdq_thread {
 	u32			priority;
 };
 
+struct cmdq_dump;
+
 struct cmdq {
 	struct mbox_controller	mbox;
 	void __iomem		*base;
@@ -108,6 +110,7 @@ struct cmdq {
 	struct cmdq_thread	*thread;
 	struct clk_bulk_data	clocks[CMDQ_GCE_NUM_MAX];
 	bool			suspended;
+	struct cmdq_dump	*dump;	/* packet dump and stall detection */
 };
 
 struct cmdq_task {

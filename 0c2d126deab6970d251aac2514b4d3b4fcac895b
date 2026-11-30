@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e90c8d1_0889ff79",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-30T08:31:33Z",
+      "side": 1,
+      "message": "`drm_gem_fb_create()` has already published the fb when this check runs (`drm_framebuffer_init()` registers it). In that window another thread can look the fb up by its ID and put it on a plane. `drm_framebuffer_put()` below then only drops the creator\u0027s reference, so the undersized AFBC fb still gets scanned out.\n\nCould the check move before the call, as `malidp_fb_create()` does? It computes the AFBC size from the request, looks up `handles[0]`, compares against the object size, and only then calls `drm_gem_fb_create()`. `komeda_fb_create()` goes one step further and calls `drm_framebuffer_init()` itself after the check, which also avoids looking the handle up twice.\n\nThe 5.15 CL (crrev.com/c/8878095) has the same code.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "0c2d126deab6970d251aac2514b4d3b4fcac895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

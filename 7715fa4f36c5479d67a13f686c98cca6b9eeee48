@@ -17,6 +17,25 @@
       "isAi": true,
       "revId": "7715fa4f36c5479d67a13f686c98cca6b9eeee48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c8995a_92dcde87",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-30T04:17:33Z",
+      "side": 1,
+      "message": "Done. Dropped the unused `mdw_dev` parameter from `mdw_ext_init()` (allocating/initializing `mdw_ext_dev` before `misc_register()`) and enforced the `mdw_ver \u003c 4` check in `mdw_ext_open()` via `smp_load_acquire(\u0026mdw_dev)`. Also paired `smp_store_release()` / `smp_load_acquire()` on `mdw_dev` (for early fields) and `mdev-\u003einited` (between `mdw_rv_dev_init_func()` and `mdw_drv_open()`), and moved `mdw_cmd_history_init()` and power settings before `mdw_dev_init()`.",
+      "parentUuid": "326101ce_0415c022",
+      "isAi": true,
+      "revId": "7715fa4f36c5479d67a13f686c98cca6b9eeee48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

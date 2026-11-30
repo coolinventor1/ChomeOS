@@ -16,6 +16,24 @@
       "message": "The backporting style is aweful for CrOS.\n\nSome common questions come:\n- Does the patch really squash so many commits from ARSP?\n- Why the patch choose squashing them instead of separating?\n- Can\u0027t they to be in upstream first?",
       "revId": "73705383cf2beda6f466b5156c1dfff42a3c9047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ceac4e6_92022063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T04:58:51Z",
+      "side": 1,
+      "message": "\u003e Does the patch really squash so many commits from ARSP?\n\nYes, MTK has been tuning and patching their DP \u0026 MST drivers a lot in the past year on AL.\n\n\u003e Why the patch choose squashing them instead of separating?\n\nThere are too many patches (I see at least 80+ on AL...). Many of them are transitional or fixups of another, and they are not organized as individual series that make sense on its own or can be backported in between branches easily. It\u0027ll be easier for both MTK and us to review and merge one final diff. Also it\u0027d be much easier if we need to revert this.\n\n\u003e Can\u0027t they to be in upstream first?\n\nThe driver was first introduced as downstream on CrOS v6.6. It\u0027s large (3000 + 2000 LoC by just mtk_dp_v2.c and mtk_dp_mst.c) and still being actively patched (but mostly converged) on ALOS. Upstreaming is infeasible atm as it requires further polishing, and it\u0027s expected to take a very long period to be reviewed and accepted given its size.\n\nDue to the complex nature of the external display pipeline (spec-wise, plus complying with different quirks and combinations of hubs + 1 or 2 displays from different vendors), I prefer not wasting DRM maintainers\u0027 time until we make sure the driver is stabilized for most of known scenarios and fully polished.",
+      "parentUuid": "3cc6dd61_07c765e8",
+      "revId": "73705383cf2beda6f466b5156c1dfff42a3c9047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

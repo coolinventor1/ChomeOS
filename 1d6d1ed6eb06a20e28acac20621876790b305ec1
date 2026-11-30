@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0253d58b_5315a710",
+        "filename": "fs/ocfs2/xattr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-11-30T07:53:31Z",
+      "side": 1,
+      "message": "This patch explicitly requires the prerequisite commit `\"ocfs2: reserve metadata for a new xattr block and its value tree\"` (linux-5.15.y `bbb1e1d86906` / upstream `8ad5fa0c1124`), which is not present in `chromeos-5.15` yet (`meta_guess:` at line 3254 still has `meta_add +\u003d ocfs2_extend_meta_needed(el);` without `1 +`).\n\nAs noted in both this commit message and `bbb1e1d86906`:\n\u003e So \"ocfs2: reserve metadata for a new xattr block and its value tree\" has to land first -- without it the create side reserves 2 where 3 are needed and the value tree is back to RESTART_META. ... this patch is not [worth taking alone].\n\nCould we either cherry-pick `bbb1e1d86906` (and optionally patch 2 of the series, `f6953aed116d`) before this CL, or drop this CL?",
+      "range": {
+        "startLine": 3173,
+        "startChar": 0,
+        "endLine": 3176,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "1d6d1ed6eb06a20e28acac20621876790b305ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

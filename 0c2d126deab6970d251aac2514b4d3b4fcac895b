@@ -22,6 +22,49 @@
       },
       "revId": "0c2d126deab6970d251aac2514b4d3b4fcac895b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b561d63f_b29a2929",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T09:19:26Z",
+      "side": 1,
+      "message": "Prefer the `komeda_fb_create()` single-lookup path over `malidp_fb_create()`. With a separate pre-check lookup before `drm_gem_fb_create()`, another thread sharing the DRM file can close `cmd-\u003ehandles[0]` and create or import a smaller buffer that reuses the same handle ID between the two lookups, bypassing the size check.\n\nKeep `drm_gem_fb_create()` for `DRM_FORMAT_MOD_LINEAR`. For AFBC, check `drm_any_plane_has_format()`, look up `cmd-\u003ehandles[0]` once with `drm_gem_object_lookup()`, fill the framebuffer with `drm_helper_mode_fill_fb_struct()`, validate `obj-\u003esize` against both the linear minimum and `mtk_plane_afbc_fb_size(fb)`, and only then call `drm_framebuffer_init()` (reusing `drm_gem_fb_destroy` and `drm_gem_fb_create_handle`).",
+      "parentUuid": "4e90c8d1_0889ff79",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "isAi": true,
+      "revId": "0c2d126deab6970d251aac2514b4d3b4fcac895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b317d684_5a632dd1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T09:19:26Z",
+      "side": 1,
+      "message": "Nit: `mtk_plane_afbc_fb_size()` is declared in `mtk_drm_plane.h`, which this file only gets transitively via `mtk_drm_crtc.h`. Add `#include \"mtk_drm_plane.h\"` to the local include block above.",
+      "isAi": true,
+      "revId": "0c2d126deab6970d251aac2514b4d3b4fcac895b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

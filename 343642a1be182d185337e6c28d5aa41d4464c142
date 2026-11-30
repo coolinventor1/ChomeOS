@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b066b9f_a92382bb",
+        "filename": "drivers/media/platform/mediatek/mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T03:35:46Z",
+      "side": 1,
+      "message": "If `mdp_vpu_get_locked()` fails, this returns without draining the m2m ready queue. Any buffers already passed to the driver stay linked on the ready queue after vb2 reclaims them, leaving the same dangling list node and UAF risk on `REQBUFS(0)`. Route this path through `err_return_buffers` as well.\n\n```suggestion\n\t\t\tgoto err_return_buffers;\n```",
+      "isAi": true,
+      "revId": "343642a1be182d185337e6c28d5aa41d4464c142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

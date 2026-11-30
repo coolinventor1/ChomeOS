@@ -25,6 +25,31 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50997dcb_f58ac61c",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/ext/mdw_ext.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-30T08:01:38Z",
+      "side": 1,
+      "message": "Done. Added the `!smp_load_acquire(\u0026mdev-\u003einited)` check (`-EBUSY`) in `mdw_ext_open()`, updated the pairing comment in `rv/mdw_rv_dev.c`, and switched `ext/mdw_ext_ioctl.c` to `mdwext_drv_debug()`.",
+      "parentUuid": "085d09de_01fc0ac6",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "c48db9c33eccc0977990d29dc07c7d2adc145b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05411aa5_b4ef902f",
@@ -43,6 +68,25 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d219a29_c657fb0b",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-30T08:01:38Z",
+      "side": 1,
+      "message": "Done in parent CL https://crrev.com/c/8870690 — switched the logging macros in `mdw_cmn.h` to `pr_info()` (since `mdw_device` / `/dev/apusys` is a singleton anyway), so logging never dereferences `mdw_dev`.",
+      "parentUuid": "05411aa5_b4ef902f",
+      "isAi": true,
+      "revId": "c48db9c33eccc0977990d29dc07c7d2adc145b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50baf3dc_53efec1b",
@@ -56,6 +100,31 @@
       "writtenOn": "2026-11-30T06:25:29Z",
       "side": 1,
       "message": "Clearing mdw_dev before kfree(mdev) doesn\u0027t wait for concurrent mdw_drv_open() or mdw_ext_open() callers that already loaded mdev via smp_load_acquire(\u0026mdw_dev). Those callers can dereference freed memory when reading mdev-\u003einited or mdev-\u003emdw_ver. Wrap the mdw_dev load and readiness/version checks in both open() handlers in rcu_read_lock()/rcu_read_unlock(), and call synchronize_rcu() between WRITE_ONCE(mdw_dev, NULL) and kfree(mdev) here (once mdev-\u003einited is true, probe can\u0027t fail and mdev is never freed, so dropping the RCU read lock before kzalloc() in mdw_drv_open() is safe).",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "c48db9c33eccc0977990d29dc07c7d2adc145b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e95c30c_855188ba",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2026-11-30T08:01:38Z",
+      "side": 1,
+      "message": "Instead of adding RCU around early `mdw_dev` publication (which also left races in `apusys_{un,}register_device()`, `mdw_sysfs.c`, and `mdw_dbg.c`), I split out two prep CLs (https://crrev.com/c/8870690 for `pr_info()` logging and https://crrev.com/c/8870691 to init debugfs with local `mdev` after `mdw_dev_init()`) so this CL now publishes `mdw_dev` with `smp_store_release()` only at the end of `mdw_rpmsg_probe()` after `mdw_dev_init()` succeeds (matching https://crrev.com/c/8871570). `mdw_dev` is never cleared or freed after publication, and all readers (`mdw_drv_open()`, `mdw_ext_open()`, `apusys_{un,}register_device()`, and `mdw_sysfs_get_dev()`) pair with `smp_load_acquire(\u0026mdw_dev)`.",
+      "parentUuid": "50baf3dc_53efec1b",
       "range": {
         "startLine": 221,
         "startChar": 0,

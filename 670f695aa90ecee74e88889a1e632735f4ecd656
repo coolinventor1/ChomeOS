@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e844a5b2_887d94e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4621285
+      },
+      "writtenOn": "2026-11-30T10:53:29Z",
+      "side": 1,
+      "message": "Added andrzejo@google.com for review. Note that since CONFIG_NL80211_TESTMODE is disabled in default CQ configs, I also verified the ARCH\u003dx86_64 iwl7000 build and ARCH\u003dum iwl_tm_gnl_testmode KUnit suite (6/6 pass) locally with CONFIG_NL80211_TESTMODE\u003dy.",
+      "revId": "670f695aa90ecee74e88889a1e632735f4ecd656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

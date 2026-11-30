@@ -794,12 +794,17 @@ static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)
 
 	afe_priv = afe->platform_priv;
 	afe->dev = dev;
+<<<<<<< HEAD   (fece7c19ed9cf307756a65e6163527750e3e5062 CHROMIUM: gpu: mali: GPUCORE-45392 Reject queue bind with st)
 
 	ret = of_reserved_mem_device_init(dev);
 	if (ret) {
 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
 		afe->preallocate_buffers = true;
 	}
+||||||| BASE   (52a355b23cd2dd77b683ed1a1bbe2b7408bd9c74 Linux 6.12.100)
+	dev = afe->dev;
+=======
+>>>>>>> BRANCH (833291ee77846538926c990bcb468f6f54e9af50 Linux 6.12.101)
 
 	ret = of_reserved_mem_device_init(dev);
 	if (ret) {
@@ -850,17 +855,37 @@ static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)
 
 	/* enable clock for regcache get default value from hw */
 	afe_priv->pm_runtime_bypass_reg_ctl = true;
+<<<<<<< HEAD   (fece7c19ed9cf307756a65e6163527750e3e5062 CHROMIUM: gpu: mali: GPUCORE-45392 Reject queue bind with st)
 	pm_runtime_get_sync(dev);
+||||||| BASE   (52a355b23cd2dd77b683ed1a1bbe2b7408bd9c74 Linux 6.12.100)
+	pm_runtime_get_sync(&pdev->dev);
+=======
+	ret = pm_runtime_resume_and_get(dev);
+	if (ret) {
+		afe_priv->pm_runtime_bypass_reg_ctl = false;
+		goto err_pm_disable;
+	}
+>>>>>>> BRANCH (833291ee77846538926c990bcb468f6f54e9af50 Linux 6.12.101)
 
 	ret = regmap_reinit_cache(afe->regmap, &mt8183_afe_regmap_config);
+	pm_runtime_put_sync(dev);
+	afe_priv->pm_runtime_bypass_reg_ctl = false;
+
 	if (ret) {
 		dev_err(dev, "regmap_reinit_cache fail, ret %d\n", ret);
 		goto err_pm_disable;
 	}
 
+<<<<<<< HEAD   (fece7c19ed9cf307756a65e6163527750e3e5062 CHROMIUM: gpu: mali: GPUCORE-45392 Reject queue bind with st)
 	pm_runtime_put_sync(dev);
 	afe_priv->pm_runtime_bypass_reg_ctl = false;
 
+||||||| BASE   (52a355b23cd2dd77b683ed1a1bbe2b7408bd9c74 Linux 6.12.100)
+	pm_runtime_put_sync(&pdev->dev);
+	afe_priv->pm_runtime_bypass_reg_ctl = false;
+
+=======
+>>>>>>> BRANCH (833291ee77846538926c990bcb468f6f54e9af50 Linux 6.12.101)
 	regcache_cache_only(afe->regmap, true);
 	regcache_mark_dirty(afe->regmap);
 

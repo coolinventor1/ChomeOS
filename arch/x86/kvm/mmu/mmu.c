@@ -4634,6 +4634,15 @@ static int direct_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 	if (r != RET_PF_CONTINUE)
 		return r;
 
+<<<<<<< HEAD   (fece7c19ed9cf307756a65e6163527750e3e5062 CHROMIUM: gpu: mali: GPUCORE-45392 Reject queue bind with st)
+||||||| BASE   (52a355b23cd2dd77b683ed1a1bbe2b7408bd9c74 Linux 6.12.100)
+	orig_pfn = fault->pfn;
+
+	r = RET_PF_RETRY;
+=======
+	orig_pfn = fault->pfn;
+
+>>>>>>> BRANCH (833291ee77846538926c990bcb468f6f54e9af50 Linux 6.12.101)
 	write_lock(&vcpu->kvm->mmu_lock);
 
 	r = make_mmu_pages_available(vcpu);
@@ -7264,7 +7273,9 @@ static struct shrinker *mmu_shrinker;
 static void mmu_destroy_caches(void)
 {
 	kmem_cache_destroy(pte_list_desc_cache);
+	pte_list_desc_cache = NULL;
 	kmem_cache_destroy(mmu_page_header_cache);
+	mmu_page_header_cache = NULL;
 }
 
 static void kvm_wake_nx_recovery_thread(struct kvm *kvm)

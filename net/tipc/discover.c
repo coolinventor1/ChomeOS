@@ -58,6 +58,7 @@
  * @skb: request message to be (repeatedly) sent
  * @timer: timer governing period between requests
  * @timer_intv: current interval between requests (in ms)
+ * @rcu: RCU head for deferred freeing
  */
 struct tipc_discoverer {
 	u32 bearer_id;
@@ -69,6 +70,7 @@ struct tipc_discoverer {
 	struct sk_buff *skb;
 	struct timer_list timer;
 	unsigned long timer_intv;
+	struct rcu_head rcu;
 };
 
 /**
@@ -382,15 +384,33 @@ int tipc_disc_create(struct net *net, struct tipc_bearer *b,
 	return 0;
 }
 
+static void tipc_disc_free_rcu(struct rcu_head *rp)
+{
+	struct tipc_discoverer *d = container_of(rp, struct tipc_discoverer,
+						 rcu);
+
+	kfree_skb(d->skb);
+	kfree(d);
+}
+
 /**
  * tipc_disc_delete - destroy object sending periodic link setup requests
  * @d: ptr to link dest structure
  */
 void tipc_disc_delete(struct tipc_discoverer *d)
 {
+<<<<<<< HEAD   (b0a45dcf0bd15f3d04a7b36c6c116884562733e2 CHROMIUM: Merge tag 'v5.15.215' into chromeos-5.15)
 	timer_shutdown_sync(&d->timer);
 	kfree_skb(d->skb);
 	kfree(d);
+||||||| BASE   (aabd761612dbeb7d40750d485da219d11433718a Linux 5.15.215)
+	del_timer_sync(&d->timer);
+	kfree_skb(d->skb);
+	kfree(d);
+=======
+	del_timer_sync(&d->timer);
+	call_rcu(&d->rcu, tipc_disc_free_rcu);
+>>>>>>> BRANCH (0eb903b5b519d037c723d47a58c5d4f20eed7342 Linux 5.15.216)
 }
 
 /**

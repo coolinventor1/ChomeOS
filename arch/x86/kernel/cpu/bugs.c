@@ -3528,6 +3528,7 @@ void __warn_thunk(void)
 	WARN_ONCE(1, "Unpatched return thunk in use. This should not happen!\n");
 }
 
+<<<<<<< HEAD   (8f13760aa0ac1f31d554937c88b69cc5a74d5d2b CHROMIUM: Merge tag 'v6.12.101' into chromeos-6.12)
 /*
  * When coresched=secure command line option is passed (default), disable core
  * scheduling if CPU does not have MDS/L1TF vulnerability.
@@ -3541,3 +3542,44 @@ static void __init coresched_select(void)
 		static_branch_disable(&sched_coresched_supported);
 #endif
 }
+||||||| BASE   (833291ee77846538926c990bcb468f6f54e9af50 Linux 6.12.101)
+=======
+#ifdef CONFIG_MITIGATION_SRSO
+/*
+ * Called during exception/interrupt entry if interrupted during the
+ * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
+ *
+ *	CALL
+ *	LEA 8(%RSP), %RSP
+ *	RET
+ *
+ * An interrupt after the CALL or after the LEA could potentially lead
+ * to branch predictor poisoning and results in the sequence not being
+ * able to be safely resumed.
+ *
+ * Therefore, modify the regs state as if the remaining part of the
+ * safe-RET sequence executed so the interrupt returns back to the
+ * desired return target, instead of the to the safe-RET sequence.
+ */
+void noinstr handle_interrupted_saferet(struct pt_regs *regs)
+{
+	unsigned long rip = regs->ip;
+
+	if (rip == (unsigned long) srso_safe_ret ||
+	    rip == (unsigned long) srso_alias_safe_ret) {
+	    /* Modify stack pointer as if LEA executed: */
+	    regs->sp += 8;
+	}
+
+	/*
+	 * Adjust registers as if RET executed:
+	 *
+	 * 1. Read the return address off the stack and into rIP:
+	 */
+	regs->ip = *(unsigned long *)(regs->sp);
+
+	/* 2. Pop rIP off the stack: */
+	regs->sp += 8;
+}
+#endif /* CONFIG_MITIGATION_SRSO */
+>>>>>>> BRANCH (7351870f56cba79097a2ab57e609469719ea4f73 Linux 6.12.102)

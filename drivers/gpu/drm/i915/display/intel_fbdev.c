@@ -182,7 +182,7 @@ static int intelfb_create(struct drm_fb_helper *helper,
 		.type = I915_GTT_VIEW_NORMAL,
 	};
 	intel_wakeref_t wakeref;
-	struct fb_info *info;
+	struct fb_info *info = helper->info;
 	struct i915_vma *vma;
 	unsigned long flags = 0;
 	bool prealloc = false;
@@ -234,6 +234,7 @@ static int intelfb_create(struct drm_fb_helper *helper,
 		goto out_unlock;
 	}
 
+<<<<<<< HEAD   (2ce62c13d73e12e633c8a8e6cbff7821f27be777 CHROMIUM: Merge tag 'v6.6.150' into chromeos-6.6)
 	info = drm_fb_helper_alloc_info(helper);
 	if (IS_ERR(info)) {
 		drm_err(&dev_priv->drm, "Failed to allocate fb_info (%pe)\n", info);
@@ -242,6 +243,18 @@ static int intelfb_create(struct drm_fb_helper *helper,
 	}
 
 	ifbdev->helper.fb = &fb->base;
+||||||| BASE   (6436c12a2ced865a3382b867e3882d08c2d2bf8d Linux 6.6.150)
+	info = drm_fb_helper_alloc_info(helper);
+	if (IS_ERR(info)) {
+		drm_err(&dev_priv->drm, "Failed to allocate fb_info (%pe)\n", info);
+		ret = PTR_ERR(info);
+		goto out_unpin;
+	}
+
+	ifbdev->helper.fb = &ifbdev->fb->base;
+=======
+	ifbdev->helper.fb = &ifbdev->fb->base;
+>>>>>>> BRANCH (d27334b2888c10d2b60c954c59b186182d833107 Linux 6.6.151)
 
 	info->fbops = &intelfb_ops;
 

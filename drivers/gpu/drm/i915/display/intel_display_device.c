@@ -862,6 +862,19 @@ probe_display(struct drm_i915_private *i915)
 	struct pci_dev *pdev = to_pci_dev(i915->drm.dev);
 	int i;
 
+<<<<<<< HEAD   (2ce62c13d73e12e633c8a8e6cbff7821f27be777 CHROMIUM: Merge tag 'v6.6.150' into chromeos-6.6)
+||||||| BASE   (6436c12a2ced865a3382b867e3882d08c2d2bf8d Linux 6.6.150)
+	if (has_gmdid)
+		return probe_gmdid_display(i915, gmdid_ver, gmdid_rel, gmdid_step);
+
+=======
+	/* Add drm device backpointer as early as possible. */
+	i915->display.drm = &i915->drm;
+
+	if (has_gmdid)
+		return probe_gmdid_display(i915, gmdid_ver, gmdid_rel, gmdid_step);
+
+>>>>>>> BRANCH (d27334b2888c10d2b60c954c59b186182d833107 Linux 6.6.151)
 	if (has_no_display(pdev)) {
 		drm_dbg_kms(&i915->drm, "Device doesn't have display\n");
 		return &no_display;

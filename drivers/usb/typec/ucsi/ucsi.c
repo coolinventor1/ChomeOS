@@ -1782,6 +1782,7 @@ out_unlock:
 	return ret;
 }
 
+<<<<<<< HEAD   (2ce62c13d73e12e633c8a8e6cbff7821f27be777 CHROMIUM: Merge tag 'v6.6.150' into chromeos-6.6)
 static u64 ucsi_get_supported_notifications(struct ucsi *ucsi)
 {
 	u16 features = ucsi->cap.features;
@@ -1816,6 +1817,62 @@ static u64 ucsi_get_supported_notifications(struct ucsi *ucsi)
 
 	if (features & UCSI_CAP_SET_RETIMER_MODE)
 		ntfy |= UCSI_ENABLE_NTFY_SET_RETIMER_MODE;
+||||||| BASE   (6436c12a2ced865a3382b867e3882d08c2d2bf8d Linux 6.6.150)
+=======
+static void ucsi_unregister_port(struct ucsi_connector *con)
+{
+	struct ucsi_work *uwork;
+
+	if (con->wq) {
+		mutex_lock(&con->lock);
+		ucsi_unregister_partner(con);
+		/*
+		 * queue delayed items immediately so they can execute
+		 * and free themselves before the wq is destroyed
+		 */
+		list_for_each_entry(uwork, &con->partner_tasks, node) {
+			if (cancel_delayed_work(&uwork->work))
+				queue_delayed_work(con->wq, &uwork->work, 0);
+		}
+		mutex_unlock(&con->lock);
+
+		destroy_workqueue(con->wq);
+		con->wq = NULL;
+	} else {
+		ucsi_unregister_partner(con);
+	}
+
+	ucsi_unregister_altmodes(con, UCSI_RECIPIENT_CON);
+	ucsi_unregister_port_psy(con);
+
+	usb_power_delivery_unregister_capabilities(con->port_sink_caps);
+	con->port_sink_caps = NULL;
+	usb_power_delivery_unregister_capabilities(con->port_source_caps);
+	con->port_source_caps = NULL;
+	usb_power_delivery_unregister(con->pd);
+	con->pd = NULL;
+	typec_unregister_port(con->port);
+	con->port = NULL;
+}
+
+static u64 ucsi_get_supported_notifications(struct ucsi *ucsi)
+{
+	u8 features = ucsi->cap.features;
+	u64 ntfy = UCSI_ENABLE_NTFY_ALL;
+
+	if (!(features & UCSI_CAP_ALT_MODE_DETAILS))
+		ntfy &= ~UCSI_ENABLE_NTFY_CAM_CHANGE;
+
+	if (!(features & UCSI_CAP_PDO_DETAILS))
+		ntfy &= ~(UCSI_ENABLE_NTFY_PWR_LEVEL_CHANGE |
+			  UCSI_ENABLE_NTFY_CAP_CHANGE);
+
+	if (!(features & UCSI_CAP_EXT_SUPPLY_NOTIFICATIONS))
+		ntfy &= ~UCSI_ENABLE_NTFY_EXT_PWR_SRC_CHANGE;
+
+	if (!(features & UCSI_CAP_PD_RESET))
+		ntfy &= ~UCSI_ENABLE_NTFY_PD_RESET_COMPLETE;
+>>>>>>> BRANCH (d27334b2888c10d2b60c954c59b186182d833107 Linux 6.6.151)
 
 	return ntfy;
 }
@@ -1883,10 +1940,14 @@ static int ucsi_init(struct ucsi *ucsi)
 			goto err_unregister;
 	}
 
+<<<<<<< HEAD   (2ce62c13d73e12e633c8a8e6cbff7821f27be777 CHROMIUM: Merge tag 'v6.6.150' into chromeos-6.6)
 	/* Delay other interactions with each connector until ucsi_init_port is done */
 	for (i = 0; i < ucsi->cap.num_connectors; i++)
 		mutex_lock(&connector[i].lock);
 
+||||||| BASE   (6436c12a2ced865a3382b867e3882d08c2d2bf8d Linux 6.6.150)
+=======
+>>>>>>> BRANCH (d27334b2888c10d2b60c954c59b186182d833107 Linux 6.6.151)
 	/* Enable all supported notifications */
 	ntfy = ucsi_get_supported_notifications(ucsi);
 	command = UCSI_SET_NOTIFICATION_ENABLE | ntfy;
@@ -1916,6 +1977,7 @@ static int ucsi_init(struct ucsi *ucsi)
 	return 0;
 
 err_unregister:
+<<<<<<< HEAD   (2ce62c13d73e12e633c8a8e6cbff7821f27be777 CHROMIUM: Merge tag 'v6.6.150' into chromeos-6.6)
 	for (i = 0; i < ucsi->cap.num_connectors; i++)
 		lockdep_unregister_key(&connector[i].lock_key);
 
@@ -1925,16 +1987,20 @@ err_unregister:
 		ucsi_unregister_partner(con);
 		ucsi_unregister_altmodes(con, UCSI_RECIPIENT_CON);
 		ucsi_unregister_port_psy(con);
+||||||| BASE   (6436c12a2ced865a3382b867e3882d08c2d2bf8d Linux 6.6.150)
+	for (con = connector; con->port; con++) {
+		if (con->wq)
+			destroy_workqueue(con->wq);
+		ucsi_unregister_partner(con);
+		ucsi_unregister_altmodes(con, UCSI_RECIPIENT_CON);
+		ucsi_unregister_port_psy(con);
+=======
+	for (con = connector; con->port; con++)
+		ucsi_unregister_port(con);
+	for (i = 0; i < ucsi->cap.num_connectors; i++)
+		lockdep_unregister_key(&connector[i].lock_key);
+>>>>>>> BRANCH (d27334b2888c10d2b60c954c59b186182d833107 Linux 6.6.151)
 
-		usb_power_delivery_unregister_capabilities(con->port_sink_caps);
-		con->port_sink_caps = NULL;
-		usb_power_delivery_unregister_capabilities(con->port_source_caps);
-		con->port_source_caps = NULL;
-		usb_power_delivery_unregister(con->pd);
-		con->pd = NULL;
-		typec_unregister_port(con->port);
-		con->port = NULL;
-	}
 	kfree(connector);
 err_reset:
 	memset(&ucsi->cap, 0, sizeof(ucsi->cap));
@@ -2160,6 +2226,7 @@ void ucsi_unregister(struct ucsi *ucsi)
 
 	for (i = 0; i < ucsi->cap.num_connectors; i++) {
 		cancel_work_sync(&ucsi->connector[i].work);
+<<<<<<< HEAD   (2ce62c13d73e12e633c8a8e6cbff7821f27be777 CHROMIUM: Merge tag 'v6.6.150' into chromeos-6.6)
 
 		if (ucsi->connector[i].wq) {
 			struct ucsi_work *uwork;
@@ -2187,6 +2254,36 @@ void ucsi_unregister(struct ucsi *ucsi)
 		usb_power_delivery_unregister(ucsi->connector[i].pd);
 		ucsi->connector[i].pd = NULL;
 		typec_unregister_port(ucsi->connector[i].port);
+||||||| BASE   (6436c12a2ced865a3382b867e3882d08c2d2bf8d Linux 6.6.150)
+
+		if (ucsi->connector[i].wq) {
+			struct ucsi_work *uwork;
+
+			mutex_lock(&ucsi->connector[i].lock);
+			/*
+			 * queue delayed items immediately so they can execute
+			 * and free themselves before the wq is destroyed
+			 */
+			list_for_each_entry(uwork, &ucsi->connector[i].partner_tasks, node)
+				mod_delayed_work(ucsi->connector[i].wq, &uwork->work, 0);
+			mutex_unlock(&ucsi->connector[i].lock);
+			destroy_workqueue(ucsi->connector[i].wq);
+		}
+
+		ucsi_unregister_partner(&ucsi->connector[i]);
+		ucsi_unregister_altmodes(&ucsi->connector[i],
+					 UCSI_RECIPIENT_CON);
+		ucsi_unregister_port_psy(&ucsi->connector[i]);
+
+		usb_power_delivery_unregister_capabilities(ucsi->connector[i].port_sink_caps);
+		ucsi->connector[i].port_sink_caps = NULL;
+		usb_power_delivery_unregister_capabilities(ucsi->connector[i].port_source_caps);
+		ucsi->connector[i].port_source_caps = NULL;
+		usb_power_delivery_unregister(ucsi->connector[i].pd);
+		ucsi->connector[i].pd = NULL;
+=======
+		ucsi_unregister_port(&ucsi->connector[i]);
+>>>>>>> BRANCH (d27334b2888c10d2b60c954c59b186182d833107 Linux 6.6.151)
 		lockdep_unregister_key(&ucsi->connector[i].lock_key);
 	}
 

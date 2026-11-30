@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6552ec21_c27f252c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T09:18:02Z",
+      "side": 1,
+      "message": "Nit: This unlocked assignment is now redundant because lines 647-648 set `pending_needs_vblank` under `config_lock` on every exit path, and `mtk_drm_finish_page_flip()` skips reading it while `config_updating` is true. Drop it so `pending_needs_vblank` is only written under `config_lock`.",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 40
+      },
+      "revId": "aefe2fc4e7ce04f493fa717e39916be88029e426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

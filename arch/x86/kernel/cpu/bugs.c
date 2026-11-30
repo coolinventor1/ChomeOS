@@ -3401,7 +3401,15 @@ ssize_t cpu_show_vmscape(struct device *dev, struct device_attribute *attr, char
 	return cpu_show_common(dev, attr, buf, X86_BUG_VMSCAPE);
 }
 #endif
+<<<<<<< HEAD   (3d13024a871c693abbf14a0a5ab75d2d440e186d CHROMIUM: Merge tag 'v5.15.214' into chromeos-5.15)
 #ifdef CONFIG_MITIGATION_SRSO
+||||||| BASE   (9c7634c60784e6ed4d11e314d38802b82ff0bbc7 Linux 5.15.214)
+
+#ifdef CONFIG_MITIGATION_SRSO
+=======
+
+#ifdef CONFIG_CPU_SRSO
+>>>>>>> BRANCH (aabd761612dbeb7d40750d485da219d11433718a Linux 5.15.215)
 /*
  * Called during exception/interrupt entry if interrupted during the
  * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
@@ -3424,8 +3432,8 @@ void noinstr handle_interrupted_saferet(struct pt_regs *regs)
 
 	if (rip == (unsigned long) srso_safe_ret ||
 	    rip == (unsigned long) srso_alias_safe_ret) {
-	    /* Modify stack pointer as if LEA executed: */
-	    regs->sp += 8;
+		/* Modify stack pointer as if LEA executed: */
+		regs->sp += 8;
 	}
 
 	/*
@@ -3438,6 +3446,7 @@ void noinstr handle_interrupted_saferet(struct pt_regs *regs)
 	/* 2. Pop rIP off the stack: */
 	regs->sp += 8;
 }
+<<<<<<< HEAD   (3d13024a871c693abbf14a0a5ab75d2d440e186d CHROMIUM: Merge tag 'v5.15.214' into chromeos-5.15)
 #endif /* CONFIG_MITIGATION_SRSO */
 
 /*
@@ -3453,3 +3462,8 @@ static void __init coresched_select(void)
 		static_branch_disable(&sched_coresched_supported);
 #endif
 }
+||||||| BASE   (9c7634c60784e6ed4d11e314d38802b82ff0bbc7 Linux 5.15.214)
+#endif /* CONFIG_MITIGATION_SRSO */
+=======
+#endif /* CONFIG_CPU_SRSO */
+>>>>>>> BRANCH (aabd761612dbeb7d40750d485da219d11433718a Linux 5.15.215)

@@ -22,6 +22,30 @@
       },
       "revId": "8f0d7eb44e8e9c2f78ff1e5265b904ecd4196f78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9f5c89_641b6497",
+        "filename": "drivers/media/platform/mediatek/mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2026-11-30T07:31:00Z",
+      "side": 1,
+      "message": "`mdp_vpu_ctx_init()` leaves no state behind on failure, so dropping the reference taken by `mdp_vpu_get_locked()` is all that is needed. Sent a follow-up CL that calls `mdp_vpu_put_locked()` on that error path (CL:8879844).\n\nThe same fix is up for chromeos-5.15. chromeos-6.6 is not affected: after upstream commit b4e5219985e8 (\"media: platform: mtk-mdp3: reconfigure shared memory\") there is no per-context `mdp_vpu_ctx_init()` step, and `MDP_VPU_INIT` is set right after mdp_vpu_get_locked() succeeds.\n\nBecause the upstream patch for v6.6 is a feature refactoring, and there are a series of patches preceding it with dependencies, it is not recommended to sync the v6.6 upstream patch to v5.15 or v6.1 for this bug fix.",
+      "parentUuid": "765b8129_ca18a3dc",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "8f0d7eb44e8e9c2f78ff1e5265b904ecd4196f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

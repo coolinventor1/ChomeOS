@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2ec072_ac2b08f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2026-11-30T22:58:42Z",
+      "side": 1,
+      "message": "Please also add `fw.c` to `Conflicts:` since `rtw89_fw_h2c_lps_adv_param()` was adapted from `struct rtw89_vif_link *rtwvif_link` to `struct rtw89_vif *rtwvif` compared to upstream CL.",
+      "revId": "7f09ea9c7418064f4c97b33161945acf4de340fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

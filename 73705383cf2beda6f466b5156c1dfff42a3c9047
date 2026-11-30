@@ -34,6 +34,24 @@
       "parentUuid": "3cc6dd61_07c765e8",
       "revId": "73705383cf2beda6f466b5156c1dfff42a3c9047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6128fbf0_e3d5af1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-30T05:13:12Z",
+      "side": 1,
+      "message": "Does the series aim for the upcoming merge window?  Or does it require to land now?\n\n(I didn\u0027t get enough context from the attached bug for the urgency and severity.)",
+      "parentUuid": "7ceac4e6_92022063",
+      "revId": "73705383cf2beda6f466b5156c1dfff42a3c9047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

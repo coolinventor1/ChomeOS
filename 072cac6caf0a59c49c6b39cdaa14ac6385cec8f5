@@ -58,6 +58,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a03e561_611fe925",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 4987118
+      },
+      "writtenOn": "2026-11-30T01:31:48Z",
+      "side": 1,
+      "message": "Done in PS5",
+      "parentUuid": "e0360ddf_cc17f0b6",
+      "revId": "072cac6caf0a59c49c6b39cdaa14ac6385cec8f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a372676c_209a0323",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
         "patchSetId": 3

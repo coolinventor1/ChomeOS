@@ -220,6 +220,7 @@
 #define HIMAX_FWUP_FLASH_PROG_ERROR			0xb5
 #define HIMAX_BOOT_UPGRADE_FWNAME			"himax_i2chid"
 #define HIMAX_FW_EXT_NAME				".bin"
+#define HIMAX_DEFAULT_VID				0x4858
 
 /**
  * enum himax_hidraw_id_function - HIDRAW report IDs
@@ -885,6 +886,8 @@ struct himax_platform_data {
  * @ic_boot_done: Indicate the IC boot is done
  * @hid_probed: Indicate the HID device is probed
  * @resume_succeeded: Indicate the resume is succeeded
+ * @fw_loaded: Indicate valid firmware is currently loaded and running in SRAM
+ * @suspended: Indicate the device is currently suspended
  * @firmware_name: Firmware name
  * @touch_data_sz: Size of each interrupt data from IC
  * @himax_fw: Firmware data holder from user space
@@ -935,6 +938,8 @@ struct himax_ts_data {
 	bool resume_succeeded;
 	bool usb_connected;
 	bool zf_update_flag;
+	bool fw_loaded;
+	bool suspended;
 	char firmware_name[64];
 	int touch_data_sz;
 	const struct firmware *himax_fw;

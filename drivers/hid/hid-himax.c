@@ -2487,7 +2487,7 @@ static int himax_zf_reload_from_file(char *file_name, struct himax_ts_data *ts)
 
 	if (!mutex_trylock(&ts->zf_update_lock)) {
 		dev_warn(ts->dev, "%s: Other thread is updating now!\n", __func__);
-		return 0;
+		return -EBUSY;
 	}
 	dev_info(ts->dev, "%s: Preparing to update %s!\n", __func__, file_name);
 
@@ -3528,6 +3528,7 @@ static void himax_hid_remove(struct himax_ts_data *ts)
 		goto out;
 
 	ts->hid = NULL;
+	ts->hid_probed = false;
 	if (ts->hid_req_cfg.fw) {
 		dev_info(ts->dev, "%s: free fw\n", __func__);
 		free_firmware(ts, ts->hid_req_cfg.fw);
@@ -3605,6 +3606,7 @@ static int himax_excp_hw_reset(struct himax_ts_data *ts)
 	int ret;
 
 	dev_info(ts->dev, "%s: START EXCEPTION Reset\n", __func__);
+	ts->fw_loaded = false;
 	himax_hid_remove(ts);
 	ret = himax_zf_reload_from_file(ts->firmware_name, ts);
 	if (ret) {
@@ -3618,6 +3620,8 @@ static int himax_excp_hw_reset(struct himax_ts_data *ts)
 		dev_err(ts->dev, "%s: hid probe fail, error: %d\n", __func__, ret);
 		return ret;
 	}
+	ts->hid_probed = true;
+	ts->fw_loaded = true;
 	dev_info(ts->dev, "%s: END EXCEPTION Reset\n", __func__);
 
 	return 0;
@@ -4087,32 +4091,24 @@ static void himax_power_deconfig(struct himax_platform_data *pdata)
 }
 
 /**
- * himax_initial_work() - Initial work for the touch screen
- * @work: Work structure
+ * himax_load_firmware() - Load zero-flash firmware and register HID device
+ * @ts: Himax touch screen data
  *
- * This function is used to do the initial work for the touch screen. It will
- * call the request_firmware() to get the firmware from the file system, and parse the
- * mapping table in 1k header. If the headers are parsed successfully, it will
- * call the himax_update_fw() to update the firmware and power on the touch screen.
- * If the power on action is successful, it will load the hid descriptor and
- * check the touch panel information. If the touch panel information is correct,
- * it will call the himax_hid_rd_init() to initialize the HID report descriptor,
- * and call the himax_hid_register() to register the HID device. After all is done,
- * it will release the firmware and enable the interrupt.
+ * Caller must hold &ts->zf_update_lock.
  *
- * Return: None
+ * Return: 0 on success, negative error code on failure
  */
-static void himax_initial_work(struct work_struct *work)
+static int himax_load_firmware(struct himax_ts_data *ts)
 {
-	struct himax_ts_data *ts = container_of(work, struct himax_ts_data,
-						initial_work.work);
 	int ret;
 	bool fw_load_status;
+	bool ioctl_unlocked = false;
 	u32 fw_load_cnt;
 	const u32 fw_bin_header_sz = 1024;
 	const u32 fw_load_retry_limit = 3;
 
 	ts->ic_boot_done = false;
+	ts->fw_loaded = false;
 	if (ts->hid_req_cfg.fw) {
 		ts->himax_fw = ts->hid_req_cfg.fw;
 		dev_info(ts->dev, "%s: get fw from hid_req_cfg\n", __func__);
@@ -4122,7 +4118,7 @@ static void himax_initial_work(struct work_struct *work)
 		if (ret < 0) {
 			dev_err(ts->dev, "%s: request firmware failed, error code = %d\n",
 				__func__, ret);
-			return;
+			return ret;
 		}
 	}
 	/* Parse the mapping table in 1k header */
@@ -4130,18 +4126,21 @@ static void himax_initial_work(struct work_struct *work)
 						ts, fw_bin_header_sz);
 	if (!fw_load_status) {
 		dev_err(ts->dev, "%s: Failed to parse the mapping table!\n", __func__);
+		ret = -EINVAL;
 		goto err_load_bin_descriptor;
 	}
 
 	for (fw_load_cnt = 0; fw_load_cnt < fw_load_retry_limit; fw_load_cnt++) {
-		if (himax_update_fw(ts)) {
+		ret = himax_update_fw(ts);
+		if (ret) {
 			dev_err(ts->dev, "%s: Update FW fail\n", __func__);
 			goto err_update_fw_failed;
 		}
 
 		dev_info(ts->dev, "%s: Update FW success\n", __func__);
 		/* write flag to sram to stop fw reload again. */
-		if (himax_disable_fw_reload(ts))
+		ret = himax_disable_fw_reload(ts);
+		if (ret)
 			goto err_disable_fw_reload;
 
 		ret = himax_mcu_power_on_init(ts);
@@ -4152,10 +4151,15 @@ static void himax_initial_work(struct work_struct *work)
 		else
 			break;
 	}
+	if (fw_load_cnt == fw_load_retry_limit) {
+		ret = -EIO;
+		goto err_power_on_init;
+	}
 
 	/* get hid descriptors */
 	if (!ts->fw_info_table.addr_hid_desc) {
 		dev_err(ts->dev, "%s: No HID descriptor! Wrong FW!\n", __func__);
+		ret = -EINVAL;
 		goto err_wrong_firmware;
 	}
 	memcpy(&ts->hid_desc,
@@ -4182,11 +4186,14 @@ static void himax_initial_work(struct work_struct *work)
 	ts->hid_desc.flags =
 		le16_to_cpu(ts->hid_desc.flags);
 
-	if (himax_mcu_tp_info_check(ts))
+	ret = himax_mcu_tp_info_check(ts);
+	if (ret)
 		goto err_tp_info_failed;
-	if (himax_mcu_read_FW_ver(ts))
+	ret = himax_mcu_read_FW_ver(ts);
+	if (ret)
 		goto err_read_fw_ver;
-	if (himax_hid_rd_init(ts)) {
+	ret = himax_hid_rd_init(ts);
+	if (ret) {
 		dev_err(ts->dev, "%s: hid rd init fail\n", __func__);
 		goto err_hid_rd_init_failed;
 	}
@@ -4196,16 +4203,18 @@ static void himax_initial_work(struct work_struct *work)
 		ts->hid_req_cfg.handshake_get = HIMAX_FWUP_BL_READY;
 		/* Unlock HIDRAW ioctl for result checking */
 		mutex_unlock(&ts->hid_ioctl_lock);
+		ioctl_unlocked = true;
 	}
 	usleep_range(1000000, 1000100);
 	himax_hid_register(ts);
 	if (!ts->hid_probed) {
+		ret = -ENODEV;
 		goto err_hid_probe_failed;
-	} else {
-		if (himax_hid_report_data_init(ts)) {
-			dev_err(ts->dev, "%s: report data init fail\n", __func__);
-			goto err_report_data_init_failed;
-		}
+	}
+	ret = himax_hid_report_data_init(ts);
+	if (ret) {
+		dev_err(ts->dev, "%s: report data init fail\n", __func__);
+		goto err_report_data_init_failed;
 	}
 
 	/* Release FW if it is from request_firmware */
@@ -4214,9 +4223,10 @@ static void himax_initial_work(struct work_struct *work)
 	ts->himax_fw = NULL;
 
 	ts->ic_boot_done = true;
+	ts->fw_loaded = true;
 	himax_int_enable(ts, true);
 
-	return;
+	return 0;
 
 err_report_data_init_failed:
 	himax_hid_remove(ts);
@@ -4232,11 +4242,31 @@ err_update_fw_failed:
 err_load_bin_descriptor:
 	if (!ts->hid_req_cfg.fw) {
 		release_firmware(ts->himax_fw);
-	} else {
+	} else if (!ioctl_unlocked) {
 		ts->hid_req_cfg.handshake_get = HIMAX_FWUP_FLASH_PROG_ERROR;
 		mutex_unlock(&ts->hid_ioctl_lock);
 	}
 	ts->himax_fw = NULL;
+
+	return ret;
+}
+
+/**
+ * himax_initial_work() - Initial work for the touch screen
+ * @work: Work structure
+ *
+ * This function is used to do the initial work for the touch screen.
+ *
+ * Return: None
+ */
+static void himax_initial_work(struct work_struct *work)
+{
+	struct himax_ts_data *ts = container_of(work, struct himax_ts_data,
+						initial_work.work);
+
+	mutex_lock(&ts->zf_update_lock);
+	himax_load_firmware(ts);
+	mutex_unlock(&ts->zf_update_lock);
 }
 
 /**
@@ -4326,10 +4356,25 @@ static void himax_resume_proc(struct himax_ts_data *ts)
 {
 	int ret;
 
-	ret = himax_zf_reload_from_file(ts->firmware_name, ts);
-	if (ret) {
-		dev_err(ts->dev, "%s: update FW fail, code[%d]!!\n", __func__, ret);
-		return;
+	ts->fw_loaded = false;
+	if (!ts->hid_probed) {
+		mutex_lock(&ts->zf_update_lock);
+		ret = himax_load_firmware(ts);
+		mutex_unlock(&ts->zf_update_lock);
+		if (ret) {
+			dev_err(ts->dev, "%s: initial FW load on resume failed: %d\n",
+				__func__, ret);
+			return;
+		}
+	} else {
+		ret = himax_zf_reload_from_file(ts->firmware_name, ts);
+		if (ret) {
+			dev_err(ts->dev, "%s: update FW fail, code[%d]!!\n", __func__, ret);
+			return;
+		}
+		if (himax_mcu_read_FW_ver(ts))
+			dev_warn(ts->dev, "%s: failed to refresh FW version\n", __func__);
+		ts->fw_loaded = true;
 	}
 	ts->resume_succeeded = true;
 
@@ -4348,7 +4393,10 @@ static void himax_resume_proc(struct himax_ts_data *ts)
  */
 static int himax_chip_suspend(struct himax_ts_data *ts)
 {
+	cancel_delayed_work_sync(&ts->initial_work);
 	himax_int_enable(ts, false);
+	ts->fw_loaded = false;
+	ts->suspended = true;
 	gpiod_set_value(ts->pdata.gpiod_rst, 1);
 	himax_power_set(ts, false);
 
@@ -4375,6 +4423,7 @@ static int himax_chip_resume(struct himax_ts_data *ts)
 	if (himax_power_set(ts, true))
 		return -EIO;
 	gpiod_set_value(ts->pdata.gpiod_rst, 0);
+	ts->suspended = false;
 	himax_resume_proc(ts);
 	if (ts->resume_succeeded) {
 		himax_int_enable(ts, true);
@@ -5236,6 +5285,145 @@ static int himax_spi_drv_probe(struct spi_device *spi)
 	return ret;
 }
 
+static void himax_ensure_init_done(struct himax_ts_data *ts)
+{
+	if (!ts->initialized)
+		return;
+	if (delayed_work_pending(&ts->initial_work))
+		mod_delayed_work(system_wq, &ts->initial_work, 0);
+	flush_delayed_work(&ts->initial_work);
+}
+
+static int himax_get_product_id(struct himax_ts_data *ts, u16 *pid)
+{
+	const char *sep, *ext;
+	char pid_str[8];
+	size_t len;
+	u32 dt_pid;
+
+	if (ts->hid_desc.product_id) {
+		*pid = ts->hid_desc.product_id;
+		return 0;
+	}
+
+	if (ts->dev->of_node &&
+	    !of_property_read_u32(ts->dev->of_node, "himax,pid", &dt_pid) &&
+	    dt_pid <= U16_MAX) {
+		*pid = (u16)dt_pid;
+		return 0;
+	}
+
+	sep = strrchr(ts->firmware_name, '_');
+	if (!sep)
+		return -ENODATA;
+	sep++;
+	ext = strchr(sep, '.');
+	len = ext ? (size_t)(ext - sep) : strlen(sep);
+	if (len == 0 || len >= sizeof(pid_str))
+		return -ENODATA;
+
+	memcpy(pid_str, sep, len);
+	pid_str[len] = '\0';
+
+	return kstrtou16(pid_str, 16, pid);
+}
+
+static ssize_t firmware_version_show(struct device *dev,
+				     struct device_attribute *attr, char *buf)
+{
+	struct himax_ts_data *ts = dev_get_drvdata(dev);
+	u16 cfg_ver;
+
+	if (!ts)
+		return -ENODEV;
+
+	himax_ensure_init_done(ts);
+	if (!ts->initialized || ts->suspended)
+		return -EAGAIN;
+
+	if (!ts->fw_loaded)
+		return sysfs_emit(buf, "(recovery)\n");
+
+	cfg_ver = ((ts->ic_data.vendor_display_cfg_ver & 0xff) << 8) |
+		  (ts->ic_data.vendor_touch_cfg_ver & 0xff);
+
+	return sysfs_emit(buf, "%04X\n", cfg_ver);
+}
+static DEVICE_ATTR_RO(firmware_version);
+
+static ssize_t product_id_show(struct device *dev,
+			       struct device_attribute *attr, char *buf)
+{
+	struct himax_ts_data *ts = dev_get_drvdata(dev);
+	u16 pid;
+	int ret;
+
+	if (!ts)
+		return -ENODEV;
+
+	himax_ensure_init_done(ts);
+	ret = himax_get_product_id(ts, &pid);
+	if (ret)
+		return ret;
+
+	return sysfs_emit(buf, "%04X\n", pid);
+}
+static DEVICE_ATTR_RO(product_id);
+
+static ssize_t vendor_id_show(struct device *dev,
+			      struct device_attribute *attr, char *buf)
+{
+	struct himax_ts_data *ts = dev_get_drvdata(dev);
+	u16 vid;
+
+	if (!ts)
+		return -ENODEV;
+
+	himax_ensure_init_done(ts);
+	vid = ts->hid_desc.vendor_id ? ts->hid_desc.vendor_id : HIMAX_DEFAULT_VID;
+
+	return sysfs_emit(buf, "%04X\n", vid);
+}
+static DEVICE_ATTR_RO(vendor_id);
+
+static ssize_t update_fw_store(struct device *dev,
+			       struct device_attribute *attr,
+			       const char *buf, size_t count)
+{
+	struct himax_ts_data *ts = dev_get_drvdata(dev);
+	int ret;
+
+	if (!ts)
+		return -ENODEV;
+	if (!ts->initialized || ts->suspended)
+		return -EAGAIN;
+
+	cancel_delayed_work_sync(&ts->initial_work);
+
+	if (!mutex_trylock(&ts->zf_update_lock))
+		return -EBUSY;
+
+	himax_int_enable(ts, false);
+	if (ts->hid_req_cfg.fw) {
+		free_firmware(ts, ts->hid_req_cfg.fw);
+		ts->hid_req_cfg.fw = NULL;
+	}
+	ret = himax_load_firmware(ts);
+	mutex_unlock(&ts->zf_update_lock);
+
+	return ret ? ret : count;
+}
+static DEVICE_ATTR_WO(update_fw);
+
+static struct attribute *himax_attrs[] = {
+	&dev_attr_firmware_version.attr,
+	&dev_attr_product_id.attr,
+	&dev_attr_vendor_id.attr,
+	&dev_attr_update_fw.attr,
+	NULL,
+};
+ATTRIBUTE_GROUPS(himax);
+
 /**
  * himax_spi_drv_remove - Remove function for the SPI driver
  * @spi: Pointer to the spi_device structure
@@ -5247,6 +5435,9 @@ static int himax_spi_drv_probe(struct spi_device *spi)
 static void himax_spi_drv_remove(struct spi_device *spi)
 {
 	struct himax_ts_data *ts = spi_get_drvdata(spi);
+
+	if (ts->pdata.is_panel_follower)
+		drm_panel_remove_follower(&ts->pdata.panel_follower);
 
 	if (ts->probe_finish) {
 		if (ts->ic_boot_done) {
@@ -5313,6 +5504,7 @@ static struct spi_driver himax_hid_over_spi_driver = {
 #if defined(CONFIG_OF)
 		.of_match_table = of_match_ptr(himax_table),
 #endif
+		.dev_groups =	himax_groups,
 	},
 	.id_table =	himax_spi_id,
 	.probe =	himax_spi_drv_probe,

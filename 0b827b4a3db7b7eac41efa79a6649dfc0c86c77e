@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186e718e_3cf35815",
+        "filename": "sound/soc/sof/control.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1529437
+      },
+      "writtenOn": "2026-11-30T03:00:04Z",
+      "side": 1,
+      "message": "Critical residual heap OOB gap from omitting `err_restore` on this branch:\n\nIn `snd_sof_bytes_ext_put()` (`sound/soc/sof/control.c:385-405`), `copy_from_user(cdata-\u003edata, tlvd-\u003etlv, header.length)` writes directly into `cdata-\u003edata` before validating `magic`, `abi`, and `cdata-\u003edata-\u003esize`, and then returns `-EINVAL` without restoring or clearing `cdata-\u003edata`.\n\nBecause `snd_sof_ipc_set_get_comp_data()` (`ipc.c:907-951`) and `sof_set_get_large_ctrl_data()` (`ipc.c:750-818`) consume `cdata-\u003edata-\u003esize` without re-checking it against `scontrol-\u003emax_size` / `be-\u003emax`, an unprivileged `TLV_WRITE` with `header.length \u003d sizeof(struct sof_abi_hdr)` and e.g. `abi_hdr.size \u003d 0x10000` (which is rejected with `-EINVAL`) leaves `cdata-\u003edata-\u003esize \u003d 0x10000` permanently in the heap buffer. On the next widget setup (`sof_widget_kcontrol_setup()` on PCM open/resume) or `snd_sof_refresh_control()`, `sof_set_get_large_ctrl_data()` will execute `memcpy` out of bounds past `scontrol-\u003emax_size` (heap OOB read on `set\u003dtrue`, heap OOB write on `set\u003dfalse`), and `u32 msg_bytes` can also wrap around. (On `6.1` in crrev.com/c/8800548, `err_restore` restores `cdata` from `old_ipc_control_data` so this cannot happen.)\n\nWe don\u0027t need to backport `299f6c752f8f`\u0027s interface changes to close this: copying into a temporary buffer via `memdup_user(tlvd-\u003etlv, header.length)`, validating `magic`/`abi`/`size` on that buffer, and only `memcpy()`-ing into `cdata-\u003edata` after all checks pass (then `kfree()`) completely prevents poisoning `cdata-\u003edata` on error with a single copy from userspace.",
+      "revId": "0b827b4a3db7b7eac41efa79a6649dfc0c86c77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

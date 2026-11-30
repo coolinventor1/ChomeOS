@@ -2580,6 +2580,50 @@ drop_n_account:
 	goto drop_n_restore;
 }
 
+<<<<<<< HEAD   (a300bf12d96e17c0564e101e027a08d9149a28c0 CHROMIUM: Merge tag 'v6.12.110' into chromeos-6.12)
+||||||| BASE   (fa5b06866b643cce7072a4e7c6be7ee3f0f1b95c Linux 6.12.110)
+static void tpacket_destruct_skb(struct sk_buff *skb)
+{
+	struct packet_sock *po = pkt_sk(skb->sk);
+
+	if (likely(po->tx_ring.pg_vec)) {
+		void *ph;
+		__u32 ts;
+
+		ph = skb_zcopy_get_nouarg(skb);
+		packet_dec_pending(&po->tx_ring);
+
+		ts = __packet_set_timestamp(po, ph, skb);
+		__packet_set_status(po, ph, TP_STATUS_AVAILABLE | ts);
+
+		complete(&po->skb_completion);
+	}
+
+	sock_wfree(skb);
+}
+
+=======
+static void tpacket_destruct_skb(struct sk_buff *skb)
+{
+	struct packet_sock *po = pkt_sk(skb->sk);
+
+	if (likely(po->tx_ring.pg_vec)) {
+		void *ph;
+		__u32 ts;
+
+		ph = skb_zcopy_get_nouarg(skb);
+
+		ts = __packet_set_timestamp(po, ph, skb);
+		__packet_set_status(po, ph, TP_STATUS_AVAILABLE | ts);
+
+		packet_dec_pending(&po->tx_ring);
+		complete(&po->skb_completion);
+	}
+
+	sock_wfree(skb);
+}
+
+>>>>>>> BRANCH (e2acc2211022246c77740d5df08265cc27eedcc5 Linux 6.12.111)
 static int __packet_snd_vnet_parse(struct virtio_net_hdr *vnet_hdr, size_t len)
 {
 	if ((vnet_hdr->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) &&
@@ -2736,7 +2780,8 @@ static int tpacket_parse_header(struct packet_sock *po, void *frame,
 				int size_max, void **data)
 {
 	union tpacket_uhdr ph;
-	int tp_len, off;
+	u32 tp_len;
+	int off;
 
 	ph.raw = frame;
 
@@ -2756,7 +2801,7 @@ static int tpacket_parse_header(struct packet_sock *po, void *frame,
 		break;
 	}
 	if (unlikely(tp_len > size_max)) {
-		pr_err("packet size is too long (%d > %d)\n", tp_len, size_max);
+		pr_err("packet size is too long (%u > %d)\n", tp_len, size_max);
 		return -EMSGSIZE;
 	}
 
@@ -4552,6 +4597,7 @@ static struct pgv *alloc_pg_vec(struct tpacket_req *req, int order, bool tx_ring
 	vec->order = order;
 	vec->len = block_nr;
 	pg_vec = vec->pg_vec;
+<<<<<<< HEAD   (a300bf12d96e17c0564e101e027a08d9149a28c0 CHROMIUM: Merge tag 'v6.12.110' into chromeos-6.12)
 
 	if (tx_ring) {
 		vec->deferred = kzalloc_obj(*vec->deferred,
@@ -4562,11 +4608,25 @@ static struct pgv *alloc_pg_vec(struct tpacket_req *req, int order, bool tx_ring
 		INIT_DELAYED_WORK(&vec->deferred->work,
 				  packet_free_pg_vec_work);
 	}
+||||||| BASE   (fa5b06866b643cce7072a4e7c6be7ee3f0f1b95c Linux 6.12.110)
+=======
+>>>>>>> BRANCH (e2acc2211022246c77740d5df08265cc27eedcc5 Linux 6.12.111)
 
 	for (i = 0; i < block_nr; i++) {
 		pg_vec[i].buffer = alloc_one_pg_vec_page(order);
 		if (unlikely(!pg_vec[i].buffer))
 			goto out_free_pgvec;
+
+		if (tx_ring && !vec->deferred &&
+		    is_vmalloc_addr(pg_vec[i].buffer)) {
+			vec->deferred = kzalloc_obj(*vec->deferred,
+						    GFP_KERNEL | __GFP_NOWARN);
+			if (!vec->deferred)
+				goto out_free_pgvec;
+			vec->deferred->vec = vec;
+			INIT_DELAYED_WORK(&vec->deferred->work,
+					  packet_free_pg_vec_work);
+		}
 	}
 
 out:

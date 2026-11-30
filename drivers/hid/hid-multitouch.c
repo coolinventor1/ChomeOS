@@ -125,6 +125,9 @@ struct mt_application {
 
 	unsigned long *pending_palm_slots;	/* slots where we reported palm
 						 * and need to release */
+	unsigned long *slot_expires;	/* per-slot sticky-finger deadline in
+					 * jiffies, 0 if the slot is inactive
+					 */
 
 	__u8 num_received;	/* how many contacts we received */
 	__u8 num_expected;	/* expected last contact index */
@@ -168,9 +171,6 @@ struct mt_device {
 	struct hid_haptic_device *haptic;	/* haptic related configuration */
 	struct hid_device *hdev;	/* hid_device we're attached to */
 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_RUNNING) */
-	unsigned long *active_slots;	/* bitmap of slots with an active
-					 * contact, sized for maxcontacts
-					 */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 maxcontacts;
 	bool is_buttonpad;	/* is this device a button pad? */
@@ -1136,7 +1136,7 @@ static void mt_release_pending_palms(struct mt_device *td,
 
 	for_each_set_bit(slotnum, app->pending_palm_slots, td->maxcontacts) {
 		clear_bit(slotnum, app->pending_palm_slots);
-		clear_bit(slotnum, td->active_slots);
+		app->slot_expires[slotnum] = 0;
 
 		input_mt_slot(input, slotnum);
 		input_mt_report_slot_inactive(input);
@@ -1150,13 +1150,65 @@ static void mt_release_pending_palms(struct mt_device *td,
 	}
 }
 
+static bool mt_have_active_slots(struct mt_device *td)
+{
+	struct mt_application *app;
+
+	list_for_each_entry(app, &td->applications, list) {
+		if (app->slot_expires &&
+		    memchr_inv(app->slot_expires, 0,
+			       td->maxcontacts * sizeof(*app->slot_expires)))
+			return true;
+	}
+
+	return false;
+}
+
+/*
+ * Release slots that have not been reported for 100 ms, and return whether
+ * any slot remains active. release_timer does not fire while other contacts
+ * or idle ContactCount=0 reports keep pushing it out.
+ */
+static bool mt_release_expired_slots(struct mt_application *app,
+				     struct input_dev *input)
+{
+	struct input_mt *mt = input->mt;
+	unsigned long now = jiffies;
+	bool has_active = false;
+	int slotnum;
+
+	for (slotnum = 0; slotnum < mt->num_slots; slotnum++) {
+		struct input_mt_slot *slot = &mt->slots[slotnum];
+		unsigned long expires = app->slot_expires[slotnum];
+
+		if (!expires)
+			continue;
+
+		if (input_mt_is_active(slot) &&
+		    !input_mt_is_used(mt, slot) &&
+		    time_after_eq(now, expires)) {
+			app->slot_expires[slotnum] = 0;
+			input_mt_slot(input, slotnum);
+			input_mt_report_slot_inactive(input);
+			continue;
+		}
+
+		if (!test_bit(slotnum, app->pending_palm_slots))
+			has_active = true;
+	}
+
+	return has_active;
+}
+
 /*
  * this function is called when a whole packet has been received and processed,
  * so that it can decide what to send to the input layer.
  */
-static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
+static bool mt_sync_frame(struct mt_device *td, struct mt_application *app,
 			  struct input_dev *input)
 {
+	bool has_active = false;
+
 	if (td->is_haptic_touchpad)
 		hid_haptic_handle_press_release(td->haptic);
 
@@ -1168,16 +1220,25 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 		}
 	}
 
+	if (app->quirks & MT_QUIRK_STICKY_FINGERS)
+		has_active = mt_release_expired_slots(app, input);
+
 	input_mt_sync_frame(input);
 	input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
 	input_sync(input);
 
 	mt_release_pending_palms(td, app, input);
 
+	if ((app->quirks & MT_QUIRK_STICKY_FINGERS) &&
+	    !has_active && !list_is_singular(&td->applications))
+		has_active = mt_have_active_slots(td);
+
 	app->num_received = 0;
 	app->left_button_state = 0;
 	if (td->is_haptic_touchpad)
 		hid_haptic_pressure_reset(td->haptic);
+
+	return has_active;
 }
 
 static int mt_compute_timestamp(struct mt_application *app, __s32 value)
@@ -1355,9 +1416,11 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 		input_event(input, EV_ABS, ABS_MT_TOUCH_MAJOR, major);
 		input_event(input, EV_ABS, ABS_MT_TOUCH_MINOR, minor);
 
-		set_bit(slotnum, td->active_slots);
+		/* Reserve 0 to mark inactive slots. */
+		app->slot_expires[slotnum] =
+			(jiffies + msecs_to_jiffies(100)) ?: 1;
 	} else {
-		clear_bit(slotnum, td->active_slots);
+		app->slot_expires[slotnum] = 0;
 	}
 
 	return 0;
@@ -1412,6 +1475,7 @@ static void mt_touch_report(struct hid_device *hid,
 	struct input_dev *input;
 	struct mt_usages *slot;
 	bool first_packet;
+	bool has_active = false;
 	unsigned count;
 	int r, n;
 	int scantime = 0;
@@ -1440,7 +1504,8 @@ static void mt_touch_report(struct hid_device *hid,
 		 */
 		if ((app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS) &&
 		    app->num_received == 0 &&
-		    app->prev_scantime != scantime)
+		    (app->prev_scantime != scantime ||
+		     app->scantime == DEFAULT_ZERO))
 			app->num_expected = contact_count;
 		/* A non 0 contact count always indicates a first packet */
 		else if (contact_count)
@@ -1471,7 +1536,9 @@ static void mt_touch_report(struct hid_device *hid,
 	}
 
 	if (app->num_received >= app->num_expected)
-		mt_sync_frame(td, app, input);
+		has_active = mt_sync_frame(td, app, input);
+	else if (app->quirks & MT_QUIRK_STICKY_FINGERS)
+		has_active = mt_have_active_slots(td);
 
 	/*
 	 * Windows 8 specs says 2 things:
@@ -1492,7 +1559,7 @@ static void mt_touch_report(struct hid_device *hid,
 	 * defect.
 	 */
 	if (app->quirks & MT_QUIRK_STICKY_FINGERS) {
-		if (!bitmap_empty(td->active_slots, td->maxcontacts))
+		if (has_active)
 			mod_timer(&td->release_timer,
 				  jiffies + msecs_to_jiffies(100));
 		else
@@ -1535,12 +1602,12 @@ static int mt_touch_input_configured(struct hid_device *hdev,
 	if (td->is_buttonpad)
 		__set_bit(INPUT_PROP_BUTTONPAD, input->propbit);
 
-	if (!td->active_slots) {
-		td->active_slots = devm_kcalloc(&td->hdev->dev,
-						BITS_TO_LONGS(td->maxcontacts),
-						sizeof(long),
-						GFP_KERNEL);
-		if (!td->active_slots)
+	if (!app->slot_expires) {
+		app->slot_expires = devm_kcalloc(&td->hdev->dev,
+						 td->maxcontacts,
+						 sizeof(*app->slot_expires),
+						 GFP_KERNEL);
+		if (!app->slot_expires)
 			return -ENOMEM;
 	}
 
@@ -1966,7 +2033,6 @@ static void mt_release_contacts(struct hid_device *hid)
 			for (i = 0; i < mt->num_slots; i++) {
 				input_mt_slot(input_dev, i);
 				input_mt_report_slot_inactive(input_dev);
-				clear_bit(i, td->active_slots);
 			}
 			input_mt_sync_frame(input_dev);
 			input_sync(input_dev);
@@ -1975,6 +2041,10 @@ static void mt_release_contacts(struct hid_device *hid)
 
 	list_for_each_entry(application, &td->applications, list) {
 		application->num_received = 0;
+		if (application->slot_expires)
+			memset(application->slot_expires, 0,
+			       td->maxcontacts *
+			       sizeof(*application->slot_expires));
 	}
 }
 
@@ -1989,7 +2059,7 @@ static void mt_expired_timeout(struct timer_list *t)
 	 */
 	if (test_and_set_bit_lock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags))
 		return;
-	if (!bitmap_empty(td->active_slots, td->maxcontacts))
+	if (mt_have_active_slots(td))
 		mt_release_contacts(hdev);
 	clear_bit_unlock(MT_IO_FLAGS_RUNNING, &td->mt_io_flags);
 }

@@ -1,0 +1,70 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085d09de_01fc0ac6",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/ext/mdw_ext.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T06:25:29Z",
+      "side": 1,
+      "message": "mdw_ext_open() doesn\u0027t check mdev-\u003einited, so /dev/apuext can open while mdw_rpmsg_probe() is still in progress or even if mdw_dev_init() later fails and clears mdw_dev to NULL. With an open fd after a failed probe, an unsupported ioctl with MDW_DBG_DRV enabled calls mdw_drv_debug() in ext/mdw_ext_ioctl.c:21 and hits a NULL pointer dereference on mdw_dev. Check !smp_load_acquire(\u0026mdev-\u003einited) here (returning -EBUSY to match mdw_drv_open()) so /dev/apuext only opens after probe and late init succeed, and update the pairing comment in rv/mdw_rv_dev.c.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "c48db9c33eccc0977990d29dc07c7d2adc145b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05411aa5_b4ef902f",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T06:25:29Z",
+      "side": 1,
+      "message": "mdw_drv_warn() expands to dev_info(mdw_dev-\u003emisc_dev-\u003ethis_device, ...), re-reading the global mdw_dev rather than local mdev. If mdw_rpmsg_probe() fails and clears mdw_dev to NULL between lines 64 and 72, this triggers a NULL pointer dereference even with synchronize_rcu() before kfree(mdev). Log with pr_warn(\"apusys/mdw: apu mdw dev not init\\n\") (matching line 66) or dev_info(mdw_misc_dev.this_device, ...) instead.",
+      "isAi": true,
+      "revId": "c48db9c33eccc0977990d29dc07c7d2adc145b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50baf3dc_53efec1b",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-11-30T06:25:29Z",
+      "side": 1,
+      "message": "Clearing mdw_dev before kfree(mdev) doesn\u0027t wait for concurrent mdw_drv_open() or mdw_ext_open() callers that already loaded mdev via smp_load_acquire(\u0026mdw_dev). Those callers can dereference freed memory when reading mdev-\u003einited or mdev-\u003emdw_ver. Wrap the mdw_dev load and readiness/version checks in both open() handlers in rcu_read_lock()/rcu_read_unlock(), and call synchronize_rcu() between WRITE_ONCE(mdw_dev, NULL) and kfree(mdev) here (once mdev-\u003einited is true, probe can\u0027t fail and mdev is never freed, so dropping the RCU read lock before kzalloc() in mdw_drv_open() is safe).",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "c48db9c33eccc0977990d29dc07c7d2adc145b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -23,6 +23,30 @@
       "isAi": true,
       "revId": "1d6d1ed6eb06a20e28acac20621876790b305ec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cba8c41_621716bc",
+        "filename": "fs/ocfs2/xattr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-30T09:08:09Z",
+      "side": 1,
+      "message": "Done.\n\nThanks for finding this.  The existing tool (`cros-ksm find-cherry-picks` overlooks this).",
+      "parentUuid": "0253d58b_5315a710",
+      "range": {
+        "startLine": 3173,
+        "startChar": 0,
+        "endLine": 3176,
+        "endChar": 9999
+      },
+      "revId": "1d6d1ed6eb06a20e28acac20621876790b305ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -835,6 +835,15 @@ static int FNAME(page_fault)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault
 			walker.pte_access &= ~ACC_EXEC_MASK;
 	}
 
+<<<<<<< HEAD   (a34d193dd40138a179716fae124e0256b7e01ca4 CHROMIUM: iwl7000: Turn XVT off by default.)
+||||||| BASE   (a1153c0deb44f75190f07677c0c6d61efd887246 Linux 6.6.147)
+	orig_pfn = fault->pfn;
+
+	r = RET_PF_RETRY;
+=======
+	orig_pfn = fault->pfn;
+
+>>>>>>> BRANCH (aa0e49877a2e61e9f4ca10e039727a34f59e9964 Linux 6.6.148)
 	write_lock(&vcpu->kvm->mmu_lock);
 
 	r = make_mmu_pages_available(vcpu);

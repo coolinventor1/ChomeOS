@@ -43,7 +43,17 @@ static int fw_log_from_bo(struct ivpu_device *vdev, struct ivpu_bo *bo, u32 *off
 		ivpu_dbg(vdev, FW_BOOT, "Invalid header size 0x%x\n", log->header_size);
 		return -EINVAL;
 	}
+<<<<<<< HEAD   (a34d193dd40138a179716fae124e0256b7e01ca4 CHROMIUM: iwl7000: Turn XVT off by default.)
 	if ((char *)log + log->size > (char *)ivpu_bo_vaddr(bo) + ivpu_bo_size(bo)) {
+||||||| BASE   (a1153c0deb44f75190f07677c0c6d61efd887246 Linux 6.6.147)
+	if ((char *)log + log->size > (char *)bo->kvaddr + bo->base.size) {
+=======
+	if (log->size < log->header_size) {
+		ivpu_dbg(vdev, FW_BOOT, "Invalid log size 0x%x\n", log->size);
+		return -EINVAL;
+	}
+	if ((char *)log + log->size > (char *)bo->kvaddr + bo->base.size) {
+>>>>>>> BRANCH (aa0e49877a2e61e9f4ca10e039727a34f59e9964 Linux 6.6.148)
 		ivpu_dbg(vdev, FW_BOOT, "Invalid log size 0x%x\n", log->size);
 		return -EINVAL;
 	}

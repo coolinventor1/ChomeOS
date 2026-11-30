@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765b8129_ca18a3dc",
+        "filename": "drivers/media/platform/mediatek/mdp3/mtk-mdp3-m2m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2026-11-30T06:53:18Z",
+      "side": 1,
+      "message": "Not from this CL, but on this path: when `mdp_vpu_ctx_init()` fails, the reference taken by `mdp_vpu_get_locked()` just above is never dropped. `MDP_VPU_INIT` is not set, so `mdp_m2m_release()` skips `mdp_vpu_put_locked()`, and each failed `STREAMON` leaves `vpu_count` one higher.\n\nCould this error path call `mdp_vpu_put_locked()` before returning? A follow-up CL is fine.",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 24
+      },
+      "revId": "8f0d7eb44e8e9c2f78ff1e5265b904ecd4196f78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

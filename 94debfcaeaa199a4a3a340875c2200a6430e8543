@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cf6d7a_14772e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2026-11-30T03:51:16Z",
+      "side": 1,
+      "message": "As I left a comment in the previous CL, the backporting style is aweful for CrOS.",
+      "revId": "94debfcaeaa199a4a3a340875c2200a6430e8543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7d8815_d23f6008",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:46:08Z",
+      "side": 1,
+      "message": "Done — updated subject to FIXUP: CHROMIUM: nvme: recover from transient PCIe link drops during reset.",
+      "parentUuid": "65181a80_206af825",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff51494e_469059ab",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-01T06:20:34Z",
       "side": 1,
       "message": "Why do we need this entire load/store magic? As Sarthak suggested in his review, it should be enough to just move the call to pci_save_state() to after the link is verified as working.",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b129c41a_09a64537",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:46:08Z",
+      "side": 1,
+      "message": "pci_restore_state() clears dev-\u003estate_saved \u003d false (drivers/pci/pci.c). If the endpoint-only attempt gets past pci_device_is_present(), calls pci_restore_state(pdev), and readl(NVME_REG_CSTS) still returns 0xffffffff, simply skipping pci_save_state(pdev) leaves pdev-\u003estate_saved \u003d false, making the bridge-reset retry\u0027s pci_restore_state(pdev) a no-op. Snapshotting via pci_store_saved_state() / pci_load_saved_state() ensures the known-good saved state is preserved across retries without being overwritten or cleared.",
+      "parentUuid": "ff51494e_469059ab",
       "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cd7385_77dcb929",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:46:08Z",
+      "side": 1,
+      "message": "Done — removed if (pci_is_enabled(pdev)) and fixed the refcount contract: nvme_pci_recover_link() now calls pci_disable_device(pdev) once on entry, and nvme_pci_restore_and_check() calls pci_disable_device(pdev) if CSTS remains invalid after pci_enable_device_mem(pdev).",
+      "parentUuid": "d1b2a160_7df2c0cc",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7099f311_e7f61a35",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-12-01T06:20:34Z",
       "side": 1,
       "message": "Shouldn\u0027t we actually store this state at some point earlier when the device was still working? (After probe I guess?)",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84e530e_d4233a7f",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:46:08Z",
+      "side": 1,
+      "message": "Unlike the NVMe endpoint (which dropped off the link), the upstream Root Port (bridge) itself is still alive in D0 with intact bus numbers, memory windows, and PCI_COMMAND until we explicitly transition it to PCI_D3cold. Also, pcieport / PCI PM owns bridge and overwrites/clears bridge-\u003estate_saved on every S0ix suspend/resume cycle (and runtime ASPM/AER config may change after probe), so saving bridge immediately before PCI_D3cold and restoring right after PCI_D0 preserves the live bridge state cleanly without interfering with pcieport PM.",
+      "parentUuid": "7099f311_e7f61a35",
       "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6565ccd3_8c51f084",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:46:08Z",
+      "side": 1,
+      "message": "Done — nvme_pci_recover_link() now always returns with the device disabled on error, and nvme_pci_enable() returns result directly.",
+      "parentUuid": "4d5fc8e9_bd8a0ec2",
+      "range": {
+        "startLine": 2754,
+        "startChar": 0,
+        "endLine": 2756,
+        "endChar": 16
+      },
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ea30734_74aa0c97",
@@ -105,6 +201,24 @@
       "writtenOn": "2026-12-01T06:20:34Z",
       "side": 1,
       "message": "This doesn\u0027t look correct - what if the device already had an enable count \u003e 0 before we entered this function?",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a257ca78_63f4f812",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:46:08Z",
+      "side": 1,
+      "message": "Done — reverted disable: back to unconditional pci_disable_device(pdev); now that nvme_pci_recover_link() keeps enable_cnt strictly balanced.",
+      "parentUuid": "2ea30734_74aa0c97",
       "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

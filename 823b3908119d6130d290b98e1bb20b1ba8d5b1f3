@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490b61e2_8b0de688",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-01T04:03:51Z",
+      "side": 1,
+      "message": "Nit: Keep the `\u003cdrm/...\u003e` includes in alphabetical order.\n\n```suggestion\n#include \u003cdrm/drm_of.h\u003e\n#include \u003cdrm/drm_plane.h\u003e\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "823b3908119d6130d290b98e1bb20b1ba8d5b1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b9cda6_ec717e00",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-01T04:03:51Z",
+      "side": 1,
+      "message": "Nit: When `min_size` exceeds `afbc_size` (for example with a large pitch or non-zero offset), this logs `afbc_size` even though `min_size` caused the failure. That can print a required size smaller than `obj-\u003esize`. Log the combined requirement instead:\n\n```suggestion\n\tafbc_size \u003d mtk_plane_afbc_fb_size(fb);\n\tmin_size \u003d max(min_size, afbc_size);\n\tif (obj-\u003esize \u003c min_size) {\n\t\tdrm_dbg_kms(dev, \"AFBC fb needs %llu bytes, object has %zu\\n\", min_size,\n\t\t\t    obj-\u003esize);\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "823b3908119d6130d290b98e1bb20b1ba8d5b1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

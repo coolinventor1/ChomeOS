@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "622f332b_21397908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T08:57:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5376c19_bd1b7458",
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0a3706_ded2242f",
@@ -66,6 +84,30 @@
       "writtenOn": "2026-12-01T01:59:16Z",
       "side": 1,
       "message": "Is this safe for other eMMCs?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 0,
+        "endLine": 1177,
+        "endChar": 47
+      },
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a130dd_616ff77b",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T08:57:38Z",
+      "side": 1,
+      "message": "Yes — on the happy path (switch_err \u003d\u003d 0), the sequence is identical to upstream with zero extra commands. On the fallback path (switch_err \u003d\u003d -EILSEQ or -ETIMEDOUT), we now read back EXT_CSD_HS_TIMING via mmc_get_ext_csd() (in upstream v3 / this PS) so compliant cards never proceed to EXT_CSD_DDR_BUS_WIDTH_8 unless the card explicitly confirms it entered HS mode.",
+      "parentUuid": "fd0a3706_ded2242f",
       "range": {
         "startLine": 1177,
         "startChar": 0,
@@ -94,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f796895_8ebc166d",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T08:57:38Z",
+      "side": 1,
+      "message": "Updated in upstream v3 and here to read back EXT_CSD_HS_TIMING via mmc_get_ext_csd() on the switch_err !\u003d 0 fallback path after mmc_switch_status(), returning switch_err if (ext_csd[EXT_CSD_HS_TIMING] \u0026 0x0f) !\u003d EXT_CSD_TIMING_HS so we never send EXT_CSD_DDR_BUS_WIDTH_8 while the card is still in HS200.",
+      "parentUuid": "e9cffeb7_5d796828",
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3637567e_8641e5d3",
@@ -108,6 +168,24 @@
       "side": 1,
       "message": "Saving/restoring `host-\u003eretune_crc_disable` is safe on the happy path when CMD6 succeeds; note that if a compliant card hits a real CRC error from HS200 tuning drift during this switch and recovers at 52 MHz, re-tuning will be deferred until a later I/O CRC error. (Also minor nit: `/COMMIT_MSG` line 16 is 73 chars, 1 over the 72-char check limit.)",
       "isAi": true,
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c048bf_897d6c34",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T08:57:38Z",
+      "side": 1,
+      "message": "Rewrapped the commit message lines to \u003c\u003d 72 chars. Regarding retune_crc_disable: both callers of mmc_select_hs400() (mmc_init_card() and mmc_retune()) invoke it immediately after HS200 tuning completes, and with the new EXT_CSD_HS_TIMING readback check, any dropped CMD6 fails cleanly instead of silently proceeding.",
+      "parentUuid": "3637567e_8641e5d3",
       "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac615eb_275638b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:58:02Z",
+      "side": 1,
+      "message": "Nit: the three `Fixes:` trailers, `Signed-off-by:`, and `(am from ...)` line were collapsed into a single wrapped paragraph — please split them back onto separate lines.",
+      "isAi": true,
+      "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc31d60_e0cfba8c",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:58:02Z",
+      "side": 1,
+      "message": "Nit (for upstream `FROMLIST`): `sdhci_writew()` above is a posted MMIO write; consider reading back `SDHCI_CLOCK_CONTROL` before enabling LPM negotiation so the write is guaranteed flushed first.",
+      "isAi": true,
+      "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe70d65_17e7d674",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:58:02Z",
+      "side": 1,
+      "message": "Should `gl9763e_set_low_power_negotiation(slot, false)` run before `gl9763e_hw_setting(slot)` (here and in `gl9763e_resume()`)? That matches the commit message ordering and avoids writing `L1DLY` and other vendor config registers while LPM negotiation is still enabled.",
+      "isAi": true,
+      "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

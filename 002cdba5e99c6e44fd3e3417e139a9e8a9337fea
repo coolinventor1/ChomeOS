@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8813e4_99922250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T17:29:19Z",
+      "side": 1,
+      "message": "@sarthakkukreti@google.com,Updated to PS2 addressing Tomasz\u0027s comments and re-verified on brya (dochi-rev4) during active dm-verity readahead I/O both before and after S0ix suspend/resume. Once review settles here, I\u0027ll squash the finalized fix into CL:8851870 (6.12) and CL:8851873 (5.15).",
+      "revId": "002cdba5e99c6e44fd3e3417e139a9e8a9337fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

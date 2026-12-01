@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1146ca9_c48114fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4666615
+      },
+      "writtenOn": "2026-12-01T04:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433cfca3_f3aee06a",
+      "revId": "e66d539594c677b9780381cccd0bbe47334f8ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e582d1da_2430ffaa",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-11-17T16:36:58Z",
       "side": 1,
       "message": "could add `dmi_id-\u003edriver_data` to this check in case a future entry neglects to add `.driver_data`.",
+      "revId": "e66d539594c677b9780381cccd0bbe47334f8ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b818a0_c5775498",
+        "filename": "drivers/usb/core/usb-acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 4666615
+      },
+      "writtenOn": "2026-12-01T04:30:50Z",
+      "side": 1,
+      "message": "Done. Added !dmi_id-\u003edriver_data to the check, so an entry without .driver_data is treated as having no hard-wired ports instead of dereferencing NULL.",
+      "parentUuid": "e582d1da_2430ffaa",
       "revId": "e66d539594c677b9780381cccd0bbe47334f8ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

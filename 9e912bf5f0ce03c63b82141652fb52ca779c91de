@@ -33,6 +33,60 @@
       "message": "The series looks good to me, but let\u0027s wait for the next merge window.",
       "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71841377_09920c48",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T02:00:45Z",
+      "side": 1,
+      "message": "Clean cherry-pick of crrev.com/c/8577237 (non-blocking / inherited from 6.6, same as crrev.com/c/8851870): if `pci_enable_device_mem(pdev)` fails on the endpoint-only attempt, `pdev-\u003eenable_cnt` stays decremented, causing extra `pci_disable_device(pdev)` calls on the second attempt and `goto disable;`.",
+      "isAi": true,
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3734a3b7_7fd6bb89",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T02:00:45Z",
+      "side": 1,
+      "message": "Non-blocking / inherited from 6.6 (same as crrev.com/c/8851870): consider moving `pci_save_state(pdev)` after the `PCI_POSSIBLE_ERROR(*csts)` check so a failed endpoint-only attempt cannot overwrite saved good PCI config state before bridge reset.",
+      "isAi": true,
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419be2f6_c8be60ac",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T02:00:45Z",
+      "side": 1,
+      "message": "Non-blocking / inherited from 6.6 (same as crrev.com/c/8851870): `bridge` is power-cycled through `D3cold -\u003e D0` without `pci_save_state(bridge)` / `pci_restore_state(bridge)`.",
+      "isAi": true,
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

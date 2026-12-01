@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24951f0_9d6e8cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2026-12-01T00:28:35Z",
+      "side": 1,
+      "message": "@fshao@chromium.org @suleiman@google.com\nwe lost cr +2 after rebase, could you please +2 again?",
+      "revId": "f47c827fe15d271f23f8777e97641a9d2b5a0246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

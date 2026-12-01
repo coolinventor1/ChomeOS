@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2709e24c_a4434e8e",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T05:40:01Z",
+      "side": 1,
+      "message": "What would happen in case of such a read-ahead request with invalid hash? Would it be discarded? If so, I think this behavior is probably fine because it wouldn\u0027t really cause any issues to the user?",
+      "parentUuid": "57e01fc1_4e771438",
+      "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

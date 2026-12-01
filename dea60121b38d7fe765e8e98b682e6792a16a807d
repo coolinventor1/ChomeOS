@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ec38ca_65a2202b",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T08:58:33Z",
+      "side": 1,
+      "message": "Done — synced with upstream v3 and crrev.com/c/8844237 to read back EXT_CSD_HS_TIMING via mmc_get_ext_csd() on the switch_err !\u003d 0 fallback path and fail cleanly if the card did not enter EXT_CSD_TIMING_HS.",
+      "parentUuid": "49f8eece_37f6e9fe",
+      "revId": "dea60121b38d7fe765e8e98b682e6792a16a807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a6d4049_5540b112",
@@ -50,6 +68,24 @@
       "side": 1,
       "message": "Same note as crrev.com/c/8844237 on `retune_crc_disable` (and minor nit: `/COMMIT_MSG` line 16 is 73 chars, 1 over the 72-char check limit).",
       "isAi": true,
+      "revId": "dea60121b38d7fe765e8e98b682e6792a16a807d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fae29e_0d26582c",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T08:58:33Z",
+      "side": 1,
+      "message": "Done — rewrapped commit message lines to \u003c\u003d 72 chars; see reply on crrev.com/c/8844237 regarding retune_crc_disable.",
+      "parentUuid": "3a6d4049_5540b112",
       "revId": "dea60121b38d7fe765e8e98b682e6792a16a807d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

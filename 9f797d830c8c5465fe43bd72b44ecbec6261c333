@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf89d629_8e9ea953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T05:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2454e8f4_a558f16d",
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "902985b2_efba917d",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Clean cherry-pick of crrev.com/c/8577237 (non-blocking / inherited from 6.6, fine for follow-up): if `pci_enable_device_mem(pdev)` fails on the endpoint-only attempt, `pdev-\u003eenable_cnt` stays decremented. The second `nvme_pci_restore_and_check()` call after bridge reset and `nvme_pci_enable()`\u0027s `goto disable;` will then each call `pci_disable_device(pdev)` again (unbalanced disable).",
       "isAi": true,
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39e6275_59fdedc0",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T05:43:38Z",
+      "side": 1,
+      "message": "Addressed in follow-up CLs: crrev.com/c/8885365 (6.6, verified on brya/dochi-rev4 before and after S0ix suspend/resume), crrev.com/c/8887265 (6.12), and crrev.com/c/8886865 (5.15). Also used pci_store_saved_state()/pci_load_saved_state() so pci_restore_state() clearing state_saved on the endpoint-only attempt doesn\u0027t make the bridge-reset retry a no-op.",
+      "parentUuid": "902985b2_efba917d",
       "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f555f3_553115fc",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T05:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f998acec_2479a53c",
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe3fa6f1_471cecf1",
@@ -85,6 +139,24 @@
       "side": 1,
       "message": "Non-blocking / inherited from 6.6 (fine for follow-up): `bridge` is power-cycled through `D3cold -\u003e D0` without `pci_save_state(bridge)` / `pci_restore_state(bridge)`. If a platform actually cuts bridge power in D3cold, bus numbers, memory windows, and `PCI_COMMAND` won\u0027t be restored.",
       "isAi": true,
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc276767_dacd30e6",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T05:43:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fe3fa6f1_471cecf1",
       "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

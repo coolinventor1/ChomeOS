@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f9f7f2_21b71621",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T07:46:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac615eb_275638b5",
+      "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcc31d60_e0cfba8c",
@@ -37,6 +55,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "517c00ed_900d756c",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T07:46:52Z",
+      "side": 1,
+      "message": "Done — added sdhci_readw(host, SDHCI_CLOCK_CONTROL) readback in gl9763e_runtime_suspend() to flush the posted MMIO write before enabling LPM negotiation (included in upstream v2).",
+      "parentUuid": "fcc31d60_e0cfba8c",
+      "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fe70d65_17e7d674",
@@ -51,6 +87,24 @@
       "side": 1,
       "message": "Should `gl9763e_set_low_power_negotiation(slot, false)` run before `gl9763e_hw_setting(slot)` (here and in `gl9763e_resume()`)? That matches the commit message ordering and avoids writing `L1DLY` and other vendor config registers while LPM negotiation is still enabled.",
       "isAi": true,
+      "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb576aeb_3aae1278",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1424,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T07:46:52Z",
+      "side": 1,
+      "message": "Moved gl9763e_set_low_power_negotiation(slot, false) ahead of gl9763e_hw_setting(slot) in both gl9763e_runtime_resume() and gl9763e_resume() (included in upstream v2).",
+      "parentUuid": "4fe70d65_17e7d674",
       "revId": "15c2c2ba20d4380e8a31ede9ba7e00a1d85b9d75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

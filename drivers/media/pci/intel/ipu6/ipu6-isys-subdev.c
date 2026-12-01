@@ -241,6 +241,10 @@ static int subdev_set_routing(struct v4l2_subdev *sd,
 	};
 	int ret;
 
+	/* Route changes feed stream accounting that isn't safe to redo live. */
+	if (v4l2_subdev_is_streaming(sd))
+		return -EBUSY;
+
 	ret = v4l2_subdev_routing_validate(sd, routing,
 					   V4L2_SUBDEV_ROUTING_ONLY_1_TO_1);
 	if (ret)

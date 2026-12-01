@@ -51,6 +51,65 @@
       "parentUuid": "318152c9_848b7a56",
       "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0a3706_ded2242f",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:59:16Z",
+      "side": 1,
+      "message": "Is this safe for other eMMCs?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 0,
+        "endLine": 1177,
+        "endChar": 47
+      },
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cffeb7_5d796828",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:59:16Z",
+      "side": 1,
+      "message": "If a transient bus error corrupts the CMD6 command itself at 200 MHz (so a compliant card remains in HS200), lowering the host to 52 MHz and polling `CMD13` in `mmc_poll_for_busy()` + `mmc_switch_status()` can still succeed with `READY_FOR_DATA` and no `R1_SWITCH_ERROR`. We would then send `CMD6` (`EXT_CSD_DDR_BUS_WIDTH_8`) while the card is still in HS200 (invalid per JEDEC JESD84-B51). Should we read back `EXT_CSD_HS_TIMING` on the `err !\u003d 0` fallback path (or gate behind a card quirk) to confirm the card actually entered HS mode?",
+      "isAi": true,
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3637567e_8641e5d3",
+        "filename": "drivers/mmc/core/mmc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:59:16Z",
+      "side": 1,
+      "message": "Saving/restoring `host-\u003eretune_crc_disable` is safe on the happy path when CMD6 succeeds; note that if a compliant card hits a real CRC error from HS200 tuning drift during this switch and recovers at 52 MHz, re-tuning will be deferred until a later I/O CRC error. (Also minor nit: `/COMMIT_MSG` line 16 is 73 chars, 1 over the 72-char check limit.)",
+      "isAi": true,
+      "revId": "5173b57de16a87c06e7e418d115e312fe2a16556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

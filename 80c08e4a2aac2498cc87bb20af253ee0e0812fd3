@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65181a80_206af825",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:20:34Z",
+      "side": 1,
+      "message": "This should be a FIXUP commit, i.e.\n\n`FIXUP: CHROMIUM: nvme: recover from transient PCIe link drops during reset`\n\nIt doesn\u0027t \"harden\" anything, it just fixes bugs that we didn\u0027t catch at review.",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff51494e_469059ab",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:20:34Z",
+      "side": 1,
+      "message": "Why do we need this entire load/store magic? As Sarthak suggested in his review, it should be enough to just move the call to pci_save_state() to after the link is verified as working.",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b2a160_7df2c0cc",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:20:34Z",
+      "side": 1,
+      "message": "In what situation we can enter this function with pci_is_enabled() being false?",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7099f311_e7f61a35",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:20:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we actually store this state at some point earlier when the device was still working? (After probe I guess?)",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5fc8e9_bd8a0ec2",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:20:34Z",
+      "side": 1,
+      "message": "nvme_pci_recover_link() on error should return with the device disabled and we could just return result here, without going through the error path.",
+      "range": {
+        "startLine": 2754,
+        "startChar": 0,
+        "endLine": 2756,
+        "endChar": 16
+      },
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea30734_74aa0c97",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:20:34Z",
+      "side": 1,
+      "message": "This doesn\u0027t look correct - what if the device already had an enable count \u003e 0 before we entered this function?",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

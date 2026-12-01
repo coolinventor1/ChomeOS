@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0827f4_27221b88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:36:12Z",
+      "side": 1,
+      "message": "Perhaps \"to the task that submitted the first request in the queue\"? \"the submitting task\" would suggest the task that submitted the FLUSH request.",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "9d80bcf575851f0d70472fd26da0ce416fe89cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -577,6 +577,10 @@ static int start_streaming(struct vb2_queue *q, unsigned int count)
 						     nr_queues);
 		if (ret)
 			goto out_fw_close;
+	} else if (stream->nr_streaming >= stream->nr_queues) {
+		/* nr_queues was fixed before this join; reject it. */
+		ret = -EBUSY;
+		goto out_fw_close;
 	}
 
 	stream->nr_streaming++;

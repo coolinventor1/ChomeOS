@@ -742,7 +742,7 @@ static void verity_finish_io(struct dm_verity_io *io, blk_status_t status)
 	struct bio *bio = dm_bio_from_per_bio_data(io, v->ti->per_io_data_size);
 
 	if (status && !verity_fec_is_enabled(io->v) &&
-	    !(bio->bi_opf & REQ_RAHEAD))
+	    (!(bio->bi_opf & REQ_RAHEAD) || io->had_mismatch))
 		verity_error(v, io, status);
 	bio->bi_end_io = io->orig_bi_end_io;
 	bio->bi_status = status;

@@ -16,6 +16,24 @@
       "message": "Please also add `fw.c` to `Conflicts:` since `rtw89_fw_h2c_lps_adv_param()` was adapted from `struct rtw89_vif_link *rtwvif_link` to `struct rtw89_vif *rtwvif` compared to upstream CL.",
       "revId": "7f09ea9c7418064f4c97b33161945acf4de340fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae68dc2_c7177712",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2026-12-01T03:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2ec072_ac2b08f3",
+      "revId": "7f09ea9c7418064f4c97b33161945acf4de340fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

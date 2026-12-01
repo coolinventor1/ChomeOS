@@ -2027,6 +2027,9 @@ static void mt_release_contacts(struct hid_device *hid)
 	struct mt_application *application;
 	struct mt_device *td = hid_get_drvdata(hid);
 
+	if (!(hid->claimed & HID_CLAIMED_INPUT))
+		return;
+
 	list_for_each_entry(hidinput, &hid->inputs, list) {
 		struct input_dev *input_dev = hidinput->input;
 		struct input_mt *mt = input_dev->mt;
@@ -2044,6 +2047,9 @@ static void mt_release_contacts(struct hid_device *hid)
 
 	list_for_each_entry(application, &td->applications, list) {
 		application->num_received = 0;
+		if (application->pending_palm_slots)
+			bitmap_zero(application->pending_palm_slots,
+				    td->maxcontacts);
 		if (application->slot_expires)
 			memset(application->slot_expires, 0,
 			       td->maxcontacts *

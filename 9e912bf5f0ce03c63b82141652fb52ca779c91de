@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8ede8b_cde66a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:04:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "32319a64_102ffdd1",
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71841377_09920c48",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Clean cherry-pick of crrev.com/c/8577237 (non-blocking / inherited from 6.6, same as crrev.com/c/8851870): if `pci_enable_device_mem(pdev)` fails on the endpoint-only attempt, `pdev-\u003eenable_cnt` stays decremented, causing extra `pci_disable_device(pdev)` calls on the second attempt and `goto disable;`.",
       "isAi": true,
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7945feda_718fa829",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:04:10Z",
+      "side": 1,
+      "message": "Addressed in follow-up CL crrev.com/c/8886865 (6.6: crrev.com/c/8885365, 6.12: crrev.com/c/8887265) by guarding pci_disable_device(pdev) with pci_is_enabled(pdev).",
+      "parentUuid": "71841377_09920c48",
       "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53406909_60dda61e",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:04:10Z",
+      "side": 1,
+      "message": "Addressed in follow-up CL crrev.com/c/8886865 (6.6: crrev.com/c/8885365, 6.12: crrev.com/c/8887265) by snapshotting saved state via pci_store_saved_state() / pci_load_saved_state() and moving pci_save_state(pdev) after the CSTS check.",
+      "parentUuid": "3734a3b7_7fd6bb89",
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419be2f6_c8be60ac",
@@ -85,6 +139,24 @@
       "side": 1,
       "message": "Non-blocking / inherited from 6.6 (same as crrev.com/c/8851870): `bridge` is power-cycled through `D3cold -\u003e D0` without `pci_save_state(bridge)` / `pci_restore_state(bridge)`.",
       "isAi": true,
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "199169f1_b5fbca65",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T06:04:10Z",
+      "side": 1,
+      "message": "Addressed in follow-up CL crrev.com/c/8886865 (6.6: crrev.com/c/8885365, 6.12: crrev.com/c/8887265) by adding pci_save_state(bridge) / pci_restore_state(bridge) around the bridge D3cold -\u003e D0 transition.",
+      "parentUuid": "419be2f6_c8be60ac",
       "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

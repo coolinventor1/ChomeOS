@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e01fc1_4e771438",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-01T01:59:35Z",
+      "side": 1,
+      "message": "Clean cherry-pick of crrev.com/c/8656639 (non-blocking / inherited from 6.6, same as crrev.com/c/8851872): gating only on `!(bio-\u003ebi_opf \u0026 REQ_RAHEAD)` also suppresses `verity_error()` on a genuine hash mismatch during readahead when relying on downstream `v-\u003eerror_behavior` (`|| v-\u003ehash_failed` would keep integrity errors immediate; fine as a follow-up).",
+      "isAi": true,
+      "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

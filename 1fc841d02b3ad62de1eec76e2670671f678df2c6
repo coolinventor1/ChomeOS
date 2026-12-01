@@ -35,6 +35,24 @@
       "parentUuid": "57e01fc1_4e771438",
       "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5940895b_770071c9",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-01T05:47:19Z",
+      "side": 1,
+      "message": "Yes—verity_finish_io() still completes the bio with bio-\u003ebi_status \u003d BLK_STS_IOERR, so the page is never marked uptodate and the bad readahead data is discarded (never exposed to userspace). If any process actually accesses that page, mm/filemap.c re-issues a synchronous demand read without REQ_RAHEAD, which immediately triggers verity_error().\n\nOn 5.15/6.6 there is no per-bio mismatch flag (only global v-\u003ehash_failed), so keeping just !(bio-\u003ebi_opf \u0026 REQ_RAHEAD) here matches 6.6. On 6.12 (which has per-bio io-\u003ehad_mismatch), I also uploaded crrev.com/c/8887264 in case we want immediate reporting there—happy to keep or drop that based on your preference.",
+      "parentUuid": "2709e24c_a4434e8e",
+      "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

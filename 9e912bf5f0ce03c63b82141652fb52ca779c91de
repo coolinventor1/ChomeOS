@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef04b193_1d2ede33",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2556,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:24:50Z",
+      "side": 1,
+      "message": "Please address in this CL.",
+      "parentUuid": "7945feda_718fa829",
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3734a3b7_7fd6bb89",
         "filename": "drivers/nvme/host/pci.c",
         "patchSetId": 2
@@ -127,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a80c8616_b8e23959",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:24:50Z",
+      "side": 1,
+      "message": "Please address in this CL.",
+      "parentUuid": "53406909_60dda61e",
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "419be2f6_c8be60ac",
         "filename": "drivers/nvme/host/pci.c",
         "patchSetId": 2
@@ -157,6 +193,24 @@
       "side": 1,
       "message": "Addressed in follow-up CL crrev.com/c/8886865 (6.6: crrev.com/c/8885365, 6.12: crrev.com/c/8887265) by adding pci_save_state(bridge) / pci_restore_state(bridge) around the bridge D3cold -\u003e D0 transition.",
       "parentUuid": "419be2f6_c8be60ac",
+      "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d180d6b_6bb4ebfb",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-01T06:24:50Z",
+      "side": 1,
+      "message": "Please address in this CL.",
+      "parentUuid": "199169f1_b5fbca65",
       "revId": "9e912bf5f0ce03c63b82141652fb52ca779c91de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

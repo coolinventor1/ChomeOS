@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4914df45_6678e6eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T14:53:57Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Upstream commit not found**\n\n**Analysis result:**\n- Cannot compare against upstream because commit `06ace3d487f622b41f80026414c71c1a3d837afc` (and no commit mentioning `ipu6_isys_vidioc_s_fmt_vid_cap`) was found in `cros/upstream/torvalds/master` (synced through `2026-11-29 14:20:14 -0800`).\n- Please verify the commit SHA if it landed in mainline after that date, or switch the subject prefix to `FROMGIT:` and include the maintainer tree URL and branch in `(cherry picked from commit \u003csha\u003e \u003curl\u003e \u003cbranch\u003e)` if it has not yet reached Linus\u0027s tree.\n- Tag/trailer check: `BUG\u003db:568446129`, `Change-Id:`, and `Signed-off-by:` are present, but `TEST\u003d` is missing; additionally, `Fixes: 3c1dfb5a69cf (...)` is placed after `BUG\u003d` rather than in the upstream commit trailer block above `(cherry picked from commit ...)`.\n\n**Issues found:**\n- [Blocking] Claimed upstream commit `06ace3d487f622b41f80026414c71c1a3d837afc` was not found as an ancestor of mainline (synced through 2026-11-29 14:20:14 -0800). Please verify manually.\n\nSee the ChromeOS kernel development guide on choosing subject prefixes and cherry-picking upstream commits: https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#upstream-backport-fromlist-and-you",
+      "isAi": true,
+      "revId": "e4dcfc3a7e6958363cf7dcb6a722ab14cddd4326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

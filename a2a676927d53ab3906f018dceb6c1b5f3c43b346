@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214a0235_d2a4767b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:50:43Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d1da7a06d9ce4edea3370945af8bfcc71b7744788\n\n**Analysis result:**\nClean cherry-pick of upstream commit `1da7a06d9ce4edea3370945af8bfcc71b7744788` (`UPSTREAM:` prefix matches `clean_3way_merge: true` and `Equal` patch comparison). Both hunks in `mm/filemap.c`—renaming `folio_end_dropbehind_write()` and its call site in `folio_end_writeback()` to `filemap_end_dropbehind_write()`—are identical to upstream, with no remaining `folio_end_dropbehind_write` references in `refs/cl/head`. Commit trailers are valid and no upstream `Fixes:` follow-up commits were found.",
+      "isAi": true,
+      "revId": "a2a676927d53ab3906f018dceb6c1b5f3c43b346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

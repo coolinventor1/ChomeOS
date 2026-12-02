@@ -126,7 +126,35 @@ static inline unsigned int ipv6_transport_len(const struct sk_buff *skb)
 	       skb_network_header_len(skb);
 }
 
+<<<<<<< HEAD   (d4b935a21033e8a6f965fe78613ddbf749714020 CHROMIUM: Merge tag 'v6.12.114' into chromeos-6.12)
 /*
+||||||| BASE   (85d82e0d7c2dfd3e75d34f35b7ebbf41f45c9c4e Linux 6.12.114)
+/* 
+=======
+static inline unsigned int
+ipv6_payload_len(const struct sk_buff *skb, const struct ipv6hdr *ip6)
+{
+	u32 len = ntohs(ip6->payload_len);
+
+	return (len || !skb_is_gso(skb) || !skb_is_gso_tcp(skb)) ?
+		len :
+		skb->len - skb_network_offset(skb) - sizeof(struct ipv6hdr);
+}
+
+static inline unsigned int skb_ipv6_payload_len(const struct sk_buff *skb)
+{
+	return ipv6_payload_len(skb, ipv6_hdr(skb));
+}
+
+#define IPV6_MAXPLEN		65535
+
+static inline void ipv6_set_payload_len(struct ipv6hdr *ip6, unsigned int len)
+{
+	ip6->payload_len = len <= IPV6_MAXPLEN ? htons(len) : 0;
+}
+
+/* 
+>>>>>>> BRANCH (03bae623ec326c2738198739625832aab0eb120a Linux 6.12.115)
    This structure contains results of exthdrs parsing
    as offsets from skb->nh.
  */

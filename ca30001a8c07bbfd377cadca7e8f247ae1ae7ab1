@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "ca30001a8c07bbfd377cadca7e8f247ae1ae7ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e737b41_775ff649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2026-12-02T10:56:24Z",
+      "side": 1,
+      "message": "Update the commit message. The note now says passed NULL file to 7-arg block_write_end(), and I added an Other changes: list with block/fops.c, fs/buffer.c, fs/ext4/inode.c, fs/reiserfs/inode.c, and fs/sysv/itree.c. git range-diff against upstream [e9d8e2bf2320](https://chromium.googlesource.com/chromiumos/third_party/kernel/+/e9d8e2bf2320) confirms these are the only files with added or changed lines beyond upstream.",
+      "parentUuid": "2009f357_df69ddc4",
+      "revId": "ca30001a8c07bbfd377cadca7e8f247ae1ae7ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

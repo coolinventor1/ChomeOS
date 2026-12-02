@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5859630_2746d880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:54:03Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dfb7d3bc4149395c1ae99029c852eab6c28fc3c88\n\n**Analysis result:**\nClean cherry-pick of upstream commit fb7d3bc4149395c1ae99029c852eab6c28fc3c88 (`Equal`, clean 3-way merge with no conflicts, matching the `UPSTREAM:` prefix). All three upstream follow-up fixes (`848d2ce2fce1`, `615d9bb2ccad`, `095f627add86`) are already included in the relation chain (CL 8867686, CL 8867684, and CL 8867520).",
+      "isAi": true,
+      "revId": "d9431ae49116d0406926eea91dbffc7a243973e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

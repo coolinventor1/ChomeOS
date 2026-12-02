@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79454d02_2826c572",
+        "filename": "block/blk-mq-stall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:59:38Z",
+      "side": 1,
+      "message": "Hmm, why do we need this READ_ONCE()? Could the request start time change?",
+      "revId": "41c9ba50d2e85e4757f71e9bc00a7c0bf705ddba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520894bf_15c7c91e",
+        "filename": "block/blk-mq-stall.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:59:38Z",
+      "side": 1,
+      "message": "Not related to this CL, but in what case would this fail?",
+      "revId": "41c9ba50d2e85e4757f71e9bc00a7c0bf705ddba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

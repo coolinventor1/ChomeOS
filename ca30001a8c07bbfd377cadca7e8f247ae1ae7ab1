@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2009f357_df69ddc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-12-02T06:40:14Z",
+      "side": 1,
+      "message": "Nit: In v6.12, the first argument to the 7-arg `block_write_end()` is `struct file *file` (not `struct kiocb *`), and `block_write_end()` ignores `file`. Passing `NULL` in code is fine, so this note should say `passed NULL file to 7-arg block_write_end()`.\n\n(Optional: you could also list `block/fops.c`, `fs/buffer.c`, `fs/ext4/inode.c`, `fs/reiserfs/inode.c`, and `fs/sysv/itree.c` under `Other changes:` so all non-upstream file adaptations are explicitly enumerated.)",
+      "isAi": true,
+      "revId": "ca30001a8c07bbfd377cadca7e8f247ae1ae7ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

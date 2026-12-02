@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ead3f3b_57f34fd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T01:18:18Z",
+      "side": 1,
+      "message": "In general please remember to explain the reason for conflicts and why it was resolved in a particular way. For this CL I\u0027ll let it go, because it\u0027s very simple.",
+      "revId": "3f05065b6e9f45c954a9015a4e967c0cda620925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

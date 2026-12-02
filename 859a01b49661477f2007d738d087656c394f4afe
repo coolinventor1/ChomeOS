@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e73fdec_59f5f2c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-12-02T12:42:18Z",
+      "side": 1,
+      "message": "Nit: Could you document the conflict using the standard `Conflicts:` format (and clarify that this CL only resolves a context conflict keeping `system_wq` from earlier backport `0b02ec25def1`, rather than replacing `system_dfl_wq` itself)? For example:\n\n```text\nConflicts:\n\tsound/soc/codecs/es8326.c\n\t\tContext conflict: upstream uses system_dfl_wq while\n\t\tchromeos-6.6 keeps system_wq (from commit 0b02ec25def1).\n\t\tKept system_wq and applied the 40ms -\u003e 100ms delay change.\n```",
+      "isAi": true,
+      "revId": "859a01b49661477f2007d738d087656c394f4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b59df80_a9a1e49d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2026-12-02T12:42:18Z",
+      "side": 1,
+      "message": "Verified against upstream commit `5541b1384d4c` (`v7.4-rc5`).\n\nThe only functional change in the upstream patch is updating `msecs_to_jiffies(40)` to `msecs_to_jiffies(100)` in `es8326_mute()`. The conflict is purely a context-line difference (`system_dfl_wq` upstream vs. `system_wq` on `chromeos-6.6`, already adapted in commit `0b02ec25def1` / crrev.com/c/8629788), and keeping `system_wq` is appropriate.\n\nRemerge diff (3-way diff3 -\u003e this CL):\n```diff\n--- a/sound/soc/codecs/es8326.c (3-way conflict diff3)\n+++ b/sound/soc/codecs/es8326.c (actual commit)\n@@ -770,20 +770,12 @@ static int es8326_mute(struct snd_soc_dai *dai, int mute, int direction)\n \t\t\tif (es8326-\u003eversion \u003e ES8326_VERSION_B) {\n \t\t\t\tregmap_update_bits(es8326-\u003eregmap, ES8326_ANA_MICBIAS, 0x70, 0x70);\n \t\t\t\tregmap_update_bits(es8326-\u003eregmap, ES8326_VMIDSEL, 0x40, 0x00);\n \t\t\t}\n \n-\u003c\u003c\u003c\u003c\u003c\u003c\u003c OURS (branch P1)\n \t\t\tqueue_delayed_work(system_wq, \u0026es8326-\u003ecapture_pop_work,\n-\t\t\t\t   msecs_to_jiffies(40));\n-||||||| BASE (ref prev)\n-\t\t\tqueue_delayed_work(system_dfl_wq, \u0026es8326-\u003ecapture_pop_work,\n-\t\t\t\t   msecs_to_jiffies(40));\n-\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n-\t\t\tqueue_delayed_work(system_dfl_wq, \u0026es8326-\u003ecapture_pop_work,\n \t\t\t\t   msecs_to_jiffies(100));\n-\u003e\u003e\u003e\u003e\u003e\u003e\u003e THEIRS (ref target)\n \t\t}\n \t}\n \treturn 0;\n }\n```",
+      "isAi": true,
+      "revId": "859a01b49661477f2007d738d087656c394f4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

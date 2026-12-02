@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46061169_af9b2faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T14:45:35Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Context-only diff**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003ddc66a129adf1f25e944d0b93cd2df2ee0f0bd4d6\n\n**Analysis result:**\n- Verified against upstream commit dc66a129adf1 (\"wifi: mt76: add a wrapper for wcid access with validation\"): the backport is semantically equivalent across all 17 files with no dropped hunks.\n- The `BACKPORT:` tag and `Conflicts:` trailer accurately match the 3 files requiring 6.12 context adaptations (`mt76.h`, `mt7996/mac.c`, `util.c`), and the remaining 14 files apply cleanly.\n- Upstream follow-up commit `a7871a7ae5a8` (\"wifi: mt76: take rcu_read_lock in the USB/SDIO tx completion path\") is already covered in the same relation chain (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/8874388).\n\nUnified diff between upstream patch and CL patch (`diff -u upstream cl`, unchanged files omitted):\n\n```diff\n--- upstream_8513619.diff\n+++ cl_8513619.diff\n@@ -1,9 +1,9 @@\n diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h\n --- a/drivers/net/wireless/mediatek/mt76/mt76.h\n +++ b/drivers/net/wireless/mediatek/mt76/mt76.h\n-@@ -1224,6 +1224,16 @@ static inline int mt76_wed_dma_setup(struct mt76_dev *dev, struct mt76_queue *q,\n- #define mt76_dereference(p, dev) \\\n- \trcu_dereference_protected(p, lockdep_is_held(\u0026(dev)-\u003emutex))\n+@@ -1159,6 +1159,16 @@ static inline int mt76_wed_dma_setup(struct mt76_dev *dev, struct mt76_queue *q,\n+ \tfor (i \u003d 0; i \u003c ARRAY_SIZE((dev)-\u003eq_rx); i++)\t\\\n+ \t\tif ((dev)-\u003eq_rx[i].ndesc)\n  \n +static inline struct mt76_wcid *\n +__mt76_wcid_ptr(struct mt76_dev *dev, u16 idx)\n@@ -21,19 +21,19 @@\n diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c\n --- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c\n +++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c\n-@@ -61,10 +61,7 @@ static struct mt76_wcid *mt7996_rx_get_wcid(struct mt7996_dev *dev,\n+@@ -58,10 +58,7 @@ static struct mt76_wcid *mt7996_rx_get_wcid(struct mt7996_dev *dev,\n+ \tstruct mt7996_sta *sta;\n  \tstruct mt76_wcid *wcid;\n- \tint i;\n  \n -\tif (idx \u003e\u003d ARRAY_SIZE(dev-\u003emt76.wcid))\n -\t\treturn NULL;\n -\n -\twcid \u003d rcu_dereference(dev-\u003emt76.wcid[idx]);\n +\twcid \u003d mt76_wcid_ptr(dev, idx);\n- \tif (!wcid)\n- \t\treturn NULL;\n+ \tif (unicast || !wcid)\n+ \t\treturn wcid;\n  \n-@@ -1249,7 +1246,7 @@ mt7996_mac_tx_free(struct mt7996_dev *dev, void *data, int len)\n+@@ -1142,7 +1139,7 @@ mt7996_mac_tx_free(struct mt7996_dev *dev, void *data, int len)\n  \t\t\tu16 idx;\n  \n  \t\t\tidx \u003d FIELD_GET(MT_TXFREE_INFO_WLAN_ID, info);\n@@ -41,8 +41,8 @@\n +\t\t\twcid \u003d mt76_wcid_ptr(dev, idx);\n  \t\t\tsta \u003d wcid_to_sta(wcid);\n  \t\t\tif (!sta)\n- \t\t\t\tgoto next;\n-@@ -1471,12 +1468,9 @@ static void mt7996_mac_add_txs(struct mt7996_dev *dev, void *data)\n+ \t\t\t\tcontinue;\n+@@ -1362,12 +1359,9 @@ static void mt7996_mac_add_txs(struct mt7996_dev *dev, void *data)\n  \tif (pid \u003c MT_PACKET_ID_NO_SKB)\n  \t\treturn;\n  \n@@ -59,12 +59,12 @@\n diff --git a/drivers/net/wireless/mediatek/mt76/util.c b/drivers/net/wireless/mediatek/mt76/util.c\n --- a/drivers/net/wireless/mediatek/mt76/util.c\n +++ b/drivers/net/wireless/mediatek/mt76/util.c\n-@@ -83,7 +83,7 @@ int mt76_get_min_avg_rssi(struct mt76_dev *dev, u8 phy_idx)\n- \t\t\tif (!(mask \u0026 1))\n+@@ -87,7 +87,7 @@ int mt76_get_min_avg_rssi(struct mt76_dev *dev, bool ext_phy)\n+ \t\t\tif (!!(phy_mask \u0026 1) !\u003d ext_phy)\n  \t\t\t\tcontinue;\n  \n -\t\t\twcid \u003d rcu_dereference(dev-\u003ewcid[j]);\n +\t\t\twcid \u003d __mt76_wcid_ptr(dev, j);\n- \t\t\tif (!wcid || wcid-\u003ephy_idx !\u003d phy_idx)\n+ \t\t\tif (!wcid)\n  \t\t\t\tcontinue;\n  \n```",
+      "isAi": true,
+      "revId": "3ddbac72c0efa6de9183d7c2a36b3ce43ba06f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

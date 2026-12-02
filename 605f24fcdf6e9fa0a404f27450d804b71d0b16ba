@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378d89ae_95d2e20c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T02:04:44Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n- **Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dc9223b616298c3d0e6ff5dd20d14d65c2131c535\n- **Findings:** Clean cherry-pick. Stripping commit headers, blob `index` hashes, and `@@` line-number offsets yields zero diff between the upstream patch and this CL; all context and `+/-` code hunks match upstream verbatim.",
+      "isAi": true,
+      "revId": "605f24fcdf6e9fa0a404f27450d804b71d0b16ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

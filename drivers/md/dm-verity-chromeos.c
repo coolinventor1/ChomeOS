@@ -116,8 +116,11 @@ static int chromeos_invalidate_kernel_submit(struct bio *bio,
 
 	submit_bio(bio);
 	/* Wait up to 2 seconds for completion or fail. */
-	if (!wait_for_completion_timeout(&wait, msecs_to_jiffies(2000)))
+	if (!wait_for_completion_timeout(&wait, msecs_to_jiffies(2000))) {
+		DMERR("%s: bio operation timed out", __func__);
+		wait_for_completion(&wait);
 		return -1;
+	}
 	return 0;
 }
 

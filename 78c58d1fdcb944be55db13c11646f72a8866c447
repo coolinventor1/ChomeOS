@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f93ddb_ae835f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T01:57:47Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Different**\n\n- **Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d2b2d0a7a96ab36ed6d963e29b6211b184ef81596\n- **Findings:** In `arch/arm64/kernel/smp.c`, the CL removes the `S(IPI_WAKEUP, ...)` macro entry from `ipi_types[]` instead of the `[IPI_WAKEUP] \u003d ...` designated initializer (matches `Conflicts:` note). Surrounding context also differs in `arch/arm64/kernel/acpi_parking_protocol.c` (single-line `writeq_relaxed()`) and `arch/arm64/kernel/smp.c` (`smp_send_reschedule()` vs `arch_smp_send_reschedule()`).\n\nFull unified diff between upstream patch and CL patch (`diff -u upstream cl`):\n\n```diff\n--- upstream_8741544_code.diff\t2026-12-02 09:28:23.584927455 +0900\n+++ cl_8741544_code.diff\t2026-12-02 09:28:23.584380315 +0900\n@@ -1,8 +1,8 @@\n diff --git a/arch/arm64/include/asm/smp.h b/arch/arm64/include/asm/smp.h\n-index 9b31e6d0da1744..efb13112b4085a 100644\n+index 2e7f529..479b294 100644\n --- a/arch/arm64/include/asm/smp.h\n +++ b/arch/arm64/include/asm/smp.h\n-@@ -89,9 +89,9 @@ extern void arch_send_call_function_single_ipi(int cpu);\n+@@ -91,9 +91,9 @@ extern void arch_send_call_function_single_ipi(int cpu);\n  extern void arch_send_call_function_ipi_mask(const struct cpumask *mask);\n  \n  #ifdef CONFIG_ARM64_ACPI_PARKING_PROTOCOL\n@@ -15,11 +15,11 @@\n  \tBUILD_BUG();\n  }\n diff --git a/arch/arm64/kernel/acpi_parking_protocol.c b/arch/arm64/kernel/acpi_parking_protocol.c\n-index b1990e38aed0a5..e1be29e608b714 100644\n+index e7c941d..9370a3f 100644\n --- a/arch/arm64/kernel/acpi_parking_protocol.c\n +++ b/arch/arm64/kernel/acpi_parking_protocol.c\n-@@ -103,7 +103,7 @@ static int acpi_parking_protocol_cpu_boot(unsigned int cpu)\n- \t\t       \u0026mailbox-\u003eentry_point);\n+@@ -102,7 +102,7 @@ static int acpi_parking_protocol_cpu_boot(unsigned int cpu)\n+ \twriteq_relaxed(__pa_symbol(secondary_entry), \u0026mailbox-\u003eentry_point);\n  \twritel_relaxed(cpu_entry-\u003egic_cpu_id, \u0026mailbox-\u003ecpu_id);\n  \n -\tarch_send_wakeup_ipi_mask(cpumask_of(cpu));\n@@ -28,10 +28,10 @@\n  \treturn 0;\n  }\n diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c\n-index 960b98b43506dd..a5848f1ef817b2 100644\n+index ae0977b..602830e 100644\n --- a/arch/arm64/kernel/smp.c\n +++ b/arch/arm64/kernel/smp.c\n-@@ -72,7 +72,6 @@ enum ipi_msg_type {\n+@@ -73,7 +73,6 @@ enum ipi_msg_type {\n  \tIPI_CPU_CRASH_STOP,\n  \tIPI_TIMER,\n  \tIPI_IRQ_WORK,\n@@ -39,15 +39,15 @@\n  \tNR_IPI\n  };\n  \n-@@ -764,7 +763,6 @@ static const char *ipi_types[NR_IPI] __tracepoint_string \u003d {\n- \t[IPI_CPU_CRASH_STOP]\t\u003d \"CPU stop (for crash dump) interrupts\",\n- \t[IPI_TIMER]\t\t\u003d \"Timer broadcast interrupts\",\n- \t[IPI_IRQ_WORK]\t\t\u003d \"IRQ work interrupts\",\n--\t[IPI_WAKEUP]\t\t\u003d \"CPU wake-up interrupts\",\n+@@ -793,7 +792,6 @@ static const char *ipi_types[NR_IPI] __tracepoint_string \u003d {\n+ \tS(IPI_CPU_CRASH_STOP, \"CPU stop (for crash dump) interrupts\"),\n+ \tS(IPI_TIMER, \"Timer broadcast interrupts\"),\n+ \tS(IPI_IRQ_WORK, \"IRQ work interrupts\"),\n+-\tS(IPI_WAKEUP, \"CPU wake-up interrupts\"),\n  };\n  \n  static void smp_cross_call(const struct cpumask *target, unsigned int ipinr);\n-@@ -797,13 +795,6 @@ void arch_send_call_function_single_ipi(int cpu)\n+@@ -827,13 +825,6 @@ void arch_send_call_function_single_ipi(int cpu)\n  \tsmp_cross_call(cpumask_of(cpu), IPI_CALL_FUNC);\n  }\n  \n@@ -61,7 +61,7 @@\n  #ifdef CONFIG_IRQ_WORK\n  void arch_irq_work_raise(void)\n  {\n-@@ -897,14 +888,6 @@ static void do_handle_IPI(int ipinr)\n+@@ -925,14 +916,6 @@ static void do_handle_IPI(int ipinr)\n  \t\tbreak;\n  #endif\n  \n@@ -76,7 +76,7 @@\n  \tdefault:\n  \t\tpr_crit(\"CPU%u: Unknown IPI message 0x%x\\n\", cpu, ipinr);\n  \t\tbreak;\n-@@ -979,6 +962,17 @@ void arch_smp_send_reschedule(int cpu)\n+@@ -1007,6 +990,17 @@ void smp_send_reschedule(int cpu)\n  \tsmp_cross_call(cpumask_of(cpu), IPI_RESCHEDULE);\n  }\n  \n```",
+      "isAi": true,
+      "revId": "78c58d1fdcb944be55db13c11646f72a8866c447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

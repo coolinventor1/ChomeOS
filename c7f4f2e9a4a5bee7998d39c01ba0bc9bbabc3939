@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cec683_38cab2b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:48:15Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d848d2ce2fce15fbdc083fbf9691bfa72911033c4\n\n**Analysis result:**\nClean cherry-pick of upstream commit `848d2ce2fce15fbdc083fbf9691bfa72911033c4` onto `chromeos-6.12` (`status: Equal`, `clean_3way_merge: true`, `conflict_files: []`).\n\n- **Code equivalence:** The single-line change in `filemap_end_dropbehind()` in `mm/filemap.c` (`if (mapping)` -\u003e `if (mapping \u0026\u0026 !folio_mapped(folio))`) is identical to upstream.\n- **Tags \u0026 trailers:** `UPSTREAM:` subject prefix, verbatim upstream commit message, `(cherry picked from commit 848d2ce2fce15fbdc083fbf9691bfa72911033c4)`, `BUG\u003d`, `TEST\u003d`, `Change-Id:`, and `Signed-off-by:` trailers are all valid.\n- **Upstream `Fixes:` follow-ups:** None found.",
+      "isAi": true,
+      "revId": "c7f4f2e9a4a5bee7998d39c01ba0bc9bbabc3939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

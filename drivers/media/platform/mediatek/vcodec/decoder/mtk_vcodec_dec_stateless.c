@@ -277,6 +277,8 @@ static struct vdec_fb *vdec_get_cap_buffer(struct mtk_vcodec_dec_ctx *ctx)
 	struct vb2_v4l2_buffer *vb2_v4l2;
 	struct vb2_buffer *dst_buf;
 	struct vdec_fb *pfb;
+	struct mtk_q_data *q_data = &ctx->q_data[MTK_Q_DATA_DST];
+	unsigned int i;
 
 	vb2_v4l2 = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
 	if (!vb2_v4l2) {
@@ -285,6 +287,16 @@ static struct vdec_fb *vdec_get_cap_buffer(struct mtk_vcodec_dec_ctx *ctx)
 	}
 
 	dst_buf = &vb2_v4l2->vb2_buf;
+	if (dst_buf->num_planes != q_data->fmt->num_planes)
+		return NULL;
+	for (i = 0; i < dst_buf->num_planes; i++) {
+		if (dst_buf->planes[i].data_offset > vb2_plane_size(dst_buf, i) ||
+		    q_data->sizeimage[i] > vb2_plane_size(dst_buf, i) -
+					 dst_buf->planes[i].data_offset) {
+			mtk_v4l2_vdec_err(ctx, "CAPTURE plane %u is too small", i);
+			return NULL;
+		}
+	}
 	framebuf = container_of(vb2_v4l2, struct mtk_video_dec_buf, m2m_buf.vb);
 
 	pfb = &framebuf->frame_buffer;

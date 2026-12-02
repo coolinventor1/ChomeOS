@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ed1b89_2503c9bb",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2646,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T09:06:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b129c41a_09a64537",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b2a160_7df2c0cc",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Unlike the NVMe endpoint (which dropped off the link), the upstream Root Port (bridge) itself is still alive in D0 with intact bus numbers, memory windows, and PCI_COMMAND until we explicitly transition it to PCI_D3cold. Also, pcieport / PCI PM owns bridge and overwrites/clears bridge-\u003estate_saved on every S0ix suspend/resume cycle (and runtime ASPM/AER config may change after probe), so saving bridge immediately before PCI_D3cold and restoring right after PCI_D0 preserves the live bridge state cleanly without interfering with pcieport PM.",
       "parentUuid": "7099f311_e7f61a35",
+      "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0f2128_7ebf50cc",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T09:06:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d84e530e_d4233a7f",
       "revId": "80c08e4a2aac2498cc87bb20af253ee0e0812fd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

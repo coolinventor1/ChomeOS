@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6857f00f_ad614003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T08:22:02Z",
+      "side": 1,
+      "message": "Please don\u0027t add me directly for the stability review and use the alias to have someone auto assigned...",
+      "revId": "86053f8f9643b96183f74b2c76fee74245c09b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

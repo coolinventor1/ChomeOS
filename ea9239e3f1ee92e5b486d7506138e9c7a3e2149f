@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dd86a7_754f7bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T01:41:26Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Context-only diff**\n\n- **Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d4bb49009e07175266e8c5ffbd5d4c4b241c97f19\n- **Findings:** Identical `+/-` changes in `arch/arm64/kernel/smp.c` and `drivers/irqchip/irq-gic-v3.c`; only trailing context after `supports_pseudo_nmis` in `drivers/irqchip/irq-gic-v3.c` differs (v5.10 lacks `gic_nonsecure_priorities` and its `EXPORT_SYMBOL` at that location).\n\nFull unified diff between upstream patch and CL patch (`diff -u upstream cl`):\n\n```diff\n--- upstream_8811944_code.diff\t2026-12-02 09:27:59.806448299 +0900\n+++ cl_8811944_code.diff\t2026-12-02 09:28:00.654447143 +0900\n@@ -1,8 +1,8 @@\n diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c\n-index 13fa576dd2c697..03204e84117205 100644\n+index 3b0f78c..1e2d388 100644\n --- a/arch/arm64/kernel/smp.c\n +++ b/arch/arm64/kernel/smp.c\n-@@ -965,10 +965,7 @@ static void smp_cross_call(const struct cpumask *target, unsigned int ipinr)\n+@@ -992,10 +992,7 @@ static void smp_cross_call(const struct cpumask *target, unsigned int ipinr)\n  \n  static bool ipi_should_be_nmi(enum ipi_msg_type ipi)\n  {\n@@ -15,15 +15,15 @@\n  \n  \tswitch (ipi) {\n diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c\n-index 552a3fed7a893c..dd41635547384e 100644\n+index 7093a9c..5889b53 100644\n --- a/drivers/irqchip/irq-gic-v3.c\n +++ b/drivers/irqchip/irq-gic-v3.c\n-@@ -105,7 +105,7 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);\n+@@ -95,7 +95,7 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);\n   * - Figure 4-7 Secure read of the priority field for a Non-secure Group 1\n   *   interrupt.\n   */\n -DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmis);\n +static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmis);\n  \n- DEFINE_STATIC_KEY_FALSE(gic_nonsecure_priorities);\n- EXPORT_SYMBOL(gic_nonsecure_priorities);\n+ /*\n+  * Global static key controlling whether an update to PMR allowing more\n```",
+      "isAi": true,
+      "revId": "ea9239e3f1ee92e5b486d7506138e9c7a3e2149f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

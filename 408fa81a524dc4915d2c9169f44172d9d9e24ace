@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a4dd511_cf79750f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2026-12-02T06:42:01Z",
+      "side": 1,
+      "message": "Ack, thanks for the detailed analysis. Agreed that this is pre-existing (the old kthread did the same) and not something this CL changes.\n\nI\u0027d rather keep it out of this CL: it only removes the self-exiting kthread to fix the kthread_stop() use-after-free, and fixing the property means changing what userspace sees and when hdcp_work queues prop_work, which needs its own testing.\n\nI\u0027ll handle it in a follow-up CL, as you suggest: have hdcp_work queue prop_work whenever it reaches AUTH_PASS or AUTH_FAIL, so the property drops to DESIRED during re-auth and goes back to ENABLED once it passes. That also covers a first authentication that takes longer than the 2 s prop_work delay.\n\nTracking it in issue 592367479.",
+      "parentUuid": "f2d4071d_c996d2fe",
+      "range": {
+        "startLine": 1021,
+        "startChar": 0,
+        "endLine": 1022,
+        "endChar": 36
+      },
+      "revId": "408fa81a524dc4915d2c9169f44172d9d9e24ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96267dd1_bad4acc2",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 1
@@ -38,6 +62,24 @@
       "side": 1,
       "message": "When HDCP 2.x fails without falling back to 1.x, `hdcp_work` exits with `hdcp2_info.enable` still true and `auth_status` set to `AUTH_FAIL`, or `AUTH_PREPARE` while a retry is queued. Taking this `else` branch in either state overwrites `auth_status` to `AUTH_INIT`: from `AUTH_FAIL` it leaves HDCP stuck because `mtk_dp_hdcp_atomic_check()` only retries from `AUTH_FAIL` or `AUTH_ZERO`, and from `AUTH_PREPARE` it makes `hdcp_work` skip version probing and run the FSM against the old TEE session. Restrict this branch to `AUTH_INIT` so it only restarts an active FSM run.\n\n```suggestion\n\t\t} else if (hdcp_info-\u003eauth_status \u003d\u003d AUTH_INIT) {\n```",
       "isAi": true,
+      "revId": "408fa81a524dc4915d2c9169f44172d9d9e24ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c305162_a8106646",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2026-12-02T06:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96267dd1_bad4acc2",
       "revId": "408fa81a524dc4915d2c9169f44172d9d9e24ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

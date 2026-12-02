@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8295d86b_95b24ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T14:31:20Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Upstream commit not found**\n\n**Analysis result:**\n- `cros/upstream/torvalds/master` (synced through 2026-11-29) does not contain commit `06ace3d487f622b41f80026414c71c1a3d837afc` yet.\n- Please verify the upstream status of `06ace3d487f622b41f80026414c71c1a3d837afc`:\n  - If it landed in Linus\u0027s tree after 2026-11-29, please confirm or wait for the `cros/upstream/torvalds/master` mirror to catch up.\n  - If it is only queued in a maintainer tree (for example, `media_tree`), please switch the subject tag from `UPSTREAM:` to `FROMGIT:` and add the upstream Git tree URL and branch (or use `FROMLIST:` with a mailing-list `Link:` if not yet applied to a tree).\n- Tag/trailer check: `Fixes: 3c1dfb5a69cf` (matching the upstream IPU6 video node commit) and `BUG\u003db:568446129` are valid, and `Signed-off-by:` and `Change-Id:` trailers are present.\n\n**Issues found:**\n- [Blocking] Claimed upstream commit `06ace3d487f622b41f80026414c71c1a3d837afc` was not found as an ancestor of mainline (synced through 2026-11-29 14:20:14 -0800). Please verify manually.\n\nSee the ChromeOS kernel development guide on choosing subject prefixes and cherry-picking upstream commits: https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#upstream-backport-fromlist-and-you",
+      "isAi": true,
+      "revId": "f527995e13cc1e390a337f4361c15e81ffc61751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

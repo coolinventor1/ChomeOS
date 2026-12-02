@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae6c86d_7b294610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:58:56Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003df598cdaafc370a797ae883d370a7c18c1ffc43ef\n\n**Analysis result:**\nClean 3-way cherry-pick of upstream commit `f598cdaafc370a797ae883d370a7c18c1ffc43ef` with an identical patch (`Equal`). The `UPSTREAM:` tag, `(cherry picked from commit ...)` trailer, and `BUG\u003d`/`TEST\u003d`/`Change-Id:`/`Signed-off-by:` trailers are valid, and no upstream `Fixes:` follow-up commits were found.",
+      "isAi": true,
+      "revId": "33100d75dcac229a7e783e966fda193448e30bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

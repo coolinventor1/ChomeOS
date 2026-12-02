@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88ad37e_b9cf6188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:56:27Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Different**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d4a9e23159fd37677efc0c2c53e3b45a5d260a90a\n\n**Analysis result:**\nClean cherry-pick of upstream commit `4a9e23159fd3` (`UPSTREAM:` prefix is accurate, `clean_3way_merge: true`).\n\n- **Patch equivalence:** All modified hunks in `mm/internal.h` and `mm/truncate.c` are identical to upstream; the raw patch diff only reflects hunk line-number offsets and blank-line grouping around `VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio)`.\n- **Post-patch diff (`invalidate_inode_pages2_range()`):** The difference in `xa_has_values` declaration placement and `clear_shadow_entries(mapping, \u0026fbatch, indices)` vs. upstream `clear_shadow_entries(mapping, indices[0], indices[nr-1])` is pre-existing `chromeos-6.12` context outside this CL\u0027s changes.\n- **Follow-up `Fixes:`:** Upstream commit `927289988068` (`mm/truncate: don\u0027t skip dirty page in folio_unmap_invalidate()`) is already covered in the relation chain (CL 8867519).\n\nUnified diff between upstream patch and CL patch (`diff -u upstream cl`, unchanged files omitted):\n\n```diff\n--- upstream_8867510.diff\n+++ cl_8867510.diff\n@@ -1,7 +1,7 @@\n diff --git a/mm/truncate.c b/mm/truncate.c\n --- a/mm/truncate.c\n +++ b/mm/truncate.c\n-@@ -525,6 +525,15 @@ unsigned long invalidate_mapping_pages(struct address_space *mapping,\n+@@ -564,6 +564,15 @@ unsigned long invalidate_mapping_pages(struct address_space *mapping,\n  }\n  EXPORT_SYMBOL(invalidate_mapping_pages);\n  \n@@ -17,7 +17,7 @@\n  /*\n   * This is like mapping_evict_folio(), except it ignores the folio\u0027s\n   * refcount.  We do this because invalidate_inode_pages2() needs stronger\n-@@ -532,14 +541,26 @@ EXPORT_SYMBOL(invalidate_mapping_pages);\n+@@ -571,14 +580,26 @@ EXPORT_SYMBOL(invalidate_mapping_pages);\n   * shrink_folio_list() has a temp ref on them, or because they\u0027re transiently\n   * sitting in the folio_add_lru() caches.\n   */\n@@ -29,10 +29,10 @@\n -\tif (folio-\u003emapping !\u003d mapping)\n -\t\treturn 0;\n +\tint ret;\n-+\n-+\tVM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);\n  \n -\tif (!filemap_release_folio(folio, GFP_KERNEL))\n++\tVM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);\n++\n +\tif (folio_test_dirty(folio))\n  \t\treturn 0;\n +\tif (folio_mapped(folio))\n@@ -49,7 +49,7 @@\n  \n  \tspin_lock(\u0026mapping-\u003ehost-\u003ei_lock);\n  \txa_lock_irq(\u0026mapping-\u003ei_pages);\n-@@ -558,16 +579,7 @@ static int invalidate_complete_folio2(struct address_space *mapping,\n+@@ -597,16 +618,7 @@ static int invalidate_complete_folio2(struct address_space *mapping,\n  failed:\n  \txa_unlock_irq(\u0026mapping-\u003ei_pages);\n  \tspin_unlock(\u0026mapping-\u003ehost-\u003ei_lock);\n@@ -67,7 +67,7 @@\n  }\n  \n  /**\n-@@ -631,16 +643,7 @@ int invalidate_inode_pages2_range(struct address_space *mapping,\n+@@ -668,16 +680,7 @@ int invalidate_inode_pages2_range(struct address_space *mapping,\n  \t\t\t}\n  \t\t\tVM_BUG_ON_FOLIO(!folio_contains(folio, indices[i]), folio);\n  \t\t\tfolio_wait_writeback(folio);\n```",
+      "isAi": true,
+      "revId": "b0dae2136efae5045a30f9f74c258e0e0d5afcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

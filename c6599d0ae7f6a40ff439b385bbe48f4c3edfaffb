@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda0d3e6_2cf46314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:45:16Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003db799474b9aeb46ec698874d4de1a799de8b5f64f\n\n**Analysis result:**\nClean cherry-pick of upstream commit `b799474b9aeb46ec698874d4de1a799de8b5f64f` (`UPSTREAM:` tag is accurate; 3-way merge applies cleanly with no conflicts).\n\n- The patch in `include/linux/pagemap.h` (adding the `write_begin_get_folio()` inline helper) is identical to upstream.\n- Required definitions (`FGP_WRITEBEGIN`, `FGP_DONTCACHE`, `fgf_set_order()`, and `IOCB_DONTCACHE`) are already present in the CL\u0027s parent tree via earlier CLs in the relation chain.\n- No upstream `Fixes:` follow-up commits were found.",
+      "isAi": true,
+      "revId": "c6599d0ae7f6a40ff439b385bbe48f4c3edfaffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8c751e_162b431a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T01:39:14Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Different**\n\n- **Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d916b93f4e865b35563902f5862b443fc122631b4\n- **Findings:** In `arch/arm64/kernel/smp.c`, the added `ipi_types[]` entries for `IPI_CPU_BACKTRACE` and `IPI_KGDB_ROUNDUP` use the `S()` helper macro instead of designated initializers, and `arch_show_interrupts()` context retains `irq_desc_get_irq(ipi_desc[i])` because v5.10 lacks commit `5089bc51f81f` (matches `Conflicts:` note).\n\nFull unified diff between upstream patch and CL patch (`diff -u upstream cl`):\n\n```diff\n--- upstream_8811945_code.diff\t2026-12-02 09:29:08.987839305 +0900\n+++ cl_8811945_code.diff\t2026-12-02 09:28:25.754412885 +0900\n@@ -1,30 +1,31 @@\n diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c\n-index 753360ce72f641..ad9c719bd078cd 100644\n+index 1e2d388..ce089e2 100644\n --- a/arch/arm64/kernel/smp.c\n +++ b/arch/arm64/kernel/smp.c\n-@@ -762,13 +762,15 @@ void __init smp_prepare_cpus(unsigned int max_cpus)\n+@@ -793,7 +793,7 @@ void __init smp_prepare_cpus(unsigned int max_cpus)\n  \t}\n  }\n  \n -static const char *ipi_types[NR_IPI] __tracepoint_string \u003d {\n +static const char *ipi_types[MAX_IPI] __tracepoint_string \u003d {\n- \t[IPI_RESCHEDULE]\t\u003d \"Rescheduling interrupts\",\n- \t[IPI_CALL_FUNC]\t\t\u003d \"Function call interrupts\",\n- \t[IPI_CPU_STOP]\t\t\u003d \"CPU stop interrupts\",\n- \t[IPI_CPU_CRASH_STOP]\t\u003d \"CPU stop (for crash dump) interrupts\",\n- \t[IPI_TIMER]\t\t\u003d \"Timer broadcast interrupts\",\n- \t[IPI_IRQ_WORK]\t\t\u003d \"IRQ work interrupts\",\n-+\t[IPI_CPU_BACKTRACE]\t\u003d \"CPU backtrace interrupts\",\n-+\t[IPI_KGDB_ROUNDUP]\t\u003d \"KGDB roundup interrupts\",\n+ #define S(x,s)\t[x] \u003d s\n+ \tS(IPI_RESCHEDULE, \"Rescheduling interrupts\"),\n+ \tS(IPI_CALL_FUNC, \"Function call interrupts\"),\n+@@ -801,6 +801,8 @@ static const char *ipi_types[NR_IPI] __tracepoint_string \u003d {\n+ \tS(IPI_CPU_CRASH_STOP, \"CPU stop (for crash dump) interrupts\"),\n+ \tS(IPI_TIMER, \"Timer broadcast interrupts\"),\n+ \tS(IPI_IRQ_WORK, \"IRQ work interrupts\"),\n++\tS(IPI_CPU_BACKTRACE, \"CPU backtrace interrupts\"),\n++\tS(IPI_KGDB_ROUNDUP, \"KGDB roundup interrupts\"),\n  };\n  \n  static void smp_cross_call(const struct cpumask *target, unsigned int ipinr);\n-@@ -779,7 +781,7 @@ int arch_show_interrupts(struct seq_file *p, int prec)\n+@@ -811,7 +813,7 @@ int arch_show_interrupts(struct seq_file *p, int prec)\n  {\n  \tunsigned int cpu, i;\n  \n -\tfor (i \u003d 0; i \u003c NR_IPI; i++) {\n +\tfor (i \u003d 0; i \u003c MAX_IPI; i++) {\n+ \t\tunsigned int irq \u003d irq_desc_get_irq(ipi_desc[i]);\n  \t\tseq_printf(p, \"%*s%u:%s\", prec - 1, \"IPI\", i,\n  \t\t\t   prec \u003e\u003d 4 ? \" \" : \"\");\n- \t\tfor_each_online_cpu(cpu)\n```",
+      "isAi": true,
+      "revId": "7eebc6c0340b94f60624f78ebd8efee09b836615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

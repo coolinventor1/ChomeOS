@@ -22,6 +22,30 @@
       },
       "revId": "f1704a463bd86477f7ce86cf556ea35b2ce0d58a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4812b0d1_4ba4ca31",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2745,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-02T11:42:31Z",
+      "side": 1,
+      "message": "Done in PS4 — switched out: to call pci_load_and_free_saved_state(pdev, \u0026saved_state) unconditionally and dropped the redundant pci_save_state(pdev) in nvme_pci_restore_and_check() (since nvme_pci_enable() refreshes it after IRQ/CMB setup).",
+      "parentUuid": "f0e73dda_2fac0218",
+      "range": {
+        "startLine": 2742,
+        "startChar": 0,
+        "endLine": 2745,
+        "endChar": 21
+      },
+      "revId": "f1704a463bd86477f7ce86cf556ea35b2ce0d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

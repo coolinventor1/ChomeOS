@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9b6277_d8690b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:50:31Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003da1d98e4ffb972ab007f5de850ef53c2a46cacf15\n\n**Analysis result:**\nClean cherry-pick of upstream commit `a1d98e4ffb972ab007f5de850ef53c2a46cacf15` (`UPSTREAM:` prefix matches `clean_3way_merge: true` and `Equal` status). All 4 hunks in `mm/filemap.c` (`filemap_end_dropbehind()`, `filemap_end_dropbehind_write()`, `folio_end_writeback()`, and `filemap_end_dropbehind_read()`) match upstream identically with no conflict adaptations or warnings, trailers are valid, and no upstream `Fixes:` follow-up commits were found.",
+      "isAi": true,
+      "revId": "aeb6220309dab42df413e66442792e22fbc3a710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

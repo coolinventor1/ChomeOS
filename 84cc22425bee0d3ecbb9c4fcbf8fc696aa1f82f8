@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e8306d_14aa075e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:56:39Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d77d075221ae777296e2b18a0a4f5fea6f75daf2c\n\n**Analysis result:**\nExact cherry-pick of upstream commit 77d075221ae777296e2b18a0a4f5fea6f75daf2c. The patch applies cleanly (`clean_3way_merge: true`) with identical hunks in `include/linux/pagemap.h` and `mm/readahead.c`, matching the `UPSTREAM:` prefix. No missing upstream `Fixes:` follow-ups were found.",
+      "isAi": true,
+      "revId": "84cc22425bee0d3ecbb9c4fcbf8fc696aa1f82f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

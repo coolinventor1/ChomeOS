@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e73dda_2fac0218",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2745,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T11:25:46Z",
+      "side": 1,
+      "message": "Didn\u0027t you mean the opposite order? That said, would there be anything bad if we just call pci_load_and_free_saved_state() regardless of ret? It just loads the state, it doesn\u0027t call pci_restore_state().",
+      "range": {
+        "startLine": 2742,
+        "startChar": 0,
+        "endLine": 2745,
+        "endChar": 21
+      },
+      "revId": "f1704a463bd86477f7ce86cf556ea35b2ce0d58a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

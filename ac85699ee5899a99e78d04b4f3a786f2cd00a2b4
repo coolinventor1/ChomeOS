@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a064b36_ab8c2ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:59:09Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d9ad6344568cc31ede9741795b3e3c41c21e3156f\n\n**Analysis result:**\nClean cherry-pick of upstream commit `9ad6344568cc` (`UPSTREAM: mm/filemap: change filemap_create_folio() to take a struct kiocb`) onto `chromeos-6.12`:\n\n- Patch is identical to upstream (`Equal`) with a clean 3-way merge (`conflict_files: []`) in `mm/filemap.c`.\n- Subject prefix (`UPSTREAM:`), `(cherry picked from commit ...)` line, `BUG\u003d`, `TEST\u003d`, `Change-Id:`, and `Signed-off-by:` trailers are valid.\n- No missing upstream `Fixes:` follow-up commits found.",
+      "isAi": true,
+      "revId": "ac85699ee5899a99e78d04b4f3a786f2cd00a2b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

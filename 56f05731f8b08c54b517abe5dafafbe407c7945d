@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a593934a_c8330376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:47:55Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003de7b840fd4956da86e93a8258155cf3e127f509e7\n\n**Analysis result:**\nClean cherry-pick of upstream commit `e7b840fd4956da86e93a8258155cf3e127f509e7` onto `chromeos-6.12` (`UPSTREAM:` prefix matches `clean_3way_merge: true` and `Equal` status with `conflict_files: []`).\n\n- `drivers/gpu/drm/i915/gem/i915_gem_shmem.c`: `i915_gem_object_create_shmem_from_data()` replaces the manual `aops-\u003ewrite_begin()` / `memcpy_to_folio()` / `aops-\u003ewrite_end()` loop with `kernel_write(file, data, size, \u0026pos)` and short-write `-EIO` check, matching the upstream patch identically.\n- Commit message preserves the upstream body verbatim with `(cherry picked from commit e7b840fd4956da86e93a8258155cf3e127f509e7)` and valid ChromeOS trailers (`BUG\u003d`, `TEST\u003d`, `Change-Id:`, `Signed-off-by:`).\n- No upstream `Fixes:` follow-up commits were found.",
+      "isAi": true,
+      "revId": "56f05731f8b08c54b517abe5dafafbe407c7945d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

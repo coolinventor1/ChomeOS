@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d916ad_e4206c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-02T17:52:09Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Equal**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d8510edf191d2df0822ea22d6226e4eef87562271\n\n**Analysis result:**\nClean `UPSTREAM:` cherry-pick of commit 8510edf191d2df0822ea22d6226e4eef87562271: 3-way merge applies with zero conflicts, both hunks in `include/linux/fs.h` and `mm/filemap.c` are identical to upstream, commit body and trailers are preserved verbatim, and no follow-up `Fixes:` commits are missing.",
+      "isAi": true,
+      "revId": "25e9a8bcd8fb3b71d1bd369d7748a8d38a9b0bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

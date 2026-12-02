@@ -152,6 +152,7 @@ static void ipu_psys_kcmd_free(struct ipu_psys_kcmd *kcmd)
 {
 	struct ipu_psys_ppg *kppg;
 	struct ipu_psys_scheduler *sched;
+	unsigned int i;
 
 	if (!kcmd)
 		return;
@@ -172,6 +173,11 @@ static void ipu_psys_kcmd_free(struct ipu_psys_kcmd *kcmd)
 			list_del(&kcmd->list);
 		mutex_unlock(&kppg->mutex);
 	}
+
+	ipu_psys_kbuf_put_kcmd_ref(kcmd->fh, kcmd->pg_kbuf);
+	kcmd->pg_kbuf = NULL;
+	for (i = 0; kcmd->kbufs && i < kcmd->nbuffers; i++)
+		ipu_psys_kbuf_put_kcmd_ref(kcmd->fh, kcmd->kbufs[i]);
 
 	kfree(kcmd->pg_manifest);
 	kfree(kcmd->kbufs);
@@ -224,6 +230,9 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 		goto error;
 	}
 	mutex_unlock(&fh->mutex);
+
+	kcmd->pg_kbuf = kpgbuf;
+	ipu_psys_kbuf_get_kcmd_ref(kpgbuf);
 
 	kcmd->pg_user = kpgbuf->kaddr;
 	kcmd->kpg = __get_pg_buf(psys, kpgbuf->len);
@@ -315,6 +324,7 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 
 		mutex_unlock(&fh->mutex);
 		kcmd->kbufs[i] = kpgbuf;
+		ipu_psys_kbuf_get_kcmd_ref(kpgbuf);
 		if (!kcmd->kbufs[i] || !kcmd->kbufs[i]->sgt ||
 		    kcmd->kbufs[i]->len < kcmd->buffers[i].bytes_used)
 			goto error;

@@ -258,6 +258,8 @@ struct ipu_psys_kcmd {
 	size_t nbuffers;
 	struct ipu_fw_psys_process_group *pg_user;
 	struct ipu_psys_pg *kpg;
+	/* kbuffer backing pg_user/kpg, held via an in-flight reference */
+	struct ipu_psys_kbuffer *pg_kbuf;
 	u64 user_token;
 	u64 issue_id;
 	u32 priority;
@@ -293,7 +295,15 @@ struct ipu_psys_kbuffer {
 	atomic_t desc_count;
 	/* Set if kbuf is mapped */
 	bool valid;
+	/* Number of queued/running commands still referencing this mapping. */
+	atomic_t kcmd_refcount;
+	/* Set if the unmap/free was deferred while kcmd_refcount > 0 */
+	bool pending_free;
 };
+
+void ipu_psys_kbuf_get_kcmd_ref(struct ipu_psys_kbuffer *kbuf);
+void ipu_psys_kbuf_put_kcmd_ref(struct ipu_psys_fh *fh,
+				struct ipu_psys_kbuffer *kbuf);
 
 struct ipu_psys_desc {
 	struct ipu_psys_kbuffer *kbuf;

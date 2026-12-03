@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5746fdcf_bc3c595b",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-03T08:53:39Z",
+      "side": 1,
+      "message": "In stateless mode, calling `S_FMT` on `OUTPUT` while both queues are stopped still updates the CAPTURE resolution and plane sizes even when CAPTURE buffers are already allocated and prepared. That violates the V4L2 stateless DRC sequence (free CAPTURE buffers before changing `OUTPUT` format) and leaves already-queued CAPTURE buffers out of sync with the new format.\n\n```suggestion\n\t/*\n\t * Setting CAPTURE format, or OUTPUT format in stateless mode, after\n\t * CAPTURE buffers are allocated is invalid.\n\t */\n\tif ((f-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE ||\n\t     dec_pdata-\u003euses_stateless_api) \u0026\u0026\n\t    vb2_is_busy(\u0026ctx-\u003em2m_ctx-\u003ecap_q_ctx.q)) {\n```",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e0d672_68a7c235",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-03T08:53:39Z",
+      "side": 1,
+      "message": "Returning `NULL` for an invalid queued CAPTURE buffer crashes single-core non-EX H.264 decoding. `vdec_h264_slice_single_decode()` in `vdec/vdec_h264_req_multi_if.c` does not bail out when `get_cap_buffer()` returns `NULL`, so it runs `container_of()` on `NULL` and dereferences the resulting pointer when copying buffer metadata.\n\nCheck `if (!fb)` in `vdec_h264_slice_single_decode()` and return `-ENOMEM`, matching `vdec_h264_slice_single_decode_ex()` right above it, so the worker completes the rejected CAPTURE buffer and request with an error.",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

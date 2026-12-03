@@ -35,6 +35,24 @@
       "parentUuid": "2d20865d_7cd3c97f",
       "revId": "71008da3ceeb284349c3835d3986eee57166c685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e1623d_be17b012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-03T06:01:33Z",
+      "side": 1,
+      "message": "The diff LGTM. (FWIW the comment above is for the reviewers - they should verify and mark as resolved. I\u0027ll improve the Jetski skill (Seanski?) to add a note about that.)",
+      "parentUuid": "d2237f66_a719c014",
+      "revId": "71008da3ceeb284349c3835d3986eee57166c685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

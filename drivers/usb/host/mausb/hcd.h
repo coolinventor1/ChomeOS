@@ -5,6 +5,7 @@
 #ifndef __MAUSB_HCD_H__
 #define __MAUSB_HCD_H__
 
+#include <linux/kref.h>
 #include <linux/slab.h>
 #include <linux/usb.h>
 #include <linux/usb/hcd.h>
@@ -128,6 +129,7 @@ struct mausb_usb_device_ctx {
 	bool		addressed;
 	void		*dev_addr;
 	struct rb_node	rb_node;
+	struct kref	refcount;
 };
 
 struct mausb_endpoint_ctx {

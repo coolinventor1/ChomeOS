@@ -16,6 +16,24 @@
       "message": "The 6.6 changes landed only in M159 and haven\u0027t been validated in stable yet. My recommendation would be to wait with other kernels until we get data from M160 stable.",
       "revId": "a949ec0f99b2495ac69a1809119b3cb9684d9be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e50042_fd8adacc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-03T08:09:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "526b14a7_8c7c074b",
+      "revId": "a949ec0f99b2495ac69a1809119b3cb9684d9be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

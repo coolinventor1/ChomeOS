@@ -610,13 +610,14 @@ static int mausb_hcd_urb_enqueue(struct usb_hcd *hcd, struct urb *urb,
 		 endpoint_ctx->ep_handle, endpoint_ctx->dev_handle,
 		 atomic_read(&urb->reject));
 
+	atomic_inc(&urb->use_count);
+
 	status = mausb_insert_urb_in_tree(urb, true);
 	if (status) {
+		atomic_dec(&urb->use_count);
 		dev_err(&urb->dev->dev, "Hpal urb enqueue failed");
 		return status;
 	}
-
-	atomic_inc(&urb->use_count);
 
 	mausb_print_urb(urb);
 
@@ -624,11 +625,12 @@ static int mausb_hcd_urb_enqueue(struct usb_hcd *hcd, struct urb *urb,
 					      urb);
 	if (status < 0) {
 		urb_ctx = mausb_unlink_and_delete_urb_from_tree(urb, status);
+		if (!urb_ctx)
+			return 0;
+
 		atomic_dec(&urb->use_count);
-		if (urb_ctx) {
-			mausb_uninit_data_iterator(&urb_ctx->iterator);
-			kfree(urb_ctx);
-		}
+		mausb_uninit_data_iterator(&urb_ctx->iterator);
+		kfree(urb_ctx);
 	}
 
 	return status;

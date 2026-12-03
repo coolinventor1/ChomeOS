@@ -941,8 +941,14 @@ int mausb_enqueue_event_to_user(struct mausb_device *dev,
 	event->madev_addr = dev->madev_addr;
 	status = mausb_ring_buffer_put(dev->ring_buffer, event);
 	if (status < 0) {
-		dev_err(mausb_host_dev.this_device, "Ring buffer operation failed");
-		mausb_cleanup_ring_buffer_event(event);
+		dev_err_ratelimited(mausb_host_dev.this_device,
+				    "Ring buffer operation failed");
+		/*
+		 * Only received data events carry a buffer owned by this path;
+		 * URB-bearing events are unwound by their callers.
+		 */
+		if (event->type == MAUSB_EVENT_TYPE_RECEIVED_DATA_MSG)
+			mausb_release_event_resources(event);
 		return status;
 	}
 

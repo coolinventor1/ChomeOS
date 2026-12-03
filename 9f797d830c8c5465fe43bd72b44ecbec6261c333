@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74696a4_d2096e43",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2712,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-03T04:22:59Z",
+      "side": 1,
+      "message": "Done — squashed the approved CL:8885365 fix into this CL",
+      "parentUuid": "6fd031a7_4474b700",
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f998acec_2479a53c",
@@ -161,6 +179,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044b090b_266e005c",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-03T04:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e38f47_3bcc698c",
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe3fa6f1_471cecf1",
@@ -211,6 +247,24 @@
       "side": 1,
       "message": "Please address in this CL.",
       "parentUuid": "fc276767_dacd30e6",
+      "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd34cb2c_3a710bef",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 4804267
+      },
+      "writtenOn": "2026-12-03T04:22:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a164d93_a38234e7",
       "revId": "9f797d830c8c5465fe43bd72b44ecbec6261c333",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

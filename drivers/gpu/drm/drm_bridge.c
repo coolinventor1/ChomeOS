@@ -1236,14 +1236,15 @@ const struct drm_edid *drm_bridge_edid_read(struct drm_bridge *bridge,
 
 	/* Transitional: Fall back to ->get_edid. */
 	if (!bridge->funcs->edid_read) {
-		const struct drm_edid *drm_edid;
+		const struct drm_edid *drm_edid = NULL;
 		struct edid *edid;
 
 		edid = drm_bridge_get_edid(bridge, connector);
 		if (!edid)
 			return NULL;
 
-		drm_edid = drm_edid_alloc(edid, (edid->extensions + 1) * EDID_LENGTH);
+		if (drm_edid_is_valid(edid))
+			drm_edid = drm_edid_alloc(edid, (edid->extensions + 1) * EDID_LENGTH);
 
 		kfree(edid);
 

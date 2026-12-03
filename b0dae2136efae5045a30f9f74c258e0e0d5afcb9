@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "b0dae2136efae5045a30f9f74c258e0e0d5afcb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e59901_52ba1482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2026-12-03T05:18:29Z",
+      "side": 1,
+      "message": "Confirmed this is a clean 3-way cherry-pick (hunk offsets and blank-line grouping only), ready for your CR+1 whenever you have a moment.",
+      "parentUuid": "a88ad37e_b9cf6188",
+      "revId": "b0dae2136efae5045a30f9f74c258e0e0d5afcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Out of curiosity, mtk_vcode seems to be upstream.  Is this patch a  downstream code or upstream cherry-pick?",
       "revId": "a13b5b435645cf0e7a7c36703f0e7677dbe0e6d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb9b39e_ac373a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-12-03T10:29:59Z",
+      "side": 1,
+      "message": "// it was not supposed to be marked Resolved. fixing it",
+      "parentUuid": "f0b064a1_3e0c61f7",
+      "revId": "a13b5b435645cf0e7a7c36703f0e7677dbe0e6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd14d91f_c40722da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2026-12-03T10:52:18Z",
+      "side": 1,
+      "message": "This format is wrong. It should be:\n``(cherry picked from commit 87a2f10395c82c2b4687bb8611a6c5663a12f9e7)``",
+      "revId": "e7831d34f406a66fe56b819966be684997470c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,29 @@
       "parentUuid": "f0b064a1_3e0c61f7",
       "revId": "a13b5b435645cf0e7a7c36703f0e7677dbe0e6d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfe3d3a_e2f9d430",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1551017
+      },
+      "writtenOn": "2026-12-03T19:14:07Z",
+      "side": 1,
+      "message": "nit: the checks `fb ? ` is now redundant after line 1219-1222.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 1,
+        "endLine": 1227,
+        "endChar": 46
+      },
+      "revId": "a13b5b435645cf0e7a7c36703f0e7677dbe0e6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

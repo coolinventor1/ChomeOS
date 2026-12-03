@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "71008da3ceeb284349c3835d3986eee57166c685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2237f66_a719c014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000175
+      },
+      "writtenOn": "2026-12-03T05:32:38Z",
+      "side": 1,
+      "message": "Confirmed all v6.12 adaptations (`block_write_end()`, `hfs`, `reiserfs`, `sysv`) and tree-wide callback coverage.",
+      "parentUuid": "2d20865d_7cd3c97f",
+      "revId": "71008da3ceeb284349c3835d3986eee57166c685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

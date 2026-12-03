@@ -17,6 +17,24 @@
       "isAi": true,
       "revId": "060c1cf62778051f77fdf6939500d3f4735151b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc646c8a_a703ee17",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2026-12-03T09:22:41Z",
+      "side": 1,
+      "message": "Addressed in PS2. Removed the realloc_mv_buf assignment from the allocator failure path and the extra !inst-\u003emv_buf[0].va check. LAT setup now clears realloc_mv_buf only after allocation succeeds, keeping both realloc_mv_buf and resolution_changed pending on failure so the next request retries the allocation.\n\nValidation: 68 ASan/UBSan host scenarios passed, covering all 32 allocation failure positions with old and empty arrays, complete cleanup, repeated failures, successful retry, and queued CORE lifetime checks. The ARM64 HEVC decoder object build, strict checkpatch, and ordered patch-application checks also passed. Target-device validation has not been performed.",
+      "parentUuid": "6b35d518_72cb1bf8",
+      "revId": "060c1cf62778051f77fdf6939500d3f4735151b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -593,6 +593,9 @@ static void mausb_socket_disconnect_event(struct work_struct *work)
 
 static void mausb_disconnect_ma_dev(struct mausb_device *dev)
 {
+	unsigned long flags;
+	bool no_usb_devs;
+
 	dev_info(mausb_host_dev.this_device, "Disconnecting MAUSB device madev_addr=%d",
 		 dev->madev_addr);
 
@@ -605,6 +608,13 @@ static void mausb_disconnect_ma_dev(struct mausb_device *dev)
 
 	if (dev->dev_type == USB30HUB)
 		mausb_hcd_disconnect(dev->port_number, USB20HUB, HIGH_SPEED);
+
+	spin_lock_irqsave(&mhcd->lock, flags);
+	no_usb_devs = atomic_read(&dev->num_of_usb_devices) == 0;
+	spin_unlock_irqrestore(&mhcd->lock, flags);
+
+	if (no_usb_devs)
+		queue_work(dev->workq, &dev->socket_disconnect_work);
 }
 
 static void mausb_hcd_disconnect_event(struct work_struct *work)

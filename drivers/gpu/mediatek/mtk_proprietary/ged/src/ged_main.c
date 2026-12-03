@@ -888,6 +888,8 @@ ERROR:
  */
 static int ged_pdrv_remove(struct platform_device *pdev)
 {
+	remove_proc_entry(GED_DRIVER_DEVICE_NAME, NULL);
+
 #ifndef GED_BUFFER_LOG_DISABLE
 	ged_log_buf_free(gpufreq_ged_log);
 	gpufreq_ged_log = 0;
@@ -945,8 +947,6 @@ static int ged_pdrv_remove(struct platform_device *pdev)
 #endif /*MTK_GPU_SLC_POLICY */
 
 	ged_gpufreq_exit();
-
-	remove_proc_entry(GED_DRIVER_DEVICE_NAME, NULL);
 
 	return GED_OK;
 }

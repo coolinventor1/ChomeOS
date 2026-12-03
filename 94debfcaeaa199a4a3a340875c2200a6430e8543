@@ -16,6 +16,23 @@
       "message": "As I left a comment in the previous CL, the backporting style is aweful for CrOS.",
       "revId": "94debfcaeaa199a4a3a340875c2200a6430e8543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af895d6e_04ca5421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2026-12-03T08:24:51Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8663453914408116161) is being automatically retried for the following reasons:\n- Some tests are now retryable:nissa-cq.hw.bvt-tast-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "94debfcaeaa199a4a3a340875c2200a6430e8543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

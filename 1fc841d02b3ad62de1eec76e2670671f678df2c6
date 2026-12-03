@@ -53,6 +53,24 @@
       "parentUuid": "2709e24c_a4434e8e",
       "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f3263f_46c4eb2e",
+        "filename": "drivers/md/dm-verity-target.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2026-12-03T04:07:04Z",
+      "side": 1,
+      "message": "Yeah, this should be fine (famous last words :)).",
+      "parentUuid": "5940895b_770071c9",
+      "revId": "1fc841d02b3ad62de1eec76e2670671f678df2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

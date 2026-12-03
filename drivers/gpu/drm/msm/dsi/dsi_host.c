@@ -718,12 +718,28 @@ static void dsi_calc_pclk(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
 
 int dsi_calc_clk_rate_6g(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
 {
+	long rounded_byte_clk_rate;
+
 	if (!msm_host->mode) {
 		pr_err("%s: mode not set\n", __func__);
 		return -EINVAL;
 	}
 
 	dsi_calc_pclk(msm_host, is_bonded_dsi);
+<<<<<<< HEAD   (9c89ae84dbb2f6d10d1ae094c83f0b0fc84bec60 CHROMIUM: Merge tag 'v5.10.272' into chromeos-5.10)
+||||||| BASE   (aca95a35f1bcc0626c4fa4d1252bf2d4c990a1a2 Linux 5.10.272)
+=======
+
+	rounded_byte_clk_rate = clk_round_rate(msm_host->byte_clk,
+					       msm_host->byte_clk_rate);
+	if (rounded_byte_clk_rate < 0) {
+		pr_err("%s: failed to round byte clock rate, %ld\n",
+		       __func__, rounded_byte_clk_rate);
+		return rounded_byte_clk_rate;
+	}
+
+	msm_host->byte_clk_rate = rounded_byte_clk_rate;
+>>>>>>> BRANCH (f23b568f7597f98a241454018a34361ce2523c05 Linux 5.10.273)
 	msm_host->esc_clk_rate = clk_get_rate(msm_host->esc_clk);
 	return 0;
 }
@@ -2390,7 +2406,13 @@ static void msm_dsi_sfpb_config(struct msm_dsi_host *msm_host, bool enable)
 
 int msm_dsi_host_power_on(struct mipi_dsi_host *host,
 			struct msm_dsi_phy_shared_timings *phy_shared_timings,
+<<<<<<< HEAD   (9c89ae84dbb2f6d10d1ae094c83f0b0fc84bec60 CHROMIUM: Merge tag 'v5.10.272' into chromeos-5.10)
 			bool is_bonded_dsi, struct msm_dsi_phy *phy)
+||||||| BASE   (aca95a35f1bcc0626c4fa4d1252bf2d4c990a1a2 Linux 5.10.272)
+			bool is_dual_dsi)
+=======
+			bool is_bonded_dsi)
+>>>>>>> BRANCH (f23b568f7597f98a241454018a34361ce2523c05 Linux 5.10.273)
 {
 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;

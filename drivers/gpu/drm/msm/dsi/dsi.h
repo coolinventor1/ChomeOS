@@ -108,7 +108,13 @@ int msm_dsi_host_enable(struct mipi_dsi_host *host);
 int msm_dsi_host_disable(struct mipi_dsi_host *host);
 int msm_dsi_host_power_on(struct mipi_dsi_host *host,
 			struct msm_dsi_phy_shared_timings *phy_shared_timings,
+<<<<<<< HEAD   (9c89ae84dbb2f6d10d1ae094c83f0b0fc84bec60 CHROMIUM: Merge tag 'v5.10.272' into chromeos-5.10)
 			bool is_bonded_dsi, struct msm_dsi_phy *phy);
+||||||| BASE   (aca95a35f1bcc0626c4fa4d1252bf2d4c990a1a2 Linux 5.10.272)
+			bool is_dual_dsi);
+=======
+			bool is_bonded_dsi);
+>>>>>>> BRANCH (f23b568f7597f98a241454018a34361ce2523c05 Linux 5.10.273)
 int msm_dsi_host_power_off(struct mipi_dsi_host *host);
 int msm_dsi_host_set_display_mode(struct mipi_dsi_host *host,
 				  const struct drm_display_mode *mode);
@@ -146,8 +152,12 @@ int dsi_clk_init_v2(struct msm_dsi_host *msm_host);
 int dsi_clk_init_6g_v2(struct msm_dsi_host *msm_host);
 int dsi_calc_clk_rate_v2(struct msm_dsi_host *msm_host, bool is_bonded_dsi);
 int dsi_calc_clk_rate_6g(struct msm_dsi_host *msm_host, bool is_bonded_dsi);
+<<<<<<< HEAD   (9c89ae84dbb2f6d10d1ae094c83f0b0fc84bec60 CHROMIUM: Merge tag 'v5.10.272' into chromeos-5.10)
 void msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_host *host);
 void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
+||||||| BASE   (aca95a35f1bcc0626c4fa4d1252bf2d4c990a1a2 Linux 5.10.272)
+=======
+>>>>>>> BRANCH (f23b568f7597f98a241454018a34361ce2523c05 Linux 5.10.273)
 
 /* dsi phy */
 struct msm_dsi_phy;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f068d174_6b123f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-03T03:30:17Z",
+      "side": 1,
+      "message": "I don\u0027t think we have any board using this code base in the 5.4 kernel anymore. In fact, we don\u0027t have any stable boards running the 5.4 kernel anymore. \n\n@ribalda@chromium.org would it make sense to drop the downstream code from that branch? (Although I think it would make more sense to just consistently have this branch ignored for future bug reports.)",
+      "revId": "bf1bbef4feed5d5cfcf4851fdad1917bbad2dbb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

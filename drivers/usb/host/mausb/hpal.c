@@ -942,7 +942,8 @@ int mausb_enqueue_event_to_user(struct mausb_device *dev,
 	status = mausb_ring_buffer_put(dev->ring_buffer, event);
 	if (status < 0) {
 		dev_err(mausb_host_dev.this_device, "Ring buffer operation failed");
-		mausb_cleanup_ring_buffer_event(event);
+		if (event->type != MAUSB_EVENT_TYPE_SEND_DATA_MSG)
+			mausb_cleanup_ring_buffer_event(event);
 		return status;
 	}
 

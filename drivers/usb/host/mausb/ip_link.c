@@ -212,6 +212,18 @@ static int __mausb_ip_recv(struct mausb_ip_ctx *ip_ctx)
 			/* length field of mausb_common_hdr */
 			ip_ctx->recv_ctx.left =
 			    *(u16 *)(&ip_ctx->recv_ctx.common_hdr[2]);
+			if (ip_ctx->recv_ctx.left <
+			    sizeof(ip_ctx->recv_ctx.common_hdr)) {
+				dev_err_ratelimited(mausb_host_dev.this_device,
+						    "Invalid packet length: %u",
+						    ip_ctx->recv_ctx.left);
+				__mausb_ip_recv_ctx_clear(&ip_ctx->recv_ctx);
+				ip_ctx->fn_callback(ip_ctx->ctx,
+						    ip_ctx->channel,
+						    MAUSB_LINK_RECV,
+						    -EINVAL, NULL);
+				return -EINVAL;
+			}
 			ip_ctx->recv_ctx.received = 0;
 			ip_ctx->recv_ctx.buffer	  =
 			    kzalloc(ip_ctx->recv_ctx.left, GFP_KERNEL);

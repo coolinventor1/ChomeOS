@@ -16,6 +16,24 @@
       "message": "I don\u0027t think we have any board using this code base in the 5.4 kernel anymore. In fact, we don\u0027t have any stable boards running the 5.4 kernel anymore. \n\n@ribalda@chromium.org would it make sense to drop the downstream code from that branch? (Although I think it would make more sense to just consistently have this branch ignored for future bug reports.)",
       "revId": "bf1bbef4feed5d5cfcf4851fdad1917bbad2dbb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bda95a9_54724496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2026-12-03T08:20:04Z",
+      "side": 1,
+      "message": "if we remove the code from 5.4 then the reports will not mention it :). I am working on removing the downstream ipu6 code from it.",
+      "parentUuid": "f068d174_6b123f57",
+      "revId": "bf1bbef4feed5d5cfcf4851fdad1917bbad2dbb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

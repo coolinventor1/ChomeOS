@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b35d518_72cb1bf8",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-03T08:55:01Z",
+      "side": 1,
+      "message": "Nit: Clearing `inst-\u003erealloc_mv_buf` here is redundant because the only caller already clears it right after this call returns, and it marks reallocation complete even though every MV buffer was just freed.\n\nInstead, drop this assignment and move `inst-\u003erealloc_mv_buf \u003d false` after the error check in `vdec_hevc_slice_setup_lat_buffer`. That keeps `realloc_mv_buf` pending on failure just like `resolution_changed`, so the retry path works without the extra `!inst-\u003emv_buf[0].va` check:\n\n```c\n\tif (inst-\u003erealloc_mv_buf) {\n\t\terr \u003d vdec_hevc_slice_alloc_mv_buf(inst, \u0026inst-\u003ectx-\u003epicinfo);\n\t\tif (err)\n\t\t\treturn err;\n\t\tinst-\u003erealloc_mv_buf \u003d false;\n\t}\n```",
+      "isAi": true,
+      "revId": "060c1cf62778051f77fdf6939500d3f4735151b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

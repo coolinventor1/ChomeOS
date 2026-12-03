@@ -10,6 +10,7 @@
 #include <linux/inet.h>
 #include <linux/list.h>
 #include <linux/miscdevice.h>
+#include <linux/spinlock.h>
 #include <linux/workqueue.h>
 
 #define MAUSB_LINK_BUFF_SIZE	16777216
@@ -44,7 +45,9 @@ struct mausb_ip_recv_ctx {
 };
 
 struct mausb_ip_ctx {
+	spinlock_t		lock; /* Protects client_socket and closing */
 	struct socket		*client_socket;
+	bool			closing;
 	union {
 		struct sockaddr_in sa_in;
 #if IS_ENABLED(CONFIG_IPV6)

@@ -1036,11 +1036,23 @@ mt7615_mcu_wtbl_sta_add(struct mt7615_phy *phy, struct ieee80211_vif *vif,
 		mt76_connac_mcu_sta_tlv(phy->mt76, sskb, sta, vif, 0,
 					MT76_STA_INFO_STATE_ASSOC);
 
+<<<<<<< HEAD   (8396f638d59ced27d5d7e458cb7bdc18e5c34082 CHROMIUM: Merge tag 'v5.10.275' into chromeos-5.10)
 	wtbl_hdr = mt76_connac_mcu_alloc_wtbl_req(&dev->mt76, &msta->wcid,
 						  WTBL_RESET_AND_SET, NULL,
 						  &wskb);
 	if (IS_ERR(wtbl_hdr))
+||||||| BASE   (99112ea818e35b606397c84fbc05e6fadb6ea162 Linux 5.10.275)
+	wtbl_hdr = mt7615_mcu_alloc_wtbl_req(dev, msta, WTBL_RESET_AND_SET,
+					     NULL, &wskb);
+	if (IS_ERR(wtbl_hdr))
+=======
+	wtbl_hdr = mt7615_mcu_alloc_wtbl_req(dev, msta, WTBL_RESET_AND_SET,
+					     NULL, &wskb);
+	if (IS_ERR(wtbl_hdr)) {
+		dev_kfree_skb(sskb);
+>>>>>>> BRANCH (07cb8213d114e4f92a680fdc0c8466a7f4cb23e7 Linux 5.10.276)
 		return PTR_ERR(wtbl_hdr);
+	}
 
 	if (enable) {
 		mt76_connac_mcu_wtbl_generic_tlv(&dev->mt76, wskb, vif, sta,

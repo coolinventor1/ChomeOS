@@ -113,7 +113,16 @@ static int amdgpu_cs_parser_init(struct amdgpu_cs_parser *p, union drm_amdgpu_cs
 	if (cs->in.num_chunks == 0)
 		return -EINVAL;
 
+<<<<<<< HEAD   (8396f638d59ced27d5d7e458cb7bdc18e5c34082 CHROMIUM: Merge tag 'v5.10.275' into chromeos-5.10)
 	chunk_array = kvmalloc_array(cs->in.num_chunks, sizeof(uint64_t), GFP_KERNEL);
+||||||| BASE   (99112ea818e35b606397c84fbc05e6fadb6ea162 Linux 5.10.275)
+	chunk_array = kmalloc_array(cs->in.num_chunks, sizeof(uint64_t), GFP_KERNEL);
+=======
+	if (cs->in.flags)
+		return -EINVAL;
+
+	chunk_array = kmalloc_array(cs->in.num_chunks, sizeof(uint64_t), GFP_KERNEL);
+>>>>>>> BRANCH (07cb8213d114e4f92a680fdc0c8466a7f4cb23e7 Linux 5.10.276)
 	if (!chunk_array)
 		return -ENOMEM;
 

@@ -166,9 +166,12 @@ static void tell_host(struct virtio_balloon *vb, struct virtqueue *vq,
 		      struct scatterlist *sg)
 {
 	unsigned int unused;
+	int err;
 
 	/* We should always be able to add one buffer to an empty queue. */
-	virtqueue_add_outbuf(vq, sg, 1, vb, GFP_KERNEL);
+	err = virtqueue_add_outbuf(vq, sg, 1, vb, GFP_KERNEL);
+	if (WARN_ON_ONCE(err))
+		return;
 	virtqueue_kick(vq);
 
 	/* When host has read buffer, this completes via balloon_ack */

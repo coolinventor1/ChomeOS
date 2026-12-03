@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8528277_8af6e61e",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2026-12-03T09:34:59Z",
+      "side": 1,
+      "message": "Addressed in PS2. The CAPTURE vb2_is_busy() check now also applies to OUTPUT S_FMT in stateless mode. This rejects the format change with -EBUSY before any format state is updated when CAPTURE buffers are allocated, even if both queues are stopped. The existing stateful OUTPUT behavior is preserved.\n\nValidated the stateful/stateless OUTPUT/CAPTURE format paths across 64 combinations of allocation and streaming state, including the stopped-queues/allocated-CAPTURE case that fails on PS1.",
+      "parentUuid": "5746fdcf_bc3c595b",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 9999
+      },
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e0d672_68a7c235",
@@ -45,6 +69,30 @@
         "endChar": 9999
       },
       "isAi": true,
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf443c9a_e1ac7277",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2026-12-03T09:34:59Z",
+      "side": 1,
+      "message": "Addressed in PS2. Added an immediate !fb check in vdec_h264_slice_single_decode(), returning -ENOMEM as in the EX path. This returns before container_of() or metadata access when CAPTURE validation rejects the buffer, allowing the existing single-core worker completion path to return the queued buffers and request with an error.\n\nASan/UBSan tests cover invalid plane counts, insufficient capacity, invalid data offsets, valid buffers, an empty CAPTURE queue, and the flush path. Rejected queued buffers complete exactly once with their request; PS1 reproduces the invalid metadata-destination access.",
+      "parentUuid": "a5e0d672_68a7c235",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 9999
+      },
       "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

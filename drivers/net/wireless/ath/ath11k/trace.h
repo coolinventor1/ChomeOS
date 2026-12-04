@@ -335,7 +335,6 @@ TRACE_EVENT(ath11k_ps_timekeeper,
 		  __entry->peer_ps_timestamp
 	)
 );
-
 #endif /* _TRACE_H_ || TRACE_HEADER_MULTI_READ*/
 
 /* we don't want to use include/trace/events */

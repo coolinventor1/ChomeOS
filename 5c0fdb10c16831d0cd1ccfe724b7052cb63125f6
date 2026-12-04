@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548f2c15_0628645a",
+        "filename": "drivers/media/pci/intel/ipu6/psys/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2026-12-04T10:54:25Z",
+      "side": 1,
+      "message": "`start + attach-\u003elen` and `PAGE_ALIGN()` can wrap around `unsigned long`, and `attach-\u003elen \u003d\u003d 0` is not rejected by `ipu_psys_getbuf()` or `dma_buf_export()`:\n\n- **`npages \u003d\u003d 0` oops**: With `attach-\u003elen \u003d\u003d 0` (page-aligned `start`) or `start \u003d P + 0xfff`, `attach-\u003elen \u003d 0xfffffffffffff001ULL`, `npages` becomes `0`. `kvzalloc(0)` returns `ZERO_SIZE_PTR` (`0x10`), `pin_user_pages_fast(..., 0, ...)` returns `0`, and `sg_alloc_table_from_pages()` dereferences `pages[0]` (`0x10`) in `lib/scatterlist.c`.\n- **Size mismatch**: With `start \u003d P + 0x800` and `attach-\u003elen \u003d 0xfffffffffffff801ULL`, `start + attach-\u003elen` wraps to `P + 1` (`npages \u003d 1`), creating a ~16 EiB `dma_buf` backed by 1 page.\n\nConsider validating before computing `npages`:\n```c\nif (!attach-\u003elen || check_add_overflow(start, attach-\u003elen, \u0026end))\n\treturn -EINVAL;\nend \u003d PAGE_ALIGN(end);\nif (!end)\n\treturn -EINVAL;\n```",
+      "isAi": true,
+      "revId": "5c0fdb10c16831d0cd1ccfe724b7052cb63125f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014e4260_8e87a6e2",
+        "filename": "drivers/media/pci/intel/ipu6/psys/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2026-12-04T10:54:25Z",
+      "side": 1,
+      "message": "Nit: `kvzalloc()` with `GFP_KERNEL` (without `__GFP_NOWARN`) lets userspace trigger `WARN_ON_ONCE(!(flags \u0026 __GFP_NOWARN))` in `__kvmalloc_node_noprof()` when `array_size \u003e INT_MAX`. Using `kvcalloc(npages, sizeof(*pages), GFP_KERNEL | __GFP_NOWARN)` avoids the user-triggerable warning and removes the `array_size` local variable.",
+      "isAi": true,
+      "revId": "5c0fdb10c16831d0cd1ccfe724b7052cb63125f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41a705b_46e18997",
+        "filename": "drivers/media/pci/intel/ipu6/psys/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2026-12-04T10:54:25Z",
+      "side": 1,
+      "message": "If `pin_user_pages_fast()` returns a negative errno, `if (nr)` is true and `unpin_user_pages(pages, nr)` receives an `IS_ERR_VALUE`, triggering `WARN_ON(IS_ERR_VALUE(npages))` in `mm/gup.c`.\n\nPlease change this to `if (nr \u003e 0)` (and optionally propagate `ret \u003d nr` when `nr \u003c 0` instead of returning `-ENOMEM`).",
+      "isAi": true,
+      "revId": "5c0fdb10c16831d0cd1ccfe724b7052cb63125f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

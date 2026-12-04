@@ -92,9 +92,9 @@ static inline u32 cmdq_reg_shift_addr(u32 addr, const struct gce_plat *pdata)
 	return ((addr + pdata->mminfra_offset) >> pdata->shift);
 }
 
-static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
+static inline dma_addr_t cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
 {
-	return ((addr << pdata->shift) - pdata->mminfra_offset);
+	return ((dma_addr_t)addr << pdata->shift) - pdata->mminfra_offset;
 }
 
 static void cmdq_vm_toggle(struct cmdq *cmdq, bool enable)
@@ -444,7 +444,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
 	struct cmdq_task *task;
-	unsigned long curr_pa, end_pa;
+	dma_addr_t curr_pa, end_pa;
 	u32 idx = CMDQ_THR_IDX(thread, cmdq);
 	int ret;
 

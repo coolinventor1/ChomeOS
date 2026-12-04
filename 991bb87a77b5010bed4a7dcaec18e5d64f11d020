@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f008f3_5a690954",
+        "filename": "drivers/usb/host/mausb/hpal_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:36Z",
+      "side": 1,
+      "message": "Done in PS3: if event-\u003edata.transfer_eot is set on the short/NULL common_hdr path, mausb_receive_in_data() now calls mausb_complete_request(urb, 0, -EPROTO) before returning.",
+      "parentUuid": "282e2554_652d10ad",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 9999
+      },
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1678ad31_d6038865",
@@ -45,6 +69,30 @@
         "endChar": 9999
       },
       "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27eebda_a290eeee",
+        "filename": "drivers/usb/host/mausb/hpal_events.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:36Z",
+      "side": 1,
+      "message": "Done in PS3: switched mausb_handle_receive_event() in hpal.c to dev_err_ratelimited() and the unknown event type log in mausb_msg_received_event() to dev_warn_ratelimited().",
+      "parentUuid": "1678ad31_d6038865",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 9999
+      },
       "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -73,6 +121,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbfbfbfa_5e98709c",
+        "filename": "drivers/usb/host/mausb/hpal_events.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:36Z",
+      "side": 1,
+      "message": "Done in PS3: rejected mausb_isoch_transfer(hdr) in mausb_data_msg_received_event() and !mausb_isoch_transfer(hdr) in mausb_isoch_msg_received_event(), freeing hdr and returning -EINVAL.",
+      "parentUuid": "b3c9455e_6306180c",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 9999
+      },
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b080c181_118ad0a2",
@@ -97,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8e80d2_7137bbd8",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:36Z",
+      "side": 1,
+      "message": "Done in PS3: for UDP sockets (ip_ctx-\u003eudp), truncated 1-11 byte datagrams are now rejected with -EINVAL (freeing recv_ctx and invoking fn_callback when not closing) instead of returning -EAGAIN and spinning.",
+      "parentUuid": "b080c181_118ad0a2",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 9999
+      },
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6177f7a_f49423d7",
@@ -111,6 +207,24 @@
       "side": 1,
       "message": "[Nit] Use `__mausb_ip_recv_ctx_free()` instead of `__mausb_ip_recv_ctx_clear()`.\n\nIf an earlier `__mausb_ip_recv()` call returned `-EAGAIN` at line 194 after allocating `ip_ctx-\u003erecv_ctx.buffer` at line 229, `recv_ctx.buffer` is still non-NULL on the next invocation (where local `bool peek` resets to `true`). Calling `__mausb_ip_recv_ctx_clear()` here drops the pointer without freeing it before `mausb_destroy_ip_ctx()` (line 358) can clean it up. Calling `__mausb_ip_recv_ctx_free(\u0026ip_ctx-\u003erecv_ctx)` matches the error path at line 199 and avoids leaking the buffer.",
       "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13befcfb_f962cc56",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:36Z",
+      "side": 1,
+      "message": "Done in PS3: switched invalid-packet cleanup in __mausb_ip_recv() to __mausb_ip_recv_ctx_free(\u0026ip_ctx-\u003erecv_ctx) (and guarded fn_callback with !mausb_ip_is_closing(ip_ctx)).",
+      "parentUuid": "a6177f7a_f49423d7",
       "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

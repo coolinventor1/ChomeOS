@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e84090b_d85cf061",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:42:24Z",
+      "side": 1,
+      "message": "Done in PS3: documented the caller serialization invariant on mausb_ip_get_socket() in ip_link.c and on mausb_ip_send() / mausb_destroy_ip_ctx() in ip_link.h.",
+      "parentUuid": "6414e584_06e24baa",
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48b4741f_48968e07",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "[Critical] Check `mausb_ip_is_closing(ip_ctx)` inside the `__mausb_ip_recv()` loop to avoid hanging UDP (`isoch`) teardown.\n\n`__mausb_ip_recv_work()` checks `mausb_ip_is_closing(ip_ctx)` only before and after `__mausb_ip_recv()` (lines 250, 255), while this `while (true)` loop only exits on `status \u003c\u003d 0` (including `-EAGAIN`) or a short peek (`\u003c 12` bytes).\n\nFor UDP sockets (`MAUSB_ISOCH_CHANNEL`, `ip_ctx-\u003eudp \u003d\u003d true`), `kernel_sock_shutdown(..., SHUT_RDWR)` sets `RCV_SHUTDOWN`, but incoming UDP datagrams are still queued and drained by `udp_recvmsg()` without checking `RCV_SHUTDOWN`. Continuous valid \u003e\u003d12-byte UDP packets arriving faster than the 0.5 s `sk_rcvtimeo` (\u003e2 Hz) keep `kernel_recvmsg()` returning `\u003e 0` indefinitely, preventing `__mausb_ip_recv()` from returning and hanging `mausb_destroy_ip_ctx(dev-\u003eisoch_channel)` in `flush_workqueue(ip_ctx-\u003erecv_workq)` (line 341) on `dev-\u003eworkq`.\n\nSuggested fix: check `while (!mausb_ip_is_closing(ip_ctx))` here (and before invoking `fn_callback()` at line 231), calling `__mausb_ip_recv_ctx_free(\u0026ip_ctx-\u003erecv_ctx)` before returning so no partial or received buffer is leaked.",
       "isAi": true,
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f83490_291a3ed5",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:42:24Z",
+      "side": 1,
+      "message": "Done in PS3: changed __mausb_ip_recv() to loop on while (!mausb_ip_is_closing(ip_ctx)), break before invoking fn_callback() if closing, and free recv_ctx via __mausb_ip_recv_ctx_free() before returning 0.",
+      "parentUuid": "48b4741f_48968e07",
       "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -55,6 +91,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "860f44ba_d4a473f2",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:42:24Z",
+      "side": 1,
+      "message": "Done in PS3: guarded the status \u003c\u003d 0 and -ENOMEM MAUSB_LINK_RECV callbacks with if (!mausb_ip_is_closing(ip_ctx)) (and the received-packet callback with a closing break) so teardown shutdown cannot queue spurious hcd_disconnect_work.",
+      "parentUuid": "5300885a_af9820c4",
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd31da5_475f78fd",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "[Nit] Use acquire/release ordering when publishing `dev-\u003emgmt_channel`.\n\n`dev-\u003echannel_map[]` now uses `smp_store_release()` / `smp_load_acquire()`, but `mausb_create_madev()` inserts `dev` onto `mss.madev_list` before `mausb_init_ip_ctx(\u0026dev-\u003emgmt_channel, ...)` stores `*ip_ctx \u003d ctx` here (`hpal.c:888`), while `mausb_send_mgmt_msg()` (`hpal.c:351`) and `mausb_socket_disconnect_event()` (`hpal.c:557`) read `dev-\u003emgmt_channel` on `dev-\u003eworkq` with plain loads. On weakly-ordered architectures (e.g., arm64), `dev-\u003eworkq` can observe `dev-\u003emgmt_channel !\u003d NULL` before `spin_lock_init(\u0026ctx-\u003elock)` and `ctx-\u003eclosing \u003d false` (lines 318-319) are visible.\n\nSuggested fix: pair `smp_store_release(ip_ctx, ctx)` here with `smp_load_acquire(\u0026dev-\u003emgmt_channel)` in `mausb_send_mgmt_msg()` (`hpal.c:351`) and `mausb_socket_disconnect_event()` (`hpal.c:557`, `564`).",
       "isAi": true,
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fa7e82_d4aaa5a8",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:42:24Z",
+      "side": 1,
+      "message": "Done in PS3: switched *ip_ctx \u003d ctx in mausb_init_ip_ctx() to smp_store_release(ip_ctx, ctx) paired with smp_load_acquire(\u0026dev-\u003emgmt_channel) in mausb_send_mgmt_msg() and mausb_socket_disconnect_event() (single load + WRITE_ONCE NULL clear).",
+      "parentUuid": "3cd31da5_475f78fd",
       "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

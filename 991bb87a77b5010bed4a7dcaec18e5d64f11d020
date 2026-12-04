@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282e2554_652d10ad",
+        "filename": "drivers/usb/host/mausb/hpal_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:05:25Z",
+      "side": 1,
+      "message": "[Critical] Early return strands the URB when `event-\u003edata.transfer_eot` is set.\n\nReturning early on `!common_hdr || common_hdr-\u003elength \u003c MAUSB_TRANSFER_HDR_SIZE` skips the `if (event-\u003edata.transfer_eot)` completion block at lines 73-80. When `dl-mausb` enqueues a response with `transfer_eot` set (`data_in.c:334-341`), it immediately deletes its transfer state and will never send another completion event for that URB, leaving the URB stuck in `mhcd-\u003emausb_urbs` until the USB class driver times out/unlinks or the device disconnects. (In contrast, isoch IN completes URBs via a separate `MAUSB_EVENT_TYPE_URB_COMPLETE` event, so `mausb_receive_isoch_in_data()` returning early is fine.)\n\nSuggested fix: Before returning on this error path, if `event-\u003edata.transfer_eot` is set, call `mausb_complete_request(urb, 0, -EPROTO);`.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1678ad31_d6038865",
+        "filename": "drivers/usb/host/mausb/hpal_events.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:05:25Z",
+      "side": 1,
+      "message": "[Nit] Unratelimited `dev_err()` in `mausb_handle_receive_event()` defeats the new `dev_err_ratelimited()` calls.\n\nThe new/updated length rejections here and at lines 42 and 71 use `dev_err_ratelimited()` and return `-EINVAL` without tearing down the socket. However, their caller `mausb_handle_receive_event()` (`drivers/usb/host/mausb/hpal.c:1668-1670`) immediately emits an unratelimited `dev_err(mausb_host_dev.this_device, \"Failed to enqueue, status\u003d%d\", status)` on every rejected packet, so a remote peer sending 12-byte data/isoch packets or `\u003e MAUSB_MAX_MGMT_SIZE` management packets can still flood dmesg at wire rate (similarly, `dev_warn` for unknown types at `hpal_events.c:101` is unratelimited).\n\nSuggested fix: Switch `hpal.c:1669` to `dev_err_ratelimited()` (and `hpal_events.c:101` to `dev_warn_ratelimited()`).",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c9455e_6306180c",
+        "filename": "drivers/usb/host/mausb/hpal_events.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:05:25Z",
+      "side": 1,
+      "message": "[Critical] `hdr-\u003etype` vs `hdr-\u003edata.t_flags` mismatch bypasses `mausb_isoch_hdr_min_len()` on ingress.\n\n`mausb_msg_received_event()` (lines 96-99) selects between the 20-byte check here (`MAUSB_TRANSFER_HDR_SIZE`) and the 20/28-byte check in `mausb_isoch_msg_received_event()` (`mausb_isoch_hdr_min_len(hdr)`) based on `hdr-\u003etype`. However, `event-\u003edata.transfer_type` (lines 49 and 78) and downstream routing in both `dl-mausb` (`data_common.c:165`, `mausb_isoch_transfer(hdr)`) and `mausb_receive_data_msg()` (`hpal.c:1470`, `mausb_isoch_data_event(event)`) dispatch on `hdr-\u003edata.t_flags`.\n\nA remote peer can send a 20-byte `MA_USB_HDR_TYPE_DATA_RESP(TRANSFER)` packet with `MA_USB_HDR_FLAGS_TIMESTAMP` set and `t_flags \u003d\u003d MA_USB_DATA_TFLAGS_TRANSFER_TYPE_ISOCH`. It passes this check, reaches `dl-mausb`\u0027s `mausb_process_isoch_in_resp()`, and can prematurely complete/drop active in-flight isoch transfers with zero data written before `mausb_receive_isoch_in_data()` (`hpal_data.c:415-421`) finally drops the packet.\n\nSuggested fix: Reject mismatched `hdr-\u003etype` and `t_flags` on ingress — reject `mausb_isoch_transfer(hdr)` in `mausb_data_msg_received_event()` and `!mausb_isoch_transfer(hdr)` in `mausb_isoch_msg_received_event()` (freeing `hdr` and returning `-EINVAL`).",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b080c181_118ad0a2",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:05:25Z",
+      "side": 1,
+      "message": "[Critical] Short UDP datagrams (1-11 bytes) bypass the new length check and livelock `recv_workq`.\n\nRight above the new `left \u003c sizeof(common_hdr)` check, lines 209-211 return `-EAGAIN` whenever `kernel_recvmsg(..., MSG_PEEK)` returns fewer than 12 bytes. On `MAUSB_ISOCH_CHANNEL` (`SOCK_DGRAM` / `ip_ctx-\u003eudp`), a 1-11 byte datagram is already a complete packet, and `MSG_PEEK` leaves the skb at the head of the receive queue (`net/ipv4/udp.c`). `__mausb_ip_recv_work()` (lines 267-270) then immediately re-queues `recv_work`, peeking the exact same datagram forever in a 100% CPU tight loop without ever reaching line 215 or disconnecting.\n\nSuggested fix: When `ip_ctx-\u003eudp` is set and `(unsigned int)status \u003c sizeof(ip_ctx-\u003erecv_ctx.common_hdr)`, reject the packet via the same invalid-packet teardown path as lines 215-226 (or dequeue and drop the truncated datagram) rather than returning `-EAGAIN`.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6177f7a_f49423d7",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:05:25Z",
+      "side": 1,
+      "message": "[Nit] Use `__mausb_ip_recv_ctx_free()` instead of `__mausb_ip_recv_ctx_clear()`.\n\nIf an earlier `__mausb_ip_recv()` call returned `-EAGAIN` at line 194 after allocating `ip_ctx-\u003erecv_ctx.buffer` at line 229, `recv_ctx.buffer` is still non-NULL on the next invocation (where local `bool peek` resets to `true`). Calling `__mausb_ip_recv_ctx_clear()` here drops the pointer without freeing it before `mausb_destroy_ip_ctx()` (line 358) can clean it up. Calling `__mausb_ip_recv_ctx_free(\u0026ip_ctx-\u003erecv_ctx)` matches the error path at line 199 and avoids leaking the buffer.",
+      "isAi": true,
+      "revId": "991bb87a77b5010bed4a7dcaec18e5d64f11d020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -281,7 +281,8 @@ static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 {
 	struct vm_area_struct *vma;
 	unsigned long start, end;
-	int npages, array_size;
+	unsigned long npages;
+	size_t array_size;
 	struct page **pages;
 	struct sg_table *sgt;
 	int ret = -ENOMEM;
@@ -314,7 +315,7 @@ static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 	flags = FOLL_WRITE | FOLL_FORCE | FOLL_LONGTERM;
 	nr = pin_user_pages_fast(start & PAGE_MASK, npages,
 				 flags, pages);
-	if (nr < npages)
+	if (nr < 0 || (unsigned long)nr < npages)
 		goto error;
 
 	attach->pages = pages;

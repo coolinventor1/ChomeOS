@@ -261,10 +261,11 @@ static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 {
 	struct vm_area_struct *vma;
 	unsigned long start, end;
-	int npages, array_size;
+	unsigned long npages;
+	size_t array_size;
 	struct page **pages;
 	struct sg_table *sgt;
-	int nr = 0;
+	long nr = 0;
 	int ret = -ENOMEM;
 
 	start = (unsigned long)attach->userptr;
@@ -323,7 +324,7 @@ static int ipu_psys_get_userpages(struct ipu_dma_buf_attach *attach)
 		nr = get_user_pages(start & PAGE_MASK, npages,
 				    FOLL_WRITE,
 				    pages, NULL);
-		if (nr < npages)
+		if (nr < 0 || (unsigned long)nr < npages)
 			goto error_up_read;
 	}
 	mmap_read_unlock(current->mm);

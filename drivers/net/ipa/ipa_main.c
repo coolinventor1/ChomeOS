@@ -922,7 +922,7 @@ err_power_exit:
 	return ret;
 }
 
-static int ipa_remove(struct platform_device *pdev)
+static void ipa_remove(struct platform_device *pdev)
 {
 	struct ipa *ipa = dev_get_drvdata(&pdev->dev);
 	struct ipa_power *power = ipa->power;
@@ -945,8 +945,16 @@ static int ipa_remove(struct platform_device *pdev)
 			usleep_range(USEC_PER_MSEC, 2 * USEC_PER_MSEC);
 			ret = ipa_modem_stop(ipa);
 		}
-		if (ret)
-			return ret;
+		if (ret) {
+			/*
+			 * Continuing teardown after failing to stop the modem
+			 * could crash, so leave the remaining resources allocated.
+			 */
+			dev_err(dev, "Failed to stop modem (%pe), leaking resources\n",
+				ERR_PTR(ret));
+			pm_runtime_put_noidle(dev);
+			return;
+		}
 
 		ipa_teardown(ipa);
 	}
@@ -964,6 +972,7 @@ out_power_put:
 	ipa_power_exit(power);
 
 	dev_info(dev, "IPA driver removed");
+<<<<<<< HEAD   (d122701f36d033afff76d06429a4fefd099a0b77 BACKPORT: ASoC: SOF: ipc3-control: Fix heap overflow in byte)
 
 	return 0;
 }
@@ -975,6 +984,18 @@ static void ipa_shutdown(struct platform_device *pdev)
 	ret = ipa_remove(pdev);
 	if (ret)
 		dev_err(&pdev->dev, "shutdown: remove returned %d\n", ret);
+||||||| BASE   (0996e0926f6b4d6123e1b94407d726bc9810248e Linux 5.15.220)
+}
+
+static void ipa_shutdown(struct platform_device *pdev)
+{
+	int ret;
+
+	ret = ipa_remove(pdev);
+	if (ret)
+		dev_err(&pdev->dev, "shutdown: remove returned %d\n", ret);
+=======
+>>>>>>> BRANCH (0248c33e835ecbec3a591f93fdaae53f7b90a4d6 Linux 5.15.221)
 }
 
 static const struct attribute_group *ipa_attribute_groups[] = {
@@ -987,8 +1008,8 @@ static const struct attribute_group *ipa_attribute_groups[] = {
 
 static struct platform_driver ipa_driver = {
 	.probe		= ipa_probe,
-	.remove		= ipa_remove,
-	.shutdown	= ipa_shutdown,
+	.remove_new	= ipa_remove,
+	.shutdown	= ipa_remove,
 	.driver	= {
 		.name		= "ipa",
 		.pm		= &ipa_pm_ops,

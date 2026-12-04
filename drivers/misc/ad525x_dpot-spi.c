@@ -93,6 +93,11 @@ static int ad_dpot_spi_probe(struct spi_device *spi)
 static void ad_dpot_spi_remove(struct spi_device *spi)
 {
 	ad_dpot_remove(&spi->dev);
+<<<<<<< HEAD   (d122701f36d033afff76d06429a4fefd099a0b77 BACKPORT: ASoC: SOF: ipc3-control: Fix heap overflow in byte)
+||||||| BASE   (0996e0926f6b4d6123e1b94407d726bc9810248e Linux 5.15.220)
+=======
+	return 0;
+>>>>>>> BRANCH (0248c33e835ecbec3a591f93fdaae53f7b90a4d6 Linux 5.15.221)
 }
 
 static const struct spi_device_id ad_dpot_spi_id[] = {
@@ -131,6 +136,7 @@ MODULE_DEVICE_TABLE(spi, ad_dpot_spi_id);
 static struct spi_driver ad_dpot_spi_driver = {
 	.driver = {
 		.name	= "ad_dpot",
+		.dev_groups = ad_dpot_groups,
 	},
 	.probe		= ad_dpot_spi_probe,
 	.remove		= ad_dpot_spi_remove,

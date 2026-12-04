@@ -522,6 +522,11 @@ mt76s_tx_queue_skb(struct mt76_dev *dev, struct mt76_queue *q,
 	struct ieee80211_tx_status status = {
 		.sta = sta,
 	};
+<<<<<<< HEAD   (d122701f36d033afff76d06429a4fefd099a0b77 BACKPORT: ASoC: SOF: ipc3-control: Fix heap overflow in byte)
+||||||| BASE   (0996e0926f6b4d6123e1b94407d726bc9810248e Linux 5.15.220)
+=======
+
+>>>>>>> BRANCH (0248c33e835ecbec3a591f93fdaae53f7b90a4d6 Linux 5.15.221)
 	struct mt76_tx_info tx_info = {
 		.skb = skb,
 	};
@@ -533,8 +538,13 @@ mt76s_tx_queue_skb(struct mt76_dev *dev, struct mt76_queue *q,
 
 	skb->prev = skb->next = NULL;
 	err = dev->drv->tx_prepare_skb(dev, NULL, qid, wcid, sta, &tx_info);
+<<<<<<< HEAD   (d122701f36d033afff76d06429a4fefd099a0b77 BACKPORT: ASoC: SOF: ipc3-control: Fix heap overflow in byte)
 	if (err < 0)
 	{
+||||||| BASE   (0996e0926f6b4d6123e1b94407d726bc9810248e Linux 5.15.220)
+=======
+	if (err < 0) {
+>>>>>>> BRANCH (0248c33e835ecbec3a591f93fdaae53f7b90a4d6 Linux 5.15.221)
 		status.skb = tx_info.skb;
 		spin_lock_bh(&dev->rx_lock);
 		ieee80211_tx_status_ext(dev->hw, &status);

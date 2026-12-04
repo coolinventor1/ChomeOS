@@ -34,8 +34,14 @@
 &pci_rootport {
 	wifi@0,0 {
 		compatible = "qcom,ath10k";
+<<<<<<< HEAD   (d122701f36d033afff76d06429a4fefd099a0b77 BACKPORT: ASoC: SOF: ipc3-control: Fix heap overflow in byte)
 		reg = <0x00010000 0x0 0x00000000 0x0 0x00000000>,
 		      <0x03010010 0x0 0x00000000 0x0 0x00200000>;
+||||||| BASE   (0996e0926f6b4d6123e1b94407d726bc9810248e Linux 5.15.220)
+=======
+		reg = <0x00000000 0x0 0x00000000 0x0 0x00000000>,
+		      <0x03000010 0x0 0x00000000 0x0 0x00200000>;
+>>>>>>> BRANCH (0248c33e835ecbec3a591f93fdaae53f7b90a4d6 Linux 5.15.221)
 		qcom,ath10k-calibration-variant = "GO_DUMO";
 	};
 };

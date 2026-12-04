@@ -4,6 +4,7 @@
 
 #include <linux/bitops.h>
 #include <linux/clk-provider.h>
+#include <linux/debugfs.h>
 #include <linux/dma-mapping.h>
 #include <linux/errno.h>
 #include <linux/interrupt.h>
@@ -14,6 +15,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/ratelimit.h>
+#include <linux/seq_file.h>
 #include <linux/workqueue.h>
 #include <linux/mailbox_client.h>
 #include <linux/mailbox_controller.h>
@@ -73,6 +75,7 @@
 /* GCE thread dump */
 #define CMDQ_DUMP_MAX_TASKS		8
 #define CMDQ_DUMP_AUTO_INSTS		33	/* window around PC in dmesg */
+#define CMDQ_DUMP_DEBUGFS_INSTS		1024	/* per thread in debugfs */
 #define CMDQ_DUMP_NAME_LEN		32
 #define CMDQ_DUMP_LINE_LEN		256
 #define CMDQ_DUMP_RATELIMIT_INTERVAL	(5 * HZ)
@@ -186,8 +189,12 @@ EXPORT_SYMBOL(cmdq_addr_need_offset);
  * for mbox_flush(), its registers and the instructions around its PC are
  * copied under the channel lock and printed from a worker. Instructions
  * are printed as raw 64-bit values. The GCE is never powered up for a dump.
+ *
+ * With CONFIG_DEBUG_FS, cmdq/<gce>/{summary,dump} dump the threads
+ * on demand, with whole packets instead of a window around PC.
  */
 enum cmdq_dump_reason {
+	CMDQ_DUMP_DEBUGFS,
 	CMDQ_DUMP_ERROR,
 	CMDQ_DUMP_FLUSH_TIMEOUT,
 };
@@ -245,18 +252,27 @@ struct cmdq_dump {
 	struct ratelimit_state	rs;
 	atomic_t		dropped;
 	struct cmdq_dump_snap	*snap;
+#ifdef CONFIG_DEBUG_FS
+	struct dentry		*dir;
+#endif
 };
 
-/* Print one line of a dump to the kernel log */
-static __printf(2, 3) void cmdq_dump_out(struct cmdq *cmdq, const char *fmt, ...)
+/* Print one line of a dump to debugfs if @s is set, or to the kernel log */
+static __printf(3, 4) void cmdq_dump_out(struct cmdq *cmdq, struct seq_file *s,
+					 const char *fmt, ...)
 {
 	struct va_format vaf;
 	va_list args;
 
 	va_start(args, fmt);
-	vaf.fmt = fmt;
-	vaf.va = &args;
-	dev_info(cmdq->mbox.dev, "%pV\n", &vaf);
+	if (s) {
+		seq_vprintf(s, fmt, args);
+		seq_putc(s, '\n');
+	} else {
+		vaf.fmt = fmt;
+		vaf.va = &args;
+		dev_info(cmdq->mbox.dev, "%pV\n", &vaf);
+	}
 	va_end(args);
 }
 
@@ -331,12 +347,14 @@ static void cmdq_dump_pick(struct cmdq_dump_task *t, u32 total, u32 max,
 }
 
 /*
- * Copy @thread into @snap: the instructions around PC of the task that PC
- * is in, or the head and tail of the first task if PC is in none of them.
+ * Copy @thread into @snap: with @full, the instructions of all tasks up to
+ * snap->inst_max, otherwise only the ones around PC of the task that PC is
+ * in, or the head and tail of the first task if PC is in none of them.
  * Caller holds thread->chan->lock, and keeps the GCE powered if @powered.
  */
 static void cmdq_dump_snapshot(struct cmdq *cmdq, struct cmdq_thread *thread,
-			       struct cmdq_dump_snap *snap, bool powered)
+			       struct cmdq_dump_snap *snap, bool powered,
+			       bool full)
 {
 	struct cmdq_dump_brief *thr = &snap->thr;
 	struct cmdq_task *task;
@@ -385,8 +403,9 @@ static void cmdq_dump_snapshot(struct cmdq *cmdq, struct cmdq_thread *thread,
 		/* cmd_buf_size may exceed buf_size, see cmdq_pkt_append_command() */
 		if (va)
 			total = min(pkt->cmd_buf_size, pkt->buf_size) / CMDQ_INST_SIZE;
-		if (i++ == target)
+		if (full || i == target)
 			max = snap->inst_max - snap->inst_nr;
+		i++;
 		cmdq_dump_pick(t, total, max, thr->regs_valid, pc);
 
 		t->inst_first = snap->inst_nr;
@@ -473,7 +492,7 @@ static void cmdq_dump_format_brief(struct cmdq *cmdq,
 	}
 }
 
-static void cmdq_dump_print_task(struct cmdq *cmdq,
+static void cmdq_dump_print_task(struct cmdq *cmdq, struct seq_file *s,
 				 const struct cmdq_dump_snap *snap, u32 i,
 				 dma_addr_t pc, bool *pc_found)
 {
@@ -483,7 +502,7 @@ static void cmdq_dump_print_task(struct cmdq *cmdq,
 	u32 idx = snap->thr.idx;
 	u32 j, n, next = 0;
 
-	cmdq_dump_out(cmdq, "thr%u: task[%u] pa:%pad size:%zu inst:%u%s",
+	cmdq_dump_out(cmdq, s, "thr%u: task[%u] pa:%pad size:%zu inst:%u%s",
 		      idx, i, &t->pa, t->size, total, t->loop ? " loop" : "");
 
 	for (j = 0; j < t->head_nr + t->win_nr; j++) {
@@ -492,23 +511,23 @@ static void cmdq_dump_print_task(struct cmdq *cmdq,
 
 		n = j < t->head_nr ? j : t->win_first + j - t->head_nr;
 		if (n > next)
-			cmdq_dump_out(cmdq, "thr%u:   ... %u inst not shown",
+			cmdq_dump_out(cmdq, s, "thr%u:   ... %u inst not shown",
 				      idx, n - next);
 
 		pa = t->pa + (dma_addr_t)n * CMDQ_INST_SIZE;
 		cur = snap->thr.regs_valid && pa == pc;
 		*pc_found |= cur;
-		cmdq_dump_out(cmdq, "thr%u: %s[%03u] pa:%pad inst:%#018llx",
+		cmdq_dump_out(cmdq, s, "thr%u: %s[%03u] pa:%pad inst:%#018llx",
 			      idx, cur ? ">>" : "  ", n, &pa, inst[j]);
 		next = n + 1;
 	}
 
 	if (j && total > next)
-		cmdq_dump_out(cmdq, "thr%u:   ... %u inst not shown",
+		cmdq_dump_out(cmdq, s, "thr%u:   ... %u inst not shown",
 			      idx, total - next);
 }
 
-static void cmdq_dump_print_snap(struct cmdq *cmdq,
+static void cmdq_dump_print_snap(struct cmdq *cmdq, struct seq_file *s,
 				 const struct cmdq_dump_snap *snap)
 {
 	const struct cmdq_dump_brief *thr = &snap->thr;
@@ -519,12 +538,17 @@ static void cmdq_dump_print_snap(struct cmdq *cmdq,
 	u32 i;
 
 	switch (snap->reason) {
+	case CMDQ_DUMP_DEBUGFS:
+		cmdq_dump_out(cmdq, s, "thr%u: ===== dump begin: debugfs =====",
+			      idx);
+		break;
 	case CMDQ_DUMP_ERROR:
-		cmdq_dump_out(cmdq, "thr%u: ===== dump begin: instruction error irq_flag:%#x =====",
+		cmdq_dump_out(cmdq, s,
+			      "thr%u: ===== dump begin: instruction error irq_flag:%#x =====",
 			      idx, snap->reason_arg);
 		break;
 	case CMDQ_DUMP_FLUSH_TIMEOUT:
-		cmdq_dump_out(cmdq, "thr%u: ===== dump begin: flush timeout =====",
+		cmdq_dump_out(cmdq, s, "thr%u: ===== dump begin: flush timeout =====",
 			      idx);
 		break;
 	}
@@ -532,36 +556,36 @@ static void cmdq_dump_print_snap(struct cmdq *cmdq,
 	line = kmalloc(CMDQ_DUMP_LINE_LEN, GFP_KERNEL);
 	if (line) {
 		cmdq_dump_format_brief(cmdq, thr, line, CMDQ_DUMP_LINE_LEN);
-		cmdq_dump_out(cmdq, "thr%u: %s", idx, line);
+		cmdq_dump_out(cmdq, s, "thr%u: %s", idx, line);
 	}
-	cmdq_dump_out(cmdq, "thr%u: shift:%u mminfra_offset:%pad",
+	cmdq_dump_out(cmdq, s, "thr%u: shift:%u mminfra_offset:%pad",
 		      idx, cmdq->pdata->shift, &cmdq->pdata->mminfra_offset);
 
 	if (thr->regs_valid)
 		pc = cmdq_reg_revert_addr(thr->regs.pc, cmdq->pdata);
 
 	for (i = 0; i < snap->task_nr; i++)
-		cmdq_dump_print_task(cmdq, snap, i, pc, &pc_found);
+		cmdq_dump_print_task(cmdq, s, snap, i, pc, &pc_found);
 
 	if (snap->task_nr < thr->task_nr)
-		cmdq_dump_out(cmdq, "thr%u: %u more task(s) not shown",
+		cmdq_dump_out(cmdq, s, "thr%u: %u more task(s) not shown",
 			      idx, thr->task_nr - snap->task_nr);
 	if (thr->regs_valid && thr->task_nr && !pc_found)
-		cmdq_dump_out(cmdq, "thr%u: pc is not on any shown instruction",
+		cmdq_dump_out(cmdq, s, "thr%u: pc is not on any shown instruction",
 			      idx);
 
 	for (i = 0; line && i < snap->other_nr; i++) {
 		cmdq_dump_format_brief(cmdq, &snap->other[i], line,
 				       CMDQ_DUMP_LINE_LEN);
-		cmdq_dump_out(cmdq, "thr%u: other thr%u %s",
+		cmdq_dump_out(cmdq, s, "thr%u: other thr%u %s",
 			      idx, snap->other[i].idx, line);
 	}
 
 	if (snap->dropped)
-		cmdq_dump_out(cmdq, "thr%u: %u dump(s) dropped before this one",
+		cmdq_dump_out(cmdq, s, "thr%u: %u dump(s) dropped before this one",
 			      idx, snap->dropped);
 
-	cmdq_dump_out(cmdq, "thr%u: ===== dump end =====", idx);
+	cmdq_dump_out(cmdq, s, "thr%u: ===== dump end =====", idx);
 	kfree(line);
 }
 
@@ -569,7 +593,7 @@ static void cmdq_dump_work_fn(struct work_struct *work)
 {
 	struct cmdq_dump *dump = container_of(work, struct cmdq_dump, work);
 
-	cmdq_dump_print_snap(dump->cmdq, dump->snap);
+	cmdq_dump_print_snap(dump->cmdq, NULL, dump->snap);
 	clear_bit_unlock(CMDQ_DUMP_SNAP_BUSY, &dump->flags);
 }
 
@@ -604,7 +628,7 @@ static void cmdq_dump_auto(struct cmdq *cmdq, struct cmdq_thread *thread,
 	snap->dropped = atomic_xchg(&dump->dropped, 0);
 
 	powered = cmdq_dump_pm_get(cmdq);
-	cmdq_dump_snapshot(cmdq, thread, snap, powered);
+	cmdq_dump_snapshot(cmdq, thread, snap, powered, false);
 	cmdq_dump_collect_others(cmdq, thread, snap, powered);
 	if (powered)
 		cmdq_dump_pm_put(cmdq);
@@ -654,6 +678,162 @@ static void cmdq_dump_init(struct cmdq *cmdq)
 
 	cmdq->dump = dump;
 }
+
+#ifdef CONFIG_DEBUG_FS
+static struct dentry *cmdq_dbg_root;
+
+static struct cmdq_dump_snap *cmdq_dbg_snap_alloc(void)
+{
+	struct cmdq_dump_snap *snap;
+
+	snap = kvzalloc(struct_size(snap, inst, CMDQ_DUMP_DEBUGFS_INSTS),
+			GFP_KERNEL);
+	if (snap)
+		snap->inst_max = CMDQ_DUMP_DEBUGFS_INSTS;
+
+	return snap;
+}
+
+/* Returns false if @thread is idle */
+static bool cmdq_dbg_snapshot(struct cmdq *cmdq, struct cmdq_thread *thread,
+			      struct cmdq_dump_snap *snap, bool powered)
+{
+	unsigned long flags;
+	bool busy;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+	busy = !list_empty(&thread->task_busy_list);
+	if (busy) {
+		snap->reason = CMDQ_DUMP_DEBUGFS;
+		cmdq_dump_snapshot(cmdq, thread, snap, powered, true);
+	}
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+
+	return busy;
+}
+
+static int cmdq_dbg_summary_show(struct seq_file *s, void *unused)
+{
+	struct cmdq *cmdq = s->private;
+	bool powered;
+	char *line;
+	u32 i;
+
+	line = kmalloc(CMDQ_DUMP_LINE_LEN, GFP_KERNEL);
+	if (!line)
+		return -ENOMEM;
+
+	seq_printf(s, "threads:%u shift:%u mminfra_offset:%pad dropped:%d\n",
+		   cmdq->pdata->thread_nr, cmdq->pdata->shift,
+		   &cmdq->pdata->mminfra_offset,
+		   atomic_read(&cmdq->dump->dropped));
+
+	powered = cmdq_dump_pm_get(cmdq);
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		struct cmdq_thread *thread = &cmdq->thread[i];
+		struct cmdq_dump_brief b = { .idx = i, .list_read = true };
+		unsigned long flags;
+
+		if (!thread->chan)
+			continue;
+
+		spin_lock_irqsave(&thread->chan->lock, flags);
+		b.task_nr = list_count_nodes(&thread->task_busy_list);
+		cmdq_dump_client_name(thread, b.client, sizeof(b.client));
+		spin_unlock_irqrestore(&thread->chan->lock, flags);
+
+		if (CMDQ_IS_SECURE_THREAD(i, cmdq)) {
+			seq_printf(s, "thr%u: client:%s secure, not dumped\n",
+				   i, b.client);
+			continue;
+		}
+
+		if (b.task_nr && powered) {
+			cmdq_dump_read_regs(thread, &b.regs);
+			b.regs_valid = true;
+		}
+		cmdq_dump_format_brief(cmdq, &b, line, CMDQ_DUMP_LINE_LEN);
+		seq_printf(s, "thr%u: %s\n", i, line);
+	}
+	if (powered)
+		cmdq_dump_pm_put(cmdq);
+
+	kfree(line);
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(cmdq_dbg_summary);
+
+static int cmdq_dbg_dump_show(struct seq_file *s, void *unused)
+{
+	struct cmdq *cmdq = s->private;
+	struct cmdq_dump_snap *snap;
+	u32 i, busy = 0;
+	bool powered;
+
+	snap = cmdq_dbg_snap_alloc();
+	if (!snap)
+		return -ENOMEM;
+
+	powered = cmdq_dump_pm_get(cmdq);
+	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
+		struct cmdq_thread *thread = &cmdq->thread[i];
+
+		if (!thread->chan || CMDQ_IS_SECURE_THREAD(i, cmdq))
+			continue;
+
+		if (cmdq_dbg_snapshot(cmdq, thread, snap, powered)) {
+			cmdq_dump_print_snap(cmdq, s, snap);
+			busy++;
+		}
+	}
+	if (powered)
+		cmdq_dump_pm_put(cmdq);
+
+	if (!busy)
+		seq_puts(s, "no busy thread\n");
+
+	kvfree(snap);
+	return 0;
+}
+DEFINE_SHOW_ATTRIBUTE(cmdq_dbg_dump);
+
+/* Called last in probe, so the files only appear once the GCE is set up */
+static void cmdq_dump_debugfs_init(struct cmdq *cmdq)
+{
+	struct cmdq_dump *dump = cmdq->dump;
+	struct device *dev = cmdq->mbox.dev;
+
+	if (!dump)
+		return;
+
+	dump->dir = debugfs_create_dir(dev_name(dev), cmdq_dbg_root);
+	debugfs_create_file("summary", 0444, dump->dir, cmdq,
+			    &cmdq_dbg_summary_fops);
+	debugfs_create_file("dump", 0444, dump->dir, cmdq, &cmdq_dbg_dump_fops);
+}
+
+/* Waits for the readers, so it must run before the clocks are turned off */
+static void cmdq_dump_debugfs_exit(struct cmdq *cmdq)
+{
+	if (cmdq->dump)
+		debugfs_remove_recursive(cmdq->dump->dir);
+}
+
+static void cmdq_debugfs_root_init(void)
+{
+	cmdq_dbg_root = debugfs_create_dir("cmdq", NULL);
+}
+
+static void cmdq_debugfs_root_exit(void)
+{
+	debugfs_remove_recursive(cmdq_dbg_root);
+}
+#else
+static inline void cmdq_dump_debugfs_init(struct cmdq *cmdq) {}
+static inline void cmdq_dump_debugfs_exit(struct cmdq *cmdq) {}
+static inline void cmdq_debugfs_root_init(void) {}
+static inline void cmdq_debugfs_root_exit(void) {}
+#endif /* CONFIG_DEBUG_FS */
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
@@ -924,6 +1104,8 @@ static int cmdq_resume(struct device *dev)
 
 static int cmdq_remove(struct platform_device *pdev)
 {
+	cmdq_dump_debugfs_exit(platform_get_drvdata(pdev));
+
 	if (!IS_ENABLED(CONFIG_PM))
 		cmdq_runtime_suspend(&pdev->dev);
 
@@ -1328,6 +1510,8 @@ static int cmdq_probe(struct platform_device *pdev)
 		}
 	}
 
+	cmdq_dump_debugfs_init(cmdq);
+
 	return 0;
 }
 
@@ -1443,12 +1627,20 @@ static struct platform_driver cmdq_drv = {
 
 static int __init cmdq_drv_init(void)
 {
-	return platform_driver_register(&cmdq_drv);
+	int ret;
+
+	cmdq_debugfs_root_init();
+	ret = platform_driver_register(&cmdq_drv);
+	if (ret)
+		cmdq_debugfs_root_exit();
+
+	return ret;
 }
 
 static void __exit cmdq_drv_exit(void)
 {
 	platform_driver_unregister(&cmdq_drv);
+	cmdq_debugfs_root_exit();
 }
 
 subsys_initcall(cmdq_drv_init);

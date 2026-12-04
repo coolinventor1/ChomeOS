@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6414e584_06e24baa",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:15:26Z",
+      "side": 1,
+      "message": "[Nit] Document the caller serialization invariant for `mausb_ip_get_socket()` / `mausb_ip_send()`.\n\n`mausb_ip_get_socket()` returns a raw `struct socket *` without taking a reference after releasing `ip_ctx-\u003elock`. That is safe for current callers only because `mausb_ip_send()` and `mausb_destroy_ip_ctx()` are both serialized on the single-threaded ordered `dev-\u003eworkq`, and `__mausb_ip_recv()` runs on `recv_workq` which is flushed before `sock_release()` (lines 341-345). Since `mausb_ip_send()` and `mausb_destroy_ip_ctx()` are non-static APIs in `ip_link.h`, adding a brief comment noting that callers must externally serialize sends against teardown will help prevent future callers from reintroducing a UAF.",
+      "isAi": true,
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b4741f_48968e07",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:15:26Z",
+      "side": 1,
+      "message": "[Critical] Check `mausb_ip_is_closing(ip_ctx)` inside the `__mausb_ip_recv()` loop to avoid hanging UDP (`isoch`) teardown.\n\n`__mausb_ip_recv_work()` checks `mausb_ip_is_closing(ip_ctx)` only before and after `__mausb_ip_recv()` (lines 250, 255), while this `while (true)` loop only exits on `status \u003c\u003d 0` (including `-EAGAIN`) or a short peek (`\u003c 12` bytes).\n\nFor UDP sockets (`MAUSB_ISOCH_CHANNEL`, `ip_ctx-\u003eudp \u003d\u003d true`), `kernel_sock_shutdown(..., SHUT_RDWR)` sets `RCV_SHUTDOWN`, but incoming UDP datagrams are still queued and drained by `udp_recvmsg()` without checking `RCV_SHUTDOWN`. Continuous valid \u003e\u003d12-byte UDP packets arriving faster than the 0.5 s `sk_rcvtimeo` (\u003e2 Hz) keep `kernel_recvmsg()` returning `\u003e 0` indefinitely, preventing `__mausb_ip_recv()` from returning and hanging `mausb_destroy_ip_ctx(dev-\u003eisoch_channel)` in `flush_workqueue(ip_ctx-\u003erecv_workq)` (line 341) on `dev-\u003eworkq`.\n\nSuggested fix: check `while (!mausb_ip_is_closing(ip_ctx))` here (and before invoking `fn_callback()` at line 231), calling `__mausb_ip_recv_ctx_free(\u0026ip_ctx-\u003erecv_ctx)` before returning so no partial or received buffer is leaked.",
+      "isAi": true,
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5300885a_af9820c4",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:15:26Z",
+      "side": 1,
+      "message": "[Critical] Guard teardown `MAUSB_LINK_RECV` callbacks with `mausb_ip_is_closing(ip_ctx)`.\n\n`__mausb_ip_connect()` (line 142) and `__mausb_ip_recv_work()` (lines 250, 255) check `mausb_ip_is_closing(ip_ctx)`, but `__mausb_ip_recv()` still invokes `ip_ctx-\u003efn_callback(..., MAUSB_LINK_RECV, ...)` unconditionally here (and on `-ENOMEM` at line 220).\n\nWhen `mgmt` is connected and a secondary channel (`ctrl`/`bulk`/`isoch`) fails to connect, `dev-\u003edev_connected \u003d\u003d 0`, `dev-\u003erefcount \u003d\u003d 1`, and `mausb_connect_callback()` queues only `dev-\u003esocket_disconnect_work` (`hpal.c:1570`). `mausb_socket_disconnect_event()` now calls `mausb_destroy_ip_ctx(dev-\u003emgmt_channel)` (`hpal.c:564`) before `kref_put(\u0026dev-\u003erefcount, ...)` (`hpal.c:590`). Inside `mausb_destroy_ip_ctx()`, `mausb_ip_disconnect()` calls `kernel_sock_shutdown(client_socket, SHUT_RDWR)` (line 369), waking `mgmt-\u003erecv_work` with `status \u003d\u003d 0`. Without a closing check, this fires `mausb_handle_receive_event()` (`hpal.c:1652-1657`), queuing `dev-\u003ehcd_disconnect_work` onto `dev-\u003eworkq` before `flush_workqueue(recv_workq)` returns. After `mausb_socket_disconnect_event()` drops `dev-\u003erefcount` from 1 to 0 (`hpal.c:590`), `mausb_delete_madev()` flushes `dev-\u003eworkq` (`hpal.c:672`) and executes `mausb_disconnect_ma_dev()` (`hpal.c:599-603`), which hits a second `kref_put()` on a zero refcount (`refcount_t: underflow; use-after-free`). Similarly, on HCD-initiated disconnect (`hcd.c:998-1011`), the shutdown EOF queues a spurious `hcd_disconnect_work`.\n\nSuggested fix: guard `ip_ctx-\u003efn_callback()` at lines 200 and 220 with `if (!mausb_ip_is_closing(ip_ctx))`, matching line 142.",
+      "isAi": true,
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd31da5_475f78fd",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T16:15:26Z",
+      "side": 1,
+      "message": "[Nit] Use acquire/release ordering when publishing `dev-\u003emgmt_channel`.\n\n`dev-\u003echannel_map[]` now uses `smp_store_release()` / `smp_load_acquire()`, but `mausb_create_madev()` inserts `dev` onto `mss.madev_list` before `mausb_init_ip_ctx(\u0026dev-\u003emgmt_channel, ...)` stores `*ip_ctx \u003d ctx` here (`hpal.c:888`), while `mausb_send_mgmt_msg()` (`hpal.c:351`) and `mausb_socket_disconnect_event()` (`hpal.c:557`) read `dev-\u003emgmt_channel` on `dev-\u003eworkq` with plain loads. On weakly-ordered architectures (e.g., arm64), `dev-\u003eworkq` can observe `dev-\u003emgmt_channel !\u003d NULL` before `spin_lock_init(\u0026ctx-\u003elock)` and `ctx-\u003eclosing \u003d false` (lines 318-319) are visible.\n\nSuggested fix: pair `smp_store_release(ip_ctx, ctx)` here with `smp_load_acquire(\u0026dev-\u003emgmt_channel)` in `mausb_send_mgmt_msg()` (`hpal.c:351`) and `mausb_socket_disconnect_event()` (`hpal.c:557`, `564`).",
+      "isAi": true,
+      "revId": "1240f65cd16d34a9e5fbcbab837afa168df29afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

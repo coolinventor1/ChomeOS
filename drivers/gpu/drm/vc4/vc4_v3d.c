@@ -9,6 +9,7 @@
 #include <linux/component.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/timer.h>
 
 #include "vc4_drv.h"
 #include "vc4_regs.h"
@@ -512,7 +513,22 @@ static void vc4_v3d_unbind(struct device *dev, struct device *master,
 	struct drm_device *drm = dev_get_drvdata(master);
 	struct vc4_dev *vc4 = to_vc4_dev(drm);
 
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	pm_runtime_disable(dev);
+
+=======
+	pm_runtime_disable(dev);
+
+	/* A straggler vc4_reset() re-enables the interrupt. */
+	timer_shutdown_sync(&vc4->hangcheck.timer);
+	cancel_work_sync(&vc4->hangcheck.reset_work);
+
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 	vc4_irq_uninstall(drm);
+
+	/* Flush rather than cancel, so queued completions release their jobs. */
+	flush_work(&vc4->job_done_work);
 
 	/* Disable the binner's overflow memory address, so the next
 	 * driver probe (if any) doesn't try to reuse our old

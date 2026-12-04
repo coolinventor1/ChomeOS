@@ -824,12 +824,18 @@ struct hid_driver {
 	void (*feature_mapping)(struct hid_device *hdev,
 			struct hid_field *field,
 			struct hid_usage *usage);
-#ifdef CONFIG_PM
+
 	int (*suspend)(struct hid_device *hdev, pm_message_t message);
 	int (*resume)(struct hid_device *hdev);
 	int (*reset_resume)(struct hid_device *hdev);
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 #endif
 	int (*reset)(struct hid_device *hdev);
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+#endif
+=======
+
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 /* private: */
 	struct device_driver driver;
 };
@@ -947,6 +953,8 @@ extern void hidinput_disconnect(struct hid_device *);
 
 int hid_set_field(struct hid_field *, unsigned, __s32);
 int hid_input_report(struct hid_device *, int type, u8 *, u32, int);
+int hid_safe_input_report(struct hid_device *hid, int type, u8 *data,
+			  size_t bufsize, u32 size, int interrupt);
 int hidinput_find_field(struct hid_device *hid, unsigned int type, unsigned int code, struct hid_field **field);
 struct hid_field *hidinput_get_led_field(struct hid_device *hid);
 unsigned int hidinput_count_leds(struct hid_device *hid);

@@ -273,18 +273,69 @@ static int acp_hw_init(void *handle)
 			goto failure;
 		}
 
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 		adev->acp.acp_res = kcalloc(3, sizeof(struct resource), GFP_KERNEL);
 		if (!adev->acp.acp_res) {
 			r = -ENOMEM;
 			goto failure;
 		}
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	adev->acp.acp_cell = kcalloc(ACP_DEVS, sizeof(struct mfd_cell),
+							GFP_KERNEL);
+=======
+	adev->acp.acp_cell = kcalloc(ACP_DEVS, sizeof(struct mfd_cell), GFP_KERNEL);
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 		i2s_pdata = kcalloc(1, sizeof(struct i2s_platform_data), GFP_KERNEL);
 		if (!i2s_pdata) {
 			r = -ENOMEM;
 			goto failure;
 		}
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	if (adev->acp.acp_cell == NULL) {
+		r = -ENOMEM;
+		goto failure;
+	}
+=======
+	if (!adev->acp.acp_cell) {
+		r = -ENOMEM;
+		goto failure;
+	}
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	adev->acp.acp_res = kcalloc(5, sizeof(struct resource), GFP_KERNEL);
+	if (adev->acp.acp_res == NULL) {
+		r = -ENOMEM;
+		goto failure;
+	}
+
+	i2s_pdata = kcalloc(3, sizeof(struct i2s_platform_data), GFP_KERNEL);
+	if (i2s_pdata == NULL) {
+		r = -ENOMEM;
+		goto failure;
+	}
+
+	switch (adev->asic_type) {
+	case CHIP_STONEY:
+=======
+	adev->acp.acp_res = kcalloc(5, sizeof(struct resource), GFP_KERNEL);
+	if (!adev->acp.acp_res) {
+		r = -ENOMEM;
+		goto failure;
+	}
+
+	i2s_pdata = kcalloc(3, sizeof(struct i2s_platform_data), GFP_KERNEL);
+	if (!i2s_pdata) {
+		r = -ENOMEM;
+		goto failure;
+	}
+
+	switch (adev->asic_type) {
+	case CHIP_STONEY:
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 		i2s_pdata[0].quirks = DW_I2S_QUIRK_COMP_REG_OFFSET |
 				      DW_I2S_QUIRK_16BIT_IDX_OVERRIDE;
 		i2s_pdata[0].cap = DWC_I2S_PLAY | DWC_I2S_RECORD;
@@ -405,11 +456,23 @@ static int acp_hw_init(void *handle)
 		adev->acp.acp_res[2].start = acp_base + ACP_I2S_CAP_REGS_START;
 		adev->acp.acp_res[2].end = acp_base + ACP_I2S_CAP_REGS_END;
 
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 		adev->acp.acp_res[3].name = "acp2x_dw_bt_i2s_play_cap";
 		adev->acp.acp_res[3].flags = IORESOURCE_MEM;
 		adev->acp.acp_res[3].start = acp_base + ACP_BT_PLAY_REGS_START;
 		adev->acp.acp_res[3].end = acp_base + ACP_BT_PLAY_REGS_END;
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	r = mfd_add_hotplug_devices(adev->acp.parent, adev->acp.acp_cell,
+								ACP_DEVS);
+	if (r)
+		goto failure;
+=======
+	r = mfd_add_hotplug_devices(adev->acp.parent, adev->acp.acp_cell, ACP_DEVS);
+	if (r)
+		goto failure;
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 		adev->acp.acp_res[4].name = "acp2x_dma_irq";
 		adev->acp.acp_res[4].flags = IORESOURCE_IRQ;
 		adev->acp.acp_res[4].start = amdgpu_irq_create_mapping(adev, 162);
@@ -448,6 +511,17 @@ static int acp_hw_init(void *handle)
 		if (r)
 			goto failure;
 	}
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	r = device_for_each_child(adev->acp.parent, &adev->acp.acp_genpd->gpd,
+				  acp_genpd_add_device);
+	if (r)
+		goto failure;
+=======
+	r = device_for_each_child(adev->acp.parent, &adev->acp.acp_genpd->gpd,
+				  acp_genpd_add_device);
+	if (r)
+		goto failure_remove_mfd;
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 
 	/* Assert Soft reset of ACP */
 	val = cgs_read_register(adev->acp.cgs_device, mmACP_SOFT_RESET);
@@ -464,7 +538,7 @@ static int acp_hw_init(void *handle)
 		if (--count == 0) {
 			dev_err(&adev->pdev->dev, "Failed to reset ACP\n");
 			r = -ETIMEDOUT;
-			goto failure;
+			goto failure_remove_mfd;
 		}
 		udelay(100);
 	}
@@ -482,7 +556,7 @@ static int acp_hw_init(void *handle)
 		if (--count == 0) {
 			dev_err(&adev->pdev->dev, "Failed to reset ACP\n");
 			r = -ETIMEDOUT;
-			goto failure;
+			goto failure_remove_mfd;
 		}
 		udelay(100);
 	}
@@ -491,6 +565,11 @@ static int acp_hw_init(void *handle)
 	val &= ~ACP_SOFT_RESET__SoftResetAud_MASK;
 	cgs_write_register(adev->acp.cgs_device, mmACP_SOFT_RESET, val);
 	return 0;
+
+failure_remove_mfd:
+	device_for_each_child(adev->acp.parent, NULL,
+			      acp_genpd_remove_device);
+	mfd_remove_devices(adev->acp.parent);
 
 failure:
 	kfree(i2s_pdata);

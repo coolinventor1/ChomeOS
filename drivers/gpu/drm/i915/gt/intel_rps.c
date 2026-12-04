@@ -1845,9 +1845,20 @@ static void rps_work(struct work_struct *work)
 	mutex_unlock(&rps->lock);
 
 out:
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 	spin_lock_irq(gt->irq_lock);
 	gen6_gt_pm_unmask_irq(gt, rps->pm_events);
 	spin_unlock_irq(gt->irq_lock);
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+	spin_lock_irq(&gt->irq_lock);
+	gen6_gt_pm_unmask_irq(gt, rps->pm_events);
+	spin_unlock_irq(&gt->irq_lock);
+=======
+	spin_lock_irq(&gt->irq_lock);
+	if (intel_rps_is_active(rps))
+		gen6_gt_pm_unmask_irq(gt, rps->pm_events);
+	spin_unlock_irq(&gt->irq_lock);
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 }
 
 void gen11_rps_irq_handler(struct intel_rps *rps, u32 pm_iir)

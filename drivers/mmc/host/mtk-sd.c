@@ -2951,6 +2951,7 @@ static int msdc_drv_remove(struct platform_device *pdev)
 
 	/* Remove the module first to ensure no new request could arrive */
 	mmc_remove_host(mmc);
+<<<<<<< HEAD   (6191ac2eec0488b2e1f1667f031fb39b61042b46 CHROMIUM: Merge tag 'v5.15.223' into chromeos-5.15)
 
 	/* Mark that remove has started - if timeout work fires after this, it's a bug */
 	spin_lock_irqsave(&host->timeout_lock, flags);
@@ -2969,6 +2970,10 @@ static int msdc_drv_remove(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, NULL);
 
+||||||| BASE   (792fbe1537d8daeca9bd1917e84078b5432aadc2 Linux 5.15.223)
+=======
+	cancel_delayed_work_sync(&host->req_timeout);
+>>>>>>> BRANCH (700e62ea909a70b9f72692d8b7a192ac7ebde0aa Linux 5.15.224)
 	msdc_deinit_hw(host);
 	msdc_gate_clock(host);
 

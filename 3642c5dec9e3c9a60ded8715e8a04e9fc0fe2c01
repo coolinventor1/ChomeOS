@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2581e7a_bcfe7856",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:44Z",
+      "side": 1,
+      "message": "Done in PS3: switched ep-\u003ehcpriv updates in mausb_set_ep_ctx(), mausb_detach_ep_ctx(), mausb_free_dev(), and mausb_reset_bandwidth() to WRITE_ONCE() so they pair cleanly with READ_ONCE().",
+      "parentUuid": "813a6cf3_f6c865e3",
+      "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b107d0c_a097f6af",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "**[Critical] Orphaned non-EP0 `ep_ctx` entries permanently leak `ma_dev` references and hang module unload**\n\n`mausb_alloc_ep_ctx()` now takes a reference on `ma_dev-\u003erefcount` (released only in `mausb_ep_ctx_release()` at line 420). However, `mausb_drop_endpoint()` is the only place that detaches non-EP0 endpoints, `mausb_reset_bandwidth()` (lines 1798-1800) is a no-op, and `mausb_free_dev()` (lines 1160, 1167, 1173) only detaches `\u0026dev-\u003eep0`.\n\nSeveral reachable Linux USB core error paths leave non-EP0 `endpoint-\u003ehcpriv` populated without ever calling `mausb_drop_endpoint()` on them, even on subsequent `usb_disconnect()`:\n\n1. **Partial `add_endpoint()` failure in `usb_hcd_alloc_bandwidth()`** (`drivers/usb/core/hcd.c:1903-1907` via `usb_set_configuration()`, and `hcd.c:1939-1944` via `usb_set_interface()`): if endpoints `0..j-1` succeed and endpoint `j` fails, `reset_bandwidth()` is a no-op and `usb_enable_interface()` is never called, so `udev-\u003eep_in[]`/`ep_out[]` never point to those endpoints and disconnect never drops them.\n2. **Failed `SET_CONFIGURATION` in `usb_reset_configuration()`** (`drivers/usb/core/message.c:1761-1791`, reachable via `USBDEVFS_SETCONFIGURATION`) or **`usb_reset_and_verify_device()`** (`drivers/usb/core/hub.c:6211-6237`): `udev-\u003eep_in[]`/`ep_out[]` are cleared before `usb_hcd_alloc_bandwidth(dev, config, NULL, NULL)` adds altsetting-0 endpoints, so neither rollback (`usb_hcd_alloc_bandwidth(dev, NULL, NULL, NULL)`) nor `usb_disconnect()` sees those endpoints to drop them.\n3. **Failed `SET_INTERFACE` rollback** (`drivers/usb/core/message.c:1660` -\u003e `drivers/usb/core/hcd.c:1932-1937`): if the MA-USB session disconnects or becomes unresponsive, `mausb_drop_endpoint()` returns `-ESHUTDOWN` / `-ENODEV` / `-EBUSY` on `alt-\u003eendpoint[0]`, aborting the loop in `usb_hcd_alloc_bandwidth()` so `alt-\u003eendpoint[1..N-1]` are never dropped.\n\nBecause any leaked `ep_ctx` now pins `ma_dev-\u003erefcount \u003e\u003d 1`, `mausb_delete_madev()` (`hpal.c:634-705`) never runs — permanently leaking `ma_dev`, `workq`, `ring_buffer`, `net_ns`, the port bit in `mhcd-\u003econnected_ports`, and the `madev_addr` slot (`-EEXIST` on reconnect), and causing `mausb_deinitialize_mss()` (`hpal.c:1238`, `wait_for_completion(\u0026mss.empty)`) to hang indefinitely on module unload.\n\n**Suggested fix:** Track all attached `ep_ctx` entries on `usb_device_ctx` under `mhcd-\u003elock` (e.g., a `list_head` plus `struct usb_host_endpoint *ep` on `ep_ctx`), or walk all endpoints of `dev-\u003econfig` in addition to `dev-\u003eep0`, so `mausb_free_dev()` (including its early-return paths) detaches and puts every remaining endpoint context on `dev`, and clean up half-added endpoints in `mausb_reset_bandwidth()`.",
       "isAi": true,
+      "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1957f918_bd145ce0",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:44Z",
+      "side": 1,
+      "message": "Done in PS3: tracked all attached mausb_endpoint_ctx entries on usb_device_ctx-\u003eendpoints under mhcd-\u003elock, marked new non-EP0 adds with pending_add (cleared in mausb_check_bandwidth()), tore down half-added pending endpoints in mausb_reset_bandwidth(), and detached/put all remaining endpoints (including via mausb_detach_dev_endpoints() on early-return paths) in mausb_free_dev().",
+      "parentUuid": "7b107d0c_a097f6af",
       "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -55,6 +91,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0f7e5c_b433e41e",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:44Z",
+      "side": 1,
+      "message": "Done in PS3: under mhcd-\u003elock before any blocking teardown calls in mausb_free_dev(), atomically mark usb_device_ctx-\u003eclosing \u003d true, unlink/clear usb_device_ctx-\u003erb_node, and detach all endpoints (keeping the num_of_usb_devices decrement and socket_disconnect_work trigger at free_dev: after EPDelete/USBDevDisconnect). mausb_set_ep_ctx() now rejects both closing and RB_EMPTY_NODE.",
+      "parentUuid": "572520f2_0057c527",
+      "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69367bca_f16708e7",
@@ -73,6 +127,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e3c4a2_580ce41c",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:44Z",
+      "side": 1,
+      "message": "Done in PS3: set status \u003d -ENODEV in the else branch when dev-\u003eep0.hcpriv !\u003d endpoint_ctx after ModifyEP0.",
+      "parentUuid": "69367bca_f16708e7",
+      "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a0b03ff_f3775382",
@@ -87,6 +159,24 @@
       "side": 1,
       "message": "**[Critical] `mausb_endpoint_reset()` leaks remote `new_ep_handle` if detached during `EPHandle`**\n\nOn the `EUCLEAN` recovery path, if `mausb_drop_endpoint()` detaches `endpoint-\u003ehcpriv` while `mausb_endpoint_reset()` is blocked in `mausb_ephandle_event_to_user()` (lines 1895/1901) and `EPHandle` succeeds (`status \u003d\u003d 0`), this check sees `endpoint-\u003ehcpriv !\u003d ep_ctx` and silently discards `new_ep_handle` without tearing it down on the peer/userspace daemon.\n\nWhen the concurrent drop comes from `usb_set_interface()` or `usb_set_configuration()` (where the USB device remains attached and no `USBDevDisconnect` is sent), `new_ep_handle` remains leaked on the MA-USB device and in the userspace daemon until full device disconnect, consuming endpoint slots and potentially conflicting with a replacement endpoint at the same `bEndpointAddress`.\n\n**Suggested fix:** Track under `mhcd-\u003elock` whether `new_ep_handle` was installed; if not (and `!atomic_read(\u0026ma_dev-\u003eunresponsive_client)`), send `mausb_epinactivate_event_to_user()` and `mausb_epdelete_event_to_user()` for `new_ep_handle` before `goto out`.",
       "isAi": true,
+      "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94cc9fc_5bf519b9",
+        "filename": "drivers/usb/host/mausb/hcd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2026-12-04T17:46:44Z",
+      "side": 1,
+      "message": "Done in PS3: tracked whether new_ep_handle was installed under mhcd-\u003elock in mausb_endpoint_reset(), and if detached during EPHandle (and !unresponsive_client), tear down the orphaned remote handle with mausb_epinactivate_event_to_user() and mausb_epdelete_event_to_user().",
+      "parentUuid": "1a0b03ff_f3775382",
       "revId": "3642c5dec9e3c9a60ded8715e8a04e9fc0fe2c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,206 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c412b6b_2d266598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: gpu/mediatek: Route GPUEB mailbox and MFG0 control through EL3\n```",
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82b83b3_40c7bc7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:539361232\nTEST\u003dbuild test, QA sanity test, 3DMark test, GFXBench test\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 60
+      },
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71d32c1_d3f7e610",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/ghpm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "Nit: `__wait_gpueb(SUSPEND_POWER_OFF)` (line 502) still writes `PDN_MFG_EB_BIT` to `CLK_CKFG_6_SET` unconditionally from NS-EL1, even though BL31 already gates `CLK_MFG_EB` on the EL3 path (unlike `__trigger_ghpm_on_el3()`, which skips `CLK_CKFG_6_CLR`).\n\nGuard that `CLK_CKFG_6_SET` write with `if (!gpueb_el3_enabled())` so BL31 owns both ungating and gating `CLK_MFG_EB` on the EL3 path.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ffb711_baba3c8e",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/gpueb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "Running `gpueb_el3_probe()` after the `devm_ioremap()` calls means a failure here unmaps `g_gpueb_gpr_base`, `g_gpueb_cfgreg_base`, and `g_mfg0_pwr_con` via devres while leaving dangling pointers in those globals (exposed by exported getters). Jumping to `err:` also discards `-ENODEV` and returns `-1` (`-EPERM`).\n\nBecause `gpueb_el3_probe()` is a read-only SMC that needs none of those mappings, call it right after the `gpueb-support` check and `return ret;` directly on failure.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63c672e_3a200d0d",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/gpueb_debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "`mfg0_pwr_sta()` is checked without holding a GHPM power reference or lock. Between this check and the register reads below (interleaved with `seq_printf()`), GHPM can power off MFG0 on another CPU, leaving those reads hitting a powered-off/clock-gated domain.\n\nSynchronize with GHPM power-off across the register reads (for example, via a GHPM reference or a non-waking lock/snapshot helper), or adjust the comment so it does not claim the dump is race-free.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e784d4ac_5f39d460",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/gpueb_el3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "Nit: casting 64-bit `res.a0` through `(int)(long)` truncates the upper 32 bits, so a non-zero 64-bit status with a zero low word would be treated as success (`0`) or alias `-1..-5`.\n\nReturn `long` from `gpueb_el3_op()`, accept `long` in `gpueb_el3_to_errno()` (matching `(long)res.a0` in `gpueb_el3_probe()`), and log `ret` with `%ld` in `gpueb_el3_ipi_send_hook()`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b415e1_8345eb59",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/gpueb_el3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "`g_el3_probed` is set to `true` before returning `-ENODEV` when BL31 init fails on a DEVAPC-locked page. If the driver is re-probed (for example via sysfs `bind`), this early return turns `-ENODEV` into `0` and lets probe continue on the broken MMIO path.\n\nCache the probe return code (e.g., `static int g_el3_probe_ret;`) and return it here instead of hardcoding `0`, or leave `g_el3_probed` false on failure so a re-probe re-queries BL31.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8adaea9_9b23703d",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/gpueb_el3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "Nit: `gpueb_el3.o` is linked into `mtk_gpueb.ko`, and `gpueb_el3_probe()`, `gpueb_el3_devapc_locked()`, `gpueb_el3_ipi_send_hook()`, and `gpueb_el3_ts_update()` have no callers outside that module.\n\nDrop `EXPORT_SYMBOL()` on those four internal helpers and keep exports only for the cross-module API (`gpueb_el3_enabled`, `gpueb_el3_mfg0_on`, `gpueb_el3_mfg0_off`).",
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38ed7dc_9df57ff8",
+        "filename": "drivers/gpu/mediatek/mtk_proprietary/gpueb/gpueb_ipi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T08:31:44Z",
+      "side": 1,
+      "message": "Nit: `gpueb_ipi.h`, `gpueb_helper.h`, and `ghpm_wrapper.h` are included twice, and local headers were sorted above `\u003clinux/...\u003e` headers (same include-order churn in `gpueb.c` and `gpueb_timesync.c`).\n\n```suggestion\n#include \u003clinux/clk.h\u003e\n#include \u003clinux/delay.h\u003e\n#include \u003clinux/of.h\u003e\n#include \u003clinux/of_address.h\u003e\n#include \u003clinux/platform_device.h\u003e\n#include \u003clinux/pm_runtime.h\u003e\n#include \u003clinux/proc_fs.h\u003e\n#include \u003clinux/random.h\u003e\n#include \u003clinux/regulator/consumer.h\u003e\n#include \u003clinux/seq_file.h\u003e\n#include \u003clinux/slab.h\u003e\n#include \u003clinux/soc/mediatek/mtk-mbox.h\u003e\n#include \u003clinux/soc/mediatek/mtk_tinysys_ipi.h\u003e\n#include \u003clinux/uaccess.h\u003e\n#include \u003clinux/vmalloc.h\u003e\n\n#include \"ghpm_wrapper.h\"\n#include \"gpueb_el3.h\"\n#include \"gpueb_helper.h\"\n#include \"gpueb_ipi.h\"\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "9adb261fcaf761a9eefd1f06df749aa2a9e3e550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

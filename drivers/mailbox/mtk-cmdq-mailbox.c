@@ -18,6 +18,8 @@
 #include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
 #include <linux/of_device.h>
 
+#include "mtk-cmdq-dump.h"
+
 #define CMDQ_MBOX_AUTOSUSPEND_DELAY_MS	100
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
@@ -314,6 +316,10 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	else
 		return;
 
+	/* copy the thread before its tasks are completed below */
+	if (err)
+		cmdq_dump_auto(cmdq, thread, CMDQ_DUMP_ERROR, irq_flag);
+
 	curr_pa = cmdq_reg_shift_addr(readl(thread->base + CMDQ_THR_CURR_ADDR), cmdq->pdata);
 
 	task = list_first_entry_or_null(&thread->task_busy_list,
@@ -404,7 +410,7 @@ static int cmdq_suspend(struct device *dev)
 	int i;
 	bool task_running = false;
 
-	cmdq->suspended = true;
+	WRITE_ONCE(cmdq->suspended, true);
 
 	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
 		thread = &cmdq->thread[i];
@@ -425,7 +431,7 @@ static int cmdq_resume(struct device *dev)
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 
 	WARN_ON(pm_runtime_force_resume(dev));
-	cmdq->suspended = false;
+	WRITE_ONCE(cmdq->suspended, false);
 
 	return 0;
 }
@@ -614,6 +620,10 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 			dev_err(cmdq->mbox.dev, "Fail to wait GCE thread 0x%x done\n",
 				(u32)(thread->base - cmdq->base));
 
+			spin_lock_irqsave(&thread->chan->lock, flags);
+			cmdq_dump_auto(cmdq, thread, CMDQ_DUMP_FLUSH_TIMEOUT, 0);
+			spin_unlock_irqrestore(&thread->chan->lock, flags);
+
 			return -EFAULT;
 		}
 		if (enable == 0) {
@@ -779,6 +789,14 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cmdq);
 
+	/* before the IRQ, so devres frees the IRQ before stopping the dump */
+	cmdq_dump_init(cmdq, &(const struct cmdq_dump_plat) {
+		.thread_nr = cmdq->pdata->thread_nr,
+		.shift = cmdq->pdata->shift,
+		.mminfra_offset = cmdq->pdata->mminfra_offset,
+		.secure_thread_min = cmdq->pdata->secure_thread_min,
+		.secure_thread_nr = cmdq->pdata->secure_thread_nr,
+	});
 	cmdq_init(cmdq);
 
 	err = devm_request_irq(dev, cmdq->irq, cmdq_irq_handler, IRQF_SHARED,

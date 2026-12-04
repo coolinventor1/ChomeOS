@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4fab1c_141ae3c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5224565
+      },
+      "writtenOn": "2026-12-04T09:03:53Z",
+      "side": 1,
+      "message": "\"Merge Conflict\" is expected: this CL depends on 8880437 and\napplies cleanly on top of it.",
+      "revId": "d42a200bc06d23c8b967f50903a9dab6dc3acf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe81c14_9824b068",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T10:04:10Z",
+      "side": 1,
+      "message": "When `full` is set and a thread has multiple queued tasks (for example, MDP3 `SZ_16K` packets or multiple `PAGE_SIZE` display packets), earlier tasks can consume all 1024 entries in `snap-\u003einst`. That leaves zero budget for the task holding `pc`, so the active or hung instruction is omitted from the dump.\n\n```suggestion\n\t\tif (full || i \u003d\u003d target) {\n\t\t\tmax \u003d snap-\u003einst_max - snap-\u003einst_nr;\n\t\t\tif (full \u0026\u0026 i \u003c target)\n\t\t\t\tmax -\u003d min_t(u32, max, CMDQ_DUMP_AUTO_INSTS);\n\t\t}\n```",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7de45c0_2324731b",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T10:04:10Z",
+      "side": 1,
+      "message": "When `mtk-cmdq-sec` probes before a secure client requests its channel, `cmdq_sec_probe()` reassigns `con_priv` to its own thread struct, so `cmdq_xlate()` leaves `cmdq-\u003ethread[i].chan` NULL. Checking `!thread-\u003echan` then skips those secure threads in `summary` instead of listing them. Reading `thread-\u003echan` unlocked also races with `cmdq_xlate()` and stays non-NULL after `mbox_free_channel()` clears `chan-\u003ecl`.\n\nLock `\u0026cmdq-\u003embox.chans[i].lock` directly across the debugfs readers (it is initialized by `devm_mbox_controller_register()` before debugfs creation), check `chan-\u003ecl` under that lock, and pass `chan` to `cmdq_dump_client_name()` while skipping `task_busy_list` for secure threads.",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2fb780_13637e6f",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-04T10:04:10Z",
+      "side": 1,
+      "message": "Nit: `DEFINE_SHOW_ATTRIBUTE` starts with a 4 KB `seq_file` buffer and re-runs `cmdq_dbg_dump_show()` from scratch on each overflow, which happens on multi-thread dumps. Once the buffer overflows, continuing the loop still takes `chan-\u003elock` with IRQs disabled and copies up to 8 KB per remaining busy thread for output that `seq_read_iter()` discards.\n\n```suggestion\n\t\tif (cmdq_dbg_snapshot(cmdq, thread, snap, powered)) {\n\t\t\tcmdq_dump_print_snap(cmdq, s, snap);\n\t\t\tbusy++;\n\t\t\tif (seq_has_overflowed(s))\n\t\t\t\tbreak;\n\t\t}\n```",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 9999
+      },
+      "isAi": true,
+      "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

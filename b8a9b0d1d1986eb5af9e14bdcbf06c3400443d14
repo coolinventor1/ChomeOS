@@ -16,6 +16,24 @@
       "message": "if this is a cherry-pick https://crrev.com/c/8855313 please abandon this cl, wait for the other cl to land and then cherry-pick it.\n\nThe reason is that this way they will share the same change-id and gerrit will be able to match them as cherry-picks. You will also don\u0027t have to fix the code in two different places and benefit from the rubber-stamper bot.",
       "revId": "b8a9b0d1d1986eb5af9e14bdcbf06c3400443d14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9e216f_d26757a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5077845
+      },
+      "writtenOn": "2026-12-06T18:26:17Z",
+      "side": 1,
+      "message": "Thanks Ricardo, agreed. While preparing the backport of https://crrev.com/c/8855313 I also found that patch set 1 here does not build on 6.1 (it uses the 6.12 manifest struct name), so I\u0027ll abandon this CL. The merged change does not cherry-pick cleanly onto 6.1 (flat psys layout and older helper names; 3 of 6 files conflict), so I\u0027ll upload a proper backport with the same Change-Id, noting the adaptations in the commit message.",
+      "parentUuid": "bec9cad7_1d068ccd",
+      "revId": "b8a9b0d1d1986eb5af9e14bdcbf06c3400443d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b0aa17_4a1c218a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-07T03:32:34Z",
+      "side": 1,
+      "message": "Just to be clear, do you mean actual UPSTREAM fix or is FROMLIST acceptable?\n\nMedia patch review is very slow recently because there too many patches queueing (my patches took more than a month to get a response), so I don\u0027t think upstream can take it in short time, while this bug is S1.\n\nI\u0027ll ping MTK to send it as a FROMLIST for tracking though.",
+      "parentUuid": "49e003da_d1b2f598",
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5746fdcf_bc3c595b",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c",
         "patchSetId": 1

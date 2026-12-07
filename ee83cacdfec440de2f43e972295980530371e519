@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81cae8c7_0789d2ce",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1238150
+      },
+      "writtenOn": "2026-12-07T11:28:42Z",
+      "side": 1,
+      "message": "Consider returning with READ_ONCE instead of taking the lock here.",
+      "revId": "ee83cacdfec440de2f43e972295980530371e519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53248e6a_073a9f9b",
+        "filename": "drivers/usb/host/mausb/ip_link.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1238150
+      },
+      "writtenOn": "2026-12-07T11:28:42Z",
+      "side": 1,
+      "message": "Just an fyi. This won\u0027t change the fact that the callbacks need to check for -\u003eclosing. There is no guarantee it won\u0027t flip even before the callback. Same for other places where you check closing before calling callback.",
+      "revId": "ee83cacdfec440de2f43e972295980530371e519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

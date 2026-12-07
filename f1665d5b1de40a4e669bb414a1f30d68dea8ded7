@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872e7f3b_ae2e21e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2026-12-07T16:10:39Z",
+      "side": 1,
+      "message": "**Upstream Comparison: Different**\n\n**Upstream commit:** https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dc60ffec33ddf24577f6f4da18fe825b2058c5f78\n\n**Analysis result:**\nThe backport of upstream commit `c60ffec33ddf` (\"lib/nmi_backtrace: print out the CPUs which fail to respond to NMI\") to `chromeos-5.10` is semantically equivalent for the target kernel and accurately documented.\n\n- **Conflict resolution:** `chromeos-5.10` predates commit `344da544f177` (\"x86/nmi: Print reasons why backtrace NMIs are ignored\"), so `nmi_backtrace_stall_check()` and `nmi_backtrace_stall_snap()` are not present. Dropping the `nmi_backtrace_stall_check(to_cpumask(backtrace_mask))` call and emitting the `pr_warn()` directly inside `if (!cpumask_empty(to_cpumask(backtrace_mask)))` matches the documented `Conflicts:` note and preserves the upstream warning behavior without dropping any applicable hunks.\n- **API \u0026 macro compatibility:** `\u003clinux/stringify.h\u003e` (`__stringify()`) and `cpumask_pr_args()` exist in `chromeos-5.10`, and `NMI_BT_TIMEOUT_SEC` (10) is applied consistently to both the timeout loop and the warning message.\n- **Post-patch comparison:** Remaining differences in `lib/nmi_backtrace.c` (`exclude_cpu` vs. `exclude_self`, absence of `nmi_backtrace_stall_snap()`, and `printk_trigger_flush()` vs. `printk_safe_flush()`) are pre-existing baseline differences between `chromeos-5.10` and mainline.\n- **Trailers \u0026 follow-ups:** `BACKPORT:` prefix, `Conflicts:` explanation, `(cherry picked from commit ...)`, `BUG\u003db:197061987`, and `Signed-off-by:` trailers are present and valid; no upstream `Fixes:` follow-ups or warnings were found.\n\nUnified diff between upstream patch and CL patch (`diff -u upstream cl`, unchanged files omitted):\n\n```diff\n--- upstream_8899345.diff\n+++ cl_8899345.diff\n@@ -31,14 +31,11 @@\n  \t\tmdelay(1);\n  \t\ttouch_softlockup_watchdog();\n  \t}\n--\tnmi_backtrace_stall_check(to_cpumask(backtrace_mask));\n-+\n-+\tif (!cpumask_empty(to_cpumask(backtrace_mask))) {\n+ \n++\tif (!cpumask_empty(to_cpumask(backtrace_mask)))\n +\t\tpr_warn(\"After \" __stringify(NMI_BT_TIMEOUT_SEC) \" seconds, these CPUS still haven\u0027t responded to the NMI: %*pbl\\n\",\n +\t\t\tcpumask_pr_args(to_cpumask(backtrace_mask)));\n +\n-+\t\tnmi_backtrace_stall_check(to_cpumask(backtrace_mask));\n-+\t}\n- \n  \t/*\n  \t * Force flush any remote buffers that might be stuck in IRQ context\n+ \t * and therefore could not run their irq_work.\n```",
+      "isAi": true,
+      "revId": "f1665d5b1de40a4e669bb414a1f30d68dea8ded7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

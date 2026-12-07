@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e4caf9_e7542c67",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 5224565
+      },
+      "writtenOn": "2026-12-07T08:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe81c14_9824b068",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 9999
+      },
+      "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7de45c0_2324731b",
@@ -49,6 +73,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94070783_9f936e85",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 5224565
+      },
+      "writtenOn": "2026-12-07T08:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7de45c0_2324731b",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 9999
+      },
+      "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d2fb780_13637e6f",
@@ -69,6 +117,30 @@
         "endChar": 9999
       },
       "isAi": true,
+      "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ea25d4_309ff947",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 5224565
+      },
+      "writtenOn": "2026-12-07T08:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2fb780_13637e6f",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 9999
+      },
       "revId": "032ec598fb1b330535c5f3d023dcaeda056324f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

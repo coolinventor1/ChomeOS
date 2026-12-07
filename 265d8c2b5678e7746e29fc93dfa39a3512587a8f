@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ed26134_b537e721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-12-07T04:01:50Z",
+      "side": 1,
+      "message": "Thanks, Fei!\n\nAnother question is - does this need 6.12 (or older kernels) backport? We are still hoping to do uprevs in cros, so any uprev kernel missing this fix will set us back.",
+      "parentUuid": "5787fdd2_cc8c7e5f",
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5746fdcf_bc3c595b",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c",
         "patchSetId": 1

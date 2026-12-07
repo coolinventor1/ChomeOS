@@ -4225,6 +4225,7 @@ void ath10k_mgmt_over_wmi_tx_purge(struct ath10k *ar)
 void ath10k_mgmt_over_wmi_tx_work(struct work_struct *work)
 {
 	struct ath10k *ar = container_of(work, struct ath10k, wmi_mgmt_tx_work);
+	struct ieee80211_hdr *hdr;
 	struct sk_buff *skb;
 	dma_addr_t paddr;
 	int ret;
@@ -4236,6 +4237,14 @@ void ath10k_mgmt_over_wmi_tx_work(struct work_struct *work)
 
 		if (test_bit(ATH10K_FW_FEATURE_MGMT_TX_BY_REF,
 			     ar->running_fw->fw_file.fw_features)) {
+			hdr = (struct ieee80211_hdr *)skb->data;
+
+			if ((ieee80211_is_action(hdr->frame_control) ||
+			     ieee80211_is_deauth(hdr->frame_control) ||
+			     ieee80211_is_disassoc(hdr->frame_control)) &&
+			     ieee80211_has_protected(hdr->frame_control))
+				skb_put(skb, IEEE80211_CCMP_MIC_LEN);
+
 			paddr = dma_map_single(ar->dev, skb->data,
 					       skb->len, DMA_TO_DEVICE);
 			if (dma_mapping_error(ar->dev, paddr)) {

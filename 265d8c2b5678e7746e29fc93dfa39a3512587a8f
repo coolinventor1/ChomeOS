@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63cc731d_d242d9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2026-12-07T04:15:18Z",
+      "side": 1,
+      "message": "I see. I believe we need the fix(es) for 6.1 for released products, and 6.12 as uprev is still on the radar.",
+      "parentUuid": "9ed26134_b537e721",
+      "revId": "265d8c2b5678e7746e29fc93dfa39a3512587a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5746fdcf_bc3c595b",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c",
         "patchSetId": 1

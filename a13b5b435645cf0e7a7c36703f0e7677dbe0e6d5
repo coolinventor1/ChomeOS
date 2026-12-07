@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0517274_7742606e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2026-12-07T01:53:35Z",
+      "side": 1,
+      "message": "Can this be upstream fix?",
+      "revId": "a13b5b435645cf0e7a7c36703f0e7677dbe0e6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cfe3d3a_e2f9d430",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c",
         "patchSetId": 2
